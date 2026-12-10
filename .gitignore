@@ -36,3 +36,6 @@ public/media/
 
 # local Python with sympy for recomputing answers
 .venv/
+
+# reviewers' throwaway scripts
+.scratch/
