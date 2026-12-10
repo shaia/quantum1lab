@@ -960,7 +960,7 @@ export default function WellExplorer(props: WellExplorerProps) {
   return (
     <SimShell
       fig={props.id}
-      label={`איור חי: ${PRESET_LABEL[s.preset]}. למעלה הפוטנציאל, הרמות והפונקציה של רמה ${s.n}${evolve ? ', למטה Ψ של סופרפוזיציה בזמן' : ''}. אנרגיית הרמה ${decimal(info.E, 3)}, מספר הצמתים ${info.nodes}. במקלדת: חצים למעלה ולמטה בוחרים רמה${evolve ? ', חצים ימינה ושמאלה מזיזים את הזמן, רווח מפעיל' : ''}.`}
+      label={`איור חי: ${PRESET_LABEL[s.preset]}. למעלה הפוטנציאל, הרמות והפונקציה של רמה ${s.n}${evolve ? ', למטה Ψ של צירוף בזמן' : ''}. אנרגיית הרמה ${decimal(info.E, 3)}, מספר הצמתים ${info.nodes}. במקלדת: חצים למעלה ולמטה בוחרים רמה${evolve ? ', חצים ימינה ושמאלה מזיזים את הזמן, רווח מפעיל' : ''}.`}
       canvasRef={canvasRef}
       aspect={evolve ? (narrow ? 0.72 : 1.05) : narrow ? 1.1 : 1.6}
       live={live}

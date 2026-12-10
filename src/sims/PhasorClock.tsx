@@ -563,7 +563,7 @@ export default function PhasorClock(props: PhasorClockProps) {
       <div class="group" role="group" aria-label="מצב התחלתי">
         <Toggle label="רמה 1 בלבד" on={false} onChange={() => start(0)} />
         <Toggle label="רמה 2 בלבד" on={false} onChange={() => start(1)} />
-        <Toggle label="סופרפוזיציה שווה" on={false} onChange={() => start('equal')} />
+        <Toggle label="צירוף שווה" on={false} onChange={() => start('equal')} />
       </div>
       <div class="group" role="group" aria-label="הרצה בזמן">
         <button
@@ -627,7 +627,7 @@ export default function PhasorClock(props: PhasorClockProps) {
   return (
     <SimShell
       fig={props.id}
-      label={`איור חי: שעון פאזורים. למעלה ${s.levels} חוגות, אחת לכל רמה, שמסתובבות עם כיוון השעון כשהאנרגיה חיובית. באמצע ההסתברויות |c|² שאינן משתנות. למטה ⟨A⟩ כפונקציה של הזמן. הזמן ${decimal(s.t, 2)}, ⟨A⟩ = ${decimal(expectNow, 3)}. במקלדת: חצים ימינה ושמאלה מזיזים את הזמן, רווח מפעיל.`}
+      label={`איור חי: שעון הפאזות. למעלה ${s.levels} חוגות, אחת לכל רמה, שמסתובבות עם כיוון השעון כשהאנרגיה חיובית. באמצע ההסתברויות |c|² שאינן משתנות. למטה ⟨A⟩ כפונקציה של הזמן. הזמן ${decimal(s.t, 2)}, ⟨A⟩ = ${decimal(expectNow, 3)}. במקלדת: חצים ימינה ושמאלה מזיזים את הזמן, רווח מפעיל.`}
       canvasRef={canvasRef}
       aspect={narrow ? 0.78 : 1.0}
       live={live}
@@ -648,6 +648,6 @@ export default function PhasorClock(props: PhasorClockProps) {
 
 const TASK_LABEL: Record<string, string> = {
   stationary: `בחרו מצב שכולו ברמה אחת (למשל "רמה 1 בלבד") וראו מה קורה ל-${ltr('⟨A⟩(t)')} של הגודל עם האיברים מחוץ לאלכסון.`,
-  'beat-period': `בגודל עם האיברים מחוץ לאלכסון ובסופרפוזיציה של שתי רמות: הזיזו את ${ltr('t')} עד ש-${ltr('⟨A⟩')} חוזר לערכו ההתחלתי, והשוו ל-${ltr('2πħ/(E₂−E₁)')} (בטווח 2%).`,
-  'shift-invariant': `הזיזו את ההזזה הכללית של האנרגיות (לפחות ב-${ltr('1')}) כשהזמן גדול מ-${ltr('0.5')}: הפאזורים מסתובבים מהר יותר, אבל ${ltr('⟨A⟩(t)')} אינו משתנה.`,
+  'beat-period': `בגודל עם האיברים מחוץ לאלכסון ובצירוף של שתי רמות: הזיזו את ${ltr('t')} עד ש-${ltr('⟨A⟩')} חוזר לראשונה לערכו ההתחלתי, ורשמו את הזמן הזה.`,
+  'shift-invariant': `הזיזו את ההזזה הכללית של האנרגיות (לפחות ב-${ltr('1')}) כשהזמן גדול מ-${ltr('0.5')}, והשוו את החוגות ואת ${ltr('⟨A⟩(t)')} לפני ההזזה ואחריה.`,
 };
