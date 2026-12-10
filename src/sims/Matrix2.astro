@@ -1,0 +1,7 @@
+---
+/** Lesson-2.3/2.4/2.5 figure: <Spread figure={Matrix2} figureProps={{…}}>. The API is in the header of Matrix2.tsx. */
+import Matrix2, { type Matrix2Props } from './Matrix2';
+type Props = Matrix2Props;
+---
+
+<Matrix2 client:visible {...Astro.props} />

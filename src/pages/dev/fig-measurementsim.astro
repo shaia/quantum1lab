@@ -1,0 +1,65 @@
+---
+/**
+ * Test-only page: mounts the shared figure MeasurementSim in every mode outside any lesson, so the e2e spec and the visual
+ * check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-ms-<key>, key one of single, sequence, stats, degenerate, nondiag.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import MeasurementSim from '~/sims/MeasurementSim.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const third = [[1, 0], [1, 0], [1, 0]];
+const figs: Fig[] = [
+  { key: 'single', title: 'מדידה אחת וספירה', props: { mode: 'single', theta: 1.2, phi: 0, axis: { theta: 0, phi: 0 }, seed: 7, tasks: ['converge', 'sharp'] }, step: { theta: 0, runs: 200 } },
+  {
+    key: 'sequence',
+    title: 'שרשרת שטרן וגרלך',
+    props: { mode: 'sequence', theta: 0, phi: 0, chain: [{ theta: 0, phi: 0, keep: 0 }, { theta: 0, phi: 0, keep: 1 }], seed: 11, tasks: ['chain-revival'] },
+    step: { chain: [{ theta: 0, phi: 0, keep: 0 }, { theta: Math.PI / 2, phi: 0, keep: 0 }, { theta: 0, phi: 0, keep: 1 }], runs: 2000 },
+  },
+  { key: 'stats', title: 'ממוצע וסטיית תקן', props: { mode: 'stats', theta: 1.0, phi: 0.5, axis: { theta: 0.4, phi: 1.0 }, seed: 3, tasks: ['converge'] }, step: { theta: 2.0, runs: 500 } },
+  { key: 'degenerate', title: 'שלוש רמות, ערך עצמי מנוון', props: { mode: 'single', system: 'three', observable: 'degenerate', psi: third, seed: 5, tasks: ['degenerate-collapse'] }, step: { observable: 'diag' } },
+  { key: 'nondiag', title: 'שלוש רמות, אופרטור לא אלכסוני', props: { mode: 'stats', system: 'three', observable: 'offdiag', psi: [[1, 0], [0.8, 0.3], [0.5, -0.6]], seed: 9, tasks: ['converge'] }, step: { runs: 1000 } },
+];
+---
+
+<BaseLayout title="איור מדידה (בדיקה)" description="דף בדיקה של איור המדידה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור המדידה: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור המדידה של שיעורים 3.1 ו-3.2 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-ms-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`מדידות חוזרות על מערכות זהות: ${f.title}. הספירה היא סימולציה עם מחולל מקרי קבוע; הסתברויות בורן מחושבות במנוע הפיזיקה.`}
+          figure={MeasurementSim}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-ms-${f.key}`} set={f.step}>
+            שלב א: הגדרת מצב חדש וריצות מוכנות.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

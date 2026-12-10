@@ -1,0 +1,72 @@
+---
+/**
+ * Test-only page: mounts the shared figure KetPlane in both modes outside any lesson, so the e2e spec and the visual
+ * check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-kp-<key>, key one of state, parallel, basis.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import KetPlane from '~/sims/KetPlane.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  {
+    key: 'state',
+    title: 'שני קטים',
+    props: { mode: 'state', psi: [[0.6, 0], [0.4, 0.6928]], phi: [[0.8, 0], [0.6, 0]], tasks: ['orthogonal', 'phase-invariant'] },
+    step: { alpha: 1.0, relPhase: 0.5 },
+  },
+  {
+    key: 'parallel',
+    title: 'קטים כמעט מקבילים',
+    props: { mode: 'state', presets: ['state'], psi: [[0.6, 0], [0, 0.8]], phi: [[0.3, 0], [0.4, 0.2]], tasks: ['cs-equality'] },
+    step: { phi: [[0.3, 0], [0, 0.4]] },
+  },
+  {
+    key: 'basis',
+    title: 'החלפת בסיס',
+    props: { mode: 'basis', psi: [[0.6, 0], [0.3, 0.5196]], beta: 0.5, gamma: 0.8, tasks: ['basis-zero'] },
+    step: { beta: 1.0, gamma: 0 },
+  },
+];
+---
+
+<BaseLayout title="איור מישור הקטים (בדיקה)" description="דף בדיקה של איור מישור הקטים">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור מישור הקטים: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הקטים של שיעורים 2.1 ו-2.2 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-kp-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`קטים של מרחב דו-ממדי כחוגי פאזה: ${f.title}. כל חץ הוא רכיב מרוכב, באורך המודולוס ובזווית הפאזה.`}
+          figure={KetPlane}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-kp-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

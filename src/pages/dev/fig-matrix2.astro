@@ -1,0 +1,61 @@
+---
+/**
+ * Test-only page: mounts the shared figure Matrix2 in every mode outside any lesson, so the e2e spec and the visual
+ * check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-m2-<key>, key one of action, nonherm, eigen, rotation, nonnormal, degenerate, commute.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import Matrix2 from '~/sims/Matrix2.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'action', title: 'פעולה על קט', props: { mode: 'action', preset: 'hadamard', tasks: ['make-hermitian'] }, step: { preset: 'pauli-y' } },
+  { key: 'nonherm', title: 'מטריצה לא הרמיטית', props: { mode: 'action', A: [[1, 0], [0.6, 0.8], [0.3, 0], [1, 0]], tasks: ['make-hermitian'] }, step: { preset: 'projector' } },
+  { key: 'eigen', title: 'ערכים עצמיים ו-f(A)', props: { mode: 'eigen', preset: 'custom-hermitian', tasks: ['real-eigen'] }, step: { preset: 'pauli-x' } },
+  { key: 'rotation', title: 'ערכים עצמיים מרוכבים', props: { mode: 'eigen', preset: 'rotation', presets: ['rotation', 'non-normal', 'pauli-x'] }, step: { preset: 'non-normal' } },
+  { key: 'nonnormal', title: 'מטריצה לא נורמלית', props: { mode: 'eigen', preset: 'non-normal', presets: ['rotation', 'non-normal', 'pauli-x'] }, step: { preset: 'rotation' } },
+  { key: 'degenerate', title: 'ניוון', props: { mode: 'eigen', preset: 'degenerate', tasks: ['degenerate'] }, step: { rank1: 0 } },
+  { key: 'commute', title: 'חילוף ושינוי בסיס', props: { mode: 'commute', preset: 'hadamard', B: { a: 0, bx: 0, by: 0, bz: 1 }, tasks: ['commute'] }, step: { B: { a: 0.7, bx: 0.5, by: 0, bz: 0.5 } } },
+];
+---
+
+<BaseLayout title="איור מטריצה 2×2 (בדיקה)" description="דף בדיקה של איור המטריצה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור מטריצה 2×2: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור המטריצה של שיעורים 2.3, 2.4 ו-2.5 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-m2-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`מטריצה מרוכבת 2×2: ${f.title}. כל איבר וכל מרכיב של קט מצויר כחץ בתוך מעגל, והמספרים מחושבים במנוע האלגברה הלינארית.`}
+          figure={Matrix2}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-m2-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

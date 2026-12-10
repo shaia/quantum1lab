@@ -1,0 +1,7 @@
+---
+/** Lesson-2.1/2.2 figure: <Spread figure={KetPlane} figureProps={{…}}>. The API is in the header of KetPlane.tsx. */
+import KetPlane, { type KetPlaneProps } from './KetPlane';
+type Props = KetPlaneProps;
+---
+
+<KetPlane client:visible {...Astro.props} />
