@@ -6,7 +6,7 @@
   truth: >-
     התנאים הם $\psi(0)=\psi(L)=0$, ו-$\sin kx$ מתאפסת כל חצי אורך גל. לכן $L=n\frac{\lambda}{2}$, $k_n=\frac{n\pi}{L}$ ו-$E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$,
     כמו מיתר שקצותיו קבועים.
-  remedy: { lesson: '5.2', label: 'פתרון הבור האינסופי' }
+  remedy: { lesson: '5.2', anchor: 'levels', label: 'פתרון הבור האינסופי' }
 
 - id: MC-c5-levels-linear-in-n
   title: חושבים שרמות הבור האינסופי במרווחים שווים, כמו באוסצילטור
@@ -14,17 +14,16 @@
     $E_n\propto n$, ולכן $E_3=3E_1$ וכל המעברים בין רמות סמוכות באותה אנרגיה.
   truth: >-
     $E_n=n^2E_1$, כי $E=\frac{\hbar^2k^2}{2m}$ ו-$k_n\propto n$. המרווחים $E_{n+1}-E_n=(2n+1)E_1$ גדלים עם $n$.
-  remedy: { lesson: '5.2', label: 'רמות הבור האינסופי' }
+  remedy: { lesson: '5.2', anchor: 'ground-energy', label: 'רמות הבור האינסופי' }
 
 - id: MC-c5-norm-missing-factor-2
   title: מאבדים גורם 2 בקבוע הנרמול
   belief: >-
-    $\psi_n=\frac{1}{\sqrt L}\sin\frac{n\pi x}{L}$, כי אורך הבור $L$; או בבור דלתא $A=\sqrt{2\kappa}$ מנרמול של צד אחד
-    בלבד.
+    $\psi_n=\frac{1}{\sqrt L}\sin\frac{n\pi x}{L}$, כי אורך הבור $L$.
   truth: >-
     הממוצע של $\sin^2$ על מספר שלם של חצאי מחזורים הוא $\frac12$, ולכן $\int_0^L\sin^2\frac{n\pi x}{L}dx=\frac L2$ ו-$A=\sqrt{2/L}$.
-    ב-$e^{-\kappa|x|}$ יש שני זנבות: $\int_{-\infty}^{\infty}e^{-2\kappa|x|}dx=\frac1\kappa$ ו-$A=\sqrt\kappa$.
-  remedy: { lesson: '5.2', label: 'נרמול המצבים העצמיים' }
+    רק $\sqrt{2/L}$ נותן $\int_0^L|\psi_n|^2dx=1$.
+  remedy: { lesson: '5.2', anchor: 'levels', label: 'נרמול המצבים העצמיים' }
 
 - id: MC-c5-negative-n-distinct
   title: חושבים שמספרים קוונטיים שליליים בבור האינסופי נותנים מצבים חדשים
@@ -33,7 +32,7 @@
   truth: >-
     $\sin\frac{-n\pi x}{L}=-\sin\frac{n\pi x}{L}$: אותה פונקציה כפול הפאזה הגלובלית $e^{i\pi}=-1$, ולכן אותו מצב. הרמות של הבור
     אינן מנוונות, כמו כל מצב קשור במימד אחד.
-  remedy: { lesson: '5.2', label: 'פתרון הבור האינסופי' }
+  remedy: { lesson: '5.2', anchor: 'levels', label: 'פתרון הבור האינסופי' }
 
 - id: MC-c5-prob-from-amplitude
   title: לוקחים הסתברות מהאמפליטודה במקום מהערך המוחלט שלה בריבוע
@@ -43,7 +42,7 @@
   truth: >-
     לפי כלל בורן ההסתברות היא $|c_n|^2$, אחרי נרמול: $\left|\frac{2i}{\sqrt5}\right|^2=\frac45$. באותו אופן צפיפות
     ההסתברות היא $|\psi(x)|^2$, ו-$\int|\psi|^2=1$ הוא תנאי הנרמול.
-  remedy: { lesson: '5.2', label: 'פיתוח לפי המצבים העצמיים' }
+  remedy: { lesson: '5.2', anchor: 'expansion', label: 'פיתוח לפי המצבים העצמיים' }
 
 - id: MC-c5-mean-is-outcome
   title: חושבים שערך התצפית של האנרגיה הוא תוצאה אפשרית של מדידה בודדת
@@ -52,7 +51,7 @@
   truth: >-
     התוצאות האפשריות הן ערכים עצמיים בלבד, $E_1$ או $E_2$, כל אחת בהסתברות $\frac12$. $\frac52E_1$ הוא הממוצע של
     הרבה מדידות על עותקים זהים, ואף מדידה בודדת אינה נותנת אותו.
-  remedy: { lesson: '5.2', label: 'הסתברויות האנרגיה' }
+  remedy: { lesson: '5.2', anchor: 'expansion', label: 'הסתברויות האנרגיה' }
 
 - id: MC-c5-energy-probs-change
   title: חושבים שהסתברויות האנרגיה משתנות בזמן כשהמצב מתפתח
@@ -61,7 +60,7 @@
   truth: >-
     $c_n(t)=c_ne^{-iE_nt/\hbar}$ ו-$|c_n(t)|^2=|c_n|^2$: ההסתברויות של האנרגיה קבועות כשההמילטוניאן אינו תלוי בזמן.
     מה שמשתנה הוא הפאזה היחסית בין המקדמים, והיא שמזיזה את $|\Psi(x,t)|^2$.
-  remedy: { lesson: '5.2', label: 'התפתחות בזמן בבור' }
+  remedy: { lesson: '5.2', anchor: 'time-evolution', label: 'התפתחות בזמן בבור' }
 
 - id: MC-c5-superposition-as-mixture
   title: מתייחסים לצירוף של שני מצבים עצמיים כאילו החלקיק במצב אחד או במצב השני
@@ -72,7 +71,7 @@
     $|\Psi|^2=\frac12|\psi_1|^2+\frac12|\psi_2|^2+\psi_1\psi_2\cos\frac{(E_2-E_1)t}{\hbar}$: איבר ההתאבכות מזיז את
     הצפיפות מצד לצד, ו-$\langle x\rangle(t)=\frac L2-\frac{16L}{9\pi^2}\cos\frac{(E_2-E_1)t}{\hbar}$. ערבוב סטטיסטי לא היה
     נותן את האיבר הזה.
-  remedy: { lesson: '5.2', label: 'התפתחות בזמן בבור' }
+  remedy: { lesson: '5.2', anchor: 'time-evolution', label: 'התפתחות בזמן בבור' }
 
 - id: MC-c5-absolute-energy-observable
   title: חושבים שהתדירות של תנועת הצפיפות נקבעת מאנרגיה של רמה בודדת
@@ -81,7 +80,7 @@
   truth: >-
     כל גורם $e^{-iE_nt/\hbar}$ לבדו הוא פאזה שאינה נמדדת (הזזה של האפס של האנרגיה משנה אותו). בצפיפות מופיעה רק הפאזה
     היחסית, ולכן זמן המחזור $\frac{2\pi\hbar}{E_2-E_1}$.
-  remedy: { lesson: '5.2', label: 'התפתחות בזמן בבור' }
+  remedy: { lesson: '5.2', anchor: 'time-evolution', label: 'התפתחות בזמן בבור' }
 
 - id: MC-c5-node-count
   title: טועים במספר הצמתים של המצב העצמי ה-n
@@ -90,7 +89,7 @@
   truth: >-
     ל-$\psi_n$ של הבור יש $n-1$ צמתים בתוך $(0,L)$: מצב היסוד בלי צמתים, וכל רמה מוסיפה אחד. הקירות אינם צמתים, כי
     $\psi$ אינה מחליפה בהם סימן; היא אפס מעבר להם.
-  remedy: { lesson: '5.2', label: 'צמתים ורמות' }
+  remedy: { lesson: '5.2', anchor: 'nodes', label: 'צמתים ורמות' }
 
 - id: MC-c5-antisymmetric-density-lopsided
   title: חושבים שלמצב אנטי-סימטרי סביב מרכז הבור יש צפיפות הסתברות לא סימטרית
@@ -99,7 +98,7 @@
   truth: >-
     הסימן של $\psi$ אינו נראה בצפיפות: $|\psi_n(L-x)|^2=|\pm\psi_n(x)|^2=|\psi_n(x)|^2$. לכן בכל מצב עצמי של הבור הצפיפות
     סימטרית סביב $\frac L2$ ו-$\langle\hat x\rangle=\frac L2$, גם כש-$\psi_n$ עצמה אנטי-סימטרית.
-  remedy: { lesson: '5.2', label: 'ערכי תצפית במצבים העצמיים' }
+  remedy: { lesson: '5.2', anchor: 'expectation', label: 'ערכי תצפית במצבים העצמיים' }
 
 - id: MC-c5-density-uniform
   title: חושבים שצפיפות ההסתברות במצב עצמי של הבור אחידה, כמו ההתפלגות הקלאסית
@@ -108,17 +107,18 @@
   truth: >-
     $|\psi_n|^2=\frac2L\sin^2\frac{n\pi x}{L}$ מתאפסת בקירות ובצמתים. לכן $\langle x^2\rangle=L^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)$,
     ורק בגבול $n\to\infty$ הממוצעים מתקרבים לקלאסיים.
-  remedy: { lesson: '5.2', label: 'ערכי תצפית במצבים העצמיים' }
+  remedy: { lesson: '5.2', anchor: 'expectation', label: 'ערכי תצפית במצבים העצמיים' }
 
 - id: MC-c5-well-state-definite-momentum
-  title: חושבים שבמצב עצמי של הבור התנע מוגדר
+  title: חושבים שבמצב עצמי של הבור לתנע יש ערך חד
   belief: >-
     $\langle\hat p\rangle=0$, ולכן התנע אפס בוודאות; או שמדידת תנע תיתן רק $\pm\frac{n\pi\hbar}{L}$.
   truth: >-
     $\langle\hat p^2\rangle=\left(\frac{n\pi\hbar}{L}\right)^2$, ולכן $\Delta p=\frac{n\pi\hbar}{L}>0$. ו-$\psi_n$ אינה
-    צירוף של שני גלים מישוריים על כל הקו אלא סינוס קטוע בקצות הבור, ולכן התפלגות התנע שלה רחבה, עם שיאים ליד
-    $\pm\frac{n\pi\hbar}{L}$.
-  remedy: { lesson: '5.2', label: 'ערכי תצפית במצבים העצמיים' }
+    צירוף של שני גלים מישוריים על כל הקו אלא סינוס קטוע בקצות הבור, ולכן התפלגות התנע שלה רציפה ורחבה. במצב
+    היסוד היא מקסימלית ב-$p=0$; רק מ-$n=2$ והלאה יש לה שני שיאים עיקריים, מעט בפנים מ-$\pm\frac{n\pi\hbar}{L}$,
+    שמתקרבים לערכים האלה כש-$n$ גדל.
+  remedy: { lesson: '5.2', anchor: 'expectation', label: 'ערכי תצפית במצבים העצמיים' }
 
 - id: MC-c5-symmetry-ignored-in-expansion
   title: חושבים שבפיתוח של מצב סימטרי מופיעים כל המצבים העצמיים
@@ -127,4 +127,34 @@
   truth: >-
     $x(L-x)$ סימטרית סביב מרכז הבור, וכך גם $\psi_n$ עם $n$ אי-זוגי, בעוד $\psi_n$ עם $n$ זוגי אנטי-סימטריות סביבו.
     האינטגרל של מכפלה אנטי-סימטרית מתאפס, ולכן $c_2=c_4=\dots=0$ ו-$E_2$ לא תצא לעולם.
-  remedy: { lesson: '5.2', label: 'פיתוח לפי המצבים העצמיים' }
+  remedy: { lesson: '5.2', anchor: 'ex-5-2-5', label: 'פיתוח לפי המצבים העצמיים' }
+
+- id: MC-c5-revival-from-one-period
+  title: חושבים שמצב כללי בבור חוזר לעצמו אחרי מחזור אחד של שתי רמות, או אחרי זמן ההלוך-ושוב הקלאסי
+  belief: >-
+    כל צירוף בבור חוזר לעצמו אחרי $\frac{2\pi\hbar}{E_2-E_1}$, כמו הצפיפות של $\frac{1}{\sqrt2}(\psi_1+\psi_2)$; או אחרי
+    $\frac{2L}{v}$, כמו כדור שקופץ בין הקירות.
+  truth: >-
+    מצב כללי חוזר רק כשכל הפאזות $e^{-iE_nt/\hbar}$ שוות ל-$1$ יחד. כיוון ש-$E_n=n^2E_1$, זה קורה בזמן החזרה
+    $T=\frac{2\pi\hbar}{E_1}=\frac{4mL^2}{\pi\hbar}$, שאינו תלוי במצב. $\frac{2\pi\hbar}{E_2-E_1}=\frac T3$ מתאים רק לצירוף
+    של $\psi_1$ ו-$\psi_2$, וזמן ההלוך-ושוב הקלאסי תלוי באנרגיה.
+  remedy: { lesson: '5.2', anchor: 'revival', label: 'זמן החזרה' }
+
+- id: MC-c5-packet-never-reassembles
+  title: חושבים שחבילת גלים בבור מתפשטת ונשארת מפוזרת לתמיד, כמו חבילה חופשית
+  belief: >-
+    חלקיק שהוכן בחצי השמאלי של הבור מתפזר על כל הבור, ומאז ההסתברות למצוא אותו בכל חצי היא $\frac12$ לתמיד.
+  truth: >-
+    בבור האינסופי ההתפתחות מחזורית: $\Psi(x,t+T)=\Psi(x,t)$. בזמן $\frac T2$ המצב הוא תמונת הראי,
+    $\Psi(x,\frac T2)=-\Psi(L-x,0)$, ולכן חלקיק שהתחיל בחצי השמאלי נמצא אז בחצי הימני בוודאות; ב-$\frac T4$ יש שני עותקים, אחד בכל חצי.
+  remedy: { lesson: '5.2', anchor: 'revival', label: 'זמן החזרה' }
+
+- id: MC-c5-kink-energy-zero
+  title: חושבים שלמצב שבנוי מקטעים ישרים בבור יש אנרגיה אפס, כי הנגזרת השנייה שלו אפס
+  belief: >-
+    במצב "אוהל" $\Psi''=0$ בכל מקום חוץ מנקודה אחת, ולכן $\langle\hat H\rangle=-\frac{\hbar^2}{2m}\int\Psi^*\Psi''\,dx=0$.
+  truth: >-
+    בפינה $\Psi'$ קופצת, ולכן $\Psi''$ מכילה שם פונקציית דלתא, והאינטגרל אינו אפס. הדרך הבטוחה היא
+    $\langle\hat H\rangle=\frac{\hbar^2}{2m}\int_0^L|\Psi'|^2dx$, שמתקבלת באינטגרציה בחלקים כי $\Psi=0$ בקירות. בכל מקרה
+    $\langle\hat H\rangle=\sum|c_n|^2E_n\ge E_1>0$.
+  remedy: { lesson: '5.2', anchor: 'ex-5-2-5', label: 'אנרגיה של מצב עם פינה' }

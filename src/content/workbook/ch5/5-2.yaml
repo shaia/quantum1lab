@@ -1,0 +1,578 @@
+# Workbook of lesson 5.2 — the infinite well.
+# Objectives (src/course.ts):
+#   OBJ-5.2-1  solve the infinite well: energy levels and normalised eigenstates
+#   OBJ-5.2-2  expand an initial state in the eigenstates, evolve it in time, energy probabilities
+#   OBJ-5.2-3  relate the number of nodes to the level; expectation values and uncertainties in the eigenstates
+# Every number and formula below was recomputed with sympy/scipy on 2026-12-10 (scratch scripts recompute_5_2*.py of
+# the session that wrote the lesson): c_n, probabilities, <H>, <H^2>, <x>(t), <p>(t), |phi_n(p)|^2 (closed form against
+# the direct transform, its normalisation, its values at p = 0 and p = n pi hbar/L), T, T_cl, and both challenge keys.
+# Constants from src/physics/constants.ts (CODATA 2018).
+lesson: '5.2'
+practice:
+  - id: W-5.2-01
+    level: basic
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      אלקטרון כלוא בבור אינסופי. באיזה רוחב $L$ אנרגיית מצב היסוד שלו שווה לאנרגיה התרמית בטמפרטורת החדר,
+      $k_BT=0.02585\ \mathrm{eV}$ ($T=300\ \mathrm{K}$)? מה אז ההפרש $E_2-E_1$? שלוש ספרות משמעותיות
+      ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.511\ \mathrm{MeV}$).
+    answer: '$L=3.81\ \mathrm{nm}$, ו-$E_2-E_1=3E_1=0.0776\ \mathrm{eV}$.'
+    solution:
+      - kind: idea
+        text: >-
+          הופכים את תוצאה 5.2.1: $E_1=\frac{\pi^2\hbar^2}{2mL^2}$ קובע את $L$ כשנתונה $E_1$. עובדים עם
+          $\frac{\hbar^2}{2m_e}=\frac{(\hbar c)^2}{2m_ec^2}$, שמספרו נוח ב-eV ו-nm.
+      - kind: computation
+        text: >-
+          $\frac{\hbar^2}{2m_e}=\frac{(197.327)^2}{2\cdot510999}\ \mathrm{eV\,nm^2}$, כלומר $0.0381\ \mathrm{eV\,nm^2}$. מ-$E_1=\pi^2\cdot\frac{0.0381\ \mathrm{eV\,nm^2}}{L^2}$:
+          $$\begin{aligned}L&=\pi\sqrt{\frac{0.0381}{0.02585}}\ \mathrm{nm}\\&=\pi\cdot1.214\ \mathrm{nm}=3.81\ \mathrm{nm}.\end{aligned}$$
+      - kind: computation
+        text: '$E_2-E_1=(4-1)E_1=3k_BT=0.0776\ \mathrm{eV}$.'
+      - kind: check
+        text: >-
+          לפי $E_1\propto\frac1{L^2}$: ב-$L=1\ \mathrm{nm}$ $E_1=0.376\ \mathrm{eV}$ (השיעור), ו-$\frac{0.376}{0.02585}=14.5\approx3.81^2$. בבור רחב
+          יותר הרמות צפופות מ-$k_BT$, ובבור צר יותר החלקיק נשאר במצב היסוד גם בחום החדר.
+      - kind: result
+        text: '$L=3.81\ \mathrm{nm}$; $E_2-E_1=0.0776\ \mathrm{eV}$.'
+
+  - id: W-5.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.2-3]
+    prompt: >-
+      (א) בלי לחשב אינטגרלים: היכן הצמתים של $\psi_3$, והיכן $|\psi_3|^2$ מקסימלית?
+
+      (ב) בלי לחשב אינטגרלים: הסבירו למה ההסתברות למצוא את החלקיק במצב $\psi_3$ בכל אחד משלושת השלישים של הבור היא
+      בדיוק $\frac13$.
+
+      (ג) האם אותו דבר נכון ל-$\psi_2$ ולשלושה שלישים? ומה עם $\psi_2$ ושני חצאים? כאן מותר לחשב: השתמשו בנוסחה
+      $P(0<x<a)=\frac aL-\frac{\sin(2n\pi a/L)}{2n\pi}$ למצב $\psi_n$ (דוגמה 2 בשיעור גוזרת אותה ל-$a=\frac L4$).
+    answer: >-
+      (א) צמתים ב-$\frac L3,\frac{2L}{3}$; מקסימום ב-$\frac L6,\frac L2,\frac{5L}{6}$. (ב) כל שליש הוא "בליטה" שלמה של
+      הסינוס, וכל הבליטות זהות בצורתן. (ג) לא: בשליש הראשון $0.402$; כן לשני חצאים, $\frac12$ בכל אחד.
+    solution:
+      - kind: idea
+        text: >-
+          הצמתים של $\psi_n$ מחלקים את הבור ל-$n$ קטעים שווים, ובכל קטע $|\psi_n|^2$ היא אותה "בליטה" של $\sin^2$, מוזזת.
+      - kind: step
+        text: >-
+          (א) לפי תוצאה 5.2.3 (א) הצמתים ב-$x_j=\frac{jL}{3}$, $j=1,2$. $\sin^2\frac{3\pi x}{L}=1$ כש-$\frac{3\pi x}{L}=\frac\pi2,\frac{3\pi}{2},\frac{5\pi}{2}$,
+          כלומר $x=\frac L6,\frac L2,\frac{5L}{6}$: באמצע כל בליטה.
+      - kind: step
+        text: >-
+          (ב) על הקטע $\left[\frac{jL}{3},\frac{(j+1)L}{3}\right]$, בהצבה $x=\frac{jL}{3}+y$: $\sin^2\left(j\pi+\frac{3\pi y}{L}\right)=\sin^2\frac{3\pi y}{L}$, כי
+          $\sin(j\pi+u)=\pm\sin u$. שלושת השלישים נושאים אותו אינטגרל, וסכומם $1$, ולכן כל אחד $\frac13$.
+      - kind: step
+        text: >-
+          (ג) ל-$\psi_2$ הצומת ב-$\frac L2$, ולכן הטיעון נותן $\frac12$ בכל חצי. שלישים אינם חותכים את $\psi_2$ בצמתים שלה, והטיעון
+          נכשל: לפי $P(0<x<a)=\frac aL-\frac{\sin(2n\pi a/L)}{2n\pi}$, בשליש הראשון
+          $\frac13-\frac{\sin(4\pi/3)}{4\pi}=\frac13+\frac{\sqrt3}{8\pi}=0.402$.
+      - kind: check
+        text: >-
+          ב-(ג) לפי הסימטריה $|\psi_2(L-x)|^2=|\psi_2(x)|^2$ גם השליש האחרון $0.402$, והאמצעי $1-2\cdot0.402=0.196$: מעט, כי
+          בו נמצא הצומת.
+      - kind: result
+        text: >-
+          (א) צמתים ב-$\frac L3$ וב-$\frac{2L}{3}$, מקסימום ב-$\frac L6,\frac L2,\frac{5L}{6}$; (ב) $\frac13$ בכל שליש; (ג) לא לשלישים
+          ($0.402$, $0.196$, $0.402$), כן לחצאים ($\frac12$).
+
+  - id: W-5.2-03
+    level: basic
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      ב-$t=0$ חלקיק בבור אינסופי במצב $\Psi(x,0)=\frac12\psi_1+\frac12\psi_2+\frac{i}{\sqrt2}\psi_3$.
+
+      (א) בדקו שהמצב מנורמל. אילו ערכים יכולה לתת מדידת אנרגיה, ובאילו הסתברויות?
+
+      (ב) חשבו את $\langle\hat H\rangle$ ואת $\Delta E$ ביחידות $E_1$.
+
+      (ג) כתבו את $\Psi(x,t)$. האם התשובות של (א) ו-(ב) משתנות בזמן?
+    answer: >-
+      (א) $E_1,E_2,E_3$ בהסתברויות $\frac14,\frac14,\frac12$. (ב) $\langle\hat H\rangle=\frac{23}{4}E_1$, $\Delta E=\frac{\sqrt{187}}{4}E_1=3.42E_1$.
+      (ג) כל מקדם מקבל את הפאזה $e^{-in^2E_1t/\hbar}$; ההסתברויות, $\langle\hat H\rangle$ ו-$\Delta E$ קבועים.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי טענה 5.2.5 ו-$P(E_n)=|c_n|^2$: $\sum|c_n|^2=1$, $\langle\hat H\rangle=\sum|c_n|^2E_n$ ו-$\langle\hat H^2\rangle=\sum|c_n|^2E_n^2$
+          (שיעור 3.2), עם $E_n=n^2E_1$.
+      - kind: computation
+        text: >-
+          (א) $\left|\frac12\right|^2+\left|\frac12\right|^2+\left|\frac{i}{\sqrt2}\right|^2=\frac14+\frac14+\frac12=1$. התוצאות האפשריות: $E_1$ ($\frac14$),
+          $E_2=4E_1$ ($\frac14$), $E_3=9E_1$ ($\frac12$).
+      - kind: computation
+        text: >-
+          (ב) $\langle\hat H\rangle=\left(\frac14+\frac44+\frac92\right)E_1=\frac{23}{4}E_1$. $\langle\hat H^2\rangle=\left(\frac14+\frac{16}{4}+\frac{81}{2}\right)E_1^2=\frac{179}{4}E_1^2$.
+          $\Delta E^2=\frac{179}{4}-\frac{529}{16}=\frac{187}{16}$ (ביחידות $E_1^2$), ו-$\Delta E=\frac{\sqrt{187}}{4}E_1=3.42E_1$.
+      - kind: computation
+        text: >-
+          (ג) לפי תוצאה 5.2.6 כל איבר מקבל $e^{-iE_nt/\hbar}=e^{-in^2E_1t/\hbar}$:
+          $$\begin{aligned}\Psi(x,t)&=\tfrac12\psi_1e^{-iE_1t/\hbar}+\tfrac12\psi_2e^{-4iE_1t/\hbar}\\&\quad+\tfrac{i}{\sqrt2}\psi_3e^{-9iE_1t/\hbar}.\end{aligned}$$ $|c_ne^{-iE_nt/\hbar}|=|c_n|$, ולכן ההסתברויות,
+          $\langle\hat H\rangle$ ו-$\Delta E$ קבועים.
+      - kind: check
+        text: >-
+          $E_1<\frac{23}{4}E_1<9E_1$: ערך התצפית נמצא בין התוצאה הקטנה לגדולה, כמו כל ממוצע. $\frac{23}{4}E_1$ אינו רמה ($n^2$), ולכן אף מדידה בודדת אינה
+          נותנת אותו. והמקדם $i$ אינו משנה הסתברות: $|i|^2=1$.
+      - kind: result
+        text: >-
+          $P=\frac14,\frac14,\frac12$; $\langle\hat H\rangle=\frac{23}{4}E_1$; $\Delta E=\frac{\sqrt{187}}{4}E_1\approx3.42E_1$; שום דבר מאלה אינו משתנה
+          בזמן.
+
+  - id: W-5.2-04
+    level: mid
+    objectives: [OBJ-5.2-1]
+    prompt: >-
+      (א) הראו שבתוך הבור המצב הסטציונרי $\Psi_n(x,t)=\psi_n(x)e^{-iE_nt/\hbar}$ הוא סכום של שני גלים מישוריים
+      $e^{i(kx-\omega t)}$ שנעים בכיוונים מנוגדים. מצאו את $k$, את $\omega$ ואת מהירות הפאזה של כל אחד.
+
+      (ב) גזרו את יחס הנפיצה $\omega(k)$ של הגלים האלה, והשוו למיתר שקצותיו קבועים ($\omega=vk$). הסבירו כך למה למיתר
+      התדירויות $f_n=nf_1$, ובבור $E_n=n^2E_1$, אף ששתי הבעיות בוחרות אותם $k_n=\frac{n\pi}{L}$.
+
+      (ג) האם מכאן נובע שבמצב $\psi_n$ מדידת תנע תיתן רק $\pm\hbar k_n$? נמקו.
+    answer: >-
+      (א) $\Psi_n=\frac{1}{i\sqrt{2L}}\left(e^{i(k_nx-\omega_nt)}-e^{i(-k_nx-\omega_nt)}\right)$ עם $k_n=\frac{n\pi}{L}$, $\omega_n=\frac{\hbar k_n^2}{2m}$, ומהירות
+      פאזה $\frac{\hbar k_n}{2m}$ ימינה ושמאלה. (ב) $\omega=\frac{\hbar k^2}{2m}$, ריבועי ב-$k$. (ג) לא: הגלים קטועים בקירות.
+    solution:
+      - kind: idea
+        text: >-
+          $\sin u=\frac{e^{iu}-e^{-iu}}{2i}$ מפרק את הסינוס לשני גלים מישוריים; הזמן נכנס דרך $\omega_n=\frac{E_n}{\hbar}$. ההבדל
+          בין המיתר לבור הוא בקשר בין $\omega$ ל-$k$, לא בתנאי השפה.
+      - kind: computation
+        text: >-
+          (א)
+          $$\begin{aligned}\Psi_n&=\sqrt{\frac2L}\cdot\frac{e^{ik_nx}-e^{-ik_nx}}{2i}\,e^{-i\omega_nt}\\&=\frac{e^{i(k_nx-\omega_nt)}-e^{i(-k_nx-\omega_nt)}}{i\sqrt{2L}},\end{aligned}$$
+          עם $k_n=\frac{n\pi}{L}$ ו-$\omega_n=\frac{E_n}{\hbar}=\frac{\hbar k_n^2}{2m}$. הגל הראשון נע ימינה, השני שמאלה, שניהם
+          במהירות הפאזה $\frac{\omega_n}{k_n}=\frac{\hbar k_n}{2m}=\frac{n\pi\hbar}{2mL}$.
+      - kind: step
+        text: >-
+          (ב) לכל גל מישורי בתוך הבור ($V=0$), $\hat H=\frac{\hat p^2}{2m}$ ו-$\hat p\,e^{ikx}=\hbar k\,e^{ikx}$ (שיעור 4.2), ולכן
+          $\hbar\omega=\frac{\hbar^2k^2}{2m}$, כלומר $\omega=\frac{\hbar k^2}{2m}$, יחס הנפיצה של חלקיק חופשי (שיעור 4.3).
+      - kind: step
+        text: >-
+          במיתר, אותם תנאי שפה נותנים אותם $k_n=\frac{n\pi}{L}$ (שני הקצוות קבועים), אבל $\omega_n=vk_n\propto n$, ולכן
+          $f_n=nf_1$. בבור $\omega_n\propto k_n^2\propto n^2$, ולכן $E_n=\hbar\omega_n=n^2E_1$. תנאי השפה בוחרים את $k$; יחס הנפיצה
+          קובע מה זה עושה לתדירות.
+      - kind: step
+        text: >-
+          (ג) לא. הפירוק ל-$e^{\pm ik_nx}$ נכון רק בתוך הבור; מחוץ לו $\psi_n=0$. הסינוס הקטוע אינו צירוף של שני מצבים עצמיים
+          של התנע, והתפלגות התנע שלו רציפה (בעיה W-5.2-09). מה שכן נכון: $\langle\hat p^2\rangle=(\hbar k_n)^2$.
+      - kind: check
+        text: >-
+          יחידות: $\frac{\hbar k}{m}$ היא מהירות. ומהירות הפאזה היא חצי המהירות הקלאסית $v=\frac{\hbar k_n}{m}$ של חלקיק בתנע
+          $\hbar k_n$, כמו בגל מישורי חופשי, שבו מהירות החבורה היא המהירות הקלאסית.
+      - kind: result
+        text: >-
+          (א) שני גלים מישוריים עם $k=\pm\frac{n\pi}{L}$, $\omega_n=\frac{\hbar k_n^2}{2m}$, מהירות פאזה $\frac{n\pi\hbar}{2mL}$; (ב) $\omega=\frac{\hbar k^2}{2m}$,
+          ולכן $E_n\propto n^2$ במקום $f_n\propto n$; (ג) לא, התנע אינו מוגדר.
+
+  - id: W-5.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.2-3]
+    prompt: >-
+      נכון או לא נכון? נמקו כל סעיף במספרים.
+
+      (א) המכפלה $\Delta x\,\Delta p$ במצב $\psi_n$ של הבור גדלה עם $n$.
+
+      (ב) מצב היסוד של הבור הוא מצב בעל אי-ודאות מינימלית: $\Delta x\,\Delta p=\frac\hbar2$.
+
+      (ג) כש-$n$ גדל, $\Delta x$ מתקרב לערך של התפלגות אחידה על הבור, $\frac{L}{\sqrt{12}}$.
+    answer: '(א) נכון: $0.568\hbar$, $1.67\hbar$, $2.63\hbar$ ל-$n=1,2,3$. (ב) לא נכון: $0.568\hbar>0.5\hbar$. (ג) נכון: ב-$n=10$ כבר $0.2878L$ מול $0.2887L$.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי תוצאה 5.2.4: $\Delta x=L\sqrt{\frac{1}{12}-\frac{1}{2n^2\pi^2}}$, $\Delta p=\frac{n\pi\hbar}{L}$, ו-$\Delta x\,\Delta p=\hbar\sqrt{\frac{n^2\pi^2}{12}-\frac12}$.
+      - kind: computation
+        text: >-
+          (א) הביטוי שבשורש עולה עם $n$: $n=1$: $0.568\hbar$; $n=2$: $1.67\hbar$; $n=3$: $2.63\hbar$. נכון. למצבים מעוררים יותר צמתים, ו-$\Delta p$
+          גדל כמו $n$ בעוד $\Delta x$ כמעט אינו משתנה.
+      - kind: computation
+        text: >-
+          (ב) $\pi\sqrt{\frac{1}{12}-\frac{1}{2\pi^2}}=0.568>0.5$. לא נכון: מצב היסוד מקיים את אי-השוויון של הייזנברג, אבל לא
+          בשוויון. (השוויון דורש צורה מיוחדת של פונקציית הגל; הסינוס הקטוע, עם הנגזרת הקופצת בקירות, אינו כזה.)
+      - kind: computation
+        text: >-
+          (ג) $\frac{1}{2n^2\pi^2}\to0$, ולכן $\Delta x\to\frac{L}{\sqrt{12}}=0.2887L$. ב-$n=1$: $0.181L$; ב-$n=10$: $0.2878L$. נכון.
+      - kind: check
+        text: >-
+          (ג) מתאים לגבול הקלאסי: חלקיק שנע הלוך ושוב במהירות קבועה נמצא בכל מקום בבור באותה הסתברות, וזו התפלגות אחידה.
+          המצב הקוונטי מתקרב לזה בממוצעים, אף שהצפיפות עצמה ממשיכה להתאפס בצמתים.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון, $0.568\hbar$; (ג) נכון, $\Delta x\to\frac{L}{\sqrt{12}}$.'
+
+  - id: W-5.2-06
+    level: mid
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      ב-$t=0$ חלקיק בבור אינסופי במצב $\Psi(x,0)=A\sin^2\frac{\pi x}{L}$, $A>0$.
+
+      (א) מצאו את $A$.
+
+      (ב) הסבירו בלי חישוב למה $c_n=0$ לכל $n$ זוגי.
+
+      (ג) חשבו את $c_n$ ל-$n$ אי-זוגי, ואת $P(E_1)$.
+
+      (ד) חשבו את $\langle\hat H\rangle$ ישירות.
+    answer: >-
+      (א) $A=\sqrt{\frac{8}{3L}}$. (ג) $c_n=-\frac{16\sqrt3}{3\pi n(n^2-4)}$, $P(E_1)=\frac{256}{27\pi^2}=0.961$. (ד) $\langle\hat H\rangle=\frac43E_1$.
+    solution:
+      - kind: idea
+        text: >-
+          $\sin^2$ כבר מתאפסת בקירות, אבל אינה סכום סופי של $\psi_n$. כותבים $\sin^2u=\frac{1-\cos2u}{2}$, ואז כל $c_n$ הוא שני
+          אינטגרלים של סינוס או מכפלת סינוס בקוסינוס.
+      - kind: computation
+        text: >-
+          (א) $\int_0^L\sin^4\frac{\pi x}{L}dx=\frac{3L}{8}$ (מ-$\sin^4u=\frac38-\frac12\cos2u+\frac18\cos4u$), ולכן $A^2\frac{3L}{8}=1$ ו-$A=\sqrt{\frac{8}{3L}}$.
+      - kind: step
+        text: >-
+          (ב) $\sin^2\frac{\pi(L-x)}{L}=\sin^2\frac{\pi x}{L}$: $\Psi$ סימטרית סביב המרכז. ל-$n$ זוגי $\psi_n$ אנטי-סימטרית (תוצאה 5.2.3 (ב)),
+          והאינטגרל של המכפלה מתאפס.
+      - kind: computation
+        text: >-
+          (ג) ל-$n$ אי-זוגי: $\int_0^L\sin\frac{n\pi x}{L}dx=\frac{2L}{n\pi}$, ולפי הזהות של $\sin a\cos b$ כסכום של שני סינוסים,
+          $$\begin{aligned}&\int_0^L\sin\frac{n\pi x}{L}\cos\frac{2\pi x}{L}dx\\&=\frac{L}{\pi}\left(\frac{1}{n+2}+\frac{1}{n-2}\right)=\frac{2nL}{\pi(n^2-4)}.\end{aligned}$$
+          לכן
+          $$\begin{aligned}&\int_0^L\sin\frac{n\pi x}{L}\sin^2\frac{\pi x}{L}dx\\&=\frac12\left(\frac{2L}{n\pi}-\frac{2nL}{\pi(n^2-4)}\right)=\frac{-4L}{\pi n(n^2-4)}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          $$\begin{aligned}c_n&=A\sqrt{\frac2L}\cdot\frac{-4L}{\pi n(n^2-4)}\\&=\frac{4}{\sqrt3\,L}\cdot\frac{-4L}{\pi n(n^2-4)}\\&=-\frac{16\sqrt3}{3\pi n(n^2-4)}.\end{aligned}$$ ב-$n=1$:
+          $c_1=\frac{16\sqrt3}{9\pi}$, ו-$P(E_1)=\frac{256\cdot3}{81\pi^2}=\frac{256}{27\pi^2}=0.961$.
+      - kind: computation
+        text: >-
+          (ד) $\Psi'=A\frac{2\pi}{L}\sin\frac{\pi x}{L}\cos\frac{\pi x}{L}=A\frac{\pi}{L}\sin\frac{2\pi x}{L}$, ו-$\int_0^L|\Psi'|^2dx=A^2\frac{\pi^2}{L^2}\cdot\frac L2=\frac{4\pi^2}{3L^2}$.
+          לכן $\langle\hat H\rangle=\frac{\hbar^2}{2m}\cdot\frac{4\pi^2}{3L^2}=\frac43\cdot\frac{\pi^2\hbar^2}{2mL^2}=\frac43E_1$.
+      - kind: check
+        text: >-
+          $P(E_3)=|c_3|^2=\frac{256\cdot3}{9\pi^2\cdot225}=0.038$, ו-$P(E_1)+P(E_3)=0.999$. ו-$\langle\hat H\rangle=\frac43E_1$ מעט מעל $E_1$, כמו שצריך
+          למצב ש-$96\%$ ממנו במצב היסוד; והסכום $\sum|c_n|^2n^2$ על כל ה-$n$ האי-זוגיים שווה בדיוק ל-$\frac43$, כמו ש-$\langle\hat H\rangle=\sum|c_n|^2E_n$ דורש.
+      - kind: result
+        text: '(א) $A=\sqrt{\frac{8}{3L}}$; (ב) סימטריה; (ג) $c_n=-\frac{16\sqrt3}{3\pi n(n^2-4)}$ ל-$n$ אי-זוגי, $P(E_1)=\frac{256}{27\pi^2}\approx0.961$; (ד) $\frac43E_1$.'
+
+  - id: W-5.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      ב-$t=0$ חלקיק בבור אינסופי במצב $\Psi(x,0)=\frac{1}{\sqrt2}(\psi_1+\psi_3)$.
+
+      (א) הראו ש-$\langle\hat x\rangle=\frac L2$ בכל זמן.
+
+      (ב) נכון או לא נכון: לכן צפיפות ההסתברות אינה זזה. נמקו, ותארו מה קורה לצפיפות במרכז הבור.
+
+      (ג) מהו זמן המחזור של הצפיפות, ביחידות של זמן החזרה $T$?
+    answer: >-
+      (א) $\int x\psi_1\psi_3\,dx=0$. (ב) לא נכון: הצפיפות במרכז, $\frac2L\left(1-\cos\frac{8E_1t}{\hbar}\right)$, מתנודדת בין $0$ ל-$\frac4L$, והצפיפות "נושמת"
+      באופן סימטרי. (ג) $\frac T8$.
+    solution:
+      - kind: idea
+        text: >-
+          ⟨x⟩ זז רק דרך איבר ההצלבה $\int x\psi_1\psi_3$, ושתי הפונקציות סימטריות סביב המרכז. אבל צפיפות סימטרית יכולה לזוז
+          בלי להזיז את המרכז שלה.
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 5.2.6 ו-$\psi_n$ ממשיות:
+          $$\begin{aligned}\langle\hat x\rangle(t)&=\tfrac12\cdot\tfrac L2+\tfrac12\cdot\tfrac L2\\&\quad+\cos\frac{(E_3-E_1)t}{\hbar}\int_0^Lx\psi_1\psi_3\,dx.\end{aligned}$$
+          נכתוב $x=\left(x-\frac L2\right)+\frac L2$: $\int\left(x-\frac L2\right)\psi_1\psi_3\,dx=0$, כי $\psi_1\psi_3$ סימטרית סביב $\frac L2$ (תוצאה 5.2.3 (ב))
+          ו-$x-\frac L2$ אנטי-סימטרית; ו-$\int\psi_1\psi_3=0$ לפי טענה 5.2.2. לכן איבר ההצלבה אפס ו-$\langle\hat x\rangle=\frac L2$.
+      - kind: step
+        text: >-
+          (ב) לא נכון. $|\Psi|^2=\frac12\psi_1^2+\frac12\psi_3^2+\psi_1\psi_3\cos\frac{8E_1t}{\hbar}$. במרכז $\psi_1\left(\frac L2\right)=\sqrt{\frac2L}$
+          ו-$\psi_3\left(\frac L2\right)=-\sqrt{\frac2L}$, ולכן $|\Psi\left(\frac L2,t\right)|^2=\frac2L\left(1-\cos\frac{8E_1t}{\hbar}\right)$: אפס ב-$t=0$, ו-$\frac4L$ אחרי חצי
+          מחזור. הצפיפות עוברת מהצדדים למרכז ובחזרה, תמיד סימטרית, ולכן הממוצע שלה לא זז.
+      - kind: computation
+        text: '(ג) $\frac{2\pi\hbar}{E_3-E_1}=\frac{2\pi\hbar}{8E_1}=\frac18\cdot\frac{2\pi\hbar}{E_1}=\frac T8$.'
+      - kind: check
+        text: >-
+          $\int|\Psi|^2=\frac12+\frac12+0=1$ בכל זמן. וערך תצפית אחד אינו מתאר התפלגות: גם $\langle\hat x^2\rangle$ כאן משתנה בזמן, כי
+          $\int x^2\psi_1\psi_3\ne0$.
+      - kind: result
+        text: '(א) $\langle\hat x\rangle=\frac L2$; (ב) לא נכון, הצפיפות "נושמת" סימטרית; (ג) $\frac T8$.'
+
+  - id: W-5.2-08
+    level: exam
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      ב-$t=0$ חלקיק במסה $m$ בבור אינסופי ברוחב $L$ במצב $\Psi(x,0)=\frac{1}{\sqrt2}(\psi_1+i\psi_2)$.
+
+      (א) גזרו את $X_{12}=\int_0^Lx\,\psi_1\psi_2\,dx$.
+
+      (ב) מצאו את $\langle\hat x\rangle(t)$.
+
+      (ג) חשבו את $\langle\hat p\rangle(t)$ ישירות, והראו ש-$m\frac{d\langle\hat x\rangle}{dt}=\langle\hat p\rangle$ (משפט אהרנפסט, שיעור 4.4).
+    answer: >-
+      (א) $X_{12}=-\frac{16L}{9\pi^2}$. (ב) $\langle\hat x\rangle=\frac L2-\frac{16L}{9\pi^2}\sin\omega t$, $\omega=\frac{3\pi^2\hbar}{2mL^2}$. (ג)
+      $\langle\hat p\rangle=-\frac{8\hbar}{3L}\cos\omega t$.
+    solution:
+      - kind: idea
+        text: >-
+          בצירוף של שתי רמות, $\langle\hat x\rangle$ ו-$\langle\hat p\rangle$ הם סכום של ערכי התצפית בכל אחד משני המצבים
+          (משוקללים ב-$|c_n|^2$) ועוד איבר הצלבה שמסתובב בתדירות $\omega=\frac{E_2-E_1}{\hbar}$. המקדם $i$ של $\psi_2$ מזיז את הפאזה של
+          התנודה ברבע מחזור. נסמן $X_{mn}=\int_0^Lx\,\psi_m\psi_n\,dx$ ו-$P_{mn}=-i\hbar\int_0^L\psi_m\psi_n'\,dx$.
+      - kind: computation
+        text: >-
+          (א) $\sin\frac{\pi x}{L}\sin\frac{2\pi x}{L}=\frac12\left(\cos\frac{\pi x}{L}-\cos\frac{3\pi x}{L}\right)$, ולכן $X_{12}=\frac1L\int_0^Lx\left(\cos\frac{\pi x}{L}-\cos\frac{3\pi x}{L}\right)dx$.
+          באינטגרציה בחלקים, $\int_0^Lx\cos ax\,dx=\frac{L\sin aL}{a}+\frac{\cos aL-1}{a^2}$; עם $aL=\pi$ האינטגרל $\int_0^Lx\cos\frac{\pi x}{L}dx=-\frac{2L^2}{\pi^2}$, ועם $aL=3\pi$ הוא $\int_0^Lx\cos\frac{3\pi x}{L}dx=-\frac{2L^2}{9\pi^2}$.
+          לכן $X_{12}=\frac1L\left(-\frac{2L^2}{\pi^2}+\frac{2L^2}{9\pi^2}\right)=-\frac{16L}{9\pi^2}$.
+      - kind: computation
+        text: >-
+          (ב) $\Psi(x,t)=\frac{1}{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+i\psi_2e^{-iE_2t/\hbar}\right)$, ו-$\langle\hat x\rangle=\frac L2+2\,\mathrm{Re}\left(c_1^*c_2e^{-i\omega t}\right)X_{12}$
+          עם $c_1^*c_2=\frac i2$. $2\,\mathrm{Re}\left(\frac i2(\cos\omega t-i\sin\omega t)\right)=\sin\omega t$, ולכן
+          $\langle\hat x\rangle=\frac L2-\frac{16L}{9\pi^2}\sin\omega t$, עם $\omega=\frac{3E_1}{\hbar}=\frac{3\pi^2\hbar}{2mL^2}$.
+      - kind: computation
+        text: >-
+          (ג) $\langle\hat p\rangle=|c_1|^2P_{11}+|c_2|^2P_{22}+c_1^*c_2e^{-i\omega t}P_{12}+c_2^*c_1e^{i\omega t}P_{21}$. לפי תוצאה 5.2.4,
+          $P_{11}=P_{22}=0$ (ערך התצפית של התנע במצב עצמי). $\hat p$ הרמיטי, ולכן $P_{21}=P_{12}^*$, ושני האיברים האחרונים הם מספר
+          וצמודו: יחד $2\,\mathrm{Re}\left(c_1^*c_2e^{-i\omega t}P_{12}\right)$. נשאר לחשב את $P_{12}=-i\hbar\int_0^L\psi_1\psi_2'\,dx$:
+          $$\begin{aligned}\int_0^L\psi_1\psi_2'\,dx&=\frac{4\pi}{L^2}\int_0^L\sin\frac{\pi x}{L}\cos\frac{2\pi x}{L}dx\\&=\frac{4\pi}{L^2}\cdot\left(-\frac{2L}{3\pi}\right)=-\frac{8}{3L},\end{aligned}$$
+          ולכן $P_{12}=\frac{8i\hbar}{3L}$, ו-
+          $$\begin{aligned}\langle\hat p\rangle&=2\,\mathrm{Re}\left(c_1^*c_2e^{-i\omega t}P_{12}\right)\\&=2\,\mathrm{Re}\left(-\frac{4\hbar}{3L}e^{-i\omega t}\right)=-\frac{8\hbar}{3L}\cos\omega t.\end{aligned}$$
+      - kind: check
+        text: >-
+          $$\begin{aligned}m\frac{d\langle\hat x\rangle}{dt}&=-m\cdot\frac{16L}{9\pi^2}\cdot\frac{3\pi^2\hbar}{2mL^2}\cos\omega t\\&=-\frac{8\hbar}{3L}\cos\omega t=\langle\hat p\rangle,\end{aligned}$$ כמו שמשפט
+          אהרנפסט דורש. וב-$t=0$, $\langle\hat x\rangle=\frac L2$ אבל $\langle\hat p\rangle<0$: הצפיפות מתחילה לנוע שמאלה.
+          המשרעת $\frac{16L}{9\pi^2}=0.18L$ קטנה מ-$\frac L2$, כמו שצריך.
+      - kind: result
+        text: >-
+          (א) $X_{12}=-\frac{16L}{9\pi^2}$; (ב) $\langle\hat x\rangle(t)=\frac L2-\frac{16L}{9\pi^2}\sin\frac{3\pi^2\hbar t}{2mL^2}$; (ג)
+          $\langle\hat p\rangle(t)=-\frac{8\hbar}{3L}\cos\frac{3\pi^2\hbar t}{2mL^2}$, ומקיים $m\frac{d}{dt}\langle\hat x\rangle=\langle\hat p\rangle$.
+
+  - id: W-5.2-09
+    level: exam
+    objectives: [OBJ-5.2-3]
+    prompt: >-
+      התפלגות התנע במצב $\psi_n$ של הבור. השתמשו במוסכמה של שיעור 4.2:
+      $\phi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int\psi(x)e^{-ipx/\hbar}dx$.
+
+      (א) הראו ש-$|\phi_n(p)|^2=\frac{2\pi n^2L}{\hbar}\cdot\frac{1-(-1)^n\cos(pL/\hbar)}{\left((pL/\hbar)^2-n^2\pi^2\right)^2}$.
+
+      (ב) הראו שההתפלגות סופית ב-$p=\pm\frac{n\pi\hbar}{L}$, וחשבו את ערכה שם.
+
+      (ג) במצב היסוד: השוו את $|\phi_1(0)|^2$ ל-$|\phi_1\left(\frac{\pi\hbar}{L}\right)|^2$. מהו התנע הסביר ביותר?
+
+      (ד) ההתפלגות דועכת כמו $p^{-4}$. הסבירו מאיפה בא הזנב, ולמה $\langle\hat p^2\rangle$ בכל זאת סופי ושווה ל-$\left(\frac{n\pi\hbar}{L}\right)^2$.
+    answer: >-
+      (ב) $|\phi_n|^2=\frac{L}{4\pi\hbar}$ ב-$p=\pm\frac{n\pi\hbar}{L}$, לכל $n$. (ג) $|\phi_1(0)|^2=\frac{4L}{\pi^3\hbar}=0.129\frac L\hbar$ מול
+      $0.0796\frac L\hbar$: התנע הסביר ביותר הוא $0$. (ד) מהקפיצה של $\psi_n'$ בקירות; $p^2|\phi_n|^2\sim p^{-2}$ אינטגרבילית.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $\sin kx=\frac{e^{ikx}-e^{-ikx}}{2i}$ ומבצעים אינטגרציה של אקספוננטים על $[0,L]$ בלבד: החיתוך בקירות הוא שהופך שתי
+          דלתאות (של סינוס על כל הקו) לפונקציה רציפה.
+      - kind: computation
+        text: >-
+          (א) נסמן $k=\frac{n\pi}{L}$, $q=\frac p\hbar$, ונשתמש ב-$e^{ikL}=(-1)^n$. לכל $s\ne q$,
+          $\int_0^Le^{i(s-q)x}dx=\frac{e^{i(s-q)L}-1}{i(s-q)}$. עם $s=\pm k$ ובחיבור:
+          $\int_0^Le^{-iqx}\sin kx\,dx=\frac{k\left(1-(-1)^ne^{-iqL}\right)}{k^2-q^2}$.
+      - kind: computation
+        text: >-
+          $|1-(-1)^ne^{-iqL}|^2=2-2(-1)^n\cos qL$. לכן $|\phi_n|^2=\frac{1}{2\pi\hbar}\cdot\frac2L\cdot\frac{2k^2\left(1-(-1)^n\cos qL\right)}{(k^2-q^2)^2}$, ואחרי
+          כפל מונה ומכנה ב-$L^4$ ($kL=n\pi$, $qL=\frac{pL}{\hbar}$) מקבלים את הנוסחה של (א).
+      - kind: computation
+        text: >-
+          (ב) נסמן $u=\frac{pL}{\hbar}=n\pi+s$, עם $s$ מספר קטן ששואף ל-$0$. אז $\cos u=(-1)^n\cos s$, והמונה $1-\cos s\approx\frac{s^2}{2}$
+          (טיילור); המכנה $\left(s(2n\pi+s)\right)^2\approx4n^2\pi^2s^2$. היחס שואף ל-$\frac{1}{8n^2\pi^2}$, ולכן
+          $|\phi_n|^2\to\frac{2\pi n^2L}{\hbar}\cdot\frac{1}{8n^2\pi^2}=\frac{L}{4\pi\hbar}$: סופי, ולא תלוי ב-$n$.
+      - kind: computation
+        text: >-
+          (ג) ב-$n=1$, $p=0$: $\frac{2\pi L}{\hbar}\cdot\frac{2}{\pi^4}=\frac{4L}{\pi^3\hbar}=0.129\frac L\hbar$, יותר מ-$\frac{L}{4\pi\hbar}=0.0796\frac L\hbar$.
+          חישוב מספרי של ההתפלגות כולה מראה שהמקסימום שלה ב-$p=0$: במצב היסוד התנע הסביר ביותר הוא אפס, אף ש-$\Delta p=\frac{\pi\hbar}{L}$.
+      - kind: step
+        text: >-
+          (ד) $\psi_n$ רציפה, אבל $\psi_n'$ קופצת בקירות (מ-$0$ ל-$\sqrt{\frac2L}\frac{n\pi}{L}$). פונקציה עם קפיצה בנגזרת נותנת התמרה
+          שדועכת כמו $p^{-2}$, ולכן $|\phi_n|^2\sim p^{-4}$. אז $p^2|\phi_n|^2\sim p^{-2}$, אינטגרבילית בזנבות, ו-$\langle\hat p^2\rangle$ סופי.
+          ערכו, לפי תוצאה 5.2.4, $\hbar^2\int|\psi_n'|^2=\left(\frac{n\pi\hbar}{L}\right)^2$.
+      - kind: check
+        text: >-
+          בדיקה מספרית ל-$n=1,2,3$: הנוסחה של (א) שווה להתמרה הישירה, האינטגרל שלה על $|u|<200$ הוא $1.0000$, ו-$\int u^2|\phi|^2$
+          על $|u|<2000$ הוא $9.863$ מול $\pi^2=9.870$ ב-$n=1$ (הזנב $p^{-2}$ מתכנס לאט). ל-$n=2$ המקסימום ב-$u=5.26$, כלומר ב-$0.84$
+          מ-$2\pi=6.28$: קרוב לערך הזה, אבל לא עליו.
+      - kind: result
+        text: >-
+          (א) כנדרש; (ב) $\frac{L}{4\pi\hbar}$ ב-$p=\pm\frac{n\pi\hbar}{L}$; (ג) במצב היסוד ההתפלגות מקסימלית ב-$p=0$; (ד) הזנב
+          $p^{-4}$ בא מהקפיצה של $\psi_n'$ בקירות, ו-$\langle\hat p^2\rangle=\left(\frac{n\pi\hbar}{L}\right)^2$ סופי.
+
+  - id: W-5.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      זמן החזרה מול הגבול הקלאסי.
+
+      (א) לחלקיק קלאסי באנרגיה $E_n$ בבור ברוחב $L$, הראו שזמן ההלוך-ושוב הוא $T_{\mathrm{cl}}=\frac{2mL^2}{n\pi\hbar}$, ושזמן החזרה
+      $T=\frac{4mL^2}{\pi\hbar}$ מקיים $T=2n\,T_{\mathrm{cl}}$.
+
+      (ב) חבילה בנויה מרמות סביב $n_0\gg1$, ברוחב $\Delta n\ll n_0$. הראו שהתדירות של איבר ההתאבכות בין רמות סמוכות,
+      $\frac{E_{n+1}-E_n}{\hbar}$, שווה בקירוב ל-$\frac{2\pi}{T_{\mathrm{cl}}}$, ולכן בהתחלה החבילה נעה הלוך ושוב כמו חלקיק קלאסי. הסבירו
+      למה היא מתפרקת אחר כך.
+
+      (ג) מה קורה ל-$T$ כש-$\hbar\to0$ עם $m$, $L$ קבועים? חשבו את $T$ לכדור של $1\ \mathrm{g}$ בקופסה של $1\ \mathrm{cm}$.
+    answer: >-
+      (א) $v=\frac{n\pi\hbar}{mL}$, $T_{\mathrm{cl}}=\frac{2L}{v}$. (ב) $\frac{(2n+1)E_1}{\hbar}$ מול $\frac{2nE_1}{\hbar}$; הפרשי התדירויות $\frac{2E_1}{\hbar}$ מוציאים
+      את האיברים מתיאום. (ג) $T\to\infty$; $1.2\times10^{27}\ \mathrm{s}$.
+    solution:
+      - kind: idea
+        text: >-
+          החבילה היא סכום של איברי התאבכות בתדירויות $\frac{E_m-E_n}{\hbar}$. כשהרמות כמעט במרווחים שווים (סביב $n_0$), כל האיברים
+          מתנודדים כמעט יחד, בתדירות הקלאסית; האי-שוויון הקטן במרווחים מצטבר עם הזמן.
+      - kind: computation
+        text: >-
+          (א) $E_n=\frac{p^2}{2m}$ עם $p=\frac{n\pi\hbar}{L}$, ולכן $v=\frac pm=\frac{n\pi\hbar}{mL}$ ו-$T_{\mathrm{cl}}=\frac{2L}{v}=\frac{2mL^2}{n\pi\hbar}$.
+          היחס $\frac{T}{T_{\mathrm{cl}}}=\frac{4mL^2}{\pi\hbar}\cdot\frac{n\pi\hbar}{2mL^2}=2n$.
+      - kind: computation
+        text: >-
+          (ב) $\frac{E_{n+1}-E_n}{\hbar}=\frac{(2n+1)E_1}{\hbar}$, ו-$\frac{2\pi}{T_{\mathrm{cl}}}=\frac{n\pi^2\hbar}{mL^2}=\frac{2nE_1}{\hbar}$. היחס $\frac{2n+1}{2n}\to1$ כש-$n\gg1$.
+      - kind: step
+        text: >-
+          המרווחים אינם שווים בדיוק: $(E_{n+2}-E_{n+1})-(E_{n+1}-E_n)=2E_1$. לאורך החבילה התדירויות של זוגות סמוכים שונות זו מזו
+          עד כ-$\frac{2E_1\Delta n}{\hbar}$, ואחרי זמן בסדר גודל $\frac{\pi\hbar}{E_1\Delta n}=\frac{T}{2\Delta n}$ הפאזות שלהן כבר שונות
+          בסדר גודל של $\pi$: החבילה מתפרקת. ב-$t=T$ כל הפאזות שוב שוות ל-$1$, והיא מתקבצת מחדש (תוצאה 5.2.7).
+      - kind: computation
+        text: >-
+          (ג) $T=\frac{4mL^2}{\pi\hbar}\to\infty$ כש-$\hbar\to0$. לכדור: $T=\frac{4\cdot10^{-3}\cdot(10^{-2})^2}{\pi\cdot1.055\times10^{-34}}\ \mathrm{s}=1.2\times10^{27}\ \mathrm{s}$,
+          בערך $4\times10^{19}$ שנים.
+      - kind: check
+        text: >-
+          יחידות: $\frac{\mathrm{kg\cdot m^2}}{\mathrm{J\cdot s}}=\mathrm{s}$. ההתאמה לגבול הקלאסי (שיעור 4.4) עקבית: הזמן הקלאסי
+          $T_{\mathrm{cl}}$ אינו תלוי ב-$\hbar$ כשהאנרגיה קבועה ($n\hbar$ קבוע), בעוד זמן החזרה מתבדר; בגבול הקלאסי רואים רק את
+          התנועה הקלאסית ואת ההתפרקות, ולעולם לא את החזרה.
+      - kind: result
+        text: >-
+          (א) $T_{\mathrm{cl}}=\frac{2mL^2}{n\pi\hbar}$, $T=2nT_{\mathrm{cl}}$; (ב) $\frac{E_{n+1}-E_n}{\hbar}\approx\frac{2\pi}{T_{\mathrm{cl}}}$, וההבדלים $\frac{2E_1}{\hbar}$ מפרקים
+          את החבילה אחרי זמן בסדר גודל $\frac{T}{2\Delta n}$; (ג) $T\to\infty$, ולכדור $1.2\times10^{27}\ \mathrm{s}$.
+
+challenge:
+  - id: W-5.2-c1
+    stars: 1
+    objectives: [OBJ-5.2-2]
+    prompt: >-
+      ב-$t=0$ חלקיק בבור אינסופי ברוחב $L$ במצב $\Psi_A(x,0)=\sqrt{\frac16}\,\psi_1+\sqrt{\frac13}\,\psi_2+\sqrt{\frac12}\,\psi_3$.
+
+      (א) כתבו את $\Psi_A(x,t)$.
+
+      (ב) חשבו את $\langle\hat H\rangle$ ביחידות $E_1$. האם הוא משתנה בזמן?
+
+      (ג) מה ההסתברות שמדידה בודדת של האנרגיה תיתן בדיוק $\langle\hat H\rangle$, ב-$t=0$ או בכל זמן אחר?
+
+      (ד) אילו אנרגיות יכולות לצאת, ובאילו הסתברויות? איך הן משתנות בזמן?
+
+      (ה) בזמן $t_1$ מדדו את האנרגיה ויצא $E_3$. כתבו את המצב לכל $t>t_1$. אילו תוצאות ייתן מדידה נוספת בזמן $t_2>t_1$?
+
+      (ו) בנו מצב מנורמל $\Psi_B(x,0)$, שאינו כפולה של $\Psi_A(x,0)$, עם אותו $\langle\hat H\rangle$ ואותן תוצאות אפשריות באותן
+      הסתברויות.
+
+      (ז) בנו מצב מנורמל $\Psi_C(x,0)$ עם אותו $\langle\hat H\rangle$, אבל עם קבוצה אחרת של תוצאות אפשריות.
+    answer: >-
+      (ב) $6E_1$, קבוע. (ג) $0$. (ד) $E_1,E_2,E_3$ ב-$\frac16,\frac13,\frac12$, קבועות. (ה) $\psi_3e^{-iE_3(t-t_1)/\hbar}$, ואז $E_3$ בוודאות.
+      (ו) למשל $\sqrt{\frac16}\psi_1-\sqrt{\frac13}\psi_2+i\sqrt{\frac12}\psi_3$. (ז) למשל $\sqrt{\frac23}\psi_1+\sqrt{\frac13}\psi_4$.
+    solution:
+      - kind: idea
+        text: >-
+          כל מה שנשאל נקבע מהמקדמים ומהרמות בלבד: ההתפתחות בזמן מוסיפה פאזות (תוצאה 5.2.6), ההסתברויות הן $|c_n|^2$, ומדידה
+          מטילה את המצב על המרחב העצמי של התוצאה (שיעור 3.1). לא צריך את הצורה של $\psi_n$.
+      - kind: computation
+        text: >-
+          (א)
+          $$\begin{aligned}\Psi_A(x,t)&=\sqrt{\tfrac16}\,\psi_1e^{-iE_1t/\hbar}+\sqrt{\tfrac13}\,\psi_2e^{-4iE_1t/\hbar}\\&\quad+\sqrt{\tfrac12}\,\psi_3e^{-9iE_1t/\hbar}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) $$\begin{aligned}\langle\hat H\rangle&=\left(\tfrac16\cdot1+\tfrac13\cdot4+\tfrac12\cdot9\right)E_1\\&=\tfrac{1+8+27}{6}E_1=6E_1,\end{aligned}$$ קבוע לפי תוצאה 5.2.6.
+      - kind: step
+        text: >-
+          (ג) תוצאה של מדידה היא רמה, $n^2E_1$, ו-$6$ אינו ריבוע של שלם. ההסתברות $0$, בכל זמן. (ד) $P(E_1)=\frac16$, $P(E_2)=\frac13$,
+          $P(E_3)=\frac12$, קבועות כי $|c_ne^{-iE_nt/\hbar}|^2=|c_n|^2$.
+      - kind: step
+        text: >-
+          (ה) אחרי המדידה המצב הוא $\psi_3$ (קריסת המצב, שיעור 3.1), ולכל $t>t_1$: $\Psi(x,t)=\psi_3(x)e^{-iE_3(t-t_1)/\hbar}$, מצב סטציונרי.
+          מדידה ב-$t_2$ תיתן $E_3$ בהסתברות $1$.
+      - kind: step
+        text: >-
+          (ו) משנים רק פאזות: $\Psi_B=\sqrt{\frac16}\psi_1-\sqrt{\frac13}\psi_2+i\sqrt{\frac12}\psi_3$. אותם $|c_n|^2$, ולכן אותן הסתברויות ואותו
+          $\langle\hat H\rangle$. הוא אינו כפולה של $\Psi_A$: היחס בין המקדמים של $\psi_1$ הוא $1$, ובין אלה של $\psi_2$ הוא מינוס $1$.
+      - kind: step
+        text: >-
+          (ז) צריך $\sum p_nn^2=6$ עם $\sum p_n=1$. עם $\psi_1$ ו-$\psi_4$: $p_1+16p_4=6$ ו-$p_1+p_4=1$ נותנים $p_4=\frac13$, $p_1=\frac23$.
+          $\Psi_C=\sqrt{\frac23}\psi_1+\sqrt{\frac13}\psi_4$: $\langle\hat H\rangle=\left(\frac23+\frac{16}{3}\right)E_1=6E_1$, והתוצאות $E_1$ ו-$E_4$.
+      - kind: check
+        text: >-
+          $\frac16+\frac13+\frac12=1$ ו-$\frac23+\frac13=1$. ב-(ג), זה ההבדל בין ערך תצפית לתוצאה: $6E_1$ הוא ממוצע של הרבה מדידות
+          על עותקים זהים, ושום מדידה בודדת אינה נותנת אותו.
+      - kind: result
+        text: >-
+          $\langle\hat H\rangle=6E_1$, קבוע; $P(6E_1)=0$; $P(E_1,E_2,E_3)=\frac16,\frac13,\frac12$; אחרי מדידת $E_3$ המצב $\psi_3$ ומדידה נוספת נותנת
+          $E_3$; $\Psi_B$ נבדל בפאזות; $\Psi_C=\sqrt{\frac23}\psi_1+\sqrt{\frac13}\psi_4$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2013, Prof. Allan Adams), Problem Set 4'
+      year: 2013
+      problem: 'Problem 3 (Superposition in the Infinite Well)'
+      url: 'https://www.ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/ab43dd9b0c681fe09bac8c3bd285bcbe_MIT8_04S13_ps4.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-5.2-c2
+    stars: 2
+    objectives: [OBJ-5.2-1, OBJ-5.2-2]
+    prompt: >-
+      בבעיה הזו הבור **סימטרי**: $V=0$ עבור $|x|\le\frac L2$ ו-$V=\infty$ עבור $|x|>\frac L2$.
+
+      (א) הראו ש-$\psi_n=\sqrt{\frac2L}\cos\frac{n\pi x}{L}$ ל-$n=1,3,5,\dots$ ו-$\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}{L}$ ל-$n=2,4,6,\dots$ הם המצבים
+      העצמיים המנורמלים, ומצאו את האנרגיות.
+
+      (ב) החלקיק במצב המנורמל $\Phi(x)=\sqrt{\frac{30}{L^5}}\left(\frac{L^2}{4}-x^2\right)$. הסבירו בקצרה למה $\langle\hat x\rangle=0$ ו-$\langle\hat p\rangle=0$.
+
+      (ג) חשבו את $\langle\hat H\rangle$ במצב $\Phi$, והסבירו למה התוצאה מתיישבת עם (א).
+
+      (ד) חשבו את ההסתברות שמדידת אנרגיה תיתן $E_1$. נתון
+      $\int x^2\cos ax\,dx=\frac{2x\cos ax}{a^2}+\frac{(a^2x^2-2)\sin ax}{a^3}$.
+
+      (ה) הסבירו איך התשובות של (ג) ושל (ד) מתיישבות זו עם זו: מה (ג) לבדה מאפשרת לצפות על (ד)?
+    answer: >-
+      (א) $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$. (ג) $\langle\hat H\rangle=\frac{5\hbar^2}{mL^2}=\frac{10}{\pi^2}E_1=1.013E_1$. (ד) $P(E_1)=\frac{960}{\pi^6}=0.9986$. (ה)
+      $\langle\hat H\rangle-E_1\ge8E_1(1-P_1)$, ולכן $P_1\ge0.998$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) הוא תוצאה 5.2.1 אחרי הזזה של הראשית למרכז, והזוגיות של שיעור 5.1. $\Phi$ זוגית, ממשית ומתאפסת בקירות: זה נותן את (ב)
+          ומחסל את המקדמים של המצבים האי-זוגיים. (ה) היא הערכה: כל הסתברות שאינה ב-$E_1$ עולה לפחות $9E_1$.
+      - kind: step
+        text: >-
+          (א) בהצבה $x=y-\frac L2$, הבור על $[0,L]$ במשתנה $y$, ולפי תוצאה 5.2.1 $\sin\frac{n\pi y}{L}=\sin\left(\frac{n\pi x}{L}+\frac{n\pi}{2}\right)$. ל-$n$ אי-זוגי
+          זה $\pm\cos\frac{n\pi x}{L}$, ול-$n$ זוגי $\pm\sin\frac{n\pi x}{L}$: אותן פונקציות עד כדי סימן, עם אותו נרמול $\sqrt{\frac2L}$ ואותן
+          אנרגיות $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$. ישירות: $\cos\frac{n\pi}{2}=0$ ל-$n$ אי-זוגי ו-$\sin\frac{n\pi}{2}=0$ ל-$n$ זוגי, כך שתנאי
+          השפה ב-$\pm\frac L2$ מתקיימים.
+      - kind: step
+        text: >-
+          (ב) $|\Phi|^2$ זוגית ו-$x$ אי-זוגית, ולכן $\int x|\Phi|^2dx=0$. $\Phi$ ממשית ומתאפסת ב-$\pm\frac L2$, ולכן
+          $\langle\hat p\rangle=-i\hbar\Big[\frac{\Phi^2}{2}\Big]_{-L/2}^{L/2}=0$, כמו בשלב 4 בגזירת תוצאה 5.2.4.
+      - kind: computation
+        text: >-
+          (ג) $\Phi'=-2x\sqrt{\frac{30}{L^5}}$, ו-
+          $$\begin{aligned}\langle\hat H\rangle&=\frac{\hbar^2}{2m}\int|\Phi'|^2dx\\&=\frac{\hbar^2}{2m}\cdot\frac{120}{L^5}\cdot\frac{L^3}{12}=\frac{5\hbar^2}{mL^2}.\end{aligned}$$
+          ביחידות $E_1$: $\frac{5\hbar^2}{mL^2}\cdot\frac{2mL^2}{\pi^2\hbar^2}=\frac{10}{\pi^2}=1.013$. זה מעל $E_1$, כמו שכל מצב חייב, כי
+          $\langle\hat H\rangle=\sum P_nE_n\ge E_1$; והוא קרוב מאוד ל-$E_1$, כי פרבולה שמתאפסת בקירות דומה מאוד ל-$\cos\frac{\pi x}{L}$.
+      - kind: computation
+        text: >-
+          (ד) $c_1=\sqrt{\frac2L}\sqrt{\frac{30}{L^5}}\int_{-L/2}^{L/2}\left(\frac{L^2}{4}-x^2\right)\cos\frac{\pi x}{L}dx$. $\int\cos\frac{\pi x}{L}=\frac{2L}{\pi}$, ובעזרת
+          $\int x^2\cos ax\,dx=\frac{2x\cos ax}{a^2}+\frac{(a^2x^2-2)\sin ax}{a^3}$ עם $a=\frac\pi L$: $\int_{-L/2}^{L/2}x^2\cos\frac{\pi x}{L}dx=\frac{L^3}{\pi^3}\left(\frac{\pi^2}{2}-4\right)$.
+          לכן האינטגרל $\frac{L^3}{2\pi}-\frac{L^3}{\pi^3}\left(\frac{\pi^2}{2}-4\right)=\frac{4L^3}{\pi^3}$, ו-$c_1=\frac{\sqrt{60}}{L^3}\cdot\frac{4L^3}{\pi^3}=\frac{8\sqrt{15}}{\pi^3}$,
+          $P(E_1)=\frac{960}{\pi^6}=0.9986$.
+      - kind: step
+        text: >-
+          (ה) $\Phi$ זוגית, ולכן רק $n$ אי-זוגיים: $E_1$, $9E_1$, $25E_1$, … לכן
+          $$\begin{aligned}\langle\hat H\rangle-E_1&=\sum_{n\ge3}P_n(E_n-E_1)\\&\ge8E_1(1-P_1),\end{aligned}$$ ומכאן
+          $1-P_1\le\frac{1.0132-1}{8}=0.00165$, כלומר (ג) לבדה צופה $P_1\ge0.998$. התשובה של (ד), $1-P_1=0.00144$, אכן בטווח, והפער הקטן
+          הוא התרומה של $E_5,E_7,\dots$ מעבר ל-$9E_1$.
+      - kind: check
+        text: >-
+          לכל $n$ אי-זוגי $c_n=\frac{4\sqrt{15}}{\pi^3n^3}\left(2\sin\frac{n\pi}{2}-n\pi\cos\frac{n\pi}{2}\right)$, כלומר $|c_n|^2=\frac{960}{\pi^6n^6}$, והסכומים
+          $\sum_{n\ \mathrm{odd}}\frac{960}{\pi^6n^6}=1$ ו-$\sum_{n\ \mathrm{odd}}\frac{960}{\pi^6n^6}\,n^2=\frac{10}{\pi^2}$ נותנים בדיוק את הנרמול ואת (ג). וביחידות
+          $\frac{\hbar^2}{mL^2}$, $E_1=\frac{\pi^2}{2}\approx4.935$ ו-$\langle\hat H\rangle=5$: מעט מעל.
+      - kind: result
+        text: >-
+          (א) $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$; (ב) זוגיות, ו-$\Phi$ ממשית ומתאפסת בקירות; (ג) $\langle\hat H\rangle=\frac{5\hbar^2}{mL^2}=\frac{10}{\pi^2}E_1$;
+          (ד) $P(E_1)=\frac{960}{\pi^6}\approx0.9986$; (ה) $\langle\hat H\rangle$ קרוב ל-$E_1$ מחייב $P_1\ge0.998$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2023
+      problem: 'Fall 2023, Problem 1 (1D quantum well)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMFall2023.pdf'
+      verified: '2026-12-10'
+      adapted: true

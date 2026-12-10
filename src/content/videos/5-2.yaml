@@ -1,0 +1,30 @@
+# Videos of lesson 5.2 (the infinite well). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below); lengths from the watch page's lengthSeconds (793 s and 582 s; the OCW 8.04 Spring 2016 lecture
+# page lists 13:15 and 9:43); the caption track list of each watch page has a human English track. Found through the
+# MIT OCW 8.04 Spring 2016 lecture list (Lecture 11, L11.2 and L11.3, Prof. Barton Zwiebach). No Hebrew video of the
+# infinite well was found in this session.
+- id: v-5-2-mit-levels
+  youtubeId: gMHkf-107Sw
+  title: Infinite square well energy eigenstates
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 13
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, הרצאה 11, מרצה: פרופ' ברטון צוויבך): גזירה על הלוח של
+    הרמות והמצבים העצמיים של הבור האינסופי. הבור בהרצאה על $[0,a]$, כלומר $a$ במקום $L$. השוו את הגזירה לתוצאה
+    5.2.1, ובמיוחד את הטיפול בתנאי השפה וב-$n=0$.
+  verified: 2026-12-10
+- id: v-5-2-mit-nodes
+  youtubeId: x_ngaeI00qU
+  title: Nodes and symmetries of the infinite square well eigenstates
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הקטע שאחרי הקודם): הצמתים והסימטריה של המצבים העצמיים של הבור. השוו
+    לתוצאה 5.2.3: מספר הצמתים של כל רמה והסימטריה סביב מרכז הבור.
+  verified: 2026-12-10
