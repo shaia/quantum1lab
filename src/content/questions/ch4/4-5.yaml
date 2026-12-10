@@ -126,11 +126,11 @@ questions:
     correctFeedback: >-
       נכון. $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x_H,\hat p_H]=\frac i\hbar(-F)(i\hbar)=F$, מספר קבוע, ולכן $\hat p_H(t)=\hat p+Ft$:
       החוק השני של ניוטון.
-    wrongFeedback: 'רק האיבר $-F\hat x$ לא מתחלף עם $\hat p$. השתמשו ב-$[\hat x_H,\hat p_H]=i\hbar$.'
+    wrongFeedback: 'רק האיבר $V(\hat x)=-F\hat x$ לא מתחלף עם $\hat p$. השתמשו ב-$[\hat x_H,\hat p_H]=i\hbar$.'
     commonWrong:
       - expr: '-F*t'
         feedback: >-
-          טעות סימן: $\frac i\hbar\cdot(-F)\cdot i\hbar=+F$. הכוח $-V'=+F$ מאיץ בכיוון החיובי.
+          טעות סימן: $\frac i\hbar\cdot(-F)\cdot i\hbar=+F$. הכוח, $\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle=+F$, מאיץ בכיוון החיובי.
         misconception: MC-c4-ehrenfest-commutator-sign
       - expr: '0'
         feedback: >-
@@ -179,12 +179,12 @@ questions:
     correctFeedback: >-
       נכון. $\hat z_H(t)=\hat z+\frac{\hat pt}{m}-\frac12gt^2$, ולכן $\langle\hat z\rangle$ יורד ב-$\frac12gt^2\approx4.90\ \mathrm{cm}$, בלי
       תלות ב-$m$, ב-$\hbar$ או בצורת החבילה. כך נמדדה כבידה בניסויים עם נויטרונים.
-    wrongFeedback: 'כוח קבוע $-mg$: $\hat p_H=\hat p-mgt$ ו-$\hat z_H=\hat z+\frac{\hat pt}{m}-\frac12gt^2$.'
+    wrongFeedback: 'כוח קבוע $F=-mg$: $\hat p_H=\hat p-mgt$ ו-$\hat z_H=\hat z+\frac{\hat pt}{m}-\frac12gt^2$.'
     commonWrong:
       - value: 9.80665
         feedback: >-
           זה $gt^2$, בלי ה-$\frac12$. האינטגרל של $\frac{d\hat z_H}{dt}=\frac{\hat p_H}{m}=\frac{\hat p}{m}-gt$ נותן
-          $-\frac12gt^2$: המהירות הממוצעת היא חצי מהמהירות הסופית.
+          $\int_0^t(-gt')\,dt'=-\frac12gt^2$: המהירות הממוצעת היא חצי מהמהירות הסופית.
       - value: 0
         feedback: >-
           $\hat z$ אינו תלוי בזמן במפורש, אבל $\hat z_H(t)$ כן: $[\hat H,\hat z]\neq0$, ו-$\langle\hat p\rangle$ גדל בערכו המוחלט
@@ -312,7 +312,7 @@ questions:
           יכול להישמר; הערך שלו הוא התנע ההתחלתי.
       - text: '$\hat p$'
         feedback: >-
-          $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$, ו-$\frac{d}{dt}\langle\hat p\rangle=F$. הפוטנציאל $-Fx$ אינו סימטרי
+          $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$, ו-$\frac{d}{dt}\langle\hat p\rangle=F$. הפוטנציאל $V=-Fx$ אינו סימטרי
           להזזות.
         misconception: MC-c4-momentum-always-conserved
       - text: '$\hat p^2$'

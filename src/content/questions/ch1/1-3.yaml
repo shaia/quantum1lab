@@ -61,7 +61,7 @@ questions:
     unit: eV
     tolerance: 0.005
     correctFeedback: 'נכון. מעבירים את האלקטרון מ-$E_2=-\frac{13.6057}{4}\ \mathrm{eV}$ ל-$E_\infty=0$: $3.40\ \mathrm{eV}$.'
-    wrongFeedback: 'יינון הוא מעבר מ-$E_n$ ל-$E=0$, ולכן האנרגיה הדרושה היא $-E_2$.'
+    wrongFeedback: 'יינון הוא מעבר מ-$E_n$ ל-$E=0$, ולכן האנרגיה הדרושה היא $\Delta E=0-E_2=-E_2$.'
     commonWrong:
       - value: 6.80285
         feedback: '$\frac{13.6}{2}$: הרמות הולכות כמו $\frac{1}{n^2}$, ולכן $\frac{13.6}{4}$.'
@@ -127,7 +127,7 @@ questions:
     commonWrong:
       - expr: '-m*k^2/(hbar^2*n^2)'
         feedback: >-
-          זו האנרגיה הפוטנציאלית $-\frac{k}{r_n}$ בלבד. הוסיפו את הקינטית $\frac12mv^2=\frac{k}{2r}$: הסכום הוא $-\frac{k}{2r_n}$.
+          זו האנרגיה הפוטנציאלית $V=-\frac{k}{r_n}$ בלבד. הוסיפו את הקינטית $\frac12mv^2=\frac{k}{2r}$: הסכום הוא $E=-\frac{k}{2r_n}$.
         misconception: MC-c1-bohr-energy-is-potential
       - expr: '-m*k^2/(2*hbar^2*n)'
         feedback: 'הרדיוס גדל כמו $n^2$, ולכן האנרגיה הולכת כמו $\frac{1}{n^2}$.'
@@ -207,7 +207,7 @@ questions:
       - text: 'האנרגיה הקינטית שווה ל-$13.6\ \mathrm{eV}$, וזה מעט לעומת $m_ec^2$'
         feedback: >-
           המסקנה נכונה ($\frac{13.6\ \mathrm{eV}}{511\ \mathrm{keV}}\approx\frac{\alpha^2}{2}$), אבל האנרגיה הקינטית ברמה $1$ אינה
-          נקבעת בלי הגזירה: היא $-E_1$ דווקא בגלל $\frac12mv^2=\frac{k}{2r}$. הנימוק המלא הוא החישוב של $v_1$.
+          נקבעת בלי הגזירה: $\frac12mv_1^2=-E_1$ דווקא בגלל $\frac12mv^2=\frac{k}{2r}$. הנימוק המלא הוא החישוב של $v_1$.
 
   - id: Q-1.3-franck-hertz-meaning
     type: twotier
@@ -269,7 +269,7 @@ questions:
     level: exam
     prompt: >-
       סטודנט מחשב את אנרגיית מצב היסוד של הליום (שני אלקטרונים, $Z=2$) במודל בוהר: כל אלקטרון במסלול $n=1$ עם
-      $-Z^2\cdot13.6\ \mathrm{eV}$, ובסך הכול $-108.8\ \mathrm{eV}$. הערך הנמדד הוא $-79.0\ \mathrm{eV}$. נכון או לא נכון: עם
+      $E_1=-Z^2\cdot13.6\ \mathrm{eV}$, ובסך הכול $2E_1=-108.8\ \mathrm{eV}$. הערך הנמדד הוא $E_{\mathrm{He}}=-79.0\ \mathrm{eV}$. נכון או לא נכון: עם
       תיקון קטן לדחייה בין האלקטרונים מודל בוהר נותן את ההליום כמו את המימן.
     choices:
       - text: לא נכון

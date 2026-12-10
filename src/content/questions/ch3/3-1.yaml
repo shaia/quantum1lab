@@ -19,7 +19,7 @@ questions:
       - text: '$\begin{pmatrix}1&i\\-i&0\end{pmatrix}$'
         correct: true
         feedback: >-
-          נכון. היא שווה לצמודה ההרמיטית שלה: השחלוף מחליף בין $i$ ל-$-i$ והצמידה מחזירה אותם. הערכים העצמיים
+          נכון. היא שווה לצמודה ההרמיטית שלה: השחלוף מחליף בין $A_{12}=i$ ל-$A_{21}=-i$ והצמידה מחזירה אותם. הערכים העצמיים
           שלה $\frac{1\pm\sqrt5}{2}$ ממשיים, כמו שמובטח לאופרטור הרמיטי.
       - text: '$\begin{pmatrix}1&1\\0&2\end{pmatrix}$'
         feedback: >-
@@ -63,9 +63,9 @@ questions:
           $0$ מופיע על האלכסון, $A_{22}=A_{33}=0$, אבל אלה ערכי התצפית במצבים $\ket2$ ו-$\ket3$, לא ערכים עצמיים.
           $\det\hat A=-1\ne0$, ולכן $0$ אינו ערך עצמי, ולא יכול לצאת אף פעם.
         misconception: MC-c3-outcome-is-matrix-element
-      - text: 'כל ערך בין $-1$ ל-$1$, לפי המצב שבו נמצאת המערכת'
+      - text: 'כל ערך $a\in[-1,1]$, לפי המצב שבו נמצאת המערכת'
         feedback: >-
-          המצב קובע רק את ההסתברויות של התוצאות, לא את רשימת התוצאות: בכל מצב המדידה נותנת $1$ או $-1$. ערך
+          המצב קובע רק את ההסתברויות של התוצאות, לא את רשימת התוצאות: בכל מצב המדידה נותנת $A=1$ או $A=-1$. ערך
           ביניים יכול להיות ממוצע של הרבה מדידות, לא תוצאה של מדידה אחת.
         misconception: MC-c3-outcome-depends-on-state
     hints: ['מצאו את הערכים העצמיים. אפשר להיעזר בכך ש-$\hat A$ מחליפה בין $\ket2$ ל-$\ket3$.']
@@ -76,7 +76,7 @@ questions:
     level: basic
     prompt: >-
       ספין חצי נמצא במצב $\ket\psi=\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$, כאשר $\ket{\pm}$ המצבים העצמיים של $\hat S_z$
-      עם הערכים $\pm\tfrac\hbar2$. מהי ההסתברות שמדידה של $\hat S_z$ תיתן $-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב
+      עם הערכים $\pm\tfrac\hbar2$. מהי ההסתברות שמדידה של $\hat S_z$ תיתן $S_z=-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב
       שבר).
     answer: 0.64
     tolerance: 0.001
@@ -134,7 +134,7 @@ questions:
     answer: 0.666666666667
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\tfrac23$. הנורמה בריבוע $1+4+1=6$, ולכן $P(a_2)=\frac{|2|^2}{6}=\frac23$. שימו לב: $|-i|^2=1$, לא $-1$.
+      נכון, $\tfrac23$. הנורמה בריבוע $1+4+1=6$, ולכן $P(a_2)=\frac{|2|^2}{6}=\frac23$. שימו לב: $|-i|^2=1$, ולא $(-i)^2=-1$.
     wrongFeedback: >-
       חשבו את $\braket{\psi|\psi}=|1|^2+|2|^2+|-i|^2$, וחלקו בו את $|2|^2$.
     commonWrong:
@@ -265,7 +265,7 @@ questions:
         misconception: MC-c3-degeneracy-one-component
       - value: 0.4
         feedback: >-
-          $\tfrac25$ הוא רק ההיטל על $\frac{\ket2+\ket3}{\sqrt2}$ (וגם ההסתברות של $-1$). המרחב העצמי של $1$ כולל גם
+          $\tfrac25$ הוא רק ההיטל על $\frac{\ket2+\ket3}{\sqrt2}$ (וגם ההסתברות $P(-1)$). המרחב העצמי של $1$ כולל גם
           את $\ket1$.
         misconception: MC-c3-degeneracy-one-component
       - value: 1
@@ -347,16 +347,16 @@ questions:
     level: mid
     prompt: >-
       עם $\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$, המערכת במצב שפרופורציוני ל-$\ket1+a\ket2+b\ket3$, עם $a,b$
-      ממשיים. כתבו את ההסתברות שמדידה של $\hat A$ תיתן $-1$ (בעזרת a, b).
+      ממשיים. כתבו את ההסתברות שמדידה של $\hat A$ תיתן $A=-1$ (בעזרת a, b).
     answer: '(a-b)^2/(2*(1+a^2+b^2))'
     answerTex: '$P(-1)=\frac{(a-b)^2}{2\,(1+a^2+b^2)}$'
     variables: [a, b]
     domain: [0.3, 2]
     correctFeedback: >-
-      נכון. הווקטור העצמי של $-1$ הוא $\frac{\ket2-\ket3}{\sqrt2}$, והמכפלה הפנימית שלו עם המצב היא $\frac{a-b}{\sqrt2}$.
+      נכון. הווקטור העצמי של הערך העצמי $\lambda=-1$ הוא $\frac{\ket2-\ket3}{\sqrt2}$, והמכפלה הפנימית שלו עם המצב היא $\frac{a-b}{\sqrt2}$.
       מחלקים בנורמה בריבוע $1+a^2+b^2$. בדיקה: ב-$a=b$ המצב בתוך המרחב העצמי של $1$, ו-$P(-1)=0$.
     wrongFeedback: >-
-      מצאו את הווקטור העצמי המנורמל של $-1$, חשבו את המכפלה הפנימית עם המצב, העלו בריבוע וחלקו ב-$\braket{\psi|\psi}$.
+      מצאו את הווקטור העצמי המנורמל של הערך העצמי $\lambda=-1$, חשבו את המכפלה הפנימית עם המצב, העלו בריבוע וחלקו ב-$\braket{\psi|\psi}$.
     commonWrong:
       - expr: '(a-b)^2/2'
         feedback: 'חסר הנרמול: המצב $\ket1+a\ket2+b\ket3$ אינו מנורמל, ו-$\braket{\psi|\psi}=1+a^2+b^2$.'
@@ -377,7 +377,7 @@ questions:
     prompt: >-
       ספין חצי מוכן במצב $\ket{+}$. מודדים את $\hat S_x$, שהמצבים העצמיים שלו $\ket{\pm_x}=\frac{\ket+\pm\ket-}{\sqrt2}$ עם
       הערכים $\pm\tfrac\hbar2$; אם יצא $+\tfrac\hbar2$, מודדים מיד את $\hat S_z$. מהי ההסתברות שבשתי המדידות יצא
-      $+\tfrac\hbar2$ ואחר כך $-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב שבר).
+      $S_x=+\tfrac\hbar2$ ואחר כך $S_z=-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב שבר).
     answer: 0.25
     tolerance: 0.001
     correctFeedback: >-
@@ -390,7 +390,7 @@ questions:
       - value: 0
         feedback: >-
           המצב ההתחלתי היה $\ket+$, אבל אחרי מדידת $\hat S_x$ הוא $\ket{+_x}$, בלי זיכרון של $\ket+$. לכן
-          $-\tfrac\hbar2$ אפשרי.
+          $S_z=-\tfrac\hbar2$ אפשרי.
         misconception: MC-c3-measurement-memory
       - value: 0.5
         feedback: >-
@@ -411,7 +411,7 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון, $\tfrac12$. $\ket2=\frac{1}{\sqrt2}\left(\frac{\ket2+\ket3}{\sqrt2}+\frac{\ket2-\ket3}{\sqrt2}\right)$: המדידה של
-      $\hat A$ נותנת $1$ או $-1$ בהסתברות $\tfrac12$ כל אחת, והמצב קורס ל-$\frac{\ket2\pm\ket3}{\sqrt2}$. בשני
+      $\hat A$ נותנת $A=1$ או $A=-1$ בהסתברות $\tfrac12$ כל אחת, והמצב קורס ל-$\frac{\ket2\pm\ket3}{\sqrt2}$. בשני
       המקרים $P(B=3)=\tfrac12$, ולכן $\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$. בלי המדידה של $\hat A$
       ההסתברות הייתה $0$.
     wrongFeedback: >-

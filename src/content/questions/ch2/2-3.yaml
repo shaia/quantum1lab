@@ -162,7 +162,7 @@ questions:
           המטריצות אינן מתחלפות: $ZX\neq XZ$. כפל מטריצות אינו חילופי, וזה בדיוק מה שהמחליף מודד.
         misconception: MC-c2-operators-commute
       - value: -2
-        feedback: '$-2$ הוא האיבר של $XZ-ZX=[X,Z]$. המחליף $[Z,X]$ מתחיל ב-$ZX$.'
+        feedback: '$[X,Z]_{12}=(XZ-ZX)_{12}=-2$ הוא האיבר של המחליף בסדר ההפוך. המחליף $[Z,X]$ מתחיל ב-$ZX$.'
         misconception: MC-c2-commutator-symmetric
     hints: ['$(ZX)_{12}=Z_{11}X_{12}$.']
 
@@ -259,7 +259,7 @@ questions:
           $\mp\hat B\hat A\hat C$ מתבטלים. כמו כלל לייבניץ, כל גורם נשאר במקומו.
       - text: '$[\hat A,\hat B]\hat C+[\hat A,\hat C]\hat B$'
         feedback: >-
-          פתחו: $\hat A\hat B\hat C-\hat B\hat A\hat C+\hat A\hat C\hat B-\hat C\hat A\hat B$, ואין כאן $-\hat B\hat C\hat A$. העברתם
+          פתחו: $\hat A\hat B\hat C-\hat B\hat A\hat C+\hat A\hat C\hat B-\hat C\hat A\hat B$, ואין בו את האיבר $\hat B\hat C\hat A$ של $[\hat A,\hat B\hat C]=\hat A\hat B\hat C-\hat B\hat C\hat A$. העברתם
           את $\hat B$ לימין, וזה מותר רק כשהוא מתחלף עם $\hat C$.
         misconception: MC-c2-commutator-identity-order
       - text: '$\hat B[\hat A,\hat C]+\hat C[\hat A,\hat B]$'
@@ -307,7 +307,7 @@ questions:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. $A^\dagger$: משחלפים ($-i$ ו-$i$ מתחלפים) ומצמידים ($i\to-i$, $-i\to i$), וחוזרת אותה מטריצה. היא הרמיטית.
+          נכון. $A^\dagger$: משחלפים (האיברים $A_{12}=-i$ ו-$A_{21}=i$ מתחלפים) ומצמידים ($i\to-i$, $-i\to i$), וחוזרת אותה מטריצה. היא הרמיטית.
       - text: נכון
         feedback: >-
           חשבו את $A^\dagger$: $\begin{pmatrix}0&(i)^*\\ (-i)^*&0\end{pmatrix}=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}=A$. הרמיטיות אינה
@@ -420,7 +420,7 @@ questions:
           $[Z,X]\neq0$, וגם $[Z,[Z,X]]\neq0$. מחליף מקונן של מטריצות שאינן מתחלפות אינו מתאפס מעצמו.
         misconception: MC-c2-operators-commute
       - value: -4
-        feedback: '$-4$ הוא האיבר של $[[Z,X],Z]=-[Z,[Z,X]]$: סדר הפוך במחליף החיצוני.'
+        feedback: '$[[Z,X],Z]_{12}=-4$ הוא האיבר של $[[Z,X],Z]=-[Z,[Z,X]]$: סדר הפוך במחליף החיצוני.'
         misconception: MC-c2-commutator-symmetric
     hints: ['$[Z,M]_{12}=2M_{12}$ לכל $M$.']
 

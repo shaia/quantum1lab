@@ -94,7 +94,7 @@ questions:
         misconception: MC-c3-coupling-shifts-not-splits
       - text: '$E_0+A$ עם $\frac{\ket L+\ket R}{\sqrt2}$, ו-$E_0-A$ עם $\frac{\ket L-\ket R}{\sqrt2}$'
         feedback: >-
-          הפוך: הצבה ישירה נותנת $\hat H(\ket L+\ket R)=(E_0-A)(\ket L+\ket R)$, כי האיבר שמחוץ לאלכסון הוא $-A$.
+          הפוך: הצבה ישירה נותנת $\hat H(\ket L+\ket R)=(E_0-A)(\ket L+\ket R)$, כי האיבר שמחוץ לאלכסון הוא $H_{LR}=-A$.
     hints: ['נסו את $\ket L\pm\ket R$.']
 
   - id: Q-3.5-resonance
@@ -143,7 +143,7 @@ questions:
     commonWrong:
       - expr: '-hbar/2*sin(omega*t)'
         feedback: >-
-          כיוון הסיבוב הפוך: זה מה שנותנת הפאזה $e^{+i\hat Ht/\hbar}$. עם $e^{-i\hat Ht/\hbar}$ הרכיב $\ket-$ (אנרגיה $-\frac{\hbar\omega}{2}$)
+          כיוון הסיבוב הפוך: זה מה שנותנת הפאזה $e^{+i\hat Ht/\hbar}$. עם $e^{-i\hat Ht/\hbar}$ הרכיב $\ket-$ (אנרגיה $E_-=-\frac{\hbar\omega}{2}$)
           צובר $e^{+i\omega t/2}$.
         misconception: MC-c3-evolution-sign
       - expr: 'hbar/2*sin(omega*t/2)'
@@ -169,7 +169,7 @@ questions:
       - value: 82.71335392
         feedback: >-
           $\frac{4\pi}{\omega}$ הוא הזמן שבו כל אחד מהמקדמים $e^{\mp i\omega t/2}$ חוזר ל-$1$. אבל כבר אחרי $\frac{2\pi}{\omega}$ המצב
-          חוזר עד כדי פאזה גלובלית $-1$, ו-$\langle\hat{\vec S}\rangle$ השלים סיבוב.
+          חוזר עד כדי פאזה גלובלית $e^{\mp i\pi}=-1$, ו-$\langle\hat{\vec S}\rangle$ השלים סיבוב.
         misconception: MC-c3-precession-half-frequency
       - value: 6.582119569
         feedback: '$\frac{\hbar}{\Delta E}=\frac1\omega$: חסר $2\pi$ בין תדירות זוויתית למחזור.'
@@ -288,7 +288,7 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: כשמוסיפים צימוד $-A$ בין שני מצבים מנוונים באנרגיה $E_0$, רמות האנרגיה נשארות $E_0$, והצימוד רק גורם
+      נכון או לא נכון: כשמוסיפים איבר צימוד $H_{12}=-A$ בין שני מצבים מנוונים באנרגיה $E_0$, רמות האנרגיה נשארות $E_0$, והצימוד רק גורם
       למערכת לקפוץ בין שני המצבים.
     choices:
       - text: לא נכון

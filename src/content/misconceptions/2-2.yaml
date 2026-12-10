@@ -15,7 +15,7 @@
   truth: >-
     הנוסחה $c_n=\braket{n|\psi}$ נשענת על $\braket{n|m}=\delta_{nm}$. בבסיס $\ket{a}=\ket{1}$,
     $\ket{b}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$, שאינו אורתוגונלי, $\ket{2}=\sqrt2\ket{b}-\ket{a}$: המקדם של $\ket{a}$
-    הוא $-1$, אף ש-$\braket{a|2}=0$.
+    הוא $c_a=-1$, אף ש-$\braket{a|2}=0$.
   remedy: { lesson: '2.2', label: 'למה הבסיס צריך להיות אורתונורמלי' }
 
 - id: MC-c2-column-is-the-state

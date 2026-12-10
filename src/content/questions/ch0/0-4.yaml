@@ -225,7 +225,7 @@ questions:
           $\frac{1}{\sqrt{2\pi}(1+ik)}$.
         misconception: MC-c0-fourier-real-to-real
     reasons:
-      - text: '$e^{-ikx}=\cos kx-i\sin kx$; החלק המדומה $-\frac{1}{\sqrt{2\pi}}\int f\sin kx\,dx$ מתאפס רק כש-$f$ זוגית (לכל $k$)'
+      - text: '$e^{-ikx}=\cos kx-i\sin kx$; החלק המדומה $\mathrm{Im}\,\tilde f(k)=-\frac{1}{\sqrt{2\pi}}\int f\sin kx\,dx$ מתאפס רק כש-$f$ זוגית (לכל $k$)'
         correct: true
         feedback: >-
           בדיוק. לפונקציה ממשית מתקיים רק $\tilde f(-k)=\tilde f(k)^*$; ממשית וזוגית נותנת התמרה ממשית וזוגית.

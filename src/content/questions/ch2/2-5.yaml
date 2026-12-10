@@ -266,7 +266,7 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון. $\hat A\ket{v_-}\to\frac{1}{\sqrt2}\begin{pmatrix}1-2i\\ 2-i\end{pmatrix}$, ו-$\braket{v_+|\hat A|v_-}=\frac12\left[(1-2i)+(-i)(2-i)\right]=\frac12(-4i)=-2i$.
-      כל המטריצה: $U^\dagger AU=\begin{pmatrix}1&-2i\\ 2i&1\end{pmatrix}$, עם אותה עקבה $2$ ואותה דטרמיננטה $-3$.
+      כל המטריצה: $U^\dagger AU=\begin{pmatrix}1&-2i\\ 2i&1\end{pmatrix}$, עם אותה עקבה $2$ ואותה דטרמיננטה $\det A'=-3$.
     wrongFeedback: >-
       $A'=U^\dagger AU$ עם $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}$ (עמודות: $\ket{v_+}$, $\ket{v_-}$); או ישירות
       $\braket{v_+|\hat A|v_-}$, עם הברא $\frac{1}{\sqrt2}(1,\ -i)$.
@@ -436,6 +436,7 @@ questions:
     commonWrong:
       - value: 1
         feedback: >-
-          $(\mathrm{Tr}\hat A)^2=1$. אבל $\mathrm{Tr}(\hat A^2)=\sum\lambda_n^2\neq\left(\sum\lambda_n\right)^2$: חסר $-2\lambda_1\lambda_2=12$.
+          $(\mathrm{Tr}\hat A)^2=1$. אבל $\mathrm{Tr}(\hat A^2)=\sum\lambda_n^2=\left(\sum\lambda_n\right)^2-2\lambda_1\lambda_2=1+12$: חסר
+          האיבר השני, $12$.
         misconception: MC-c2-function-entrywise
     hints: ['$(\lambda_1+\lambda_2)^2=\lambda_1^2+\lambda_2^2+2\lambda_1\lambda_2$.']

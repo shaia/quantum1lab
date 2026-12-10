@@ -79,7 +79,7 @@ questions:
             misconception: MC-c0-relative-phase-irrelevant
           - expr: '1/(2*b*sqrt(pi)*(1 + exp(-q^2*b^2/2)))'
             feedback: >-
-              $\frac{\beta^2}{4a}=\frac{(iq)^2}{4/b^2}=-\frac{q^2b^2}{4}$, לא $-\frac{q^2b^2}{2}$.
+              $\frac{\beta^2}{4a}=\frac{(iq)^2}{4/b^2}=-\frac{q^2b^2}{4}$, ולא $\frac{\beta^2}{4a}=-\frac{q^2b^2}{2}$.
             misconception: MC-c0-complete-square-factor
           - expr: '1/(2*b*sqrt(pi)*(1 + exp(q^2*b^2/4)))'
             feedback: >-

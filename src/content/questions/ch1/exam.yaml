@@ -237,7 +237,7 @@ questions:
         prompt: 'גזרו את הרדיוס $r_n$ ואת האנרגיה $E_n$ של המסלול ה-$n$-י, והביעו אותם בעזרת $a_0$ ו-$13.6057\ \mathrm{eV}$.'
         solution:
           - kind: given
-            text: 'כוח מרכזי $\frac{Zk}{r^2}$, אנרגיה פוטנציאלית $-\frac{Zk}{r}$, ותנאי בוהר $mvr=n\hbar$.'
+            text: 'כוח מרכזי $\frac{Zk}{r^2}$, אנרגיה פוטנציאלית $V=-\frac{Zk}{r}$, ותנאי בוהר $mvr=n\hbar$.'
           - kind: goal
             text: '$r_n$ ו-$E_n$ כפונקציה של $n$ ו-$Z$.'
           - kind: idea

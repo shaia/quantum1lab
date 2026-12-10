@@ -32,7 +32,7 @@ questions:
           כמכפלת שורה בעמודה. עמודה של צמודים היא קט אחר, לא ברא.
       - text: '$\bra{\psi}=(-1-i,\ -2i)$'
         feedback: >-
-          זו השורה של $-\psi_k$ ברכיב הראשון ושל $\psi_k^*$ בשני. הצמוד של $1+i$ הוא $1-i$: מחליפים סימן רק לחלק
+          זו השורה $(-\psi_1,\ \psi_2^*)$: ברכיב הראשון הפכתם את הסימן של כל הרכיב, ובשני הצמדתם. הצמוד של $1+i$ הוא $1-i$: מחליפים סימן רק לחלק
           המדומה.
     hints: ['$\bra{\psi}=(\psi_1^*,\ \psi_2^*)$.']
 
@@ -97,7 +97,7 @@ questions:
     variables: [a]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\braket{\phi|\psi}=1\cdot a+(ia)^*\cdot1=a-ia$, והחלק המדומה $-a$.
+      נכון. $\braket{\phi|\psi}=1\cdot a+(ia)^*\cdot1=a-ia$, והחלק המדומה $\mathrm{Im}\braket{\phi|\psi}=-a$.
     wrongFeedback: 'הצמידו את רכיבי $\ket{\phi}$: $(ia)^*=-ia$.'
     commonWrong:
       - expr: 'a'
@@ -260,7 +260,7 @@ questions:
       - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}-1\\ -1\end{pmatrix}$'
         correct: true
         feedback: >-
-          נכון. הקט השני הוא הראשון כפול $-1=e^{i\pi}$, פאזה גלובלית.
+          נכון. הקט השני הוא הראשון כפול $e^{i\pi}=-1$, פאזה גלובלית.
         misconception: MC-c2-global-phase-matters
       - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -i\end{pmatrix}$'
         feedback: >-
@@ -269,7 +269,7 @@ questions:
         misconception: MC-c2-relative-phase-irrelevant
       - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -1\end{pmatrix}$'
         feedback: >-
-          פאזה יחסית $-1$ בין הרכיבים. המכפלה הפנימית $\frac12(1-1)=0$, ולכן אלה שני מצבים אורתוגונליים.
+          פאזה יחסית $e^{i\pi}=-1$ בין הרכיבים. המכפלה הפנימית $\frac12(1-1)=0$, ולכן אלה שני מצבים אורתוגונליים.
         misconception: MC-c2-relative-phase-irrelevant
     hints: ['האם יש מספר $c$ אחד שכופל את כל הקט הראשון ונותן את השני?']
 
@@ -376,7 +376,7 @@ questions:
         misconception: MC-c2-relative-phase-irrelevant
       - value: 1.2
         feedback: >-
-          $2-2\,\mathrm{Im}z$: הוצאתם את $i$ מהברא בלי לצמיד אותו ($\braket{i\phi|\psi}=+i\,z$ במקום $-i\,z$).
+          $2-2\,\mathrm{Im}z$: הוצאתם את $i$ מהברא בלי לצמיד אותו ($\braket{i\phi|\psi}=+i\,z$ במקום $\braket{i\phi|\psi}=-i\,z$).
         misconception: MC-c2-inner-product-symmetric
     hints: ['$\braket{\psi|\phi}=z^*$, ו-$z^*-z=-2i\,\mathrm{Im}z$.']
 

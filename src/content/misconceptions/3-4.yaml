@@ -2,7 +2,7 @@
 - id: MC-c3-evolution-sign
   title: טועים בסימן של הפאזה בהתפתחות בזמן
   belief: >-
-    מקדם של מצב עצמי של האנרגיה מתפתח כ-$e^{+iEt/\hbar}$, או שמשוואת שרדינגר היא $-i\hbar\frac{d}{dt}\ket\psi=\hat H\ket\psi$.
+    מקדם של מצב עצמי של האנרגיה מתפתח כ-$e^{+iEt/\hbar}$, או שמשוואת שרדינגר היא $\hat H\ket\psi=-i\hbar\frac{d}{dt}\ket\psi$.
   truth: >-
     $i\hbar\frac{d}{dt}\ket{\psi}=\hat H\ket{\psi}$, ולכן $c_n(t)=c_n(0)\,e^{-iE_nt/\hbar}$ ו-$\hat U(t)=e^{-i\hat Ht/\hbar}$.
     הסימן הפוך משנה את כיוון הסיבוב של הפאזה היחסית, למשל את כיוון הנקיפה של ספין.

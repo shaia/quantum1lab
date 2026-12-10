@@ -25,17 +25,17 @@ questions:
     commonWrong:
       - value: -0.28
         feedback: >-
-          $-\tfrac{7}{25}$ הוא $\langle\sigma_z\rangle$. הספין הוא $\hat S_z=\tfrac\hbar2\sigma_z$, ולכן כופלים ב-$\tfrac12$.
+          חישבתם את $\langle\sigma_z\rangle=-\tfrac{7}{25}$. הספין הוא $\hat S_z=\tfrac\hbar2\sigma_z$, ולכן כופלים ב-$\tfrac12$.
         misconception: MC-c3-spin-missing-hbar-half
       - value: -0.5
         feedback: >-
-          $-\tfrac\hbar2$ היא התוצאה הסבירה ביותר ($\tfrac{16}{25}$), לא ערך התצפית. ערך התצפית הוא ממוצע משוקלל,
-          והוא נמצא בין $-\tfrac\hbar2$ ל-$\tfrac\hbar2$.
+          $S_z=-\tfrac\hbar2$ היא התוצאה הסבירה ביותר ($\tfrac{16}{25}$), לא ערך התצפית. ערך התצפית הוא ממוצע משוקלל,
+          והוא מקיים $|\langle\hat S_z\rangle|\le\tfrac\hbar2$.
         misconception: MC-c3-expectation-is-outcome
       - value: 0
         feedback: >-
           $0$ הוא הממוצע הפשוט של שתי התוצאות $\pm\tfrac\hbar2$. ערך התצפית שוקל כל תוצאה בהסתברות שלה במצב, וכאן
-          $-\tfrac\hbar2$ סבירה יותר ($\tfrac{16}{25}$ מול $\tfrac{9}{25}$).
+          $S_z=-\tfrac\hbar2$ סבירה יותר ($\tfrac{16}{25}$ מול $\tfrac{9}{25}$).
         misconception: MC-c3-expectation-unweighted-mean
     hints: ['$P(+)=\tfrac{9}{25}$, $P(-)=\tfrac{16}{25}$.']
 
@@ -46,16 +46,16 @@ questions:
     level: basic
     prompt: >-
       במצב $\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$ ערך התצפית הוא $\langle\hat S_z\rangle=-0.14\,\hbar$. נכון או לא נכון: יש סיכוי
-      חיובי שמדידה אחת של $\hat S_z$ במצב הזה תיתן $-0.14\,\hbar$.
+      חיובי שמדידה אחת של $\hat S_z$ במצב הזה תיתן $S_z=-0.14\,\hbar$.
     choices:
       - text: לא נכון
         correct: true
         feedback: >-
-          נכון. מדידה של $\hat S_z$ נותנת רק $+\tfrac\hbar2$ או $-\tfrac\hbar2$. הממוצע של הרבה מדידות על עותקים זהים
-          הוא $-0.14\,\hbar$, וכל מדידה בודדת רחוקה ממנו.
+          נכון. מדידה של $\hat S_z$ נותנת רק $S_z=\pm\tfrac\hbar2$. הממוצע של הרבה מדידות על עותקים זהים
+          הוא $\langle\hat S_z\rangle=-0.14\,\hbar$, וכל מדידה בודדת רחוקה ממנו.
       - text: נכון
         feedback: >-
-          הערכים העצמיים של $\hat S_z$ הם $\pm\tfrac\hbar2$, ורק הם יכולים לצאת. $-0.14\,\hbar$ הוא ממוצע, כמו שממוצע
+          הערכים העצמיים של $\hat S_z$ הם $\pm\tfrac\hbar2$, ורק הם יכולים לצאת. $\langle\hat S_z\rangle=-0.14\,\hbar$ הוא ממוצע, כמו שממוצע
           של הטלות מטבע של $0$ ו-$1$ יכול להיות $0.36$.
         misconception: MC-c3-expectation-is-outcome
     reasons:
@@ -65,10 +65,10 @@ questions:
           בדיוק. ערך התצפית הוא ערך עצמי רק כשהמצב הוא מצב עצמי, ואז גם $\Delta A=0$.
       - text: 'ערך התצפית הוא התוצאה הסבירה ביותר'
         feedback: >-
-          התוצאה הסבירה ביותר כאן היא $-\tfrac\hbar2$ (הסתברות $\tfrac{16}{25}$), וערך התצפית הוא $-0.14\,\hbar$. אלה שני
+          התוצאה הסבירה ביותר כאן היא $S_z=-\tfrac\hbar2$ (הסתברות $\tfrac{16}{25}$), וערך התצפית הוא $\langle\hat S_z\rangle=-0.14\,\hbar$. אלה שני
           מספרים שונים.
         misconception: MC-c3-expectation-is-outcome
-      - text: 'בכל מצב אחר יכולות לצאת תוצאות אחרות, ולכן במצב הזה יכולה לצאת גם $-0.14\,\hbar$'
+      - text: 'בכל מצב אחר יכולות לצאת תוצאות אחרות, ולכן במצב הזה יכולה לצאת גם $S_z=-0.14\,\hbar$'
         feedback: >-
           המצב משנה את ההסתברויות, לא את רשימת התוצאות: בכל מצב $\hat S_z$ נותן רק $\pm\tfrac\hbar2$.
         misconception: MC-c3-outcome-depends-on-state
@@ -241,7 +241,7 @@ questions:
     domain: [0.5, 2]
     correctFeedback: >-
       נכון. $P(+)=\frac{1}{1+a^2}$, $P(-)=\frac{a^2}{1+a^2}$, ו-$\langle\hat S_z\rangle=\frac\hbar2\left(P(+)-P(-)\right)$.
-      בדיקה: ב-$a=1$ יוצא $0$, וב-$a\to\infty$ (המצב $\ket-$) יוצא $-\frac\hbar2$.
+      בדיקה: ב-$a=1$ יוצא $0$, וב-$a\to\infty$ (המצב $\ket-$) יוצא $\langle\hat S_z\rangle=-\frac\hbar2$.
     wrongFeedback: >-
       ערך התצפית הוא $\frac\hbar2P(+)-\frac\hbar2P(-)$, עם ההסתברויות המנורמלות.
     commonWrong:
@@ -250,7 +250,7 @@ questions:
         misconception: MC-c3-spin-missing-hbar-half
       - expr: 'hbar/2*(1-a^2)'
         feedback: >-
-          בלי הנרמול: ב-$a=2$ זה $-\frac{3\hbar}{2}$, מחוץ לטווח $\left[-\frac\hbar2,\frac\hbar2\right]$ של כל ערך תצפית
+          בלי הנרמול: ב-$a=2$ יוצא $\frac\hbar2(1-a^2)=-\frac{3\hbar}{2}$, מחוץ לטווח $\left[-\frac\hbar2,\frac\hbar2\right]$ של כל ערך תצפית
           של $\hat S_z$.
         misconception: MC-c3-born-unnormalised
       - expr: 'hbar/2*(1-a)/sqrt(1+a^2)'
@@ -372,7 +372,7 @@ questions:
           הסכום אינם סכום של ערכים עצמיים. בכיוון $\hat n=\frac{(1,1,0)}{\sqrt2}$ זה היה נותן $\pm\frac{\hbar}{\sqrt2}$, אבל
           $\left(\frac{\sigma_x+\sigma_y}{\sqrt2}\right)^2=\mathbb 1$.
         misconception: MC-c3-spin-classical-vector
-      - text: 'כל ערך בין $-\tfrac\hbar2$ ל-$\tfrac\hbar2$, לפי הזווית בין $\hat n$ לציר z'
+      - text: 'כל ערך בתחום $\left[-\tfrac\hbar2,\tfrac\hbar2\right]$, לפי הזווית בין $\hat n$ לציר z'
         feedback: >-
           זו התמונה של וקטור קלאסי שמוטל על ציר. המדידה בכל כיוון נותנת $\pm\tfrac\hbar2$; הזווית קובעת רק את
           ההסתברויות.

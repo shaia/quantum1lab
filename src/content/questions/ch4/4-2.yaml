@@ -22,7 +22,7 @@ questions:
           חיובי.
       - text: '$i\hbar\,\psi''(x)$'
         feedback: >-
-          עם הסימן הזה $i\hbar\,\partial_xe^{ipx/\hbar}=-p\,e^{ipx/\hbar}$: הגל $\braket{x|p}$ היה מצב עצמי עם ערך עצמי $-p$.
+          עם הסימן הזה $i\hbar\,\partial_xe^{ipx/\hbar}=-p\,e^{ipx/\hbar}$: הגל $\braket{x|p}$ היה מצב עצמי עם ערך עצמי $\lambda=-p$.
         misconception: MC-c4-p-sign
       - text: '$\hbar\,\psi''(x)$'
         feedback: >-
@@ -31,7 +31,7 @@ questions:
         misconception: MC-c4-derivative-hermitian
       - text: '$-\hbar^2\,\psi''''(x)$'
         feedback: >-
-          זה $\braket{x|\hat p^2|\psi}$, הפעלה כפולה של $-i\hbar\,\partial_x$. התנע עצמו הוא נגזרת ראשונה.
+          זה $\braket{x|\hat p^2|\psi}$, הפעלה כפולה של $\hat p=-i\hbar\,\partial_x$. התנע עצמו הוא נגזרת ראשונה.
         misconception: MC-c4-p-sign
 
   - id: Q-4.2-translation
@@ -200,7 +200,7 @@ questions:
         label: 'משווים את האיברים מסדר $\varepsilon$: $-\frac{i}{\hbar}\braket{x|\hat p|\psi}=-\psi''(x)$, כלומר $\braket{x|\hat p|\psi}=-i\hbar\,\psi''(x)$.'
     order: [shift, [taylor, generator], compare]
     correctFeedback: >-
-      נכון. ה-$i$ בהגדרת היוצר הוא שהופך את $\hat p$ להרמיטי כש-$\hat T$ אוניטרי, ומכאן ה-$-i\hbar$ שבנגזרת.
+      נכון. ה-$i$ בהגדרת היוצר הוא שהופך את $\hat p$ להרמיטי כש-$\hat T$ אוניטרי, ומכאן $\hat p=-i\hbar\,\partial_x$.
     wrongFeedback: >-
       קודם כותבים מה ההזזה עושה לפונקציית הגל, אחר כך מפתחים לסדר ראשון בשתי דרכים (טיילור, והצורה של $\hat T$),
       ובסוף משווים.
@@ -211,8 +211,8 @@ questions:
     qualitative: true
     level: mid
     prompt: >-
-      נכון או לא נכון: האופרטור $\hat D=\frac{d}{dx}$, על פונקציות שדועכות באינסוף, הוא הרמיטי, ו-$-i\hbar$ ב-$\hat p=-i\hbar\hat D$
-      רק מוסיף יחידות.
+      נכון או לא נכון: האופרטור $\hat D=\frac{d}{dx}$, על פונקציות שדועכות באינסוף, הוא הרמיטי, ו-$\hat p=-i\hbar\hat D$
+      שונה ממנו רק ביחידות.
     choices:
       - text: לא נכון
         correct: true
@@ -222,7 +222,7 @@ questions:
       - text: נכון
         feedback: >-
           ב-$\psi=e^{ik_0x}g(x)$ (עם $g$ גאוסיאן ממשי ומנורמל) $\braket{\psi|\hat D\psi}=ik_0$, מדומה. $\hat D$ אנטי-הרמיטי,
-          ודווקא ה-$-i$ הופך אותו להרמיטי.
+          ודווקא הכפל ב-$i$ (ב-$\hat p=-i\hbar\hat D$) הופך אותו להרמיטי.
         misconception: MC-c4-derivative-hermitian
     reasons:
       - text: 'באינטגרציה בחלקים $\braket{\phi|\hat D\psi}=-\braket{\hat D\phi|\psi}$, כי האיבר $\big[\phi^*\psi\big]_{-\infty}^{\infty}$ מתאפס'
@@ -401,7 +401,7 @@ questions:
           תנוע צריך פאזה תלוית מקום.
         misconception: MC-c4-real-psi-moves
     reasons:
-      - text: '$-i\hbar\int\psi\psi''\,dx$ מדומה טהור, וערך התצפית של $\hat p$ ההרמיטי ממשי; לכן הוא אפס'
+      - text: '$\langle\hat p\rangle=-i\hbar\int\psi\psi''\,dx$ מדומה טהור, וערך התצפית של $\hat p$ ההרמיטי ממשי; לכן הוא אפס'
         correct: true
         feedback: >-
           בדיוק. ובאותה דרך: $|\varphi(p)|^2$ זוגית ב-$p$ לכל $\psi$ ממשית, כי $\varphi(-p)=\varphi(p)^*$.

@@ -203,7 +203,7 @@ questions:
     correctFeedback: >-
       נכון. גזירה לפי $a$ של $\int e^{-ax^2}dx=\sqrt{\pi}\,a^{-1/2}$ נותנת $\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$,
       וכפל ב-$\sqrt{a/\pi}$ נותן $\frac{1}{2a}$. לכן $\sigma=\frac{1}{\sqrt{2a}}$.
-    wrongFeedback: 'גזרו את $\int e^{-ax^2}dx=\sqrt{\pi/a}$ לפי $a$: $-\frac{d}{da}$ מוריד $x^2$.'
+    wrongFeedback: 'גזרו את $\int e^{-ax^2}dx=\sqrt{\pi/a}$ לפי $a$; הגזירה מורידה $x^2$: $\frac{d}{da}e^{-ax^2}=-x^2e^{-ax^2}$.'
     commonWrong:
       - expr: '1/a'
         feedback: >-
@@ -256,12 +256,12 @@ questions:
     commonWrong:
       - expr: 'sqrt(pi/a)*exp(b^2/(2*a))'
         feedback: >-
-          פתחו את $-a\left(x-\frac b{2a}\right)^2=-ax^2+bx-\frac{b^2}{4a}$: הקבוע שצריך להחזיר הוא $\frac{b^2}{4a}$.
+          פתחו את הריבוע: $a\left(x-\frac b{2a}\right)^2=ax^2-bx+\frac{b^2}{4a}$. הקבוע שצריך להחזיר הוא $\frac{b^2}{4a}$.
         misconception: MC-c0-complete-square-factor
       - expr: 'sqrt(pi/a)*exp(-b^2/(4*a))'
         feedback: >-
-          טעות סימן: $-a(x-x_0)^2$ מוריד $\frac{b^2}{4a}$, ולכן מחזירים $+\frac{b^2}{4a}$. בדיקה: עבור $b>0$ המעריך
-          $-ax^2+bx$ חיובי בחלק מהתחום, והאינטגרל גדול מ-$\sqrt{\pi/a}$.
+          טעות סימן: $bx-ax^2=-a(x-x_0)^2+\frac{b^2}{4a}$ עם $x_0=\frac{b}{2a}$; הריבוע לבדו מוריד $\frac{b^2}{4a}$, ולכן
+          מחזירים $+\frac{b^2}{4a}$. בדיקה: עבור $b>0$ המעריך $bx-ax^2$ חיובי בחלק מהתחום, והאינטגרל גדול מ-$\sqrt{\pi/a}$.
         misconception: MC-c0-complete-square-factor
       - expr: 'sqrt(pi/a)'
         feedback: >-

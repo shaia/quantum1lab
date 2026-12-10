@@ -39,7 +39,7 @@ questions:
           $\braket{\phi|\psi}=3-4i$ ו-$\braket{\psi|\phi}=3+4i$.
         misconception: MC-c2-inner-product-symmetric
       - text: '$-3+4i$'
-        feedback: 'הצמוד המרוכב הופך את סימן החלק המדומה בלבד; $-3+4i$ הוא $-(3-4i)$.'
+        feedback: 'הצמוד המרוכב הופך את סימן החלק המדומה בלבד. כאן התהפכו שני הסימנים, וזה המספר הנגדי: $(-1)\cdot(3-4i)=-3+4i$.'
       - text: '$5$'
         feedback: >-
           $5=|\braket{\phi|\psi}|$, הערך המוחלט. $\braket{\psi|\phi}$ הוא מספר מרוכב עם אותו ערך מוחלט, הצמוד.

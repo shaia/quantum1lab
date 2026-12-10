@@ -63,7 +63,7 @@ questions:
           - kind: check
             text: >-
               מדידה ישירה של $\hat B$ על $\ket1$, מצב עצמי של $\hat B$, נותנת $1$ בוודאות. המדידה של $\hat A$ באמצע, שאינו מתחלף עם
-              $\hat B$, יצרה מצב חדש שבו גם $0$ ו-$-1$ אפשריים. ההסתברויות של $\hat B$ ב-$\ket{a_+}$ מסתכמות ל-$1$.
+              $\hat B$, יצרה מצב חדש שבו גם $B=0$ ו-$B=-1$ אפשריים. ההסתברויות של $\hat B$ ב-$\ket{a_+}$ מסתכמות ל-$1$.
           - kind: result
             text: >-
               המצב אחרי המדידה $\frac{\ket1+\sqrt2\ket2+\ket3}{2}$; $P(B=1,0,-1)=\tfrac14,\tfrac12,\tfrac14$; ההסתברות של הסדרה $\tfrac{1}{16}$,
@@ -142,7 +142,7 @@ questions:
         objectives: [OBJ-3.4-2, OBJ-3.5-1, OBJ-3.5-2]
         prompt: >-
           הראו ש-$\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, וגזרו את ההסתברות $P_-(t)$ שמדידת
-          $\hat S_z$ ברגע $t$ תיתן $-\tfrac\hbar2$.
+          $\hat S_z$ ברגע $t$ תיתן $S_z=-\tfrac\hbar2$.
         solution:
           - kind: given
             text: '$\hat H=\frac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$ עם $|\hat n|=1$, אינו תלוי בזמן; $\ket{\psi(0)}=\ket+$.'

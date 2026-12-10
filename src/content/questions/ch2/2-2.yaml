@@ -69,7 +69,7 @@ questions:
     answer: -0.565685424949
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\braket{u_-|\psi}=\frac{1}{5\sqrt2}(3-4i)$, והחלק המדומה $-\frac{4}{5\sqrt2}=-\frac{2\sqrt2}{5}$. (וקטורי הבסיס
+      נכון. $\braket{u_-|\psi}=\frac{1}{5\sqrt2}(3-4i)$, והחלק המדומה $\mathrm{Im}\braket{u_-|\psi}=-\frac{4}{5\sqrt2}=-\frac{2\sqrt2}{5}$. (וקטורי הבסיס
       ממשיים, ולכן כאן הצמוד אינו משנה דבר בברא.)
     wrongFeedback: '$\braket{u_-|\psi}=\frac{1}{\sqrt2}\left(\braket{1|\psi}-\braket{2|\psi}\right)$.'
     commonWrong:
@@ -305,14 +305,14 @@ questions:
     domain: [-2, 2]
     correctFeedback: >-
       נכון. $\braket{f|\psi}=\frac{1}{\sqrt3}(a+i-1)$, וריבוע הערך המוחלט $\frac{(a-1)^2+1^2}{3}$. ב-$a=1$ המקדם הוא
-      $\frac{i}{\sqrt3}$: המחוברים $a$ ו-$-1$ מבטלים זה את זה.
+      $\frac{i}{\sqrt3}$: החלק הממשי $a-1$ מתאפס, כי שני המחוברים שלו מבטלים זה את זה.
     wrongFeedback: >-
       קודם חברו את שלושת המחוברים למספר מרוכב אחד, $\frac{1}{\sqrt3}\left((a-1)+i\right)$, ורק אז קחו ערך מוחלט בריבוע.
     commonWrong:
       - expr: '(a^2+2)/3'
         feedback: >-
           $\frac{|a|^2+|i|^2+|-1|^2}{3}$: לקחתם ערך מוחלט של כל מחובר לחוד. $|z_1+z_2|^2\neq|z_1|^2+|z_2|^2$; איבר ההצלבה
-          $-2a$ הוא מה שמבטל את המקדם ב-$a=1$.
+          $2\,\mathrm{Re}\left(a^*\cdot(-1)\right)=-2a$ הוא מה שמבטל את המקדם ב-$a=1$.
         misconception: MC-c2-cross-terms-dropped
       - expr: '((a-1)^2+1)/sqrt(3)'
         feedback: 'הגורם $\frac{1}{\sqrt3}$ של $\ket{f}$ עולה בריבוע יחד עם המקדם: $\frac13$.'
@@ -345,7 +345,7 @@ questions:
           המקדמים עצמם, או ערכים מוחלטים ביותר מבסיס אחד.
       - text: 'מקדמים עם אותם ערכים מוחלטים נבדלים רק בפאזות, ופאזות אינן משנות את המצב'
         feedback: >-
-          רק פאזה גלובלית אינה משנה. כאן הרכיב השני הוכפל ב-$-1$ והראשון לא: פאזה יחסית, ו-$\ket{u_+}\perp\ket{u_-}$.
+          רק פאזה גלובלית אינה משנה. כאן הרכיב השני הוכפל ב-$e^{i\pi}=-1$ והראשון לא: פאזה יחסית, ו-$\ket{u_+}\perp\ket{u_-}$.
         misconception: MC-c2-relative-phase-irrelevant
       - text: 'מיחס השלמות, המצב נקבע לגמרי מ-$\sum_n|\braket{n|\psi}|^2=1$'
         feedback: >-

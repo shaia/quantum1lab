@@ -209,7 +209,7 @@ questions:
           - text: 'גודל נשמר אם הוא מתחלף עם $\hat H$; $\hat H$ מתחלף עם עצמו, ו-$\hat p$ לא, כי הפוטנציאל אינו סימטרי להזזות'
             correct: true
             feedback: >-
-              בדיוק. הזזה ב-$b$ משנה את $\hat H$ בקבוע $-Fb$; ההמילטוניאן "יודע" איפה החלקיק, ולכן התנע אינו נשמר.
+              בדיוק. הזזה ב-$b$ משנה את $\hat H$ בקבוע: $\hat H\to\hat H-Fb$; ההמילטוניאן "יודע" איפה החלקיק, ולכן התנע אינו נשמר.
           - text: 'התנע ושאר הגדלים המכניים נשמרים תמיד בתורה סגורה'
             feedback: >-
               שימור תנע דורש סימטריה תחת כל ההזזות. כאן $V=-Fx$ אינו סימטרי, ו-$\frac{d}{dt}\langle\hat p\rangle=F$.
@@ -371,7 +371,7 @@ questions:
           - text: 'שוויון ברוברטסון מחייב $(\hat p-\langle\hat p\rangle)\psi\propto i(\hat x-\langle\hat x\rangle)\psi$, ופתרון המשוואה הזו הוא גאוסיאן'
             correct: true
             feedback: >-
-              בדיוק. המשוואה $-i\hbar\psi'=i\lambda x\psi$ נותנת $\psi\propto e^{-\lambda x^2/(2\hbar)}$, ו-$e^{-|x|/a}$ אינה כזו.
+              בדיוק. המשוואה $\hat p\psi=-i\hbar\psi'=i\lambda x\psi$ נותנת $\psi\propto e^{-\lambda x^2/(2\hbar)}$, ו-$e^{-|x|/a}$ אינה כזו.
           - text: 'כל מצב מקיים $\Delta x\,\Delta p=\frac\hbar2$, כי זה עקרון אי-הוודאות'
             feedback: >-
               העיקרון הוא אי-שוויון. כאן המכפלה $\frac{\hbar}{\sqrt2}$, ובפונקציית מדרגה על קטע היא אינסופית.

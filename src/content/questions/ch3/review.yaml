@@ -180,7 +180,7 @@ questions:
       נכון. הערכים העצמיים $0$ ו-$2\ \mathrm{eV}$ עם $\frac{\ket1\mp\ket2}{\sqrt2}$, ו-$P_2(t)=\sin^2\frac{(1\ \mathrm{eV})t}{\hbar}$. $P_2=1$ לראשונה
       ב-$t=\frac{\pi\hbar}{2\ \mathrm{eV}}=\frac{\pi\cdot0.658212\ \mathrm{fs}}{2}\approx1.03\ \mathrm{fs}$.
     wrongFeedback: >-
-      לכסנו את $\hat H$, כתבו את $\ket1$ בבסיס העצמי, והפאזה היחסית בין הרכיבים היא $e^{-i(2\ \mathrm{eV})t/\hbar}$. מעבר מלא כשהיא $-1$.
+      לכסנו את $\hat H$, כתבו את $\ket1$ בבסיס העצמי, והפאזה היחסית בין הרכיבים היא $e^{-i(2\ \mathrm{eV})t/\hbar}$. מעבר מלא כשהיא $e^{-i\pi}=-1$.
     commonWrong:
       - value: 2.067833848
         feedback: >-

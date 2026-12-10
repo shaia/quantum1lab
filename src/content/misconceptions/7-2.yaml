@@ -40,7 +40,7 @@
 - id: MC-c7-ladder-never-stops
   title: חושבים שאופרטור ההשמדה ממשיך לרדת מתחת למצב היסוד
   belief: >-
-    $\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $-\tfrac12\hbar\omega$, וכן הלאה: הסולם אינסופי בשני הכיוונים.
+    $\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $E_{-1}=-\tfrac12\hbar\omega$, וכן הלאה: הסולם אינסופי בשני הכיוונים.
   truth: >-
     $\lVert\hat a\ket{E}\rVert^2=\frac{E}{\hbar\omega}-\frac12\ge0$, ולכן הירידה חייבת להיעצר במצב שבו $\hat a\ket{0}=0$,
     וקטור האפס, שאינו מצב. מכאן $E_0=\tfrac12\hbar\omega$.

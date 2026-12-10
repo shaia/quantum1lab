@@ -11,11 +11,11 @@
 - id: MC-c4-derivative-hermitian
   title: הנגזרת לפי המקום היא אופרטור הרמיטי
   belief: >-
-    $\hat D=\frac{d}{dx}$ הרמיטי, כי הוא "ממשי"; ה-$-i\hbar$ ב-$\hat p$ הוא רק עניין של יחידות.
+    $\hat D=\frac{d}{dx}$ הרמיטי, כי הוא "ממשי"; הגורם שלפני $\hat D$ ב-$\hat p=-i\hbar\hat D$ הוא רק עניין של יחידות.
   truth: >-
     באינטגרציה בחלקים (עם $\psi\to0$ באינסוף) $\braket{\phi|\hat D\psi}=-\braket{\hat D\phi|\psi}$: $\hat D$ אנטי-הרמיטי.
-    למשל ב-$\psi=e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\hat D\psi}=ik_0$, מדומה. הכפל ב-$-i\hbar$
-    הופך אותו להרמיטי.
+    למשל ב-$\psi=e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\hat D\psi}=ik_0$, מדומה. לכן $\hat p=-i\hbar\hat D$
+    הרמיטי: הכפל במקדם המדומה הופך אותו להרמיטי.
   remedy: { lesson: '4.2', label: 'למה יש i באופרטור התנע' }
 
 - id: MC-c4-translation-direction
@@ -78,7 +78,7 @@
     $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{+ipx/\hbar}\psi(x)\,dx$.
   truth: >-
     $\varphi(p)=\braket{p|\psi}=\int\braket{p|x}\braket{x|\psi}\,dx$, ו-$\braket{p|x}=\braket{x|p}^*=e^{-ipx/\hbar}/\sqrt{2\pi\hbar}$.
-    עם הסימן ההפוך, $e^{ip_0x/\hbar}$ היה נותן התפלגות סביב $-p_0$.
+    עם הסימן ההפוך, $e^{ip_0x/\hbar}$ היה נותן התפלגות סביב $p=-p_0$.
   remedy: { lesson: '4.2', label: 'התמרת פורייה בין ההצגות' }
 
 - id: MC-c4-fourier-normalisation

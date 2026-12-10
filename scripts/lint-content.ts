@@ -702,6 +702,72 @@ for (const g of glossary) {
   }
 }
 
+/* ------------------------------------------------------------------ bidi */
+
+/**
+ * Bidi (CLAUDE.md, "Hebrew & RTL"): a "-" or "=" at the edge of an inline formula is a neutral character, and in
+ * right-to-left text the bidi algorithm can carry it to the wrong side of the formula: "$-2\ \mathrm{eV}$" next to
+ * Hebrew can display as "2 eV-". Inline math ($…$, never $$…$$; split as tex() splits it) whose TeX, trimmed, starts
+ * with "-" or ends with "-" or "=" is flagged when the nearest character outside it on either side, on the same line
+ * and skipping spaces and the ** of bold, is a Hebrew letter. A formula with no Hebrew neighbour (a choice that is
+ * only "$-V_0<E<0$") is left alone, and so is a final "-" that is a subscript, a superscript or a command's argument
+ * ("$\lambda_-$", "$\ket-$"): it is drawn inside the formula, not at its edge.
+ */
+const HEBREW = /[֐-׿]/;
+function bidiProblems(text: string): string[] {
+  const out: string[] = [];
+  const parts = text.split(/(\$\$[^$]+\$\$|\$[^$]+\$)/g);
+  parts.forEach((part, i) => {
+    if (i % 2 === 0 || part.startsWith('$$')) return;
+    const src = part.slice(1, -1).trim();
+    const before = (parts[i - 1] ?? '').split('\n').at(-1)!.replace(/[\s*]+$/, '').at(-1) ?? '';
+    const after = (parts[i + 1] ?? '').split('\n')[0].replace(/^[\s*]+/, '')[0] ?? '';
+    if (!HEBREW.test(before) && !HEBREW.test(after)) return;
+    if (src.startsWith('-')) {
+      out.push(`inline math "${part}" starts with "-" next to Hebrew: put the formula in a form that starts with a symbol (name the quantity: "$E=-2\\ \\mathrm{eV}$", not "$-2\\ \\mathrm{eV}$") or move it to display math`);
+    }
+    const end = src.at(-1);
+    if (end === '=' || (end === '-' && !/(?:[_^]|\\[a-zA-Z]+)\s*-$/.test(src))) {
+      out.push(`inline math "${part}" ends with "${end}" next to Hebrew: complete the equation, say the "${end}" in Hebrew words, or move it to display math`);
+    }
+  });
+  return out;
+}
+/** An MDX body: prose lines and "…" attributes (captions); $$ blocks, tex="…" cards and JSX expression props are not inline math. */
+function mdxBidiProblems(body: string): string[] {
+  const out: string[] = [];
+  let inMath = false;
+  body.split('\n').forEach((raw, i) => {
+    if (raw.trim() === '$$') inMath = !inMath;
+    if (inMath) return;
+    const line = raw.replace(/=\{(?:[^{}]|\{[^{}]*\})*\}/g, '').replace(/\btex="[^"]*"/g, '');
+    for (const p of bidiProblems(line)) out.push(`body line ${i + 1}: ${p}`);
+  });
+  return out;
+}
+for (const { file, data } of banks) {
+  for (const q of data?.questions ?? []) {
+    for (const [where, text] of texStrings(q, q.id)) for (const p of bidiProblems(text)) fail(`${file} ${q.id}`, `${where}: ${p}`);
+  }
+}
+for (const m of misconceptions as unknown as { file: string; id: string; belief?: string; truth?: string; remedy?: { label?: string } }[]) {
+  for (const [k, v] of [['belief', m.belief], ['truth', m.truth], ['remedy.label', m.remedy?.label]] as const) {
+    if (typeof v === 'string') for (const p of bidiProblems(v)) fail(`${m.file} ${m.id}`, `${m.id}.${k}: ${p}`);
+  }
+}
+for (const g of glossary as unknown as { file: string; id: string; definition?: string }[]) {
+  if (typeof g.definition === 'string') for (const p of bidiProblems(g.definition)) fail(`${g.file} ${g.id}`, `${g.id}.definition: ${p}`);
+}
+for (const { file, data } of workbooks) {
+  for (const item of [...(data?.practice ?? []), ...(data?.challenge ?? [])]) {
+    const fields: [string, unknown][] = [['prompt', item.prompt], ['answer', item.answer], ...(item.solution ?? []).map((st, i): [string, unknown] => [`solution step ${i + 1}`, st.text])];
+    for (const [k, v] of fields) if (typeof v === 'string') for (const p of bidiProblems(v)) fail(`${file} ${item.id}`, `${k}: ${p}`);
+  }
+}
+for (const { file, body } of [...lessons, ...summaries.map((sm) => ({ file: sm.file, body: sm.body }))]) {
+  for (const p of mdxBidiProblems(body)) fail(file, p);
+}
+
 /* --------------------------------------------------------------- report */
 
 if (pending.length) {

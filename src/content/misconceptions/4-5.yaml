@@ -15,7 +15,7 @@
     $\hat A_H(t)=e^{-i\hat Ht/\hbar}\hat A\,e^{i\hat Ht/\hbar}$.
   truth: >-
     $\hat A_H(t)=\hat U^\dagger(t)\hat A\,\hat U(t)=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar}$, כך ש-$\braket{\psi(0)|\hat A_H|\psi(0)}=\braket{\psi(t)|\hat A|\psi(t)}$.
-    בסדר ההפוך מתקבל ערך התצפית בזמן $-t$: לחלקיק חופשי $\hat x-\frac{\hat p t}{m}$ במקום $\hat x+\frac{\hat p t}{m}$.
+    בסדר ההפוך מתקבל ערך התצפית $\braket{\psi(-t)|\hat A|\psi(-t)}$, בזמן ההפוך בסימן: לחלקיק חופשי $\hat x-\frac{\hat p t}{m}$ במקום $\hat x+\frac{\hat p t}{m}$.
   remedy: { lesson: '4.5', label: 'האופרטור בתמונת הייזנברג' }
 
 - id: MC-c4-conserved-means-sharp

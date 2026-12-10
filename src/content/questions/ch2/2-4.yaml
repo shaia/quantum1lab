@@ -76,7 +76,7 @@ questions:
     correctFeedback: >-
       נכון. $\det(H-\lambda)=(2-\lambda)(3-\lambda)-|1-i|^2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$. וקטור עצמי:
       $\frac{1}{\sqrt6}\begin{pmatrix}1-i\\ 2\end{pmatrix}$. בדיקה: סכום הערכים העצמיים $5$ הוא העקבה, ומכפלתם $4$ היא הדטרמיננטה.
-    wrongFeedback: 'פתרו $\det(H-\lambda)=0$; איבר מחוץ לאלכסון תורם $-(1-i)(1+i)=-|1-i|^2$.'
+    wrongFeedback: 'פתרו $\det(H-\lambda)=0$; האיברים מחוץ לאלכסון תורמים: $\det(H-\lambda)=(2-\lambda)(3-\lambda)-(1-i)(1+i)$, ו-$(1-i)(1+i)=|1-i|^2$.'
     commonWrong:
       - value: 3
         feedback: >-

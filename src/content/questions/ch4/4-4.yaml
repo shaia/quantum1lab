@@ -115,7 +115,7 @@ questions:
         misconception: MC-c4-ehrenfest-classical-always
       - text: '$+\langle V''(\hat x)\rangle$'
         feedback: >-
-          הכוח הוא $-V'$: חלקיק מואץ אל עבר פוטנציאל נמוך. הסימן בא מ-$\frac i\hbar\cdot i\hbar=-1$.
+          הכוח הוא $F=-V'$: חלקיק מואץ אל עבר פוטנציאל נמוך. הסימן בא מ-$\frac i\hbar\cdot i\hbar=-1$.
         misconception: MC-c4-ehrenfest-commutator-sign
       - text: '$0$, כי התנע נשמר'
         feedback: >-
@@ -271,7 +271,7 @@ questions:
           גבוהים יותר.
       - text: 'משפט אהרנפסט אומר שבכל פוטנציאל $\langle\hat x\rangle$ נע לפי ניוטון'
         feedback: >-
-          המשפט נותן $-\langle V'(\hat x)\rangle$, לא $-V'(\langle\hat x\rangle)$. כאן הם שווים בגלל הליניאריות של $V'$, לא באופן כללי.
+          המשפט נותן $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ולא $\frac{d}{dt}\langle\hat p\rangle=-V'(\langle\hat x\rangle)$. כאן הם שווים בגלל הליניאריות של $V'$, לא באופן כללי.
         misconception: MC-c4-ehrenfest-classical-always
       - text: 'רק אם החבילה צרה מאוד, כך שהיא מתנהגת כמו נקודה'
         feedback: >-
@@ -368,15 +368,15 @@ questions:
       נכון. $\frac{d}{dt}\langle\hat p\rangle=-\langle4\lambda\hat x^3\rangle$, ולגאוסיאן $\langle\hat x^3\rangle=a^3+3as^2$. האיבר
       $3as^2$ הוא התיקון הקוונטי לחוק ניוטון, והוא נעלם רק כש-$s\ll a$.
     wrongFeedback: >-
-      משפט אהרנפסט נותן $-\langle V'(\hat x)\rangle$, ממוצע על פני ההתפלגות. חשבו $\langle\hat x^3\rangle$ לגאוסיאן.
+      משפט אהרנפסט נותן $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ממוצע על פני ההתפלגות. חשבו $\langle\hat x^3\rangle$ לגאוסיאן.
     commonWrong:
       - expr: '-4*lambda*a^3'
         feedback: >-
-          $-V'(\langle\hat x\rangle)$ הוא הכוח במרכז החבילה. אהרנפסט נותן את הממוצע של הכוח, $-4\lambda\langle\hat x^3\rangle$, וכאן
+          $F(\langle\hat x\rangle)=-V'(\langle\hat x\rangle)$ הוא הכוח במרכז החבילה. אהרנפסט נותן את הממוצע של הכוח, $-4\lambda\langle\hat x^3\rangle$, וכאן
           $\langle\hat x^3\rangle\neq\langle\hat x\rangle^3$.
         misconception: MC-c4-ehrenfest-classical-always
       - expr: '4*lambda*(a^3 + 3*a*s^2)'
-        feedback: 'הכוח הוא $-V''$: $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle=\frac i\hbar\cdot i\hbar\langle V''\rangle$.'
+        feedback: 'הכוח הוא $F=-V''$: $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle=\frac i\hbar\cdot i\hbar\langle V''\rangle$.'
         misconception: MC-c4-ehrenfest-commutator-sign
     hints: ['$\langle(a+u)^3\rangle$ עם $\langle u\rangle=\langle u^3\rangle=0$ ו-$\langle u^2\rangle=s^2$.']
 

@@ -103,14 +103,14 @@ questions:
         feedback: >-
           הממוצע מחלק את ההסתברות לחצאים רק בהתפלגות סימטרית. כאן $P(x<a)=1-e^{-1}\approx0.632$.
         misconception: MC-c0-mean-is-median
-    hints: ['פונקציה קדומה של $\frac1ae^{-x/a}$ היא $-e^{-x/a}$.']
+    hints: ['פונקציה קדומה: $\int\frac1ae^{-x/a}\,dx=-e^{-x/a}+C$.']
 
   - id: Q-0.2-discrete-std
     type: numeric
     objectives: [OBJ-0.2-2]
     level: basic
     prompt: >-
-      מדידה נותנת $-1$ בהסתברות $\frac14$, $0$ בהסתברות $\frac14$ ו-$2$ בהסתברות $\frac12$. חשבו את סטיית התקן
+      מדידה נותנת $x=-1$ בהסתברות $\frac14$, $x=0$ בהסתברות $\frac14$ ו-$x=2$ בהסתברות $\frac12$. חשבו את סטיית התקן
       $\sigma$. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
     answer: 1.299038105677
     tolerance: 0.001
@@ -139,7 +139,7 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      מדידה נותנת $+1$ או $-1$, כל אחד בהסתברות $\frac12$. איזו טענה נכונה?
+      מדידה נותנת $x=+1$ או $x=-1$, כל אחד בהסתברות $\frac12$. איזו טענה נכונה?
     choices:
       - text: 'הממוצע $0$, ואף מדידה בודדת אינה נותנת $0$'
         correct: true
@@ -297,7 +297,7 @@ questions:
         feedback: >-
           $\frac{L^2}{3}=\frac1L\int_0^Lx^2dx$ ממצע את $x^2$ במשקל אחיד $\frac1L$ במקום במשקל $\rho(x)$; זה מה שיוצא
           אם משמיטים את $\int_0^Lx^2\cos\frac{2\pi x}{L}dx$, שאינו אפס כי $x^2$ משתנה לאורך המחזור. הצפיפות מרוכזת
-          יותר באמצע, ולכן $\langle x^2\rangle$ קטן יותר: חסר האיבר $-\frac{L^2}{2\pi^2}$.
+          יותר באמצע, ולכן $\langle x^2\rangle$ קטן יותר: חסר האיבר השלילי ב-$\langle x^2\rangle=\frac{L^2}{3}-\frac{L^2}{2\pi^2}$.
         misconception: MC-c0-mean-unweighted
     hints: ['$\int_0^Lx^2\cos\frac{2\pi x}{L}\,dx=\frac{L^3}{2\pi^2}$.']
 

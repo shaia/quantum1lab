@@ -23,7 +23,7 @@
   belief: >-
     באוסצילטור רק במצב קוהרנטי $\langle\hat x\rangle(t)$ מקיים את משוואת התנועה הקלאסית; במצבים אחרים המרכז זז אחרת.
   truth: >-
-    הכוח $-m\omega^2x$ לינארי, ולכן משפט אהרנפסט מדויק לכל מצב: $\langle\hat x\rangle(t)=\langle\hat x\rangle_0\cos\omega t+\frac{\langle\hat p\rangle_0}{m\omega}\sin\omega t$.
+    הכוח $F=-m\omega^2x$ לינארי, ולכן משפט אהרנפסט מדויק לכל מצב: $\langle\hat x\rangle(t)=\langle\hat x\rangle_0\cos\omega t+\frac{\langle\hat p\rangle_0}{m\omega}\sin\omega t$.
     מה שמיוחד במצב קוהרנטי הוא שהחבילה עצמה שומרת על צורתה ועל אי-ודאות מינימלית.
   remedy: { lesson: '7.5', label: 'משפט אהרנפסט באוסצילטור' }
 

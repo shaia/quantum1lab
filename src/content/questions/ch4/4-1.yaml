@@ -127,7 +127,7 @@ questions:
     objectives: [OBJ-4.1-2]
     level: basic
     prompt: >-
-      חלקיק במצב $\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$. מהי ההסתברות שמדידת מקום תמצא אותו בקטע $-a<x<a$?
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$. מהי ההסתברות שמדידת מקום תמצא אותו בקטע $|x|<a$?
       תשובה מדויקת (למשל בכתיב 1-e^(-3) או 2/3).
     answer: 0.864664716763
     tolerance: 0.001
@@ -164,7 +164,7 @@ questions:
         misconception: MC-c4-f-of-mean
       - text: '$\int_{-\infty}^{\infty}f(x)\,\psi(x)\,dx$'
         feedback: >-
-          בביטוי הזה $\psi$ מופיעה פעם אחת, והוא תלוי בפאזה הגלובלית: החלפת $\psi$ ב-$-\psi$ הופכת את הסימן. ערך
+          בביטוי הזה $\psi$ מופיעה פעם אחת, והוא תלוי בפאזה הגלובלית: ההחלפה $\psi\to-\psi$ הופכת את הסימן. ערך
           תצפית משקלל את $f$ בצפיפות $|\psi|^2$.
         misconception: MC-c4-psi-is-probability
       - text: '$\int_{-\infty}^{\infty}f(x)\,|\psi(x)|\,dx$'
@@ -236,7 +236,7 @@ questions:
     tolerance: 0.001
     correctFeedback: >-
       נכון, $e^{-1/2}\approx0.607$. $\braket{\psi_1|\psi_2}=\int\psi_1^*\psi_2\,dx=\sqrt{2/\pi}\int e^{-2x^2+2x-1}\,dx$, ובהשלמה
-      לריבוע $-2\left(x-\frac12\right)^2-\frac12$ האינטגרל הוא $\sqrt{\pi/2}\,e^{-1/2}$.
+      לריבוע $2x-2x^2-1=-2\left(x-\frac12\right)^2-\frac12$ האינטגרל הוא $\sqrt{\pi/2}\,e^{-1/2}$.
     wrongFeedback: >-
       הכניסו $\int\ket{x}\bra{x}\,dx$ בין הברא לקט: $\braket{\psi_1|\psi_2}=\int\psi_1^*(x)\psi_2(x)\,dx$. השלימו לריבוע במעריך.
     commonWrong:

@@ -133,8 +133,8 @@ questions:
         misconception: MC-c3-exp-entrywise
       - text: 'כל אקספוננט של מטריצה הוא אוניטרי'
         feedback: >-
-          $e^{\mathrm{diag}(1,0)}=\mathrm{diag}(e,1)$ אינו אוניטרי. נחוץ ה-$i$ וגם ש-$\hat H$ הרמיטי: אז המעריך $-i\hat Ht/\hbar$
-          אנטי-הרמיטי.
+          $e^{\mathrm{diag}(1,0)}=\mathrm{diag}(e,1)$ אינו אוניטרי. נחוץ ה-$i$ וגם ש-$\hat H$ הרמיטי: אז $(-i\hat Ht/\hbar)^\dagger=i\hat Ht/\hbar$,
+          כלומר המעריך אנטי-הרמיטי.
         misconception: MC-c3-norm-conserved-automatically
       - text: 'הדטרמיננטה של $\hat U$ היא בעלת ערך מוחלט $1$'
         feedback: >-
@@ -377,7 +377,7 @@ questions:
       - text: 'שני האופרטורים הם פונקציות של אותו $\hat H$ ולכן אלכסוניים באותו בסיס; שם מכפילים מספרים והפאזות מתחברות'
         correct: true
         feedback: >-
-          בדיוק. השתמשנו בכך ש-$-i\hat Ht_1/\hbar$ ו-$-i\hat Ht_2/\hbar$ מתחלפים. ל-$\hat H$ שתלוי בזמן, עם $\hat H(t_1)$
+          בדיוק. השתמשנו בכך שהמעריכים מתחלפים: $[-i\hat Ht_1/\hbar,\,-i\hat Ht_2/\hbar]=0$. ל-$\hat H$ שתלוי בזמן, עם $\hat H(t_1)$
           ו-$\hat H(t_2)$ שאינם מתחלפים, זה כבר לא כך.
       - text: '$e^{\hat A}e^{\hat B}=e^{\hat A+\hat B}$ לכל שתי מטריצות'
         feedback: >-
@@ -407,7 +407,7 @@ questions:
     commonWrong:
       - value: 2.067833848
         feedback: >-
-          ב-$t=\frac{\pi\hbar}{\Delta E}$ הפאזה היחסית היא $-1$, והמצב $\frac{\ket{E_1}-\ket{E_2}}{\sqrt2}$: אורתוגונלי למצב ההתחלתי,
+          ב-$t=\frac{\pi\hbar}{\Delta E}$ הפאזה היחסית היא $e^{-i\pi}=-1$, והמצב $\frac{\ket{E_1}-\ket{E_2}}{\sqrt2}$: אורתוגונלי למצב ההתחלתי,
           לא אותו מצב. סימן יחסי אינו פאזה גלובלית.
         misconception: MC-c3-relative-phase-irrelevant
       - value: 0.658211957
@@ -440,5 +440,5 @@ questions:
       - expr: '(1+cos(sqrt(2)*V*t/hbar))^2/4'
         feedback: >-
           ב-$t=0$ זה נותן $1$, אבל המערכת מתחילה ב-$\ket1$, ולכן $P_3(0)=0$. בדקו את הסימן של הרכיב על $\frac{\ket1-\ket3}{\sqrt2}$:
-          הוא תורם $-\tfrac12$ לאמפליטודה של $\ket3$.
+          התרומה שלו לאמפליטודה של $\ket3$ היא $\frac{1}{\sqrt2}\cdot\left(-\frac{1}{\sqrt2}\right)=-\tfrac12$.
     hints: ['$\braket{3|\psi(t)}=\sum_ne^{-iE_nt/\hbar}\braket{3|n}\braket{n|1}$.']
