@@ -1,0 +1,7 @@
+---
+/** Lesson-4.1 figure: <Spread figure={WaveFunctionView} figureProps={{…}}>. The API is in the header of WaveFunctionView.tsx. */
+import WaveFunctionView, { type WaveFunctionViewProps } from './WaveFunctionView';
+type Props = WaveFunctionViewProps;
+---
+
+<WaveFunctionView client:visible {...Astro.props} />

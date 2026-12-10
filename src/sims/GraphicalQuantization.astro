@@ -1,0 +1,7 @@
+---
+/** Lesson 5.3 figure: <Spread figure={GraphicalQuantization} figureProps={{…}}>. The API is in the header of GraphicalQuantization.tsx. */
+import GraphicalQuantization, { type GraphicalQuantizationProps } from './GraphicalQuantization';
+type Props = GraphicalQuantizationProps;
+---
+
+<GraphicalQuantization client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 5.1 figure: <Spread figure={ShootingMethod} figureProps={{…}}>. The API is in the header of ShootingMethod.tsx. */
+import ShootingMethod, { type ShootingMethodProps } from './ShootingMethod';
+type Props = ShootingMethodProps;
+---
+
+<ShootingMethod client:visible {...Astro.props} />

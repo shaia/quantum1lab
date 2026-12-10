@@ -1,0 +1,66 @@
+---
+/**
+ * Test-only page: mounts every preset of the figure ShootingMethod outside any lesson, so the e2e spec and the visual
+ * check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in
+ * the URL; ?only=<key> shows one figure. Figure ids: fig-dev-sm-<key>, key one of infinite, harmonic, finite,
+ * asymmetric, zoomed.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import ShootingMethod from '~/sims/ShootingMethod.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const all = ['infinite', 'finite', 'harmonic', 'asymmetric'];
+const figs: Fig[] = [
+  { key: 'infinite', title: 'בור אינסופי', props: { preset: 'infinite', presets: all, tasks: ['find-ground', 'no-solution-below'] }, step: { E: 6 } },
+  { key: 'harmonic', title: 'אוסצילטור הרמוני', props: { preset: 'harmonic', tasks: ['find-third', 'no-solution-below'] }, step: { E: -0.3 } },
+  { key: 'finite', title: 'בור סופי', props: { preset: 'finite', V0: 8 }, step: { V0: 14 } },
+  { key: 'asymmetric', title: 'בור א-סימטרי', props: { preset: 'asymmetric', tasks: ['asymmetric-level'] }, step: { E: 2 } },
+  { key: 'zoomed', title: 'הגדלה והצגת הרמות', props: { preset: 'harmonic', E: 2.3, zoom: 6, showLevels: true }, step: { zoom: 1 } },
+];
+---
+
+<BaseLayout title="איור שיטת הירי (בדיקה)" description="דף בדיקה של איור שיטת הירי">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור שיטת הירי: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור שיטת הירי של שיעור 5.1 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-sm-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="הפתרון של המשוואה בלי זמן, מחושב בשיטת נומרוב מהקצה השמאלי, בצירים חסרי ממדים (ħ = m = 1). הרמות שנמצאו הן חישוב מספרי, לא הוכחה."
+          figure={ShootingMethod}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-sm-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll<HTMLElement>('.spread').forEach((el) => { if (!el.querySelector(`#fig-dev-sm-${only}`)) el.style.display = 'none'; });
+</script>

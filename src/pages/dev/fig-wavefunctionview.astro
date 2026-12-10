@@ -1,0 +1,65 @@
+---
+/**
+ * Test-only page: mounts WaveFunctionView outside any lesson, every preset and the tasks, so the e2e spec and the visual
+ * check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-wfv-<key>, key one of gaussian, two-bumps, box, exp-abs, phase-twist, unnormalised, tasks
+ * (`tasks` is a two-bumps state with all three tasks watched; `unnormalised` starts with normalise off).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import WaveFunctionView from '~/sims/WaveFunctionView.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'gaussian', props: { preset: 'gaussian', sigma: 1 }, step: { sigma: 0.5, a: -0.5, b: 0.5 } },
+  { key: 'two-bumps', props: { preset: 'two-bumps', sigma: 0.7, sep: 4 }, step: { sep: 5 } },
+  { key: 'box', props: { preset: 'box', sigma: 1 }, step: { sigma: 0.5 } },
+  { key: 'exp-abs', props: { preset: 'exp-abs', sigma: 1 }, step: { sigma: 1.5 } },
+  { key: 'phase-twist', props: { preset: 'phase-twist', sigma: 1, k0: 2 }, step: { k0: 4 } },
+  { key: 'unnormalised', props: { preset: 'gaussian', sigma: 1, normalise: false }, step: { sigma: 0.5, normalise: false } },
+  {
+    key: 'tasks',
+    props: { preset: 'two-bumps', sigma: 0.7, sep: 4, normalise: false, tasks: ['half', 'same-density', 'normalise'] },
+    step: { preset: 'phase-twist', k0: 3.5, a: 0, b: 8, normalise: false },
+  },
+];
+---
+
+<BaseLayout title="WaveFunctionView (בדיקה)" description="דף בדיקה של איור פונקציית הגל">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>WaveFunctionView: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור פונקציית הגל לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-wfv-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="פונקציית גל על חלון: החלק הממשי, החלק המדומה והצפיפות; הקטע המוצלל נותן את ההסתברות בתוכו. האינטגרלים מחושבים מנוסחה סגורה."
+          figure={WaveFunctionView}
+          figureProps={f.props}
+        >
+          <h2>פונקציית גל: {f.key}</h2>
+          <Step fig={`fig-dev-wfv-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step).replace(/,/g, ', ')}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

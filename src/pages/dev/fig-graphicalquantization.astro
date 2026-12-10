@@ -1,0 +1,64 @@
+---
+/**
+ * Test-only page: mounts the figure GraphicalQuantization in several states outside any lesson, so the e2e spec and the
+ * visual check can drive it before the lesson exists. It is linked from nowhere. The text steps are wired only with ?steps
+ * in the URL. Figure ids: fig-dev-gq-<key>, key one of default, shallow, deep, odd, threshold.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import GraphicalQuantization from '~/sims/GraphicalQuantization.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'default', title: 'ברירת מחדל', props: { z0: 4, tasks: ['one-state', 'three-states', 'threshold'] }, step: { z0: 2.2, highlight: 1 } },
+  { key: 'shallow', title: 'בור רדוד', props: { z0: 1.2, tasks: ['one-state'] }, step: { z0: 3.5, show: 'even' } },
+  { key: 'deep', title: 'בור עמוק', props: { z0: 15, highlight: 4 }, step: { z0: 9 } },
+  { key: 'odd', title: 'מצבים אי-זוגיים', props: { z0: 6.5, show: 'odd' }, step: { show: 'both' } },
+  { key: 'threshold', title: 'ליד סף', props: { V0: 5, a: 1, z0: 3.17, highlight: 2 }, step: { z0: 4.75 } },
+];
+---
+
+<BaseLayout title="איור הפתרון הגרפי (בדיקה)" description="דף בדיקה של איור הפתרון הגרפי של הבור הסופי">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור הפתרון הגרפי: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הפתרון הגרפי של שיעור 5.3 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-gq-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="הפתרון הגרפי של הבור הסופי במישור ξ, η (ללא ממדים, ξ = ka ו-η = κa), עם ħ = m = 1. הרמות בתוך הבור הן E/V₀ = −(η/z₀)²; השורשים נמצאו בחישוב מספרי."
+          figure={GraphicalQuantization}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-gq-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll<HTMLElement>('.spread').forEach((el) => { if (!el.querySelector(`#fig-dev-gq-${only}`)) el.style.display = 'none'; });
+</script>

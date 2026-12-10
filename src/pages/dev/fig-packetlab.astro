@@ -1,0 +1,65 @@
+---
+/**
+ * Test-only page: mounts every mode and potential of the figure PacketLab outside any lesson, so the e2e specs and the visual
+ * check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-pl-<key>, key one of free, free-dx, force, harmonic, quartic, double-well.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PacketLab from '~/sims/PacketLab.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'free', title: 'חלקיק חופשי', props: { mode: 'free', sigma: 0.8, x0: -4, p0: 2, tasks: ['spread-double', 'narrow-fast'] }, step: { sigma: 0.5, t: 0 } },
+  { key: 'free-dx', title: 'חלקיק חופשי: Δx(t) ו-Re Ψ', props: { mode: 'free', sigma: 0.6, x0: 0, p0: 1.5, bottom: 'dx', showRe: true, modes: ['free'] }, step: { bottom: 'x', playing: true } },
+  { key: 'force', title: 'כוח קבוע', props: { potential: 'force', F: 1, tasks: ['force-drift'] }, step: { F: -1 } },
+  { key: 'harmonic', title: 'אוסצילטור הרמוני', props: { potential: 'harmonic', x0: 2, p0: 0, tasks: ['ehrenfest-exact'] }, step: { x0: -3, p0: 1 } },
+  { key: 'quartic', title: 'אוסצילטור עם איבר רביעי', props: { potential: 'quartic', sigma: 0.5, tasks: ['ehrenfest-fails'] }, step: { sigma: 1.2 } },
+  { key: 'double-well', title: 'בור כפול', props: { potential: 'double-well', sigma: 0.5, x0: -1.5, t: 5, showRe: true, tasks: ['ehrenfest-fails'] }, step: { playing: true } },
+];
+---
+
+<BaseLayout title="איור חבילת הגלים (בדיקה)" description="דף בדיקה של איור חבילת הגלים בזמן">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור חבילת הגלים: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור חבילת הגלים של שיעורים 4.3-4.5 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-pl-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="חבילת גלים גאוסית בחישוב מספרי (אופרטור מפוצל), בצירים חסרי ממדים (ħ = m = 1): הצפיפות והפוטנציאל למעלה, המקום הממוצע מול המסלול הקלאסי למטה."
+          figure={PacketLab}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-pl-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll<HTMLElement>('.spread').forEach((el) => { if (!el.querySelector(`#fig-dev-pl-${only}`)) el.style.display = 'none'; });
+</script>

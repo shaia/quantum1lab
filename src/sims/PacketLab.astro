@@ -1,0 +1,7 @@
+---
+/** Lesson 4.3-4.5 figure: <Spread figure={PacketLab} figureProps={{…}}>. The API is in the header of PacketLab.tsx. */
+import PacketLab, { type PacketLabProps } from './PacketLab';
+type Props = PacketLabProps;
+---
+
+<PacketLab client:visible {...Astro.props} />
