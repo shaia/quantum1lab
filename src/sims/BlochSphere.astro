@@ -1,0 +1,7 @@
+---
+/** Lesson-3.2/3.3/3.5/8.4 figure: <Spread figure={BlochSphere} figureProps={{…}}>. The API is in the header of BlochSphere.tsx. */
+import BlochSphere, { type BlochSphereProps } from './BlochSphere';
+type Props = BlochSphereProps;
+---
+
+<BlochSphere client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 5.1-5.4 figure: <Spread figure={WellExplorer} figureProps={{…}}>. The API is in the header of WellExplorer.tsx. */
+import WellExplorer, { type WellExplorerProps } from './WellExplorer';
+type Props = WellExplorerProps;
+---
+
+<WellExplorer client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 6.2-6.4, 9.3 figure: <Spread figure={ScatteringLab} figureProps={{…}}>. The API is in the header of ScatteringLab.tsx. */
+import ScatteringLab, { type ScatteringLabProps } from './ScatteringLab';
+type Props = ScatteringLabProps;
+---
+
+<ScatteringLab client:visible {...Astro.props} />

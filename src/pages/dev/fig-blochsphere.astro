@@ -1,0 +1,60 @@
+---
+/**
+ * Test-only page: mounts the shared figure BlochSphere in every mode outside any lesson, so the e2e spec and the visual
+ * check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-bs-<key>, key one of state, axis, robertson, precess-z, precess-tilt, mixed.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import BlochSphere from '~/sims/BlochSphere.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'state', title: 'מצב טהור', props: { mode: 'state', theta: 1.0, phi: 0.5, tasks: ['equator', 'along-x'] }, step: { theta: Math.PI / 2, phi: 0 } },
+  { key: 'axis', title: 'מצב טהור וציר מדידה', props: { mode: 'state', theta: 1.2, phi: 2.0, axis: { theta: Math.PI / 2, phi: 0 }, presets: ['state'] }, step: { axis: { theta: 0, phi: 0 } } },
+  { key: 'robertson', title: 'חסם רוברטסון', props: { mode: 'state', theta: 0.9, phi: 0.7, presets: ['state'], tasks: ['robertson-equal'] }, step: { theta: 1, phi: 0 } },
+  { key: 'precess-z', title: 'פרסציה סביב z', props: { mode: 'precess', theta: Math.PI / 2, phi: 0, fieldTheta: 0, omega: 1, tasks: ['full-flip'] }, step: { t: 1.5 } },
+  { key: 'precess-tilt', title: 'פרסציה בשדה מוטה', props: { mode: 'precess', theta: 0, phi: 0, fieldTheta: Math.PI / 2, omega: 1, t: 1, presets: ['precess'], tasks: ['full-flip'] }, step: { t: Math.PI } },
+  { key: 'mixed', title: 'מצב מעורב', props: { mode: 'mixed', theta: 1.0, phi: 0.5, r: 0.6, tasks: ['maximally-mixed'] }, step: { r: 0 } },
+];
+---
+
+<BaseLayout title="איור כדור בלוך (בדיקה)" description="דף בדיקה של איור כדור בלוך">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור כדור בלוך: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור כדור בלוך של שיעורים 3.2, 3.3, 3.5 ו-8.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-bs-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`כדור בלוך של ספין חצי: ${f.title}. כל המספרים מחושבים במנוע הפיזיקה, ביחידות ħ/2.`}
+          figure={BlochSphere}
+          figureProps={f.props}
+        >
+          <h2>{f.title}</h2>
+          <Step fig={`fig-dev-bs-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

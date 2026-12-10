@@ -1,0 +1,71 @@
+---
+/**
+ * Test-only page: mounts every preset and mode of the figure WellExplorer outside any lesson, so the e2e specs and the visual
+ * check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-we-<key>, key one of infinite, infinite-evolve, finite, finite-shallow, finite-evolve, delta,
+ * double-closed, double-open, oscillator, oscillator-evolve.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import WellExplorer from '~/sims/WellExplorer.astro';
+import { V0Of } from '~/sims/wellexplorer-model';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'infinite', title: 'בור אינסופי', props: { preset: 'infinite', n: 2, show: 'both', tasks: ['nodes-3'] }, step: { n: 4, show: 'density' } },
+  { key: 'infinite-evolve', title: 'בור אינסופי: התפתחות בזמן', props: { preset: 'infinite', mode: 'evolve', presets: ['infinite'], tasks: ['revival'] }, step: { t: 1.2732395447 } },
+  { key: 'finite', title: 'בור סופי', props: { preset: 'finite', V0: 40, n: 3, show: 'both', tasks: ['nodes-3', 'finite-three', 'shallow-one', 'forbidden-prob'] }, step: { n: 4 } },
+  { key: 'finite-shallow', title: 'בור סופי רדוד', props: { preset: 'finite', V0: V0Of(1.2, 1), show: 'density', presets: ['finite'] }, step: { z0: 3.5 } },
+  { key: 'finite-evolve', title: 'בור סופי: התפתחות בזמן', props: { preset: 'finite', V0: 20, mode: 'evolve', show: 'both', presets: ['finite', 'oscillator'] }, step: { playing: true } },
+  { key: 'delta', title: 'בור δ', props: { preset: 'delta', alpha: 1.5, show: 'density' }, step: { alpha: 2.5 } },
+  { key: 'double-closed', title: 'שני בורות δ, קרובים', props: { preset: 'double-delta', alpha: 1, d: 0.8, show: 'both', presets: ['double-delta', 'delta'], tasks: ['double-odd'] }, step: { d: 3 } },
+  { key: 'double-open', title: 'שני בורות δ, רחוקים', props: { preset: 'double-delta', alpha: 1, d: 3, n: 2, show: 'both', presets: ['double-delta'] }, step: { n: 1 } },
+  { key: 'oscillator', title: 'אוסצילטור הרמוני', props: { preset: 'oscillator', n: 4, show: 'both', tasks: ['nodes-3'] }, step: { n: 5 } },
+  { key: 'oscillator-evolve', title: 'אוסצילטור: התפתחות בזמן', props: { preset: 'oscillator', mode: 'evolve', coeffs: [[0, 1, 0], [1, 1, 0]], presets: ['oscillator', 'infinite'] }, step: { playing: true } },
+];
+---
+
+<BaseLayout title="איור הבורות (בדיקה)" description="דף בדיקה של איור הבורות החד-ממדיים">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור הבורות: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הבורות של שיעורים 5.1-5.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-we-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="רמות האנרגיה והפונקציות העצמיות של בור חד-ממדי, בצירים חסרי ממדים (ħ = m = 1). רמות הבור האינסופי, בור δ והאוסצילטור מנוסחה סגורה; רמות הבור הסופי ושני בורות δ הן שורשים של תנאי ההתאמה, שנמצאו בחישוב מספרי."
+          figure={WellExplorer}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-we-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll<HTMLElement>('.spread').forEach((el) => { if (!el.querySelector(`#fig-dev-we-${only}`)) el.style.display = 'none'; });
+</script>

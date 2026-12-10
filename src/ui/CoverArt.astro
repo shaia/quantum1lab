@@ -1,62 +1,114 @@
 ---
 /**
- * Cover illustration: the definition of a limit drawn exactly. The sequence aₙ = 1 + (−1)ⁿ·1.2/n, its limit
- * L = 1, the ε-band (L − ε, L + ε) with ε = 0.14, and the first index N from which every term stays inside
- * the band. N comes from firstN() in src/math/analysis.ts (here N = 9, since 1.2/n < 0.14 ⇔ n > 8.57; ε is chosen so that no term sits on the band edge, where rounding would decide), and each
- * point is classed in or out of the band from its own value, so the picture is a check on the numbers, not a
- * decoration (tests/e2e/home.spec.ts reads it back). Points draw themselves in once, unless the reader asked
- * for stillness.
+ * Cover illustration, drawn at build time from src/physics: a finite well (a = 1, V₀ = 18, so z₀ = 6 and four bound
+ * states), its levels as dashed lines, and the third eigenfunction drawn on its level with ψ as a solid line, |ψ|² as a
+ * shaded area and the classically forbidden region (E < V, outside the well) hatched. The colours are the quantum
+ * tokens of tokens.css (V = ink, level = dashed, ψ = solid, |ψ|² = filled, forbidden = hatched), so the cover is the
+ * legend of the figures inside. The picture is a check on the numbers, not a decoration: the node count is counted on
+ * the drawn curve (tests/e2e/home.spec.ts reads it back: data-nodes must be 2 = n − 1 for n = 3).
  */
-import { firstN } from '~/math/analysis';
+import { finiteWellPsi, finiteWellStates } from '~/physics/wells';
 
 const W = 640;
 const H = 420;
-const a = (n: number) => 1 + ((-1) ** n * 1.2) / n;
-const L = 1;
-const eps = 0.14;
-const N = firstN(a, L, eps)!;
-const COUNT = 26;
+const a = 1;
+const V0 = 18;
+const SELECTED = 3;
+const states = finiteWellStates(V0, a);
+const sel = states[SELECTED - 1]!;
 
-const x0 = 56; // n = 0, px
-const dx = (W - x0 - 24) / COUNT;
-const yMin = -0.3;
-const yMax = 1.7;
-const sx = (n: number) => x0 + n * dx;
-const sy = (y: number) => 24 + ((yMax - y) / (yMax - yMin)) * (H - 64); // y-up world
+const xw = 3.2;
+const yTop = 0.22 * V0;
+const yBot = -1.08 * V0;
+const padL = 28;
+const padR = 28;
+const padT = 22;
+const padB = 22;
+const sx = (x: number) => padL + ((x + xw) / (2 * xw)) * (W - padL - padR);
+const sy = (y: number) => padT + ((yTop - y) / (yTop - yBot)) * (H - padT - padB);
 
-const points = Array.from({ length: COUNT }, (_, i) => {
-  const n = i + 1;
-  const v = a(n);
-  return { n, x: sx(n), y: sy(v), inside: Math.abs(v - L) < eps };
-});
+const E = sel.E;
+const gap = 0.45 * Math.min(E - states[SELECTED - 2]!.E, states[SELECTED]!.E - E);
+const N = 480;
+const xs = Array.from({ length: N + 1 }, (_, k) => -xw + (2 * xw * k) / N);
+const psi = xs.map((x) => finiteWellPsi(sel, a, x));
+const peak = Math.max(...psi.map(Math.abs));
+const kPsi = gap / peak;
+const kDen = gap / (peak * peak);
+
+const nodeXs: number[] = [];
+for (let k = 1; k <= N; k++) {
+  if (Math.sign(psi[k - 1]!) !== Math.sign(psi[k]!) && psi[k - 1]! !== 0) {
+    const t = Math.abs(psi[k - 1]!) / (Math.abs(psi[k - 1]!) + Math.abs(psi[k]!));
+    nodeXs.push(xs[k - 1]! + t * (xs[k]! - xs[k - 1]!));
+  }
+}
+
+const pts = (f: (k: number) => number) => xs.map((x, k) => `${sx(x).toFixed(1)},${sy(f(k)).toFixed(1)}`).join(' ');
+const psiLine = pts((k) => E + kPsi * psi[k]!);
+const denLine = pts((k) => E + kDen * psi[k]! * psi[k]!);
+const densityArea = `${sx(xs[0]!).toFixed(1)},${sy(E).toFixed(1)} ${denLine} ${sx(xs[N]!).toFixed(1)},${sy(E).toFixed(1)}`;
+const well = [
+  [-xw, 0],
+  [-a, 0],
+  [-a, -V0],
+  [a, -V0],
+  [a, 0],
+  [xw, 0],
+]
+  .map(([x, y]) => `${sx(x!).toFixed(1)},${sy(y!).toFixed(1)}`)
+  .join(' ');
+const forbidden = [
+  { x: sx(-xw), w: sx(-a) - sx(-xw) },
+  { x: sx(a), w: sx(xw) - sx(a) },
+];
 ---
 
 <svg
   class="cover-art"
   viewBox={`0 0 ${W} ${H}`}
   role="img"
-  aria-label={`סדרה שמתכנסת לגבול L. סביבת האפסילון של L מסומנת משני צדיו, ומהאיבר ה-${N} והלאה כל איברי הסדרה בתוך הסביבה`}
-  data-n={N}
-  data-eps={eps}
+  aria-label="בור פוטנציאל סופי עם ארבע רמות אנרגיה מקווקווות. על הרמה השלישית מצוירת הפונקציה העצמית, עם שני צמתים, וצפיפות ההסתברות שלה מוצללת; האזורים שמחוץ לבור, שאסורים לחלקיק קלאסי, מקווקווים בפסים אלכסוניים"
+  data-n={SELECTED}
+  data-levels={states.length}
+  data-nodes={nodeXs.length}
 >
-  <rect class="band" x={x0} y={sy(L + eps)} width={W - x0 - 12} height={sy(L - eps) - sy(L + eps)} data-top={L + eps} data-bottom={L - eps} />
-  <line class="axis" x1={x0} y1={sy(0)} x2={W - 12} y2={sy(0)} />
-  <line class="axis" x1={x0} y1={sy(yMin)} x2={x0} y2={sy(yMax)} />
-  <line class="limit" x1={x0} y1={sy(L)} x2={W - 12} y2={sy(L)} />
-  <line class="n-line" x1={sx(N) - dx / 2} y1={sy(yMax)} x2={sx(N) - dx / 2} y2={sy(yMin)} />
-  <g class="labels">
-    <text x={x0 - 10} y={sy(L) + 5}>L</text>
-    <text x={x0 - 10} y={sy(L + eps) + 5}>L+ε</text>
-    <text x={x0 - 10} y={sy(L - eps) + 5}>L−ε</text>
-    <text x={sx(N) - dx / 2} y={sy(yMin) + 26}>N</text>
-    <text x={x0 - 10} y={sy(0) + 5}>0</text>
-  </g>
-  <g class="terms">
+  <defs>
+    <pattern id="cover-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="9" class="hatch-line"></line>
+    </pattern>
+  </defs>
+  {
+    forbidden.map((r) => (
+      <g class="forbidden">
+        <rect class="forbidden-fill" x={r.x} y={sy(0)} width={r.w} height={sy(E) - sy(0)}></rect>
+        <rect class="forbidden-hatch" x={r.x} y={sy(0)} width={r.w} height={sy(E) - sy(0)} fill="url(#cover-hatch)"></rect>
+      </g>
+    ))
+  }
+  <g class="levels">
     {
-      points.map((p) => (
-        <circle class={p.inside ? 'in' : 'out'} cx={p.x} cy={p.y} r={p.inside ? 5 : 5.5} data-n={p.n} style={`--i:${p.n}`} />
+      states.map((s, i) => (
+        <line class={i + 1 === SELECTED ? 'level selected' : 'level'} x1={sx(-xw)} y1={sy(s.E)} x2={sx(xw)} y2={sy(s.E)} data-n={i + 1}></line>
       ))
     }
+  </g>
+  <polygon class="density" points={densityArea}></polygon>
+  <polyline class="density-line" points={denLine}></polyline>
+  <polyline class="psi" points={psiLine}></polyline>
+  <polyline class="well" points={well}></polyline>
+  <g class="nodes">
+    {nodeXs.map((x) => <circle class="node" cx={sx(x)} cy={sy(E)} r="4.5"></circle>)}
+  </g>
+  <g class="labels">
+    {
+      states.map((s, i) => (
+        <text x={sx(xw) - 4} y={sy(s.E) - 6} class={i + 1 === SELECTED ? 'selected' : ''}>
+          {`E${'₁₂₃₄₅₆₇₈'[i]}`}
+        </text>
+      ))
+    }
+    <text x={sx(-xw) + 4} y={sy(-V0) - 8}>V(x)</text>
   </g>
 </svg>
 
@@ -67,48 +119,59 @@ const points = Array.from({ length: COUNT }, (_, i) => {
     overflow: visible;
     direction: ltr;
   }
-  .axis {
-    stroke: var(--ink-3);
-    stroke-width: 1;
+  .well {
+    fill: none;
+    stroke: var(--curve);
+    stroke-width: 3.2;
+    stroke-linejoin: round;
   }
-  .band {
-    fill: var(--eps-band);
-    stroke: var(--eps);
-    stroke-width: 1;
-    stroke-dasharray: 5 4;
+  .level {
+    stroke: var(--level);
+    stroke-width: 1.5;
+    stroke-dasharray: 8 6;
+    opacity: 0.85;
   }
-  .limit {
-    stroke: var(--limit);
+  .level.selected {
+    stroke-width: 2.6;
+    opacity: 1;
+  }
+  .psi {
+    fill: none;
+    stroke: var(--psi-re);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .density {
+    fill: var(--density-fill);
+    stroke: none;
+  }
+  .density-line {
+    fill: none;
+    stroke: var(--density);
+    stroke-width: 1.8;
+  }
+  .forbidden-fill {
+    fill: var(--forbidden);
+  }
+  .hatch-line {
+    stroke: var(--forbidden);
+    stroke-width: 2.2;
+  }
+  .node {
+    fill: var(--paper);
+    stroke: var(--ink);
     stroke-width: 2;
-  }
-  .n-line {
-    stroke: var(--ink-2);
-    stroke-width: 1.2;
-    stroke-dasharray: 6 5;
   }
   .labels text {
     font: 600 15px var(--font-ui);
     fill: var(--ink-2);
     text-anchor: end;
   }
-  .labels text:nth-child(4) {
-    text-anchor: middle;
+  .labels text.selected {
+    fill: var(--ink);
+    font-weight: 700;
   }
-  .terms circle {
-    animation: pop 0.5s cubic-bezier(0.3, 0.6, 0.2, 1) both;
-    animation-delay: calc(var(--i) * 70ms);
-  }
-  .terms .in {
-    fill: var(--point-in);
-  }
-  .terms .out {
-    fill: var(--paper);
-    stroke: var(--point-out);
-    stroke-width: 2.2;
-  }
-  @keyframes pop {
-    from {
-      opacity: 0;
-    }
+  .labels text:last-child {
+    text-anchor: start;
   }
 </style>

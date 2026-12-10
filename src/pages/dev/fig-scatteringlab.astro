@@ -1,0 +1,70 @@
+---
+/**
+ * Test-only page: mounts every preset and mode of the figure ScatteringLab outside any lesson, so the e2e spec and the
+ * visual check can drive it before the lessons exist. It is linked from nowhere. The text steps are wired only with ?steps
+ * in the URL. Figure ids: fig-dev-sl-<key>, key one of step, step-above, barrier, barrier-wkb, well, delta, double-delta,
+ * double-barrier, double-barrier-log, density, re.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import ScatteringLab from '~/sims/ScatteringLab.astro';
+import { PRESETS, type PresetId } from '~/sims/scatteringlab-model';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  preset: PresetId;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const all = ['step', 'barrier', 'well', 'delta', 'double-delta', 'double-barrier'];
+const figs: Fig[] = [
+  { key: 'step', preset: 'step', props: { presets: all, tasks: ['above-reflect'] }, step: { E: 1.1 } },
+  { key: 'step-above', preset: 'step', props: { E: 1.2 }, step: { E: 0.5 } },
+  { key: 'barrier', preset: 'barrier', props: { presets: all, tasks: ['tunnel-small'] }, step: { a: 3.2 } },
+  { key: 'barrier-wkb', preset: 'barrier', props: { a: 2, wkb: true, logT: true, E: 0.3 }, step: { a: 4, V0: 8, E: 0.01 } },
+  { key: 'well', preset: 'well', props: { tasks: ['resonance'] }, step: { E: 0.7154 } },
+  { key: 'delta', preset: 'delta', props: { tasks: ['delta-half'] }, step: { E: 1 } },
+  { key: 'double-delta', preset: 'double-delta', props: { logT: true }, step: { alpha: 5, d: 4 } },
+  { key: 'double-barrier', preset: 'double-barrier', props: { tasks: ['resonance'], wkb: true }, step: { E: 0.234 } },
+  { key: 'double-barrier-log', preset: 'double-barrier', props: { logT: true, a: 1, V0: 4, d: 2, E: 0.2 }, step: { a: 2 } },
+  { key: 'density', preset: 'barrier', props: { show: 'density', E: 1.5 }, step: { show: 're' } },
+  { key: 're', preset: 'well', props: { show: 're', E: 0.3 }, step: { show: 'both' } },
+];
+---
+
+<BaseLayout title="איור הפיזור (בדיקה)" description="דף בדיקה של איור הפיזור והמעבר במנהור">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור הפיזור: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור הפיזור החד-ממדי של שיעורים 6.2-6.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-sl-${f.key}`}
+          n={`מ-${f.key}`}
+          caption={`פיזור חד-ממדי, ${PRESETS[f.preset].label}: גל שנופל משמאל; הפתרון מדויק (מטריצת מעבר), והעקומה המנוקדת WKB היא קירוב.`}
+          figure={ScatteringLab}
+          figureProps={{ preset: f.preset, ...f.props }}
+        >
+          <h2>
+            פיזור: {f.key} ({PRESETS[f.preset].label})
+          </h2>
+          <Step fig={`fig-dev-sl-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

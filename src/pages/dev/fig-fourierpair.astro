@@ -1,0 +1,62 @@
+---
+/**
+ * Test-only page: mounts FourierPair outside any lesson, every shape in math mode and the quantum mode, so the e2e spec
+ * and the visual check can drive it before the lessons exist. Linked from nowhere. The text steps are wired only with
+ * ?steps in the URL. Figure ids: fig-dev-fp-<key>, key one of gaussian, box, exp-abs, two-gaussians, packet, q-gaussian,
+ * q-packet, tasks (all five shapes offered, the four tasks watched).
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import FourierPair from '~/sims/FourierPair.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'gaussian', props: { shape: 'gaussian', sigma: 1 }, step: { sigma: 0.5 } },
+  { key: 'box', props: { shape: 'box', sigma: 0.6 }, step: { sigma: 0.3 } },
+  { key: 'exp-abs', props: { shape: 'exp-abs', sigma: 0.7 }, step: { sigma: 1.4 } },
+  { key: 'two-gaussians', props: { shape: 'two-gaussians', sigma: 0.8, sep: 5 }, step: { sep: 7 } },
+  { key: 'packet', props: { shape: 'packet', sigma: 1, k0: 3 }, step: { k0: -3 } },
+  { key: 'q-gaussian', props: { mode: 'quantum', shape: 'gaussian', sigma: 0.6 }, step: { sigma: 1.2 } },
+  { key: 'q-packet', props: { mode: 'quantum', shape: 'packet', sigma: 0.8, k0: 2 }, step: { k0: 4 } },
+  { key: 'tasks', props: { shape: 'box', sigma: 1, tasks: ['narrow', 'minimum', 'shifted', 'fringes'] }, step: { shape: 'packet', sigma: 0.3, k0: 3 } },
+];
+---
+
+<BaseLayout title="FourierPair (בדיקה)" description="דף בדיקה של איור זוג פורייה">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>FourierPair: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור זוג פורייה לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-fp-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="פונקציה והתמרת פורייה שלה: העקומות הן הנוסחאות המדויקות, והנקודות הן ה-FFT של דגימות הפונקציה (חישוב מספרי)."
+          figure={FourierPair}
+          figureProps={f.props}
+        >
+          <h2>זוג פורייה: {f.key}</h2>
+          <Step fig={`fig-dev-fp-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+</script>

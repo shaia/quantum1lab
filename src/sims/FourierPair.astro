@@ -1,0 +1,7 @@
+---
+/** Lessons 0.4, 4.2, 4.3 figure: <Spread figure={FourierPair} figureProps={{…}}>. The API is in the header of FourierPair.tsx. */
+import FourierPair, { type FourierPairProps } from './FourierPair';
+type Props = FourierPairProps;
+---
+
+<FourierPair client:visible {...Astro.props} />
