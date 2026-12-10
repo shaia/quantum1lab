@@ -43,3 +43,39 @@
     $e^{\hat A}=\sum_k\hat A^k/k!$. זו אינה הפעלה של $f$ על איברי המטריצה.
   reject: []
   lesson: '2.4'
+- id: characteristic-polynomial
+  term: פולינום אופייני
+  en: characteristic polynomial
+  symbol: 'p(\lambda)=\det(A-\lambda\hat 1)'
+  definition: >-
+    הפולינום $p(\lambda)=\det(A-\lambda\hat 1)$ של מטריצה ריבועית $A$ מסדר $n$, ממעלה $n$. שורשיו הם בדיוק הערכים העצמיים של
+    $A$ (מאלגברה לינארית 1, ונכון גם מעל המספרים המרוכבים). במטריצה $2\times2$:
+    $p(\lambda)=\lambda^2-(A_{11}+A_{22})\lambda+\det A$.
+  reject: []
+  lesson: '2.4'
+- id: eigenspace
+  term: מרחב עצמי
+  en: eigenspace
+  symbol: 'E_a=\{\ket{\psi}:\hat A\ket{\psi}=a\ket{\psi}\}'
+  definition: >-
+    כל הקטים ש-$\hat A$ מכפיל באותו מספר $a$, כולל הקט $0$: $E_a=\{\ket{\psi}:\hat A\ket{\psi}=a\ket{\psi}\}$. זה תת-מרחב (סכום
+    וכפולה של קטים כאלה הם שוב כאלה). $a$ ערך עצמי בדיוק כשיש ב-$E_a$ קט שאינו אפס, והממד של $E_a$ הוא דרגת הניוון של $a$.
+  reject: ['מרחב אופייני']
+  lesson: '2.4'
+- id: orthogonal-complement
+  term: משלים אורתוגונלי
+  en: orthogonal complement
+  symbol: 'W^\perp'
+  definition: >-
+    לתת-מרחב $W$, המשלים האורתוגונלי $W^\perp$ הוא כל הקטים האורתוגונליים לכל קט ב-$W$. לקט אחד $\ket{v}\neq0$:
+    $\{\ket{v}\}^\perp=\{\ket{\psi}:\braket{v|\psi}=0\}$, תת-מרחב שממדו $n-1$ ב-$\mathbb{C}^n$.
+  reject: []
+  lesson: '2.4'
+- id: invariant-subspace
+  term: תת-מרחב שמור
+  en: invariant subspace
+  definition: >-
+    תת-מרחב $W$ שהאופרטור $\hat A$ אינו מוציא ממנו: $\hat A\ket{w}\in W$ לכל $\ket{w}\in W$. אז $\hat A$ פועל על $W$ כאופרטור
+    בפני עצמו. מרחב עצמי של $\hat A$ שמור תחת $\hat A$, ולאופרטור הרמיטי גם המשלים האורתוגונלי של וקטור עצמי שמור.
+  reject: []
+  lesson: '2.4'

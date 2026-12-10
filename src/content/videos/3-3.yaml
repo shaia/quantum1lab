@@ -1,0 +1,21 @@
+# Videos of lesson 3.3 (the uncertainty principle). Verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below); length 5014 s from the watch page's lengthSeconds; the watch page's caption tracks include a human
+# English track. Found through the MIT OCW 8.05 Fall 2013 page "Lecture 10: Uncertainty Principle and Compatible
+# Observables" (Prof. Barton Zwiebach), whose transcript file carries the YouTube id. start/end come from the OCW
+# transcript (.vtt) timestamps: the theorem is stated at 08:00, Schwarz is used from 18:00, the saturation condition
+# ends at about 38:50; from 39:00 the lecture turns to wave functions and then to energy-time uncertainty.
+# No Hebrew video of the Robertson relation was found in this session.
+- id: v-3-3-mit-robertson
+  youtubeId: 8rAQBnhbjms
+  title: 10. Uncertainty Principle and Compatible Observables
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 480
+  end: 2340
+  minutes: 31
+  why: >-
+    לפי הכותרת ותמליל ההרצאה באתר של MIT (קורס 8.05, סתיו 2013, מרצה: פרופ' ברטון צוויבך): בקטע הזה הוא מנסח את
+    אי-שוויון אי-הוודאות לשני אופרטורים הרמיטיים, מוכיח אותו בעזרת אי-שוויון שוורץ, ומוצא מתי יש שוויון: הקטים
+    צריכים להיות מקבילים, והחלק הממשי של המכפלה הפנימית צריך להתאפס. השוו למשפט 3.3.2 ולטענה 3.3.3.
+  verified: 2026-12-10

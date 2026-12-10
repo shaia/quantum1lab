@@ -6,7 +6,7 @@
   truth: >-
     מה שקובע את הכיוון הוא הפאזה היחסית, $e^{i\omega t}$: הספין נוקף בתדירות $\omega$, ו-$\langle\hat S_x\rangle=\tfrac\hbar2\cos\omega t$.
     התדירות היא הפרש האנרגיות חלקי $\hbar$: $\frac{\hbar\omega/2-(-\hbar\omega/2)}{\hbar}=\omega$.
-  remedy: { lesson: '3.5', label: 'נקיפת ספין' }
+  remedy: { lesson: '3.5', anchor: 'larmor', label: 'נקיפת ספין' }
 
 - id: MC-c3-parallel-component-precesses
   title: חושבים שבנקיפה גם הרכיב של הספין בכיוון השדה משתנה
@@ -15,7 +15,7 @@
   truth: >-
     $\hat S_z$ מתחלף עם $\hat H=\omega\hat S_z$, ולכן $P(\pm z)=|c_\pm e^{\mp i\omega t/2}|^2$ קבועות. הווקטור
     $\langle\hat{\vec S}\rangle$ מסתובב סביב השדה על חרוט, והרכיב שלו לאורך השדה נשמר. בשדה בכיוון $\hat n$ נשמר $\langle\hat n\cdot\hat{\vec S}\rangle$.
-  remedy: { lesson: '3.5', label: 'נקיפה סביב כיוון השדה' }
+  remedy: { lesson: '3.5', anchor: 'larmor', label: 'נקיפה סביב כיוון השדה' }
 
 - id: MC-c3-rabi-always-complete
   title: חושבים שצימוד בין שתי רמות מעביר תמיד את כל ההסתברות מרמה לרמה
@@ -24,7 +24,7 @@
   truth: >-
     $P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$. המעבר מלא רק כש-$a=0$ (תהודה, שתי הרמות
     באותה אנרגיה לפני הצימוד); אחרת המקסימום $\frac{V^2}{a^2+V^2}<1$.
-  remedy: { lesson: '3.5', label: 'תנודות רבי' }
+  remedy: { lesson: '3.5', anchor: 'rabi', label: 'תנודות רבי' }
 
 - id: MC-c3-sin-squared-frequency
   title: טועים בפקטור שתיים בין התדירות שבתוך הסינוס בריבוע לבין תדירות התנודה של ההסתברות
@@ -33,7 +33,7 @@
   truth: >-
     $\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$: ההסתברות מתנודדת בתדירות זוויתית $\frac{2A}{\hbar}$, שהיא
     הפיצול $\Delta E=2A$ חלקי $\hbar$, ובתדירות $\nu=\frac{\Delta E}{2\pi\hbar}$.
-  remedy: { lesson: '3.5', label: 'תדירות התנודה של הסתברות המעבר' }
+  remedy: { lesson: '3.5', anchor: 'ammonia', label: 'תדירות התנודה של הסתברות המעבר' }
 
 - id: MC-c3-coupling-shifts-not-splits
   title: חושבים שצימוד בין שני מצבים מנוונים מזיז את שניהם יחד, או שאינו משנה את הרמות
@@ -43,7 +43,7 @@
   truth: >-
     הערכים העצמיים הם $E_0-A$ ו-$E_0+A$, עם המצבים $\frac{\ket L\pm\ket R}{\sqrt2}$: הצימוד מפצל את הרמה
     המנוונת לשתיים, בפיצול $2A$. העקבה נשמרת, $2E_0$, ולכן רמה אחת יורדת ואחת עולה.
-  remedy: { lesson: '3.5', label: 'פיצול רמות במולקולת האמוניה' }
+  remedy: { lesson: '3.5', anchor: 'ammonia', label: 'פיצול רמות במולקולת האמוניה' }
 
 - id: MC-c3-localised-state-stationary
   title: חושבים שהמצבים הממוקמים במולקולת האמוניה הם מצבים סטציונריים, או שבמצב היסוד החנקן קופץ הלוך ושוב
@@ -52,4 +52,14 @@
   truth: >-
     $\ket L$ ו-$\ket R$ אינם מצבים עצמיים של $\hat H$ כשיש צימוד, ולכן מצב שמתחיל ב-$\ket L$ מתנודד אל $\ket R$. מצב
     היסוד הוא $\frac{\ket L+\ket R}{\sqrt2}$, והוא סטציונרי: $P(L)=P(R)=\tfrac12$ בכל רגע, בלי שום קפיצות.
-  remedy: { lesson: '3.5', label: 'המולקולה במצב היסוד' }
+  remedy: { lesson: '3.5', anchor: 'ammonia-ground', label: 'המולקולה במצב היסוד' }
+
+- id: MC-c3-two-level-equilibrates
+  title: מצפים שמערכת שתי רמות מבודדת תגיע לשיווי משקל, הסתברות קבועה של חצי בכל מצב
+  belief: >-
+    מולקולה שהתחילה ב-$\ket L$ "מתערבבת" בהדרגה בין שני הצדדים, ו-$P_R(t)$ עולה ומתייצבת על $\tfrac12$, כמו מערכת
+    קלאסית שמגיעה לשיווי משקל.
+  truth: >-
+    ההתפתחות של מערכת מבודדת אוניטרית ואין בה אקראיות: $P_R(t)=\sin^2\frac{At}{\hbar}$ מתנודדת בין $0$ ל-$1$
+    לעולם, ואינה מתייצבת. מערכת אמיתית "נרגעת" רק כשהיא מעבירה אנרגיה לסביבה, וזה כבר אינו מודל של שתי רמות בלבד.
+  remedy: { lesson: '3.5', anchor: 'ammonia-ground', label: 'בחזרה לניבוי: מולקולה שאינה נרגעת' }

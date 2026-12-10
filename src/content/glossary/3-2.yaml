@@ -50,3 +50,22 @@
     בוודאות במדידת $\hat S_x$, וערבוב חצי-חצי של $\ket{+}$ ו-$\ket{-}$ נותן כל תוצאה בהסתברות $\frac12$.
   reject: []
   lesson: '3.2'
+- id: bloch-sphere
+  term: ספירת בלוך
+  en: Bloch sphere
+  symbol: '\hat n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)'
+  definition: >-
+    כדור היחידה שכל נקודה $\hat n$ עליו מייצגת מצב אחד של ספין חצי, $\ket{+\hat n}=\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$,
+    עד כדי פאזה גלובלית. הווקטור $\hat n$ הוא הכיוון של $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. מצבים אורתוגונליים הם נקודות
+    מנוגדות על הכדור, וכיוונים בזווית $\gamma$ זה מזה נותנים $|\braket{+\hat m|+\hat n}|^2=\cos^2\frac\gamma2$.
+  reject: []
+  lesson: '3.2'
+- id: anticommutator
+  term: אנטי-מחליף
+  en: anticommutator
+  symbol: '\{\hat A,\hat B\}=\hat A\hat B+\hat B\hat A'
+  definition: >-
+    האופרטור $\{\hat A,\hat B\}=\hat A\hat B+\hat B\hat A$. כשהוא אפס, $\hat A\hat B=-\hat B\hat A$, ואומרים שהאופרטורים
+    נוגדי-חילוף; כך שתי מטריצות פאולי שונות: $\{\sigma_i,\sigma_j\}=2\delta_{ij}\hat 1$.
+  reject: []
+  lesson: '3.2'

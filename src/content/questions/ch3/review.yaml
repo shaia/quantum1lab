@@ -277,9 +277,9 @@ questions:
         feedback: >-
           אקספוננט של מטריצה אינו אקספוננט של האיברים. ב-$t=0$ המטריצה הזו מלאה באחדות, ולא מטריצת היחידה.
         misconception: MC-c3-exp-entrywise
-      - text: '$\mathbb 1-\frac{i\hat Ht}{\hbar}$'
+      - text: '$\hat 1-\frac{i\hat Ht}{\hbar}$'
         feedback: >-
-          זה רק האיבר הראשון של הטור, טוב לזמנים קצרים. הוא אינו אוניטרי: $(\mathbb 1+\frac{i\hat Ht}{\hbar})(\mathbb 1-\frac{i\hat Ht}{\hbar})=\mathbb 1+\frac{\hat H^2t^2}{\hbar^2}$.
+          זה רק האיבר הראשון של הטור, טוב לזמנים קצרים. הוא אינו אוניטרי: $(\hat 1+\frac{i\hat Ht}{\hbar})(\hat 1-\frac{i\hat Ht}{\hbar})=\hat 1+\frac{\hat H^2t^2}{\hbar^2}$.
         misconception: MC-c3-norm-conserved-automatically
     hints: ['חזרו לשיעור 3.4 (אופרטור ההתפתחות) ולשיעור 2.4 (פונקציה של אופרטור).']
 

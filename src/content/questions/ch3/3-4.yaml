@@ -121,7 +121,7 @@ questions:
     level: basic
     prompt: '$\hat H$ הרמיטי ואינו תלוי בזמן. מדוע $\hat U(t)=e^{-i\hat Ht/\hbar}$ אוניטרי?'
     choices:
-      - text: 'בבסיס העצמי $\hat U=\sum_ne^{-iE_nt/\hbar}\ket n\bra n$ עם $E_n$ ממשיים, ולכן $\hat U^\dagger\hat U=\sum_n|e^{-iE_nt/\hbar}|^2\ket n\bra n=\mathbb 1$'
+      - text: 'בבסיס העצמי $\hat U=\sum_ne^{-iE_nt/\hbar}\ket n\bra n$ עם $E_n$ ממשיים, ולכן $\hat U^\dagger\hat U=\sum_n|e^{-iE_nt/\hbar}|^2\ket n\bra n=\hat 1$'
         correct: true
         feedback: >-
           נכון. ההרמיטיות נותנת שני דברים: בסיס אורתונורמלי של מצבים עצמיים (ולכן יחס השלמות) וערכים עצמיים ממשיים
@@ -214,7 +214,7 @@ questions:
       - id: collect
         label: 'אוספים: $\ket{\psi(t)}=\sum_ne^{-iE_nt/\hbar}\ket n\braket{n|\psi(0)}$, כלומר $\hat U(t)=\sum_ne^{-iE_nt/\hbar}\ket n\bra n=e^{-i\hat Ht/\hbar}$.'
       - id: unitary
-        label: '$\hat U^\dagger\hat U=\sum_{n,m}e^{i(E_m-E_n)t/\hbar}\ket m\braket{m|n}\bra n=\sum_n\ket n\bra n=\mathbb 1$.'
+        label: '$\hat U^\dagger\hat U=\sum_{n,m}e^{i(E_m-E_n)t/\hbar}\ket m\braket{m|n}\bra n=\sum_n\ket n\bra n=\hat 1$.'
     order: [spectral, expand, solve, collect, unitary]
     correctFeedback: >-
       נכון. הבסיס העצמי מפרק את המשוואה למשוואות בלתי תלויות, אחת לכל רמה; זו הסיבה שמלכסנים את $\hat H$ לפני כל
@@ -234,10 +234,10 @@ questions:
     variables: [V, t, hbar]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\sigma_x^2=\mathbb 1$, ולכן מטור טיילור $e^{-iV\sigma_xt/\hbar}=\cos\frac{Vt}{\hbar}\,\mathbb 1-i\sin\frac{Vt}{\hbar}\,\sigma_x$, ו-$\braket{2|\hat U|1}=-i\sin\frac{Vt}{\hbar}$.
+      נכון. $\sigma_x^2=\hat 1$, ולכן מטור טיילור $e^{-iV\sigma_xt/\hbar}=\cos\frac{Vt}{\hbar}\,\hat 1-i\sin\frac{Vt}{\hbar}\,\sigma_x$, ו-$\braket{2|\hat U|1}=-i\sin\frac{Vt}{\hbar}$.
       אותו דבר מהפירוק הספקטרלי, עם $\frac{\ket1\pm\ket2}{\sqrt2}$ והערכים $\pm V$.
     wrongFeedback: >-
-      לכסנו את $\hat H$ (ערכים $\pm V$, וקטורים $\frac{\ket1\pm\ket2}{\sqrt2}$), או השתמשו ב-$\sigma_x^2=\mathbb 1$ בטור של האקספוננט.
+      לכסנו את $\hat H$ (ערכים $\pm V$, וקטורים $\frac{\ket1\pm\ket2}{\sqrt2}$), או השתמשו ב-$\sigma_x^2=\hat 1$ בטור של האקספוננט.
     commonWrong:
       - expr: '1'
         feedback: >-
@@ -246,10 +246,10 @@ questions:
         misconception: MC-c3-exp-entrywise
       - expr: '(V*t/hbar)^2'
         feedback: >-
-          זה הקירוב $\hat U\approx\mathbb 1-i\hat Ht/\hbar$, תקף רק כש-$\frac{Vt}{\hbar}\ll1$. בזמנים ארוכים הוא נותן "הסתברות"
+          זה הקירוב $\hat U\approx\hat 1-i\hat Ht/\hbar$, תקף רק כש-$\frac{Vt}{\hbar}\ll1$. בזמנים ארוכים הוא נותן "הסתברות"
           גדולה מ-$1$, כי הוא אינו אוניטרי.
         misconception: MC-c3-norm-conserved-automatically
-    hints: ['$e^{-i\phi\sigma_x}=\cos\phi\,\mathbb 1-i\sin\phi\,\sigma_x$.']
+    hints: ['$e^{-i\phi\sigma_x}=\cos\phi\,\hat 1-i\sin\phi\,\sigma_x$.']
 
   - id: Q-3.4-mean-energy
     type: numeric
@@ -382,7 +382,7 @@ questions:
       - text: '$e^{\hat A}e^{\hat B}=e^{\hat A+\hat B}$ לכל שתי מטריצות'
         feedback: >-
           זה נכון רק כש-$[\hat A,\hat B]=0$. למשל $\hat A=\frac{i\pi}{2}\sigma_x$, $\hat B=\frac{i\pi}{2}\sigma_z$:
-          $e^{\hat A}e^{\hat B}=(i\sigma_x)(i\sigma_z)=i\sigma_y$, אבל $e^{\hat A+\hat B}=\cos\frac{\pi}{\sqrt2}\,\mathbb 1+i\sin\frac{\pi}{\sqrt2}\frac{\sigma_x+\sigma_z}{\sqrt2}$.
+          $e^{\hat A}e^{\hat B}=(i\sigma_x)(i\sigma_z)=i\sigma_y$, אבל $e^{\hat A+\hat B}=\cos\frac{\pi}{\sqrt2}\,\hat 1+i\sin\frac{\pi}{\sqrt2}\frac{\sigma_x+\sigma_z}{\sqrt2}$.
         misconception: MC-c3-exp-entrywise
       - text: 'כל אוניטרי מקיים $\hat U^\dagger=\hat U^{-1}$, וזה כבר כל הטענה'
         feedback: >-
@@ -442,3 +442,35 @@ questions:
           ב-$t=0$ זה נותן $1$, אבל המערכת מתחילה ב-$\ket1$, ולכן $P_3(0)=0$. בדקו את הסימן של הרכיב על $\frac{\ket1-\ket3}{\sqrt2}$:
           התרומה שלו לאמפליטודה של $\ket3$ היא $\frac{1}{\sqrt2}\cdot\left(-\frac{1}{\sqrt2}\right)=-\tfrac12$.
     hints: ['$\braket{3|\psi(t)}=\sum_ne^{-iE_nt/\hbar}\braket{3|n}\braket{n|1}$.']
+
+  - id: Q-3.4-global-shift
+    type: mc
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מערכת של שלוש רמות $E_1<E_2<E_3$ מתחילה במצב $\frac{1}{\sqrt3}\left(\ket1+\ket2+\ket3\right)$, ו-$\hat B$ הוא גודל נצפה
+      שמחבר את הרמות 2 ו-3. מחליפים את ההמילטוניאן ב-$\hat H'=\hat H+E_0\hat 1$ עם $E_0>0$ קבוע, ומשאירים את אותו
+      מצב התחלתי. מה משתנה בעקומה $\langle\hat B\rangle(t)$?
+    choices:
+      - text: 'שום דבר: המצב בכל רגע מוכפל רק בפאזה גלובלית, והעקומה זהה'
+        correct: true
+        feedback: >-
+          נכון. ל-$\hat H'$ אותם וקטורים עצמיים עם $E_k+E_0$, ולכן $\ket{\psi'(t)}=e^{-iE_0t/\hbar}\ket{\psi(t)}$. העקומה מתנודדת
+          בתדירות בוהר $\frac{E_3-E_2}{\hbar}$, שאינה תלויה ב-$E_0$.
+      - text: 'העקומה מתנודדת מהר יותר: כל המקדמים מסתובבים מהר יותר, בקצב $\frac{E_k+E_0}{\hbar}$'
+        feedback: >-
+          המקדמים אכן מסתובבים מהר יותר, אבל כולם באותה תוספת $\frac{E_0}{\hbar}$, ולכן הפאזה היחסית $e^{-i(E_3-E_2)t/\hbar}$
+          אינה משתנה. הקצב של מקדם בודד אינו נמדד; רק הפרשים נמדדים.
+        misconception: MC-c3-energy-frequency-observable
+      - text: 'מופיעה בעקומה תדירות חדשה, $\frac{E_0}{\hbar}$'
+        feedback: >-
+          $E_0$ נכנס רק דרך הפאזה $e^{-iE_0t/\hbar}$ שמשותפת לכל הרכיבים. ב-$\braket{\psi'|\hat B|\psi'}$ היא מופיעה פעם
+          כ-$e^{iE_0t/\hbar}$ (בברא) ופעם כ-$e^{-iE_0t/\hbar}$ (בקט), והן מתבטלות.
+        misconception: MC-c3-global-phase-matters
+      - text: 'ההסתברויות $|c_k|^2$ מתחילות להשתנות בזמן, ולכן גם העקומה משתנה'
+        feedback: >-
+          $|c_ke^{-i(E_k+E_0)t/\hbar}|^2=|c_k|^2$ עם $\hat H'$ בדיוק כמו עם $\hat H$: ההתפלגות של האנרגיה קבועה עם כל
+          המילטוניאן שאינו תלוי בזמן.
+        misconception: MC-c3-energy-distribution-changes
+    hints: ['כתבו את המצב בזמן $t$ עם $\hat H''$ בעזרת $\ket{\psi(t)}$.']

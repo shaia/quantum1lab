@@ -1,0 +1,513 @@
+# Workbook of lesson 3.5 — two-level dynamics.
+# Objectives (src/course.ts):
+#   OBJ-3.5-1  time evolution of a two-level system, including spin precession in a magnetic field
+#   OBJ-3.5-2  a transition probability as a function of time, and its oscillation frequency
+#   OBJ-3.5-3  how a coupling between two degenerate states splits them (the ammonia molecule)
+# Every number and formula below was recomputed with sympy/numpy on 2026-12-10 (screens/tools/lesson-3-5.py):
+# W-01 P(+x), W-03 eigenvectors, W-05 Omega, V, a, W-07 proton numbers, W-08 the echo identity, W-09 the Zeno
+# products, W-10 eigenvalues and P(t) against a direct matrix exponential, c1 H = -K n.sigma and the evolution of
+# |down>, c2 the state and <sigma>(t) against the rotation formula. hbar = 6.582119569e-16 eV s (CODATA 2018).
+lesson: '3.5'
+practice:
+  - id: W-3.5-01
+    level: basic
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      ספין חצי בשדה לאורך z, $\hat H=\omega\hat S_z$ עם $\omega>0$. ב-$t=0$ הוא במצב $\ket{+\hat n}$ עם $\theta=\frac\pi3$ ו-$\varphi_0=0$.
+
+      (א) כתבו את $\langle\hat{\vec S}\rangle(t)$.
+
+      (ב) מה ההסתברות שמדידה של $\hat S_x$ ברגע $t=\frac\pi\omega$ תיתן $S_x=+\frac\hbar2$? תשובה מדויקת.
+    answer: >-
+      (א) $\langle\hat{\vec S}\rangle=\frac\hbar2\left(\frac{\sqrt3}2\cos\omega t,\ \frac{\sqrt3}2\sin\omega t,\ \frac12\right)$. (ב) $\frac{2-\sqrt3}4\approx0.0670$.
+    solution:
+      - kind: idea
+        text: >-
+          תוצאה 3.5.1 נותנת את הכיוון $\hat n(t)$ של הספין בכל רגע. ההסתברות למדוד $+\frac\hbar2$ לאורך ציר $\hat m$ במצב $\ket{+\hat n}$
+          היא $\cos^2\frac\gamma2=\frac{1+\hat m\cdot\hat n}2$, עם $\gamma$ הזווית בין הצירים (תוצאה 3.2.7).
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 3.5.1 (ג) עם $\sin\frac\pi3=\frac{\sqrt3}2$ ו-$\cos\frac\pi3=\frac12$:
+          $\langle\hat{\vec S}\rangle=\frac\hbar2\left(\frac{\sqrt3}2\cos\omega t,\ \frac{\sqrt3}2\sin\omega t,\ \frac12\right)$.
+      - kind: computation
+        text: >-
+          (ב) ב-$\omega t=\pi$, $\hat n=\left(-\frac{\sqrt3}2,0,\frac12\right)$, ו-$\hat x\cdot\hat n=-\frac{\sqrt3}2$. לכן
+          $P(+x)=\frac{1-\sqrt3/2}2=\frac{2-\sqrt3}4\approx0.0670$.
+      - kind: check
+        text: >-
+          ב-$t=0$, $P(+x)=\frac{1+\sqrt3/2}2=0.933$: חצי סיבוב מאוחר יותר הספין מצביע לצד ההפוך של ציר x, וההסתברות קטנה. ו-$\langle\hat S_z\rangle=\frac\hbar4$
+          בשני הרגעים, כמו שתוצאה 3.5.1 דורשת.
+      - kind: result
+        text: '(א) נקיפה על חרוט בזווית $60°$ מציר z; (ב) $P(+x)=\frac{2-\sqrt3}4\approx0.0670$.'
+
+  - id: W-3.5-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.5-1, OBJ-3.5-3]
+    prompt: >-
+      בשני מצבים "שום דבר לא זז": ספין במצב $\ket+$ בשדה $\hat H=\omega\hat S_z$, ומולקולת אמוניה במצב $\ket S=\frac{\ket L+\ket R}{\sqrt2}$
+      עם $\hat H=E_0\hat 1-A\sigma_x$.
+
+      (א) מה הסיבה המשותפת לכך שאף הסתברות ואף ערך תצפית אינם משתנים בזמן?
+
+      (ב) לכל אחת משתי המערכות תנו מצב שבו משהו כן משתנה, ואמרו באיזו תדירות זוויתית.
+    answer: >-
+      (א) שניהם מצבים עצמיים של $\hat H$, ולכן מתפתחים רק בפאזה גלובלית. (ב) למשל $\ket{+_x}$, ש-$\langle\hat S_x\rangle$ שלו מתנודד ב-$\omega$; ו-$\ket L$,
+      ש-$P_R$ שלו מתנודד ב-$\frac{2A}\hbar$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 3.4.5, במצב עצמי של $\hat H$ כל ההסתברויות וערכי התצפית קבועים, ובצירוף של שתי רמות ערכי תצפית מתנודדים
+          בתדירות $\frac{\Delta E}\hbar$.
+      - kind: step
+        text: >-
+          (א) $\hat H\ket+=\frac{\hbar\omega}2\ket+$ ו-$\hat H\ket S=(E_0-A)\ket S$. לפי תוצאה 3.4.4 כל אחד מהם רק מוכפל בפאזה
+          $e^{-iEt/\hbar}$, פאזה גלובלית, שאינה משנה שום הסתברות.
+      - kind: step
+        text: >-
+          (ב) צריך צירוף של שתי הרמות. בספין: $\ket{+_x}=\frac{\ket++\ket-}{\sqrt2}$, וכאן $\langle\hat S_x\rangle$ ו-$\langle\hat S_y\rangle$ מתנודדים
+          בתדירות זוויתית $\frac{\Delta E}\hbar=\omega$ (תוצאה 3.5.1). באמוניה: $\ket L=\frac{\ket S+\ket{AS}}{\sqrt2}$, ו-$P_R=\sin^2\frac{At}\hbar$ מתנודדת בתדירות
+          זוויתית $\frac{2A}\hbar$ (תוצאה 3.5.3).
+      - kind: check
+        text: >-
+          בשני המקרים התדירות היא הפיצול חלקי $\hbar$: $\hbar\omega$ בספין, $2A$ באמוניה. ובכל אחד מהם גם תנודה דורשת גודל נצפה עם
+          איבר שונה מאפס בין שתי הרמות: $\braket{+|\hat S_z|-}=0$, ולכן $\langle\hat S_z\rangle$ קבוע גם ב-$\ket{+_x}$.
+      - kind: result
+        text: '(א) מצבים עצמיים של $\hat H$; (ב) $\ket{+_x}$ (תדירות $\omega$) ו-$\ket L$ (תדירות $\frac{2A}\hbar$).'
+
+  - id: W-3.5-03
+    level: basic
+    objectives: [OBJ-3.5-3]
+    prompt: >-
+      שני מצבים מנוונים $\ket1,\ket2$ באנרגיה $E_0$ עם צימוד **חיובי**: $\hat H=E_0\hat 1+A\sigma_x$, $A>0$.
+
+      (א) הראו שהרמות הן $E_0\mp A$, ומצאו את המצבים העצמיים. איזה מהם הוא מצב היסוד?
+
+      (ב) המערכת מתחילה ב-$\ket1$. מה $P_2(t)$?
+    answer: >-
+      (א) $E_0-A$ עם $\frac{\ket1-\ket2}{\sqrt2}$ (מצב היסוד), $E_0+A$ עם $\frac{\ket1+\ket2}{\sqrt2}$. (ב) $P_2(t)=\sin^2\frac{At}\hbar$, כמו עם צימוד שלילי.
+    solution:
+      - kind: idea
+        text: >-
+          אותו חשבון כמו בתוצאה 3.5.3, עם $A\to-A$: $\sigma_x$ אינו משתנה, ורק הסימן שלפניו מתהפך.
+      - kind: computation
+        text: >-
+          (א) $\sigma_x(\ket1\pm\ket2)=\pm(\ket1\pm\ket2)$, ולכן $\hat H(\ket1+\ket2)=(E_0+A)(\ket1+\ket2)$ ו-$\hat H(\ket1-\ket2)=(E_0-A)(\ket1-\ket2)$.
+          מצב היסוד, באנרגיה $E_0-A$, הוא $\frac{\ket1-\ket2}{\sqrt2}$, הצירוף האנטי-סימטרי.
+      - kind: computation
+        text: >-
+          (ב) זו תוצאה 3.5.2 עם $a=0$ ו-$V=A$: $\frac{V^2}{a^2+V^2}=1$ ו-$\Omega=A$, ולכן $P_2(t)=\sin^2\frac{At}\hbar$.
+      - kind: check
+        text: >-
+          העקבה $2E_0$ נשמרת. $P_2$ תלויה ב-$A^2$ בלבד, ולכן הסימן של הצימוד אינו נראה בהסתברויות של $\ket1,\ket2$; הוא קובע רק איזה
+          צירוף, סימטרי או אנטי-סימטרי, הוא מצב היסוד.
+      - kind: result
+        text: '(א) $E_0-A$ עם $\frac{\ket1-\ket2}{\sqrt2}$, $E_0+A$ עם $\frac{\ket1+\ket2}{\sqrt2}$; (ב) $P_2=\sin^2\frac{At}\hbar$.'
+
+  - id: W-3.5-04
+    level: mid
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      במערכת של תוצאה 3.5.2, $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$, שמתחילה ב-$\ket1$.
+
+      (א) הראו שהממוצע של $P_{1\to2}(t)$ על פני מחזור הוא $\frac{V^2}{2(a^2+V^2)}$.
+
+      (ב) כש-$|a|=3|V|$, איזה חלק מהזמן, בממוצע, המערכת "נמצאת" ב-$\ket2$, ומה ההסתברות המרבית?
+
+      (ג) הסבירו למה בגבול $|a|\gg|V|$ הצימוד כמעט אינו משפיע, אף שהוא אינו אפס.
+    answer: '(א) כנדרש; (ב) ממוצע $\frac1{20}=0.05$, מרבית $\frac1{10}$; (ג) $P_{1\to2}\le\frac{V^2}{a^2}\to0$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sin^2x=\frac{1-\cos2x}2$, והממוצע של קוסינוס על פני מחזור שלם הוא אפס.
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 3.5.2, עם $\Omega=\sqrt{a^2+V^2}$: $P_{1\to2}=\frac{V^2}{2\Omega^2}\left(1-\cos\frac{2\Omega t}\hbar\right)$. על פני מחזור $\frac{\pi\hbar}\Omega$
+          הממוצע של הקוסינוס אפס, ולכן הממוצע של $P_{1\to2}$ הוא $\frac{V^2}{2\Omega^2}=\frac{V^2}{2(a^2+V^2)}$.
+      - kind: computation
+        text: '(ב) $a^2=9V^2$: ממוצע $\frac{V^2}{2\cdot10V^2}=\frac1{20}$, ומקסימום $\frac{V^2}{10V^2}=\frac1{10}$.'
+      - kind: step
+        text: >-
+          (ג) $P_{1\to2}\le\frac{V^2}{a^2+V^2}<\frac{V^2}{a^2}$, שקטן כרצוננו כש-$\frac{|a|}{|V|}$ גדל. המצבים העצמיים של $\hat H$ קרובים אז ל-$\ket1$
+          ול-$\ket2$ עצמם (בגזירה, $\beta\to0$ או $\beta\to\pi$), ולכן $\ket1$ הוא כמעט מצב סטציונרי.
+      - kind: check
+        text: >-
+          ב-$a=0$ הממוצע $\frac12$: בתהודה המערכת מבלה בממוצע חצי מהזמן בכל מצב. וב-(ב) הממוצע הוא חצי מהמקסימום, כמו שצריך לכל
+          $\sin^2$.
+      - kind: result
+        text: '(א) $\frac{V^2}{2(a^2+V^2)}$; (ב) $0.05$ בממוצע, $0.1$ מרבית; (ג) $P_{1\to2}<\frac{V^2}{a^2}$.'
+
+  - id: W-3.5-05
+    level: mid
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      במערכת שתי רמות לא ידועה, $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$, מכינים שוב ושוב את המצב $\ket1$ ומודדים את ההסתברות למצוא את
+      $\ket2$ אחרי זמנים שונים. ההסתברות המרבית שנמדדת היא $0.640$, וזמן המחזור של ההסתברות הוא $10.0\ \mathrm{ns}$.
+
+      (א) מצאו את $|a|$ ואת $|V|$ ב-$\mu\mathrm{eV}$, שלוש ספרות משמעותיות ($\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$).
+
+      (ב) האם הניסוי הזה קובע גם את הסימנים של $a$ ושל $V$? נמקו.
+    answer: '(א) $|V|=0.165\ \mu\mathrm{eV}$, $|a|=0.124\ \mu\mathrm{eV}$. (ב) לא: $P_{1\to2}$ תלויה רק ב-$a^2$ וב-$V^2$.'
+    solution:
+      - kind: idea
+        text: >-
+          זמן המחזור של $P_{1\to2}=\frac{V^2}{\Omega^2}\sin^2\frac{\Omega t}\hbar$ הוא $\frac{\pi\hbar}\Omega$ (כי $\sin^2$ חוזר כל $\pi$), והמקסימום $\frac{V^2}{\Omega^2}$.
+          שני נתונים, שני נעלמים.
+      - kind: computation
+        text: >-
+          $\Omega=\frac{\pi\hbar}T=\frac{\pi\cdot6.582\times10^{-16}\ \mathrm{eV\,s}}{1.00\times10^{-8}\ \mathrm{s}}=2.068\times10^{-7}\ \mathrm{eV}=0.2068\ \mu\mathrm{eV}$.
+      - kind: computation
+        text: >-
+          $\frac{V^2}{\Omega^2}=0.640$, ולכן $|V|=0.8\,\Omega=0.165\ \mu\mathrm{eV}$, ו-$|a|=\sqrt{\Omega^2-V^2}=0.6\,\Omega=0.124\ \mu\mathrm{eV}$.
+      - kind: step
+        text: >-
+          (ב) $\Omega$ ו-$\frac{V^2}{\Omega^2}$ תלויים רק ב-$a^2$ וב-$V^2$, ולכן ארבעת צירופי הסימנים נותנים את אותה $P_{1\to2}(t)$. מדידה אחרת,
+          למשל של אנרגיה, או של הפאזה של $\braket{2|\psi(t)}$ דרך גודל נצפה אחר, נדרשת כדי לקבוע אותם.
+      - kind: check
+        text: '$0.8^2+0.6^2=1$. ויחידות: $\frac{\hbar}{\mathrm{s}}$ באנרגיה, כמו $\Omega$.'
+      - kind: result
+        text: '(א) $|a|=0.124\ \mu\mathrm{eV}$, $|V|=0.165\ \mu\mathrm{eV}$; (ב) לא.'
+
+  - id: W-3.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.5-1, OBJ-3.5-2]
+    prompt: >-
+      נכון או לא נכון? נמקו.
+
+      (א) תדירות הנקיפה של ספין בשדה תלויה בזווית בין הספין לשדה.
+
+      (ב) בשדה נטוי בזווית $\theta_B$ מציר z ($0<\theta_B<\frac\pi2$), ספין שמתחיל ב-$\ket+$ מגיע ברגע כלשהו ל-$\ket-$.
+
+      (ג) הכפלת השדה פי 2 מכפילה את תדירות הנקיפה, ואינה משנה את החרוט שעליו נע הספין.
+
+      (ד) בשדה לאורך z, במצב $\frac{\ket++e^{i\varphi_0}\ket-}{\sqrt2}$ ההסתברות של $S_z=+\frac\hbar2$ קבועה, אבל ההסתברות של $S_x=+\frac\hbar2$ משתנה בזמן.
+    answer: '(א) לא נכון; (ב) לא נכון; (ג) נכון; (ד) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          תוצאה 3.5.1: הזווית $\varphi$ גדלה בקצב $\omega=\frac{\Delta E}\hbar$, שאינו תלוי במצב. בשדה נטוי, ההמרה של "בחזרה לאיור" הופכת את
+          הספין לבעיה של תוצאה 3.5.2.
+      - kind: step
+        text: >-
+          (א) **לא נכון.** $\omega=\frac{\Delta E}\hbar=|\gamma|B$ תלוי רק בשדה. הזווית $\theta$ קובעת את הפתיחה של החרוט, לא את הקצב.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** לפי ההמרה $a=\frac{\hbar\omega}2\cos\theta_B$, $V=\frac{\hbar\omega}2\sin\theta_B$, ההסתברות המרבית של $\ket-$ היא
+          $\frac{V^2}{a^2+V^2}=\sin^2\theta_B<1$. מעבר מלא רק בתהודה, $\theta_B=\frac\pi2$.
+      - kind: step
+        text: >-
+          (ג) **נכון.** $\omega=|\gamma|B$ גדל פי 2. כיוון השדה לא השתנה, ו-$\theta$ (הזווית בין הספין לשדה) נשמרת בנקיפה, ולכן החרוט זהה.
+      - kind: step
+        text: >-
+          (ד) **נכון.** $|c_\pm|^2=\frac12$ קבועים. לפי תוצאה 3.5.1 עם $\theta=\frac\pi2$, $\langle\sigma_x\rangle=\cos(\varphi_0+\omega t)$, ולכן
+          $P(+x)=\frac{1+\cos(\varphi_0+\omega t)}2$ מתנודדת בין $0$ ל-$1$.
+      - kind: check
+        text: >-
+          ב-(ב), בגבול $\theta_B\to0$ ההסתברות המרבית $\to0$: שדה לאורך z אינו הופך את $\ket+$, שהוא מצב עצמי. ב-(ד), $P(+x)+P(-x)=1$ בכל רגע.
+      - kind: result
+        text: '(א) לא; (ב) לא, המקסימום $\sin^2\theta_B$; (ג) כן; (ד) כן.'
+
+  - id: W-3.5-07
+    level: mid
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      לפרוטון $\gamma_p=+2.675\times10^8\ \mathrm{s^{-1}\,T^{-1}}$. פרוטון בשדה $B=1.50\ \mathrm{T}$ בכיוון $+z$ ($\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$).
+
+      (א) מצאו את $\omega$ ב-$\hat H=\omega\hat S_z$. מה הסימן שלו?
+
+      (ב) חשבו את תדירות הנקיפה $\nu$ ב-MHz ואת הפיצול $\Delta E$ ב-$\mu\mathrm{eV}$, שלוש ספרות משמעותיות.
+
+      (ג) הספין מתחיל ב-$\ket{+_x}$. לאיזה כיוון יצביע אחרי רבע מחזור? ואחרי כמה זמן (ב-ns) יגיע לראשונה ל-$\ket{-_x}$?
+    answer: >-
+      (א) $\omega=-4.01\times10^8\ \mathrm{s^{-1}}$, שלילי. (ב) $\nu=63.9\ \mathrm{MHz}$, $\Delta E=0.264\ \mu\mathrm{eV}$. (ג) לכיוון השלילי של ציר y;
+      $7.83\ \mathrm{ns}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat H=-\gamma B\hat S_z$, ולכן $\omega=-\gamma B$. לפרוטון $\gamma>0$, ו-$\omega<0$: בתוצאה 3.5.1 $\varphi$ קטנה עם הזמן, והסיבוב הפוך
+          לזה של האלקטרון.
+      - kind: computation
+        text: '(א) $\omega=-2.675\times10^8\cdot1.50\ \mathrm{s^{-1}}=-4.01\times10^8\ \mathrm{s^{-1}}$.'
+      - kind: computation
+        text: >-
+          (ב) $\nu=\frac{|\omega|}{2\pi}=6.39\times10^7\ \mathrm{Hz}=63.9\ \mathrm{MHz}$. $\Delta E=\hbar|\omega|=6.582\times10^{-16}\cdot4.0125\times10^8\ \mathrm{eV}=2.64\times10^{-7}\ \mathrm{eV}=0.264\ \mu\mathrm{eV}$.
+      - kind: step
+        text: >-
+          (ג) הגזירה של תוצאה 3.5.1 לא השתמשה בסימן של $\omega$, ולכן גם כאן $\varphi(t)=\varphi_0+\omega t$, אבל עם $\omega<0$. מ-$\varphi_0=0$,
+          אחרי רבע מחזור $\varphi=-\frac\pi2$: הספין מצביע לכיוון השלילי של ציר y. הוא מגיע ל-$\ket{-_x}$ ($\varphi=-\pi$) אחרי חצי מחזור,
+          $\frac{\pi}{|\omega|}=\frac{\pi}{4.0125\times10^8\ \mathrm{s^{-1}}}=7.83\ \mathrm{ns}$.
+      - kind: check
+        text: >-
+          $\frac{\Delta E}{2\pi\hbar}=\frac{2.641\times10^{-7}}{4.136\times10^{-15}}\ \mathrm{Hz}=63.9\ \mathrm{MHz}$, אותו $\nu$. וזו תדירות של גלי רדיו: בשדות כאלה
+          עובדים מכשירי תהודה מגנטית.
+      - kind: result
+        text: '(א) $\omega=-4.01\times10^8\ \mathrm{s^{-1}}$; (ב) $63.9\ \mathrm{MHz}$, $0.264\ \mu\mathrm{eV}$; (ג) הכיוון השלילי של ציר y; $7.83\ \mathrm{ns}$.'
+
+  - id: W-3.5-08
+    level: exam
+    objectives: [OBJ-3.5-1, OBJ-3.5-2]
+    prompt: >-
+      הד ספין. ספינים רבים, כולם ב-$\ket{+_x}$ ב-$t=0$, נמצאים בשדה לאורך z שאינו אחיד בדיוק: לכל ספין $\hat H=\omega\hat S_z$ עם $\omega$ משלו.
+
+      (א) אחרי זמן $\tau$, מה הזווית $\varphi$ של ספין עם תדירות $\omega$? הסבירו למה ספינים בתדירויות שונות "מתפזרים" במישור xy.
+
+      (ב) ברגע $\tau$ מפעילים פולס קצר, שאופרטור ההתפתחות שלו $\hat U_\pi=-i\sigma_x$, ואחריו שוב נקיפה חופשית למשך $\tau$. הראו ש-$\sigma_x\hat U_z(\tau)\sigma_x=\hat U_z(-\tau)$,
+      כאשר $\hat U_z(t)=e^{-i\omega t\hat S_z/\hbar}$.
+
+      (ג) הראו שאופרטור ההתפתחות הכולל הוא $\hat U_{\mathrm{tot}}=-i\sigma_x$, לכל $\omega$ ולכל $\tau$, והסיקו שבזמן $2\tau$ כל הספינים חוזרים ל-$\ket{+_x}$.
+    answer: '(א) $\varphi=\omega\tau$; (ב) כנדרש; (ג) $\hat U_z(\tau)(-i\sigma_x)\hat U_z(\tau)=-i\sigma_x$, ו-$-i\sigma_x\ket{+_x}=-i\ket{+_x}$.'
+    solution:
+      - kind: idea
+        text: >-
+          $\sigma_x$ מחליף בין $\ket+$ ל-$\ket-$, ולכן "הופך את הסימן" של $\hat S_z$. אחרי ההחלפה, הנקיפה השנייה מבטלת בדיוק את הראשונה,
+          בלי קשר לקצב שלה.
+      - kind: step
+        text: >-
+          (א) לפי תוצאה 3.5.1 עם $\theta=\frac\pi2$, $\varphi_0=0$: $\varphi=\omega\tau$. ספינים עם $\omega$ שונים מגיעים לזוויות שונות, וככל
+          ש-$\tau$ גדל ההפרשים גדלים, עד שהכיוונים מפוזרים על כל המעגל.
+      - kind: computation
+        text: >-
+          (ב) $\hat U_z(t)=\begin{pmatrix}e^{-i\omega t/2}&0\\0&e^{i\omega t/2}\end{pmatrix}$ (תוצאה 3.4.3). כפל ב-$\sigma_x$ משני הצדדים מחליף את שני
+          האיברים שעל האלכסון: $\sigma_x\hat U_z(\tau)\sigma_x=\begin{pmatrix}e^{i\omega\tau/2}&0\\0&e^{-i\omega\tau/2}\end{pmatrix}=\hat U_z(-\tau)$.
+      - kind: computation
+        text: >-
+          (ג) הסדר בזמן הוא מימין לשמאל: $\hat U_{\mathrm{tot}}=\hat U_z(\tau)(-i\sigma_x)\hat U_z(\tau)$. כיוון ש-$\sigma_x^2=\hat 1$, נכתוב $\hat U_z(\tau)=\sigma_x\sigma_x\hat U_z(\tau)$ ונקבל
+          $\hat U_z(\tau)\sigma_x\hat U_z(\tau)=\hat U_z(\tau)\,\sigma_x\hat U_z(\tau)\sigma_x\,\sigma_x=\hat U_z(\tau)\hat U_z(-\tau)\sigma_x=\sigma_x$. לכן
+          $\hat U_{\mathrm{tot}}=-i\sigma_x$, בלי $\omega$ ובלי $\tau$.
+      - kind: step
+        text: >-
+          $\sigma_x\ket{+_x}=\ket{+_x}$ (מצב עצמי בערך $1$), ולכן כל ספין מגיע ל-$-i\ket{+_x}$: אותו מצב פיסיקלי, $\ket{+_x}$. כל הספינים
+          "מתכנסים" שוב לאותו כיוון ברגע $2\tau$.
+      - kind: check
+        text: >-
+          ב-$\omega=0$ אין נקיפה, ו-$\hat U_{\mathrm{tot}}=-i\sigma_x$ ישירות. ובלי הפולס, $\hat U_z(2\tau)$ תלוי ב-$\omega$, והספינים נשארים מפוזרים.
+      - kind: result
+        text: '(א) $\varphi=\omega\tau$; (ב) $\sigma_x\hat U_z(\tau)\sigma_x=\hat U_z(-\tau)$; (ג) $\hat U_{\mathrm{tot}}=-i\sigma_x$: כל הספינים חוזרים ל-$\ket{+_x}$ ב-$2\tau$.'
+
+  - id: W-3.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.5-2, OBJ-3.5-3]
+    prompt: >-
+      מולקולה במודל של תוצאה 3.5.3 מתחילה ב-$\ket L$. נסמן $T=\frac{\pi\hbar}{2A}$; בלי שום מדידה, $P_R(T)=1$.
+
+      (א) מודדים "באיזה צד החנקן" ברגע $\frac T2$. מהן ההסתברויות, ומה המצב מיד אחרי מדידה שמצאה $L$?
+
+      (ב) עכשיו מודדים $N$ פעמים, ברגעים $\frac TN,\frac{2T}N,\dots,T$. הראו שההסתברות שכל המדידות ימצאו $L$ היא $\cos^{2N}\frac{\pi}{2N}$.
+
+      (ג) חשבו אותה ל-$N=1,2,10,100$, והראו שהיא שואפת ל-$1$ כש-$N\to\infty$. הסבירו במילים מה קורה.
+    answer: '(א) $\frac12,\frac12$; אחרי $L$: $\ket L$. (ב) כנדרש. (ג) $0$, $0.250$, $0.781$, $0.976$; מדידות תכופות "מקפיאות" את המולקולה ב-$\ket L$.'
+    solution:
+      - kind: idea
+        text: >-
+          כל מדידה שמוצאת $L$ מחזירה את המצב ל-$\ket L$ (קריסת המצב, הנחה 3.1.4), וההתפתחות מתחילה מחדש. ההסתברות לשרוד פרק זמן קצר
+          $\delta t$ היא $\cos^2\frac{A\delta t}\hbar\approx1-\left(\frac{A\delta t}\hbar\right)^2$: ההפסד ריבועי ב-$\delta t$, ולכן הרבה צעדים קצרים מפסידים מעט.
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 3.5.3, $P_R\left(\frac T2\right)=\sin^2\frac\pi4=\frac12$ ו-$P_L=\frac12$. לפי הנחה 3.1.4, אחרי התוצאה $L$ המצב הוא
+          $\frac{\hat P_L\ket\psi}{\lVert\hat P_L\ket\psi\rVert}$, ועד כדי פאזה זה $\ket L$.
+      - kind: computation
+        text: >-
+          (ב) בכל קטע באורך $\frac TN$ המצב מתחיל ב-$\ket L$, וההסתברות למצוא $L$ בסופו היא $\cos^2\frac{AT}{N\hbar}=\cos^2\frac{\pi}{2N}$. באותו נימוק כמו בטענה
+          3.1.7 (סדרת מדידות: כל מדידה מכינה את המצב שממנו מתחיל הקטע הבא, לפי הנחה 3.1.4), ההסתברות לרצף של $N$ תוצאות $L$ היא המכפלה: $\left(\cos^2\frac\pi{2N}\right)^N=\cos^{2N}\frac\pi{2N}$.
+      - kind: computation
+        text: >-
+          (ג) $N=1$: $\cos^2\frac\pi2=0$. $N=2$: $\left(\frac12\right)^2=0.250$. $N=10$: $0.781$. $N=100$: $0.976$. בגבול, לפי טיילור
+          $\ln\cos x=-\frac{x^2}2+O(x^4)$, ולכן $2N\ln\cos\frac\pi{2N}=-\frac{\pi^2}{4N}+O(N^{-3})\to0$, וההסתברות $\to1$.
+      - kind: step
+        text: >-
+          במילים: בלי מדידה, ההסתברות של $R$ גדלה בהתחלה רק כמו $\left(\frac{At}\hbar\right)^2$. כל מדידה שמוצאת $L$ מאפסת את הפאזה היחסית בין
+          $\ket S$ ל-$\ket{AS}$ ומתחילה את הצמיחה מחדש, ולכן מדידות תכופות מספיק כמעט מונעות את המעבר.
+      - kind: check
+        text: >-
+          ב-$N=1$ מתקבל $P_L(T)=0$, בהתאם ל-$P_R(T)=1$. וההסתברות עולה עם $N$, כמו שהטיעון של הרעיון צופה.
+      - kind: result
+        text: '(א) $\frac12$ לכל צד, ואחרי $L$ המצב $\ket L$; (ב) $\cos^{2N}\frac\pi{2N}$; (ג) $0,\ 0.250,\ 0.781,\ 0.976\to1$.'
+
+  - id: W-3.5-10
+    level: exam
+    objectives: [OBJ-3.5-2]
+    prompt: >-
+      (א) הראו ש-$\sigma_i\sigma_j+\sigma_j\sigma_i=0$ לכל $i\ne j$, בעזרת $\sigma_x\sigma_y=i\sigma_z$ (טענה 3.2.6) והצמוד ההרמיטי של שני האגפים, והסיקו
+      ש-$(\vec h\cdot\vec\sigma)^2=|\vec h|^2\hat 1$ לכל וקטור ממשי $\vec h$.
+
+      (ב) הראו שהערכים העצמיים של $h_0\hat 1+\vec h\cdot\vec\sigma$ הם $h_0\pm|\vec h|$.
+
+      (ג) $\hat H=\begin{pmatrix}3&1-i\\1+i&1\end{pmatrix}$ ביחידות $\mu\mathrm{eV}$, והמערכת מתחילה ב-$\ket1$. מצאו את רמות האנרגיה, את ההסתברות
+      המרבית למצוא אותה ב-$\ket2$ ואת הרגע הראשון שבו היא מתקבלת (ב-ns, $\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$).
+    answer: >-
+      (ג) $E=2\pm\sqrt3\ \mu\mathrm{eV}$; $P_{\max}=\frac23$; $t=\frac{\pi\hbar}{2\sqrt3\ \mu\mathrm{eV}}=0.597\ \mathrm{ns}$.
+    solution:
+      - kind: idea
+        text: >-
+          כשמעלים את $\vec h\cdot\vec\sigma$ בריבוע, האיברים המעורבים מתבטלים בזוגות, ונשאר $|\vec h|^2$. אז $\hat M=\frac{\vec h\cdot\vec\sigma}{|\vec h|}$ מקיים $\hat M^2=\hat 1$,
+          והגזירה של דוגמה 3 בשיעור עובדת כלשונה, גם עם רכיב $h_y$.
+      - kind: step
+        text: >-
+          (א) המטריצות הרמיטיות, ולכן $(\sigma_x\sigma_y)^\dagger=\sigma_y\sigma_x$ (טענה 2.3.4 (ב)), ו-$(i\sigma_z)^\dagger=-i\sigma_z$ (טענה 2.3.4 (ג)). לכן
+          $\sigma_y\sigma_x=-i\sigma_z=-\sigma_x\sigma_y$, והסכום אפס; לשני הזוגות האחרים, לפי הסדר המחזורי. בפיתוח של $(h_x\sigma_x+h_y\sigma_y+h_z\sigma_z)^2$
+          האיברים $h_i^2\sigma_i^2=h_i^2\hat 1$, וכל זוג $h_ih_j(\sigma_i\sigma_j+\sigma_j\sigma_i)=0$.
+      - kind: step
+        text: >-
+          (ב) עבור $\vec h\ne0$, $\hat M=\frac{\vec h\cdot\vec\sigma}{|\vec h|}$ הרמיטי עם $\hat M^2=\hat 1$, ולכן הערכים העצמיים שלו $\pm1$; העקבה שלו אפס
+          (כל $\sigma_i$ בעקבה אפס), ולפי טענה 2.5.5 סכום הערכים העצמיים אפס, ולכן שניהם מופיעים. הערכים העצמיים של $h_0\hat 1+|\vec h|\hat M$ הם
+          $h_0\pm|\vec h|$.
+      - kind: computation
+        text: >-
+          (ג) לפי ההגדרה של מערכת שתי רמות בשיעור: $h_0=\frac{3+1}2=2$, $h_z=\frac{3-1}2=1$, ו-$h_x-ih_y=1-i$, כלומר $h_x=h_y=1$. $|\vec h|=\sqrt3$, והרמות
+          $2\pm\sqrt3\ \mu\mathrm{eV}$.
+      - kind: computation
+        text: >-
+          לפי הגזירה של דוגמה 3 בשיעור, עם $x=\frac{|\vec h|t}\hbar$: $\braket{2|\hat U|1}=-ie^{-ih_0t/\hbar}\sin x\,\braket{2|\hat M|1}$, ו-$\braket{2|\hat M|1}=\frac{h_x+ih_y}{|\vec h|}$
+          (האיבר $(2,1)$ של $\sigma_x$ הוא $1$, של $\sigma_y$ הוא $i$, של $\sigma_z$ אפס). לכן $P_{1\to2}=\frac{h_x^2+h_y^2}{|\vec h|^2}\sin^2\frac{|\vec h|t}\hbar=\frac23\sin^2\frac{\sqrt3\ \mu\mathrm{eV}\cdot t}{\hbar}$.
+      - kind: computation
+        text: >-
+          המקסימום $\frac23$, לראשונה כש-$\frac{|\vec h|t}\hbar=\frac\pi2$: $t=\frac{\pi\cdot6.582\times10^{-16}\ \mathrm{eV\,s}}{2\cdot1.732\times10^{-6}\ \mathrm{eV}}=5.97\times10^{-10}\ \mathrm{s}=0.597\ \mathrm{ns}$.
+      - kind: check
+        text: >-
+          העקבה $4=2h_0$ והדטרמיננטה $3-|1-i|^2=1=h_0^2-|\vec h|^2$, כמו שסכום ומכפלת הערכים העצמיים $2\pm\sqrt3$ דורשים (טענה 2.5.5). וכש-$h_y=0$
+          הנוסחה של $P_{1\to2}$ חוזרת לתוצאה 3.5.2, עם $V=h_x$ ו-$a=h_z$.
+      - kind: result
+        text: '(ג) $E=2\pm\sqrt3\ \mu\mathrm{eV}$; $P_{\max}=\frac23$; $t=0.597\ \mathrm{ns}$.'
+
+challenge:
+  - id: W-3.5-c1
+    stars: 1
+    objectives: [OBJ-3.5-1, OBJ-3.5-3]
+    prompt: >-
+      מולקולת אמוניה בשדה חשמלי $\varepsilon$ לאורך ציר הפירמידה. בבסיס $\ket\uparrow$ (החנקן מעל מישור המימנים), $\ket\downarrow$ (מתחתיו), ועם האנרגיה
+      הממוצעת אפס,
+
+      $$\hat H=\begin{pmatrix}\mu\varepsilon&-\Delta\\-\Delta&-\mu\varepsilon\end{pmatrix},$$
+
+      כאשר $\mu$ הדיפול החשמלי ו-$\Delta>0$.
+
+      (א) הראו ש-$\hat H=-K\,\hat n\cdot\vec\sigma$ עם $K>0$ ווקטור יחידה $\hat n$, ומצאו את $K$ ואת הזוויות $(\theta,\varphi)$ של $\hat n$.
+
+      (ב) מצאו את הערכים העצמיים ואת המצבים העצמיים, בעזרת $\theta$ ו-$\varphi$.
+
+      (ג) מה $\theta$, הרמות והמצבים בשני הגבולות $\mu\varepsilon\ll\Delta$ (בפועל $\varepsilon=0$) ו-$\mu\varepsilon\gg\Delta$ (בפועל $\Delta=0$)? פרשו.
+
+      (ד) תארו במילים את הגרף של שתי הרמות כפונקציה של $\varepsilon$.
+
+      (ה) בהתחלה $\varepsilon=0$, והמולקולה ב-$\ket\downarrow$. תארו את ההתפתחות כתנועה של וקטור ספין. ברגע $t_1$ מפעילים שדה חזק מאוד, $\mu\varepsilon\gg\Delta$.
+      מה קורה אחר כך להסתברות למצוא את המולקולה ב-$\ket\uparrow$?
+    answer: >-
+      (א) $K=\sqrt{\mu^2\varepsilon^2+\Delta^2}$, $\cos\theta=-\frac{\mu\varepsilon}K$, $\varphi=0$. (ב) $E=-K$ עם $\ket{+\hat n}$, $E=+K$ עם $\ket{-\hat n}$. (ג) $\theta=\frac\pi2$, $\mp\Delta$,
+      $\frac{\ket\uparrow\pm\ket\downarrow}{\sqrt2}$; $\theta=\pi$, $\mp\mu\varepsilon$, $\ket\downarrow$ ו-$\ket\uparrow$. (ה) נקיפה סביב ציר x בתדירות $\frac{2\Delta}\hbar$;
+      אחרי $t_1$ ההסתברות קפואה על $\sin^2\frac{\Delta t_1}\hbar$.
+    solution:
+      - kind: idea
+        text: >-
+          כל מטריצה הרמיטית $2\times2$ עם עקבה אפס היא $\vec h\cdot\vec\sigma$. כאן $\vec h$ במישור xz, ולכן הכול נקבע מהזווית שלו: המצבים העצמיים הם
+          מצבי ספין לאורך $\pm\hat n$ (תוצאה 3.2.7), וההתפתחות היא נקיפה של תוצאה 3.5.2.
+      - kind: computation
+        text: >-
+          (א) $-K\hat n\cdot\vec\sigma=-K\begin{pmatrix}n_z&n_x-in_y\\n_x+in_y&-n_z\end{pmatrix}$. השוואה ל-$\hat H$: $n_y=0$, $Kn_x=\Delta$, $Kn_z=-\mu\varepsilon$. הנורמה
+          של $\hat n$ היא $1$, ולכן $K=\sqrt{\mu^2\varepsilon^2+\Delta^2}$, $\varphi=0$, ו-$\cos\theta=-\frac{\mu\varepsilon}K$, $\sin\theta=\frac\Delta K>0$.
+      - kind: computation
+        text: >-
+          (ב) לפי תוצאה 3.2.7, $\hat n\cdot\vec\sigma\ket{\pm\hat n}=\pm\ket{\pm\hat n}$, ולכן $\hat H\ket{\pm\hat n}=\mp K\ket{\pm\hat n}$. מצב היסוד, באנרגיה $E=-K$:
+          $\ket{+\hat n}=\cos\frac\theta2\ket\uparrow+\sin\frac\theta2\ket\downarrow$; המצב המעורר, $+K$: $\ket{-\hat n}=-\sin\frac\theta2\ket\uparrow+\cos\frac\theta2\ket\downarrow$
+          (אורתוגונלי ל-$\ket{+\hat n}$, ומנורמל).
+      - kind: step
+        text: >-
+          (ג) $\varepsilon=0$: $\cos\theta=0$, $\theta=\frac\pi2$, רמות $\mp\Delta$, מצבים $\frac{\ket\uparrow\pm\ket\downarrow}{\sqrt2}$: תוצאה 3.5.3, צירופים שבהם אין צד מועדף.
+          $\Delta=0$ (ו-$\varepsilon>0$): $\cos\theta=-1$, $\theta=\pi$, מצב היסוד $\ket\downarrow$ באנרגיה $E=-\mu\varepsilon$ ו-$\ket\uparrow$ באנרגיה $E=+\mu\varepsilon$: שדה חזק "מקבע" את
+          המולקולה בצד שבו הדיפול שלה מוריד את האנרגיה.
+      - kind: step
+        text: >-
+          (ד) $E_\pm=\pm\sqrt{\mu^2\varepsilon^2+\Delta^2}$: היפרבולה. ליד $\varepsilon=0$ הרמות שטוחות, $\pm\left(\Delta+\frac{\mu^2\varepsilon^2}{2\Delta}\right)$ בקירוב,
+          במרחק $2\Delta$ זו מזו; בשדה חזק הן מתקרבות לישרים $\pm\mu\varepsilon$. הרמות לעולם אינן נחתכות: הצימוד $\Delta$ "דוחה" אותן.
+      - kind: computation
+        text: >-
+          (ה) עם $\varepsilon=0$, $\hat H=-\Delta\sigma_x$, ולפי טענה 2.4.6 (ב) $\hat U=\cos\frac{\Delta t}\hbar\,\hat 1+i\sin\frac{\Delta t}\hbar\,\sigma_x$. לכן
+          $\ket{\psi(t)}=i\sin\frac{\Delta t}\hbar\ket\uparrow+\cos\frac{\Delta t}\hbar\ket\downarrow$, ובנוסחאות של הבדיקה של תוצאה 3.5.1:
+          $\langle\sigma_x\rangle=0$, $\langle\sigma_y\rangle=-\sin\frac{2\Delta t}\hbar$, $\langle\sigma_z\rangle=-\cos\frac{2\Delta t}\hbar$. וקטור הספין מסתובב במישור yz,
+          סביב ציר x, בתדירות זוויתית $\frac{2\Delta}\hbar$.
+      - kind: step
+        text: >-
+          אחרי $t_1$, $\hat H\approx\mu\varepsilon\sigma_z$: שדה לאורך z. לפי תוצאה 3.5.1 הספין נוקף עכשיו סביב z, ו-$P(\uparrow)=|c_\uparrow|^2$ קבועה. היא נשארת
+          $\sin^2\frac{\Delta t_1}\hbar$, הערך שהיה לה ברגע $t_1$: השדה החזק "מקפיא" את ההסתברות.
+      - kind: check
+        text: >-
+          ב-(ב) עם $\theta=\frac\pi2$ מתקבל $\ket{+\hat n}=\frac{\ket\uparrow+\ket\downarrow}{\sqrt2}$ באנרגיה $E=-\Delta$, מצב היסוד של תוצאה 3.5.3 עם $A=\Delta$. וב-(ה)
+          $|\psi|^2=\sin^2+\cos^2=1$.
+      - kind: result
+        text: >-
+          $K=\sqrt{\mu^2\varepsilon^2+\Delta^2}$, $\cos\theta=-\frac{\mu\varepsilon}K$, $\varphi=0$; רמות $\mp K$ עם $\ket{\pm\hat n}$; נקיפה סביב x בתדירות $\frac{2\Delta}\hbar$, ואחרי
+          הפעלת שדה חזק $P(\uparrow)=\sin^2\frac{\Delta t_1}\hbar$ קבועה.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 9'
+      year: 2013
+      problem: 'Problem 3 (The Ammonia Molecule)'
+      url: 'https://www.ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/7dd21c43671e4593cffafe92db7970dc_MIT8_05F13_ps9.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-3.5-c2
+    stars: 2
+    objectives: [OBJ-3.5-1]
+    prompt: >-
+      אלומה של נייטרונים, כולם עם ספין במצב $\ket+$ של $\hat S_z$, נכנסת ב-$t=0$ לאזור עם שדה מגנטי אחיד $\vec B$. כשמתעלמים מהתנועה
+      במרחב, ההמילטוניאן של הספין הוא $\hat H=2\omega\,\hat n\cdot\hat{\vec S}$, כאשר $\hat n$ וקטור היחידה בכיוון השדה ו-$\omega>0$ קבוע.
+
+      (א) כתבו את $\hat n$ בזוויות $(\theta,\varphi)$ ואת $\hat n\cdot\hat{\vec S}$ כמטריצה.
+
+      (ב) כתבו במפורש את אופרטור ההתפתחות בזמן.
+
+      (ג) מצאו את המצב בכל $t>0$.
+
+      (ד) מצאו את $\langle\hat{\vec S}\rangle(t)$, והראו שהוא נוקף סביב $\hat n$. באיזו תדירות?
+
+      (ה) תארו את התנועה כש-$\vec B=B\hat x$.
+    answer: >-
+      (ב) $\hat U=\cos\omega t\,\hat 1-i\sin\omega t\,\hat n\cdot\vec\sigma$. (ג) $\left(\cos\omega t-i\sin\omega t\cos\theta\right)\ket+-ie^{i\varphi}\sin\omega t\sin\theta\ket-$.
+      (ד) נקיפה סביב $\hat n$ בתדירות זוויתית $2\omega$. (ה) $\langle\hat{\vec S}\rangle=\frac\hbar2(0,-\sin2\omega t,\cos2\omega t)$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat H=\hbar\omega\,\hat n\cdot\vec\sigma$, ו-$(\hat n\cdot\vec\sigma)^2=\hat 1$, ולכן האקספוננט הוא צירוף של $\hat 1$ ושל $\hat n\cdot\vec\sigma$ (טענה 2.4.6 (ב)). את
+          ערכי התצפית מחשבים מהרכיבים, ומשווים לסיבוב של וקטור סביב ציר.
+      - kind: computation
+        text: >-
+          (א) $\hat n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$, ו-$\hat n\cdot\hat{\vec S}=\frac\hbar2\begin{pmatrix}\cos\theta&\sin\theta\,e^{-i\varphi}\\\sin\theta\,e^{i\varphi}&-\cos\theta\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          (ב) לפי בעיה W-3.5-10 (א), $(\hat n\cdot\vec\sigma)^2=|\hat n|^2\hat 1=\hat 1$. לפי טענה 2.4.6 (ב) עם $\hat X=\hat n\cdot\vec\sigma$:
+          $\hat U(t)=e^{-i\omega t\,\hat n\cdot\vec\sigma}=\cos\omega t\,\hat 1-i\sin\omega t\,\hat n\cdot\vec\sigma$.
+      - kind: computation
+        text: >-
+          (ג) העמודה הראשונה של $\hat U$: $c_+=\cos\omega t-i\sin\omega t\cos\theta$, $c_-=-ie^{i\varphi}\sin\omega t\sin\theta$.
+      - kind: computation
+        text: >-
+          (ד) לפי הנוסחאות של הבדיקה של תוצאה 3.5.1: $\langle\sigma_z\rangle=|c_+|^2-|c_-|^2=1-2\sin^2\theta\sin^2\omega t$, ו-
+          $2c_+^*c_-=\sin\theta\,e^{i\varphi}\left(2\sin^2\omega t\cos\theta-i\sin2\omega t\right)$, ולכן
+          $\langle\sigma_x\rangle=\sin\theta\left(2\sin^2\omega t\cos\theta\cos\varphi+\sin2\omega t\sin\varphi\right)$ ו-$\langle\sigma_y\rangle=\sin\theta\left(2\sin^2\omega t\cos\theta\sin\varphi-\sin2\omega t\cos\varphi\right)$.
+      - kind: step
+        text: >-
+          עם $2\sin^2\omega t=1-\cos2\omega t$, שלושת הרכיבים הם בדיוק
+          $$\begin{aligned}\langle\vec\sigma\rangle&=(\hat n\cdot\hat z)\,\hat n+\cos2\omega t\,\left(\hat z-(\hat n\cdot\hat z)\hat n\right)\\&\quad+\sin2\omega t\,(\hat n\times\hat z),\end{aligned}$$
+          כאשר $\hat n\times\hat z=(\sin\theta\sin\varphi,-\sin\theta\cos\varphi,0)$. הרכיב לאורך $\hat n$, $\cos\theta$, קבוע; הרכיב הניצב, $\hat z-(\hat n\cdot\hat z)\hat n$,
+          מסתובב במישור הניצב ל-$\hat n$, נגד כיוון השעון במבט מקצה $\hat n$. זו נקיפה סביב $\hat n$ בתדירות זוויתית $2\omega$, הפיצול $2\hbar\omega$
+          חלקי $\hbar$.
+      - kind: computation
+        text: >-
+          (ה) $\theta=\frac\pi2$, $\varphi=0$: $\langle\hat{\vec S}\rangle=\frac\hbar2(0,-\sin2\omega t,\cos2\omega t)$. הספין מסתובב במישור yz, מ-$+z$ אל הכיוון
+          השלילי של ציר y, ו-$P(-z)=\sin^2\omega t$ מגיעה ל-$1$: תהודה.
+      - kind: check
+        text: >-
+          $|\langle\vec\sigma\rangle|^2=1$ בכל רגע (מצב טהור). ב-$\theta=0$ (שדה לאורך z) $\langle\vec\sigma\rangle=\hat z$: $\ket+$ מצב עצמי. וב-(ה) הכיוון מתאים
+          לתוצאה 3.5.1, שבה סיבוב סביב $+z$ מעביר את $+x$ אל $+y$.
+      - kind: result
+        text: >-
+          $\hat U=\cos\omega t-i\sin\omega t\,\hat n\cdot\vec\sigma$; $\langle\hat{\vec S}\rangle$ נוקף סביב $\hat n$ בתדירות $2\omega$ ושומר על $\hat n\cdot\langle\hat{\vec S}\rangle=\frac\hbar2\cos\theta$;
+          בשדה לאורך x, $\langle\hat{\vec S}\rangle=\frac\hbar2(0,-\sin2\omega t,\cos2\omega t)$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2012
+      problem: 'August 2012, Problem 6 (Neutron Evolution)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMFall2012.pdf'
+      verified: '2026-12-10'
+      adapted: true

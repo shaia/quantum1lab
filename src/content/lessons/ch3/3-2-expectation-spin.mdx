@@ -1,0 +1,873 @@
+---
+id: '3.2'
+chapter: 3
+order: 2
+title: ערך תצפית ופיזור; ספין חצי
+subtitle: הממוצע של הרבה מדידות ופיזור התוצאות סביבו, מטריצות פאולי, ספין בכל כיוון, ולמה צירוף של שני מצבים אינו ערבוב שלהם
+minutes: 170
+objectives:
+  - id: OBJ-3.2-1
+    text: לחשב ערך תצפית ואי-ודאות של גודל נצפה במצב נתון, בדרך ישירה ובעזרת התפלגות התוצאות
+  - id: OBJ-3.2-2
+    text: להשתמש במטריצות פאולי ובמצבי ספין חצי בכיוון כלשהו כדי לחשב הסתברויות וערכי תצפית
+  - id: OBJ-3.2-3
+    text: להסביר את ההבדל בין מצב שהוא צירוף של מצבים עצמיים לבין ערבוב סטטיסטי שלהם
+prerequisites: ['1.5', '2.3', '2.4', '2.5', '3.1']
+videos: [v-3-2-mit-spin-matrices, v-3-2-mit-superposition]
+figures: [fig-3-2a, fig-3-2b]
+---
+
+import MeasurementSim from '~/sims/MeasurementSim.astro';
+import BlochSphere from '~/sims/BlochSphere.astro';
+
+<Spread
+  fig="fig-3-2a"
+  n="3.2א"
+  caption="מדידות חוזרות של רכיב ספין על אטומים שהוכנו כולם באותו מצב. המקור מכין כל אטום במצב $\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$, כמו באיור של שיעור 3.1, והמנתח מודד את רכיב הספין לאורך הציר שהמחוונים שלו קובעים. כל תוצאה נרשמת ביחידות $\frac\hbar2$, כלומר כ-$\pm1$. העמודות הן השכיחויות שנמדדו, והמסגרות שמעליהן הן ההסתברויות לפי כלל בורן. בגרף התחתון, על ציר לוגריתמי של מספר המדידות $N$: הממוצע של התוצאות עד כה בקו רציף, סטיית התקן שלהן בקו מקווקו, ובקווים מנוקדים שני המספרים שהתורה מחשבת מהמצב לבדו, שנגדיר בהגדרות 3.2.1 ו-3.2.3. המדידות הן סימולציה בהגרלות (סדרת ההגרלות קבועה, כך שאחרי איפוס אותה ריצה חוזרת); ההסתברויות והקווים המנוקדים מחושבים בדיוק מהנוסחאות."
+  figure={MeasurementSim}
+  figureProps={{ mode: 'stats', modes: ['stats'], system: 'spin', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, tasks: ['converge', 'sharp'] }}
+>
+
+<Hook title="ממוצע שאף אטום אינו נותן">
+
+בשיעור 1.5 ראינו שמכשיר שטרן-גרלך מפצל קרן אטומים לשני כתמים בלבד: כל אטום נותן לרכיב הספין $S_z$ אחד משני ערכים, $\pm\frac\hbar2$, ושום ערך אחר. ובכל זאת, אם מכינים אלף אטומים באותו מצב ומחשבים את הממוצע של אלף התוצאות, יכול לצאת כל מספר בין שני הערכים. איך קוראים את המספר הזה מתוך הקט, בלי לבצע אף מדידה? וכמה רחוק מפוזרות התוצאות סביבו?
+
+ויש שאלה עדינה יותר. שני מקורות פולטים אטומים. במקור הראשון כל אטום מוכן באותו קט, $\frac{1}{\sqrt2}(\ket{+}+\ket{-})$. במקור השני מטילים מטבע לפני כל אטום, ומכינים אותו במצב $\ket{+}$ או במצב $\ket{-}$ לפי התוצאה. במדידת $\hat S_z$ שני המקורות נותנים $+\frac\hbar2$ בחצי מהפעמים, ואי אפשר להבחין ביניהם. האם יש מדידה אחרת שמבחינה?
+
+ובשיעור 1.5 קיבלנו מהניסוי עוד כלל: אטום שיצא בערוץ הפלוס של מכשיר z ונכנס למכשיר מוטה בזווית $\theta$ יוצא בערוץ הפלוס שלו בהסתברות $\cos^2\frac\theta2$. בשיעור הזה נבנה מודל של הספין, ונגזור ממנו את הכלל הזה במקום להניח אותו.
+
+</Hook>
+
+<Predict
+  id="pred-3-2"
+  prompt="המקור הראשון פולט כל אטום במצב $\frac{1}{\sqrt2}(\ket{+}+\ket{-})$. המקור השני פולט כל אטום במצב $\ket{+}$ או במצב $\ket{-}$, כל אחד בהסתברות $\frac12$, לפי הטלת מטבע. מודדים את $\hat S_x$, רכיב הספין בכיוון x (שיעור 3.1), על הרבה אטומים מכל מקור. מה יוצא?"
+  choices={[
+    'בשני המקורות חצי מהאטומים נותנים $S_x=+\\frac\\hbar2$: בצירוף כל אטום הוא בעצם במצב $\\ket{+}$ או במצב $\\ket{-}$, ואנחנו רק לא יודעים באיזה, כמו במקור השני.',
+    'במקור הראשון כל האטומים נותנים $S_x=+\\frac\\hbar2$; במקור השני חצי מהם.',
+    'בשני המקורות כל האטומים נותנים $S_x=+\\frac\\hbar2$.',
+    'במקור הראשון כל מדידה נותנת $S_x=0$, הממוצע של שני הרכיבים; במקור השני חצי מהאטומים נותנים $S_x=+\\frac\\hbar2$.',
+  ]}
+  answer={1}
+>
+
+נחזור לשאלה הזו אחרי שנבנה את המודל של הספין, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="ממוצע וסטיית תקן של תוצאות">
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 0 }}>
+
+באיור כל אטום מוכן במצב $\cos60^\circ\ket{+}+\sin60^\circ\ket{-}$, כלומר $\frac12\ket{+}+\frac{\sqrt3}{2}\ket{-}$ (המחוון $\theta$ על $120^\circ$), והמנתח מודד את $\hat S_z$ (ציר המנתח על $0^\circ$). לחצו כמה פעמים על "מדידה אחת". כל תוצאה היא $\pm1$ ביחידות $\frac\hbar2$, כלומר $S_z=\pm\frac\hbar2$: אף פעם לא ערך באמצע. בגרף התחתון הקו הרציף הוא הממוצע של כל התוצאות עד עכשיו. אחרי מעט מדידות הוא קופץ מצד לצד.
+
+</Step>
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 0 }}>
+
+**משימה:** בצעו בעצמכם לפחות 1000 מדידות (הכפתור "×1000"), עד שכל שכיחות קרובה להסתברות של בורן. רשמו לאן מתייצבים הממוצע וסטיית התקן, והשוו לקווים המנוקדים. האם המספר שהממוצע מתייצב עליו הוא אחת התוצאות האפשריות? צעדי הטקסט מזיזים את האיור בעצמם, אבל משימה נספרת רק מהמדידות שאתם מבצעים.
+
+</Step>
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 0 }}>
+
+**משימה:** הזיזו את המחוונים של המצב ושל ציר המנתח, ומצאו בחירה שבה סטיית התקן נשארת אפס לאורך 100 מדידות לפחות. נסו למצוא כמה בחירות כאלה. מה משותף לכולן?
+
+</Step>
+
+</Explore>
+
+<Explain title="ערך תצפית ואי-ודאות" id="expect-section">
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 1000 }} id="expectation">
+
+<Note>
+**סוגי הפריטים הממוספרים.** **הגדרה** קובעת שם ומשמעות. **הנחה** היא הנחת יסוד (שיעור 3.1), ואינה מוכחת. **טענה** היא טענה מתמטית, ואחריה **הוכחה**. **תוצאה** היא תוצאה פיסיקלית שנובעת מהמודל, ואחריה **גזירה**. בכל הוכחה וגזירה כל צעד מנומק.
+</Note>
+
+לפי כלל בורן (הנחה 3.1.3), המצב קובע לכל ערך עצמי $a$ של גודל נצפה $\hat A$ את ההסתברות $P(a)$. אם מכינים הרבה עותקים זהים של המערכת באותו מצב, ומודדים את $\hat A$ על כל אחד מהם פעם אחת, השכיחות של כל תוצאה מתקרבת ל-$P(a)$, כמו שראיתם באיור. הממוצע של התוצאות מתקרב אז לממוצע המשוקלל של ההתפלגות, כמו ב<Term id="mean">ממוצע</Term> של התפלגות בדידה (שיעור 0.2).
+
+**הגדרה 3.2.1 (<Term id="expectation-value">ערך תצפית</Term>).** ערך התצפית של הגודל הנצפה $\hat A$ במצב המנורמל $\ket\psi$ הוא
+
+$$
+\langle\hat A\rangle=\sum_aa\,P(a),
+$$
+
+כאשר הסכום עובר על הערכים העצמיים **השונים** של $\hat A$, ו-$P(a)$ היא ההסתברות של $a$ לפי כלל בורן. זה הממוצע של תוצאות מדידה של $\hat A$ על הרבה עותקים שהוכנו כולם במצב $\ket\psi$. זו תכונה של המצב ושל הגודל הנצפה, לא של מדידה בודדת.
+
+**דוגמה.** במצב שבאיור, $\ket\psi=\frac12\ket{+}+\frac{\sqrt3}{2}\ket{-}$, לפי כלל בורן $P\left(+\frac\hbar2\right)=\left|\frac12\right|^2=\frac14$ ו-$P\left(-\frac\hbar2\right)=\left|\frac{\sqrt3}{2}\right|^2=\frac34$. לכן
+
+$$
+\langle\hat S_z\rangle=\frac\hbar2\cdot\frac14+\left(-\frac\hbar2\right)\cdot\frac34=-\frac\hbar4 .
+$$
+
+באיור, שבו היחידה היא $\frac\hbar2$, זה הקו המנוקד של ערך התצפית: $\langle A\rangle=-0.5$.
+
+**שתי דוגמאות נגדיות.** (1) ערך התצפית אינו תוצאה אפשרית: מדידה של $\hat S_z$ נותנת $\pm\frac\hbar2$ בלבד, ואף מדידה בודדת אינה נותנת $\langle\hat S_z\rangle=-\frac\hbar4$. הוא גם אינו התוצאה הסבירה ביותר: זו $S_z=-\frac\hbar2$, בהסתברות $\frac34$. (2) ערך התצפית אינו הממוצע הפשוט של הערכים העצמיים, שהוא כאן $0$: כל ערך עצמי נשקל בהסתברות שלו במצב, ולכן מצבים שונים נותנים ערכי תצפית שונים.
+
+כיוון ש-$\langle\hat A\rangle$ הוא ממוצע משוקלל עם משקלים אי-שליליים שסכומם $1$ (טענה 3.1.5), הוא נמצא תמיד בין הערך העצמי הקטן ביותר לגדול ביותר. לכן $\langle\hat S_z\rangle$ תמיד בקטע $\left[-\frac\hbar2,\frac\hbar2\right]$.
+
+</Step>
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 1000 }} id="expectation-braket">
+
+כדי לחשב את $\langle\hat A\rangle$ לפי ההגדרה צריך את הערכים העצמיים ואת ההסתברויות, כלומר ללכסן את $\hat A$. הטענה הבאה חוסכת את זה.
+
+**טענה 3.2.2.** במצב המנורמל $\ket\psi$,
+
+$$
+\langle\hat A\rangle=\braket{\psi|\hat A|\psi}.
+$$
+
+**הוכחה.** הרעיון: לפי משפט הפירוק הספקטרלי $\hat A$ הוא סכום של ערכים עצמיים כפול היטלים, וכל היטל, בין $\bra\psi$ ל-$\ket\psi$, נותן הסתברות לפי כלל בורן.
+
+**1.** $\hat A$ הרמיטי (הנחה 3.1.2), ולכן לפי משפט 2.4.3 (שיעור 2.4) $\hat A=\sum_aa\,\hat P_a$, כאשר $\hat P_a$ ההיטל על המרחב העצמי של $a$ והסכום על הערכים העצמיים השונים.
+
+**2.** לפי הלינאריות של המכפלה הפנימית בקט (טענה 2.1.3 (ב)):
+
+$$
+\begin{aligned}
+\braket{\psi|\hat A|\psi}&=\Big\langle\psi\Big|\sum_aa\,\hat P_a\psi\Big\rangle\\
+&=\sum_aa\,\braket{\psi|\hat P_a|\psi}.
+\end{aligned}
+$$
+
+**3.** לפי כלל בורן (הנחה 3.1.3), $\braket{\psi|\hat P_a|\psi}=P(a)$. לכן $\braket{\psi|\hat A|\psi}=\sum_aa\,P(a)=\langle\hat A\rangle$ לפי הגדרה 3.2.1. $\blacksquare$
+
+**חישוב ישיר ברכיבים.** בבסיס אורתונורמלי כלשהו, עם $\ket\psi=\sum_ic_i\ket i$ ו-$A_{ij}=\braket{i|\hat A|j}$, לפי טענה 2.3.2 (שיעור 2.3):
+
+$$
+\langle\hat A\rangle=\sum_{i,j}c_i^*A_{ij}c_j ,
+$$
+
+שורה כפול מטריצה כפול עמודה, בלי ללכסן כלום. במצב שבאיור, $\hat S_z=\frac\hbar2\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ ו-$(c_+,c_-)=\left(\frac12,\frac{\sqrt3}{2}\right)$, ולכן $\langle\hat S_z\rangle=\frac\hbar2\left(\frac14-\frac34\right)=-\frac\hbar4$, אותו מספר. ולפי טענה 2.3.8 (א), ערך התצפית של אופרטור הרמיטי ממשי, כמו שממוצע של תוצאות מדידה צריך להיות.
+
+**דוגמה נגדית: קט שאינו מנורמל.** הנוסחה דורשת $\braket{\psi|\psi}=1$. לקט $\ket v=\ket{+}+2\ket{-}$, $\braket{v|\hat S_z|v}=\frac\hbar2(1-4)=-\frac{3\hbar}{2}$, מחוץ לקטע $\left[-\frac\hbar2,\frac\hbar2\right]$. המצב הפיסיקלי הוא $\frac{\ket v}{\lVert v\rVert}$, ו-$\langle\hat S_z\rangle=\frac{\braket{v|\hat S_z|v}}{\braket{v|v}}=-\frac{3}{5}\cdot\frac\hbar2$.
+
+</Step>
+
+<Step fig="fig-3-2a" set={{ mode: 'stats', theta: 2.0943951, phi: 0, axis: { theta: 0, phi: 0 }, runs: 1000 }} id="uncertainty">
+
+ערך התצפית לבדו אינו מספר כמה רחוק מתפזרות התוצאות סביבו. את זה מודדת <Term id="standard-deviation">סטיית התקן</Term> של ההתפלגות (שיעור 0.2).
+
+**הגדרה 3.2.3 (<Term id="uncertainty">אי-ודאות</Term>).** אי-הוודאות של $\hat A$ במצב $\ket\psi$ היא
+
+$$
+\Delta A=\sqrt{\left\langle\left(\hat A-\langle\hat A\rangle\right)^2\right\rangle},
+$$
+
+כאשר $\hat A-\langle\hat A\rangle$ פירושו $\hat A-\langle\hat A\rangle\hat 1$.
+
+**למה זו סטיית התקן של התוצאות.** נסמן $a_0=\langle\hat A\rangle$. לפי הגדרה 2.4.5 (פונקציה של אופרטור) וטענה 2.4.6 (א), עם הפולינום $f(a)=(a-a_0)^2$, $(\hat A-a_0)^2=\sum_a(a-a_0)^2\hat P_a$, ובאותו מהלך כמו בהוכחה של טענה 3.2.2:
+
+$$
+\left\langle(\hat A-a_0)^2\right\rangle=\sum_a(a-a_0)^2P(a),
+$$
+
+הממוצע של ריבוע הסטייה מהממוצע: השונות של התפלגות התוצאות. $\Delta A$ הוא השורש שלה, באותן יחידות כמו $A$.
+
+**טענה 3.2.4.** במצב המנורמל $\ket\psi$, עם $a_0=\langle\hat A\rangle$:
+
+(א)
+
+$$
+(\Delta A)^2=\langle\hat A^2\rangle-\langle\hat A\rangle^2=\lVert(\hat A-a_0)\ket\psi\rVert^2 ;
+$$
+
+(ב) $\Delta A=0$ אם ורק אם $\ket\psi$ וקטור עצמי של $\hat A$.
+
+**הוכחה.** הרעיון: (א) הוא פתיחת סוגריים, ועוד העברה של אופרטור הרמיטי מצד אחד של המכפלה הפנימית לשני. (ב) נובע מ-(א), כי נורמה מתאפסת רק לווקטור האפס.
+
+**1.** $a_0$ ממשי, לפי טענה 2.3.8 (א), ולכן $\hat B=\hat A-a_0\hat 1$ הרמיטי: לפי טענה 2.3.4 (ג), $(a_0\hat 1)^\dagger=a_0^*\hat 1=a_0\hat 1$.
+
+**2.** $\hat 1$ מתחלף עם כל אופרטור, ולכן $\hat B^2=\hat A^2-2a_0\hat A+a_0^2\hat 1$. לפי טענה 3.2.2 ולפי הלינאריות של המכפלה הפנימית בקט, ועם $\braket{\psi|\psi}=1$:
+
+$$
+\begin{aligned}
+\braket{\psi|\hat B^2|\psi}&=\langle\hat A^2\rangle-2a_0\langle\hat A\rangle+a_0^2\\
+&=\langle\hat A^2\rangle-a_0^2 .
+\end{aligned}
+$$
+
+**3.** לפי הגדרה 2.3.3 עם $\hat B^\dagger=\hat B$, $\braket{\phi|\hat B\chi}=\braket{\hat B\phi|\chi}$ לכל שני קטים. עם $\ket\phi=\ket\psi$ ו-$\ket\chi=\hat B\ket\psi$:
+
+$$
+\begin{aligned}
+\braket{\psi|\hat B^2|\psi}&=\braket{\psi|\hat B(\hat B\psi)}\\
+&=\braket{\hat B\psi|\hat B\psi}=\lVert\hat B\psi\rVert^2 .
+\end{aligned}
+$$
+
+שלבים 2 ו-3 נותנים את (א).
+
+**4.** אם $\Delta A=0$, לפי (א) $\lVert\hat B\psi\rVert=0$, ולפי טענה 2.1.3 (ד) $\hat B\ket\psi=0$, כלומר $\hat A\ket\psi=a_0\ket\psi$: $\ket\psi$ וקטור עצמי.
+
+**5.** בכיוון ההפוך, אם $\hat A\ket\psi=a\ket\psi$, אז $a_0=\braket{\psi|\hat A|\psi}=a\braket{\psi|\psi}=a$, ולכן $\hat B\ket\psi=(a-a_0)\ket\psi=0$ ו-$\Delta A=0$. $\blacksquare$
+
+**דוגמה.** במצב שבאיור, $\hat S_z^2=\frac{\hbar^2}{4}\hat 1$ (המטריצה האלכסונית עם $\left(\pm\frac\hbar2\right)^2$ באלכסון), ולכן $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ בכל מצב. עם $\langle\hat S_z\rangle=-\frac\hbar4$:
+
+$$
+\begin{aligned}
+(\Delta S_z)^2&=\frac{\hbar^2}{4}-\frac{\hbar^2}{16}=\frac{3\hbar^2}{16},\\
+\Delta S_z&=\frac{\sqrt3}{4}\hbar\approx0.433\,\hbar .
+\end{aligned}
+$$
+
+ביחידות $\frac\hbar2$ זה $\frac{\sqrt3}{2}=0.866$: הקו המנוקד של $\Delta A$ באיור.
+
+**דוגמאות נגדיות לנוסחה.** $\langle\hat A^2\rangle-\langle\hat A\rangle^2$ היא השונות, לא אי-הוודאות: כאן $\frac34$ ביחידות $\left(\frac\hbar2\right)^2$, ולא $0.866$. ושורש לפני החיסור, $\sqrt{\langle\hat A^2\rangle}-\langle\hat A\rangle$, נותן כאן $1-(-0.5)=1.5$ ביחידות $\frac\hbar2$: המרחק של התוצאה $+1$ מהממוצע. אבל התוצאה הזו מופיעה רק ברבע מהמדידות, ובשלושת הרבעים האחרים התוצאה רחוקה מהממוצע רק $0.5$; סטיית התקן, $0.866$, נמצאת בין שני המרחקים. הסדר הוא קודם חיסור, ורק אז שורש.
+
+**בחזרה למשימה.** סטיית התקן הייתה אפס בדיוק כשהמצב היה מצב עצמי של המנתח: מצב בכיוון הציר של המנתח או בכיוון ההפוך לו. זו טענה 3.2.4 (ב). אז כל מדידה נותנת את אותו ערך עצמי, וגם הממוצע שווה לו.
+
+<Note>
+**כמה מדידות צריך?** מסטטיסטיקה ידוע, ולא נוכיח זאת כאן, שהממוצע של $N$ מדידות בלתי תלויות סוטה מ-$\langle\hat A\rangle$ בסדר גודל של $\frac{\Delta A}{\sqrt N}$. ב-$N=1000$ ובמצב שבאיור זה בערך $0.03$ ביחידות $\frac\hbar2$. לכן הקו הרציף מתקרב לקו המנוקד לאט, ואינו נוגע בו אף פעם בדיוק. $\Delta A$ עצמה אינה "שגיאת מדידה": היא תכונה של המצב, והיא נשארת גם במכשיר מושלם.
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-3-2b"
+  n="3.2ב"
+  caption="ספירת בלוך: כל מצב של ספין חצי מצויר כחץ מהמרכז לנקודה על כדור היחידה, בזוויות $(\theta,\varphi)$ של המצב $\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$, כאשר $\theta$ נמדדת מציר z ו-$\varphi$ סביבו מציר x. הקו המקווקו הוא ציר המדידה. בלוח שליד הכדור: ההסתברויות לקבל $\pm\frac\hbar2$ לאורך ציר המדידה, וערכי התצפית של שלושת רכיבי הספין ביחידות $\frac\hbar2$; את המכפלה של אי-הוודאויות, שבלוח הקריאה, נפגוש בשיעור 3.3. גררו את קצה החץ כדי לשנות את המצב, וגררו במקום אחר כדי לסובב את המבט. כל המספרים מחושבים בדיוק מהנוסחאות של השיעור."
+  figure={BlochSphere}
+  figureProps={{ mode: 'state', presets: ['state'], theta: 1.0471976, phi: 0.7853982, axis: { theta: 0, phi: 0 }, tasks: ['along-x', 'equator'] }}
+>
+
+<Explain title="ספין חצי" id="spin-section">
+
+<Step fig="fig-3-2b" set={{ mode: 'state', theta: 0, phi: 0, axis: { theta: 1.5707963, phi: 0 } }} id="spin-model">
+
+עד עכשיו השתמשנו במצבים $\ket{\pm}$ של $\hat S_z$, ובשיעור 3.1 גם במצבים $\ket{\pm_x}$ של $\hat S_x$ וב-$\ket{+_\theta}$ של מנתח מוטה, בלי לשאול מאיפה הם באים. **סימון:** מכאן נכתוב $\ket{\pm x}$ ו-$\ket{\pm\hat n}$ (המצב שמנתח בכיוון $\hat n$ מעביר בערוץ $\pm\frac\hbar2$); בשאלות ובשיעור 3.1 כתוב $\ket{\pm_x}$ ו-$\ket{+_{\hat n}}$, ואלה אותם מצבים בדיוק. עכשיו נבנה את המודל השלם של הספין מתוך הניסויים של שיעור 1.5.
+
+**הגדרה 3.2.5 (<Term id="spin-half">ספין חצי</Term>).** מרחב המצבים של הספין של האטומים בניסוי שטרן-גרלך הוא $\mathbb C^2$, עם הבסיס האורתונורמלי $\ket{+},\ket{-}$ של המצבים העצמיים של $\hat S_z$. רכיבי הספין בכיווני הצירים הם הגדלים הנצפים
+
+$$
+\hat S_x=\frac\hbar2\sigma_x,\quad\hat S_y=\frac\hbar2\sigma_y,\quad\hat S_z=\frac\hbar2\sigma_z ,
+$$
+
+עם <Term id="pauli-matrices">מטריצות פאולי</Term> בבסיס $\ket{+},\ket{-}$:
+
+$$
+\begin{aligned}
+\sigma_x&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\\
+\sigma_z&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\end{aligned}
+$$
+
+רכיב הספין בכיוון של וקטור יחידה $\hat n=(n_x,n_y,n_z)$ הוא $\hat S_{\hat n}=\hat n\cdot\hat{\vec S}=n_x\hat S_x+n_y\hat S_y+n_z\hat S_z$. (את שלוש המטריצות פגשנו בשיעורים 2.3 ו-2.5 בלי שמות.)
+
+**מאיפה המודל.** ארבעה צעדים, כל אחד מנומק בניסוי או בשיעור קודם.
+
+**1. שני ערכים.** בשיעור 1.5 המכשיר נתן שני כתמים בלבד, בכל כיוון שבו הוצב. לכן לכל רכיב יש שני ערכים עצמיים, ומרחב המצבים דו-ממדי. את הערכים עצמם, $\pm\frac\hbar2$, המודל מקבל כנתון מהניסוי, כמו בשיעור 1.5. לפי משפט 2.4.3, $\hat S_z=\frac\hbar2\ket{+}\bra{+}-\frac\hbar2\ket{-}\bra{-}$, וזו המטריצה $\frac\hbar2\sigma_z$.
+
+**2. הציר x.** בשיעור 1.5, אטום מערוץ הפלוס של מכשיר z שנכנס למכשיר בכיוון ניצב, x, יוצא בכל ערוץ בהסתברות $\frac12$, וכך גם אטום מערוץ המינוס. לכן לפי כלל בורן $|\braket{\pm|+x}|^2=\frac12$, כלומר $\ket{+x}=\frac{1}{\sqrt2}\left(\ket{+}+e^{i\alpha}\ket{-}\right)$ עד כדי פאזה גלובלית. הבחירה של $\alpha$ היא הבחירה איזה כיוון אופקי נקרא לו x; נבחר $\alpha=0$. המצב של הערך העצמי השני, $\ket{-x}$, אורתוגונלי ל-$\ket{+x}$ (משפט 2.4.2), ובמרחב דו-ממדי יש רק כיוון אחד כזה: $\ket{-x}=\frac{1}{\sqrt2}\left(\ket{+}-\ket{-}\right)$, עד כדי פאזה. לפי משפט 2.4.3 וחישוב של שתי מכפלות חיצוניות (הגדרה 2.2.4):
+
+$$
+\begin{aligned}
+\hat S_x&=\frac\hbar2\ket{+x}\bra{+x}-\frac\hbar2\ket{-x}\bra{-x}\\
+&=\frac\hbar2\cdot\frac12\left[\begin{pmatrix}1&1\\1&1\end{pmatrix}-\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\right]\\
+&=\frac\hbar2\sigma_x .
+\end{aligned}
+$$
+
+**3. הציר y, ולמה צריך מספרים מרוכבים.** הציר y ניצב גם ל-z וגם ל-x, ולכן $\ket{+y}$ צריך לתת $\frac12$ מול $\ket{\pm}$ וגם מול $\ket{\pm x}$. מהדרישה הראשונה $\ket{+y}=\frac{1}{\sqrt2}\left(\ket{+}+e^{i\beta}\ket{-}\right)$. מהשנייה:
+
+$$
+\begin{aligned}
+|\braket{+x|+y}|^2&=\frac{|1+e^{i\beta}|^2}{4}\\
+&=\frac{2+2\cos\beta}{4}=\frac12 ,
+\end{aligned}
+$$
+
+כלומר $\cos\beta=0$ ו-$e^{i\beta}=\pm i$. אין פתרון עם מקדמים ממשיים: זו עוד סיבה, אחרי ההתאבכות של שיעור 1.5, שמרחב המצבים מרוכב (שיעור 2.1). הבחירה $\ket{\pm y}=\frac{1}{\sqrt2}\left(\ket{+}\pm i\ket{-}\right)$ קובעת שהצירים x, y, z יוצרים מערכת ימנית (בהמשך היא נותנת $[\hat S_x,\hat S_y]=+i\hbar\hat S_z$). שוב לפי משפט 2.4.3:
+
+$$
+\begin{aligned}
+\hat S_y&=\frac\hbar2\cdot\frac12\left[\begin{pmatrix}1&-i\\i&1\end{pmatrix}-\begin{pmatrix}1&i\\-i&1\end{pmatrix}\right]\\
+&=\frac\hbar2\sigma_y .
+\end{aligned}
+$$
+
+**4. כיוון כללי.** הספין הוא תנע זוויתי, וקטור; ההנחה $\hat S_{\hat n}=\hat n\cdot\hat{\vec S}$ אומרת שהרכיב שלו בכיוון $\hat n$ הוא ההיטל, כמו לכל וקטור. זה החלק של המודל שאינו בא ישירות מהניסוי עם צירים ניצבים. נבחן אותו בתוצאה 3.2.7 מול הכלל $\cos^2\frac\theta2$ של שיעור 1.5, לכל זווית.
+
+באיור המצב $\ket{+}$ (החץ לאורך z) וציר המדידה x: בלוח הקריאה $P(+)=P(-)=0.5$, הנתון של צעד 2.
+
+</Step>
+
+<Step fig="fig-3-2b" set={{ mode: 'state', theta: 1.5707963, phi: 1.5707963, axis: { theta: 1.5707963, phi: 0 } }} id="pauli">
+
+**טענה 3.2.6 (אלגברת פאולי).**
+
+(א) $\sigma_x^2=\sigma_y^2=\sigma_z^2=\hat 1$.
+
+(ב) $\sigma_x\sigma_y=i\sigma_z=-\sigma_y\sigma_x$, $\sigma_y\sigma_z=i\sigma_x=-\sigma_z\sigma_y$ ו-$\sigma_z\sigma_x=i\sigma_y=-\sigma_x\sigma_z$. בפרט שתי מטריצות פאולי שונות הן נוגדות-חילוף: ה<Term id="anticommutator">אנטי-מחליף</Term> שלהן מתאפס, ו-$\{\sigma_i,\sigma_j\}=2\delta_{ij}\hat 1$, כאשר $\delta_{ij}$ (הדלתא של קרונקר) היא $1$ כש-$i=j$ ו-$0$ אחרת.
+
+(ג) כל $\sigma_i$ הרמיטית, העקבה שלה $0$, והערכים העצמיים שלה $\pm1$, כל אחד פעם אחת. לכן הערכים העצמיים של כל $\hat S_i$ הם $\pm\frac\hbar2$.
+
+(ד) $[\hat S_x,\hat S_y]=i\hbar\hat S_z$, $[\hat S_y,\hat S_z]=i\hbar\hat S_x$ ו-$[\hat S_z,\hat S_x]=i\hbar\hat S_y$.
+
+**הוכחה.** הרעיון: (א) ו-(ב) הם כפל של מטריצות $2\times2$; (ג) נובע מ-(א) ומהעקבה; (ד) נובע מ-(ב).
+
+**1. (א).** $\sigma_x^2=\begin{pmatrix}0\cdot0+1\cdot1&0\\0&1\cdot1\end{pmatrix}=\hat 1$; $\sigma_y^2=\begin{pmatrix}(-i)\cdot i&0\\0&i\cdot(-i)\end{pmatrix}=\hat 1$, כי $(-i)\cdot i=1$; $\sigma_z^2=\mathrm{diag}(1,1)=\hat 1$.
+
+**2. (ב).** שש המכפלות:
+
+$$
+\begin{aligned}
+\sigma_x\sigma_y&=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z,\\
+\sigma_y\sigma_x&=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_z,\\
+\sigma_y\sigma_z&=\begin{pmatrix}0&i\\i&0\end{pmatrix}=i\sigma_x,\\
+\sigma_z\sigma_y&=\begin{pmatrix}0&-i\\-i&0\end{pmatrix}=-i\sigma_x,\\
+\sigma_z\sigma_x&=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=i\sigma_y,\\
+\sigma_x\sigma_z&=\begin{pmatrix}0&-1\\1&0\end{pmatrix}=-i\sigma_y .
+\end{aligned}
+$$
+
+לכן כש-$i\ne j$, $\sigma_i\sigma_j+\sigma_j\sigma_i=0$, וכש-$i=j$ לפי (א) $\sigma_i\sigma_i+\sigma_i\sigma_i=2\hat 1$.
+
+**3. (ג).** לפי טענה 2.3.4 (א) הצמוד ההרמיטי הוא השחלוף עם צמוד מרוכב; $\sigma_x$ ו-$\sigma_z$ ממשיות וסימטריות, וב-$\sigma_y$ האיבר $(\sigma_y)_{12}=-i$ שווה ל-$(\sigma_y)_{21}^*=i^*=-i$. לכן שלושתן הרמיטיות. אם $\sigma_i\ket v=\lambda\ket v$ עם $\ket v\ne0$, אז לפי (א) $\ket v=\sigma_i^2\ket v=\lambda^2\ket v$, ולכן $\lambda^2=1$ ו-$\lambda=\pm1$. העקבה של כל אחת $0$, ולפי טענה 2.5.5 (שיעור 2.5) היא סכום שני הערכים העצמיים, ולכן הם $\lambda_1=+1$ ו-$\lambda_2=-1$.
+
+**4. (ד).** לפי (ב):
+
+$$
+\begin{aligned}
+[\hat S_x,\hat S_y]&=\frac{\hbar^2}{4}(\sigma_x\sigma_y-\sigma_y\sigma_x)\\
+&=\frac{\hbar^2}{4}\cdot2i\sigma_z=i\hbar\cdot\frac\hbar2\sigma_z=i\hbar\hat S_z .
+\end{aligned}
+$$
+
+באותה דרך, מהשורה השנייה של (ב) $\sigma_y\sigma_z-\sigma_z\sigma_y=2i\sigma_x$, ולכן $[\hat S_y,\hat S_z]=i\hbar\hat S_x$; ומהשורה השלישית $\sigma_z\sigma_x-\sigma_x\sigma_z=2i\sigma_y$, ולכן $[\hat S_z,\hat S_x]=i\hbar\hat S_y$. $\blacksquare$
+
+**דוגמה נגדית.** (א) אינו אומר ש-$\sigma_i=\pm\hat 1$: $\sigma_x^2=\hat 1$ אבל $\sigma_x\ne\pm\hat 1$. ו-(א) לבדו קובע רק שהערכים העצמיים הם מבין $\pm1$ (צעד 3), לא ששניהם מופיעים: גם ריבועה של $\hat 1$ עצמה הוא $\hat 1$, ושני הערכים העצמיים שלה $+1$. לכן צעד 3 צריך גם את העקבה: ל-$\hat 1$ העקבה $2$, ולכל $\sigma_i$ העקבה $0$. ומכיוון שהערכים העצמיים של $\sigma_i$ הם $\pm1$, הגורם $\frac\hbar2$ שבין $\hat S_i$ ל-$\sigma_i$ הוא שנותן את שתי התוצאות $\pm\frac\hbar2$ של הניסוי, ולא $\pm1$ או $\pm\hbar$.
+
+**רכיבי ספין אינם מתחלפים.** אין קט שהוא מצב עצמי גם של $\hat S_x$ וגם של $\hat S_y$. נניח ש-$\hat S_x\ket v=a\ket v$ ו-$\hat S_y\ket v=b\ket v$. אז $[\hat S_x,\hat S_y]\ket v=(ab-ba)\ket v=0$, ולפי (ד) $i\hbar\hat S_z\ket v=0$. אבל הערכים העצמיים של $\hat S_z$ הם $\pm\frac\hbar2\ne0$, ולכן $\hat S_z\ket v=0$ רק כש-$\ket v=0$. אין אפוא מצב שבו שני הרכיבים חדים: זה לא כמו וקטור קלאסי, שלכל רכיב שלו יש ערך. בשיעור 3.3 נראה כמה חדים הם יכולים להיות יחד.
+
+באיור המצב $\ket{+y}$ וציר המדידה x: $P(+)=0.5$, כמו שהבנייה של $\ket{\pm y}$ דרשה.
+
+</Step>
+
+<Step fig="fig-3-2b" set={{ mode: 'state', theta: 1.0471976, phi: 0.7853982, axis: { theta: 0, phi: 0 } }} id="spin-direction">
+
+**תוצאה 3.2.7 (ספין בכיוון כללי).** יהי $\hat n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ וקטור יחידה, עם $0\le\theta\le\pi$.
+
+(א) ל-$\hat S_{\hat n}=\hat n\cdot\hat{\vec S}$ יש הערכים העצמיים $\pm\frac\hbar2$, עם הווקטורים העצמיים
+
+$$
+\begin{aligned}
+\ket{+\hat n}&=\cos\tfrac\theta2\ket{+}+e^{i\varphi}\sin\tfrac\theta2\ket{-},\\
+\ket{-\hat n}&=\sin\tfrac\theta2\ket{+}-e^{i\varphi}\cos\tfrac\theta2\ket{-}.
+\end{aligned}
+$$
+
+(ב) אם המצב $\ket{+\hat n}$ ומודדים את $\hat S_{\hat m}$ לאורך וקטור יחידה $\hat m$, אז
+
+$$
+P(+\hat m\,|\,+\hat n)=|\braket{+\hat m|+\hat n}|^2=\cos^2\frac\gamma2 ,
+$$
+
+כאשר $\gamma$ היא הזווית בין $\hat m$ ל-$\hat n$, $\cos\gamma=\hat m\cdot\hat n$.
+
+(ג) במצב $\ket{+\hat n}$, $\langle\hat S_{\hat m}\rangle=\frac\hbar2\,\hat m\cdot\hat n$ לכל $\hat m$. בפרט $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$.
+
+**גזירה.** הרעיון: אלגברת פאולי נותנת $(\hat n\cdot\vec\sigma)^2=\hat 1$, ומזה הערכים העצמיים; את הווקטורים העצמיים בודקים ישירות. ל-(ב) לא צריך לחשב מכפלה פנימית של שני מצבים כלליים: מחשבים קודם את ערך התצפית (ג), ומשתמשים בכך שלמדידה רק שתי תוצאות.
+
+**1. המטריצה.** לפי הגדרה 3.2.5, ועם $n_x-in_y=\sin\theta\,e^{-i\varphi}$ (נוסחת אוילר, שיעור 0.1):
+
+$$
+\hat S_{\hat n}=\frac\hbar2\begin{pmatrix}\cos\theta&\sin\theta\,e^{-i\varphi}\\ \sin\theta\,e^{i\varphi}&-\cos\theta\end{pmatrix}.
+$$
+
+**2. הערכים העצמיים.** נסמן $\hat n\cdot\vec\sigma=n_x\sigma_x+n_y\sigma_y+n_z\sigma_z$. בפתיחת הריבוע יש תשעה איברים $n_in_j\sigma_i\sigma_j$. לפי טענה 3.2.6 (ב) האיברים עם $i\ne j$ מתקזזים בזוגות, $n_in_j(\sigma_i\sigma_j+\sigma_j\sigma_i)=0$, ולפי (א) נשאר
+
+$$
+(\hat n\cdot\vec\sigma)^2=(n_x^2+n_y^2+n_z^2)\hat 1=\hat 1 .
+$$
+
+כמו בצעד 3 של ההוכחה של טענה 3.2.6, הערכים העצמיים של $\hat n\cdot\vec\sigma$ הם מבין $\pm1$, והעקבה שלה $n_x\cdot0+n_y\cdot0+n_z\cdot0=0$, ולכן יש אחד מכל סוג. לכן הערכים העצמיים של $\hat S_{\hat n}$ הם $\pm\frac\hbar2$. (בדיקה: הפולינום האופייני של המטריצה בשלב 1, בלי הגורם $\frac\hbar2$, הוא $\lambda^2-\mathrm{Tr}\,\lambda+\det=\lambda^2-1$, כי $\det=-\cos^2\theta-\sin^2\theta=-1$.)
+
+**3. הווקטור $\ket{+\hat n}$.** נסמן $c=\cos\frac\theta2$, $s=\sin\frac\theta2$, ונפעיל את המטריצה של שלב 1 (בלי $\frac\hbar2$) על $(c,e^{i\varphi}s)$. לפי הזהויות
+
+$$
+\begin{aligned}
+\cos(A-B)&=\cos A\cos B+\sin A\sin B,\\
+\sin(A-B)&=\sin A\cos B-\cos A\sin B
+\end{aligned}
+$$
+
+עם $A=\theta$, $B=\frac\theta2$:
+
+$$
+\begin{aligned}
+&\cos\theta\,c+\sin\theta\,e^{-i\varphi}e^{i\varphi}s\\
+&\quad=\cos\left(\theta-\tfrac\theta2\right)=c,\\
+&\sin\theta\,e^{i\varphi}c-\cos\theta\,e^{i\varphi}s\\
+&\quad=e^{i\varphi}\sin\left(\theta-\tfrac\theta2\right)=e^{i\varphi}s .
+\end{aligned}
+$$
+
+כלומר $\hat S_{\hat n}\ket{+\hat n}=+\frac\hbar2\ket{+\hat n}$, והנורמה $c^2+s^2=1$.
+
+**4. הווקטור $\ket{-\hat n}$.** על $(s,-e^{i\varphi}c)$ באותן זהויות: השורה הראשונה $\cos\theta\,s-\sin\theta\,c=\sin\left(\frac\theta2-\theta\right)=-s$, והשנייה $e^{i\varphi}(\sin\theta\,s+\cos\theta\,c)$, שהיא $e^{i\varphi}\cos\frac\theta2=-\left(-e^{i\varphi}c\right)$. לכן הערך העצמי הוא $\lambda=-\frac\hbar2$. וכפי שמשפט 2.4.2 מבטיח, $\braket{-\hat n|+\hat n}=sc-e^{-i\varphi}c\,e^{i\varphi}s=0$. כל וקטור עצמי אחר של אותו ערך הוא אחד מאלה כפול מספר, כלומר (במצב מנורמל) אותו מצב עד כדי פאזה גלובלית (הנחה 3.1.1). זה (א).
+
+**5. שלושת ערכי התצפית.** לכל מצב $c_+\ket{+}+c_-\ket{-}$, מהמטריצות של הגדרה 3.2.5: $\sigma_x$ מחליפה בין הרכיבים, $\sigma_x\ket\psi=c_-\ket{+}+c_+\ket{-}$, ו-$\sigma_y\ket\psi=-ic_-\ket{+}+ic_+\ket{-}$. לפי טענה 3.2.2, ועם $z+z^*=2\,\mathrm{Re}\,z$ ו-$z-z^*=2i\,\mathrm{Im}\,z$ עבור $z=c_+^*c_-$:
+
+$$
+\begin{aligned}
+\langle\sigma_x\rangle&=c_+^*c_-+c_-^*c_+=2\,\mathrm{Re}(c_+^*c_-),\\
+\langle\sigma_y\rangle&=-ic_+^*c_-+ic_-^*c_+=2\,\mathrm{Im}(c_+^*c_-),\\
+\langle\sigma_z\rangle&=|c_+|^2-|c_-|^2 .
+\end{aligned}
+$$
+
+ב-$\ket{+\hat n}$, $c_+^*c_-=\cos\frac\theta2\sin\frac\theta2\,e^{i\varphi}=\frac12\sin\theta\,e^{i\varphi}$ (לפי $2\sin u\cos u=\sin2u$), ולכן $\langle\sigma_x\rangle=\sin\theta\cos\varphi$ ו-$\langle\sigma_y\rangle=\sin\theta\sin\varphi$. ו-$\langle\sigma_z\rangle=\cos^2\frac\theta2-\sin^2\frac\theta2=\cos\theta$. כלומר $\langle\vec\sigma\rangle=\hat n$.
+
+**6. (ג).** לפי הלינאריות של המכפלה הפנימית בקט, 
+
+$$
+\begin{aligned}
+\langle\hat m\cdot\vec\sigma\rangle&=m_x\langle\sigma_x\rangle+m_y\langle\sigma_y\rangle+m_z\langle\sigma_z\rangle\\
+&=\hat m\cdot\hat n .
+\end{aligned}
+$$
+
+כפל ב-$\frac\hbar2$ נותן את (ג).
+
+**7. (ב).** לפי (א), עבור $\hat m$, למדידה של $\hat S_{\hat m}$ שתי תוצאות, $\pm\frac\hbar2$, ולא מנוונות. לפי הגדרה 3.2.1 ולפי (ג):
+
+$$
+\frac\hbar2\big(P(+\hat m)-P(-\hat m)\big)=\frac\hbar2\cos\gamma ,
+$$
+
+ולפי טענה 3.1.5, $P(+\hat m)+P(-\hat m)=1$. מחברים את שתי המשוואות ומחלקים ב-$2$:
+
+$$
+P(+\hat m)=\frac{1+\cos\gamma}{2}=\cos^2\frac\gamma2 ,
+$$
+
+לפי $1+\cos\gamma=2\cos^2\frac\gamma2$. ולפי כלל בורן בלי ניוון, $P(+\hat m)=|\braket{+\hat m|+\hat n}|^2$. $\blacksquare$
+
+**בדיקה.** $\gamma=0$ (אותו כיוון): $P=1$. $\gamma=\pi$ (כיוונים מנוגדים): $P=0$, ולכן $\ket{+\hat n}$ ו-$\ket{-\hat n}=\ket{+(-\hat n)}$ אורתוגונליים. $\gamma=\frac\pi2$ (צירים ניצבים): $P=\frac12$, הנתון שממנו בנינו את המודל. באיור, $\theta=60^\circ$ ו-$\varphi=45^\circ$ עם ציר מדידה z: $P(+)=\cos^230^\circ=0.75$, ו-$\langle S_x\rangle=\langle S_y\rangle=\sin60^\circ\cdot\frac{\sqrt2}{2}=0.612$ ביחידות $\frac\hbar2$.
+
+<Note>
+**הכלל של שיעור 1.5, עכשיו כתוצאה.** בשיעור 1.5 קיבלנו כעובדה ניסיונית שאטום שיצא בערוץ הפלוס של מכשיר z ונכנס למכשיר מוטה בזווית $\theta$ יוצא בערוץ הפלוס שלו בהסתברות $\cos^2\frac\theta2$. עם $\hat n=\hat z$ (המצב $\ket{+}$) ו-$\hat m$ בזווית $\theta$ מ-z, תוצאה 3.2.7 (ב) נותנת בדיוק $\cos^2\frac\theta2$. כלומר, תוצאה 3.2.7 משחזרת את הכלל $\cos^2\frac\theta2$ ששיעור 1.5 קבע כעובדה ניסיונית. מה שהכנסנו למודל היה רק שני כתמים, ההסתברות $\frac12$ לצירים ניצבים, וההנחה $\hat S_{\hat n}=\hat n\cdot\hat{\vec S}$; ההסתברות בכל זווית אחרת היא חיזוי של המודל, והניסוי מאשר אותו.
+</Note>
+
+**שלוש טעויות שהתוצאה מונעת.**
+
+**חצי הזווית.** במצב $\ket{+\hat n}$ מופיעה $\frac\theta2$, לא $\theta$. מי שכותב $\cos\theta\ket{+}+\sin\theta\ket{-}$ מקבל ב-$\theta=\pi$ את המצב $\cos\pi\ket{+}=-\ket{+}$, שהוא $\ket{+}$ עד כדי פאזה גלובלית, ולא את $\ket{-}$.
+
+**ניצב אינו אורתוגונלי.** כיוונים ניצבים במרחב נותנים $|\braket{+\hat m|+\hat n}|^2=\frac12$, לא $0$. רק כיוונים מנוגדים נותנים מצבים אורתוגונליים. במרחב דו-ממדי יש ל-$\ket{+\hat n}$ בן זוג אורתוגונלי אחד בלבד, עד כדי פאזה.
+
+**לא היטל של וקטור קלאסי.** $\langle\hat S_{\hat m}\rangle=\frac\hbar2\cos\gamma$ נראה כמו היטל של וקטור באורך $\frac\hbar2$, אבל זה ממוצע. כל מדידה בודדת, בכל כיוון, נותנת $\pm\frac\hbar2$; הזווית קובעת רק את ההסתברויות.
+
+**משימה:** גררו בעצמכם את קצה החץ עד שהמצב יהיה $\ket{+x}$, ובדקו בלוח הקריאה את $\theta$, את $\varphi$ ואת שלושת ערכי התצפית. מה המקדמים של $\ket{+}$ ו-$\ket{-}$ במצב הזה, לפי (א)?
+
+</Step>
+
+<Step fig="fig-3-2b" set={{ mode: 'state', theta: 1.5707963, phi: 1.5707963, axis: { theta: 1.5707963, phi: 0 } }} id="bloch">
+
+**כל מצב הוא נקודה על כדור.** לכל קט מנורמל $c_+\ket{+}+c_-\ket{-}$ יש כיוון $\hat n$ יחיד כך שהקט הוא $\ket{+\hat n}$ עד כדי פאזה גלובלית. כותבים $c_+=r_+e^{i\alpha}$ ו-$c_-=r_-e^{i\beta}$ עם $r_\pm\ge0$. הנרמול נותן $r_+^2+r_-^2=1$, ולכן יש $\theta\in[0,\pi]$ יחיד עם $r_+=\cos\frac\theta2$ ו-$r_-=\sin\frac\theta2$ (שניהם אי-שליליים בתחום הזה). כפל בפאזה הגלובלית $e^{-i\alpha}$ (הנחה 3.1.1) נותן $\cos\frac\theta2\ket{+}+e^{i(\beta-\alpha)}\sin\frac\theta2\ket{-}$, כלומר $\varphi=\beta-\alpha$. (בקטבים, $\theta=0$ או $\theta=\pi$, הזווית $\varphi$ אינה משנה את המצב.)
+
+הנקודות $\hat n$ ממלאות את כדור היחידה: זו <Term id="bloch-sphere">ספירת בלוך</Term>, והחץ באיור הוא הכיוון של $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. שימו לב לחצי הזווית: שתי נקודות בזווית $\gamma$ זו מזו על הכדור נותנות $|\braket{+\hat m|+\hat n}|=\cos\frac\gamma2$ (תוצאה 3.2.7 (ב)). לכן מצבים אורתוגונליים, שהמכפלה הפנימית שלהם $0$, הם נקודות מנוגדות, $180^\circ$ זו מזו, ולא נקודות בזווית $90^\circ$.
+
+**פאזה יחסית היא סיבוב סביב z.** $\theta$ נקבעת מהגדלים $|c_\pm|$, כלומר מההסתברויות של $\hat S_z$. $\varphi$ היא הפאזה **היחסית** בין המקדמים. שינוי שלה מסובב את החץ סביב ציר z: ההסתברויות של $\hat S_z$ אינן משתנות, אבל של $\hat S_x$ ו-$\hat S_y$ כן. באיור עכשיו $\theta=90^\circ$, $\varphi=90^\circ$: המצב $\frac{1}{\sqrt2}(\ket{+}+i\ket{-})=\ket{+y}$, ובמדידה לאורך x יוצא $P(+)=0.5$. אותם גדלים של המקדמים עם $\varphi=0$, כלומר $\frac{1}{\sqrt2}(\ket{+}+\ket{-})=\ket{+x}$, היו נותנים לאורך x את $P(+)=1$. רק פאזה גלובלית, שמכפילה את שני המקדמים יחד, אינה משנה דבר.
+
+**משימה:** גררו בעצמכם את החץ ומצאו מצב שבו מדידת $\hat S_z$ נותנת $+\frac\hbar2$ בהסתברות $\frac12$. בלוח הקריאה זה מצב שבו $\langle S_z\rangle=0$, כי לפי תוצאה 3.2.7 $P(+z)=\frac{1+\langle\sigma_z\rangle}{2}$. כמה מצבים כאלה יש? בדקו בלוח הקריאה את $P(+)$ לאורך x של כמה מהם: האם כולם נותנים אותו דבר?
+
+</Step>
+
+<Step fig="fig-3-2b" set={{ mode: 'state', theta: 1.5707963, phi: 0, axis: { theta: 1.5707963, phi: 0 } }} id="mixture">
+
+במשימה מצאתם מעגל שלם של מצבים, קו המשווה של הכדור, שכולם נותנים $P(+)=P(-)=\frac12$ במדידת $\hat S_z$, ובכל זאת אלה מצבים שונים: לאורך x כל אחד נותן הסתברות אחרת. עכשיו נשווה מצב כזה למשהו שאינו מצב אחד בכלל.
+
+**הגדרה (<Term id="statistical-mixture">ערבוב סטטיסטי</Term>).** מקור שמכין כל מערכת באחד מכמה מצבים $\ket{\psi_k}$, בהסתברות $p_k$, בלי שום רישום של איזה מהם הוכן. כל מערכת נמצאת באחד המצבים, ולכן לפי חוק ההסתברות השלמה:
+
+$$
+\begin{aligned}
+P(a)&=\sum_kp_k\,P(a\,|\,\psi_k),\\
+\langle\hat A\rangle&=\sum_kp_k\braket{\psi_k|\hat A|\psi_k}.
+\end{aligned}
+$$
+
+בערבוב מחברים **הסתברויות**. בצירוף $\sum_kc_k\ket{\psi_k}$, שהוא קט אחד, מחברים **אמפליטודות**, ורק אחר כך מעלים בריבוע. זה ההבדל של שיעור 1.5 בין שני סדקים בלי <Term id="which-path-information">מידע על המסלול</Term> (מחברים אמפליטודות, יש התאבכות) לבין שני סדקים עם גלאי (מחברים הסתברויות, אין התאבכות).
+
+**טענה 3.2.8 (צירוף אינו ערבוב).** נשווה את המצב $\ket s=\frac{1}{\sqrt2}(\ket{+}+\ket{-})$ לערבוב $M$ שבו כל אטום במצב $\ket{+}$ או במצב $\ket{-}$, כל אחד בהסתברות $\frac12$.
+
+(א) במדידת $\hat S_z$ שניהם נותנים $\pm\frac\hbar2$, כל תוצאה בהסתברות $\frac12$.
+
+(ב) במדידת $\hat S_x$, $\ket s$ נותן $+\frac\hbar2$ בהסתברות $1$, ו-$M$ נותן כל תוצאה בהסתברות $\frac12$.
+
+(ג) אין אף קט שנותן את הסטטיסטיקה של $M$ בכל שלושת הרכיבים: ב-$M$, $\langle\hat S_x\rangle=\langle\hat S_y\rangle=\langle\hat S_z\rangle=0$, ובכל קט $|\langle\hat{\vec S}\rangle|=\frac\hbar2$.
+
+**הוכחה.** הרעיון: ב-$\ket s$ שתי האמפליטודות של $\ket{+x}$ מתחברות והתוצאה ודאית; ב-$M$ כל אחד משני המצבים נותן $\frac12$, וממוצע של $\frac12$ ו-$\frac12$ הוא $\frac12$.
+
+**1. (א).** לפי כלל בורן $|\braket{\pm|s}|^2=\left|\frac{1}{\sqrt2}\right|^2=\frac12$. ב-$M$: $P\left(+\frac\hbar2\right)=\frac12\cdot1+\frac12\cdot0=\frac12$, ובאותו אופן $P\left(-\frac\hbar2\right)=\frac12\cdot0+\frac12\cdot1=\frac12$.
+
+**2. (ב), הצירוף.** לפי הלינאריות בקט, עם $\braket{+x|+}=\braket{+x|-}=\frac{1}{\sqrt2}$:
+
+$$
+\begin{aligned}
+\braket{+x|s}&=\frac{1}{\sqrt2}\braket{+x|+}+\frac{1}{\sqrt2}\braket{+x|-}\\
+&=\frac12+\frac12=1 ,
+\end{aligned}
+$$
+
+ולכן $P(+x)=1$: האמפליטודות מתחברות בהתאבכות בונה. (במילים אחרות, $\ket s=\ket{+x}$.)
+
+**3. (ב), הערבוב.** לפי הנוסחה של הערבוב:
+
+$$
+\begin{aligned}
+P(+x)&=\frac12|\braket{+x|+}|^2+\frac12|\braket{+x|-}|^2\\
+&=\frac12\cdot\frac12+\frac12\cdot\frac12=\frac12 ,
+\end{aligned}
+$$
+
+ו-$P(-x)=1-\frac12=\frac12$.
+
+**4. (ג).** $\ket{-}$ הוא $\ket{+\hat n}$ עם $\hat n=-\hat z$ (תוצאה 3.2.7 (א) עם $\theta=\pi$, עד כדי פאזה גלובלית). לפי תוצאה 3.2.7 (ג), $\langle\hat{\vec S}\rangle=\frac\hbar2\hat z$ ב-$\ket{+}$ ו-$\langle\hat{\vec S}\rangle=-\frac\hbar2\hat z$ ב-$\ket{-}$, ולפי הנוסחה של הערבוב $\langle\hat{\vec S}\rangle_M=\frac12\cdot\frac\hbar2\hat z-\frac12\cdot\frac\hbar2\hat z=0$. מצד שני, כל קט מנורמל הוא $\ket{+\hat n}$ לכיוון כלשהו (הפסקה "כל מצב הוא נקודה על כדור"), ושם $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$, באורך $\frac\hbar2\ne0$. לכן לפחות לרכיב אחד $n_i\ne0$, ובו $\langle\hat S_i\rangle=\frac\hbar2n_i\ne0$, בעוד שב-$M$ ערך התצפית שלו $0$. ערך התצפית נקבע מהתפלגות התוצאות (הגדרה 3.2.1), ולכן ברכיב הזה ההתפלגויות שונות. $\blacksquare$
+
+**דוגמה נגדית לגרסה חלשה.** "צירוף שונה מערבוב במדידת $\hat S_x$" אינו נכון לכל צירוף: $\ket{+y}=\frac{1}{\sqrt2}(\ket{+}+i\ket{-})$ נותן במדידת $\hat S_x$ את $\frac12,\frac12$, כמו $M$. ההבדל מופיע במדידת $\hat S_y$, שבה $\ket{+y}$ ודאי. לכן (ג) מדבר על שלושת הרכיבים: לכל קט יש כיוון שבו התוצאה ודאית, לערבוב $M$ אין כזה. איך מתארים ערבוב באופן כללי, נראה בשיעור 8.4.
+
+<Note>
+**בחזרה לניבוי.** התשובה השנייה: במקור הראשון כל האטומים נותנים $S_x=+\frac\hbar2$, במקור השני חצי מהם. התשובה הראשונה היא האינטואיציה הקלאסית, ש"צירוף" פירושו "אחד מהשניים, ואנחנו לא יודעים איזה": זה בדיוק הערבוב, ומדידת $\hat S_x$ מבדילה בינו לבין הצירוף. התשובה השלישית שוכחת שבערבוב כל אטום הוא $\ket{+}$ או $\ket{-}$, וכל אחד מהם נותן ב-x חצי-חצי. והרביעית מבלבלת בין ערך תצפית לתוצאה: מדידה של $\hat S_x$ נותנת רק $\pm\frac\hbar2$. באיור עכשיו $\ket{+x}$ עם ציר מדידה x, ו-$P(+)=1$.
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-3-2-1" title="שלוש רמות: ממוצע, פיזור ופאזות">
+
+לגודל הנצפה $\hat H$ (אנרגיה) של מערכת שלוש רמות הערכים העצמיים $E_1=1.00\ \mathrm{eV}$, $E_2=2.00\ \mathrm{eV}$, $E_3=4.00\ \mathrm{eV}$, עם הווקטורים העצמיים האורתונורמליים $\ket1,\ket2,\ket3$. המערכת במצב
+
+$$
+\ket\psi=\frac12\ket1+\frac{1}{\sqrt2}\ket2+\frac12e^{i\pi/3}\ket3 .
+$$
+
+(א) אילו ערכים יכולה לתת מדידה של האנרגיה, ובאילו הסתברויות?
+
+(ב) חשבו את $\langle\hat H\rangle$. האם מדידה בודדת יכולה לתת את הערך הזה?
+
+(ג) חשבו את $\Delta E$ בשתי דרכים: מהתפלגות התוצאות, ומהנורמה $\lVert(\hat H-\langle\hat H\rangle)\ket\psi\rVert$.
+
+(ד) מחליפים את $e^{i\pi/3}$ ב-$1$. מה משתנה בתשובות?
+
+<Solution>
+
+**נתון:** הערכים העצמיים $1,2,4\ \mathrm{eV}$ והמקדמים $\frac12$, $\frac{1}{\sqrt2}$, $\frac12e^{i\pi/3}$ בבסיס העצמי.
+
+**מבוקש:** ההתפלגות; $\langle\hat H\rangle$; $\Delta E$ בשתי דרכים; ההשפעה של הפאזה.
+
+**רעיון:** הקט כתוב בבסיס העצמי של $\hat H$, ולכן כלל בורן נותן את ההסתברויות מיד, והגדרה 3.2.1 את הממוצע. טענה 3.2.4 (א) נותנת שתי נוסחאות ל-$(\Delta E)^2$, ושתיהן חייבות להסכים.
+
+**פתרון:** (א) לפי כלל בורן, $P(E_k)=|c_k|^2$: $P(E_1)=\frac14$, $P(E_2)=\frac12$, $P(E_3)=\left|\frac12e^{i\pi/3}\right|^2=\frac14$. הסכום $1$.
+
+(ב) $\langle\hat H\rangle=\frac14\cdot1+\frac12\cdot2+\frac14\cdot4$, כלומר $\langle\hat H\rangle=\frac94=2.25\ \mathrm{eV}$. זה אינו ערך עצמי, ולכן אף מדידה בודדת אינה נותנת אותו.
+
+(ג) מההתפלגות: $\langle\hat H^2\rangle=\frac14\cdot1+\frac12\cdot4+\frac14\cdot16$, כלומר $\frac{25}{4}\ \mathrm{eV^2}$, ולכן
+
+$$
+\begin{aligned}
+(\Delta E)^2&=\frac{25}{4}-\frac{81}{16}=\frac{19}{16}\ \mathrm{eV^2},\\
+\Delta E&=\frac{\sqrt{19}}{4}\ \mathrm{eV}=1.09\ \mathrm{eV}.
+\end{aligned}
+$$
+
+מהנורמה: $\hat H-\frac94$ כופל כל רכיב ב-$E_k-\frac94$, כלומר ב-$-\frac54$, $-\frac14$, $\frac74$:
+
+$$
+\begin{aligned}
+\lVert(\hat H-\tfrac94)\psi\rVert^2&=\frac14\cdot\frac{25}{16}+\frac12\cdot\frac{1}{16}+\frac14\cdot\frac{49}{16}\\
+&=\frac{25+2+49}{64}=\frac{19}{16},
+\end{aligned}
+$$
+
+אותו מספר.
+
+(ד) שום דבר. ההסתברויות תלויות רק ב-$|c_k|^2$, ו-$|e^{i\pi/3}|=1$; $\langle\hat H\rangle$ ו-$\Delta E$ נקבעים מההסתברויות. אבל זה נכון רק לגדלים שהבסיס הזה הוא הבסיס העצמי שלהם: לגודל נצפה אחר, שהמטריצה שלו בבסיס הזה אינה אלכסונית, הפאזה יכולה לשנות את התוצאות, כמו ב-$\varphi$ של ספירת בלוך.
+
+**בדיקה:** יחידות: $\Delta E$ ב-eV, כמו האנרגיה. $1\ \mathrm{eV}\le2.25\ \mathrm{eV}\le4\ \mathrm{eV}$: הממוצע בין הערך הקטן לגדול. ו-$\Delta E>0$, כי $\ket\psi$ אינו מצב עצמי (טענה 3.2.4 (ב)).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-2-2" title="נכון או לא נכון: ממוצע, פיזור וצירוף">
+
+קבעו אם כל טענה נכונה, ונמקו. אם היא לא נכונה, תנו דוגמה נגדית.
+
+(א) אם במצב מסוים $\langle\hat A\rangle=0$, אז מדידה של $\hat A$ במצב הזה יכולה לתת $0$.
+
+(ב) אם $\Delta A=0$ במצב $\ket\psi$, אז מדידה של $\hat A$ ב-$\ket\psi$ נותנת תמיד אותה תוצאה.
+
+(ג) כפל של הקט בפאזה גלובלית $e^{i\alpha}$ משנה את $\Delta A$.
+
+(ד) ספין שבו $\langle\hat S_z\rangle=0$ חייב להיות בערבוב של $\ket{+}$ ו-$\ket{-}$.
+
+<Solution>
+
+**נתון:** ההגדרות 3.2.1 ו-3.2.3 והתוצאות של השיעור.
+
+**מבוקש:** נכון או לא נכון, עם נימוק או דוגמה נגדית.
+
+**רעיון:** כל טענה מבלבלת בין שני מושגים: ממוצע מול תוצאה, ופיזור מול פאזה, וצירוף מול ערבוב. דוגמה נגדית אחת מספיקה כדי להפריך.
+
+**פתרון:** (א) **לא נכון.** במצב $\ket{+x}$, $\langle\hat S_z\rangle=\frac\hbar2\left(\frac12-\frac12\right)=0$, אבל $0$ אינו ערך עצמי של $\hat S_z$: כל מדידה נותנת $\pm\frac\hbar2$.
+
+(ב) **נכון.** לפי טענה 3.2.4 (ב), $\ket\psi$ וקטור עצמי של $\hat A$, נניח עם ערך עצמי $a$. אז $\hat P_a\ket\psi=\ket\psi$, ולפי כלל בורן $P(a)=\braket{\psi|\psi}=1$.
+
+(ג) **לא נכון.** לפי טענה 2.1.3 (ב) ו-(ג),
+
+$$
+\begin{aligned}
+\braket{e^{i\alpha}\psi|\hat A|e^{i\alpha}\psi}&=e^{-i\alpha}e^{i\alpha}\braket{\psi|\hat A|\psi}\\
+&=\braket{\psi|\hat A|\psi} ;
+\end{aligned}
+$$
+
+ אותו דבר ל-$\hat A^2$. לכן $\langle\hat A\rangle$, $\langle\hat A^2\rangle$ ו-$\Delta A$ אינם משתנים, כמו שמצב פיסיקלי אחד (הנחה 3.1.1) צריך.
+
+(ד) **לא נכון.** כל קט על קו המשווה של ספירת בלוך, $\theta=\frac\pi2$, נותן לפי תוצאה 3.2.7 (ג) $\langle\hat S_z\rangle=\frac\hbar2\cos\frac\pi2=0$, למשל $\ket{+x}$. זה קט אחד, לא ערבוב: במדידת $\hat S_x$ הוא נותן $+\frac\hbar2$ בוודאות (טענה 3.2.8 (ב)).
+
+**בדיקה:** ב-(א) ו-(ד) אותה דוגמה, $\ket{+x}$, משמשת פעמיים: $\langle\hat S_z\rangle=0$ שם, $\Delta S_z=\frac\hbar2$ (טענה 3.2.4 (א) עם $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$), ו-$\Delta S_x=0$, כי הוא מצב עצמי של $\hat S_x$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-2-3" title="הראו: הפיזור של רכיב ספין תלוי רק בזווית">
+
+(א) הראו שלכל מצב של ספין חצי ולכל וקטור יחידה $\hat m$, $\langle\hat S_{\hat m}^2\rangle=\frac{\hbar^2}{4}$.
+
+(ב) הראו שבמצב $\ket{+\hat n}$, $\Delta S_{\hat m}=\frac\hbar2\sin\gamma$, כאשר $\gamma\in[0,\pi]$ הזווית בין $\hat m$ ל-$\hat n$.
+
+(ג) $\hat n$ במישור xz, בזווית $60^\circ$ מציר z ($\varphi=0$). חשבו את $\Delta S_x$, $\Delta S_y$ ו-$\Delta S_z$. לאורך אילו צירים יש לרכיב הספין ערך חד?
+
+<Solution>
+
+**נתון:** $\hat S_{\hat m}=\frac\hbar2\,\hat m\cdot\vec\sigma$; $\ket{+\hat n}$ כמו בתוצאה 3.2.7.
+
+**מבוקש:** הוכחה של (א) ו-(ב), ושלוש אי-ודאויות ב-(ג).
+
+**רעיון:** בגזירה של תוצאה 3.2.7 ראינו ש-$(\hat m\cdot\vec\sigma)^2=\hat 1$. לכן הריבוע של כל רכיב ספין הוא מספר כפול היחידה, ו-$\langle\hat S_{\hat m}^2\rangle$ אינו תלוי במצב. כל התלות במצב נכנסת דרך $\langle\hat S_{\hat m}\rangle$.
+
+**הוכחה:** (א) לפי שלב 2 בגזירה של תוצאה 3.2.7, $\hat S_{\hat m}^2=\frac{\hbar^2}{4}(\hat m\cdot\vec\sigma)^2=\frac{\hbar^2}{4}\hat 1$, ולכן במצב מנורמל $\langle\hat S_{\hat m}^2\rangle=\frac{\hbar^2}{4}\braket{\psi|\psi}=\frac{\hbar^2}{4}$.
+
+(ב) לפי תוצאה 3.2.7 (ג), $\langle\hat S_{\hat m}\rangle=\frac\hbar2\cos\gamma$. לפי טענה 3.2.4 (א) ולפי (א):
+
+$$
+(\Delta S_{\hat m})^2=\frac{\hbar^2}{4}-\frac{\hbar^2}{4}\cos^2\gamma=\frac{\hbar^2}{4}\sin^2\gamma ,
+$$
+
+ו-$\sin\gamma\ge0$ ב-$[0,\pi]$, ולכן $\Delta S_{\hat m}=\frac\hbar2\sin\gamma$.
+
+(ג) $\hat n=(\sin60^\circ,0,\cos60^\circ)$, כלומר $\hat n=\left(\frac{\sqrt3}{2},0,\frac12\right)$. הזוויות נקראות מ-$\cos\gamma=\hat m\cdot\hat n$:
+
+- ציר z: $\cos\gamma=\frac12$, $\gamma=60^\circ$, ו-$\Delta S_z=\frac\hbar2\cdot\frac{\sqrt3}{2}$, כלומר $\frac{\sqrt3}{4}\hbar=0.433\,\hbar$.
+- ציר x: $\cos\gamma=\frac{\sqrt3}{2}$, $\gamma=30^\circ$, ו-$\Delta S_x=\frac\hbar2\cdot\frac12=\frac\hbar4$.
+- ציר y: $\cos\gamma=0$, $\gamma=90^\circ$, ו-$\Delta S_y=\frac\hbar2$.
+
+לאף אחד מהשלושה אין ערך חד. ערך חד, $\Delta S_{\hat m}=0$, דורש $\sin\gamma=0$, כלומר $\hat m=\pm\hat n$: רק לאורך הכיוון של המצב עצמו, כמו בטענה 3.2.4 (ב).
+
+**בדיקה:** הפיזור הגדול ביותר, $\frac\hbar2$, מתקבל בציר ניצב, שבו התוצאות $\pm\frac\hbar2$ חצי-חצי: סטיית התקן של שתי תוצאות שוות הסתברות במרחק $\hbar$ זו מזו היא חצי המרחק. ו-$\Delta S_z$ כאן שווה לזה של האיור 3.2א, $0.433\hbar$, כי גם שם הזווית בין המצב לציר z הייתה $60^\circ$ (המצב שם היה בזווית $120^\circ$ מ-z, ו-$\sin120^\circ=\sin60^\circ$).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-2-4" title="לקרוא כיוון מתוך קט">
+
+ספין חצי במצב $\ket\psi=\frac12\ket{+}+\frac{\sqrt3}{2}\,i\ket{-}$.
+
+(א) מצאו את הכיוון $\hat n$, בזוויות $(\theta,\varphi)$, שעבורו $\ket\psi=\ket{+\hat n}$.
+
+(ב) חשבו את ההסתברות לקבל $+\frac\hbar2$ במדידות של $\hat S_z$, של $\hat S_x$ ושל $\hat S_y$.
+
+(ג) לאורך איזה ציר התוצאה $+\frac\hbar2$ ודאית? לאורך אילו צירים ההסתברות שלה $\frac12$?
+
+<Solution>
+
+**נתון:** $c_+=\frac12$, $c_-=\frac{\sqrt3}{2}i$.
+
+**מבוקש:** $(\theta,\varphi)$; שלוש הסתברויות; הציר הוודאי ואוסף הצירים של $\frac12$.
+
+**רעיון:** משווים למבנה של $\ket{+\hat n}$ בתוצאה 3.2.7 (א): הגודל של $c_+$ נותן את $\frac\theta2$, והפאזה של $c_-$ ביחס ל-$c_+$ נותנת את $\varphi$. אחר כך כל הסתברות היא $\frac{1+\hat m\cdot\hat n}{2}$.
+
+**פתרון:** (א) $c_+$ ממשי וחיובי, ולכן אין צורך בפאזה גלובלית. $\cos\frac\theta2=\frac12$ נותן $\frac\theta2=60^\circ$, $\theta=120^\circ$. $c_-=e^{i\pi/2}\cdot\frac{\sqrt3}{2}=e^{i\varphi}\sin60^\circ$ נותן $\varphi=90^\circ$. לכן
+
+$$
+\begin{aligned}
+\hat n&=(\sin120^\circ\cos90^\circ,\ \sin120^\circ\sin90^\circ,\ \cos120^\circ)\\
+&=\left(0,\tfrac{\sqrt3}{2},-\tfrac12\right).
+\end{aligned}
+$$
+
+(ב) לפי תוצאה 3.2.7 (ב):
+
+- $P(+z)=\frac{1+n_z}{2}=\frac{1-\frac12}{2}=\frac14$.
+- $P(+x)=\frac{1+n_x}{2}=\frac12$.
+- $P(+y)=\frac{1+n_y}{2}$, כלומר $\frac{2+\sqrt3}{4}=0.933$.
+
+(ג) $+\frac\hbar2$ ודאית לאורך $\hat n$ עצמו (ובכיוון ההפוך, $\hat m=-\hat n$, ודאית התוצאה $S_{\hat m}=-\frac\hbar2$). ההסתברות $\frac12$ כש-$\hat m\cdot\hat n=0$: כל ציר במישור הניצב ל-$\hat n$, מעגל גדול על ספירת בלוך. הציר x הוא אחד מהם, וכך גם $\left(0,\frac12,\frac{\sqrt3}{2}\right)$.
+
+**בדיקה:** ישירות מכלל בורן: $P(+z)=|c_+|^2=\frac14$; ו-$\braket{+x|\psi}=\frac{1}{\sqrt2}\left(\frac12+\frac{\sqrt3}{2}i\right)$, שהערך המוחלט בריבוע שלו $\frac12\left(\frac14+\frac34\right)=\frac12$. שתיהן מסכימות עם (ב). ו-$|\hat n|^2=\frac34+\frac14=1$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-2-5" title="גזרו: להפוך ספין בעזרת מדידות בלבד">
+
+אטומים במצב $\ket{+}$ עוברים, בזה אחר זה, $N$ מנתחי שטרן-גרלך. המנתח ה-$k$ ($k=1,\dots,N$) מודד את רכיב הספין לאורך $\hat n_k$, במישור xz בזווית $\frac{k\pi}{N}$ מציר z, ומעביר רק את האטומים שיצאו בערוץ $+\frac\hbar2$ שלו; את האחרים הוא חוסם. המנתח האחרון מכוון לאורך $\hat n_N=-\hat z$.
+
+(א) גזרו את ההסתברות $P_N$ שאטום יעבור את כל המנתחים.
+
+(ב) חשבו את $P_1$, $P_2$ ו-$P_3$.
+
+(ג) הראו ש-$P_N\to1$ כש-$N\to\infty$, ומצאו קירוב ל-$P_N$ כש-$N\gg1$. חשבו את $P_{10}$.
+
+(ד) בלי המנתחים שבאמצע ($N=1$) אף אטום אינו עובר. הסבירו איך הוספה של מנתחים, שרק חוסמים אטומים, מעבירה יותר אטומים.
+
+<Solution>
+
+**נתון:** מצב התחלתי $\ket{+}=\ket{+\hat z}$; הזווית בין שני מנתחים סמוכים $\frac\pi N$ (וגם בין $\hat z$ למנתח הראשון).
+
+**מבוקש:** $P_N$, שלושה ערכים, הגבול והקירוב, והסבר.
+
+**רעיון:** אחרי שאטום עבר מנתח בערוץ הפלוס, מצבו קורס ל-$\ket{+\hat n_k}$ (הנחה 3.1.4). לכן כל מעבר הוא אותה בעיה: מצב בכיוון אחד ומנתח בזווית $\frac\pi N$ ממנו, והסתברות $\cos^2\frac{\pi}{2N}$ לפי תוצאה 3.2.7 (ב). ההסתברות לסדרה היא המכפלה (טענה 3.1.7).
+
+**גזירה:** (א) לפני המנתח ה-$k$ המצב $\ket{+\hat n_{k-1}}$ (עם $\hat n_0=\hat z$). הזווית בין $\hat n_{k-1}$ ל-$\hat n_k$ היא $\frac\pi N$, ולכן ההסתברות לעבור היא $\cos^2\frac{\pi}{2N}$, בלי תלות ב-$k$. כפל על $N$ המנתחים:
+
+$$
+P_N=\left(\cos^2\frac{\pi}{2N}\right)^N=\cos^{2N}\frac{\pi}{2N}.
+$$
+
+(ב) $P_1=\cos^2\frac\pi2=0$. $P_2=\cos^4\frac\pi4=\left(\frac12\right)^2=\frac14$. $P_3=\cos^6\frac\pi6=\left(\frac34\right)^3=\frac{27}{64}=0.422$.
+
+(ג) נסמן $u=\frac{\pi}{2N}$. לפי טיילור, $\cos u=1-\frac{u^2}{2}+O(u^4)$ ו-$\ln(1-x)=-x+O(x^2)$, ולכן $\ln\cos u=-\frac{u^2}{2}+O(u^4)$. אז
+
+$$
+\begin{aligned}
+\ln P_N&=2N\ln\cos\frac{\pi}{2N}\\
+&=2N\left(-\frac{\pi^2}{8N^2}+O(N^{-4})\right)\\
+&=-\frac{\pi^2}{4N}+O(N^{-3})\to0 ,
+\end{aligned}
+$$
+
+ולכן $P_N\to1$. הקירוב, תקף כש-$\frac{\pi}{2N}\ll1$, כלומר $N\gg1$: $P_N\approx e^{-\pi^2/4N}$. ל-$N=10$: הנוסחה המדויקת נותנת $\cos^{20}\frac{\pi}{20}=0.7805$, והקירוב $e^{-\pi^2/40}=0.7813$, הפרש של פחות מאחוז אחד.
+
+(ד) כל מנתח שאטום עובר מכין אותו מחדש במצב $\ket{+\hat n_k}$, ומוחק את המצב הקודם, כמו בטענה 3.1.7. בלי מנתחים באמצע המצב $\ket{+\hat z}$ אורתוגונלי ל-$\ket{+(-\hat z)}=\ket{-}$, וההסתברות אפס. עם מנתחים, כל צעד קטן בזווית עולה רק $\sin^2\frac{\pi}{2N}\approx\frac{\pi^2}{4N^2}$, והסכום של $N$ הפסדים כאלה, $\frac{\pi^2}{4N}$, שואף לאפס. המדידות מסובבות את הספין מהכיוון $+\hat z$ לכיוון ההפוך בלי שום שדה שמסובב אותו.
+
+**בדיקה:** $P_2=\frac14$ מתאים לשרשרת של שיעור 1.5: מכשיר z, מכשיר x, ומכשיר z ששומר את ערוץ המינוס: חצי עובר את מנתח x, וחצי מהם את המנתח האחרון. $P_3=\frac{27}{64}$, עם מנתחים ב-$60^\circ$ וב-$120^\circ$, הוא המקסימום שמצאנו בדוגמה 5 של שיעור 3.1 לשני מנתחים באמצע. ו-$P_N$ עולה עם $N$: $0$, $0.25$, $0.422$, … , $0.781$ ב-$N=10$ ו-$0.976$ ב-$N=100$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-2-6" title="הראו: ערבוב של שני מצבים אינו המצב שביניהם">
+
+מקור א פולט כל אטום במצב $\ket{+}$ או במצב $\ket{+x}$, כל אחד בהסתברות $\frac12$. מקור ב פולט כל אטום במצב $\ket\chi=\frac{\ket{+}+\ket{+x}}{\lVert\ket{+}+\ket{+x}\rVert}$.
+
+(א) הראו שלערבוב של מצבים $\ket{+\hat n_k}$ בהסתברויות $p_k$, ההסתברות לקבל $+\frac\hbar2$ לאורך $\hat m$ היא $\frac{1+\hat m\cdot\vec r}{2}$, עם $\vec r=\sum_kp_k\hat n_k$.
+
+(ב) מצאו את הכיוון של $\ket\chi$ על ספירת בלוך, ואת $\vec r$ של מקור א.
+
+(ג) חשבו לשני המקורות את ההסתברות לקבל $+\frac\hbar2$ לאורך z, ולאורך $\hat b=\frac{1}{\sqrt2}(1,0,1)$.
+
+(ד) הראו שלמקור ב יש ציר שבו התוצאה ודאית, ולמקור א אין אף ציר כזה.
+
+<Solution>
+
+**נתון:** $\ket{+x}=\frac{1}{\sqrt2}(\ket{+}+\ket{-})$; מקור א ערבוב, מקור ב צירוף.
+
+**מבוקש:** הנוסחה של (א); שני וקטורים; ארבע הסתברויות; ההבדל בוודאות.
+
+**רעיון:** בערבוב מחברים הסתברויות, וכל הסתברות לאורך $\hat m$ היא לפי תוצאה 3.2.7 פונקציה לינארית של הכיוון של המצב. לכן ערבוב מתנהג כמו "וקטור ממוצע" $\vec r$, שאורכו קטן מ-$1$ כשהכיוונים שונים. לצירוף יש כיוון אמיתי באורך $1$.
+
+**הוכחה:** (א) לפי הנוסחה של הערבוב ולפי תוצאה 3.2.7 (ב), עם $\sum_kp_k=1$:
+
+$$
+\begin{aligned}
+P(+\hat m)&=\sum_kp_k\frac{1+\hat m\cdot\hat n_k}{2}\\
+&=\frac{1+\hat m\cdot\sum_kp_k\hat n_k}{2}=\frac{1+\hat m\cdot\vec r}{2}.
+\end{aligned}
+$$
+
+(ב) הקט $\ket{+}+\ket{+x}$ הוא $\left(1+\frac{1}{\sqrt2}\right)\ket{+}+\frac{1}{\sqrt2}\ket{-}$, והנורמה בריבוע $\left(1+\frac{1}{\sqrt2}\right)^2+\frac12=2+\sqrt2$. המקדם של $\ket{+}$ בריבוע:
+
+$$
+\frac{\left(1+\frac{1}{\sqrt2}\right)^2}{2+\sqrt2}=\frac{\frac{(\sqrt2+1)^2}{2}}{\sqrt2(\sqrt2+1)}=\frac{2+\sqrt2}{4}=\cos^2\frac\pi8 ,
+$$
+
+לפי $\cos^2\frac\pi8=\frac{1+\cos\frac\pi4}{2}$. שני המקדמים ממשיים וחיוביים, ולכן $\varphi=0$ ו-$\frac\theta2=\frac\pi8$: $\ket\chi=\ket{+\hat b}$ עם $\theta=\frac\pi4$, כלומר $\hat b=\frac{1}{\sqrt2}(1,0,1)$, חוצה הזווית בין z ל-x. במקור א, $\vec r=\frac12\hat z+\frac12\hat x=\left(\frac12,0,\frac12\right)$: **אותו כיוון**, אבל באורך $|\vec r|=\frac{1}{\sqrt2}$.
+
+(ג) לפי (א) ולפי תוצאה 3.2.7 (ב):
+
+- לאורך z: מקור א $\frac{1+\frac12}{2}=\frac34$; מקור ב $\cos^2\frac\pi8=\frac{2+\sqrt2}{4}=0.854$.
+- לאורך $\hat b$: מקור א $\frac{1+\hat b\cdot\vec r}{2}=\frac{1+\frac{1}{\sqrt2}}{2}=0.854$; מקור ב $1$.
+
+(ד) במקור ב, לאורך $\hat b$ ההסתברות $1$. במקור א, לפי אי-שוויון קושי-שוורץ ב-$\mathbb R^3$, $|\hat m\cdot\vec r|\le|\hat m|\,|\vec r|=\frac{1}{\sqrt2}$ לכל ציר $\hat m$, ולכן
+
+$$
+\begin{aligned}
+0.146&\le\frac{1-\frac{1}{\sqrt2}}{2}\le P(+\hat m)\\
+&\le\frac{1+\frac{1}{\sqrt2}}{2}\le0.854 .
+\end{aligned}
+$$
+
+אין אפוא ציר שבו התוצאה ודאית. הערבוב אינו "המצב שבין שני המצבים", אף שהוא מצביע לאותו כיוון. זו טענה 3.2.8 (ג) במקרה אחר: לכל קט יש $|\vec r|=1$, ולערבוב של כיוונים שונים $|\vec r|<1$.
+
+**בדיקה:** ב-(ג), ישירות מכלל בורן, $P(+z)$ של מקור ב הוא $|c_+|^2=\frac{2+\sqrt2}{4}$, כמו שחישבנו ב-(ב). ובמקור א, ישירות: $\frac12\cdot1+\frac12\cdot|\braket{+|+x}|^2$, כלומר $\frac12+\frac14=\frac34$. בגבול של מקור שפולט תמיד $\ket{+}$ ($p_1=1$), $\vec r=\hat z$ באורך $1$, והנוסחה של (א) חוזרת לתוצאה 3.2.7 (ב).
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-3.2-expect-basic', 'Q-3.2-uncertainty-3level', 'Q-3.2-pauli-facts', 'Q-3.2-spin-n-prob', 'Q-3.2-superposition-vs-mixture']}
+/>
+
+<Watch id="v-3-2-mit-spin-matrices" title="בניית אופרטורי הספין ומטריצות פאולי (רשות, באנגלית)">
+
+קטע מהרצאה 4 בקורס 8.05 של MIT (מרצה: פרופ' ברטון צוויבך). הוא בונה את $\hat S_x$ ו-$\hat S_y$ כמטריצות הרמיטיות מתוך תוצאות של שטרן-גרלך, כמו בהגדרה 3.2.5, ומגיע למצב $\ket{+\hat n}$ של תוצאה 3.2.7. אצלו $\sigma_1,\sigma_2,\sigma_3$ הם $\sigma_x,\sigma_y,\sigma_z$, והוא כותב $\ket{\hat n;+}$ במקום $\ket{+\hat n}$.
+
+</Watch>
+
+<Watch id="v-3-2-mit-superposition" title="צירוף, בניסויי מחשבה עם קופסאות (רשות, באנגלית)">
+
+ההרצאה הראשונה בקורס 8.04 של MIT (מרצה: פרופ' אלן אדמס), מהדקה העשירית. הקופסאות שלו ממיינות אלקטרונים לפי שתי תכונות שאינן מתחלפות. השוו את מה שהוא מגלה בשרשרת של קופסאות לשרשרת המנתחים של שיעור 3.1, ואת מה שהוא אומר על צירוף לטענה 3.2.8.
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **הגדרה 3.2.1 וטענה 3.2.2:** ערך התצפית $\langle\hat A\rangle=\sum_aa\,P(a)=\braket{\psi|\hat A|\psi}$ הוא הממוצע של מדידות רבות על עותקים זהים. בדרך כלל הוא אינו ערך עצמי, ולכן אינו תוצאה של מדידה בודדת. בבסיס כלשהו $\langle\hat A\rangle=\sum_{ij}c_i^*A_{ij}c_j$, לקט מנורמל.
+- **הגדרה 3.2.3 וטענה 3.2.4:** אי-הוודאות $\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$, שהיא גם $\lVert(\hat A-\langle\hat A\rangle)\psi\rVert$, היא סטיית התקן של התוצאות. היא אפס בדיוק במצב עצמי של $\hat A$.
+- **הגדרה 3.2.5:** ספין חצי: מרחב המצבים $\mathbb C^2$, $\hat S_i=\frac\hbar2\sigma_i$ ו-$\hat S_{\hat n}=\hat n\cdot\hat{\vec S}$, בנוי משני הכתמים של שטרן-גרלך ומההסתברות $\frac12$ לצירים ניצבים; הציר y מחייב מקדמים מרוכבים.
+- **טענה 3.2.6:** $\sigma_i^2=\hat 1$, $\sigma_x\sigma_y=i\sigma_z=-\sigma_y\sigma_x$ (ובסדר מעגלי), ערכים עצמיים $\pm1$, $[\hat S_x,\hat S_y]=i\hbar\hat S_z$. אין מצב שבו שני רכיבי ספין שונים חדים יחד.
+- **תוצאה 3.2.7:** $\ket{+\hat n}=\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$; $P(+\hat m\,|\,+\hat n)=\cos^2\frac\gamma2$; $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. זה הכלל $\cos^2\frac\theta2$ של שיעור 1.5, עכשיו כתוצאה של המודל. כל מצב הוא נקודה על ספירת בלוך; מצבים אורתוגונליים הם נקודות מנוגדות.
+- **טענה 3.2.8:** צירוף אינו ערבוב: $\frac{1}{\sqrt2}(\ket{+}+\ket{-})=\ket{+x}$ נותן $+\frac\hbar2$ בוודאות לאורך x, ערבוב חצי-חצי של $\ket{\pm}$ נותן $\frac12$, ואין קט שנותן את הסטטיסטיקה של הערבוב בכל הכיוונים. בערבוב מחברים הסתברויות, בצירוף אמפליטודות.
+
+<Formula tex="\begin{aligned}\langle\hat A\rangle&=\sum_a a\,P(a)=\braket{\psi|\hat A|\psi},\\ (\Delta A)^2&=\langle\hat A^2\rangle-\langle\hat A\rangle^2\end{aligned}" label="טענות 3.2.2 ו-3.2.4: ערך תצפית ואי-ודאות" />
+
+<Formula tex="\begin{aligned}\hat S_i&=\frac{\hbar}{2}\sigma_i,\quad \sigma_x\sigma_y=i\sigma_z,\\ [\hat S_x,\hat S_y]&=i\hbar\hat S_z\end{aligned}" label="הגדרה 3.2.5 וטענה 3.2.6: ספין ומטריצות פאולי" />
+
+<Formula tex="\begin{aligned}\ket{+\hat n}&=\cos\tfrac{\theta}{2}\ket{+}+e^{i\varphi}\sin\tfrac{\theta}{2}\ket{-},\\ P(+\hat m\,|\,+\hat n)&=\cos^2\tfrac{\gamma}{2},\quad \langle\hat{\vec S}\rangle=\tfrac{\hbar}{2}\hat n\end{aligned}" label="תוצאה 3.2.7: ספין בכיוון כללי" />
+
+<Formula tex="P_{\mathrm{mix}}(a)=\sum_k p_k\,|\braket{a|\psi_k}|^2" label="ערבוב סטטיסטי: מחברים הסתברויות (טענה 3.2.8)" />
+
+<Revisit id="pred-3-2" />
+
+</Summary>
+
+</Page>

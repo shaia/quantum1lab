@@ -1,0 +1,33 @@
+# Videos of lesson 3.5 (two-level dynamics). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below). Start times from the English subtitle files that MIT OCW publishes for each lecture
+# (8.05 Fall 2013, Prof. Barton Zwiebach): lecture 16 turns to two-state systems at 39:28 ("Two-state systems") and
+# reaches the Larmor frequency at about 64:20, ending at 80:21; lecture 17 begins the ammonia molecule at 4:32
+# ("as we begin the study of the ammonia molecule") and reaches the maser's history at about 63:45 (NMR follows).
+# Caption tracks on YouTube were not checked in this session. No Hebrew video of the topic was found.
+- id: v-3-5-mit-two-state
+  youtubeId: TUenwZezzdk
+  title: 16.  Quantum Dynamics (continued) and Two State Systems
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 2368
+  end: 4821
+  minutes: 41
+  why: >-
+    הרצאה 16 בקורס 8.05 של MIT (סתיו 2013, מרצה: פרופ' ברטון צוויבך), מהדקה 39: לפי תיאור ההרצאה ותמליל הכתוביות
+    שלה, מבוא למערכות שתי רמות, הצגה של כל מערכת שתי רמות כספין בשדה מגנטי, ונקיפת ספין עם תדירות לרמור. השוו
+    לתוצאה 3.5.1 ולפירוק של ההמילטוניאן לפי מטריצות פאולי.
+  verified: 2026-12-10
+- id: v-3-5-mit-ammonia
+  youtubeId: t3r9j7YUFrs
+  title: 17. Two State Systems (continued)
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 272
+  end: 3830
+  minutes: 60
+  why: >-
+    הרצאה 17 באותה סדרה, מהדקה החמישית: לפי תיאור ההרצאה ותמליל הכתוביות שלה, מולקולת האמוניה כמערכת שתי רמות,
+    המולקולה בשדה חשמלי, ועקרון המייזר. השוו לתוצאה 3.5.3 ולבעיית האתגר W-3.5-c1.
+  verified: 2026-12-10

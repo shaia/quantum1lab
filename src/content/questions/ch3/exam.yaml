@@ -141,7 +141,7 @@ questions:
         type: open
         objectives: [OBJ-3.4-2, OBJ-3.5-1, OBJ-3.5-2]
         prompt: >-
-          הראו ש-$\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, וגזרו את ההסתברות $P_-(t)$ שמדידת
+          הראו ש-$\hat U(t)=\cos\frac{\omega t}{2}\,\hat 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, וגזרו את ההסתברות $P_-(t)$ שמדידת
           $\hat S_z$ ברגע $t$ תיתן $S_z=-\tfrac\hbar2$.
         solution:
           - kind: given
@@ -150,30 +150,30 @@ questions:
             text: 'צורה סגורה של $\hat U(t)=e^{-i\hat Ht/\hbar}$, ו-$P_-(t)=|\braket{-|\hat U(t)|+}|^2$.'
           - kind: idea
             text: >-
-              $\hat n\cdot\vec\sigma$ הוא בריבוע מטריצת היחידה, ולכן בטור של האקספוננט החזקות הזוגיות הן $\mathbb 1$ והאי-זוגיות
+              $\hat n\cdot\vec\sigma$ הוא בריבוע מטריצת היחידה, ולכן בטור של האקספוננט החזקות הזוגיות הן $\hat 1$ והאי-זוגיות
               $\hat n\cdot\vec\sigma$: הטור מתפרק לטור של קוסינוס ולטור של סינוס.
           - kind: computation
             text: >-
-              $(\hat n\cdot\vec\sigma)^2=\sum_{ij}n_in_j\sigma_i\sigma_j=\sum_in_i^2\,\mathbb 1+\sum_{i<j}n_in_j\{\sigma_i,\sigma_j\}=\mathbb 1$, כי
-              $\sigma_i^2=\mathbb 1$ ומטריצות פאולי שונות נוגדות-חילוף.
+              $(\hat n\cdot\vec\sigma)^2=\sum_{ij}n_in_j\sigma_i\sigma_j=\sum_in_i^2\,\hat 1+\sum_{i<j}n_in_j\{\sigma_i,\sigma_j\}=\hat 1$, כי
+              $\sigma_i^2=\hat 1$ ומטריצות פאולי שונות נוגדות-חילוף.
           - kind: step
             text: >-
-              עם $\phi=\frac{\omega t}{2}$: $e^{-i\phi\,\hat n\cdot\vec\sigma}=\sum_k\frac{(-i\phi)^k}{k!}(\hat n\cdot\vec\sigma)^k=\left(\sum_m\frac{(-1)^m\phi^{2m}}{(2m)!}\right)\mathbb 1-i\left(\sum_m\frac{(-1)^m\phi^{2m+1}}{(2m+1)!}\right)\hat n\cdot\vec\sigma$,
-              כלומר $\cos\phi\,\mathbb 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
+              עם $\phi=\frac{\omega t}{2}$: $e^{-i\phi\,\hat n\cdot\vec\sigma}=\sum_k\frac{(-i\phi)^k}{k!}(\hat n\cdot\vec\sigma)^k=\left(\sum_m\frac{(-1)^m\phi^{2m}}{(2m)!}\right)\hat 1-i\left(\sum_m\frac{(-1)^m\phi^{2m+1}}{(2m+1)!}\right)\hat n\cdot\vec\sigma$,
+              כלומר $\cos\phi\,\hat 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
           - kind: check
             text: >-
-              $\hat U^\dagger\hat U=(\cos\phi+i\sin\phi\,\hat n\cdot\vec\sigma)(\cos\phi-i\sin\phi\,\hat n\cdot\vec\sigma)=\cos^2\phi+\sin^2\phi=\mathbb 1$: אוניטרי,
+              $\hat U^\dagger\hat U=(\cos\phi+i\sin\phi\,\hat n\cdot\vec\sigma)(\cos\phi-i\sin\phi\,\hat n\cdot\vec\sigma)=\cos^2\phi+\sin^2\phi=\hat 1$: אוניטרי,
               כמו שצריך.
           - kind: computation
             text: >-
-              $\braket{-|\mathbb 1|+}=0$ ו-$\braket{-|\hat n\cdot\vec\sigma|+}=\sin\alpha\braket{-|\sigma_x|+}+\cos\alpha\braket{-|\sigma_z|+}=\sin\alpha$. לכן
+              $\braket{-|\hat 1|+}=0$ ו-$\braket{-|\hat n\cdot\vec\sigma|+}=\sin\alpha\braket{-|\sigma_x|+}+\cos\alpha\braket{-|\sigma_z|+}=\sin\alpha$. לכן
               $\braket{-|\hat U(t)|+}=-i\sin\frac{\omega t}{2}\sin\alpha$.
           - kind: check
             text: >-
               ב-$\alpha=0$ (שדה לאורך z) $P_-=0$: $\ket+$ סטציונרי. ב-$\alpha=\frac\pi2$ המעבר מלא ב-$\omega t=\pi$. בכל מקרה $P_-\le\sin^2\alpha<1$:
               הספין נוקף על חרוט סביב $\hat n$ ואינו מגיע ל-$-z$.
           - kind: result
-            text: '$\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$P_-(t)=\sin^2\alpha\,\sin^2\frac{\omega t}{2}$.'
+            text: '$\hat U(t)=\cos\frac{\omega t}{2}\,\hat 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$P_-(t)=\sin^2\alpha\,\sin^2\frac{\omega t}{2}$.'
         rubric:
           - text: מוכיחים ש-(n·σ)² = 1 מתוך σ_i² = 1 ומנוגדות-החילוף
             weight: 3
@@ -298,7 +298,7 @@ questions:
           מצאו את $\ket{\psi(t)}$, והראו ש-$\langle\hat D\rangle(t)=d\cos\frac{2At}{\hbar}$ ו-$\Delta D(t)=d\left|\sin\frac{2At}{\hbar}\right|$.
         solution:
           - kind: given
-            text: '$\hat H=E_0\mathbb 1-A\sigma_x$ ו-$\hat D=d\,\sigma_z$ בבסיס $\ket L,\ket R$; $\ket{\psi(0)}=\ket L$.'
+            text: '$\hat H=E_0\hat 1-A\sigma_x$ ו-$\hat D=d\,\sigma_z$ בבסיס $\ket L,\ket R$; $\ket{\psi(0)}=\ket L$.'
           - kind: goal
             text: '$\ket{\psi(t)}$, $\langle\hat D\rangle(t)$ ו-$\Delta D(t)$.'
           - kind: idea
@@ -317,7 +317,7 @@ questions:
               $P_L=\cos^2\frac{At}{\hbar}$, $P_R=\sin^2\frac{At}{\hbar}$, ולכן $\langle\hat D\rangle=d(P_L-P_R)=d\cos\frac{2At}{\hbar}$.
           - kind: computation
             text: >-
-              $\hat D^2=d^2\mathbb 1$, ולכן $\langle\hat D^2\rangle=d^2$ ו-$\Delta D^2=d^2\left(1-\cos^2\frac{2At}{\hbar}\right)=d^2\sin^2\frac{2At}{\hbar}$.
+              $\hat D^2=d^2\hat 1$, ולכן $\langle\hat D^2\rangle=d^2$ ו-$\Delta D^2=d^2\left(1-\cos^2\frac{2At}{\hbar}\right)=d^2\sin^2\frac{2At}{\hbar}$.
           - kind: check
             text: >-
               ב-$t=0$: $\langle\hat D\rangle=d$ ו-$\Delta D=0$, כי $\ket L$ מצב עצמי של $\hat D$. ב-$t=\frac{\pi\hbar}{2A}$ המולקולה ב-$\ket R$: $\langle\hat D\rangle=-d$,

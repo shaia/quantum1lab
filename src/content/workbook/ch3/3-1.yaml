@@ -1,0 +1,528 @@
+# Workbook of lesson 3.1 — the postulates: states, observables and measurement.
+# Objectives (src/course.ts):
+#   OBJ-3.1-1  state the postulates: normalised state, observable as Hermitian operator, outcomes as eigenvalues
+#   OBJ-3.1-2  compute outcome probabilities with the Born rule, also with degeneracy
+#   OBJ-3.1-3  find the state after a measurement and the probabilities of a sequence of measurements
+# Every number below was recomputed with sympy on 2026-12-10 (screens/tools/lesson-3-1.py): eigenvalues and
+# eigenvectors, every probability, every post-measurement state, both challenge keys and the commutator of c2.
+lesson: '3.1'
+practice:
+  - id: W-3.1-01
+    level: basic
+    objectives: [OBJ-3.1-1, OBJ-3.1-2]
+    prompt: >-
+      הגודל הנצפה $Q$ מיוצג בבסיס אורתונורמלי $\ket1,\ket2$ במטריצה $\hat Q=\begin{pmatrix}1&2i\\-2i&1\end{pmatrix}$.
+
+      (א) בדקו ש-$\hat Q$ הרמיטית. מצאו את התוצאות האפשריות של מדידה של $Q$ ואת הווקטורים העצמיים המנורמלים.
+
+      (ב) מה ההסתברויות של התוצאות בכל אחד מהמצבים $\ket1$, $\frac{1}{\sqrt2}\left(\ket1+\ket2\right)$ ו-$\frac{1}{\sqrt2}\left(\ket1+i\ket2\right)$?
+    answer: >-
+      (א) התוצאות $3$ ו-מינוס $1$, עם $\ket{q_3}=\frac{1}{\sqrt2}(1,-i)^T$ ו-$\ket{q_{-1}}=\frac{1}{\sqrt2}(1,i)^T$. (ב) בשני המצבים הראשונים
+      כל תוצאה בהסתברות $\frac12$; במצב השלישי התוצאה מינוס $1$ בוודאות.
+    solution:
+      - kind: idea
+        text: >-
+          הנחה 3.1.2: התוצאות הן הערכים העצמיים. הנחה 3.1.3 בלי ניוון: $P(q)=|\braket{q|\psi}|^2$, כשהברא $\bra q$ הוא השורה
+          הצמודה של הווקטור העצמי.
+      - kind: computation
+        text: >-
+          (א) $(Q^\dagger)_{12}=(Q_{21})^*=(-2i)^*=2i=Q_{12}$, והאלכסון ממשי, ולכן $Q^\dagger=Q$. העקבה $2$ והדטרמיננטה
+          $1-(2i)(-2i)=1-4=-3$, ולכן $\lambda^2-2\lambda-3=(\lambda-3)(\lambda+1)$. ל-$\lambda=3$: השורה הראשונה של $Q-3$ היא
+          $(-2,2i)$, ולכן $v_2=-iv_1$ ו-$\ket{q_3}=\frac{1}{\sqrt2}(1,-i)^T$. ל-$\lambda=-1$: $(2,2i)$ נותנת $v_2=iv_1$, ו-$\ket{q_{-1}}=\frac{1}{\sqrt2}(1,i)^T$.
+      - kind: computation
+        text: >-
+          (ב) $\bra{q_3}=\frac{1}{\sqrt2}(1,\,i)$ ו-$\bra{q_{-1}}=\frac{1}{\sqrt2}(1,\,-i)$. במצב $\ket1$: $|\braket{q_3|1}|^2=\frac12$. במצב
+          $\frac{1}{\sqrt2}(1,1)^T$: $\braket{q_3|\psi}=\frac{1+i}{2}$, ו-$\frac{|1+i|^2}{4}=\frac12$. במצב $\frac{1}{\sqrt2}(1,i)^T$:
+          $\braket{q_3|\psi}=\frac{1+i\cdot i}{2}=0$, ולכן $P(3)=0$ ו-$P(-1)=1$.
+      - kind: check
+        text: >-
+          $\braket{q_3|q_{-1}}=\frac{1+i\cdot i}{2}=0$: הווקטורים העצמיים אורתוגונליים, כמו שמשפט 2.4.2 מבטיח. המצב השלישי
+          הוא $\ket{q_{-1}}$ עצמו, ולכן הוודאות מתאימה לדוגמה 4 בשיעור.
+      - kind: result
+        text: >-
+          התוצאות $3$ ו-מינוס $1$; $P(3)=\frac12,\frac12,0$ בשלושת המצבים.
+
+  - id: W-3.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.1-1]
+    prompt: >-
+      לכל זוג מצבים של ספין חצי קבעו אם הם אותו מצב פיסיקלי, ונמקו.
+
+      (א) $\ket\psi$ ו-$(-1)\ket\psi$.
+
+      (ב) $\frac{1}{\sqrt2}\left(\ket{+}+i\ket{-}\right)$ ו-$\frac{1}{\sqrt2}\left(\ket{+}-i\ket{-}\right)$. חשבו לשניהם את ההסתברויות של
+      מדידת $S_z$ ושל מדידת $S_x$ ($\ket{\pm_x}=\frac{1}{\sqrt2}(\ket+\pm\ket-)$). האם מזה נובעת התשובה?
+
+      (ג) $\frac{1}{\sqrt2}\left(\ket{+}+e^{i\pi/3}\ket{-}\right)$ ו-$\frac{1}{\sqrt2}\left(e^{-i\pi/3}\ket{+}+\ket{-}\right)$.
+    answer: >-
+      (א) כן. (ב) לא, אף שמדידות $S_z$ ו-$S_x$ נותנות בשניהם $\frac12,\frac12$: הם אורתוגונליים, ומנתח שמעביר את הראשון
+      חוסם תמיד את השני. (ג) כן: השני הוא הראשון כפול $e^{-i\pi/3}$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי הנחה 3.1.1 שני מצבים מנורמלים זהים פיסיקלית אם ורק אם אחד הוא השני כפול $e^{i\alpha}$. הסתברויות שוות
+          בשתי מדידות אינן מספיקות; צריך לבדוק אם הווקטורים פרופורציוניים.
+      - kind: step
+        text: '(א) $(-1)\ket\psi=e^{i\pi}\ket\psi$: פאזה גלובלית, אותו מצב.'
+      - kind: computation
+        text: >-
+          (ב) ב-$S_z$: בשני המצבים $\left|\frac{1}{\sqrt2}\right|^2=\left|\frac{\pm i}{\sqrt2}\right|^2=\frac12$. ב-$S_x$:
+          $\braket{+_x|\psi}=\frac{1\pm i}{2}$, ו-$\frac{|1\pm i|^2}{4}=\frac12$ בשניהם. אבל היחס בין הרכיבים השניים לראשונים הוא
+          $i$ במצב אחד ומינוס $i$ בשני, ולכן אין $\alpha$ שהופך אחד לשני. יותר מזה: $\braket{\psi_1|\psi_2}=\frac{1+(-i)(-i)}{2}=0$.
+          מנתח שמעביר את $\psi_1$ (גודל נצפה ש-$\psi_1$ וקטור עצמי שלו; בשיעור 3.2 זה יהיה $\hat S_y$) מעביר אותו בהסתברות
+          $1$ ואת $\psi_2$ בהסתברות $|\braket{\psi_1|\psi_2}|^2=0$.
+      - kind: step
+        text: >-
+          (ג) $e^{-i\pi/3}\cdot\frac{1}{\sqrt2}\left(\ket{+}+e^{i\pi/3}\ket{-}\right)=\frac{1}{\sqrt2}\left(e^{-i\pi/3}\ket{+}+\ket{-}\right)$:
+          פאזה גלובלית, אותו מצב.
+      - kind: check
+        text: >-
+          ב-(ב) ההבדל הוא פאזה יחסית ($\pi$ בין המצבים, כי $e^{i\pi}\cdot i$ הוא מינוס $i$), וב-(ג) הפאזה היחסית זהה: $\pi/3$ בשני
+          המצבים. זה הכלל: פאזה יחסית נמדדת, פאזה גלובלית לא.
+      - kind: result
+        text: '(א) אותו מצב; (ב) מצבים שונים, אף ש-$S_z$ ו-$S_x$ אינם מבחינים ביניהם; (ג) אותו מצב.'
+
+  - id: W-3.1-03
+    level: basic
+    objectives: [OBJ-3.1-2, OBJ-3.1-3]
+    prompt: >-
+      ספין חצי הוכן במצב שפרופורציוני ל-$2\ket{+}-3i\ket{-}$.
+
+      (א) מה ההסתברויות של שתי התוצאות של מדידת $S_z$?
+
+      (ב) מה ההסתברות ש-$S_x=+\frac\hbar2$, ומה המצב אחרי תוצאה כזו? ($\ket{\pm_x}=\frac{1}{\sqrt2}(\ket+\pm\ket-)$.)
+
+      (ג) מה ההסתברות שהאטום יעבור מנתח שמעביר את המצב $\frac{1}{\sqrt2}\left(\ket{+}+i\ket{-}\right)$?
+    answer: '(א) $\frac{4}{13}$ ו-$\frac{9}{13}$. (ב) $\frac12$; המצב $\ket{+_x}$. (ג) $\frac{1}{26}$.'
+    solution:
+      - kind: idea
+        text: >-
+          המצב לא מנורמל: $P(a)=\frac{|\braket{a|\chi}|^2}{\braket{\chi|\chi}}$ (השיעור, "שלוש טעויות בכלל בורן"). את המכפלות
+          הפנימיות מחשבים עם הצמוד של הברא.
+      - kind: computation
+        text: >-
+          $\braket{\chi|\chi}=|2|^2+|-3i|^2=4+9=13$. (א) $P\left(+\tfrac\hbar2\right)=\frac{4}{13}$, $P\left(-\tfrac\hbar2\right)=\frac{9}{13}$.
+      - kind: computation
+        text: >-
+          (ב) $\braket{+_x|\chi}=\frac{2-3i}{\sqrt2}$, ו-$|2-3i|^2=13$, ולכן $P=\frac{13}{2\cdot13}=\frac12$. אחרי התוצאה המצב $\ket{+_x}$
+          (הנחה 3.1.4 בלי ניוון).
+      - kind: computation
+        text: >-
+          (ג) הברא של $\frac{1}{\sqrt2}(1,i)^T$ הוא $\frac{1}{\sqrt2}(1,-i)$, ולכן המכפלה הפנימית $\frac{2+(-i)(-3i)}{\sqrt2}=\frac{2-3}{\sqrt2}=-\frac{1}{\sqrt2}$,
+          וההסתברות $\frac{1/2}{13}=\frac{1}{26}$.
+      - kind: check
+        text: >-
+          $\frac{4}{13}+\frac{9}{13}=1$. ב-(ג), מי ששוכח את הצמוד מקבל $\frac{|2+3|^2}{2\cdot13}=\frac{25}{26}$: תשובה הפוכה כמעט לגמרי.
+      - kind: result
+        text: '$P(S_z)=\frac{4}{13},\frac{9}{13}$; $P(S_x=+\tfrac\hbar2)=\frac12$ והמצב $\ket{+_x}$; $\frac{1}{26}$.'
+
+  - id: W-3.1-04
+    level: mid
+    objectives: [OBJ-3.1-2]
+    prompt: >-
+      יהיו $\ket{a,1},\dots,\ket{a,g}$ ו-$\ket{a,1'},\dots,\ket{a,g'}$ שני בסיסים אורתונורמליים של אותו מרחב עצמי של $\hat A$.
+
+      (א) הראו שהמטריצה $U_{kj}=\braket{a,k|a,j'}$, בגודל $g\times g$, אוניטרית.
+
+      (ב) הוכיחו, בעזרת (א) ובלי להשתמש בהיטל $\hat P_a$, ש-$\sum_j|\braket{a,j'|\psi}|^2=\sum_k|\braket{a,k|\psi}|^2$ לכל $\ket\psi$.
+
+      (ג) בדקו במקרה פרטי: $\hat A=\mathrm{diag}(1,1,-1)$, $\ket\psi=\frac{1}{\sqrt3}\left(\ket1+i\ket2+\ket3\right)$, והבסיסים $\ket1,\ket2$ ו-$\frac{1}{\sqrt2}\left(\ket1\pm\ket2\right)$.
+    answer: '(א) $U^\dagger U=\hat1$ מהאורתונורמליות של הבסיס השני. (ב) $\sum_jU_{kj}U_{lj}^*=\delta_{kl}$ מבטל את איברי ההצלבה. (ג) $\frac23$ בשני הבסיסים.'
+    solution:
+      - kind: idea
+        text: >-
+          זו ההוכחה "ברכיבים" לכך שכלל בורן עם ניוון אינו תלוי בבסיס: מעבר בין בסיסים אורתונורמליים הוא מטריצה
+          אוניטרית (כמו טענה 2.5.4, כאן בתוך מרחב עצמי), ומטריצה אוניטרית שומרת סכום של ערכים מוחלטים בריבוע.
+      - kind: step
+        text: >-
+          (א) לפי משפט 2.2.2 בתוך המרחב העצמי, $\ket{a,j'}=\sum_kU_{kj}\ket{a,k}$. לכן, לפי טענה 2.2.3,
+          $\delta_{ij}=\braket{a,i'|a,j'}=\sum_kU_{ki}^*U_{kj}=(U^\dagger U)_{ij}$. למטריצה ריבועית, הפכית משמאל היא הפכית גם
+          מימין (מאלגברה לינארית 1), ולכן גם $UU^\dagger=\hat1$, כלומר $\sum_jU_{kj}U_{lj}^*=\delta_{kl}$.
+      - kind: computation
+        text: >-
+          (ב) נסמן $c_k=\braket{a,k|\psi}$. לפי טענה 2.1.3, $\braket{a,j'|\psi}=\sum_kU_{kj}^*c_k$. לכן
+          $$\begin{aligned}\sum_j\big|\braket{a,j'|\psi}\big|^2&=\sum_j\sum_{k,l}U_{kj}c_k^*\,U_{lj}^*c_l\\&=\sum_{k,l}c_k^*c_l\sum_jU_{kj}U_{lj}^*\\&=\sum_{k,l}c_k^*c_l\,\delta_{kl}=\sum_k|c_k|^2.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ג) בבסיס $\ket1,\ket2$: $\frac13+\frac13=\frac23$. בבסיס השני: $\braket{u_\pm|\psi}=\frac{1\pm i}{\sqrt6}$, ו-$\frac{|1\pm i|^2}{6}=\frac13$
+          כל אחד: שוב $\frac23$.
+      - kind: check
+        text: >-
+          ב-(ג) $P(-1)=|\braket{3|\psi}|^2=\frac13$, ו-$\frac23+\frac13=1$. כאן במקרה גם המחוברים עצמם שווים בשני הבסיסים
+          ($\frac13$); בשיעור, במצב $\frac13(2\ket1+\ket2+2\ket3)$, הם שונים ורק הסכום שווה.
+      - kind: result
+        text: >-
+          $U$ אוניטרית, ולכן $\sum_j|\braket{a,j'|\psi}|^2=\sum_k|\braket{a,k|\psi}|^2$: ההסתברות של ערך מנוון אינה תלויה בבסיס
+          של המרחב העצמי. בדוגמה $P(1)=\frac23$ בשני הבסיסים.
+
+  - id: W-3.1-05
+    level: mid
+    objectives: [OBJ-3.1-2, OBJ-3.1-3]
+    prompt: >-
+      בבסיס אורתונורמלי $\ket1,\ket2,\ket3$ הגודל הנצפה $\hat A$ מיוצג במטריצה
+      $\hat A=\begin{pmatrix}1&1&0\\1&1&0\\0&0&2\end{pmatrix}$, והמערכת במצב $\ket\psi=\frac{1}{\sqrt2}\left(\ket1+i\ket3\right)$.
+
+      (א) מצאו את התוצאות האפשריות ואת ההסתברויות שלהן.
+
+      (ב) המדידה נתנה $2$. מהו המצב מיד אחריה?
+
+      (ג) מיד אחר כך מודדים את $\hat C=\mathrm{diag}(1,2,3)$. מה ההסתברות לקבל $3$? והשוו להסתברות לקבל $3$ אילו
+      מדדו את $C$ ישר במצב $\ket\psi$.
+    answer: >-
+      (א) $2$ בהסתברות $\frac34$, $0$ בהסתברות $\frac14$. (ב) $\frac{1}{\sqrt6}\left(\ket1+\ket2+2i\ket3\right)$. (ג) $\frac23$, לעומת $\frac12$
+      בלי המדידה של $A$.
+    solution:
+      - kind: idea
+        text: >-
+          הבלוק העליון $\begin{pmatrix}1&1\\1&1\end{pmatrix}$ נותן ערכים עצמיים $2$ ו-$0$, ו-$\ket3$ נותן עוד $2$: הערך $2$ מנוון. ההסתברות
+          היא סכום על בסיס של המרחב העצמי, והמצב אחרי המדידה הוא ההיטל המנורמל.
+      - kind: computation
+        text: >-
+          (א) לערך $2$: $\frac{1}{\sqrt2}(\ket1+\ket2)$ ו-$\ket3$; לערך $0$: $\frac{1}{\sqrt2}(\ket1-\ket2)$. המכפלות הפנימיות עם $\ket\psi$:
+          $\frac12$, $\frac{i}{\sqrt2}$ ו-$\frac12$. לכן $P(2)=\frac14+\frac12=\frac34$ ו-$P(0)=\frac14$.
+      - kind: computation
+        text: >-
+          (ב) $\hat P_2\ket\psi=\frac12\cdot\frac{1}{\sqrt2}\left(\ket1+\ket2\right)+\frac{i}{\sqrt2}\ket3$, עם נורמה בריבוע $\frac18+\frac18+\frac12=\frac34$.
+          מחלקים ב-$\frac{\sqrt3}{2}$: $\ket{\psi_2}=\frac{1}{\sqrt6}\left(\ket1+\ket2+2i\ket3\right)$.
+      - kind: computation
+        text: >-
+          (ג) $\hat C$ אלכסונית, ולכן $P(3)=|\braket{3|\psi_2}|^2=\frac{|2i|^2}{6}=\frac23$. ישר במצב $\ket\psi$: $P(3)=\left|\frac{i}{\sqrt2}\right|^2=\frac12$.
+      - kind: check
+        text: >-
+          $\hat A\ket{\psi_2}=2\ket{\psi_2}$: בשורה הראשונה $1+1=2$, בשנייה $1+1=2$, בשלישית $2\cdot2i$. וההסתברויות של $C$ אחרי המדידה,
+          $\frac16,\frac16,\frac23$, מסתכמות ל-$1$.
+      - kind: result
+        text: '$P(2)=\frac34$, $P(0)=\frac14$; $\ket{\psi_2}=\frac{1}{\sqrt6}(\ket1+\ket2+2i\ket3)$; $P(C=3)=\frac23$ אחרי המדידה, לעומת $\frac12$ בלעדיה.'
+
+  - id: W-3.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
+    prompt: >-
+      נכון או לא נכון? נמקו כל סעיף בהוכחה קצרה או בדוגמה נגדית.
+
+      (א) אחרי שמדידה של $A$ נתנה ערך עצמי מנוון $a$, המצב הוא אחד מווקטורי הבסיס שבחרנו במרחב העצמי של $a$.
+
+      (ב) אם $P(a)=0$ במצב $\ket\psi$, אז $\ket\psi$ אורתוגונלי לכל וקטור במרחב העצמי של $a$.
+
+      (ג) אם $\ket\psi$ הוא וקטור עצמי של $\hat A$, מדידה של $A$ אינה משנה את המצב.
+
+      (ד) אם מחליפים את $\hat A$ ב-$2\hat A$, התוצאות האפשריות מוכפלות ב-$2$ וההסתברויות שלהן אינן משתנות.
+    answer: '(א) לא נכון. (ב) נכון. (ג) נכון. (ד) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          כל הסעיפים יוצאים מהנחות 3.1.3 ו-3.1.4 ומשתי התכונות של היטל: $\hat P_a^2=\hat P_a=\hat P_a^\dagger$, ו-$P(a)=\lVert\hat P_a\ket\psi\rVert^2$
+          (טענה 3.1.5).
+      - kind: step
+        text: >-
+          (א) לא נכון. דוגמה נגדית מהשיעור: $\hat A=\mathrm{diag}(1,1,-1)$ במצב $\frac13(2\ket1+\ket2+2\ket3)$; אחרי התוצאה $1$ המצב
+          $\frac{1}{\sqrt5}(2\ket1+\ket2)$, שאינו $\ket1$ ואינו $\ket2$, ואינו אף אחד מ-$\frac{1}{\sqrt2}(\ket1\pm\ket2)$.
+      - kind: step
+        text: >-
+          (ב) נכון. $P(a)=\lVert\hat P_a\ket\psi\rVert^2=0$, ולפי טענה 2.1.3 (ד) $\hat P_a\ket\psi=0$. לכל $\ket v$ במרחב העצמי
+          $\hat P_a\ket v=\ket v$, ולכן $\braket{v|\psi}=\braket{\hat P_av|\psi}=\braket{v|\hat P_a\psi}=0$, לפי $\hat P_a^\dagger=\hat P_a$.
+      - kind: step
+        text: >-
+          (ג) נכון. אם $\hat A\ket\psi=a\ket\psi$, אז $\hat P_a\ket\psi=\ket\psi$, ולכן $P(a)=1$ (דוגמה 4 בשיעור) והמצב אחרי
+          המדידה $\frac{\ket\psi}{\lVert\psi\rVert}=\ket\psi$.
+      - kind: step
+        text: >-
+          (ד) נכון. $2\hat A=\sum_a(2a)\hat P_a$: אותם היטלים, ערכים עצמיים $2a$. לפי כלל בורן ההסתברות של $2a$ היא
+          $\braket{\psi|\hat P_a|\psi}$, אותה הסתברות שהייתה ל-$a$. (זה מעבר ליחידות אחרות: אותה מדידה, מספרים אחרים.)
+      - kind: check
+        text: >-
+          (ב) ו-(ג) הם שני הצדדים של אותה תמונה: מצב בתוך המרחב העצמי נותן את $a$ בוודאות, ומצב שמאונך לו לעולם אינו
+          נותן אותו.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון; (ד) נכון.'
+
+  - id: W-3.1-07
+    level: mid
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      אטומים יוצאים מהערוץ העליון של מנתח $z$ (מצב $\ket{+}$), עוברים מנתח המוטה בזווית $\theta$ מציר $z$ במישור $xz$,
+      שמעביר רק את הערוץ העליון שלו, $\ket{+_\theta}=\cos\frac\theta2\ket{+}+\sin\frac\theta2\ket{-}$, ונכנסים למנתח $z$ שמעביר
+      רק את $\ket{-}$.
+
+      (א) הראו שהחלק מהאטומים שעובר את שלושת המנתחים הוא $\frac14\sin^2\theta$. באיזו זווית הוא מקסימלי?
+
+      (ב) הראו שאם המנתח האמצעי מעביר במקום זה רק את הערוץ התחתון שלו, $\ket{-_\theta}=-\sin\frac\theta2\ket{+}+\cos\frac\theta2\ket{-}$,
+      התשובה זהה.
+
+      (ג) מה החלק שיוצא בערוץ התחתון של המנתח האחרון אם במנתח האמצעי אף ערוץ אינו חסום, ובכל ערוץ גלאי שרושם
+      את האטומים שעוברים בו?
+    answer: '(א) $\frac14\sin^2\theta$, מקסימום $\frac14$ ב-$\theta=90^\circ$. (ב) גם $\frac14\sin^2\theta$. (ג) $\frac12\sin^2\theta$.'
+    solution:
+      - kind: idea
+        text: >-
+          טענה 3.1.7 פעמיים: הסתברות המעבר במנתח האמצעי, כפול ההסתברות המותנית במנתח האחרון. ב-(ג) שתי התוצאות של
+          המדידה האמצעית זרות, וסוכמים.
+      - kind: computation
+        text: >-
+          (א) $|\braket{+_\theta|+}|^2=\cos^2\frac\theta2$ ו-$|\braket{-|+_\theta}|^2=\sin^2\frac\theta2$. המכפלה
+          $\cos^2\frac\theta2\sin^2\frac\theta2=\frac14\left(2\sin\frac\theta2\cos\frac\theta2\right)^2=\frac14\sin^2\theta$, מקסימלית כש-$\sin^2\theta=1$,
+          כלומר $\theta=90^\circ$ (מנתח $x$), עם $\frac14$.
+      - kind: computation
+        text: >-
+          (ב) $|\braket{-_\theta|+}|^2=\sin^2\frac\theta2$ ו-$|\braket{-|-_\theta}|^2=\cos^2\frac\theta2$: אותה מכפלה, $\frac14\sin^2\theta$.
+      - kind: computation
+        text: >-
+          (ג) המנתח האמצעי מודד ורושם, ולכן כל אטום יוצא ממנו ב-$\ket{+_\theta}$ או ב-$\ket{-_\theta}$ (הנחה 3.1.4). סכום שתי
+          הסדרות: $\frac14\sin^2\theta+\frac14\sin^2\theta=\frac12\sin^2\theta$.
+      - kind: check
+        text: >-
+          $\theta=0$: המנתח האמצעי הוא $z$, ואף אטום אינו מגיע ל-$\ket{-}$, כמו בשרשרת $z,z$. $\theta=90^\circ$: (א) נותן $\frac14$ ו-(ג)
+          נותן $\frac12$, הפתיחה והניבוי של השיעור. $\theta=180^\circ$: המנתח האמצעי מעביר את $\ket{-}$, וב-(א) אף אטום אינו
+          עובר אותו.
+      - kind: result
+        text: '$\frac14\sin^2\theta$ בשני המקרים, מקסימום $\frac14$ ב-$90^\circ$; עם גלאים ובלי חסימה $\frac12\sin^2\theta$.'
+
+  - id: W-3.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      במצב $\ket\psi$ מודדים את $A$ ואחר כך את $B$, ו-$P(a\to b)$ היא ההסתברות לתוצאה $a$ ואחריה $b$.
+
+      (א) הוכיחו ש-$\sum_bP(a\to b)=P(a)$, כאשר $P(a)$ היא ההסתברות של $a$ במדידה של $A$ לבדה.
+
+      (ב) הפריכו בדוגמה נגדית: "$\sum_aP(a\to b)=P(b)$ לכל מצב", כאשר $P(b)$ היא ההסתברות של $b$ במדידה של $B$ לבדה.
+
+      (ג) הוכיחו שאם $\hat A$ ו-$\hat B$ בלי ניוון ויש להם אותם וקטורים עצמיים (עד כדי פאזות), השוויון של (ב) מתקיים לכל מצב.
+      מה המשמעות הפיסיקלית של ההבדל בין (א) ל-(ב)?
+    answer: >-
+      (א) $\sum_b\lVert\hat P_b\hat P_a\psi\rVert^2=\lVert\hat P_a\psi\rVert^2$. (ב) $\ket{+_x}$ עם $A=S_z$, $B=S_x$: הסכום $\frac12$, לא $1$. (ג) כל $\ket b$ הוא
+      $\ket a$ אחד, ו-$|\braket{b|a}|^2$ הוא $0$ או $1$. מדידה מאוחרת אינה משנה את הסטטיסטיקה של מוקדמת; מדידה מוקדמת יכולה
+      לשנות את הסטטיסטיקה של מאוחרת.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 3.1.7א, $P(a\to b)=\lVert\hat P_b\hat P_a\ket\psi\rVert^2$. סכום על $b$ מפעיל את $\sum_b\hat P_b=\hat1$ על הווקטור
+          $\hat P_a\ket\psi$; סכום על $a$ אינו יכול לעשות את זה, כי $\hat P_a$ עומד בפנים, לפני $\hat P_b$.
+      - kind: step
+        text: >-
+          (א) לפי שלב 1 בהוכחה של טענה 3.1.5, לכל וקטור $\ket\chi$: $\lVert\hat P_b\ket\chi\rVert^2=\braket{\chi|\hat P_b|\chi}$. עם
+          $\ket\chi=\hat P_a\ket\psi$ ו-$\sum_b\hat P_b=\hat1$ (משפט 2.4.3):
+          $\sum_bP(a\to b)=\braket{\chi|\chi}=\lVert\hat P_a\ket\psi\rVert^2=P(a)$.
+      - kind: computation
+        text: >-
+          (ב) $\ket\psi=\ket{+_x}$, $A=S_z$, $B=S_x$, $b=+\frac\hbar2$. בלי המדידה של $S_z$: $P(b)=1$. עם המדידה: לכל אחת משתי
+          התוצאות של $S_z$, $\frac12\cdot|\braket{+_x|\pm}|^2=\frac12\cdot\frac12$, והסכום $\frac12\ne1$.
+      - kind: step
+        text: >-
+          (ג) אם הווקטורים העצמיים זהים, לכל $b$ יש $a_b$ יחיד עם $\ket b=e^{i\beta}\ket{a_b}$, ו-$|\braket{b|a}|^2=1$ כש-$a=a_b$ ו-$0$
+          אחרת (אורתונורמליות). לפי טענה 3.1.7: $\sum_aP(a\to b)=|\braket{a_b|\psi}|^2=|\braket{b|\psi}|^2=P(b)$.
+      - kind: step
+        text: >-
+          המשמעות: (א) אומר שמדידה מאוחרת אינה משנה את ההסתברויות של מדידה שכבר נעשתה, כמו שסיבתיות דורשת. (ב) אומר
+          שמדידה מוקדמת כן יכולה לשנות את ההסתברויות של מדידה מאוחרת, כי היא משנה את המצב. (ג) מראה מקרה שבו היא לא
+          משנה: כשהמדידה המוקדמת כבר משאירה את המערכת במצבים העצמיים של המאוחרת.
+      - kind: check
+        text: >-
+          בשרשרת של השיעור ($\ket{+}$, $S_x$ ואז $S_z$): $\sum_aP(a\to-)=\frac14+\frac14=\frac12$, לעומת $|\braket{-|+}|^2=0$ בלי
+          המדידה של $S_x$, ו-$\sum_bP(+_x\to b)=\frac14+\frac14=\frac12=P(+_x)$, כמו ב-(א).
+      - kind: result
+        text: '(א) $\sum_bP(a\to b)=P(a)$; (ב) לא נכון בכלל ($\frac12$ במקום $1$ בדוגמה); (ג) נכון כשהבסיסים העצמיים זהים.'
+
+  - id: W-3.1-09
+    level: exam
+    objectives: [OBJ-3.1-2, OBJ-3.1-3]
+    prompt: >-
+      במערכת של שלוש רמות האנרגיה היא גודל נצפה, שמיוצג בבסיס $\ket1,\ket2,\ket3$ באופרטור $\hat H=\mathrm{diag}(E_1,E_2,E_2)$ עם $E_1\ne E_2$.
+      לגודל נצפה $Q$ הווקטורים העצמיים $\frac{1}{\sqrt2}(\ket1+\ket2)$ (ערך עצמי $q$), $\frac{1}{\sqrt2}(\ket1-\ket2)$ (ערך עצמי מינוס $q$)
+      ו-$\ket3$ (ערך עצמי $0$), עם $q>0$. המערכת במצב $\ket\psi=\frac{1}{\sqrt3}(\ket1+\ket2+\ket3)$.
+
+      (א) מה ההסתברות שמדידת אנרגיה תיתן $E_2$, ומה המצב אחריה?
+
+      (ב) אחרי התוצאה $E_2$ מודדים את $Q$. מה ההסתברויות של שלוש התוצאות? מה ההסתברות לסדרה $E_2$ ואחריה $q$?
+
+      (ג) מה התפלגות התוצאות של $Q$ אם מודדים אותו ישר במצב $\ket\psi$, ומה אם מודדים קודם את האנרגיה (בלי לבחור את
+      תוצאתה)? איזו תוצאה של $Q$, שאינה יכולה לצאת במדידה ישירה, מופיעה בגלל המדידה של האנרגיה?
+    answer: >-
+      (א) $\frac23$, המצב $\frac{1}{\sqrt2}(\ket2+\ket3)$. (ב) $q$, מינוס $q$, $0$ בהסתברויות $\frac14,\frac14,\frac12$; הסדרה $\frac16$. (ג) ישירות:
+      $\frac23,0,\frac13$; עם מדידת אנרגיה קודם: $\frac13,\frac13,\frac13$. התוצאה מינוס $q$.
+    solution:
+      - kind: idea
+        text: >-
+          $E_2$ מנוון: ההיטל הוא $\ket2\bra2+\ket3\bra3$. אחרי כל תוצאה של האנרגיה ממשיכים מהמצב שאחריה, ובסוף סוכמים על שתי
+          התוצאות של האנרגיה, שהן מאורעות זרים (טענה 3.1.7א).
+      - kind: computation
+        text: >-
+          (א) $P(E_2)=\frac13+\frac13=\frac23$. $\hat P_{E_2}\ket\psi=\frac{1}{\sqrt3}(\ket2+\ket3)$, ואחרי נרמול $\frac{1}{\sqrt2}(\ket2+\ket3)$.
+      - kind: computation
+        text: >-
+          (ב) במצב $\frac{1}{\sqrt2}(\ket2+\ket3)$: $\left|\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\right|^2=\frac14$ ל-$q$, $\left|\frac{-1}{2}\right|^2=\frac14$ למינוס $q$,
+          ו-$\frac12$ ל-$0$. הסדרה: $\frac23\cdot\frac14=\frac16$.
+      - kind: computation
+        text: >-
+          (ג) ישירות: $\left|\frac{2}{\sqrt6}\right|^2=\frac23$ ל-$q$, $0$ למינוס $q$ (כי $1-1=0$), ו-$\frac13$ ל-$0$. עם האנרגיה קודם: $P(E_1)=\frac13$
+          והמצב $\ket1$, שבו $q$ ומינוס $q$ בהסתברות $\frac12$ כל אחד ו-$0$ בהסתברות $0$. לכן $P(q)=\frac13\cdot\frac12+\frac23\cdot\frac14=\frac13$,
+          $P(-q)=\frac13\cdot\frac12+\frac23\cdot\frac14=\frac13$ ו-$P(0)=\frac23\cdot\frac12=\frac13$.
+      - kind: check
+        text: >-
+          כל התפלגות מסתכמת ל-$1$. מינוס $q$ אינו יוצא במדידה ישירה כי $\ket\psi$ אורתוגונלי ל-$\frac{1}{\sqrt2}(\ket1-\ket2)$; המדידה של
+          האנרגיה הרסה את הצירוף של $\ket1$ ו-$\ket2$ שיצר את האורתוגונליות הזו, כמו המנתח האמצעי בשיעור. ו-$\hat H$ ו-$\hat Q$
+          אינם מתחלפים: $[\hat H,\hat Q]$ שונה מאפס באיברים $(1,2)$ ו-$(2,1)$, ששווים ל-$\pm q(E_1-E_2)$.
+      - kind: result
+        text: >-
+          $P(E_2)=\frac23$, המצב $\frac{1}{\sqrt2}(\ket2+\ket3)$; $P(E_2\to q)=\frac16$; $Q$ ישירות $\frac23,0,\frac13$, ואחרי מדידת אנרגיה $\frac13,\frac13,\frac13$.
+
+  - id: W-3.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.1-1, OBJ-3.1-3]
+    prompt: >-
+      מישהו מציע להחליף את הנחה 3.1.4 בכלל אחר: "בוחרים בסיס אורתונורמלי $\ket{a,k}$ של המרחב העצמי של $a$; אחרי התוצאה
+      $a$ המצב הוא $\ket{a,k}$ בהסתברות $\frac{|\braket{a,k|\psi}|^2}{P(a)}$."
+
+      הראו שהכלל הזה אינו מגדיר תחזית פיסיקלית אחת. השתמשו ב-$\hat A=\mathrm{diag}(1,1,-1)$, במצב $\ket\psi=\frac{1}{\sqrt2}(\ket1+\ket2)$
+      ובגודל נצפה $B$ עם הווקטורים העצמיים $\ket{b_\pm}=\frac{1}{\sqrt2}(\ket1\pm\ket2)$ (ערכים עצמיים $\pm1$) ו-$\ket3$ (ערך עצמי $0$):
+      חשבו את ההסתברות ש-$B$ ייתן $+1$ אחרי שהמדידה של $A$ נתנה $1$, לפי הכלל המוצע עם שתי בחירות של בסיס, ולפי
+      הנחה 3.1.4. מה מכריע בין הכללים בניסוי?
+    answer: >-
+      לפי הכלל המוצע: $\frac12$ עם הבסיס $\ket1,\ket2$, ו-$1$ עם הבסיס $\ket{b_\pm}$: שתי תחזיות שונות לאותו ניסוי. לפי הנחה 3.1.4: $1$,
+      בכל בסיס. ניסוי שמודד $B$ אחרי $A$ מכריע.
+    solution:
+      - kind: idea
+        text: >-
+          בחירת הבסיס בתוך מרחב עצמי היא בחירה שלנו, לא של הטבע: מכשיר המדידה של $A$ אינו יודע עליה. כלל שתחזיותיו תלויות
+          בה אינו כלל פיסיקלי. ההיטל $\hat P_a$, לעומת זאת, תלוי רק במרחב (השיעור, "שתי הצורות של הכלל שוות").
+      - kind: computation
+        text: >-
+          $P(A=1)=\lVert\hat P_1\ket\psi\rVert^2=1$: המצב כולו במרחב העצמי. הכלל המוצע עם הבסיס $\ket1,\ket2$: המצב $\ket1$ או $\ket2$,
+          כל אחד בהסתברות $\frac12$, ובכל אחד $|\braket{b_+|k}|^2=\frac12$, ולכן $P(B=+1)=\frac12$.
+      - kind: computation
+        text: >-
+          הכלל המוצע עם הבסיס $\ket{b_+},\ket{b_-}$ (גם הוא בסיס אורתונורמלי של אותו מרחב עצמי): $|\braket{b_+|\psi}|^2=1$, ולכן המצב
+          $\ket{b_+}$ בוודאות, ו-$P(B=+1)=1$.
+      - kind: step
+        text: >-
+          לפי הנחה 3.1.4: $\hat P_1\ket\psi=\ket\psi$, המצב לא השתנה (כמו בסעיף (ג) של W-3.1-06), ו-$P(B=+1)=|\braket{b_+|\psi}|^2=1$, בלי
+          תלות בבסיס.
+      - kind: check
+        text: >-
+          הכלל המוצע נותן לאותו ניסוי שתי תחזיות ($\frac12$ ו-$1$), ולכן הוא אינו כלל. ניסוי שבו מודדים את $B$ מיד אחרי $A$, על
+          הרבה מערכות במצב $\ket\psi$, מבחין בין "$\frac12$" לבין "$1$". זה ההבדל בין צירוף לבין ערבוב שנחזור אליו בשיעור 3.2.
+      - kind: result
+        text: '$\frac12$ או $1$ לפי הכלל המוצע, תלוי בבסיס; $1$ לפי הנחה 3.1.4. רק ההיטל על כל המרחב העצמי נותן תחזית אחת.'
+
+challenge:
+  - id: W-3.1-c1
+    stars: 1
+    objectives: [OBJ-3.1-3]
+    prompt: >-
+      לגודל הנצפה $A$ שני וקטורים עצמיים מנורמלים, $\ket{\psi_1}$ ו-$\ket{\psi_2}$, עם ערכים עצמיים $a_1\ne a_2$, ולגודל הנצפה
+      $B$ שני וקטורים עצמיים אורתונורמליים, $\ket{\phi_1}$ ו-$\ket{\phi_2}$, עם ערכים עצמיים $b_1\ne b_2$. מרחב המצבים דו-ממדי, והבסיסים
+      קשורים כך:
+      $$\ket{\psi_1}=\frac{5\ket{\phi_1}+12\ket{\phi_2}}{13},\qquad\ket{\psi_2}=\frac{12\ket{\phi_1}-5\ket{\phi_2}}{13}.$$
+
+      (א) הראו ש-$\ket{\psi_1}$ ו-$\ket{\psi_2}$ מנורמלים ואורתוגונליים, וכתבו את $\ket{\phi_1},\ket{\phi_2}$ בעזרתם.
+
+      (ב) מודדים את $A$ ומקבלים $a_1$. מהו המצב מיד אחרי המדידה?
+
+      (ג) מיד אחר כך מודדים את $B$. מה התוצאות האפשריות, ובאילו הסתברויות?
+
+      (ד) מיד אחרי המדידה של $B$ מודדים שוב את $A$. מה ההסתברות לקבל שוב $a_1$?
+
+      (ה) ומה ההסתברות הזו אם ידוע שהמדידה של $B$ נתנה $b_2$?
+    answer: >-
+      (א) $\ket{\phi_1}=\frac{5\ket{\psi_1}+12\ket{\psi_2}}{13}$, $\ket{\phi_2}=\frac{12\ket{\psi_1}-5\ket{\psi_2}}{13}$. (ב) $\ket{\psi_1}$. (ג) $b_1$ בהסתברות
+      $\frac{25}{169}$, $b_2$ בהסתברות $\frac{144}{169}$. (ד) $\frac{21361}{28561}\approx0.748$. (ה) $\frac{144}{169}\approx0.852$.
+    solution:
+      - kind: idea
+        text: >-
+          כל המכפלות הפנימיות בין שני הבסיסים ממשיות ונקראות מהמקדמים. (ד) הוא סכום על שתי התוצאות של $B$, שהן מאורעות זרים,
+          של הסתברויות של סדרות (טענה 3.1.7); (ה) הוא ההסתברות המותנית של ענף אחד.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 2.2.3 בבסיס $\ket{\phi_i}$: $\braket{\psi_1|\psi_1}=\frac{25+144}{169}=1$, $\braket{\psi_2|\psi_2}=\frac{144+25}{169}=1$,
+          $\braket{\psi_1|\psi_2}=\frac{5\cdot12-12\cdot5}{169}=0$. לפי משפט 2.2.2 בבסיס $\ket{\psi_i}$: $\braket{\psi_1|\phi_1}=\frac{5}{13}$, $\braket{\psi_2|\phi_1}=\frac{12}{13}$,
+          $\braket{\psi_1|\phi_2}=\frac{12}{13}$, $\braket{\psi_2|\phi_2}=-\frac{5}{13}$, וזה נותן את התשובה.
+      - kind: step
+        text: '(ב) לפי הנחה 3.1.4, בלי ניוון: $\ket{\psi_1}$.'
+      - kind: computation
+        text: '(ג) $P(b_1)=|\braket{\phi_1|\psi_1}|^2=\frac{25}{169}$, $P(b_2)=|\braket{\phi_2|\psi_1}|^2=\frac{144}{169}$.'
+      - kind: computation
+        text: >-
+          (ד) אחרי $b_1$ המצב $\ket{\phi_1}$, ובו $P(a_1)=\frac{25}{169}$; אחרי $b_2$ המצב $\ket{\phi_2}$, ובו $P(a_1)=\frac{144}{169}$. לכן
+          $$P(a_1)=\frac{25}{169}\cdot\frac{25}{169}+\frac{144}{169}\cdot\frac{144}{169}=\frac{625+20736}{28561}=\frac{21361}{28561}\approx0.748.$$
+      - kind: step
+        text: '(ה) בענף $b_2$ המצב $\ket{\phi_2}$, ו-$P(a_1\mid b_2)=|\braket{\psi_1|\phi_2}|^2=\frac{144}{169}\approx0.852$.'
+      - kind: check
+        text: >-
+          בלי המדידה של $B$, טענה 3.1.6 נותנת $P(a_1)=1$; המדידה האמצעית הורידה אותו ל-$0.748$. ב-(ד), הסתברות קבלת $a_2$ היא
+          $2\cdot\frac{25}{169}\cdot\frac{144}{169}=\frac{7200}{28561}$, ו-$\frac{21361+7200}{28561}=1$.
+      - kind: result
+        text: '$\ket{\psi_1}$; $P(b_1,b_2)=\frac{25}{169},\frac{144}{169}$; $P(a_1)=\frac{21361}{28561}\approx0.748$; בענף $b_2$, $\frac{144}{169}$.'
+    source:
+      name: 'University of Illinois Urbana-Champaign, Physics 486, Discussion 7 (Formalism), adapted from Griffiths, Introduction to Quantum Mechanics, Problem 3.27'
+      year: 2021
+      problem: 'Problem 1 (Sequential Measurements)'
+      url: 'https://courses.grainger.illinois.edu/PHYS487/sp2021/discussion/486Disc07_Formalism.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-3.1-c2
+    stars: 2
+    objectives: [OBJ-3.1-2, OBJ-3.1-3]
+    prompt: >-
+      בבסיס אורתונורמלי $\ket{e_1},\ket{e_2},\ket{e_3}$ נתונים שני גדלים נצפים:
+      $$\hat H=\hbar\omega\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix},\qquad\hat C=\begin{pmatrix}0&0&-1\\0&1&0\\-1&0&0\end{pmatrix}.$$
+      הערכים העצמיים של $\hat H$ הם $2\hbar\omega$, $\hbar\omega$ ומינוס $\hbar\omega$, עם הווקטורים העצמיים המנורמלים
+      $\frac{1}{\sqrt3}(1,1,1)^T$, $\frac{1}{\sqrt2}(1,0,-1)^T$ ו-$\frac{1}{\sqrt6}(1,-2,1)^T$. הערכים העצמיים של $\hat C$ הם $1$ (מנוון, עם
+      $\frac{1}{\sqrt2}(1,0,-1)^T$ ו-$(0,1,0)^T$) ומינוס $1$ (עם $\frac{1}{\sqrt2}(1,0,1)^T$). כל המערכות מוכנות במצב
+      $\ket\Psi=\frac{1}{\sqrt2}\left(\ket{e_1}+\ket{e_2}\right)$.
+
+      (א) מה ההסתברות שמדידת $H$ תיתן $\hbar\omega$, ומה המצב אחריה?
+
+      (ב) מיד אחר כך מודדים את $C$. מה ההסתברות לקבל $1$? ומה ההסתברות לסדרה $E=\hbar\omega$ ואחריה $c=1$?
+
+      (ג) הפכו את הסדר: מה ההסתברות שמדידת $C$ תיתן $1$, ומה המצב אחריה? מה ההסתברות שמדידת $H$ מיד אחר כך תיתן
+      $\hbar\omega$, ומה ההסתברות של הסדרה $c=1$ ואחריה $E=\hbar\omega$?
+
+      (ד) האם $\hat H$ ו-$\hat C$ מתחלפים? הסבירו למה בכל זאת שתי ההסתברויות של הסדרות ב-(ב) וב-(ג) שוות.
+    answer: >-
+      (א) $\frac14$, המצב $\frac{1}{\sqrt2}(1,0,-1)^T$. (ב) $1$; הסדרה $\frac14$. (ג) $\frac34$, המצב $\frac{1}{\sqrt6}(1,2,-1)^T$; $\frac13$; הסדרה $\frac14$.
+      (ד) לא מתחלפים; השוויון נובע מכך שהווקטור העצמי של $E=\hbar\omega$ נמצא בתוך המרחב העצמי של $c=1$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל סדר משתמשים בטענה 3.1.7א, $P(a\to b)=\lVert\hat P_b\hat P_a\ket\Psi\rVert^2$. ל-$C$ יש ערך מנוון, ולכן המצב אחרי $c=1$ הוא
+          ההיטל על מרחב דו-ממדי, לא אחד מווקטורי הבסיס שלו.
+      - kind: computation
+        text: >-
+          (א) $\braket{h_1|\Psi}=\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}(1+0)=\frac12$ עם $\ket{h_1}=\frac{1}{\sqrt2}(1,0,-1)^T$, ולכן $P(\hbar\omega)=\frac14$, והמצב אחרי
+          המדידה $\ket{h_1}$.
+      - kind: computation
+        text: >-
+          (ב) $\ket{h_1}$ הוא אחד מווקטורי הבסיס של המרחב העצמי של $c=1$, ולכן $P(c=1)=1$ (W-3.1-06 (ג)). הסדרה: $\frac14\cdot1=\frac14$.
+      - kind: computation
+        text: >-
+          (ג) $P(c=1)=\left|\braket{h_1|\Psi}\right|^2+\left|\braket{e_2|\Psi}\right|^2=\frac14+\frac12=\frac34$.
+          $\hat P_{c=1}\ket\Psi=\frac12\ket{h_1}+\frac{1}{\sqrt2}\ket{e_2}=\left(\frac{1}{2\sqrt2},\frac{1}{\sqrt2},-\frac{1}{2\sqrt2}\right)^T$; מחלקים
+          ב-$\frac{\sqrt3}{2}$ ומקבלים $\frac{1}{\sqrt6}(1,2,-1)^T$. בו $\braket{h_1|\cdot}=\frac{1+1}{\sqrt{12}}=\frac{1}{\sqrt3}$, ולכן $P(\hbar\omega)=\frac13$, והסדרה
+          $\frac34\cdot\frac13=\frac14$.
+      - kind: computation
+        text: >-
+          (ד) $\hat H\hat C-\hat C\hat H=\hbar\omega\begin{pmatrix}0&2&0\\-2&0&-2\\0&2&0\end{pmatrix}\ne0$: לא מתחלפים. ובכל זאת, כי
+          $\ket{h_1}$ במרחב העצמי של $c=1$ ($\hat P_{c=1}\ket{h_1}=\ket{h_1}$), לפי $\hat P_{c=1}^\dagger=\hat P_{c=1}$:
+          $\braket{h_1|\hat P_{c=1}\Psi}=\braket{\hat P_{c=1}h_1|\Psi}=\braket{h_1|\Psi}$. לכן
+          $\lVert\hat P_{h_1}\hat P_{c=1}\Psi\rVert^2=|\braket{h_1|\Psi}|^2=\lVert\hat P_{c=1}\hat P_{h_1}\Psi\rVert^2$, לכל מצב.
+      - kind: check
+        text: >-
+          $P(c=-1)=\left|\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\right|^2=\frac14$, ו-$\frac34+\frac14=1$. ב-(א), $P(2\hbar\omega)=\frac23$ ו-$P(-\hbar\omega)=\frac{1}{12}$, ו-$\frac14+\frac23+\frac{1}{12}=1$.
+          השוויון ב-(ד) הוא לזוג התוצאות הזה בלבד: לזוגות אחרים, למשל $E=2\hbar\omega$ עם $c=1$, הסדר יכול לשנות, כי
+          $\frac{1}{\sqrt3}(1,1,1)^T$ אינו בתוך מרחב עצמי של $\hat C$.
+      - kind: result
+        text: >-
+          $P(\hbar\omega)=\frac14$, המצב $\ket{h_1}$; $P(c=1\mid h_1)=1$; $P(c=1)=\frac34$, המצב $\frac{1}{\sqrt6}(1,2,-1)^T$; $P(\hbar\omega\mid c=1)=\frac13$; שתי
+          הסדרות $\frac14$, אף ש-$[\hat H,\hat C]\ne0$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2009
+      problem: 'Spring 2009, Problem 5 (Measurement and Probability)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMSpring2009.pdf'
+      verified: '2026-12-10'
+      adapted: true

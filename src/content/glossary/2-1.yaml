@@ -70,6 +70,16 @@
     ו-$\begin{pmatrix}1\\ -i\end{pmatrix}$ אורתוגונליים.
   reject: ['אורטוגונליים']
   lesson: '2.1'
+- id: orthonormal-set
+  term: קבוצה אורתונורמלית
+  en: orthonormal set
+  symbol: '\braket{e_i|e_j}=\delta_{ij}'
+  definition: >-
+    קבוצה של קטים $\ket{e_1},\dots,\ket{e_k}$ שכל אחד מהם מנורמל וכל שניים שונים מהם אורתוגונליים:
+    $\braket{e_i|e_j}=\delta_{ij}$, כאשר $\delta_{ij}$ (הדלתא של קרונקר) היא $1$ כש-$i=j$ ו-$0$ אחרת. למשל
+    $\frac{1}{\sqrt5}\begin{pmatrix}1\\ 2i\end{pmatrix}$ ו-$\frac{1}{\sqrt5}\begin{pmatrix}2\\ -i\end{pmatrix}$.
+  reject: ['קבוצה אורטונורמלית']
+  lesson: '2.1'
 - id: cauchy-schwarz-inequality
   term: אי-שוויון קושי-שוורץ
   en: Cauchy–Schwarz inequality

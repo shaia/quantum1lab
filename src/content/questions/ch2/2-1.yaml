@@ -161,27 +161,27 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      סטודנט חישב $\begin{pmatrix}1\\ i\end{pmatrix}\cdot\begin{pmatrix}1\\ i\end{pmatrix}=1\cdot1+i\cdot i=0$ והסיק
-      שהווקטור $\begin{pmatrix}1\\ i\end{pmatrix}$ אורתוגונלי לעצמו. מה נכון?
+      סטודנט חישב $\begin{pmatrix}2\\ 2i\end{pmatrix}\cdot\begin{pmatrix}2\\ 2i\end{pmatrix}=2\cdot2+2i\cdot2i=0$ והסיק
+      שהווקטור $\begin{pmatrix}2\\ 2i\end{pmatrix}$ אורתוגונלי לעצמו. מה נכון?
     choices:
-      - text: 'הוא שכח לצמיד את רכיבי הברא; למעשה $\braket{\psi|\psi}=2$'
+      - text: 'הוא שכח לצמיד את רכיבי הברא; למעשה $\braket{\psi|\psi}=8$'
         correct: true
         feedback: >-
-          נכון. $\braket{\psi|\psi}=1^*\cdot1+i^*\cdot i=1+(-i)(i)=2$. הצמוד הוא מה שמבטיח ש-$\braket{\psi|\psi}>0$ לכל
+          נכון. $\braket{\psi|\psi}=2^*\cdot2+(2i)^*\cdot2i=4+(-2i)(2i)=8$. הצמוד הוא מה שמבטיח ש-$\braket{\psi|\psi}>0$ לכל
           וקטור שאינו אפס, ולכן שום וקטור כזה אינו אורתוגונלי לעצמו.
       - text: 'החישוב נכון: במרחב מרוכב וקטור יכול להיות אורתוגונלי לעצמו'
         feedback: >-
           אז הנורמה שלו הייתה אפס, ולא היה אפשר לנרמל אותו. המכפלה הפנימית המרוכבת מוגדרת עם צמוד בדיוק כדי ש-$\braket{\psi|\psi}>0$.
         misconception: MC-c2-bra-no-conjugate
-      - text: 'החישוב נכון, אבל וקטור אורתוגונלי לעצמו הוא וקטור האפס, ולכן $\begin{pmatrix}1\\ i\end{pmatrix}=0$'
+      - text: 'החישוב נכון, אבל וקטור אורתוגונלי לעצמו הוא וקטור האפס, ולכן $\begin{pmatrix}2\\ 2i\end{pmatrix}=0$'
         feedback: >-
-          המסקנה "רק האפס אורתוגונלי לעצמו" נכונה, אבל $\begin{pmatrix}1\\ i\end{pmatrix}$ אינו אפס: הטעות בחישוב, שנעשה
+          המסקנה "רק האפס אורתוגונלי לעצמו" נכונה, אבל $\begin{pmatrix}2\\ 2i\end{pmatrix}$ אינו אפס: הטעות בחישוב, שנעשה
           בלי צמוד.
         misconception: MC-c2-bra-no-conjugate
       - text: 'צריך קודם לנרמל את הווקטור, ואז המכפלה תצא $1$'
         feedback: >-
           נרמול מכפיל את התוצאה במספר חיובי, ואפס נשאר אפס. הבעיה אינה בנרמול אלא בצמוד החסר.
-    hints: ['מהו הברא של $\begin{pmatrix}1\\ i\end{pmatrix}$?']
+    hints: ['מהו הברא של $\begin{pmatrix}2\\ 2i\end{pmatrix}$?']
 
   - id: Q-2.1-antilinear
     type: mc
@@ -267,9 +267,10 @@ questions:
           כאן רק הרכיב השני קיבל פאזה ($i\to-i$), פאזה יחסית. המכפלה הפנימית שלהם $\frac12(1+(-i)(-i))=0$: הם אורתוגונליים,
           רחוקים ככל האפשר מלהיות אותו מצב.
         misconception: MC-c2-relative-phase-irrelevant
-      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -1\end{pmatrix}$'
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}$'
         feedback: >-
-          פאזה יחסית $e^{i\pi}=-1$ בין הרכיבים. המכפלה הפנימית $\frac12(1-1)=0$, ולכן אלה שני מצבים אורתוגונליים.
+          רק הרכיב השני קיבל את הפאזה $i=e^{i\pi/2}$: פאזה יחסית. המכפלה הפנימית $\frac12(1+i)$, והערך המוחלט שלה
+          $\frac{|1+i|}{2}=\frac{1}{\sqrt2}\neq1$, ולכן לפי מסקנה 2.1.4א אלה מצבים שונים, אף שאינם אורתוגונליים.
         misconception: MC-c2-relative-phase-irrelevant
     hints: ['האם יש מספר $c$ אחד שכופל את כל הקט הראשון ונותן את השני?']
 
@@ -376,7 +377,8 @@ questions:
         misconception: MC-c2-relative-phase-irrelevant
       - value: 1.2
         feedback: >-
-          $2-2\,\mathrm{Im}z$: הוצאתם את $i$ מהברא בלי לצמיד אותו ($\braket{i\phi|\psi}=+i\,z$ במקום $\braket{i\phi|\psi}=-i\,z$).
+          $2-2\,\mathrm{Im}z$: הצמדתם את המקדם $i$ בקט ולא בברא, כלומר $\braket{\psi|i\phi}=-i\,z^*$ ו-$\braket{i\phi|\psi}=+i\,z$.
+          המכפלה לינארית בקט ואנטי-לינארית בברא: $\braket{\psi|i\phi}=+i\,z^*$ ו-$\braket{i\phi|\psi}=-i\,z$.
         misconception: MC-c2-inner-product-symmetric
     hints: ['$\braket{\psi|\phi}=z^*$, ו-$z^*-z=-2i\,\mathrm{Im}z$.']
 

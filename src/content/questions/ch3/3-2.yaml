@@ -82,10 +82,10 @@ questions:
       $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
       אילו מהטענות נכונות? סמנו את כולן.
     choices:
-      - text: '$\sigma_x^2=\sigma_y^2=\sigma_z^2=\mathbb 1$'
+      - text: '$\sigma_x^2=\sigma_y^2=\sigma_z^2=\hat 1$'
         correct: true
         feedback: >-
-          נכון. למשל $\sigma_y^2=\begin{pmatrix}0\cdot0+(-i)i&0\\0&i(-i)\end{pmatrix}=\mathbb 1$. לכן הערכים העצמיים של כל
+          נכון. למשל $\sigma_y^2=\begin{pmatrix}0\cdot0+(-i)i&0\\0&i(-i)\end{pmatrix}=\hat 1$. לכן הערכים העצמיים של כל
           אחת הם $\pm1$, ושל $\hat S_i$ הם $\pm\tfrac\hbar2$.
       - text: '$\sigma_x\sigma_y=i\sigma_z$'
         correct: true
@@ -364,13 +364,13 @@ questions:
       - text: '$\pm\tfrac\hbar2$, לכל כיוון'
         correct: true
         feedback: >-
-          נכון. מכך שמטריצות פאולי שונות נוגדות-חילוף ומ-$\sigma_i^2=\mathbb 1$ יוצא $(\hat n\cdot\vec\sigma)^2=(n_x^2+n_y^2+n_z^2)\mathbb 1=\mathbb 1$,
+          נכון. מכך שמטריצות פאולי שונות נוגדות-חילוף ומ-$\sigma_i^2=\hat 1$ יוצא $(\hat n\cdot\vec\sigma)^2=(n_x^2+n_y^2+n_z^2)\hat 1=\hat 1$,
           ולכן הערכים העצמיים של $\hat n\cdot\vec\sigma$ הם $\pm1$; העקבה $0$, ולכן כל אחד מופיע פעם אחת.
       - text: '$\pm\tfrac\hbar2(n_x+n_y+n_z)$'
         feedback: >-
           זה היה נכון אילו $\hat S_x,\hat S_y,\hat S_z$ היו מספרים. הם מטריצות שאינן מתחלפות, ולכן הערכים העצמיים של
           הסכום אינם סכום של ערכים עצמיים. בכיוון $\hat n=\frac{(1,1,0)}{\sqrt2}$ זה היה נותן $\pm\frac{\hbar}{\sqrt2}$, אבל
-          $\left(\frac{\sigma_x+\sigma_y}{\sqrt2}\right)^2=\mathbb 1$.
+          $\left(\frac{\sigma_x+\sigma_y}{\sqrt2}\right)^2=\hat 1$.
         misconception: MC-c3-spin-classical-vector
       - text: 'כל ערך בתחום $\left[-\tfrac\hbar2,\tfrac\hbar2\right]$, לפי הזווית בין $\hat n$ לציר z'
         feedback: >-
@@ -378,9 +378,9 @@ questions:
           ההסתברויות.
         misconception: MC-c3-spin-classical-vector
       - text: '$\pm\hbar$'
-        feedback: '$(\hat n\cdot\vec\sigma)^2=\mathbb 1$ נותן ל-$\hat n\cdot\vec\sigma$ ערכים $\pm1$, ו-$\hat S_{\hat n}=\tfrac\hbar2\,\hat n\cdot\vec\sigma$.'
+        feedback: '$(\hat n\cdot\vec\sigma)^2=\hat 1$ נותן ל-$\hat n\cdot\vec\sigma$ ערכים $\pm1$, ו-$\hat S_{\hat n}=\tfrac\hbar2\,\hat n\cdot\vec\sigma$.'
         misconception: MC-c3-spin-missing-hbar-half
-    hints: ['חשבו את $(\hat n\cdot\vec\sigma)^2$ בעזרת $\sigma_i\sigma_j+\sigma_j\sigma_i=2\delta_{ij}\mathbb 1$.']
+    hints: ['חשבו את $(\hat n\cdot\vec\sigma)^2$ בעזרת $\sigma_i\sigma_j+\sigma_j\sigma_i=2\delta_{ij}\hat 1$.']
 
   - id: Q-3.2-mixture-sz
     type: numeric
@@ -475,7 +475,7 @@ questions:
     variables: [p, hbar]
     domain: [0.1, 0.9]
     correctFeedback: >-
-      נכון. $\hat S_z^2=\frac{\hbar^2}{4}\mathbb 1$, ולכן $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ בכל מצב, ו-$\langle\hat S_z\rangle=\frac\hbar2(2p-1)$.
+      נכון. $\hat S_z^2=\frac{\hbar^2}{4}\hat 1$, ולכן $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ בכל מצב, ו-$\langle\hat S_z\rangle=\frac\hbar2(2p-1)$.
       $\Delta S_z^2=\frac{\hbar^2}{4}\left(1-(2p-1)^2\right)=\hbar^2p(1-p)$. המקסימום $\frac\hbar2$ ב-$p=\tfrac12$, ו-$0$ במצבים העצמיים.
     wrongFeedback: >-
       $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ (למה?), ו-$\langle\hat S_z\rangle=\frac\hbar2p-\frac\hbar2(1-p)$.

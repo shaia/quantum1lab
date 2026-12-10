@@ -1,0 +1,565 @@
+# Workbook of lesson 2.4 — eigenvalues and the spectral theorem.
+# Objectives (src/course.ts):
+#   OBJ-2.4-1  eigenvalues and eigenvectors of a small Hermitian matrix, including a degenerate case
+#   OBJ-2.4-2  prove: Hermitian => real eigenvalues, orthogonal eigenvectors for distinct eigenvalues
+#   OBJ-2.4-3  spectral decomposition; functions of an operator
+# Every number, matrix and identity below was recomputed with sympy on 2026-12-10 in screens/tools/lesson-2.4.py
+# (eigenvalues, eigenvectors, projectors, square roots, exponentials, the polarization identities of c1, and c2's
+# projector, exponential and square root). Chapter 2 has no probabilities. Rechecked by the reviewer in
+# screens/tools/review-2.4.py.
+lesson: '2.4'
+practice:
+  - id: W-2.4-01
+    level: basic
+    objectives: [OBJ-2.4-1]
+    prompt: >-
+      נתונה $D=\begin{pmatrix}2&1-2i\\ 1+2i&-2\end{pmatrix}$ בבסיס אורתונורמלי $\ket1,\ket2$.
+
+      (א) מצאו את הערכים העצמיים של $D$ ווקטורים עצמיים מנורמלים.
+
+      (ב) בדקו שהווקטורים העצמיים אורתוגונליים.
+
+      (ג) חשבו את $D^2$, והסבירו את התוצאה בעזרת הערכים העצמיים.
+    answer: >-
+      (א) $\lambda=3$: $\frac{1}{\sqrt6}(1-2i,\,1)^T$; $\lambda=-3$: $\frac{1}{\sqrt6}(1,\,-1-2i)^T$. (ב) המכפלה הפנימית $0$. (ג) $D^2=9\cdot\hat 1$.
+    solution:
+      - kind: idea
+        text: >-
+          $D$ הרמיטית (האלכסון ממשי, $(1-2i)^*=1+2i$), ולכן לפי משפט 2.4.2 ערכיה העצמיים ממשיים והווקטורים העצמיים
+          אורתוגונליים. מוצאים את שורשי הפולינום האופייני ופותרים שורה אחת של $(D-\lambda\hat 1)c=0$.
+      - kind: computation
+        text: >-
+          $\det(D-\lambda\hat 1)=(2-\lambda)(-2-\lambda)-|1-2i|^2=\lambda^2-4-5=\lambda^2-9$, ולכן $\lambda=\pm3$.
+      - kind: computation
+        text: >-
+          $\lambda=3$: השורה הראשונה $(1-2i)c_2-c_1=0$ נותנת $c=(1-2i,1)^T$, עם $\lVert c\rVert^2=5+1=6$. $\lambda=-3$: השורה הראשונה
+          $5c_1+(1-2i)c_2=0$; עם $c_1=1$, $c_2=\frac{-5}{1-2i}=\frac{-5(1+2i)}{5}=-1-2i$, ו-$\lVert c\rVert^2=1+5=6$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 2.2.3: $\frac16\big((1-2i)^*\cdot1+1\cdot(-1-2i)\big)=\frac16(1+2i-1-2i)=0$.
+      - kind: computation
+        text: >-
+          (ג) $D^2$: האיבר $(1,1)$ הוא $4+(1-2i)(1+2i)=4+5=9$, האיבר $(1,2)$ הוא $2(1-2i)+(1-2i)(-2)=0$, והאיבר $(2,2)$ הוא
+          $5+4=9$. לפי טענה 2.4.6 (א), $D^2=3^2\hat P_3+(-3)^2\hat P_{-3}=9(\hat P_3+\hat P_{-3})=9\cdot\hat 1$.
+      - kind: check
+        text: >-
+          סכום הערכים העצמיים $3+(-3)=0$ הוא סכום האלכסון $2+(-2)$, ומכפלתם $\lambda_+\lambda_-=-9$ היא $\det D=-4-5$.
+      - kind: result
+        text: >-
+          $\lambda=\pm3$; $\ket{d_3}=\frac{1}{\sqrt6}(1-2i,1)^T$, $\ket{d_{-3}}=\frac{1}{\sqrt6}(1,-1-2i)^T$, אורתוגונליים; $D^2=9\cdot\hat 1$.
+
+  - id: W-2.4-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      לכל אחת מהמטריצות קבעו קודם, **בלי לחשב**, אם משפט 2.4.2 ומשפט 2.4.3 מבטיחים לה ערכים עצמיים ממשיים ובסיס
+      אורתונורמלי של וקטורים עצמיים. אחר כך חשבו את הערכים העצמיים ובדקו.
+
+      (א) $\begin{pmatrix}1&2-i\\ 2+i&-3\end{pmatrix}$
+
+      (ב) $\begin{pmatrix}1&2\\ -2&1\end{pmatrix}$
+
+      (ג) $\begin{pmatrix}0&i\\ i&0\end{pmatrix}$
+
+      (ד) $\begin{pmatrix}4&1\\ 1&4\end{pmatrix}$
+    answer: >-
+      (א) הרמיטית: מובטח; $\lambda=2$ ו-$\lambda=-4$. (ב) לא הרמיטית; $1\pm2i$. (ג) לא הרמיטית; $\pm i$, ובכל זאת יש בסיס אורתונורמלי
+      של וקטורים עצמיים. (ד) ממשית וסימטרית, ולכן הרמיטית: $3$ ו-$5$.
+    solution:
+      - kind: idea
+        text: >-
+          המשפטים חלים על מטריצות הרמיטיות, $A_{ij}=A_{ji}^*$. ממשיות האיברים אינה הקריטריון, ולכן בודקים את התנאי איבר
+          איבר. כשהמשפט אינו חל, הוא לא אומר כלום: המסקנה יכולה להתקיים או להיכשל.
+      - kind: step
+        text: >-
+          (א) האלכסון ממשי ו-$(2-i)^*=2+i$: הרמיטית. לפי הנוסחה של $\lambda_\pm$: $\lambda_\pm=-1\pm\sqrt{4+5}=-1\pm3$, כלומר $\lambda=2$ ו-$\lambda=-4$, ממשיים.
+      - kind: step
+        text: >-
+          (ב) ממשית, אבל $A_{12}=2\neq A_{21}^*=-2$: לא הרמיטית. $\det(A-\lambda\hat 1)=(1-\lambda)^2+4$, ו-$\lambda=1\pm2i$.
+      - kind: step
+        text: >-
+          (ג) $A_{12}=i$ אבל $A_{21}^*=i^*=-i$: לא הרמיטית ($A^\dagger=-A$). $\det(A-\lambda\hat 1)=\lambda^2-i\cdot i=\lambda^2+1$, ו-$\lambda=\pm i$. ועדיין
+          $A(1,1)^T=i(1,1)^T$ ו-$A(1,-1)^T=-i(1,-1)^T$, ו-$(1,1)^T\perp(1,-1)^T$: בסיס אורתונורמלי של וקטורים עצמיים קיים. ההרמיטיות
+          מספיקה לבסיס כזה, אבל אינה הכרחית.
+      - kind: step
+        text: >-
+          (ד) ממשית וסימטרית, כלומר הרמיטית. $\lambda_\pm=4\pm1$: $3$ ו-$5$, עם $(1,-1)^T$ ו-$(1,1)^T$, אורתוגונליים.
+      - kind: check
+        text: >-
+          בכל סעיף סכום הערכים העצמיים הוא סכום האלכסון: $2+(-4)=-2$, $(1+2i)+(1-2i)=2$, $i+(-i)=0$, $3+5=8$.
+      - kind: result
+        text: >-
+          (א) ו-(ד) הרמיטיות: ערכים עצמיים ממשיים ובסיס אורתונורמלי. (ב) ערכים מרוכבים $1\pm2i$. (ג) ערכים $\pm i$, עם בסיס
+          אורתונורמלי שהמשפט לא הבטיח.
+
+  - id: W-2.4-03
+    level: basic
+    objectives: [OBJ-2.4-1, OBJ-2.4-3]
+    prompt: >-
+      נתונה $F=\begin{pmatrix}0&0&2i\\ 0&4&0\\ -2i&0&3\end{pmatrix}$.
+
+      (א) מצאו את הערכים העצמיים של $F$ ואת דרגת הניוון של כל אחד.
+
+      (ב) מצאו בסיס אורתונורמלי של וקטורים עצמיים.
+
+      (ג) כתבו את $\hat P_{-1}$ ואת $\hat P_4$ כמטריצות.
+
+      (ד) הראו ש-$\frac{1}{\sqrt6}(1,1,-2i)^T$ הוא וקטור עצמי של $F$, אף שאינו בבסיס של (ב).
+    answer: >-
+      (א) $\lambda=4$ עם $d_4=2$, ו-$\lambda=-1$ עם $d_{-1}=1$. (ב) $\ket2$, $\frac{1}{\sqrt5}(1,0,-2i)^T$, $\frac{1}{\sqrt5}(2,0,i)^T$. (ג)
+      $\hat P_{-1}=\frac15\begin{pmatrix}4&0&-2i\\0&0&0\\2i&0&1\end{pmatrix}$, $\hat P_4=\hat 1-\hat P_{-1}$. (ד) הוא ב-$E_4$.
+    solution:
+      - kind: idea
+        text: >-
+          $\ket2$ אינו מעורבב עם השאר: $F\ket2=4\ket2$. על $\ket1,\ket3$ פועל בלוק $2\times2$ הרמיטי, ואת הערכים העצמיים שלו
+          נותנת הנוסחה של $\lambda_\pm$.
+      - kind: computation
+        text: >-
+          (א) הבלוק $\begin{pmatrix}0&2i\\ -2i&3\end{pmatrix}$: $\lambda_\pm=\frac32\pm\sqrt{\frac94+4}=\frac32\pm\frac52$, כלומר $4$ ו-$\lambda=-1$. יחד עם $\ket2$:
+          הספקטרום $4,4,-1$, ו-$d_4=2$, $d_{-1}=1$.
+      - kind: computation
+        text: >-
+          (ב) ל-$\lambda=4$ בבלוק: $2ic_3-4c_1=0$, כלומר $c_3=-2ic_1$, ו-$\frac{1}{\sqrt5}(1,0,-2i)^T$. ל-$\lambda=-1$: $c_1+2ic_3=0$; עם $c_3=i$,
+          $c_1=2$, ו-$\frac{1}{\sqrt5}(2,0,i)^T$. המכפלה הפנימית של שני אלה: $\frac15\big(1\cdot2+(-2i)^*\cdot i\big)=\frac15(2+2i\cdot i)=0$, ושניהם
+          אורתוגונליים ל-$\ket2$: שלושה קטים אורתונורמליים.
+      - kind: computation
+        text: >-
+          (ג) לפי הגדרה 2.2.4, עם $v=\frac{1}{\sqrt5}(2,0,i)^T$, האיבר $(j,l)$ של $\hat P_{-1}$ הוא $v_jv_l^*$:
+          $$\hat P_{-1}=\frac15\begin{pmatrix}4&0&-2i\\ 0&0&0\\ 2i&0&1\end{pmatrix},\qquad \hat P_4=\hat 1-\hat P_{-1}=\frac15\begin{pmatrix}1&0&2i\\ 0&5&0\\ -2i&0&4\end{pmatrix}.$$
+      - kind: computation
+        text: >-
+          (ד) $F(1,1,-2i)^T=\big(2i(-2i),\,4,\,-2i+3(-2i)\big)^T=(4,4,-8i)^T=4(1,1,-2i)^T$. זה צירוף של $\ket2$ ושל $(1,0,-2i)^T$, כלומר
+          קט ב-$E_4$, ובערך עצמי מנוון יש אינסוף וקטורים עצמיים (טענה 2.4.4 (ב)).
+      - kind: check
+        text: >-
+          $4\hat P_4-\hat P_{-1}=\frac15\begin{pmatrix}4-4&0&8i+2i\\ 0&20&0\\ -8i-2i&0&16-1\end{pmatrix}=F$. גם בנוסחה להיטלים:
+          $\hat P_{-1}=\frac{4\cdot\hat 1-F}{5}$. וסכום הערכים העצמיים $4+4+(-1)=7=0+4+3$.
+      - kind: result
+        text: >-
+          ספקטרום $4,4,-1$; בסיס $\ket2,\frac{1}{\sqrt5}(1,0,-2i)^T,\frac{1}{\sqrt5}(2,0,i)^T$; $\hat P_{-1}=\frac{4\cdot\hat 1-F}{5}$, $\hat P_4=\hat 1-\hat P_{-1}$;
+          $(1,1,-2i)^T\in E_4$.
+
+  - id: W-2.4-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      $\hat A$ ו-$\hat B$ אופרטורים הרמיטיים על $\mathbb{C}^n$. נכון או לא נכון? נמקו בהוכחה קצרה או בדוגמה נגדית.
+
+      (א) כל הערכים העצמיים של $\hat A\hat B$ ממשיים.
+
+      (ב) כל הערכים העצמיים של $\hat A+\hat B$ ממשיים.
+
+      (ג) אם $\hat A^2=0$ אז $\hat A=0$.
+
+      (ד) כל ערך עצמי של $i\hat A$ הוא מספר מדומה טהור או אפס.
+    answer: '(א) לא נכון: $\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, עם ערכים עצמיים $\pm i$. (ב) נכון. (ג) נכון, ונכשל בלי הרמיטיות. (ד) נכון.'
+    solution:
+      - kind: idea
+        text: >-
+          משפט 2.4.2 חל על אופרטור הרמיטי. בכל סעיף בודקים אם האופרטור החדש הרמיטי, ואם לא, מחפשים דוגמה נגדית קטנה.
+      - kind: step
+        text: >-
+          (א) $(\hat A\hat B)^\dagger=\hat B\hat A$ (טענה 2.3.4 (ב)), שאינו בהכרח $\hat A\hat B$. דוגמה:
+          $\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, מכפלה של שתי מטריצות הרמיטיות,
+          עם $\det(M-\lambda\hat 1)=\lambda^2+1$ וערכים עצמיים $\pm i$. לא נכון.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 2.3.4 (א) הצמוד של סכום הוא סכום הצמודים, ולכן $(\hat A+\hat B)^\dagger=\hat A+\hat B$: הרמיטי, ולפי משפט 2.4.2 (א)
+          ערכיו העצמיים ממשיים. נכון.
+      - kind: step
+        text: >-
+          (ג) לפי טענה 2.4.6 (א), $0=\hat A^2=\sum_aa^2\hat P_a$. מכפילים ב-$\hat P_b$: $b^2\hat P_b=0$, ו-$\hat P_b\neq0$ לערך עצמי $b$, ולכן $b=0$.
+          אז $\hat A=\sum_aa\hat P_a=0$. נכון. בלי הרמיטיות: $\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=0$ והמטריצה אינה אפס.
+      - kind: step
+        text: >-
+          (ד) לפי משפט 2.4.3 יש בסיס $\ket{v_k}$ עם $\hat A\ket{v_k}=\lambda_k\ket{v_k}$, $\lambda_k$ ממשי. אז $i\hat A\ket{v_k}=i\lambda_k\ket{v_k}$, וה-$\ket{v_k}$ הם
+          בסיס עצמי של $i\hat A$, ולכן (כמו בהוכחה של משפט 2.4.3 (ב)) אלה כל הערכים העצמיים: $i\lambda_k$. נכון.
+      - kind: check
+        text: >-
+          ב-(א), $\hat A\hat B$ הרמיטי בדיוק כש-$\hat A\hat B=\hat B\hat A$, כלומר כשהם מתחלפים (שיעור 2.5); שתי המטריצות של הדוגמה אינן מתחלפות.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון; (ג) נכון (נכשל בלי הרמיטיות); (ד) נכון.'
+
+  - id: W-2.4-05
+    level: mid
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      (א) הוכיחו: וקטורים עצמיים של אופרטור **אוניטרי** בערכים עצמיים שונים אורתוגונליים.
+
+      (ב) בדקו על מטריצת הסיבוב $R=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$.
+
+      (ג) הראו בדוגמה שבלי אוניטריות (ובלי הרמיטיות) המסקנה נכשלת.
+    answer: >-
+      (א) $\braket{u|w}=\lambda^*\mu\braket{u|w}$ ו-$\lambda^*\mu=\frac{\mu}{\lambda}\neq1$. (ב) $\frac{1}{\sqrt2}(1,-i)^T$ ו-$\frac{1}{\sqrt2}(1,i)^T$, אורתוגונליים.
+      (ג) $\begin{pmatrix}1&1\\0&2\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו במשפט 2.4.2 (ב), מחשבים מספר אחד בשתי דרכים. כאן המספר הוא $\braket{u|w}$, והכלי הוא שאוניטרי שומר מכפלות פנימיות
+          (טענה 2.3.8 (ב)), ושערכיו העצמיים בערך מוחלט $1$ (טענה 2.4.6 (ג)).
+      - kind: step
+        text: >-
+          (א) יהיו $\hat U\ket u=\lambda\ket u$, $\hat U\ket w=\mu\ket w$, $\lambda\neq\mu$. לפי טענה 2.3.8 (ב) ולפי טענה 2.1.3 (ב), (ג):
+          $\braket{u|w}=\braket{\hat Uu|\hat Uw}=\lambda^*\mu\braket{u|w}$.
+      - kind: step
+        text: >-
+          לפי טענה 2.4.6 (ג), $|\lambda|=1$, ולכן $\lambda^*=\frac1\lambda$ ו-$\lambda^*\mu=\frac\mu\lambda\neq1$ כי $\mu\neq\lambda$. מ-$\left(1-\frac\mu\lambda\right)\braket{u|w}=0$
+          נובע $\braket{u|w}=0$.
+      - kind: computation
+        text: >-
+          (ב) $R(1,-i)^T=(i,1)^T=i(1,-i)^T$ ו-$R(1,i)^T=(-i,1)^T=-i(1,i)^T$: ערכים עצמיים $\pm i$, שונים ובערך מוחלט $1$. המכפלה
+          הפנימית: $1\cdot1+(-i)^*\cdot i=1+i\cdot i=0$.
+      - kind: computation
+        text: >-
+          (ג) $N=\begin{pmatrix}1&1\\0&2\end{pmatrix}$: $N\ket1=\ket1$ ו-$N(\ket1+\ket2)=2(\ket1+\ket2)$, ערכים שונים, ו-$\braket{1|(\ket1+\ket2)}=1\neq0$.
+          $N^\dagger N=\begin{pmatrix}1&1\\1&5\end{pmatrix}\neq\hat 1$: לא אוניטרית.
+      - kind: check
+        text: >-
+          $R^\dagger R=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\hat 1$: $R$ אכן אוניטרית, אף שאינה הרמיטית.
+      - kind: result
+        text: >-
+          לאוניטרי, וקטורים עצמיים בערכים שונים אורתוגונליים; ל-$R$, $\frac{1}{\sqrt2}(1,\mp i)^T$; $N$ מראה שההנחה נחוצה.
+
+  - id: W-2.4-06
+    level: mid
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      לכל $\varphi$ ממשי נתונה $Y=\begin{pmatrix}0&e^{-i\varphi}\\ e^{i\varphi}&0\end{pmatrix}$.
+
+      (א) הראו ש-$Y$ הרמיטית ו-$Y^2=\hat 1$, ומצאו את ההיטלים $\hat P_\pm$.
+
+      (ב) חשבו את $e^{i\theta Y}$ כמטריצה, ובדקו ישירות שהיא אוניטרית.
+
+      (ג) עבור אילו $\theta$ מתקיים $e^{i\theta Y}=iY$? ועבור אילו $e^{i\theta Y}=-\hat 1$?
+    answer: >-
+      (א) $\hat P_\pm=\frac12(\hat 1\pm Y)$. (ב) $\begin{pmatrix}\cos\theta&i\sin\theta\,e^{-i\varphi}\\ i\sin\theta\,e^{i\varphi}&\cos\theta\end{pmatrix}$. (ג) $\theta=\frac\pi2+2\pi k$;
+      $\theta=\pi+2\pi k$.
+    solution:
+      - kind: idea
+        text: >-
+          $Y^2=\hat 1$, ולכן טענה 2.4.6 (ב) נותנת את האקספוננט בלי לחשב וקטורים עצמיים, וההיטלים הם $\frac12(\hat 1\pm Y)$ כמו בהוכחה שם.
+      - kind: computation
+        text: >-
+          (א) $Y_{12}=e^{-i\varphi}=(e^{i\varphi})^*=Y_{21}^*$ והאלכסון $0$: הרמיטית. $Y^2$: האיבר $(1,1)$ הוא $e^{-i\varphi}e^{i\varphi}=1$, וכך גם $(2,2)$,
+          והאיברים שמחוץ לאלכסון $0$. לכן הערכים העצמיים $\pm1$ ו-$\hat P_\pm=\frac12(\hat 1\pm Y)=\frac12\begin{pmatrix}1&\pm e^{-i\varphi}\\ \pm e^{i\varphi}&1\end{pmatrix}$,
+          עם $\ket{\pm}_Y=\frac{1}{\sqrt2}(1,\pm e^{i\varphi})^T$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 2.4.6 (ב): $e^{i\theta Y}=\cos\theta\,\hat 1+i\sin\theta\,Y=\begin{pmatrix}\cos\theta&i\sin\theta\,e^{-i\varphi}\\ i\sin\theta\,e^{i\varphi}&\cos\theta\end{pmatrix}$.
+          העמודות: $\cos^2\theta+\sin^2\theta=1$ לכל אחת, והמכפלה הפנימית שלהן
+          $\cos\theta\cdot i\sin\theta\,e^{-i\varphi}+(i\sin\theta\,e^{i\varphi})^*\cos\theta=i\cos\theta\sin\theta\,e^{-i\varphi}-i\sin\theta\cos\theta\,e^{-i\varphi}=0$.
+      - kind: step
+        text: >-
+          (ג) $\cos\theta\,\hat 1+i\sin\theta\,Y=iY$ דורש $\cos\theta=0$ ו-$\sin\theta=1$: $\theta=\frac\pi2+2\pi k$. ו-$=-\hat 1$ דורש $\cos\theta=-1$ ו-$\sin\theta=0$:
+          $\theta=\pi+2\pi k$. ($\hat 1$ ו-$Y$ בלתי תלויים, ולכן משווים מקדמים.)
+      - kind: check
+        text: >-
+          לפי הגדרה 2.4.5: $e^{i\pi Y}=e^{i\pi}\hat P_++e^{-i\pi}\hat P_-=-(\hat P_++\hat P_-)=-\hat 1$, ו-$e^{i\pi Y/2}=i\hat P_+-i\hat P_-=iY$. ב-$\varphi=0$, $Y=\begin{pmatrix}0&1\\1&0\end{pmatrix}$,
+          ו-(ב) היא המטריצה שבפסקה "בחזרה לפתיחה" בשיעור.
+      - kind: result
+        text: >-
+          $\hat P_\pm=\frac12(\hat 1\pm Y)$; $e^{i\theta Y}=\cos\theta\,\hat 1+i\sin\theta\,Y$, אוניטרית; $e^{i\theta Y}=iY$ ב-$\theta=\frac\pi2+2\pi k$, ו-$e^{i\theta Y}=-\hat 1$ ב-$\theta=\pi+2\pi k$.
+
+  - id: W-2.4-07
+    level: mid
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      נתונה $M=\begin{pmatrix}29&14i\\ -14i&8\end{pmatrix}$.
+
+      (א) מצאו את הערכים העצמיים של $M$, והסבירו למה אפשר להגדיר $\sqrt M$ לפי הגדרה 2.4.5.
+
+      (ב) מצאו את ההיטלים בעזרת $M$ ו-$\hat 1$ בלבד, בלי וקטורים עצמיים.
+
+      (ג) חשבו את $\sqrt M$, ובדקו ש-$(\sqrt M)^2=M$.
+
+      (ד) כמה מטריצות הרמיטיות $S$ מקיימות $S^2=M$? לכמה מהן כל הערכים העצמיים אי-שליליים?
+
+      (ה) חשבו את האיבר $(1,1)$ של הריבוע של המטריצה שמתקבלת מהוצאת שורש (ראשי) מכל איבר של $M$. מה אתם מסיקים?
+    answer: >-
+      (א) $36$ ו-$1$. (ב) $\hat P_{36}=\frac{M-\hat 1}{35}$, $\hat P_1=\frac{36\cdot\hat 1-M}{35}$. (ג) $\sqrt M=\begin{pmatrix}5&2i\\ -2i&2\end{pmatrix}$. (ד) ארבע; אחת.
+      (ה) $43\neq29$.
+    solution:
+      - kind: idea
+        text: >-
+          $M$ הרמיטית. לפולינום האופייני של $2\times2$ מספיקים סכום האלכסון והדטרמיננטה. ההיטלים מהנוסחה $\hat P_a=\frac{\hat A-b\hat 1}{a-b}$,
+          והשורש לפי הגדרה 2.4.5.
+      - kind: computation
+        text: >-
+          (א) סכום האלכסון $37$, $\det M=29\cdot8-(14i)(-14i)=232-196=36$. $\lambda^2-37\lambda+36=(\lambda-36)(\lambda-1)$. שני הערכים העצמיים
+          חיוביים, ולכן $\sqrt{a}$ מוגדר על הספקטרום.
+      - kind: computation
+        text: >-
+          (ב) $\hat P_{36}=\frac{M-\hat 1}{35}=\frac15\begin{pmatrix}4&2i\\ -2i&1\end{pmatrix}$, $\hat P_1=\frac{36\cdot\hat 1-M}{35}=\frac15\begin{pmatrix}1&-2i\\ 2i&4\end{pmatrix}$.
+          בדיקה: $\hat P_{36}^2=\frac{1}{25}\begin{pmatrix}16+(2i)(-2i)&8i+2i\\ -8i-2i&(-2i)(2i)+1\end{pmatrix}=\frac{1}{25}\begin{pmatrix}20&10i\\ -10i&5\end{pmatrix}=\hat P_{36}$.
+      - kind: computation
+        text: >-
+          (ג) $\sqrt M=6\hat P_{36}+1\cdot\hat P_1=\frac15\begin{pmatrix}24+1&12i-2i\\ -12i+2i&6+4\end{pmatrix}=\begin{pmatrix}5&2i\\ -2i&2\end{pmatrix}$. בריבוע:
+          $\begin{pmatrix}25+(2i)(-2i)&10i+4i\\ -10i-4i&(-2i)(2i)+4\end{pmatrix}=\begin{pmatrix}29&14i\\ -14i&8\end{pmatrix}$.
+      - kind: step
+        text: >-
+          (ד) אם $S$ הרמיטית ו-$S^2=M$, אז לכל וקטור עצמי $\ket{s}$ של $S$ בערך $s$: $M\ket s=s^2\ket s$. לכן הבסיס העצמי של $S$ הוא בסיס עצמי של
+          $M$, ו-$S=\pm6\hat P_{36}\pm\hat P_1$ (כל צירוף סימנים): ארבע מטריצות. רק $6\hat P_{36}+\hat P_1$ עם ערכים עצמיים אי-שליליים. (הערך
+          $36$ אינו מנוון, ולכן $\hat P_{36}$ וגם $\hat P_1$ נקבעים על ידי $M$ לבד.)
+      - kind: computation
+        text: >-
+          (ה) השורש הראשי מכל איבר: $\sqrt{29}$, $\sqrt{14i}=\sqrt{14}e^{i\pi/4}$, $\sqrt{-14i}=\sqrt{14}e^{-i\pi/4}$, $\sqrt8$. האיבר $(1,1)$ של הריבוע:
+          $29+\sqrt{14}e^{i\pi/4}\sqrt{14}e^{-i\pi/4}=29+14=43\neq29$. שורש איבר-איבר אינו שורש של המטריצה.
+      - kind: check
+        text: >-
+          הערכים העצמיים של $\sqrt M$: סכום האלכסון $7=6+1$ והדטרמיננטה $10-4=6=6\cdot1$. ו-$(\det\sqrt M)^2=36=\det M$.
+      - kind: result
+        text: >-
+          $\lambda=36,1$; $\hat P_{36}=\frac15\begin{pmatrix}4&2i\\-2i&1\end{pmatrix}$; $\sqrt M=\begin{pmatrix}5&2i\\-2i&2\end{pmatrix}$; ארבעה שורשים הרמיטיים, אחד
+          אי-שלילי; החישוב איבר-איבר נותן $43$ במקום $29$.
+
+  - id: W-2.4-08
+    level: exam
+    objectives: [OBJ-2.4-2, OBJ-2.4-3]
+    prompt: >-
+      יהי $\hat A$ אופרטור הרמיטי על $\mathbb{C}^n$, עם הערך העצמי הקטן ביותר $a_{\min}$ והגדול ביותר $a_{\max}$.
+
+      (א) הוכיחו שלכל קט $\ket\psi$: $a_{\min}\braket{\psi|\psi}\le\braket{\psi|\hat A|\psi}\le a_{\max}\braket{\psi|\psi}$.
+
+      (ב) הוכיחו שבאגף ימין יש שוויון, עם $\ket\psi\neq0$, אם ורק אם $\ket\psi\in E_{a_{\max}}$.
+
+      (ג) הסיקו שכל איבר אלכסון $A_{jj}$ של המטריצה של $\hat A$ בבסיס אורתונורמלי נמצא בין $a_{\min}$ ל-$a_{\max}$, ובדקו על
+      $D=\begin{pmatrix}2&1-2i\\ 1+2i&-2\end{pmatrix}$ (ערכיה העצמיים $\pm3$).
+    answer: >-
+      (א) $\braket{\psi|\hat A|\psi}=\sum_k\lambda_k|c_k|^2$. (ב) שוויון כש-$c_k=0$ לכל $\lambda_k<a_{\max}$. (ג) $A_{jj}=\braket{j|\hat A|j}$; ב-$D$, $-3\le2,-2\le3$.
+    solution:
+      - kind: idea
+        text: >-
+          בבסיס העצמי (משפט 2.4.3) $\braket{\psi|\hat A|\psi}$ הוא סכום של הערכים העצמיים במשקלות $|c_k|^2\ge0$, ו-$\braket{\psi|\psi}$ הוא סכום
+          המשקלות. ממוצע משוקלל נמצא בין הקטן לגדול.
+      - kind: theorem
+        text: >-
+          לפי משפט 2.4.3 (א) יש בסיס אורתונורמלי $\ket{v_k}$ עם $\hat A\ket{v_k}=\lambda_k\ket{v_k}$. נכתוב $\ket\psi=\sum_kc_k\ket{v_k}$ (משפט 2.2.2).
+      - kind: computation
+        text: >-
+          (א) $\hat A\ket\psi=\sum_k\lambda_kc_k\ket{v_k}$, ולפי טענה 2.2.3 $\braket{\psi|\hat A\psi}=\sum_k\lambda_k|c_k|^2$ ו-$\braket{\psi|\psi}=\sum_k|c_k|^2$.
+          מכיוון ש-$a_{\min}\le\lambda_k\le a_{\max}$ ו-$|c_k|^2\ge0$, מכפילים ומסכמים:
+          $a_{\min}\sum_k|c_k|^2\le\sum_k\lambda_k|c_k|^2\le a_{\max}\sum_k|c_k|^2$.
+      - kind: step
+        text: >-
+          (ב) $a_{\max}\braket{\psi|\psi}-\braket{\psi|\hat A|\psi}=\sum_k(a_{\max}-\lambda_k)|c_k|^2$, סכום של איברים אי-שליליים. הוא אפס אם ורק אם
+          $c_k=0$ לכל $k$ עם $\lambda_k<a_{\max}$, כלומר אם ורק אם $\ket\psi$ צירוף של ה-$\ket{v_k}$ עם $\lambda_k=a_{\max}$; לפי משפט 2.4.3 (ב)
+          אלה בדיוק הקטים של $E_{a_{\max}}$.
+      - kind: step
+        text: >-
+          (ג) $A_{jj}=\braket{j|\hat A|j}$ ו-$\braket{j|j}=1$, ולפי (א) $a_{\min}\le A_{jj}\le a_{\max}$. ב-$D$: $a_{\min}=-3\le D_{11}=2\le3$ ו-$a_{\min}=-3\le D_{22}=-2\le3$.
+      - kind: check
+        text: >-
+          (ב) נותן דרך למצוא את $a_{\max}$ בלי פולינום: זה המקסימום של $\braket{\psi|\hat A|\psi}$ על קטים מנורמלים. ב-$D$ עם
+          $\ket\psi=\frac{1}{\sqrt6}(1-2i,1)^T$ (הווקטור העצמי של $3$ מ-W-2.4-01): $D\ket\psi=3\ket\psi$, ולכן $\braket{\psi|D|\psi}=3$.
+      - kind: result
+        text: >-
+          $a_{\min}\lVert\psi\rVert^2\le\braket{\psi|\hat A|\psi}\le a_{\max}\lVert\psi\rVert^2$, שוויון עליון בדיוק ב-$E_{a_{\max}}$, ולכן כל איבר אלכסון בין
+          הערך העצמי הקטן לגדול.
+
+  - id: W-2.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      לכל אחת מהמטריצות הבאות הראו שהמסקנה של משפט 2.4.3 נכשלת, ציינו איזו הנחה של המשפט אינה מתקיימת, ואיזה צעד
+      בהוכחה שבשיעור נשבר.
+
+      (א) $\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$ על $\mathbb{C}^2$.
+
+      (ב) $\begin{pmatrix}1&1\\ 0&2\end{pmatrix}$ על $\mathbb{C}^2$.
+
+      (ג) $\begin{pmatrix}\cos\alpha&-\sin\alpha\\ \sin\alpha&\cos\alpha\end{pmatrix}$ על $\mathbb{R}^2$, עם $0<\alpha<\pi$.
+    answer: >-
+      (א) אין בסיס של וקטורים עצמיים; לא הרמיטית; למה 2.4.2ב נשברת. (ב) יש בסיס עצמי אבל לא אורתונורמלי; לא הרמיטית; למה
+      2.4.2ב. (ג) אין אף וקטור עצמי ממשי; המרחב ממשי; למה 2.4.2א.
+    solution:
+      - kind: idea
+        text: >-
+          להוכחה של משפט 2.4.3 שני עמודים: קיום וקטור עצמי (למה 2.4.2א, שצריכה את $\mathbb{C}$) ושמירה של המשלים (למה 2.4.2ב,
+          שצריכה הרמיטיות). כל דוגמה שוברת אחד מהם.
+      - kind: step
+        text: >-
+          (א) $\det(A-\lambda\hat 1)=\lambda^2$: ערך עצמי יחיד $0$, ו-$A c=0$ נותן $c_2=0$: $E_0$ הן הכפולות של $\ket1$, ממד $1<2$. אין בסיס של
+          וקטורים עצמיים. $A_{12}=1\neq A_{21}^*=0$: לא הרמיטית. בהוכחה: המשלים של $\ket1$ הוא הכפולות של $\ket2$, ו-$A\ket2=\ket1$ יוצא ממנו.
+      - kind: step
+        text: >-
+          (ב) הערכים העצמיים $1$ ו-$2$, עם הכיוונים $\ket1$ ו-$\ket1+\ket2$ בלבד (כל ערך עצמי אינו מנוון). בסיס עצמי קיים, אבל כל וקטור עצמי
+          הוא כפולה של אחד מהשניים, ו-$\braket{1|(\ket1+\ket2)}=1\neq0$: אין בסיס אורתונורמלי. בהוכחה: $A\ket2=\ket1+2\ket2$ אינו במשלים של $\ket1$.
+      - kind: step
+        text: >-
+          (ג) $\det(R-\lambda\hat 1)=\lambda^2-2\cos\alpha\,\lambda+1$, עם שורשים $\cos\alpha\pm i\sin\alpha=e^{\pm i\alpha}$, לא ממשיים כש-$0<\alpha<\pi$. במרחב
+          ממשי אין וקטור עצמי: למה 2.4.2א נכשלת, כי למשפט היסודי של האלגברה צריך שורשים מרוכבים. ההנחה שנשברת: המרחב הוא
+          $\mathbb{R}^2$ ולא $\mathbb{C}^2$ (והמטריצה גם אינה סימטרית).
+      - kind: check
+        text: >-
+          ב-(ג) מעל $\mathbb{C}$ יש ל-$R$ וקטורים עצמיים $\frac{1}{\sqrt2}(1,\mp i)^T$ בערכים $e^{\pm i\alpha}$, אורתונורמליים: מעבר למרוכבים מציל
+          את הקיום, אף ש-$R$ אינה הרמיטית (היא אוניטרית).
+      - kind: result
+        text: >-
+          (א) לא הרמיטית, אין בסיס עצמי, נשברת השמירה של המשלים; (ב) לא הרמיטית, בסיס עצמי לא אורתונורמלי, אותו צעד; (ג)
+          מרחב ממשי, אין וקטור עצמי, נשבר הקיום.
+
+  - id: W-2.4-10
+    level: exam
+    objectives: [OBJ-2.4-3]
+    prompt: >-
+      יהי $\hat A$ אופרטור הרמיטי על $\mathbb{C}^2$ עם שני ערכים עצמיים שונים $a\neq b$, ו-$f$ פונקציה כלשהי.
+
+      (א) גזרו: $f(\hat A)=\alpha\,\hat 1+\beta\hat A$ עם $\beta=\frac{f(a)-f(b)}{a-b}$ ו-$\alpha=\frac{af(b)-bf(a)}{a-b}$.
+
+      (ב) השתמשו ב-(א) כדי לחשב את $e^{i\theta D}$ ל-$D=\begin{pmatrix}2&1-2i\\ 1+2i&-2\end{pmatrix}$ (ערכים עצמיים $\pm3$).
+
+      (ג) השתמשו ב-(א) כדי לחשב שוב את $\sqrt M$ של W-2.4-07, $M=\begin{pmatrix}29&14i\\ -14i&8\end{pmatrix}$.
+    answer: >-
+      (ב) $e^{i\theta D}=\cos3\theta\,\hat 1+\frac{i\sin3\theta}{3}D$. (ג) $\sqrt M=\frac67\hat 1+\frac17M=\begin{pmatrix}5&2i\\ -2i&2\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי הגדרה 2.4.5, $f(\hat A)=f(a)\hat P_a+f(b)\hat P_b$, ולפי טענה 2.4.6 (א) $\alpha\hat 1+\beta\hat A=(\alpha+\beta a)\hat P_a+(\alpha+\beta b)\hat P_b$.
+          שני האגפים שווים כשהמקדמים של כל היטל שווים: שתי משוואות לינאריות ב-$\alpha,\beta$.
+      - kind: step
+        text: >-
+          (א) $\hat P_a$ ו-$\hat P_b$ שונים מאפס ו-$\hat P_a\hat P_b=0$, ולכן $x\hat P_a+y\hat P_b=0$ גורר (כפל ב-$\hat P_a$) $x\hat P_a=0$, כלומר $x=0$, וכך גם $y=0$:
+          המקדמים נקבעים ביחידות. צריך $\alpha+\beta a=f(a)$ ו-$\alpha+\beta b=f(b)$. מחסרים: $\beta(a-b)=f(a)-f(b)$. מציבים:
+          $\alpha=f(a)-\beta a=\frac{(a-b)f(a)-a f(a)+af(b)}{a-b}=\frac{af(b)-bf(a)}{a-b}$.
+      - kind: computation
+        text: >-
+          (ב) $a=3$, $b=-3$, $f(x)=e^{i\theta x}$: $\beta=\frac{e^{3i\theta}-e^{-3i\theta}}{6}=\frac{i\sin3\theta}{3}$ ו-$\alpha=\frac{3e^{-3i\theta}+3e^{3i\theta}}{6}=\cos3\theta$.
+      - kind: computation
+        text: >-
+          (ג) $a=36$, $b=1$, $f=\sqrt{\cdot}$: $\beta=\frac{6-1}{35}=\frac17$, $\alpha=\frac{36\cdot1-1\cdot6}{35}=\frac67$. אז
+          $\frac67\hat 1+\frac17M=\frac17\begin{pmatrix}35&14i\\ -14i&14\end{pmatrix}=\begin{pmatrix}5&2i\\ -2i&2\end{pmatrix}$, כמו ב-W-2.4-07.
+      - kind: check
+        text: >-
+          ב-(ב), $\theta=0$ נותן $\hat 1$, ו-$D^2=9\cdot\hat 1$ (W-2.4-01) מאפשר בדיקה בטור:
+          $e^{i\theta D}=\sum_m\frac{(i\theta)^mD^m}{m!}$, החזקות הזוגיות נותנות $\cos3\theta\,\hat 1$ והאי-זוגיות $\frac{i\sin3\theta}{3}D$.
+      - kind: result
+        text: >-
+          $f(\hat A)=\frac{af(b)-bf(a)}{a-b}\hat 1+\frac{f(a)-f(b)}{a-b}\hat A$; $e^{i\theta D}=\cos3\theta\,\hat 1+\frac{i\sin3\theta}{3}D$; $\sqrt M=\frac67\hat 1+\frac17M$.
+
+challenge:
+  - id: W-2.4-c1
+    stars: 1
+    objectives: [OBJ-2.4-2]
+    prompt: >-
+      מספרים מרוכבים מול ממשיים, בדרך אחרת.
+
+      (א) יהי $\hat T$ אופרטור לינארי על $\mathbb{C}^n$ עם $\braket{\psi|\hat T|\psi}=0$ לכל $\ket\psi$. הוכיחו ש-$\hat T=0$. הדרכה: חשבו את
+      $\braket{\psi|\hat T|\psi}$ ל-$\ket\psi=\ket u+\ket w$ ול-$\ket\psi=\ket u+i\ket w$.
+
+      (ב) הראו שעל $\mathbb{R}^2$ המסקנה נכשלת: לכל וקטור ממשי $u$, $u^TRu=0$ עבור $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. לאילו מטריצות ממשיות
+      $S$ מתקיים $u^TSu=0$ לכל $u$ ממשי?
+
+      (ג) הסיקו: אם $\braket{\psi|\hat A|\psi}$ ממשי לכל $\ket\psi\in\mathbb{C}^n$, אז $\hat A$ הרמיטי.
+
+      (ד) הסיקו מ-(ג) ומדוגמה 5 בשיעור: אופרטור על $\mathbb{C}^n$ עם $\braket{\psi|\hat A|\psi}\ge0$ לכל $\ket\psi$ הוא הרמיטי, וכל ערכיו העצמיים
+      אי-שליליים. הראו שעל $\mathbb{R}^2$ זה נכשל: ל-$M=\begin{pmatrix}1&1\\-1&1\end{pmatrix}$, $u^TMu\ge0$ לכל $u$ ממשי, אבל ערכיה העצמיים אינם
+      ממשיים. מה $\braket{\psi|M|\psi}$ ל-$\ket\psi=\ket1+i\ket2$?
+    answer: >-
+      (א) $\braket{u|\hat Tw}=0$ לכל $u,w$. (ב) בדיוק המטריצות האנטי-סימטריות, $S^T=-S$. (ג) $\hat T=\hat A-\hat A^\dagger$. (ד) $u^TMu=u_1^2+u_2^2$,
+      הערכים העצמיים $1\pm i$, ו-$\braket{\psi|M|\psi}=2+2i$.
+    solution:
+      - kind: idea
+        text: >-
+          מהמספרים $\braket{\psi|\hat T|\psi}$ אפשר לשחזר כל איבר מטריצה $\braket{u|\hat T|w}$ ("פולריזציה"), אבל רק אם מותר לכפול ב-$i$. מעל
+          $\mathbb{R}$ משחזרים רק את החלק הסימטרי.
+      - kind: computation
+        text: >-
+          (א) לפי הלינאריות בקט והאנטי-לינאריות בברא (טענה 2.1.3):
+          $\braket{u+w|\hat T(u+w)}=\braket{u|\hat Tu}+\braket{u|\hat Tw}+\braket{w|\hat Tu}+\braket{w|\hat Tw}$, ולכן $\braket{u|\hat Tw}+\braket{w|\hat Tu}=0$.
+          עם $\ket u+i\ket w$, הברא הוא $\bra u-i\bra w$: $\braket{u+iw|\hat T(u+iw)}=\braket{u|\hat Tu}+i\braket{u|\hat Tw}-i\braket{w|\hat Tu}+\braket{w|\hat Tw}$, ולכן
+          $\braket{u|\hat Tw}-\braket{w|\hat Tu}=0$. מחברים: $\braket{u|\hat Tw}=0$ לכל $u,w$; עם $\ket u=\ket j$, $\ket w=\ket l$, $T_{jl}=0$.
+      - kind: computation
+        text: >-
+          (ב) $u^TRu=u_1(-u_2)+u_2u_1=0$. בממשיים יש רק את הצירוף $u+w$, ולכן רק $u^TSw+w^TSu=0$, כלומר $S_{jl}+S_{lj}=0$: $u^TSu=0$ לכל $u$
+          בדיוק כש-$S$ אנטי-סימטרית. $R$ היא כזו ואינה אפס.
+      - kind: step
+        text: >-
+          (ג) נגדיר $\hat T=\hat A-\hat A^\dagger$. לפי הגדרה 2.3.3 וטענה 2.1.3 (א),
+          $\braket{\psi|\hat A^\dagger\psi}=\braket{\hat A\psi|\psi}=\braket{\psi|\hat A\psi}^*$, ולכן $\braket{\psi|\hat T\psi}=\braket{\psi|\hat A\psi}-\braket{\psi|\hat A\psi}^*=2i\,\mathrm{Im}\braket{\psi|\hat A\psi}=0$.
+          לפי (א) $\hat T=0$, כלומר $\hat A^\dagger=\hat A$.
+      - kind: step
+        text: >-
+          (ד) $\braket{\psi|\hat A|\psi}\ge0$ בפרט ממשי, ולכן לפי (ג) $\hat A$ הרמיטי, ולפי דוגמה 5 (א) ערכיו העצמיים אי-שליליים. ל-$M$:
+          $u^TMu=u_1^2+u_1u_2-u_2u_1+u_2^2=u_1^2+u_2^2\ge0$, אבל $\det(M-\lambda\hat 1)=(1-\lambda)^2+1$ ו-$\lambda=1\pm i$. ומעל $\mathbb{C}$:
+          $M\ket\psi=(1+i)\ket1+(-1+i)\ket2$, ו-$\braket{\psi|M\psi}=1\cdot(1+i)+(i)^*(-1+i)=1+i+i+1=2+2i$, לא ממשי.
+      - kind: check
+        text: >-
+          (ג) הוא ההפך של טענה 2.3.8 (א): יחד, אופרטור על $\mathbb{C}^n$ הרמיטי אם ורק אם כל ערכי $\braket{\psi|\hat A|\psi}$ ממשיים. ב-(ד), $M$
+          עוברת את מבחן החיוביות על וקטורים ממשיים, ונכשלת עליו מעל המרוכבים, כמו שהמשפט צופה.
+      - kind: result
+        text: >-
+          מעל $\mathbb{C}$, $\braket{\psi|\hat T|\psi}\equiv0$ גורר $\hat T=0$, ולכן "$\braket{\psi|\hat A|\psi}$ ממשי תמיד" שקול להרמיטיות; מעל $\mathbb{R}$ זה נכשל
+          (המטריצות האנטי-סימטריות, ו-$M$ עם ערכים $1\pm i$).
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 5'
+      year: 2013
+      problem: 'Problem 3 (Elaborations on a theorem)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/f27e1a04f93fecaa9b34b70a54f6f6a4_MIT8_05F13_ps5.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-2.4-c2
+    stars: 2
+    objectives: [OBJ-2.4-1, OBJ-2.4-3]
+    prompt: >-
+      במרחב $\mathbb{C}^3$ עם הבסיס האורתונורמלי $\ket{u_1},\ket{u_2},\ket{u_3}$ פועל האופרטור $\hat\Omega$ לפי
+      $\hat\Omega\ket{u_1}=3\ket{u_1}$, $\hat\Omega\ket{u_2}=2\ket{u_2}-\ket{u_3}$, $\hat\Omega\ket{u_3}=2\ket{u_3}-\ket{u_2}$.
+
+      (א) הוכיחו ש-$\hat\Omega$ הרמיטי, ומצאו את ערכיו העצמיים ואת הווקטורים העצמיים, כרכיבים בבסיס $\ket{u_i}$.
+
+      (ב) לפי $\hat\Omega\ket{u_1}=3\ket{u_1}$, הקט $\ket{u_1}$ וקטור עצמי. יהי $W$ המשלים האורתוגונלי שלו. בנו בסיס אורתונורמלי
+      $\ket{t_2},\ket{t_3}$ של $W$ מווקטורים עצמיים, כש-$\ket{t_3}$ שייך לערך העצמי הקטן ביותר. הסבירו בעזרת למה 2.4.2ב למה $\hat\Omega$ אינו
+      מוציא קטים מ-$W$.
+
+      (ג) אחד הערכים העצמיים מנוון. תנו שני בסיסים אורתונורמליים שונים של המרחב העצמי שלו, והסבירו למה $\hat\Omega$ לבדו אינו
+      קובע את הווקטורים העצמיים של הערך הזה.
+
+      (ד) כתבו את הפירוק הספקטרלי של $\hat\Omega$ כמטריצות, וחשבו את $e^{i\pi\hat\Omega/2}$ ואת $\sqrt{\hat\Omega}$.
+    answer: >-
+      (א) $3,3,1$; $E_3$ נפרש על ידי $\ket{u_1}$ ו-$\frac{1}{\sqrt2}(\ket{u_2}-\ket{u_3})$, ו-$E_1$ על ידי $\frac{1}{\sqrt2}(\ket{u_2}+\ket{u_3})$. (ב)
+      $\ket{t_2}=\frac{1}{\sqrt2}(\ket{u_2}-\ket{u_3})$, $\ket{t_3}=\frac{1}{\sqrt2}(\ket{u_2}+\ket{u_3})$. (ג) למשל גם $\frac{1}{\sqrt2}(\ket{u_1}\pm\ket{t_2})$. (ד)
+      $\hat P_1=\frac12\begin{pmatrix}0&0&0\\0&1&1\\0&1&1\end{pmatrix}$, $\hat\Omega=3(\hat 1-\hat P_1)+\hat P_1$, $e^{i\pi\hat\Omega/2}=\begin{pmatrix}-i&0&0\\0&0&i\\0&i&0\end{pmatrix}$,
+      $\sqrt{\hat\Omega}=\sqrt3\,\hat 1+(1-\sqrt3)\hat P_1$.
+    solution:
+      - kind: idea
+        text: >-
+          העמודה ה-$j$ של המטריצה היא הרכיבים של $\hat\Omega\ket{u_j}$. $\ket{u_1}$ נפרד מהשאר, ועל $\ket{u_2},\ket{u_3}$ פועל בלוק $2\times2$, שאותו
+          מלכסנים בנוסחה של $\lambda_\pm$. אחר כך הכול הוא משפט 2.4.3, טענה 2.4.4 והגדרה 2.4.5.
+      - kind: computation
+        text: >-
+          (א) $\Omega=\begin{pmatrix}3&0&0\\ 0&2&-1\\ 0&-1&2\end{pmatrix}$: ממשית וסימטרית, ולכן $\Omega_{ij}=\Omega_{ji}^*$, הרמיטית. הבלוק $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$:
+          $\lambda_\pm=2\pm1$. ל-$\lambda=3$: $-c_2-c_3=0$, כלומר $(0,1,-1)^T$; ל-$\lambda=1$: $c_2-c_3=0$, כלומר $(0,1,1)^T$. עם $\ket{u_1}$: הספקטרום $3,3,1$.
+      - kind: step
+        text: >-
+          (ב) $W$ הוא קבוצת הקטים עם רכיב $u_1$ אפס, ולפי למה 2.4.2ב ($\hat\Omega$ הרמיטי ו-$\ket{u_1}$ וקטור עצמי) $\hat\Omega$ אינו מוציא מהם קטים; אכן
+          $\hat\Omega\ket{u_2}$ ו-$\hat\Omega\ket{u_3}$ אינם מכילים את $\ket{u_1}$. בתוך $W$ הבסיס העצמי הוא $\ket{t_2}=\frac{1}{\sqrt2}(\ket{u_2}-\ket{u_3})$ (ערך $3$) ו-
+          $\ket{t_3}=\frac{1}{\sqrt2}(\ket{u_2}+\ket{u_3})$ (ערך $1$, הקטן ביותר). זה בדיוק צעד האינדוקציה של משפט 2.4.3 עם $n=3$.
+      - kind: step
+        text: >-
+          (ג) $\lambda=3$ מנוון: $E_3$ נפרש על ידי $\ket{u_1}$ ו-$\ket{t_2}$. בסיס אורתונורמלי אחד: $\ket{u_1},\ket{t_2}$. בסיס אחר:
+          $\frac{1}{\sqrt2}(\ket{u_1}+\ket{t_2})$ ו-$\frac{1}{\sqrt2}(\ket{u_1}-\ket{t_2})$, מנורמלים ($\frac12(1+1)=1$) ואורתוגונליים ($\frac12(1-1)=0$), ושניהם ב-$E_3$. לפי טענה 2.4.4 (ב)
+          יש אינסוף בחירות כאלה; $\hat\Omega$ קובע רק את $E_3$, ולכן רק את $\hat P_3$ (טענה 2.4.4 (ג)). בשיעור 2.5 נראה איך אופרטור נוסף בוחר
+          ביניהן.
+      - kind: computation
+        text: >-
+          (ד) $\hat P_1=\ket{t_3}\bra{t_3}=\frac12\begin{pmatrix}0&0&0\\0&1&1\\0&1&1\end{pmatrix}$ (או, בנוסחה להיטלים, $\frac{3\cdot\hat 1-\Omega}{2}$), ו-$\hat P_3=\hat 1-\hat P_1$.
+          $\hat\Omega=3\hat P_3+\hat P_1$. לפי הגדרה 2.4.5: $e^{i\pi\hat\Omega/2}=e^{3i\pi/2}\hat P_3+e^{i\pi/2}\hat P_1=-i(\hat 1-\hat P_1)+i\hat P_1=-i\,\hat 1+2i\hat P_1$,
+          כלומר $\begin{pmatrix}-i&0&0\\0&0&i\\0&i&0\end{pmatrix}$. ו-$\sqrt{\hat\Omega}=\sqrt3\,\hat P_3+\hat P_1=\sqrt3\,\hat 1+(1-\sqrt3)\hat P_1$.
+      - kind: check
+        text: >-
+          $3+3+1=7$, סכום האלכסון. $\left(\sqrt3\,\hat 1+(1-\sqrt3)\hat P_1\right)^2=3\,\hat 1+\big(2\sqrt3(1-\sqrt3)+(1-\sqrt3)^2\big)\hat P_1=3\,\hat 1+(1-3)\hat P_1=3\,\hat 1-2\hat P_1=\Omega$,
+          כי $\hat P_1^2=\hat P_1$. ו-$e^{i\pi\hat\Omega/2}$ אוניטרית (טענה 2.4.6 (ג)): העמודות $(-i,0,0)$, $(0,0,i)$, $(0,i,0)$ אורתונורמליות.
+      - kind: result
+        text: >-
+          ספקטרום $3,3,1$; $\ket{t_2}=\frac{1}{\sqrt2}(\ket{u_2}-\ket{u_3})$, $\ket{t_3}=\frac{1}{\sqrt2}(\ket{u_2}+\ket{u_3})$; $E_3$ בלי בסיס מועדף;
+          $\hat\Omega=3\hat P_3+\hat P_1$, $e^{i\pi\hat\Omega/2}=-i\,\hat 1+2i\hat P_1$, $\sqrt{\hat\Omega}=\sqrt3\,\hat 1+(1-\sqrt3)\hat P_1$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2010
+      problem: 'August 2010, Problem 3 (Dirac formulation of quantum mechanics)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMFall2010.pdf'
+      verified: '2026-12-10'
+      adapted: true

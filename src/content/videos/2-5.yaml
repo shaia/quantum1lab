@@ -1,0 +1,32 @@
+# Videos of lesson 2.5 (commuting operators, change of basis). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds (770 s and 5340 s); the caption-track list of
+# each watch page has an English track, and the 3Blue1Brown one also a Hebrew track ("iw").
+# The start of the 8.05 excerpt (3810 s = 63:30) is read from the timed OCW caption file of the lecture
+# (8f0f755abc9b569e84290d70660b6693_Oi-JCJePLlc.vtt, reviewer, 2026-12-10): "Then we have the next thing, which is
+# simultaneous diagonalization" at 01:03:32.750; the lecture ends at 01:29:00. No Hebrew lecture on the topic was found.
+- id: v-2-5-3b1b-basis
+  youtubeId: P2LTAUO1TdA
+  title: Change of basis | Chapter 13, Essence of linear algebra
+  channel: 3Blue1Brown
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 13
+  why: >-
+    לפי הכותרת והתיאור ("איך מתרגמים הלוך ושוב בין מערכות קואורדינטות עם וקטורי בסיס שונים"): הסבר חזותי של מעבר בסיס
+    במישור הממשי, ושל הצורה $P^{-1}AP$ של מטריצה בבסיס אחר. בשיעור הבסיסים אורתונורמליים ומרוכבים, ולכן $P^{-1}$
+    הוא $U^\dagger$ (טענה 2.5.4). יש כתוביות בעברית.
+  verified: 2026-12-10
+- id: v-2-5-mit-simultaneous
+  youtubeId: Oi-JCJePLlc
+  title: 11. Uncertainty Principle and Compatible Observables (continued)
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 3810
+  minutes: 26
+  why: >-
+    לפי התמליל של ההרצאה באתר MIT OCW (הקורס 8.05, סתיו 2013, מרצה: פרופ' ברטון צוויבך): בחלק האחרון, מ-63:30,
+    לכסון בו-זמני של אופרטורים הרמיטיים מתחלפים: קודם כשלאחד מהם אין ניוון, ואחר כך במקרה המנוון, שבו האופרטור השני
+    שומר על כל מרחב עצמי ומלכסנים אותו בתוך כל מרחב לחוד. זו ההוכחה של משפט 2.5.1.
+  verified: 2026-12-10

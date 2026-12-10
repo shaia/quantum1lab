@@ -1,0 +1,583 @@
+# Workbook of lesson 3.2 — expectation value and spread; spin one half.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  expectation value and uncertainty, directly and from the distribution
+#   OBJ-3.2-2  Pauli matrices and spin states along any direction: probabilities and expectation values
+#   OBJ-3.2-3  superposition of eigenstates versus statistical mixture
+# Every number and formula below was recomputed with sympy/numpy on 2026-12-10 (screens/tools/lesson-3-2.py):
+# probabilities, expectation values, uncertainties, Bloch vectors, eigenvectors, the mixtures' P(+m) for every axis,
+# the sum of variances, both challenge keys (c1 symbolically and at random angles).
+lesson: '3.2'
+practice:
+  - id: W-3.2-01
+    level: basic
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      לגודל הנצפה $\hat A$ של מערכת שלוש רמות יש שני ערכים עצמיים: $a=1$, מנוון, עם הווקטורים העצמיים האורתונורמליים
+      $\ket1,\ket2$, ו-$a=-1$, עם הווקטור העצמי $\ket3$. המערכת במצב $\ket\psi=\frac13\left(2\ket1+2i\ket2-\ket3\right)$.
+
+
+      (א) מהן ההסתברויות של שתי התוצאות?
+
+
+      (ב) חשבו את $\langle\hat A\rangle$, מההתפלגות ובדרך ישירה.
+
+
+      (ג) הראו ש-$\langle\hat A^2\rangle=1$ בכל מצב, וחשבו את $\Delta A$. תשובה מדויקת.
+    answer: '(א) $P(1)=\frac89$, $P(-1)=\frac19$. (ב) $\langle\hat A\rangle=\frac79$. (ג) $\Delta A=\frac{4\sqrt2}{9}\approx0.629$.'
+    solution:
+      - kind: idea
+        text: >-
+          לערך העצמי המנוון יש מרחב עצמי דו-ממדי, ולפי כלל בורן (הנחה 3.1.3) ההסתברות שלו היא סכום הריבועים של שני
+          הרכיבים במרחב הזה. $\hat A^2$ הוא פונקציה של $\hat A$, והערכים העצמיים שלה הם הריבועים, כולם $1$.
+      - kind: computation
+        text: >-
+          (א) $P(1)=|\braket{1|\psi}|^2+|\braket{2|\psi}|^2=\frac49+\left|\frac{2i}{3}\right|^2=\frac89$, ו-$P(-1)=\left|-\frac13\right|^2=\frac19$. הסכום $1$.
+      - kind: computation
+        text: >-
+          (ב) מההתפלגות, לפי הגדרה 3.2.1: $\langle\hat A\rangle=1\cdot\frac89+(-1)\cdot\frac19=\frac79$. ישירות, לפי טענה 3.2.2:
+          $\hat A$ אלכסונית בבסיס הזה, ולכן $\braket{\psi|\hat A|\psi}=\frac{4+4-1}{9}=\frac79$.
+      - kind: step
+        text: >-
+          (ג) לפי הגדרה 2.4.5, $\hat A^2=1^2\hat P_1+(-1)^2\hat P_{-1}=\hat P_1+\hat P_{-1}$, ולפי משפט 2.4.3 סכום ההיטלים הוא $\hat 1$. לכן
+          $\langle\hat A^2\rangle=\braket{\psi|\psi}=1$ בכל מצב מנורמל.
+      - kind: computation
+        text: >-
+          לפי טענה 3.2.4: $(\Delta A)^2=1-\frac{49}{81}=\frac{32}{81}$, ו-$\Delta A=\frac{\sqrt{32}}{9}=\frac{4\sqrt2}{9}=0.629$.
+      - kind: check
+        text: >-
+          $-1\le\frac79\le1$, וגם $\Delta A\le1$, חצי המרחק בין שני הערכים העצמיים (W-3.2-04). המצב כמעט כולו במרחב של
+          $a=1$, ולכן הממוצע קרוב ל-$1$ והפיזור קטן מהמקסימום.
+      - kind: result
+        text: '$P(1)=\frac89$, $P(-1)=\frac19$; $\langle\hat A\rangle=\frac79$; $\Delta A=\frac{4\sqrt2}{9}\approx0.629$.'
+
+  - id: W-3.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      (א) הראו ש-$\sigma_x\sigma_y\sigma_z=i\hat 1$.
+
+
+      (ב) הראו ש-$\mathrm{Tr}(\sigma_i\sigma_j)=2\delta_{ij}$, כאשר $\delta_{ij}$ הדלתא של קרונקר.
+
+
+      (ג) הראו שכל מטריצה הרמיטית $M$ בגודל $2\times2$ אפשר לכתוב כ-$M=a_0\hat 1+a_x\sigma_x+a_y\sigma_y+a_z\sigma_z$ עם מקדמים ממשיים, ומצאו
+      אותם ל-$M=\begin{pmatrix}3&1-2i\\1+2i&-1\end{pmatrix}$.
+
+
+      (ד) נכון או לא נכון: מכפלה של שתי מטריצות הרמיטיות היא תמיד הרמיטית. נמקו בעזרת מטריצות פאולי.
+    answer: >-
+      (ג) $M=\hat 1+\sigma_x+2\sigma_y+2\sigma_z$. (ד) לא נכון: $\sigma_x\sigma_y=i\sigma_z$, ו-$(i\sigma_z)^\dagger=-i\sigma_z$.
+    solution:
+      - kind: idea
+        text: >-
+          כל המכפלות של מטריצות פאולי ידועות מטענה 3.2.6. ב-(ג), מטריצה הרמיטית $2\times2$ נקבעת בארבעה מספרים ממשיים, וארבע
+          המטריצות $\hat 1,\sigma_x,\sigma_y,\sigma_z$ הן ארבע מטריצות הרמיטיות שאף אחת מהן אינה צירוף של האחרות.
+      - kind: step
+        text: >-
+          (א) לפי טענה 3.2.6 (ב) ו-(א): $\sigma_x\sigma_y\sigma_z=(i\sigma_z)\sigma_z=i\sigma_z^2=i\hat 1$.
+      - kind: step
+        text: >-
+          (ב) כש-$i=j$, $\sigma_i^2=\hat 1$ ו-$\mathrm{Tr}\,\hat 1=2$. כש-$i\ne j$, לפי טענה 3.2.6 (ב) $\sigma_i\sigma_j=\pm i\sigma_k$ עם $k$ השלישי, והעקבה
+          של $\sigma_k$ היא $0$.
+      - kind: step
+        text: >-
+          (ג) מטריצה הרמיטית היא $\begin{pmatrix}c&a-ib\\a+ib&d\end{pmatrix}$ עם $a,b,c,d$ ממשיים (טענה 2.3.4 (א): האלכסון ממשי, והאיברים
+          מחוץ לאלכסון צמודים). בדיקה ישירה: היא שווה ל-$\frac{c+d}{2}\hat 1+a\sigma_x+b\sigma_y+\frac{c-d}{2}\sigma_z$. כפל ב-$\sigma_j$ ועקבה, לפי (ב),
+          נותנים $a_j=\frac12\mathrm{Tr}(M\sigma_j)$ ו-$a_0=\frac12\mathrm{Tr}\,M$.
+      - kind: computation
+        text: >-
+          ל-$M$ הנתונה: $c=3$, $d=-1$, $a=1$, $b=2$, ולכן $a_0=1$, $a_x=1$, $a_y=2$, $a_z=2$. בדיקה בנוסחת העקבה:
+          $M\sigma_y=\begin{pmatrix}2+i&-3i\\-i&2-i\end{pmatrix}$, והעקבה $4$, כלומר $a_y=2$.
+      - kind: step
+        text: >-
+          (ד) לא נכון. לפי טענה 2.3.4 (ב), $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger=\hat B\hat A$, וזה שווה ל-$\hat A\hat B$ רק כשהן מתחלפות.
+          דוגמה נגדית: $\sigma_x\sigma_y=i\sigma_z$, ו-$(i\sigma_z)^\dagger=-i\sigma_z\ne i\sigma_z$: המכפלה אנטי-הרמיטית.
+      - kind: check
+        text: >-
+          ב-(ג): $\hat 1+\sigma_x+2\sigma_y+2\sigma_z=\begin{pmatrix}1+2&1-2i\\1+2i&1-2\end{pmatrix}=M$. וב-(א) הדטרמיננטה מתאימה:
+          $\det\sigma_x\det\sigma_y\det\sigma_z=(-1)^3=-1$, ו-$\det(i\hat 1)=i^2=-1$.
+      - kind: result
+        text: >-
+          (א) $i\hat 1$; (ב) $2\delta_{ij}$; (ג) $a_0=\frac12\mathrm{Tr}\,M$, $a_j=\frac12\mathrm{Tr}(M\sigma_j)$, ו-$M=\hat 1+\sigma_x+2\sigma_y+2\sigma_z$; (ד) לא נכון.
+
+  - id: W-3.2-03
+    level: basic
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\frac{1}{\sqrt2}\left(\ket{+}+e^{i\pi/3}\ket{-}\right)$.
+
+
+      (א) מצאו את הכיוון $\hat n$ של המצב על ספירת בלוך, ואת $\langle\hat{\vec S}\rangle$.
+
+
+      (ב) חשבו את ההסתברות לקבל $+\frac\hbar2$ במדידות של $\hat S_x$, של $\hat S_y$ ושל $\hat S_z$.
+
+
+      (ג) חשבו את $\Delta S_x$.
+    answer: >-
+      (א) $\theta=90^\circ$, $\varphi=60^\circ$, $\hat n=\left(\frac12,\frac{\sqrt3}{2},0\right)$, $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. (ב) $\frac34$, $\frac{2+\sqrt3}{4}\approx0.933$, $\frac12$.
+      (ג) $\Delta S_x=\frac{\sqrt3}{4}\hbar\approx0.433\,\hbar$.
+    solution:
+      - kind: idea
+        text: >-
+          משווים ל-$\ket{+\hat n}$ של תוצאה 3.2.7: $\cos\frac\theta2=\sin\frac\theta2=\frac{1}{\sqrt2}$ ו-$e^{i\varphi}=e^{i\pi/3}$. אחר כך כל הסתברות
+          היא $\frac{1+\hat m\cdot\hat n}{2}$ וכל אי-ודאות $\frac\hbar2\sin\gamma$ (דוגמה 3 בשיעור).
+      - kind: computation
+        text: >-
+          (א) $\frac\theta2=45^\circ$, ולכן $\theta=90^\circ$, ו-$\varphi=60^\circ$. $\hat n=(\cos60^\circ,\sin60^\circ,0)=\left(\frac12,\frac{\sqrt3}{2},0\right)$, ולפי תוצאה 3.2.7 (ג)
+          $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$.
+      - kind: computation
+        text: >-
+          (ב) $P(+x)=\frac{1+\frac12}{2}=\frac34$; $P(+y)=\frac{1+\frac{\sqrt3}{2}}{2}=\frac{2+\sqrt3}{4}=0.933$; $P(+z)=\frac{1+0}{2}=\frac12$.
+      - kind: computation
+        text: >-
+          (ג) הזווית בין $\hat x$ ל-$\hat n$: $\cos\gamma=\frac12$, ולכן $\sin\gamma=\frac{\sqrt3}{2}$ ו-$\Delta S_x=\frac\hbar2\cdot\frac{\sqrt3}{2}=\frac{\sqrt3}{4}\hbar$.
+      - kind: check
+        text: >-
+          ישירות: $P(+z)=|c_+|^2=\frac12$; $\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)=2\cdot\frac12\cos\frac\pi3=\frac12$, ו-$P(+x)=\frac{1+\frac12}{2}$, אותו דבר.
+          ו-$(\Delta S_x)^2=\frac{\hbar^2}{4}-\frac{\hbar^2}{16}=\frac{3\hbar^2}{16}$, לפי טענה 3.2.4.
+      - kind: result
+        text: >-
+          $\hat n=\left(\frac12,\frac{\sqrt3}{2},0\right)$; $P(+x)=\frac34$, $P(+y)=\frac{2+\sqrt3}{4}$, $P(+z)=\frac12$; $\Delta S_x=\frac{\sqrt3}{4}\hbar$.
+
+  - id: W-3.2-04
+    level: mid
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      חסם על אי-הוודאות.
+
+
+      (א) הראו שלכל מספר ממשי $c$: $\langle(\hat A-c)^2\rangle=(\Delta A)^2+\left(\langle\hat A\rangle-c\right)^2$.
+
+
+      (ב) יהיו $a_{\min}$ ו-$a_{\max}$ הערך העצמי הקטן והגדול של $\hat A$. הראו שבכל מצב $\Delta A\le\frac{a_{\max}-a_{\min}}{2}$, ומצאו מתי יש
+      שוויון.
+
+
+      (ג) בדקו את החסם על $\hat S_z$ של ספין חצי ועל $\hat H$ של דוגמה 1 בשיעור.
+    answer: >-
+      (ב) שוויון אם ורק אם ההסתברות כולה על $a_{\min}$ ו-$a_{\max}$, חצי לכל אחד. (ג) $\Delta S_z\le\frac\hbar2$, שוויון על קו המשווה; $\Delta E=1.09\ \mathrm{eV}\le1.5\ \mathrm{eV}$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) הוא "משפט שטיינר" של התפלגויות: הממוצע של ריבוע המרחק מנקודה $c$ הוא השונות ועוד ריבוע המרחק של הממוצע מ-$c$. ב-(ב)
+          בוחרים את $c$ באמצע הספקטרום, שם כל ערך עצמי במרחק של לכל היותר חצי רוחב.
+      - kind: step
+        text: >-
+          (א) נסמן $a_0=\langle\hat A\rangle$. $\hat A-c=(\hat A-a_0)+(a_0-c)\hat 1$, ולכן
+          $(\hat A-c)^2=(\hat A-a_0)^2+2(a_0-c)(\hat A-a_0)+(a_0-c)^2\hat 1$. ערך התצפית של האיבר האמצעי הוא $2(a_0-c)(\langle\hat A\rangle-a_0)=0$,
+          ושל הראשון $(\Delta A)^2$ (הגדרה 3.2.3).
+      - kind: step
+        text: >-
+          (ב) עם $m=\frac{a_{\min}+a_{\max}}{2}$, לפי (א) $(\Delta A)^2\le\langle(\hat A-m)^2\rangle$. כמו בפסקה "למה זו סטיית התקן של התוצאות"
+          בשיעור, $\langle(\hat A-m)^2\rangle=\sum_a(a-m)^2P(a)$, וכל ערך עצמי מקיים $|a-m|\le\frac{a_{\max}-a_{\min}}{2}$. לכן
+          $(\Delta A)^2\le\left(\frac{a_{\max}-a_{\min}}{2}\right)^2\sum_aP(a)=\left(\frac{a_{\max}-a_{\min}}{2}\right)^2$.
+      - kind: step
+        text: >-
+          שוויון דורש שוויון בשני האי-שוויונות: $\langle\hat A\rangle=m$ (מ-(א)), וכל ההסתברות על ערכים עם $|a-m|$ מקסימלי, כלומר על
+          $a_{\min}$ ו-$a_{\max}$ בלבד. עם ממוצע $m$ זה מחייב $P(a_{\min})=P(a_{\max})=\frac12$. ולהפך, התפלגות כזו נותנת שוויון.
+      - kind: computation
+        text: >-
+          (ג) ל-$\hat S_z$: $\Delta S_z\le\frac{\frac\hbar2-\left(-\frac\hbar2\right)}{2}=\frac\hbar2$, עם שוויון כש-$P(+z)=\frac12$, כלומר על קו המשווה של ספירת בלוך,
+          בהתאמה לדוגמה 3 בשיעור ($\frac\hbar2\sin\gamma$ עם $\gamma=90^\circ$). ל-$\hat H$ של דוגמה 1: $\frac{4-1}{2}=1.5\ \mathrm{eV}$, ו-$\Delta E=1.09\ \mathrm{eV}$.
+      - kind: check
+        text: >-
+          (א) עם $c=a_0$ נותן $(\Delta A)^2$, כמו שצריך, ועם $c=0$ נותן $\langle\hat A^2\rangle=(\Delta A)^2+\langle\hat A\rangle^2$, כלומר טענה 3.2.4 (א).
+      - kind: result
+        text: >-
+          $\langle(\hat A-c)^2\rangle=(\Delta A)^2+(\langle\hat A\rangle-c)^2$; $\Delta A\le\frac{a_{\max}-a_{\min}}{2}$, שוויון רק עם חצי-חצי על שני הקצוות.
+
+  - id: W-3.2-05
+    level: mid
+    objectives: [OBJ-3.2-1]
+    prompt: >-
+      במערכת שלוש רמות, בבסיס $\ket1,\ket2,\ket3$,
+      $\hat B=\frac{1}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$.
+
+
+      (א) המערכת במצב $\ket1$. חשבו את $\langle\hat B\rangle$ ואת $\Delta B$ ישירות מהמטריצה.
+
+
+      (ב) בדקו שהערכים העצמיים של $\hat B$ הם $1,0,-1$, עם הווקטורים העצמיים $\frac12(1,\sqrt2,1)$, $\frac{1}{\sqrt2}(1,0,-1)$, $\frac12(1,-\sqrt2,1)$.
+      חשבו את התפלגות התוצאות במצב $\ket1$, ובדקו את התשובות של (א).
+
+
+      (ג) המערכת במצב $\frac{1}{\sqrt2}(\ket1+\ket3)$. חשבו את $\Delta B$ בעזרת $\lVert(\hat B-\langle\hat B\rangle)\psi\rVert$. למה התוצאה $0$ לא יוצאת
+      לעולם במצב הזה?
+    answer: >-
+      (א) $\langle\hat B\rangle=0$, $\Delta B=\frac{1}{\sqrt2}$. (ב) $P(1)=\frac14$, $P(0)=\frac12$, $P(-1)=\frac14$. (ג) $\Delta B=1$; המצב אורתוגונלי לווקטור העצמי של $0$.
+    solution:
+      - kind: idea
+        text: >-
+          הדרך הישירה (טענה 3.2.2 ברכיבים, וטענה 3.2.4) אינה דורשת ללכסן; הדרך דרך ההתפלגות דורשת את הווקטורים העצמיים, וכאן הם
+          נתונים. שתי הדרכים חייבות להסכים.
+      - kind: computation
+        text: >-
+          (א) $\langle\hat B\rangle=B_{11}=0$. $\hat B\ket1=\frac{1}{\sqrt2}\ket2$, ולפי טענה 3.2.4 (א) עם $\langle\hat B\rangle=0$:
+          $(\Delta B)^2=\lVert\hat B\ket1\rVert^2=\frac12$, ו-$\Delta B=\frac{1}{\sqrt2}$.
+      - kind: computation
+        text: >-
+          (ב) למשל $\hat B\cdot\frac12(1,\sqrt2,1)^T=\frac{1}{2\sqrt2}(\sqrt2,2,\sqrt2)^T=\frac12(1,\sqrt2,1)^T$, ערך עצמי $1$; $\hat B(1,0,-1)^T=\frac{1}{\sqrt2}(0,0,0)^T$, ערך עצמי $0$; ו-$\hat B(1,-\sqrt2,1)^T=\frac{1}{\sqrt2}(-\sqrt2,2,-\sqrt2)^T=-(1,-\sqrt2,1)^T$.
+          ההסתברויות במצב $\ket1$ הן ריבועי הרכיבים הראשונים: $\frac14$, $\frac12$, $\frac14$. אז $\langle\hat B\rangle=\frac14-\frac14=0$ ו-$\langle\hat B^2\rangle=\frac14+\frac14=\frac12$,
+          כמו ב-(א).
+      - kind: computation
+        text: >-
+          (ג) $\hat B\ket\psi=\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}(\ket2+\ket2)=\ket2$, ולכן $\langle\hat B\rangle=\braket{\psi|2}=0$ ו-$\Delta B=\lVert\ket2\rVert=1$. הווקטור העצמי
+          של $0$ הוא $\frac{1}{\sqrt2}(1,0,-1)$, והמכפלה הפנימית שלו עם $\frac{1}{\sqrt2}(1,0,1)$ היא $\frac12(1-1)=0$: לפי כלל בורן $P(0)=0$.
+      - kind: check
+        text: >-
+          ב-(ג), מההתפלגות: $P(\pm1)=\left|\frac{1+1}{2\sqrt2}\right|^2=\frac12$, ו-$(\Delta B)^2=\frac12+\frac12-0=1$. וזה המקסימום של W-3.2-04: חצי-חצי על
+          הערכים הקיצוניים $\pm1$.
+      - kind: result
+        text: >-
+          (א) $0$ ו-$\frac{1}{\sqrt2}$; (ב) $\frac14,\frac12,\frac14$, בהתאמה ל-(א); (ג) $\Delta B=1$, ו-$P(0)=0$ כי המצב אורתוגונלי לווקטור העצמי של $0$.
+
+  - id: W-3.2-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      מקור א פולט כל אטום במצב $\ket{+}$ או במצב $\ket{-}$, בהסתברות $\frac12$ לכל אחד. מקור ב פולט כל אטום במצב $\ket{+x}$ או במצב
+      $\ket{-x}$, בהסתברות $\frac12$ לכל אחד. מקור ג פולט כל אטום במצב $\ket{+x}$.
+
+
+      (א) הראו שבמקורות א ו-ב, לכל ציר $\hat m$, ההסתברות לקבל $+\frac\hbar2$ היא $\frac12$.
+
+
+      (ב) האם יש מדידה של רכיב ספין שמבחינה בין מקור א למקור ב?
+
+
+      (ג) איזו מדידה מבחינה בין מקור ג לשני האחרים? הסבירו במילים מה ההבדל בין ג ל-א.
+    answer: >-
+      (א) $\frac12\cdot\frac{1+\cos\gamma}{2}+\frac12\cdot\frac{1-\cos\gamma}{2}=\frac12$. (ב) לא. (ג) מדידת $\hat S_x$: ג נותן $+\frac\hbar2$ תמיד, א ו-ב חצי-חצי.
+    solution:
+      - kind: idea
+        text: >-
+          בערבוב מחברים הסתברויות. זוג מצבים מנוגדים על ספירת בלוך נותן לכל ציר שתי הסתברויות שסכומן $1$, וממוצע שלהן הוא $\frac12$.
+      - kind: step
+        text: >-
+          (א) מקור א הוא ערבוב של $\ket{+\hat z}$ ו-$\ket{-\hat z}=\ket{+(-\hat z)}$. לפי תוצאה 3.2.7 (ב), עם $\gamma$ הזווית בין $\hat m$ ל-$\hat z$, ההסתברויות
+          הן $\frac{1+\cos\gamma}{2}$ ו-$\frac{1-\cos\gamma}{2}$, ולכן $P(+\hat m)=\frac12\cdot\frac{1+\cos\gamma}{2}+\frac12\cdot\frac{1-\cos\gamma}{2}=\frac12$. אותו חשבון
+          ב-מקור ב, עם $\gamma$ הזווית בין $\hat m$ ל-$\hat x$.
+      - kind: step
+        text: >-
+          (ב) לא. כל רכיב, בכל כיוון, נותן בשני המקורות $\pm\frac\hbar2$ חצי-חצי, וכל אטום בנפרד מהאחרים. הסיפור "מה הוכן" שונה, אבל
+          אין לו שום ביטוי במדידות של הספין. (בשיעור 8.4 נראה ששני המקורות מתוארים באותו אובייקט מתמטי.)
+      - kind: step
+        text: >-
+          (ג) מקור ג הוא קט אחד, $\ket{+x}=\frac{1}{\sqrt2}(\ket{+}+\ket{-})$, ובמדידת $\hat S_x$ הוא נותן $+\frac\hbar2$ בהסתברות $1$; א ו-ב נותנים $\frac12$.
+          במדידת $\hat S_z$ ג ו-א נראים זהים, $\frac12$ לכל תוצאה: זו טענה 3.2.8. ההבדל הוא שב-ג המקדמים של $\ket{\pm}$ הם אמפליטודות
+          עם פאזה יחסית קבועה, והן מתאבכות במדידה לאורך x; ב-א אין פאזה בכלל, רק הסתברויות.
+      - kind: check
+        text: >-
+          לפי דוגמה 6 בשיעור, לערבוב $\vec r=\sum p_k\hat n_k$: במקור א $\vec r=\frac12\hat z-\frac12\hat z=0$, במקור ב $\vec r=0$ גם כן, ובשניהם
+          $P(+\hat m)=\frac{1+0}{2}$. במקור ג $\vec r=\hat x$, באורך $1$.
+      - kind: result
+        text: '(א) $\frac12$ לכל ציר; (ב) אין מדידה כזו; (ג) $\hat S_x$ מבחין: ג ודאי, א ו-ב חצי-חצי.'
+
+  - id: W-3.2-07
+    level: mid
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      יהי $\hat n=\left(\frac12,\frac12,\frac{1}{\sqrt2}\right)$.
+
+
+      (א) בדקו ש-$\hat n$ וקטור יחידה, כתבו את המטריצה של $\hat S_{\hat n}$, ומצאו את הערכים העצמיים מהפולינום האופייני.
+
+
+      (ב) מצאו את הזוויות $(\theta,\varphi)$ של $\hat n$, כתבו את $\ket{+\hat n}$, ובדקו שהוא וקטור עצמי.
+
+
+      (ג) ספין במצב $\ket{+x}$. חשבו את ההסתברות לקבל $+\frac\hbar2$ במדידת $\hat S_{\hat n}$, ואת $\langle\hat S_{\hat n}\rangle$.
+    answer: >-
+      (א) $\hat S_{\hat n}=\frac{\hbar}{2\sqrt2}\begin{pmatrix}1&e^{-i\pi/4}\\e^{i\pi/4}&-1\end{pmatrix}$, ערכים עצמיים $\pm\frac\hbar2$. (ב) $\theta=\varphi=\frac\pi4$,
+      $\ket{+\hat n}=\cos\frac\pi8\ket{+}+e^{i\pi/4}\sin\frac\pi8\ket{-}$. (ג) $\frac34$ ו-$\frac\hbar4$.
+    solution:
+      - kind: idea
+        text: >-
+          המטריצה באה מהגדרה 3.2.5 עם $n_x-in_y$ בפינה; הזוויות נקראות מ-$n_z=\cos\theta$ ומהיחס $n_y/n_x$. ל-(ג) מספיקה הזווית בין $\hat x$ ל-$\hat n$.
+      - kind: computation
+        text: >-
+          (א) $\frac14+\frac14+\frac12=1$. $n_x-in_y=\frac{1-i}{2}=\frac{1}{\sqrt2}e^{-i\pi/4}$, ולכן
+          $\hat S_{\hat n}=\frac\hbar2\begin{pmatrix}n_z&n_x-in_y\\n_x+in_y&-n_z\end{pmatrix}=\frac{\hbar}{2\sqrt2}\begin{pmatrix}1&e^{-i\pi/4}\\e^{i\pi/4}&-1\end{pmatrix}$.
+          למטריצה $\frac{1}{\sqrt2}\begin{pmatrix}1&e^{-i\pi/4}\\e^{i\pi/4}&-1\end{pmatrix}$ העקבה $0$ והדטרמיננטה $\frac12(-1-1)=-1$, ולכן הפולינום האופייני $\lambda^2-1$
+          והערכים העצמיים $\pm1$; של $\hat S_{\hat n}$: $\pm\frac\hbar2$.
+      - kind: computation
+        text: >-
+          (ב) $\cos\theta=\frac{1}{\sqrt2}$, ולכן $\theta=\frac\pi4$; $n_x=n_y>0$, ולכן $\varphi=\frac\pi4$. לפי תוצאה 3.2.7 (א),
+          $\ket{+\hat n}=\cos\frac\pi8\ket{+}+e^{i\pi/4}\sin\frac\pi8\ket{-}\approx0.924\ket{+}+0.383\,e^{i\pi/4}\ket{-}$. השורה הראשונה של המטריצה (בלי $\frac\hbar2$)
+          על הווקטור: $\frac{1}{\sqrt2}\left(\cos\frac\pi8+\sin\frac\pi8\right)=\cos\frac\pi4\cos\frac\pi8+\sin\frac\pi4\sin\frac\pi8=\cos\frac\pi8$; השנייה:
+          $\frac{e^{i\pi/4}}{\sqrt2}\left(\cos\frac\pi8-\sin\frac\pi8\right)=e^{i\pi/4}\sin\left(\frac\pi4-\frac\pi8\right)=e^{i\pi/4}\sin\frac\pi8$. ערך עצמי $+\frac\hbar2$.
+      - kind: computation
+        text: >-
+          (ג) $\cos\gamma=\hat x\cdot\hat n=\frac12$. לפי תוצאה 3.2.7: $P(+\hat n)=\frac{1+\frac12}{2}=\frac34$ ו-$\langle\hat S_{\hat n}\rangle=\frac\hbar2\cdot\frac12=\frac\hbar4$.
+      - kind: check
+        text: >-
+          ישירות: $\langle\hat S_{\hat n}\rangle=\frac\hbar2(n_x\langle\sigma_x\rangle+n_y\langle\sigma_y\rangle+n_z\langle\sigma_z\rangle)$, וב-$\ket{+x}$
+          $\langle\vec\sigma\rangle=(1,0,0)$, ולכן $\frac\hbar2\cdot\frac12$. ומההתפלגות: $\frac\hbar2\left(\frac34-\frac14\right)=\frac\hbar4$.
+      - kind: result
+        text: >-
+          ערכים עצמיים $\pm\frac\hbar2$; $\ket{+\hat n}=\cos\frac\pi8\ket{+}+e^{i\pi/4}\sin\frac\pi8\ket{-}$; $P(+\hat n)=\frac34$, $\langle\hat S_{\hat n}\rangle=\frac\hbar4$.
+
+  - id: W-3.2-08
+    level: exam
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      (א) הראו ש-$\hat S^2=\hat S_x^2+\hat S_y^2+\hat S_z^2=\frac{3\hbar^2}{4}\hat 1$, והסיקו ש-$\hat S^2$ מתחלף עם כל רכיב של הספין.
+
+
+      (ב) הראו שבכל מצב של ספין חצי $(\Delta S_x)^2+(\Delta S_y)^2+(\Delta S_z)^2=\frac{\hbar^2}{2}$.
+
+
+      (ג) הסיקו שלכל היותר אחת משלוש אי-הוודאויות מתאפסת, ושהגדולה מהן היא לפחות $\frac{\hbar}{\sqrt6}$. באיזה מצב שלושתן שוות?
+    answer: >-
+      (ב) $\frac{3\hbar^2}{4}-|\langle\hat{\vec S}\rangle|^2=\frac{3\hbar^2}{4}-\frac{\hbar^2}{4}$. (ג) שלושתן $\frac{\hbar}{\sqrt6}\approx0.408\,\hbar$ כש-$n_x^2=n_y^2=n_z^2=\frac13$, למשל
+      $\hat n=\frac{1}{\sqrt3}(1,1,1)$.
+    solution:
+      - kind: idea
+        text: >-
+          הריבוע של כל רכיב הוא $\frac{\hbar^2}{4}\hat 1$, ולכן סכום הממוצעים של הריבועים קבוע. כל התלות במצב נכנסת דרך $|\langle\hat{\vec S}\rangle|$, וזה
+          תמיד $\frac\hbar2$ לקט.
+      - kind: step
+        text: >-
+          (א) לפי טענה 3.2.6 (א), $\hat S_i^2=\frac{\hbar^2}{4}\sigma_i^2=\frac{\hbar^2}{4}\hat 1$ לכל $i$, והסכום $\frac{3\hbar^2}{4}\hat 1$. כפולה של היחידה מתחלפת
+          עם כל אופרטור: $[c\hat 1,\hat S_i]=c\hat S_i-c\hat S_i=0$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 3.2.4 (א) לכל רכיב, וסכימה:
+          $$\sum_i(\Delta S_i)^2=\sum_i\langle\hat S_i^2\rangle-\sum_i\langle\hat S_i\rangle^2=\frac{3\hbar^2}{4}-|\langle\hat{\vec S}\rangle|^2 .$$
+          כל קט מנורמל הוא $\ket{+\hat n}$ לכיוון כלשהו (הפסקה "כל מצב הוא נקודה על כדור" בשיעור), ולפי תוצאה 3.2.7 (ג) $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$, כלומר
+          $|\langle\hat{\vec S}\rangle|^2=\frac{\hbar^2}{4}$. לכן הסכום $\frac{\hbar^2}{2}$.
+      - kind: step
+        text: >-
+          (ג) לכל רכיב $\Delta S_i\le\frac\hbar2$ (W-3.2-04, או $\frac\hbar2\sin\gamma$ מדוגמה 3 בשיעור). אילו שתיים התאפסו, השלישית הייתה
+          $\frac{\hbar}{\sqrt2}>\frac\hbar2$, סתירה. הגדולה מבין שלושה מספרים אי-שליליים שסכומם $\frac{\hbar^2}{2}$ היא לפחות הממוצע שלהם,
+          $\frac{\hbar^2}{6}$, ולכן $\max_i\Delta S_i\ge\frac{\hbar}{\sqrt6}$.
+      - kind: computation
+        text: >-
+          שוויון כששלושתן $\frac{\hbar^2}{6}$. לפי דוגמה 3 בשיעור, $(\Delta S_i)^2=\frac{\hbar^2}{4}(1-n_i^2)$, ו-$\frac{\hbar^2}{4}(1-n_i^2)=\frac{\hbar^2}{6}$ נותן $n_i^2=\frac13$,
+          למשל $\hat n=\frac{1}{\sqrt3}(1,1,1)$.
+      - kind: check
+        text: >-
+          ב-$\ket{+}$: $\Delta S_z=0$ ו-$\Delta S_x=\Delta S_y=\frac\hbar2$, והסכום $0+\frac{\hbar^2}{4}+\frac{\hbar^2}{4}=\frac{\hbar^2}{2}$. בדוגמה 3 בשיעור:
+          $\frac{3\hbar^2}{16}+\frac{\hbar^2}{16}+\frac{\hbar^2}{4}=\frac{\hbar^2}{2}$.
+      - kind: result
+        text: >-
+          $\hat S^2=\frac{3\hbar^2}{4}\hat 1$; $\sum_i(\Delta S_i)^2=\frac{\hbar^2}{2}$ בכל מצב; לכל היותר רכיב אחד חד, ו-$\max_i\Delta S_i\ge\frac{\hbar}{\sqrt6}$, שוויון ב-$\hat n=\frac{1}{\sqrt3}(1,1,1)$.
+
+  - id: W-3.2-09
+    level: exam
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      ספין חצי בשדה מגנטי. גודל נצפה האנרגיה הוא $\hat H=\frac\varepsilon2\left(\sqrt3\,\sigma_x+\sigma_z\right)$, עם $\varepsilon>0$ קבוע ביחידות אנרגיה.
+
+
+      (א) הראו ש-$\hat H=\varepsilon\,\hat n_B\cdot\vec\sigma$ עם וקטור יחידה $\hat n_B$. מצאו את הערכים העצמיים ואת המצבים העצמיים.
+
+
+      (ב) הספין במצב $\ket{+}$. חשבו את ההסתברות לקבל $E=+\varepsilon$, את $\langle\hat H\rangle$ ואת $\Delta E$, בשתי דרכים.
+
+
+      (ג) באילו מצבים $\Delta E$ מקסימלית? מה אז $\langle\hat H\rangle$? כתבו מצב כזה אחד בסימון דיראק.
+    answer: >-
+      (א) $\hat n_B=\left(\frac{\sqrt3}{2},0,\frac12\right)$; $\pm\varepsilon$, עם $\frac{\sqrt3}{2}\ket{+}+\frac12\ket{-}$ ו-$\frac12\ket{+}-\frac{\sqrt3}{2}\ket{-}$. (ב) $\frac34$,
+      $\frac\varepsilon2$, $\frac{\sqrt3}{2}\varepsilon$. (ג) $\Delta E=\varepsilon$ על המעגל הניצב ל-$\hat n_B$, עם $\langle\hat H\rangle=0$; למשל $\ket{+y}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat H$ הוא $\varepsilon$ כפול "מטריצת פאולי בכיוון $\hat n_B$". כל מה שתוצאה 3.2.7 ודוגמה 3 בשיעור אומרות על $\hat n\cdot\vec\sigma$ עובר אליו
+          עם הגורם $\varepsilon$ במקום $\frac\hbar2$.
+      - kind: computation
+        text: >-
+          (א) $\hat n_B=\left(\frac{\sqrt3}{2},0,\frac12\right)$, ו-$\frac34+\frac14=1$. כלומר $\theta_B=60^\circ$, $\varphi_B=0$. לפי שלב 2 בגזירה של תוצאה 3.2.7,
+          הערכים העצמיים של $\hat n_B\cdot\vec\sigma$ הם $\pm1$, ולכן של $\hat H$: $\pm\varepsilon$. לפי תוצאה 3.2.7 (א): $\ket{E=+\varepsilon}=\cos30^\circ\ket{+}+\sin30^\circ\ket{-}=\frac{\sqrt3}{2}\ket{+}+\frac12\ket{-}$,
+          ו-$\ket{E=-\varepsilon}=\frac12\ket{+}-\frac{\sqrt3}{2}\ket{-}$.
+      - kind: computation
+        text: >-
+          (ב) דרך ההתפלגות: $P(+\varepsilon)=\left|\frac{\sqrt3}{2}\right|^2=\frac34$, $P(-\varepsilon)=\frac14$, ולכן $\langle\hat H\rangle=\varepsilon\left(\frac34-\frac14\right)=\frac\varepsilon2$.
+          $\hat H^2=\varepsilon^2\hat 1$, ולכן $\langle\hat H^2\rangle=\varepsilon^2$ ו-$(\Delta E)^2=\varepsilon^2-\frac{\varepsilon^2}{4}=\frac34\varepsilon^2$, $\Delta E=\frac{\sqrt3}{2}\varepsilon$.
+      - kind: computation
+        text: >-
+          דרך ישירה: $\langle\hat H\rangle=H_{11}=\frac\varepsilon2$, האיבר העליון-שמאלי של $\frac\varepsilon2\begin{pmatrix}1&\sqrt3\\\sqrt3&-1\end{pmatrix}$. ולפי דוגמה 3 בשיעור, עם
+          $\cos\gamma=\hat z\cdot\hat n_B=\frac12$: $\Delta E=\varepsilon\sin\gamma=\frac{\sqrt3}{2}\varepsilon$.
+      - kind: step
+        text: >-
+          (ג) במצב $\ket{+\hat n}$, $\langle\hat H\rangle=\varepsilon\cos\gamma$ ו-$\Delta E=\varepsilon\sin\gamma$, עם $\gamma$ הזווית בין $\hat n$ ל-$\hat n_B$. המקסימום,
+          $\Delta E=\varepsilon$, ב-$\gamma=90^\circ$: כל המצבים על המעגל הגדול הניצב ל-$\hat n_B$, ושם $\langle\hat H\rangle=0$. $\hat y$ ניצב ל-$\hat n_B$, ולכן
+          $\ket{+y}=\frac{1}{\sqrt2}(\ket{+}+i\ket{-})$ הוא מצב כזה.
+      - kind: check
+        text: >-
+          החסם של W-3.2-04: $\Delta E\le\frac{\varepsilon-(-\varepsilon)}{2}=\varepsilon$, ומתקבל בדיוק כשההסתברויות של $\pm\varepsilon$ חצי-חצי, כמו ב-$\ket{+y}$:
+          $|\braket{E=+\varepsilon|+y}|^2=\frac12\left|\frac{\sqrt3}{2}+\frac i2\right|^2=\frac12$. יחידות: $\Delta E$ ו-$\langle\hat H\rangle$ ביחידות של $\varepsilon$.
+      - kind: result
+        text: >-
+          $\pm\varepsilon$ עם $\frac{\sqrt3}{2}\ket{+}+\frac12\ket{-}$ ו-$\frac12\ket{+}-\frac{\sqrt3}{2}\ket{-}$; ב-$\ket{+}$: $\frac34$, $\frac\varepsilon2$, $\frac{\sqrt3}{2}\varepsilon$; $\Delta E=\varepsilon$
+          מקסימלית במצבים הניצבים ל-$\hat n_B$, למשל $\ket{+y}$, עם $\langle\hat H\rangle=0$.
+
+  - id: W-3.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-3.2-3]
+    prompt: >-
+      ניסוי על הרבה אטומים ממקור אחד נותן $\langle\hat S_x\rangle=\langle\hat S_y\rangle=0$ ו-$\langle\hat S_z\rangle=\frac\hbar4$.
+
+
+      (א) הראו שלא כל האטומים יכולים להיות באותו קט.
+
+
+      (ב) הראו שהערבוב $M_1$: $\ket{+}$ בהסתברות $\frac34$ ו-$\ket{-}$ בהסתברות $\frac14$, נותן את שלושת הממוצעים האלה. מצאו ערבוב $M_2$ של שני
+      מצבים $\ket{+\hat n_1}$, $\ket{+\hat n_2}$ במישור xz, בהסתברות $\frac12$ לכל אחד, שנותן אותם גם הוא.
+
+
+      (ג) הראו ש-$M_1$ ו-$M_2$ נותנים אותה הסתברות לקבל $+\frac\hbar2$ לכל ציר $\hat m$.
+
+
+      (ד) נכון או לא נכון: במקור $M_1$ כל אטום "בעצם" במצב $\ket{+}$ או במצב $\ket{-}$, ומדידות ספין יכולות לגלות את זה. נמקו.
+    answer: >-
+      (א) לקט $|\langle\hat{\vec S}\rangle|=\frac\hbar2$, כאן $\frac\hbar4$. (ב) $\hat n_{1,2}=\left(\pm\frac{\sqrt3}{2},0,\frac12\right)$. (ג) שניהם $\frac{1+\frac12 m_z}{2}$. (ד) לא נכון:
+      $M_1$ ו-$M_2$ נותנים אותן תוצאות בכל מדידת ספין.
+    solution:
+      - kind: idea
+        text: >-
+          כל הסטטיסטיקה של ערבוב של מצבי ספין במדידות של רכיבים נקבעת מ-$\vec r=\sum_kp_k\hat n_k$ (דוגמה 6 בשיעור), ו-$\langle\hat{\vec S}\rangle=\frac\hbar2\vec r$.
+          כאן $\vec r=\left(0,0,\frac12\right)$, ואותו $\vec r$ אפשר לקבל מהרבה ערבובים שונים.
+      - kind: step
+        text: >-
+          (א) כל קט הוא $\ket{+\hat n}$ לכיוון כלשהו, ולפי תוצאה 3.2.7 (ג) $|\langle\hat{\vec S}\rangle|=\frac\hbar2$. כאן $|\langle\hat{\vec S}\rangle|=\frac\hbar4\ne\frac\hbar2$.
+      - kind: computation
+        text: >-
+          (ב) לפי הנוסחה של הערבוב, $\langle\hat{\vec S}\rangle_{M_1}=\frac34\cdot\frac\hbar2\hat z+\frac14\cdot\left(-\frac\hbar2\hat z\right)=\frac\hbar4\hat z$. ל-$M_2$ צריך
+          $\frac12(\hat n_1+\hat n_2)=\left(0,0,\frac12\right)$ עם וקטורי יחידה במישור xz: $\hat n_{1,2}=\left(\pm\frac{\sqrt3}{2},0,\frac12\right)$, כלומר $\theta=60^\circ$ ו-$\varphi=0$ או $\varphi=\pi$.
+      - kind: step
+        text: >-
+          (ג) לפי דוגמה 6 (א) בשיעור, לכל ערבוב $P(+\hat m)=\frac{1+\hat m\cdot\vec r}{2}$. ל-$M_1$: $\vec r=\frac34\hat z-\frac14\hat z=\frac12\hat z$. ל-$M_2$: $\vec r=\frac12(\hat n_1+\hat n_2)=\frac12\hat z$.
+          אותו $\vec r$, ולכן $P(+\hat m)=\frac{1+\frac12m_z}{2}$ בשניהם.
+      - kind: step
+        text: >-
+          (ד) לא נכון. לפי (ג), $M_1$ ו-$M_2$ נותנים אותן הסתברויות בכל מדידה של רכיב ספין, אף שב-$M_2$ אף אטום אינו במצב $\ket{+}$ או $\ket{-}$.
+          לכן שום מדידת ספין אינה יכולה לגלות איזו רשימה של קטים הכין המקור. מה שהמדידות קובעות הוא רק $\vec r$; בשיעור 8.4 נראה את
+          האובייקט שמתאר בדיוק את זה.
+      - kind: check
+        text: >-
+          לאורך z: $M_1$ נותן $P(+z)=\frac34$ ישירות; $M_2$ נותן $\frac12\cos^230^\circ+\frac12\cos^230^\circ=\frac34$. לאורך x: $M_1$ נותן $\frac12$, ו-$M_2$
+          נותן $\frac12\cdot\frac{1+\frac{\sqrt3}{2}}{2}+\frac12\cdot\frac{1-\frac{\sqrt3}{2}}{2}=\frac12$.
+      - kind: result
+        text: >-
+          אין קט כזה; $M_1$ ו-$M_2=\left\{\left(\pm\frac{\sqrt3}{2},0,\frac12\right),\frac12\right\}$ נותנים אותו $\vec r=\frac12\hat z$, ולכן אותן הסתברויות לכל ציר; הטענה של (ד) לא נכונה.
+
+challenge:
+  - id: W-3.2-c1
+    stars: 1
+    objectives: [OBJ-3.2-2]
+    prompt: >-
+      יהי $\ket{+\hat n}$ מצב הספין בכיוון $\hat n$ עם הזוויות $(\theta,\varphi)$, ו-$\ket{+\hat n'}$ מצב הספין בכיוון $\hat n'$ עם הזוויות $(\theta',\varphi')$,
+      ותהי $\gamma$ הזווית בין שני הכיוונים, $\hat n\cdot\hat n'=\cos\gamma$.
+
+
+      (א) הראו בחישוב ישיר של המכפלה הפנימית ש-$|\braket{+\hat n'|+\hat n}|^2=\cos^2\frac\gamma2$. (בשיעור גזרנו את זה בדרך עקיפה, דרך ערכי
+      תצפית; כאן מחשבים את המכפלה עצמה.)
+
+
+      (ב) הסיקו, בלי חישוב נוסף, את $|\braket{-\hat n'|+\hat n}|^2$.
+    answer: '(א) $\frac{1+\cos\theta\cos\theta^\prime+\sin\theta\sin\theta^\prime\cos(\varphi-\varphi^\prime)}{2}=\frac{1+\cos\gamma}{2}$. (ב) $\sin^2\frac\gamma2$.'
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את המכפלה הפנימית ברכיבים, מעלים בריבוע, ומחליפים כל ריבוע וכל מכפלה של חצאי זוויות בזוויות שלמות. מה שמתקבל הוא
+          בדיוק המכפלה הסקלרית $\hat n\cdot\hat n'$ בקואורדינטות כדוריות.
+      - kind: computation
+        text: >-
+          (א) נסמן $c=\cos\frac\theta2$, $s=\sin\frac\theta2$, $c'=\cos\frac{\theta'}{2}$, $s'=\sin\frac{\theta'}{2}$, $\Delta=\varphi-\varphi'$. לפי טענה 2.2.3 (הבסיס $\ket{\pm}$ אורתונורמלי, והברא
+          מצמיד את הרכיבים): $\braket{+\hat n'|+\hat n}=c'c+e^{i\Delta}s's$, ולכן
+          $$\begin{aligned}|\braket{+\hat n'|+\hat n}|^2&=(c'c+e^{i\Delta}s's)(c'c+e^{-i\Delta}s's)\\&=c'^2c^2+s'^2s^2+2c'cs's\cos\Delta .\end{aligned}$$
+      - kind: computation
+        text: >-
+          לפי $c^2=\frac{1+\cos\theta}{2}$, $s^2=\frac{1-\cos\theta}{2}$ ו-$2cs=\sin\theta$ (ואותו דבר עם $\theta'$):
+          $c'^2c^2+s'^2s^2=\frac{(1+\cos\theta')(1+\cos\theta)+(1-\cos\theta')(1-\cos\theta)}{4}=\frac{1+\cos\theta\cos\theta'}{2}$, ו-$2c'cs's\cos\Delta=\frac12\sin\theta\sin\theta'\cos\Delta$.
+      - kind: step
+        text: >-
+          מצד שני, $\hat n\cdot\hat n'=\sin\theta\sin\theta'(\cos\varphi\cos\varphi'+\sin\varphi\sin\varphi')+\cos\theta\cos\theta'=\sin\theta\sin\theta'\cos\Delta+\cos\theta\cos\theta'$.
+          לכן $|\braket{+\hat n'|+\hat n}|^2=\frac{1+\hat n\cdot\hat n'}{2}=\frac{1+\cos\gamma}{2}=\cos^2\frac\gamma2$.
+      - kind: step
+        text: >-
+          (ב) $\ket{+\hat n'}$ ו-$\ket{-\hat n'}$ הם בסיס אורתונורמלי (תוצאה 3.2.7 (א)), ולפי טענה 2.2.3 סכום הריבועים של הרכיבים של הקט המנורמל
+          $\ket{+\hat n}$ בבסיס הזה הוא $1$. לכן $|\braket{-\hat n'|+\hat n}|^2=1-\cos^2\frac\gamma2=\sin^2\frac\gamma2$.
+      - kind: check
+        text: >-
+          $\hat n'=\hat n$: $\cos\Delta=1$ ו-$\theta'=\theta$ נותנים $\frac{1+1}{2}=1$. $\hat n'=-\hat n$ ($\theta'=\pi-\theta$, $\varphi'=\varphi+\pi$): $\frac{1-\cos^2\theta-\sin^2\theta}{2}=0$.
+          ובבדיקה מספרית בזוויות אקראיות שני האגפים שווים.
+      - kind: result
+        text: '$|\braket{+\hat n^\prime|+\hat n}|^2=\cos^2\frac\gamma2$ ו-$|\braket{-\hat n^\prime|+\hat n}|^2=\sin^2\frac\gamma2$.'
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 3'
+      year: 2013
+      problem: 'Problem 2 (Overlap of two spin one-half states)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/60df802a10bf551ca7cbe928050c366b_MIT8_05F13_ps3.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-3.2-c2
+    stars: 2
+    objectives: [OBJ-3.2-1, OBJ-3.2-2]
+    prompt: >-
+      חלקיק בעל ספין חצי במצב $\ket\chi=A\left((1+i)\ket{+}+2\ket{-}\right)$, עם $A>0$.
+
+
+      (א) מצאו את $A$.
+
+
+      (ב) מודדים את $\hat S_z$. מה ההסתברות לקבל $S_z=-\frac\hbar2$?
+
+
+      (ג) מודדים את $\hat S_x$. מה ההסתברות לקבל $+\frac\hbar2$?
+
+
+      (ד) חשבו את $\langle\hat S_y\rangle$ ואת $\Delta S_y$.
+
+
+      (ה) מצאו את הכיוון $\hat n$ של המצב על ספירת בלוך. לאורך איזה ציר מדידה תיתן $+\frac\hbar2$ בוודאות?
+
+
+      (ו) הסבירו מדוע אין מצב שבו גם $S_x$ וגם $S_z$ חדים.
+    answer: >-
+      (א) $A=\frac{1}{\sqrt6}$. (ב) $\frac23$. (ג) $\frac56$. (ד) $\langle\hat S_y\rangle=-\frac\hbar3$, $\Delta S_y=\frac{\sqrt5}{6}\hbar\approx0.373\,\hbar$. (ה) $\hat n=\left(\frac23,-\frac23,-\frac13\right)$.
+      (ו) $[\hat S_z,\hat S_x]=i\hbar\hat S_y\ne0$.
+    solution:
+      - kind: idea
+        text: >-
+          אחרי הנרמול, שלושת ערכי התצפית $\langle\sigma_i\rangle$ נותנים את הכיוון $\hat n$, ומשם כל הסתברות היא $\frac{1+\hat m\cdot\hat n}{2}$. את (ב) ו-(ג)
+          כדאי לחשב גם ישירות מכלל בורן, כבדיקה.
+      - kind: computation
+        text: >-
+          (א) $\braket{\chi|\chi}=A^2(|1+i|^2+4)=6A^2=1$, ולכן $A=\frac{1}{\sqrt6}$.
+      - kind: computation
+        text: >-
+          (ב) $P\left(S_z=-\frac\hbar2\right)=|c_-|^2=\frac46=\frac23$. (ג) $\braket{+x|\chi}=\frac{1}{\sqrt2}\cdot\frac{(1+i)+2}{\sqrt6}=\frac{3+i}{\sqrt{12}}$, ולכן $P(+x)=\frac{|3+i|^2}{12}=\frac{10}{12}=\frac56$.
+      - kind: computation
+        text: >-
+          (ד) $c_+^*c_-=\frac{(1-i)\cdot2}{6}=\frac{1-i}{3}$. לפי הגזירה של תוצאה 3.2.7 (שלב 5): $\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)=\frac23$,
+          $\langle\sigma_y\rangle=2\,\mathrm{Im}(c_+^*c_-)=-\frac23$, $\langle\sigma_z\rangle=\frac26-\frac46=-\frac13$. לכן $\langle\hat S_y\rangle=\frac\hbar2\cdot\left(-\frac23\right)=-\frac\hbar3$, ולפי
+          טענה 3.2.4 עם $\hat S_y^2=\frac{\hbar^2}{4}\hat 1$: $(\Delta S_y)^2=\frac{\hbar^2}{4}-\frac{\hbar^2}{9}=\frac{5\hbar^2}{36}$, $\Delta S_y=\frac{\sqrt5}{6}\hbar$.
+      - kind: step
+        text: >-
+          (ה) $\hat n=\langle\vec\sigma\rangle=\left(\frac23,-\frac23,-\frac13\right)$, ו-$\frac49+\frac49+\frac19=1$, כמו שקט צריך. $\cos\theta=-\frac13$, כלומר $\theta=109.5^\circ$, ו-$\varphi=-45^\circ$.
+          לאורך $\hat n$ עצמו התוצאה $+\frac\hbar2$ ודאית.
+      - kind: step
+        text: >-
+          (ו) לפי טענה 3.2.6 (ד), $[\hat S_z,\hat S_x]=i\hbar\hat S_y$. אם $\ket v$ מצב עצמי של שניהם, אז $[\hat S_z,\hat S_x]\ket v=0$, ולכן $\hat S_y\ket v=0$;
+          אבל הערכים העצמיים של $\hat S_y$ הם $\pm\frac\hbar2\ne0$, ולכן $\ket v=0$. זה אותו טיעון כמו בשיעור ל-$\hat S_x$ ו-$\hat S_y$.
+      - kind: check
+        text: >-
+          (ב) ו-(ג) מהכיוון: $P(-z)=\frac{1-n_z}{2}=\frac{1+\frac13}{2}=\frac23$ ו-$P(+x)=\frac{1+n_x}{2}=\frac{1+\frac23}{2}=\frac56$, כמו בחישוב הישיר. ו-$\Delta S_y=\frac\hbar2\sin\gamma$
+          עם $\cos\gamma=n_y=-\frac23$: $\frac\hbar2\sqrt{1-\frac49}=\frac{\sqrt5}{6}\hbar$.
+      - kind: result
+        text: >-
+          $A=\frac{1}{\sqrt6}$; $P(-z)=\frac23$; $P(+x)=\frac56$; $\langle\hat S_y\rangle=-\frac\hbar3$, $\Delta S_y=\frac{\sqrt5}{6}\hbar$; $\hat n=\left(\frac23,-\frac23,-\frac13\right)$; אין מצב עצמי משותף ל-$\hat S_x$ ו-$\hat S_z$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2009
+      problem: 'Spring 2009, Problem 1 (Spin 1/2 particles)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMSpring2009.pdf'
+      verified: '2026-12-10'
+      adapted: true

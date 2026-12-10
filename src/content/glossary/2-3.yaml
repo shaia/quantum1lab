@@ -63,3 +63,12 @@
     $[\hat B,\hat A]=-[\hat A,\hat B]$ ו-$[\hat A,\hat B\hat C]=\hat B[\hat A,\hat C]+[\hat A,\hat B]\hat C$.
   reject: ['קומוטטור']
   lesson: '2.3'
+- id: anti-hermitian-operator
+  term: אופרטור אנטי-הרמיטי
+  en: anti-Hermitian operator
+  symbol: '\hat A^\dagger=-\hat A'
+  definition: >-
+    אופרטור שהצמוד ההרמיטי שלו הוא מינוס עצמו: $\hat A^\dagger=-\hat A$. אם $\hat A$ אנטי-הרמיטי אז $i\hat A$ הרמיטי, ולהפך.
+    המחליף של שני אופרטורים הרמיטיים הוא אנטי-הרמיטי, ולכן נכתב $[\hat A,\hat B]=i\hat C$ עם $\hat C$ הרמיטי.
+  reject: []
+  lesson: '2.3'

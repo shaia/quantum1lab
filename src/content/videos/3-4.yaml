@@ -1,0 +1,36 @@
+# Videos of lesson 3.4 (the Schrödinger equation and the time-evolution operator). Each id verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below). Found through the MIT OCW 8.05 Fall 2013 lecture pages (Prof. Barton
+# Zwiebach; lecture 12 described there as "harmonic oscillator, unitary time evolution, and derived the Schrodinger
+# equation"). Start and end times from the lectures' English subtitle files on archive.org (MIT8_05F13_lec12_300k.srt:
+# "So Schrodinger dynamics, let's spend the last 20 minutes" at 53:30, ends 1:21:47; MIT8_05F13_lec13_300k.srt: "our goal
+# today is to find U given H" at 3:48.7, case one (H time independent) ends at 12:05). Lecture lengths 4910 s and 4881 s
+# (archive.org metadata). The YouTube watch pages could not be fetched (rate-limited), so the caption tracks on YouTube were
+# not checked; OCW publishes English transcripts for both. No Hebrew video of the topic was found in this session.
+- id: v-3-4-mit-dynamics
+  youtubeId: 7Nrymx1ULis
+  title: 12. Quantum Dynamics
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 3210
+  end: 4910
+  minutes: 28
+  why: >-
+    לפי התיאור של ההרצאה באתר הקורס 8.05 של MIT (סתיו 2013, מרצה: פרופ' ברטון צוויבך) ולפי התמליל שלה: בחלק האחרון
+    שלה ההתפתחות בזמן מוצגת כאופרטור אוניטרי, וממנו נגזרות משוואת שרדינגר וההרמיטיות של ההמילטוניאן. זה הכיוון ההפוך
+    לזה של השיעור; השוו לטענה 3.4.2 ולתוצאה 3.4.3.
+  verified: 2026-12-10
+- id: v-3-4-mit-time-independent
+  youtubeId: zOZw3zCLzyE
+  title: 13. Quantum Dynamics (continued) | Heisenberg Picture
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 228
+  end: 725
+  minutes: 8
+  why: >-
+    לפי התמליל של ההרצאה שאחריה באותו קורס: בדקות הראשונות מוצאים את אופרטור ההתפתחות כשנתון ההמילטוניאן, ופותרים את
+    המקרה של המילטוניאן שאינו תלוי בזמן, $U=e^{-iH(t-t_0)/\hbar}$. השוו לתוצאה 3.4.3 ולתוצאה 3.4.4. שאר ההרצאה
+    (תמונת הייזנברג) שייכת לפרק 4.
+  verified: 2026-12-10

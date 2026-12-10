@@ -1,0 +1,774 @@
+---
+id: '3.5'
+chapter: 3
+order: 5
+title: דינמיקה של מערכת שתי רמות
+subtitle: ספין בשדה מגנטי, הסתברות מעבר שעולה ויורדת בזמן, ומולקולת האמוניה
+minutes: 170
+objectives:
+  - id: OBJ-3.5-1
+    text: לחשב את ההתפתחות בזמן של מערכת שתי רמות, ובכלל זה נקיפת ספין בשדה מגנטי
+  - id: OBJ-3.5-2
+    text: לחשב הסתברות מעבר בין מצבים כפונקציה של הזמן ולזהות את תדירות התנודה
+  - id: OBJ-3.5-3
+    text: להסביר כיצד צימוד בין שני מצבים מנוונים מפצל אותם, בדוגמה של מולקולת האמוניה
+prerequisites: ['2.4', '2.5', '3.1', '3.2', '3.4']
+videos: [v-3-5-mit-two-state, v-3-5-mit-ammonia]
+figures: [fig-3-5a, fig-3-5b]
+---
+
+import BlochSphere from '~/sims/BlochSphere.astro';
+
+<Spread
+  fig="fig-3-5a"
+  n="3.5א"
+  caption="ספין חצי בשדה מגנטי לאורך ציר z. כל מצב של ספין חצי הוא, עד כדי פאזה גלובלית, המצב $\ket{+\hat n}$ של כיוון $\hat n$ כלשהו (שיעור 3.2), והחץ העבה הוא הכיוון הזה, $\hat n=\frac2\hbar\langle\hat{\vec S}\rangle$, על ספירת בלוך (כדור היחידה של שיעור 3.2). החץ הדק הוא כיוון השדה, והקו המנוקד הוא המסלול של קצה החץ העבה. בצד: $\langle\hat S_x\rangle$, $\langle\hat S_y\rangle$, $\langle\hat S_z\rangle$ ביחידות $\frac\hbar2$; בחלון הקטן: ההסתברות $P(+z)$ כפונקציה של הזמן. המחוונים θ ו-φ קובעים את המצב ב-$t=0$; גרירת הכדור מסובבת את נקודת המבט. היחידות: $\hbar=1$, ו-$\omega$ ברדיאנים ליחידת זמן. הציור הוא בנייה מדויקת מהנוסחאות של שיעור 3.4, לא חישוב מספרי."
+  figure={BlochSphere}
+  figureProps={{ mode: 'precess', presets: ['precess'], theta: 1.5707963, phi: 0, fieldTheta: 0, omega: 1, tasks: ['along-x'] }}
+>
+
+<Hook title="פירמידה עם שני צדדים">
+
+מולקולת האמוניה, $\mathrm{NH_3}$, היא פירמידה: שלושת אטומי המימן יוצרים משולש, ואטום החנקן יושב מעל המישור שלהם או מתחתיו. שתי הצורות הן תמונת ראי זו של זו, ולכן יש להן אותה אנרגיה. כדי לעבור מצורה אחת לשנייה החנקן צריך לעבור דרך מישור המימנים, ושם האנרגיה הפוטנציאלית שלו גבוהה בהרבה מהאנרגיה שיש למולקולה קרה. מולקולה קלאסית שהכינו עם החנקן "למעלה" הייתה נשארת כך.
+
+מה אומרת מכניקת הקוונטים? בשיעור הזה נבנה לשאלה מודל של שני מצבים בלבד ונפתור אותו בדיוק. אותה מתמטיקה מתארת גם ספין של אלקטרון בשדה מגנטי. מחט של מצפן שמסיטים מכיוון השדה מתנדנדת ונרגעת לאורך השדה; נראה מה עושה הספין.
+
+</Hook>
+
+<Predict
+  id="pred-3-5"
+  prompt="במודל של שני מצבים, $\ket L$ (החנקן מעל מישור המימנים) ו-$\ket R$ (החנקן מתחתיו) הם בסיס אורתונורמלי, וההמילטוניאן בבסיס הזה הוא $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ עם $A>0$: לשני המצבים אותה אנרגיה $E_0$ על האלכסון, והאיבר שמחוץ לאלכסון מצמד ביניהם. ב-$t=0$ המולקולה במצב $\ket L$. מה קורה להסתברות $P_R(t)$ למצוא את החנקן מתחת למישור?"
+  choices={[
+    '$P_R$ נשאר אפס: לחנקן אין די אנרגיה לעבור את מישור המימנים, והמולקולה נשארת בצד שבו התחילה.',
+    '$P_R$ עולה בהדרגה ומתייצב על חצי: המולקולה "מתערבבת" בין שני הצדדים, כמו מערכת שמגיעה לשיווי משקל.',
+    '$P_R$ עולה ויורד במחזוריות בין 0 ל-1: ברגעים מסוימים החנקן מתחת למישור בוודאות.',
+    '$P_R$ עולה ויורד במחזוריות, אבל לעולם אינו עולה על חצי: שני הצדדים שווים, ואף אחד מהם אינו יכול "לזכות" בכל ההסתברות.',
+  ]}
+  answer={2}
+>
+
+נחזור לשאלה הזו אחרי שנגזור את ההתפתחות בזמן, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="ספין בשדה לאורך z">
+
+<Step fig="fig-3-5a" set={{ theta: 1.5707963, phi: 0, fieldTheta: 0, omega: 1, t: 0, playing: false }}>
+
+באיור ספין חצי בשדה מגנטי לאורך ציר z. בפסקה הבאה נגזור את ההמילטוניאן שלו, $\hat H=\omega\hat S_z$; במחוון $\omega=1$. החץ העבה מצביע לאורך $+x$: זה המצב $\ket{+_x}$, המצב העצמי של $\hat S_x$ בערך העצמי $+\frac\hbar2$, ובפס הצד $\langle\hat S_x\rangle=1$ ביחידות $\frac\hbar2$. לחצו על ▶ הפעלה, ועקבו אחרי החץ ואחרי שלושת הפסים. מה קורה ל-$\langle\hat S_z\rangle$?
+
+</Step>
+
+<Step fig="fig-3-5a" set={{ theta: 1.0471976, phi: 0, fieldTheta: 0, omega: 1, t: 0, playing: false }}>
+
+עכשיו המצב ההתחלתי בזווית $60°$ מציר z. הפעילו שוב. על איזה משטח נע החץ? השוו את $\langle\hat S_z\rangle$ בתחילת התנועה ובכל רגע אחר, ושימו לב לחלון הקטן: האם $P(+z)$ משתנה?
+
+</Step>
+
+<Step fig="fig-3-5a" set={{ theta: 1.5707963, phi: 1.5707963, fieldTheta: 0, omega: 1, t: 0, playing: false }}>
+
+**משימה:** המצב ההתחלתי הוא עכשיו $\ket{+_y}$ (θ = 90°, φ = 90°): החץ לאורך $+y$. הזיזו בעצמכם את המחוון $t$, בלי ▶, עד שהחץ מצביע בדיוק לאורך $+x$ (בפס הצד $\langle\hat S_x\rangle=1$). כמה זמן זה לקח, ביחידות $\frac1\omega$: בערך $1.57$ או בערך $4.71$? מה זה אומר על כיוון הסיבוב, כשמסתכלים על הכדור מלמעלה, מ-$+z$? צעדי הטקסט מזיזים את האיור בעצמם, אבל המשימה נספרת רק כשאתם מזיזים אותו.
+
+</Step>
+
+</Explore>
+
+<Explain title="מערכת שתי רמות וספין בשדה מגנטי" id="precession-section">
+
+<Step fig="fig-3-5a" set={{ theta: 1.5707963, phi: 0, fieldTheta: 0, omega: 1, t: 0, playing: false }} id="two-level">
+
+<Note>
+**תוצאות ממוספרות.** בשיעור הזה כל התוצאות הממוספרות הן **תוצאה**: תוצאה פיסיקלית שנובעת ממשוואת שרדינגר (הנחה 3.4.1) ומההתפתחות בבסיס האנרגיה (תוצאה 3.4.4), ואחריה **גזירה** שבה כל צעד מנומק.
+</Note>
+
+**הגדרה (<Term id="two-level-system">מערכת שתי רמות</Term>).** מערכת שמרחב המצבים שלה הוא $\mathbb C^2$, עם בסיס אורתונורמלי $\ket1,\ket2$ והמילטוניאן קבוע בזמן, שהוא מטריצה הרמיטית $2\times2$. הדוגמאות בשיעור: ספין חצי ($\ket1=\ket+$, $\ket2=\ket-$), ומולקולת האמוניה ($\ket1=\ket L$, $\ket2=\ket R$). גם כשלמערכת אמיתית יש עוד מצבים, המודל טוב כל עוד ההמילטוניאן אינו מעביר אליהם הסתברות; באמוניה המצבים האחרים (תנודות, סיבובים של המולקולה) גבוהים באנרגיה, ובמולקולה קרה הם אינם משתתפים.
+
+מטריצה הרמיטית $2\times2$ היא $\begin{pmatrix}H_{11}&H_{12}\\H_{12}^*&H_{22}\end{pmatrix}$ עם $H_{11},H_{22}$ ממשיים (טענה 2.3.4 (א)). בדיקה ישירה מול מטריצות פאולי מראה שהיא שווה ל-$h_0\hat 1+h_x\sigma_x+h_y\sigma_y+h_z\sigma_z$, עם
+
+$$
+\begin{aligned}
+h_0&=\frac{H_{11}+H_{22}}2,\\
+h_z&=\frac{H_{11}-H_{22}}2,\\
+h_x-ih_y&=H_{12} ,
+\end{aligned}
+$$
+
+וכל ה-$h$ ממשיים. כלומר כל מערכת שתי רמות היא, מתמטית, ספין חצי בשדה מגנטי (את התפקיד של השדה ממלא הווקטור $(h_x,h_y,h_z)$), ותמונת החץ על <Term id="bloch-sphere">ספירת בלוך</Term> מתאימה לכולן. בבעיה W-3.5-10 בחוברת התרגול תראו שהערכים העצמיים הם $h_0\pm\sqrt{h_x^2+h_y^2+h_z^2}$; בשיעור נצטרך רק את המקרה $h_y=0$, ושם נגזור הכול במפורש.
+
+**ספין בשדה מגנטי.** לחלקיק עם ספין יש מומנט מגנטי, שהוא פרופורציוני לספין: $\hat{\vec\mu}=\gamma\hat{\vec S}$. המקדם $\gamma$ הוא ה<Term id="gyromagnetic-ratio">יחס הגירומגנטי</Term>, תכונה של החלקיק; לאלקטרון $\gamma<0$. בקורס בחשמל ומגנטיות האנרגיה של דיפול מגנטי בשדה $\vec B$ היא $U=-\vec\mu\cdot\vec B$. נכתוב אותה עם האופרטורים: בשדה $\vec B=B\hat z$,
+
+$$
+\hat H=-\gamma B\hat S_z=\omega\hat S_z,\qquad \omega=-\gamma B .
+$$
+
+לאלקטרון בשדה בכיוון $+z$, $\omega=|\gamma|B>0$. לפי $\hat S_z\ket\pm=\pm\frac\hbar2\ket\pm$, המצבים העצמיים של $\hat H$ הם $\ket+$ ו-$\ket-$, באנרגיות $E_\pm=\pm\frac{\hbar\omega}2$, וההפרש ביניהן $\Delta E=E_+-E_-=\hbar\omega$.
+
+</Step>
+
+<Step fig="fig-3-5a" set={{ theta: 1.0471976, phi: 0.5235988, fieldTheta: 0, omega: 1, t: 0, playing: false }} id="larmor">
+
+**תוצאה 3.5.1 (<Term id="spin-precession">נקיפת ספין</Term>).** יהי $\hat H=\omega\hat S_z$ עם $\omega>0$.
+
+(א) כל מצב מנורמל של ספין חצי שווה ל-$e^{i\chi}\ket{+\hat n}$, עם פאזה $\chi$ ועם כיוון $\hat n$ בזוויות $\theta\in[0,\pi]$ ו-$\varphi_0$, כאשר
+
+$$
+\ket{+\hat n}=\cos\tfrac\theta2\ket++e^{i\varphi_0}\sin\tfrac\theta2\ket- .
+$$
+
+(ב) אם $\ket{\psi(0)}=\ket{+\hat n}$, אז $\ket{\psi(t)}=e^{-i\omega t/2}\ket{+\hat n(t)}$, כאשר ל-$\hat n(t)$ אותה זווית $\theta$ והזווית האזימוטלית $\varphi(t)=\varphi_0+\omega t$.
+
+(ג) לכן
+
+$$
+\langle\hat{\vec S}\rangle(t)=\frac\hbar2\begin{pmatrix}\sin\theta\cos(\varphi_0+\omega t)\\ \sin\theta\sin(\varphi_0+\omega t)\\ \cos\theta\end{pmatrix}:
+$$
+
+הווקטור $\langle\hat{\vec S}\rangle$ מסתובב סביב ציר z, נגד כיוון השעון כשמסתכלים מ-$+z$ (מ-$+x$ אל $+y$), במהירות זוויתית $\omega$. זו <Term id="larmor-frequency">תדירות לרמור</Term>, והיא שווה ל-$\frac{\Delta E}{\hbar}$. הרכיב $\langle\hat S_z\rangle$ קבוע.
+
+**גזירה.** הרעיון: $\ket+$ ו-$\ket-$ הם מצבים עצמיים של $\hat H$, ולכן כל רכיב רק צובר את הפאזה שלו (תוצאה 3.4.4). הפאזה המשותפת היא פאזה גלובלית; מה שנשאר הוא פאזה יחסית שגדלה בקצב $\omega$, והיא בדיוק הזווית $\varphi$.
+
+**1. כל מצב הוא $\ket{+\hat n}$.** זה החישוב של שיעור 3.2 ("כל מצב הוא נקודה על כדור"), ונחזור עליו בקצרה. יהי $\ket\psi=c_+\ket++c_-\ket-$ עם $|c_+|^2+|c_-|^2=1$. נבחר $\theta\in[0,\pi]$ כך ש-$\cos\frac\theta2=|c_+|$; אז $\sin\frac\theta2=\sqrt{1-|c_+|^2}=|c_-|$, כי $\frac\theta2\in[0,\frac\pi2]$ ושם הסינוס אינו שלילי. נכתוב $c_+=|c_+|e^{i\chi}$ ו-$c_-=|c_-|e^{i(\chi+\varphi_0)}$ (כש-$c_\pm=0$ הפאזה שלו שרירותית). אז $\ket\psi=e^{i\chi}\ket{+\hat n}$. זה (א).
+
+**2. האנרגיות.** $\hat H\ket\pm=\omega\hat S_z\ket\pm=\pm\frac{\hbar\omega}2\ket\pm$.
+
+**3. התפתחות.** לפי תוצאה 3.4.4, כל רכיב מוכפל ב-$e^{-iE_\pm t/\hbar}=e^{\mp i\omega t/2}$:
+
+$$
+\begin{aligned}
+\ket{\psi(t)}&=e^{-i\omega t/2}\cos\tfrac\theta2\ket+\\
+&\quad+e^{i\omega t/2}e^{i\varphi_0}\sin\tfrac\theta2\ket- .
+\end{aligned}
+$$
+
+**4. פאזה גלובלית.** מוציאים את $e^{-i\omega t/2}$ מחוץ לסוגריים. הרכיב של $\ket-$ מקבל $e^{i\omega t/2}\cdot e^{i\omega t/2}=e^{i\omega t}$:
+
+$$
+\begin{aligned}
+\ket{\psi(t)}&=e^{-i\omega t/2}\Big(\cos\tfrac\theta2\ket+\\
+&\quad+e^{i(\varphi_0+\omega t)}\sin\tfrac\theta2\ket-\Big),
+\end{aligned}
+$$
+
+והסוגריים הם $\ket{+\hat n(t)}$ עם $\theta$ ו-$\varphi_0+\omega t$. זה (ב). לפי הנחה 3.1.1, $e^{-i\omega t/2}\ket{+\hat n(t)}$ ו-$\ket{+\hat n(t)}$ הם אותו מצב פיסיקלי.
+
+**5. ערכי התצפית.** לפי תוצאה 3.2.7, במצב $\ket{+\hat n}$ מתקיים $\langle\hat m\cdot\hat{\vec S}\rangle=\frac\hbar2\,\hat m\cdot\hat n$ לכל וקטור יחידה $\hat m$. עם $\hat m=\hat x,\hat y,\hat z$ זה $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. פאזה גלובלית אינה משנה ערך תצפית: ב-$\braket{\psi|\hat A|\psi}$ היא מופיעה פעם עם צמוד ופעם בלי, ו-$e^{-i\alpha}e^{i\alpha}=1$. לכן $\langle\hat{\vec S}\rangle(t)=\frac\hbar2\hat n(t)$, וזה (ג).
+
+**6. כיוון ותדירות.** $\varphi(t)=\varphi_0+\omega t$ גדלה עם הזמן, כלומר הקצה נע מ-$+x$ אל $+y$: נגד כיוון השעון במבט מ-$+z$. קצב השינוי של $\varphi$ הוא $\omega=\frac{E_+-E_-}{\hbar}=\frac{\Delta E}\hbar$. הזווית $\theta$ אינה משתנה, ולכן $\langle\hat S_z\rangle=\frac\hbar2\cos\theta$ קבוע. $\blacksquare$
+
+**בדיקה.** חישוב ישיר בלי תוצאה 3.2.7. במצב $c_+\ket++c_-\ket-$, לפי מטריצות פאולי,
+
+$$
+\begin{aligned}
+\langle\sigma_x\rangle&=c_+^*c_-+c_-^*c_+=2\,\mathrm{Re}(c_+^*c_-),\\
+\langle\sigma_y\rangle&=-ic_+^*c_-+ic_-^*c_+=2\,\mathrm{Im}(c_+^*c_-),\\
+\langle\sigma_z\rangle&=|c_+|^2-|c_-|^2 .
+\end{aligned}
+$$
+
+בשורה השנייה, לכל מספר מרוכב $z$:
+
+$$
+\begin{aligned}
+-iz+iz^*&=-i(z-z^*)=-i\cdot2i\,\mathrm{Im}\,z\\
+&=2\,\mathrm{Im}\,z .
+\end{aligned}
+$$
+
+בשלב 3,
+
+$$
+\begin{aligned}
+c_+^*c_-&=\cos\tfrac\theta2\sin\tfrac\theta2\,e^{i(\varphi_0+\omega t)}\\
+&=\tfrac12\sin\theta\,e^{i(\varphi_0+\omega t)},
+\end{aligned}
+$$
+
+ולכן $\langle\sigma_x\rangle=\sin\theta\cos(\varphi_0+\omega t)$ ו-$\langle\sigma_y\rangle=\sin\theta\sin(\varphi_0+\omega t)$, כמו ב-(ג). יחידות: $\omega t$ חסר ממד, כי $\omega=\frac{\Delta E}\hbar$ ביחידות של אחד חלקי זמן.
+
+<Note>
+**שלושה דברים שהגזירה אומרת.**
+
+**התדירות היא $\omega$, לא $\frac\omega2$.** כל אחד מהמקדמים מסתובב בקצב $\frac\omega2$, אבל פאזה גלובלית אינה נמדדת. הכיוון של הספין נקבע מהפאזה **היחסית**, שמסתובבת בקצב של הפרש האנרגיות חלקי $\hbar$: $\frac{\hbar\omega/2-(-\hbar\omega/2)}{\hbar}=\omega$.
+
+**הרכיב לאורך השדה נשמר.** $P(\pm z)=|c_\pm e^{\mp i\omega t/2}|^2=|c_\pm|^2$ אינן תלויות בזמן, ולכן גם $\langle\hat S_z\rangle$. רק $\langle\hat S_x\rangle$ ו-$\langle\hat S_y\rangle$ מתנודדים, וזה מה שטענה 3.4.5 צופה: $\braket{+|\hat S_x|-}=\frac\hbar2\ne0$, ואילו $\braket{+|\hat S_z|-}=0$. הקצה נע על מעגל בגובה קבוע, והחץ מטאטא חרוט סביב ציר z. זה מה שראיתם בצעד השני של החקירה.
+
+**כיוון הסיבוב במשימה.** מ-$\ket{+_y}$, עם $\varphi_0=\frac\pi2$, החץ מגיע ל-$+x$ כש-$\varphi=2\pi$, כלומר אחרי $\omega t=\frac{3\pi}2\approx4.71$: שלושה רבעים של סיבוב, כי הסיבוב הוא מ-$+x$ אל $+y$ ומשם הלאה, ולא מ-$+y$ אל $+x$.
+</Note>
+
+**כמו מגנט שמסתובב.** גם בפיסיקה הקלאסית מגנט בעל תנע זוויתי $\vec L$ ומומנט $\vec\mu=\gamma\vec L$ אינו מתיישר לאורך השדה: מומנט הכוח $\vec\mu\times\vec B$ ניצב ל-$\vec L$, ולכן $\frac{d\vec L}{dt}=\gamma\vec L\times\vec B$ מסובב את $\vec L$ סביב $\vec B$ בלי לשנות את הגודל שלו ואת הרכיב שלו לאורך השדה, במהירות זוויתית $|\gamma|B$, כמו סביבון שנוטה בשדה הכובד. מחט המצפן מתיישרת בגלל החיכוך, שמפזר את האנרגיה שלה. במודל שלנו אין חיכוך: $\hat H$ הרמיטי, הנורמה נשמרת (טענה 3.4.2) וגם התפלגות האנרגיה (תוצאה 3.4.4), ולכן הספין אינו "נרגע" לאורך השדה. הוא נוקף לעולם.
+
+בשדה בכיוון אחר הספין נוקף סביב כיוון השדה. לא נוכיח זאת כאן בכלליות (בעיית האתגר W-3.5-c2 בחוברת התרגול עושה את החישוב); בחלק הבא נגזור בדיוק את מה שמודדים בשדה נטוי, את ההסתברות של $\hat S_z$.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-3-5b"
+  n="3.5ב"
+  caption="ספין חצי בשדה מגנטי נטוי, בזווית $\theta_B$ מציר z במישור xz: $\hat H=\frac{\hbar\omega}2\left(\cos\theta_B\,\sigma_z+\sin\theta_B\,\sigma_x\right)$ עם $\omega>0$. המצב ההתחלתי הוא $\ket+$, החץ למעלה. החץ הדק הוא כיוון השדה, והקו המנוקד הוא המסלול של קצה החץ. החלון הקטן מראה את $P(+z)$ כפונקציה של הזמן, על פני שני מחזורים, ובלוח הקריאה $P_{\mathrm{flip}}=P(-z)$: ההסתברות שמדידה של $\hat S_z$ תיתן את הערך השלילי. בהמשך נראה שכל מערכת שתי רמות עם $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ מתוארת באיור הזה, עם $\ket1=\ket+$ ו-$\ket2=\ket-$. היחידות: $\hbar=1$, ו-$\omega$ ברדיאנים ליחידת זמן. הציור הוא בנייה מדויקת, לא חישוב מספרי."
+  figure={BlochSphere}
+  figureProps={{ mode: 'precess', presets: ['precess'], theta: 0, phi: 0, fieldTheta: 0.7853982, omega: 1, tasks: ['full-flip'] }}
+>
+
+<Explain title="הסתברות מעבר ופיצול רמות" id="rabi-section">
+
+<Step fig="fig-3-5b" set={{ theta: 0, phi: 0, fieldTheta: 0.7853982, omega: 1, t: 0, playing: false }} id="rabi-task">
+
+עכשיו השדה נטוי ב-$45°$ מציר z, והספין מתחיל ב-$\ket+$. הפעילו (▶) ועקבו אחרי החץ ואחרי החלון הקטן. מה ההסתברות המרבית $P_{\mathrm{flip}}$ שמדידה של $\hat S_z$ תיתן את הערך השלילי?
+
+**משימה:** מצאו בעצמכם כיוון שדה $\theta_B$ שבו הספין מתהפך לגמרי, $P_{\mathrm{flip}}>0.99$ ברגע כלשהו: הזיזו את המחוון $\theta_B$, ואחר כך את $t$, או הפעילו. מה קורה להסתברות המרבית כש-$\theta_B$ קטן? ומה לקצב התנודה כשמגדילים את $\omega$? צעדי הטקסט אינם נספרים כפתרון של משימה.
+
+</Step>
+
+<Step fig="fig-3-5b" set={{ theta: 0, phi: 0, fieldTheta: 1.0471976, omega: 1, t: 0, playing: false }} id="rabi">
+
+**תוצאה 3.5.2 (נוסחת רבי).** תהי מערכת שתי רמות עם
+
+$$
+\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}
+$$
+
+בבסיס $\ket1,\ket2$, עם $a,V$ ממשיים ולא שניהם אפס, ונסמן $\Omega=\sqrt{a^2+V^2}$.
+
+(א) הערכים העצמיים של $\hat H$ הם $\pm\Omega$.
+
+(ב) אם $\ket{\psi(0)}=\ket1$, אז ההסתברות למצוא את המערכת ב-$\ket2$ ברגע $t$ היא
+
+$$
+P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\,\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}.
+$$
+
+(ג) הוספת קבוע, $\hat H+E_c\hat 1$, מזיזה את שני הערכים העצמיים ב-$E_c$ ואינה משנה את (ב).
+
+התנודה של ההסתברות נקראת <Term id="rabi-oscillation">תנודות רבי</Term>.
+
+**גזירה.** הרעיון: נכתוב את $\hat H$ כ-$\Omega$ כפול מטריצה שאיבריה $\cos\beta$ ו-$\sin\beta$. לזו קל לנחש וקטורים עצמיים בעזרת זהויות של זווית כפולה. אחר כך אותו מתכון כמו בתוצאה 3.5.1: מפרקים את $\ket1$ לפי המצבים העצמיים, מכפילים כל רכיב בפאזה שלו, ומטילים על $\ket2$.
+
+**1. זווית.** $\Omega>0$, ו-$\left(\frac a\Omega\right)^2+\left(\frac V\Omega\right)^2=1$, ולכן יש זווית $\beta$ עם $\cos\beta=\frac a\Omega$ ו-$\sin\beta=\frac V\Omega$. אז
+
+$$
+\hat H=\Omega\begin{pmatrix}\cos\beta&\sin\beta\\\sin\beta&-\cos\beta\end{pmatrix}.
+$$
+
+**2. וקטורים עצמיים.** נסמן $c=\cos\frac\beta2$, $s=\sin\frac\beta2$, ו-$\ket{v_+}=c\ket1+s\ket2$, $\ket{v_-}=-s\ket1+c\ket2$. הרכיב הראשון של $\hat H\ket{v_+}$ הוא $\Omega(\cos\beta\,c+\sin\beta\,s)=\Omega\cos(\beta-\frac\beta2)=\Omega c$, לפי הנוסחה לקוסינוס של הפרש; השני הוא $\Omega(\sin\beta\,c-\cos\beta\,s)=\Omega\sin(\beta-\frac\beta2)=\Omega s$, לפי הנוסחה לסינוס של הפרש. לכן $\hat H\ket{v_+}=\Omega\ket{v_+}$. באותן שתי נוסחאות, הרכיבים של $\hat H\ket{v_-}$ הם $\Omega(-\cos\beta\,s+\sin\beta\,c)=\Omega s$ ו-$\Omega(-\sin\beta\,s-\cos\beta\,c)=-\Omega c$, כלומר $\hat H\ket{v_-}=-\Omega\ket{v_-}$. זה (א). והם אורתונורמליים: $c^2+s^2=1$ ו-$\braket{v_+|v_-}=-cs+sc=0$.
+
+**3. פירוק.**
+
+$$
+\begin{aligned}
+c\ket{v_+}-s\ket{v_-}&=(c^2+s^2)\ket1\\
+&\quad+(cs-sc)\ket2=\ket1 .
+\end{aligned}
+$$
+
+**4. התפתחות.** לפי תוצאה 3.4.4, עם האנרגיות $\pm\Omega$:
+
+$$
+\ket{\psi(t)}=c\,e^{-i\Omega t/\hbar}\ket{v_+}-s\,e^{i\Omega t/\hbar}\ket{v_-}.
+$$
+
+**5. הטלה על $\ket2$.** $\braket{2|v_+}=s$ ו-$\braket{2|v_-}=c$, ולכן, עם $x=\frac{\Omega t}\hbar$:
+
+$$
+\begin{aligned}
+\braket{2|\psi(t)}&=cs\left(e^{-ix}-e^{ix}\right)\\
+&=-2i\,cs\sin x\\
+&=-i\sin\beta\,\sin\frac{\Omega t}\hbar ,
+\end{aligned}
+$$
+
+לפי $e^{-ix}-e^{ix}=-2i\sin x$ ו-$2\sin\frac\beta2\cos\frac\beta2=\sin\beta$.
+
+**6. ההסתברות.** לפי כלל בורן (הנחה 3.1.3), $P_{1\to2}=|\braket{2|\psi(t)}|^2=\sin^2\beta\,\sin^2\frac{\Omega t}\hbar$, ו-$\sin^2\beta=\frac{V^2}{\Omega^2}$. זה (ב).
+
+**7. קבוע.** ל-$\hat H+E_c\hat 1$ אותם וקטורים עצמיים, בערכים $E_c\pm\Omega$. בשלב 4 כל איבר מקבל עוד גורם $e^{-iE_ct/\hbar}$, משותף לשניהם: פאזה גלובלית, שאינה משנה את ההסתברות של שלב 6. זה (ג). $\blacksquare$
+
+**בדיקה.** גבולות: כש-$V\to0$, $P_{1\to2}\to0$: בלי צימוד $\ket1$ הוא מצב עצמי של $\hat H$, ולכן סטציונרי. כש-$a=0$, $P_{1\to2}=\sin^2\frac{Vt}\hbar$, שמגיע ל-$1$. יחידות: $a$, $V$ ו-$\Omega$ הן אנרגיות, ו-$\frac{\Omega t}\hbar$ חסר ממד. וההסתברות אף פעם אינה עולה על $1$, כי $\frac{V^2}{a^2+V^2}\le1$.
+
+**איזו תדירות.** לפי $\sin^2x=\frac{1-\cos2x}2$,
+
+$$
+P_{1\to2}(t)=\frac{V^2}{2\Omega^2}\left(1-\cos\frac{2\Omega t}\hbar\right):
+$$
+
+ההסתברות מתנודדת בתדירות זוויתית $\frac{2\Omega}\hbar$, הפרש הרמות $\Omega-(-\Omega)$ חלקי $\hbar$, כמו שטענה 3.4.5 צופה. הארגומנט של $\sin^2$ הוא **חצי** מזה. זמן המחזור של ההסתברות הוא $\frac{\pi\hbar}\Omega$.
+
+**<Term id="two-level-resonance">תהודה</Term>.** ההסתברות המרבית היא $\frac{V^2}{a^2+V^2}$, והיא $1$ רק כש-$a=0$: כששתי הרמות $\ket1$ ו-$\ket2$ באותה אנרגיה לפני הצימוד. כש-$|a|\gg|V|$ ההסתברות המרבית בערך $\frac{V^2}{a^2}$, קטנה, והתנודה מהירה: הפרש אנרגיות גדול "מנתק" את שני המצבים, גם כשיש ביניהם צימוד. ואם מחכים יותר זמן, ההסתברות אינה מצטברת: היא חוזרת שוב ושוב ל-$0$.
+
+**בחזרה לאיור.** באיור 3.5ב $\hat H=\frac{\hbar\omega}2\left(\cos\theta_B\,\sigma_z+\sin\theta_B\,\sigma_x\right)$, כלומר המטריצה של תוצאה 3.5.2 עם $a=\frac{\hbar\omega}2\cos\theta_B$ ו-$V=\frac{\hbar\omega}2\sin\theta_B$; הזווית $\beta$ של הגזירה היא $\theta_B$. השדה ניצב לציר z כש-$\theta_B=90°$, וזה בדיוק $a=0$: זו הסיבה שבמשימה מצאתם היפוך מלא רק סביב $90°$. ההסתברות המרבית ב-$45°$, שקראתם באיור, היא $\frac{V^2}{a^2+V^2}$ עם $V=a$.
+
+</Step>
+
+<Step fig="fig-3-5b" set={{ theta: 0, phi: 0, fieldTheta: 1.5707963, omega: 1, t: 1.5707963, playing: false }} id="ammonia">
+
+**המודל של האמוניה.** בבסיס $\ket L,\ket R$ של ההקדמה, לשני המצבים אותה אנרגיה $E_0$, כי הם תמונת ראי זו של זו. אבל החנקן אינו נעול בצד אחד: ההמילטוניאן מכיל גם איבר שמחוץ לאלכסון, $H_{LR}=\braket{L|\hat H|R}=-A$, שמצמד בין שני הצדדים. איך חלקיק עובר מחסום שאין לו אנרגיה לעבור נראה בפרק 6; כאן $A>0$ הוא נתון של המודל. כיוון ש-$\hat H$ הרמיטי וממשי, גם $H_{RL}=-A$, ולכן $\hat H=E_0\hat 1-A\sigma_x$.
+
+**תוצאה 3.5.3 (צימוד מפצל רמות מנוונות).** יהי $\hat H=E_0\hat 1-A\sigma_x$ בבסיס $\ket1=\ket L$, $\ket2=\ket R$, עם $A>0$.
+
+(א) הערכים העצמיים הם $E_0-A$ ו-$E_0+A$, עם המצבים העצמיים
+
+$$
+\ket S=\frac{\ket L+\ket R}{\sqrt2},\qquad \ket{AS}=\frac{\ket L-\ket R}{\sqrt2} .
+$$
+
+הרמה המנוונת $E_0$ מתפצלת לשתיים, וה<Term id="energy-splitting">פיצול</Term> הוא $\Delta E=2A$.
+
+(ב) אם $\ket{\psi(0)}=\ket L$, אז
+
+$$
+\begin{aligned}
+\ket{\psi(t)}&=e^{-iE_0t/\hbar}\Big(\cos\frac{At}\hbar\ket L\\
+&\quad+i\sin\frac{At}\hbar\ket R\Big),
+\end{aligned}
+$$
+
+וההסתברות למצוא את המולקולה ב-$\ket R$ היא $P_R(t)=\sin^2\frac{At}\hbar$. היא מתנודדת בין $0$ ל-$1$, וזמן המחזור שלה $\frac{\pi\hbar}A$.
+
+**גזירה.** הרעיון: זו תוצאה 3.5.2 עם $a=0$ ו-$V=-A$, ושם $\frac{V^2}{a^2+V^2}=1$ ו-$\Omega=A$. החישוב הישיר קצר, ונותן גם את הפאזה של כל רכיב.
+
+**1. מצבים עצמיים.** $\sigma_x\ket L=\ket R$ ו-$\sigma_x\ket R=\ket L$, ולכן
+
+$$
+\begin{aligned}
+\sigma_x(\ket L\pm\ket R)&=\ket R\pm\ket L\\
+&=\pm(\ket L\pm\ket R).
+\end{aligned}
+$$
+
+מכאן $\hat H\ket S=(E_0-A)\ket S$ ו-$\hat H\ket{AS}=(E_0+A)\ket{AS}$. שניהם מנורמלים, ו-$\braket{S|AS}=\frac12(1-1)=0$. זה (א).
+
+**2. פירוק.** $\ket L=\frac{\ket S+\ket{AS}}{\sqrt2}$: חיבור שתי ההגדרות של (א) נותן $\ket S+\ket{AS}=\sqrt2\ket L$.
+
+**3. התפתחות.** לפי תוצאה 3.4.4, ואחרי הוצאת $e^{-iE_0t/\hbar}$, משותף לשני האיברים:
+
+$$
+\begin{aligned}
+\ket{\psi(t)}&=\frac{e^{-iE_0t/\hbar}}{\sqrt2}\Big(e^{iAt/\hbar}\ket S\\
+&\quad+e^{-iAt/\hbar}\ket{AS}\Big).
+\end{aligned}
+$$
+
+**4. חזרה לבסיס $\ket L,\ket R$.** נציב את (א) ונסמן $x=\frac{At}\hbar$. המקדם של $\ket L$ הוא $\frac{e^{ix}+e^{-ix}}2=\cos x$, והמקדם של $\ket R$ הוא $\frac{e^{ix}-e^{-ix}}2=i\sin x$, לפי נוסחת אוילר. זה המצב של (ב).
+
+**5. ההסתברות.** לפי כלל בורן, $P_R=|i\sin x|^2=\sin^2\frac{At}\hbar=\frac12\left(1-\cos\frac{2At}\hbar\right)$: תדירות זוויתית $\frac{2A}\hbar$, וזמן מחזור $\frac{2\pi\hbar}{2A}=\frac{\pi\hbar}A$. $\blacksquare$
+
+**בדיקה.** $P_L+P_R=\cos^2x+\sin^2x=1$ בכל רגע, ו-$P_R(0)=0$. העקבה: $(E_0-A)+(E_0+A)=2E_0=\mathrm{Tr}\,\hat H$, כמו שטענה 2.5.5 דורשת; לכן הצימוד אינו יכול להוריד את שתי הרמות יחד: אחת יורדת ב-$A$, והשנייה עולה ב-$A$. ותדירות התנודה $\frac{2A}\hbar=\frac{\Delta E}\hbar$, הפיצול חלקי $\hbar$, כמו בכל תנודה בין שתי רמות.
+
+**מספרים.** באמוניה הפיצול הוא $2A=9.87\times10^{-5}\ \mathrm{eV}$. התדירות (מחזורים בשנייה) של התנודה של $P_R$ היא
+
+$$
+\begin{aligned}
+\nu&=\frac{2A}{2\pi\hbar}=\frac{9.87\times10^{-5}\ \mathrm{eV}}{4.136\times10^{-15}\ \mathrm{eV\,s}}\\
+&=2.39\times10^{10}\ \mathrm{Hz}=23.9\ \mathrm{GHz},
+\end{aligned}
+$$
+
+וזמן המחזור $\frac1\nu=41.9\ \mathrm{ps}$. זו גם התדירות של פוטון שהאנרגיה שלו $2A$, כלומר של קרינה שמעבירה את המולקולה בין שתי הרמות: קרינת מיקרוגל. על המעבר הזה נבנה מייזר האמוניה. הפיצול זעיר, פחות מאלפית של אלקטרון-וולט, כי הצימוד בין שני הצדדים חלש.
+
+<Note kind="warn">
+**תדירות של הסתברות מול הארגומנט של הסינוס.** ב-$P_R=\sin^2\frac{At}\hbar$ הארגומנט הוא $\frac{At}\hbar$, אבל ההסתברות מתנודדת בתדירות זוויתית $\frac{2A}\hbar$, כי $\sin^2$ חוזר על עצמו כל $\pi$ ולא כל $2\pi$. מי שקורא את התדירות מתוך הארגומנט מקבל חצי מהתדירות, ופיצול של $A$ במקום $2A$.
+</Note>
+
+באיור הצעד הזה העמיד את השדה על $\theta_B=90°$ ואת הזמן על $\omega t=\frac\pi2$. בשדה הזה המטריצה של האיור היא $\frac{\hbar\omega}2\sigma_x$. זו המטריצה של האמוניה, $-A\sigma_x$ (בלי הקבוע $E_0$), אבל עם $A$ **שלילי**, $A=-\frac{\hbar\omega}2$: באמוניה, עם $A>0$, "השדה" מצביע לכיוון השלילי של ציר x, והאיור יכול להפנות את השדה רק לחצי המרחב $x\ge0$. ההבדל אינו משנה את מה שנמדד כאן. החץ נע על אותו מעגל במישור yz, אבל בכיוון ההפוך: באיור הוא עובר מ-$+z$ דרך הכיוון השלילי של ציר y, ובאמוניה הוא היה עובר דרך הכיוון החיובי שלו. ו-$P_R=\sin^2\frac{At}\hbar$ אינו תלוי בסימן של $A$, כי $\sin^2$ זוגי (ראו גם בעיה W-3.5-03 בחוברת התרגול: הסימן קובע רק איזה מהצירופים הוא מצב היסוד). בלוח הקריאה $P_{\mathrm{flip}}=0.5$: זה $\sin^2\frac\pi4$, עם $\frac{|A|t}\hbar=\frac{\omega t}2=\frac\pi4$. הפעילו את האיור ועקבו אחרי החלון הקטן: ההסתברות של $\ket-$, שממלא כאן את התפקיד של $\ket R$, עולה עד $1$ ויורדת חזרה ל-$0$, שוב ושוב.
+
+</Step>
+
+<Step fig="fig-3-5b" set={{ theta: 1.5707963, phi: 0, fieldTheta: 1.5707963, omega: 1, t: 0, playing: false }} id="ammonia-ground">
+
+<Note>
+**בחזרה לניבוי.** התשובה השלישית: $P_R(t)=\sin^2\frac{At}\hbar$ עולה ויורד במחזוריות בין $0$ ל-$1$. ברגעים שבהם $\sin^2\frac{At}\hbar=1$ החנקן מתחת למישור בוודאות.
+
+התשובה הראשונה היא האינטואיציה הקלאסית. במודל, הסיבה שהמולקולה אינה נשארת בצד שבו התחילה היא ש-$\ket L$ אינו מצב עצמי של $\hat H$ כש-$A\ne0$: הוא צירוף של שתי רמות באנרגיות שונות, $\ket L=\frac{\ket S+\ket{AS}}{\sqrt2}$, והפאזה היחסית ביניהן מסתובבת.
+
+השנייה מצפה ל"שיווי משקל". אבל במודל אין אקראיות ואין סביבה: ההתפתחות אוניטרית (תוצאה 3.4.3), ו-$P_R$ ממשיך להתנודד לעולם. מערכת אמיתית "נרגעת" רק כשהיא מעבירה אנרגיה לסביבה, ואת זה המודל אינו כולל.
+
+הרביעית מערבבת סימטריה עם חסם: הסימטריה בין הצדדים נותנת לשני המצבים אותה אנרגיה על האלכסון, כלומר $a=0$ בתוצאה 3.5.2. זו תהודה, ובתהודה המעבר **מלא**.
+</Note>
+
+**מצב היסוד אינו קופץ.** באיור החץ עכשיו לאורך ציר השדה, וכשמפעילים אותו הוא אינו זז: מצב עצמי של $\hat H$ הוא מצב סטציונרי (שיעור 3.4). (בגלל הסימן ההפוך של $A$ באיור, החץ שבו הוא הצירוף $\frac{\ket++\ket-}{\sqrt2}$ ברמה העליונה; כל מצב עצמי, עליון או תחתון, סטציונרי באותה מידה.) כך גם $\ket S$, מצב היסוד של האמוניה: הוא מתפתח רק בפאזה הגלובלית $e^{-i(E_0-A)t/\hbar}$, ו-$P(L)=P(R)=\frac12$ **בכל רגע**. מולקולה קרה במצב היסוד אינה "קופצת" בין הצדדים בתדירות $23.9\ \mathrm{GHz}$; התנודה שייכת למצב כמו $\ket L$, שמשלב את שתי הרמות.
+
+**צירוף אינו ערבוב.** ב-$\ket S$ החנקן אינו "באחד הצדדים, ואיננו יודעים באיזה". לפי טענה 3.2.8 אפשר להבחין בין השניים במדידה: מדידת אנרגיה במצב $\ket S$ נותנת $E_0-A$ בוודאות. בערבוב של חצי $\ket L$ וחצי $\ket R$, כל אחד מהם נותן $E_0-A$ או $E_0+A$ בהסתברות $|\braket{S|L}|^2=\frac12$, ולכן גם הערבוב כולו נותן $E_0+A$ בהסתברות $\frac12$.
+
+**כשהסימטריה נשברת.** שדה חשמלי לאורך ציר הפירמידה מוסיף לשני המצבים אנרגיות שונות, ואז $a\ne0$ בתוצאה 3.5.2: המעבר כבר אינו מלא. בעיית האתגר W-3.5-c1 מטפלת במקרה הזה.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-3-5-1" title="אלקטרון בשדה מגנטי: תדירות, פיצול וכיוון">
+
+לאלקטרון היחס הגירומגנטי $\gamma_e=-1.761\times10^{11}\ \mathrm{s^{-1}\,T^{-1}}$. האלקטרון בשדה $B=0.500\ \mathrm{T}$ בכיוון $+z$, וב-$t=0$ הספין שלו במצב $\ket{+_y}$, כלומר $\ket{+\hat n}$ עם $\theta=\frac\pi2$, $\varphi_0=\frac\pi2$. נתון $\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$.
+
+(א) כתבו את $\hat H$ ומצאו את $\omega$.
+
+(ב) חשבו את פיצול האנרגיה $\Delta E$ ב-$\mu\mathrm{eV}$, את התדירות $\nu=\frac\omega{2\pi}$ ב-GHz ואת זמן המחזור $T$ של הנקיפה ב-ps, שלוש ספרות משמעותיות.
+
+(ג) לאן מצביע $\langle\hat{\vec S}\rangle$ ברגעים $\frac T4$ ו-$\frac T2$? מה $\langle\hat S_z\rangle$ לאורך כל הדרך?
+
+<Solution>
+
+**נתון:** $\gamma_e=-1.761\times10^{11}\ \mathrm{s^{-1}\,T^{-1}}$, $B=0.500\ \mathrm{T}$ לאורך $+z$, $\ket{\psi(0)}=\ket{+_y}$.
+
+**מבוקש:** $\hat H$ ו-$\omega$; $\Delta E$, $\nu$, $T$; הכיוון של $\langle\hat{\vec S}\rangle$ ברבע ובחצי מחזור, ו-$\langle\hat S_z\rangle$.
+
+**רעיון:** $\hat H=-\gamma B\hat S_z=\omega\hat S_z$, ומשם הכול מתוצאה 3.5.1: $\Delta E=\hbar\omega$, והזווית $\varphi$ גדלה ב-$\omega t$.
+
+**פתרון:** (א) $\hat H=-\gamma_eB\hat S_z=\omega\hat S_z$ עם
+
+$$
+\begin{aligned}
+\omega&=-\gamma_eB=1.761\times10^{11}\cdot0.500\ \mathrm{s^{-1}}\\
+&=8.81\times10^{10}\ \mathrm{s^{-1}}.
+\end{aligned}
+$$
+
+הוא חיובי, כי $\gamma_e<0$.
+
+(ב)
+
+$$
+\begin{aligned}
+\Delta E&=\hbar\omega\\
+&=6.582\times10^{-16}\ \mathrm{eV\,s}\\
+&\quad\cdot8.805\times10^{10}\ \mathrm{s^{-1}}\\
+&=5.80\times10^{-5}\ \mathrm{eV}=58.0\ \mu\mathrm{eV}.
+\end{aligned}
+$$
+
+$\nu=\frac{\omega}{2\pi}=1.40\times10^{10}\ \mathrm{Hz}=14.0\ \mathrm{GHz}$, ו-$T=\frac1\nu=71.4\ \mathrm{ps}$.
+
+(ג) לפי תוצאה 3.5.1, $\varphi(t)=\frac\pi2+\omega t$ ו-$\theta=\frac\pi2$ קבוע. ב-$\frac T4$, $\omega t=\frac\pi2$ ו-$\varphi=\pi$: $\langle\hat{\vec S}\rangle=\frac\hbar2(-1,0,0)$, בכיוון השלילי של ציר x. ב-$\frac T2$, $\varphi=\frac{3\pi}2$: $\langle\hat{\vec S}\rangle=\frac\hbar2(0,-1,0)$, בכיוון השלילי של ציר y. כל הזמן $\langle\hat S_z\rangle=\frac\hbar2\cos\frac\pi2=0$: הספין נוקף במישור xy.
+
+**בדיקה:** $\frac{\Delta E}{2\pi\hbar}=\frac{5.796\times10^{-5}\ \mathrm{eV}}{4.136\times10^{-15}\ \mathrm{eV\,s}}=1.40\times10^{10}\ \mathrm{Hz}$, אותו $\nu$: תדירות לרמור היא הפיצול חלקי $\hbar$. יחידות: $\gamma B$ ביחידות $\mathrm{s^{-1}}$, כמו תדירות זוויתית. כיוון: מ-$+y$, סיבוב נגד כיוון השעון במבט מ-$+z$ מוביל לכיוון השלילי של ציר x, ואחר כך לכיוון השלילי של ציר y, כמו בציור.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-5-2" title="נכון או לא נכון: נקיפה, פאזות ותוצאות מדידה">
+
+קבעו אם כל טענה נכונה, ונמקו.
+
+(א) עם $\hat H=\omega\hat S_z$, ספין שמתחיל ב-$\ket+$ נוקף סביב ציר z.
+
+(ב) עם $\hat H=\omega\hat S_z$, הקט $\ket{+_x}$ חוזר לעצמו בדיוק אחרי זמן $\frac{2\pi}\omega$.
+
+(ג) מולקולת אמוניה (תוצאה 3.5.3) הוכנה במצב $\ket L$. מדידת אנרגיה יכולה לתת $E_0$.
+
+(ד) בתוצאה 3.5.2, אם מכפילים פי 2 גם את $a$ וגם את $V$, ההסתברות המרבית $P_{1\to2}$ אינה משתנה, אבל התנודה מהירה פי 2.
+
+<Solution>
+
+**נתון:** תוצאות 3.5.1–3.5.3.
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** בכל סעיף שואלים מה הוא מצב עצמי של $\hat H$, ומה רק פאזה גלובלית.
+
+**פתרון:** (א) **לא נכון.** $\ket+$ הוא מצב עצמי של $\hat H$, ולכן סטציונרי: הוא מתפתח רק בפאזה הגלובלית $e^{-i\omega t/2}$. בתוצאה 3.5.1 זה $\theta=0$: החץ על ציר z, והחרוט שלו בעל פתיחה אפס. $\langle\hat{\vec S}\rangle=\frac\hbar2\hat z$ אינו זז.
+
+(ב) **לא נכון**, אבל המצב הפיסיקלי חוזר. ב-$t=\frac{2\pi}\omega$ המקדמים מוכפלים ב-$e^{-i\omega t/2}=e^{-i\pi}=-1$ וב-$e^{i\omega t/2}=e^{i\pi}=-1$, ולכן $\ket{\psi(\frac{2\pi}\omega)}=-\ket{+_x}$: פאזה גלובלית, אותו מצב פיסיקלי (הנחה 3.1.1). הקט עצמו חוזר לעצמו רק אחרי $\frac{4\pi}\omega$.
+
+(ג) **לא נכון.** לפי הנחה 3.1.2 התוצאות האפשריות הן הערכים העצמיים, $E_0-A$ ו-$E_0+A$, ולפי כלל בורן כל אחת בהסתברות $|\braket{S|L}|^2=|\braket{AS|L}|^2=\frac12$. ערך התצפית הוא $\langle\hat H\rangle=\frac12(E_0-A)+\frac12(E_0+A)=E_0$, אבל הוא אינו תוצאה אפשרית של מדידה בודדת.
+
+(ד) **נכון.** $\frac{(2V)^2}{(2a)^2+(2V)^2}=\frac{V^2}{a^2+V^2}$, ו-$\Omega=\sqrt{(2a)^2+(2V)^2}=2\sqrt{a^2+V^2}$: הארגומנט $\frac{\Omega t}\hbar$ גדל פי 2 בכל רגע. ההסתברות המרבית תלויה רק ביחס $\frac Va$, כלומר בזווית $\beta$, ובאיור 3.5ב בזווית השדה $\theta_B$.
+
+**בדיקה:** ב-(ג), $\frac12+\frac12=1$. ב-(ב), גם בנקיפה של תוצאה 3.5.1 החץ משלים סיבוב אחרי $\frac{2\pi}\omega$, בהתאם לכך שהמצב הפיסיקלי חזר.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-5-3" title="גזרו: אופרטור ההתפתחות בלי וקטורים עצמיים">
+
+תהי מערכת שתי רמות עם $\hat H=E_c\hat 1+a\sigma_z+V\sigma_x$, עם $E_c,a,V$ ממשיים ו-$a,V$ לא שניהם אפס. נסמן $\Omega=\sqrt{a^2+V^2}$ ו-$\hat M=\frac{a\sigma_z+V\sigma_x}\Omega$.
+
+(א) הראו ש-$\hat M^2=\hat 1$. בדקו בכפל מטריצות ש-$\sigma_z\sigma_x+\sigma_x\sigma_z=0$.
+
+(ב) גזרו את אופרטור ההתפתחות:
+
+$$
+\hat U(t)=e^{-iE_ct/\hbar}\left(\cos\frac{\Omega t}\hbar\,\hat 1-i\sin\frac{\Omega t}\hbar\,\hat M\right).
+$$
+
+(ג) גזרו מ-(ב) את $P_{1\to2}(t)$ ואת $P_{1\to1}(t)$ כשהמערכת מתחילה ב-$\ket1$, והשוו לתוצאה 3.5.2.
+
+<Solution>
+
+**נתון:** $\hat H=E_c\hat 1+\Omega\hat M$, $\sigma_x^2=\sigma_z^2=\hat 1$ (טענה 3.2.6).
+
+**מבוקש:** $\hat M^2$, $\hat U(t)$, $P_{1\to2}$ ו-$P_{1\to1}$.
+
+**רעיון:** אופרטור הרמיטי שריבועו $\hat 1$ הוא "כמו המספר $\pm1$": יש לו רק הערכים העצמיים $\pm1$, ולכן כל פונקציה שלו היא צירוף של $\hat 1$ ושלו. אז לא צריך לחשב וקטורים עצמיים.
+
+**גזירה:** (א) בכפל מטריצות, $\sigma_z\sigma_x=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ ו-$\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, וסכומן אפס. לכן
+
+$$
+\begin{aligned}
+\hat M^2&=\frac{a^2\sigma_z^2+V^2\sigma_x^2+aV(\sigma_z\sigma_x+\sigma_x\sigma_z)}{\Omega^2}\\
+&=\frac{a^2+V^2}{\Omega^2}\hat 1=\hat 1 .
+\end{aligned}
+$$
+
+(ב) $\hat M$ הרמיטי, כצירוף ממשי של מטריצות הרמיטיות. אם $\hat M\ket v=\lambda\ket v$ עם $\ket v\ne0$, אז $\ket v=\hat M^2\ket v=\lambda^2\ket v$, ולכן $\lambda=\pm1$. לפי משפט 2.4.3, $\hat M=\hat P_+-\hat P_-$ ו-$\hat 1=\hat P_++\hat P_-$, כאשר $\hat P_\pm$ ההיטלים על המרחבים העצמיים (אחד מהם יכול להיות אפס). לכן $\hat H=(E_c+\Omega)\hat P_++(E_c-\Omega)\hat P_-$, ולפי הגדרה 2.4.5 ותוצאה 3.4.3, עם $x=\frac{\Omega t}\hbar$:
+
+$$
+\begin{aligned}
+\hat U(t)&=e^{-iE_ct/\hbar}\left(e^{-ix}\hat P_++e^{ix}\hat P_-\right)\\
+&=e^{-iE_ct/\hbar}\Big(\cos x\,(\hat P_++\hat P_-)\\
+&\qquad-i\sin x\,(\hat P_+-\hat P_-)\Big)\\
+&=e^{-iE_ct/\hbar}\left(\cos x\,\hat 1-i\sin x\,\hat M\right).
+\end{aligned}
+$$
+
+בשורה השנייה השתמשנו ב-$e^{\mp ix}=\cos x\mp i\sin x$. (זו גם טענה 2.4.6 (ב) עם $\hat X=\hat M$.)
+
+(ג) איברי המטריצה של $\hat M$: $\braket{2|\hat M|1}=\frac V\Omega$ ו-$\braket{1|\hat M|1}=\frac a\Omega$. לכן
+
+$$
+\begin{aligned}
+\braket{2|\hat U|1}&=-i\,e^{-iE_ct/\hbar}\,\frac V\Omega\sin x,\\
+\braket{1|\hat U|1}&=e^{-iE_ct/\hbar}\left(\cos x-i\frac a\Omega\sin x\right),
+\end{aligned}
+$$
+
+ו-$P_{1\to2}=\frac{V^2}{\Omega^2}\sin^2x$, בדיוק תוצאה 3.5.2 (ב). וגם
+
+$$
+\begin{aligned}
+P_{1\to1}&=\cos^2x+\frac{a^2}{\Omega^2}\sin^2x\\
+&=1-\frac{V^2}{\Omega^2}\sin^2x .
+\end{aligned}
+$$
+
+**בדיקה:** $P_{1\to1}+P_{1\to2}=1$. ו-$\hat U$ אוניטרי (הגורם $e^{-iE_ct/\hbar}$ מתבטל עם הצמוד שלו):
+
+$$
+\begin{aligned}
+\hat U^\dagger\hat U&=(\cos x+i\sin x\,\hat M)\\
+&\quad\cdot(\cos x-i\sin x\,\hat M)\\
+&=\cos^2x\,\hat 1+\sin^2x\,\hat M^2=\hat 1,
+\end{aligned}
+$$
+
+כי האיברים המעורבים מתבטלים. ב-$t=0$, $\hat U=\hat 1$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-5-4" title="מחוץ לתהודה: כמה עובר ומתי">
+
+במערכת שתי רמות $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ עם $a=5.00\ \mu\mathrm{eV}$ ו-$V=12.0\ \mu\mathrm{eV}$, והמערכת מתחילה ב-$\ket1$. נתון $\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$.
+
+(א) מהן רמות האנרגיה, ומהי ההסתברות המרבית למצוא את המערכת ב-$\ket2$?
+
+(ב) מתי לראשונה מתקבלת ההסתברות המרבית (ב-ps)? באיזו תדירות $\nu$ (ב-GHz) מתנודדת ההסתברות?
+
+(ג) באיזו זווית $\theta_B$ צריך להעמיד את השדה באיור 3.5ב כדי לראות את אותה הסתברות מרבית?
+
+(ד) מגדילים את $a$ ל-$12.0\ \mu\mathrm{eV}$, ו-$V$ אינו משתנה. בלי לחשב: האם ההסתברות המרבית תגדל או תקטן, והאם המקסימום הראשון יגיע מוקדם יותר או מאוחר יותר? אחר כך בדקו בחישוב.
+
+<Solution>
+
+**נתון:** $a=5.00\ \mu\mathrm{eV}$, $V=12.0\ \mu\mathrm{eV}$, $\ket{\psi(0)}=\ket1$.
+
+**מבוקש:** הרמות ו-$P_{\max}$; זמן המקסימום הראשון ו-$\nu$; $\theta_B$; ההשפעה של הגדלת $a$.
+
+**רעיון:** הכול מתוצאה 3.5.2: $\Omega=\sqrt{a^2+V^2}$, $P_{\max}=\frac{V^2}{\Omega^2}$, מקסימום ראשון כש-$\frac{\Omega t}\hbar=\frac\pi2$, וההסתברות מתנודדת בתדירות זוויתית $\frac{2\Omega}\hbar$.
+
+**פתרון:** (א) $\Omega=\sqrt{25+144}\ \mu\mathrm{eV}=13.0\ \mu\mathrm{eV}$, והרמות $E=\pm13.0\ \mu\mathrm{eV}$. $P_{\max}=\frac{144}{169}=0.852$.
+
+(ב)
+
+$$
+\begin{aligned}
+t_1&=\frac{\pi\hbar}{2\Omega}=\frac{\pi\cdot6.582\times10^{-16}\ \mathrm{eV\,s}}{2.60\times10^{-5}\ \mathrm{eV}}\\
+&=7.95\times10^{-11}\ \mathrm{s}=79.5\ \mathrm{ps}.
+\end{aligned}
+$$
+
+התדירות $\nu=\frac{2\Omega}{2\pi\hbar}=\frac{2.60\times10^{-5}\ \mathrm{eV}}{4.136\times10^{-15}\ \mathrm{eV\,s}}=6.29\ \mathrm{GHz}$.
+
+(ג) לפי "בחזרה לאיור", $\tan\theta_B=\frac Va=2.4$, ולכן $\theta_B=67.4°$.
+
+(ד) **לפני החישוב:** $a$ גדול יותר פירושו הפרש גדול יותר בין שתי הרמות לפני הצימוד, רחוק יותר מתהודה, ולכן מעבר חלקי יותר. וגם $\Omega$ גדל, ולכן התנודה מהירה יותר והמקסימום הראשון מוקדם יותר. **החישוב:** $P_{\max}=\frac{144}{144+144}=0.500$, $\Omega=\sqrt{288}\ \mu\mathrm{eV}=17.0\ \mu\mathrm{eV}$, ו-$t_1=60.9\ \mathrm{ps}$.
+
+**בדיקה:** $\frac1\nu=159\ \mathrm{ps}=2t_1$: המקסימום הראשון באמצע המחזור של ההסתברות, כמו שצריך ל-$\sin^2$. ב-$\theta_B=67.4°$ באיור, $\sin^2\theta_B=0.852$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-5-5" title="הראו: הדיפול החשמלי של מולקולת האמוניה">
+
+במודל של תוצאה 3.5.3, למולקולה דיפול חשמלי לאורך ציר הפירמידה: $D=+d$ כשהחנקן מעל המישור ו-$D=-d$ כשהוא מתחתיו. אופרטור הדיפול הוא $\hat D=d\left(\ket L\bra L-\ket R\bra R\right)$.
+
+(א) הראו ש-$\hat D$ הרמיטי, ומצאו את הערכים העצמיים שלו.
+
+(ב) המולקולה מתחילה ב-$\ket L$. הראו ש-$\langle\hat D\rangle(t)=d\cos\frac{2At}\hbar$. מהו אורך הגל של קרינה אלקטרומגנטית בתדירות הזו, עם $2A=9.87\times10^{-5}\ \mathrm{eV}$, $2\pi\hbar=4.136\times10^{-15}\ \mathrm{eV\,s}$ ו-$c=3.00\times10^8\ \mathrm{m/s}$?
+
+(ג) הראו ש-$\langle\hat D\rangle=0$ בכל רגע במצב היסוד $\ket S$. האם זה אומר שלמולקולה במצב היסוד אין צורה של פירמידה?
+
+(ד) חשבו את $\braket{S|\hat D|AS}$, והסבירו בעזרתו, לפי טענה 3.4.5, למה ב-(ב) $\langle\hat D\rangle$ מתנודד ולמה התדירות היא $\frac{2A}\hbar$.
+
+<Solution>
+
+**נתון:** $\hat D=d\left(\ket L\bra L-\ket R\bra R\right)$; המצב של תוצאה 3.5.3 (ב).
+
+**מבוקש:** הרמיטיות וערכים עצמיים; $\langle\hat D\rangle(t)$ ואורך הגל; $\langle\hat D\rangle$ ב-$\ket S$; $\braket{S|\hat D|AS}$.
+
+**רעיון:** בבסיס $\ket L,\ket R$ האופרטור הוא $d\sigma_z$. ערך התצפית שלו הוא $d(P_L-P_R)$, ואת $P_L,P_R$ נתנה תוצאה 3.5.3.
+
+**פתרון:** (א) בבסיס $\ket L,\ket R$, $\hat D=\begin{pmatrix}d&0\\0&-d\end{pmatrix}$, מטריצה ממשית ואלכסונית, ולכן שווה לצמודה ההרמיטית שלה (טענה 2.3.4 (א)). הערכים העצמיים $\pm d$, עם $\ket L$ ו-$\ket R$.
+
+(ב) לפי תוצאה 3.5.3 (ב), $P_L=\cos^2\frac{At}\hbar$ ו-$P_R=\sin^2\frac{At}\hbar$. לפי טענה 3.2.2 ו-(א),
+
+$$
+\begin{aligned}
+\langle\hat D\rangle&=d\,P_L-d\,P_R\\
+&=d\left(\cos^2\frac{At}\hbar-\sin^2\frac{At}\hbar\right)\\
+&=d\cos\frac{2At}\hbar .
+\end{aligned}
+$$
+
+התדירות $\nu=\frac{2A}{2\pi\hbar}=2.39\times10^{10}\ \mathrm{Hz}$, ואורך הגל
+
+$$
+\begin{aligned}
+\lambda&=\frac c\nu=\frac{3.00\times10^8\ \mathrm{m/s}}{2.39\times10^{10}\ \mathrm{s^{-1}}}\\
+&=1.26\times10^{-2}\ \mathrm{m}=1.26\ \mathrm{cm}.
+\end{aligned}
+$$
+
+זה תחום המיקרוגל. דיפול שמתנודד בתדירות $\nu$ פולט ובולע קרינה בתדירות הזו.
+
+(ג) $\braket{S|\hat D|S}=\frac d2\left(\braket{L|L}-\braket{R|R}\right)=0$, ואיברי ההצלבה מתאפסים כי $\braket{L|R}=0$. $\ket S$ מצב עצמי של $\hat H$, ולכן לפי שיעור 3.4 כל ערכי התצפית בו קבועים: $0$ בכל רגע. אין כאן סתירה לצורת הפירמידה. מדידה של $\hat D$ במצב $\ket S$ נותנת $D=+d$ או $D=-d$, כל אחד בהסתברות $\frac12$: בכל מדידה החנקן בצד מוגדר, והפירמידה שלמה. מה שאין במצב $\ket S$ הוא צד מועדף, ולכן הממוצע אפס. זה צירוף של שתי הפירמידות, לא פירמידה שטוחה ולא ערבוב (טענה 3.2.8).
+
+(ד) $\hat D\ket{AS}=\frac d{\sqrt2}\left(\ket L+\ket R\right)=d\ket S$, ולכן $\braket{S|\hat D|AS}=d\ne0$. לפי טענה 3.4.5, בצירוף של שתי רמות, $\langle\hat D\rangle$ מתנודד בתדירות זוויתית $\frac{E_{AS}-E_S}\hbar=\frac{2A}\hbar$ אם ורק אם האיבר הזה אינו אפס. כך זה ב-(ב).
+
+**בדיקה:** ב-$t=0$, $\langle\hat D\rangle=d$: המולקולה התחילה ב-$\ket L$. הממוצע של $\langle\hat D\rangle$ על פני מחזור הוא $0$, כמו הממוצע של הקוסינוס. ותמיד $|\langle\hat D\rangle|\le d$, כמו שממוצע של תוצאות $\pm d$ חייב.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-5-6" title="הראו: שני פולסים וביניהם נקיפה">
+
+שיטה למדידה מדויקת של תדירות לרמור. ספין חצי מתחיל ב-$\ket+$, ועובר שלושה שלבים, בכל אחד שדה קבוע אחר:
+
+1. פולס: שדה לאורך x, $\hat H_1=\omega_1\hat S_x$, למשך הזמן $t_1=\frac{\pi}{2\omega_1}$.
+2. נקיפה חופשית: שדה לאורך z, $\hat H_0=\omega_0\hat S_z$, למשך הזמן $\tau$.
+3. אותו פולס כמו בשלב 1.
+
+(א) הראו שאופרטור ההתפתחות של פולס הוא $\hat U_1=\frac{\hat 1-i\sigma_x}{\sqrt2}$. מה המצב אחרי שלב 1, ולאן מצביע $\langle\hat{\vec S}\rangle$?
+
+(ב) הראו שבסוף שלב 3 המצב הוא
+
+$$
+\ket{\psi_{\mathrm{fin}}}=-i\sin\frac{\omega_0\tau}2\ket+-i\cos\frac{\omega_0\tau}2\ket- ,
+$$
+
+ולכן $P(-z)=\cos^2\frac{\omega_0\tau}2$.
+
+(ג) איך אפשר להשתמש בזה כדי למדוד את $\omega_0$? ומה קורה כש-$\tau=0$?
+
+<Solution>
+
+**נתון:** שלושה שלבים עם המילטוניאנים קבועים; $\ket{\psi(0)}=\ket+$.
+
+**מבוקש:** $\hat U_1$ והמצב אחרי שלב 1; המצב הסופי ו-$P(-z)$; פירוש.
+
+**רעיון:** בתוך כל שלב $\hat H$ קבוע, ולכן ההתפתחות בו היא $e^{-i\hat Ht/\hbar}$ (תוצאה 3.4.3). משוואת שרדינגר היא מסדר ראשון בזמן, ולכן המצב בסוף שלב אחד הוא המצב ההתחלתי של השלב הבא, ואופרטור ההתפתחות הכולל הוא המכפלה $\hat U_1\hat U_0\hat U_1$, מימין לשמאל לפי הסדר בזמן.
+
+**פתרון:** (א) $\hat H_1=\frac{\hbar\omega_1}2\sigma_x$, ולכן $\hat U_1=e^{-i\frac{\omega_1t_1}2\sigma_x}=e^{-i\frac\pi4\sigma_x}$. לפי טענה 2.4.6 (ב), עם $\sigma_x^2=\hat 1$ ו-$\theta=-\frac\pi4$: $\hat U_1=\cos\frac\pi4\,\hat 1-i\sin\frac\pi4\,\sigma_x=\frac{\hat 1-i\sigma_x}{\sqrt2}$. אחרי שלב 1:
+
+$$
+\begin{aligned}
+\hat U_1\ket+&=\frac{\ket+-i\ket-}{\sqrt2}\\
+&=\cos\tfrac\pi4\ket++e^{-i\pi/2}\sin\tfrac\pi4\ket- ,
+\end{aligned}
+$$
+
+כלומר $\ket{+\hat n}$ עם $\theta=\frac\pi2$ ו-$\varphi=-\frac\pi2$: $\langle\hat{\vec S}\rangle=\frac\hbar2(0,-1,0)$, בכיוון השלילי של ציר y. הספין עבר מציר z אל מישור xy.
+
+(ב) נסמן $\alpha=\frac{\omega_0\tau}2$. בשלב 2, לפי תוצאה 3.4.4, $\ket+$ מוכפל ב-$e^{-i\alpha}$ ו-$\ket-$ ב-$e^{i\alpha}$:
+
+$$
+\hat U_0\hat U_1\ket+=\frac{e^{-i\alpha}\ket+-ie^{i\alpha}\ket-}{\sqrt2}.
+$$
+
+בשלב 3, $\sigma_x$ מחליף בין $\ket+$ ל-$\ket-$, ולכן
+
+$$
+\begin{aligned}
+&\frac{\hat 1-i\sigma_x}{\sqrt2}\left(u\ket++v\ket-\right)\\
+&\quad=\frac{(u-iv)\ket++(v-iu)\ket-}{\sqrt2}.
+\end{aligned}
+$$
+
+כאן $u=\frac{e^{-i\alpha}}{\sqrt2}$ ו-$v=\frac{-ie^{i\alpha}}{\sqrt2}$, ולכן $iv=\frac{e^{i\alpha}}{\sqrt2}$, כי $i\cdot(-i)=1$, ו-$iu=\frac{ie^{-i\alpha}}{\sqrt2}$. המקדם של $\ket+$ הוא
+
+$$
+\frac{u-iv}{\sqrt2}=\tfrac12\left(e^{-i\alpha}-e^{i\alpha}\right)=-i\sin\alpha ,
+$$
+
+והמקדם של $\ket-$ הוא
+
+$$
+\frac{v-iu}{\sqrt2}=\tfrac12\left(-ie^{i\alpha}-ie^{-i\alpha}\right)=-i\cos\alpha .
+$$
+
+לפי כלל בורן, $P(-z)=|-i\cos\alpha|^2=\cos^2\frac{\omega_0\tau}2$.
+
+(ג) $P(-z)$ מתנודד כפונקציה של $\tau$, בין $0$ ל-$1$, בתדירות זוויתית $\omega_0$. מודדים את $P(-z)$ בזמני המתנה שונים וסופרים תנודות: מספר גדול של תנודות על פני $\tau$ ארוך נותן את $\omega_0$ בדיוק רב, ומ-$\omega_0=|\gamma|B$ את השדה. כש-$\tau=0$, $P(-z)=1$: שני הפולסים יחד הופכים את הספין לגמרי.
+
+**בדיקה:** $\sin^2\alpha+\cos^2\alpha=1$. ב-(א), הכיוון מתאים לנקיפה של תוצאה 3.5.1 סביב $+x$: סיבוב ברבע סיבוב נגד כיוון השעון במבט מ-$+x$ מעביר את $+z$ אל הכיוון השלילי של ציר y, כמו שסיבוב סביב $+z$ מעביר את $+x$ אל $+y$. וב-$\tau=0$, $\hat U_1^2=e^{-i\frac\pi2\sigma_x}=-i\sigma_x$, ו-$-i\sigma_x\ket+=-i\ket-$, כמו בנוסחה של (ב) עם $\alpha=0$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-3.5-precession-sx', 'Q-3.5-parallel-component', 'Q-3.5-resonance', 'Q-3.5-ammonia-levels', 'Q-3.5-rabi-max']}
+/>
+
+<Watch id="v-3-5-mit-two-state" title="מערכות שתי רמות ונקיפת ספין (רשות, באנגלית)">
+
+החלק השני של הרצאה 16 בקורס 8.05 של MIT (מרצה: פרופ' ברטון צוויבך), מהדקה 39 בערך: מערכת שתי רמות כללית כספין בשדה מגנטי, ונקיפת ספין עם תדירות לרמור. השוו לתוצאה 3.5.1 ולפירוק של ההמילטוניאן לפי מטריצות פאולי בתחילת השיעור.
+
+</Watch>
+
+<Watch id="v-3-5-mit-ammonia" title="מולקולת האמוניה (רשות, באנגלית)">
+
+הרצאה 17 באותה סדרה, מהדקה החמישית בערך: מולקולת האמוניה כמערכת שתי רמות, המולקולה בשדה חשמלי ועקרון המייזר. השוו לתוצאה 3.5.3 ולבעיית האתגר W-3.5-c1.
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **מערכת שתי רמות:** מרחב המצבים $\mathbb C^2$ והמילטוניאן הרמיטי $2\times2$, שתמיד אפשר לכתוב כ-$h_0\hat 1+h_x\sigma_x+h_y\sigma_y+h_z\sigma_z$: מתמטית, ספין חצי בשדה מגנטי.
+- **ספין בשדה:** $\hat{\vec\mu}=\gamma\hat{\vec S}$, ובשדה $B\hat z$: $\hat H=\omega\hat S_z$ עם $\omega=-\gamma B$, רמות $\pm\frac{\hbar\omega}2$.
+- **תוצאה 3.5.1:** ב-$\hat H=\omega\hat S_z$, $\omega>0$, הווקטור $\langle\hat{\vec S}\rangle$ נוקף סביב z נגד כיוון השעון (מ-x אל y) בתדירות לרמור $\omega=\frac{\Delta E}\hbar$, ו-$\langle\hat S_z\rangle$ קבוע. התדירות היא $\omega$ ולא $\frac\omega2$: רק הפאזה היחסית נמדדת.
+- **תוצאה 3.5.2:** ב-$\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ הרמות $\pm\sqrt{a^2+V^2}$, ו-$P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}\hbar$. מעבר מלא רק בתהודה, $a=0$. ההסתברות מתנודדת בתדירות זוויתית $\frac{\Delta E}\hbar$, כפולה מהארגומנט של $\sin^2$ חלקי $t$.
+- **תוצאה 3.5.3:** צימוד $H_{LR}=-A$ בין שני מצבים מנוונים מפצל את $E_0$ ל-$E_0\mp A$, עם $\frac{\ket L\pm\ket R}{\sqrt2}$; מצב ממוקם מתנודד, $P_R=\sin^2\frac{At}\hbar$, וזמן המחזור $\frac{\pi\hbar}A$. מצב היסוד סטציונרי: $P(L)=P(R)=\frac12$ בכל רגע. באמוניה $2A=9.87\times10^{-5}\ \mathrm{eV}$, תדירות של $23.9\ \mathrm{GHz}$.
+
+<Formula tex="\begin{aligned}\hat H&=\omega\hat S_z:\\ \langle\hat S_x\rangle&=\frac\hbar2\sin\theta\cos(\varphi_0+\omega t),\\ \langle\hat S_y\rangle&=\frac\hbar2\sin\theta\sin(\varphi_0+\omega t),\\ \langle\hat S_z\rangle&=\frac\hbar2\cos\theta\end{aligned}" label="תוצאה 3.5.1: נקיפת ספין" />
+
+<Formula tex="P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\,\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}" label="תוצאה 3.5.2: נוסחת רבי" />
+
+<Formula tex="\begin{aligned}E_0\hat 1-A\sigma_x:&\quad E_0\mp A,\ \frac{\ket L\pm\ket R}{\sqrt2},\\ P_R(t)&=\sin^2\frac{At}{\hbar}\end{aligned}" label="תוצאה 3.5.3: פיצול רמות מנוונות" />
+
+<Revisit id="pred-3-5" />
+
+</Summary>
+
+</Page>

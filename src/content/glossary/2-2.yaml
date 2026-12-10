@@ -35,3 +35,21 @@
     עמודה של $\ket{a}$ כפול שורה של $\bra{b}$. אין לבלבל עם המכפלה הפנימית $\braket{b|a}$, שהיא מספר.
   reject: []
   lesson: '2.2'
+- id: gram-schmidt
+  term: תהליך גרם-שמידט
+  en: Gram–Schmidt process
+  definition: >-
+    בנייה שהופכת בסיס כלשהו $\ket{v_1},\dots,\ket{v_n}$ לבסיס אורתונורמלי: מכל $\ket{v_k}$ מחסירים את הרכיבים שלו
+    לאורך הווקטורים שכבר נבנו, $\ket{w_k}=\ket{v_k}-\sum_{j<k}\ket{e_j}\braket{e_j|v_k}$, ומנרמלים,
+    $\ket{e_k}=\ket{w_k}/\lVert w_k\rVert$. במרחב מרוכב הסדר במכפלה חשוב: $\braket{e_j|v_k}$, לא $\braket{v_k|e_j}$.
+  reject: ['גראם-שמידט']
+  lesson: '2.2'
+- id: kronecker-delta
+  term: הדלתא של קרונקר
+  en: Kronecker delta
+  symbol: '\delta_{mn}'
+  definition: >-
+    הסמל $\delta_{mn}$, ששווה ל-$1$ כאשר $m=n$ ול-$0$ כאשר $m\neq n$. בעזרתו תנאי האורתונורמליות של קבוצה
+    $\{\ket{n}\}$ נכתב בשורה אחת: $\braket{m|n}=\delta_{mn}$. אין לבלבל עם פונקציית הדלתא של דיראק (שיעור 0.3).
+  reject: []
+  lesson: '2.2'

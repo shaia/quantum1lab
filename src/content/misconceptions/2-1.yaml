@@ -7,7 +7,7 @@
   truth: >-
     הברא הוא השורה של הצמודים: $\bra{\psi}=(1-i,\ -2i)$, ו-$\braket{\phi|\psi}=\sum_k\phi_k^*\psi_k$. בלי הצמוד
     $(1,i)\cdot(1,i)=1+i^2=0$, כלומר וקטור שאינו אפס היה יוצא בעל "אורך" אפס.
-  remedy: { lesson: '2.1', label: 'הברא והמכפלה הפנימית במרחב מרוכב' }
+  remedy: { lesson: '2.1', anchor: 'bra-norm', label: 'הברא והמכפלה הפנימית במרחב מרוכב' }
 
 - id: MC-c2-inner-product-symmetric
   title: מתייחסים למכפלה הפנימית המרוכבת כאל סימטרית ולינארית בשני המקומות
@@ -17,7 +17,7 @@
     $\braket{\psi|\phi}=\braket{\phi|\psi}^*$, והמכפלה אנטי-לינארית בברא: $\braket{c\phi|\psi}=c^*\braket{\phi|\psi}$,
     ולינארית בקט: $\braket{\phi|c\psi}=c\braket{\phi|\psi}$. למשל ל-$\ket{\phi}=\begin{pmatrix}2\\ i\end{pmatrix}$,
     $\ket{\psi}=\begin{pmatrix}1+i\\ 1-2i\end{pmatrix}$: $\braket{\phi|\psi}=i$ אבל $\braket{\psi|\phi}=-i$.
-  remedy: { lesson: '2.1', label: 'תכונות המכפלה הפנימית' }
+  remedy: { lesson: '2.1', anchor: 'ip-properties', label: 'תכונות המכפלה הפנימית' }
 
 - id: MC-c2-norm-without-modulus
   title: מחשבים את ריבוע הנורמה כסכום ריבועי הרכיבים, בלי ערך מוחלט
@@ -27,7 +27,7 @@
   truth: >-
     $\lVert\psi\rVert^2=\braket{\psi|\psi}=\sum_k|\psi_k|^2=\sum_k\psi_k^*\psi_k$, מספר ממשי וחיובי לכל וקטור שאינו
     אפס. לווקטור הזה $\lVert\psi\rVert^2=2+2=4$. הריבוע של מספר מרוכב, $z^2$, אינו $|z|^2$.
-  remedy: { lesson: '2.1', label: 'נורמה של וקט' }
+  remedy: { lesson: '2.1', anchor: 'bra-norm', label: 'נורמה של קט' }
 
 - id: MC-c2-norm-squared-confusion
   title: מחליפים בין הנורמה לריבוע שלה
@@ -37,7 +37,7 @@
   truth: >-
     $\lVert\psi\rVert=\sqrt{\braket{\psi|\psi}}$, ומנרמלים בחלוקה ב-$\lVert\psi\rVert$: אז
     $\braket{\psi|\psi}/\lVert\psi\rVert^2=1$. במצב מנורמל $\sum_n|c_n|^2=1$, סכום הריבועים ולא סכום הערכים המוחלטים.
-  remedy: { lesson: '2.1', label: 'נרמול מצב' }
+  remedy: { lesson: '2.1', anchor: 'bra-norm', label: 'נרמול מצב' }
 
 - id: MC-c2-global-phase-matters
   title: חושבים שכפל המצב כולו בפאזה נותן מצב פיסיקלי אחר
@@ -47,7 +47,7 @@
     פאזה גלובלית אינה משנה אף גודל שהתורה מחשבת: הנורמה נשמרת, ולכל $\ket{\phi}$
     $|\braket{\phi|e^{i\alpha}\psi}|=|e^{i\alpha}|\,|\braket{\phi|\psi}|=|\braket{\phi|\psi}|$. שני הקטים מתארים
     אותו מצב פיסיקלי. (בשיעור 2.3 נראה שגם $\braket{\psi|\hat A|\psi}$ אינו משתנה.)
-  remedy: { lesson: '2.1', label: 'פאזה גלובלית' }
+  remedy: { lesson: '2.1', anchor: 'phases', label: 'פאזה גלובלית' }
 
 - id: MC-c2-relative-phase-irrelevant
   title: חושבים שגם פאזה יחסית בין מחוברים אינה משנה את המצב
@@ -57,7 +57,7 @@
     רק פאזה שמכפילה את כל הקט אינה משנה את המצב. פאזה יחסית בין מחוברים משנה מכפלות פנימיות: עם
     $\ket{\phi}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$ ו-$\ket{\psi_\pm}=\frac{1}{\sqrt2}(\ket{1}\pm\ket{2})$ מקבלים
     $\braket{\phi|\psi_+}=1$ אבל $\braket{\phi|\psi_-}=0$.
-  remedy: { lesson: '2.1', label: 'פאזה גלובלית ופאזה יחסית' }
+  remedy: { lesson: '2.1', anchor: 'phases', label: 'פאזה גלובלית ופאזה יחסית' }
 
 - id: MC-c2-cs-equality-only-equal
   title: חושבים ששוויון באי-שוויון קושי-שוורץ מתקבל רק כששני הווקטורים שווים
@@ -66,7 +66,7 @@
   truth: >-
     השוויון מתקבל בדיוק כשהווקטורים תלויים לינארית, $\ket{\psi}=c\ket{\phi}$ עם $c$ מרוכב כלשהו. למשל
     $\ket{\psi}=i\ket{\phi}$: $|\braket{\phi|\psi}|=|i|\,\lVert\phi\rVert^2=\lVert\phi\rVert\,\lVert\psi\rVert$.
-  remedy: { lesson: '2.1', label: 'אי-שוויון קושי-שוורץ' }
+  remedy: { lesson: '2.1', anchor: 'cauchy-schwarz', label: 'אי-שוויון קושי-שוורץ' }
 
 - id: MC-c2-independent-means-orthogonal
   title: מבלבלים בין בלתי תלויים לינארית לבין אורתוגונליים
@@ -76,4 +76,4 @@
     אורתוגונליות היא $\braket{\phi|\psi}=0$, תנאי חזק בהרבה מאי-תלות. $\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-
     $\begin{pmatrix}1\\ i\end{pmatrix}$ בלתי תלויים אבל $\braket{\phi|\psi}=1+i\neq0$. כל קבוצה אורתוגונלית
     (בלי וקטור האפס) בלתי תלויה, ולא להפך.
-  remedy: { lesson: '2.1', label: 'אורתוגונליות' }
+  remedy: { lesson: '2.1', anchor: 'orthogonality', label: 'אורתוגונליות' }

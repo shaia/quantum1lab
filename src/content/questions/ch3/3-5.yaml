@@ -209,25 +209,26 @@ questions:
     objectives: [OBJ-3.5-3]
     level: mid
     prompt: >-
-      במולקולת האמוניה הפיצול בין שתי הרמות הוא $2A=9.87\times10^{-5}\ \mathrm{eV}$. המולקולה מתחילה ב-$\ket L$. מהי התדירות $\nu$ (מחזורים
-      בשנייה) שבה ההסתברות $P_R(t)$ מתנודדת? (ב-GHz, שלוש ספרות משמעותיות)
-    answer: 23.865553825
-    unit: GHz
+      במולקולת האמוניה הפיצול בין שתי הרמות הוא $2A=9.87\times10^{-5}\ \mathrm{eV}$. המולקולה מתחילה ב-$\ket L$. אחרי כמה זמן היא נמצאת
+      לראשונה ב-$\ket R$ בוודאות? (ב-ps, שלוש ספרות משמעותיות; $\hbar=6.582\times10^{-16}\ \mathrm{eV\,s}$)
+    answer: 20.950697551
+    unit: ps
     tolerance: 0.005
     correctFeedback: >-
-      נכון, $\nu=\frac{2A}{2\pi\hbar}=\frac{9.87\times10^{-5}}{4.13567\times10^{-15}}\ \mathrm{Hz}\approx23.9\ \mathrm{GHz}$. זו גם התדירות של הפוטון שמעביר
-      בין שתי הרמות: על המעבר הזה נבנה מייזר האמוניה.
+      נכון. $P_R=\sin^2\frac{At}{\hbar}=1$ לראשונה כש-$\frac{At}{\hbar}=\frac\pi2$, כלומר $t=\frac{\pi\hbar}{2A}=\frac{\pi\cdot6.582\times10^{-16}\ \mathrm{eV\,s}}{9.87\times10^{-5}\ \mathrm{eV}}\approx21.0\ \mathrm{ps}$:
+      חצי מזמן המחזור של $P_R$, שהוא $\frac{\pi\hbar}{A}=41.9\ \mathrm{ps}$.
     wrongFeedback: >-
-      $P_R=\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$: התדירות הזוויתית $\frac{2A}{\hbar}$, והתדירות $\nu=\frac{2A}{2\pi\hbar}$.
+      לפי תוצאה 3.5.3, $P_R=\sin^2\frac{At}{\hbar}$. מצאו את ה-$t>0$ הראשון שבו הסינוס בריבוע שווה ל-$1$, וזכרו ש-$A$ הוא חצי מהפיצול.
     commonWrong:
-      - value: 11.932776912
+      - value: 41.901395096
         feedback: >-
-          $\frac{A}{2\pi\hbar}$: קראתם את התדירות מהארגומנט של $\sin^2$. $\sin^2$ מכפיל את התדירות: $\sin^2u=\frac{1-\cos2u}{2}$.
+          $\frac{\pi\hbar}{A}$ הוא זמן המחזור של $P_R$: אחריו המולקולה חזרה ל-$\ket L$. ב-$\ket R$ היא בוודאות באמצע המחזור.
+      - value: 10.475348776
+        feedback: >-
+          $\frac{\pi\hbar}{4A}$: השתמשתם ב-$\sin^2\frac{2At}{\hbar}$, עם הפיצול במקום $A$ בארגומנט. הפיצול $2A$ הוא התדירות של
+          $\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$, לא הארגומנט של הסינוס בריבוע.
         misconception: MC-c3-sin-squared-frequency
-      - value: 149.951697117
-        feedback: >-
-          $\frac{2A}{\hbar}\approx1.50\times10^{11}\ \mathrm{s^{-1}}$ היא התדירות הזוויתית. מחזורים בשנייה: חלקו ב-$2\pi$.
-    hints: ['$\nu=\Delta E/(2\pi\hbar)$.']
+    hints: ['$A=4.935\times10^{-5}\ \mathrm{eV}$.']
 
   - id: Q-3.5-tilted-field
     type: expr
@@ -241,10 +242,10 @@ questions:
     variables: [omega, t, alpha]
     domain: [0.3, 1.4]
     correctFeedback: >-
-      נכון. $(\hat n\cdot\vec\sigma)^2=\mathbb 1$, ולכן $\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$\braket{-|\hat U|+}=-i\sin\frac{\omega t}{2}\sin\alpha$.
+      נכון. $(\hat n\cdot\vec\sigma)^2=\hat 1$, ולכן $\hat U(t)=\cos\frac{\omega t}{2}\,\hat 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$\braket{-|\hat U|+}=-i\sin\frac{\omega t}{2}\sin\alpha$.
       בתמונת הנקיפה: הספין נוקף על חרוט סביב $\hat n$ ומגיע לכל היותר לזווית $2\alpha$ מציר z.
     wrongFeedback: >-
-      כתבו $\hat H=\frac{\hbar\omega}{2}\hat n\cdot\vec\sigma$ והשתמשו ב-$e^{-i\phi\,\hat n\cdot\vec\sigma}=\cos\phi\,\mathbb 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
+      כתבו $\hat H=\frac{\hbar\omega}{2}\hat n\cdot\vec\sigma$ והשתמשו ב-$e^{-i\phi\,\hat n\cdot\vec\sigma}=\cos\phi\,\hat 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
     commonWrong:
       - expr: 'sin(omega*t/2)^2'
         feedback: >-
@@ -314,6 +315,40 @@ questions:
           מצב עצמי של $\hat H$ הוא סטציונרי, ושום הסתברות בו אינה משתנה. הקפיצות מוכיחות ש-$\ket L$ אינו מצב עצמי.
         misconception: MC-c3-localised-state-stationary
 
+  - id: Q-3.5-no-equilibrium
+    type: twotier
+    objectives: [OBJ-3.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מערכת שתי רמות מבודדת עם $\hat H=\begin{pmatrix}0&V\\V&0\end{pmatrix}$, $V>0$, מתחילה ב-$\ket1$. אחרי זמן ארוך מאוד,
+      $t\gg\frac{\hbar}{V}$, ההסתברות $P_2(t)$ למצוא אותה ב-$\ket2$ מתייצבת על $\tfrac12$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $P_2(t)=\sin^2\frac{Vt}{\hbar}$ ממשיכה לעלות עד $1$ ולרדת עד $0$ בכל זמן, ארוך ככל שיהיה. רק הממוצע שלה על פני
+          מחזור הוא $\tfrac12$.
+      - text: נכון
+        feedback: >-
+          ההתפתחות אוניטרית ואין בה אקראיות. לפי נוסחת רבי עם $a=0$, $P_2(t)=\sin^2\frac{Vt}{\hbar}$, שאינה מתייצבת לעולם.
+        misconception: MC-c3-two-level-equilibrates
+    reasons:
+      - text: '$P_2(t)=\sin^2\frac{Vt}{\hbar}$ מחזורית; במערכת מבודדת אין מנגנון שמשכיח את הפאזה היחסית בין שתי הרמות'
+        correct: true
+        feedback: >-
+          בדיוק. הפאזה היחסית בין שני המצבים העצמיים מסתובבת בקצב קבוע $\frac{2V}{\hbar}$, ואינה "מתערבבת". התייצבות דורשת
+          סביבה שהמערכת מעבירה אליה אנרגיה.
+      - text: 'אחרי הרבה תנודות המערכת "שוכחת" מאיפה התחילה, ושני המצבים מתמלאים באופן שווה'
+        feedback: >-
+          זו התמונה של שיווי משקל תרמי, שדורש סביבה. כאן $P_2(t)$ חוזרת בדיוק ל-$0$ אחרי כל זמן מחזור $\frac{\pi\hbar}{V}$.
+        misconception: MC-c3-two-level-equilibrates
+      - text: 'האנרגיה נשמרת, ולכן ההסתברויות של $\ket1$ ושל $\ket2$ חייבות להשתוות'
+        feedback: >-
+          מה שנשמר הוא התפלגות האנרגיה: ההסתברויות של המצבים העצמיים $\frac{\ket1\pm\ket2}{\sqrt2}$, $\tfrac12$ כל אחד, מההתחלה. $\ket1$
+          ו-$\ket2$ אינם מצבים עצמיים, וההסתברויות שלהם משתנות.
+        misconception: MC-c3-energy-distribution-changes
+
   - id: Q-3.5-precession-derive
     type: rank
     objectives: [OBJ-3.5-1]
@@ -350,11 +385,11 @@ questions:
     variables: [a, V, t, hbar]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\hat H=\Omega\,\hat m\cdot\vec\sigma$ עם $\Omega=\sqrt{a^2+V^2}$ ו-$\hat m=\frac{(V,0,a)}{\Omega}$; $(\hat m\cdot\vec\sigma)^2=\mathbb 1$, ולכן
-      $\hat U=\cos\frac{\Omega t}{\hbar}\,\mathbb 1-i\sin\frac{\Omega t}{\hbar}\,\hat m\cdot\vec\sigma$ ו-$\braket{2|\hat U|1}=-i\frac{V}{\Omega}\sin\frac{\Omega t}{\hbar}$.
+      נכון. $\hat H=\Omega\,\hat m\cdot\vec\sigma$ עם $\Omega=\sqrt{a^2+V^2}$ ו-$\hat m=\frac{(V,0,a)}{\Omega}$; $(\hat m\cdot\vec\sigma)^2=\hat 1$, ולכן
+      $\hat U=\cos\frac{\Omega t}{\hbar}\,\hat 1-i\sin\frac{\Omega t}{\hbar}\,\hat m\cdot\vec\sigma$ ו-$\braket{2|\hat U|1}=-i\frac{V}{\Omega}\sin\frac{\Omega t}{\hbar}$.
       בדיקות: ב-$a=0$ חוזרים ל-$\sin^2\frac{Vt}{\hbar}$, וב-$V\to0$ ההסתברות $0$.
     wrongFeedback: >-
-      כתבו $\hat H=a\sigma_z+V\sigma_x=\Omega\,\hat m\cdot\vec\sigma$ עם וקטור יחידה $\hat m$, והשתמשו ב-$e^{-i\phi\,\hat m\cdot\vec\sigma}=\cos\phi\,\mathbb 1-i\sin\phi\,\hat m\cdot\vec\sigma$.
+      כתבו $\hat H=a\sigma_z+V\sigma_x=\Omega\,\hat m\cdot\vec\sigma$ עם וקטור יחידה $\hat m$, והשתמשו ב-$e^{-i\phi\,\hat m\cdot\vec\sigma}=\cos\phi\,\hat 1-i\sin\phi\,\hat m\cdot\vec\sigma$.
     commonWrong:
       - expr: 'sin(V*t/hbar)^2'
         feedback: >-

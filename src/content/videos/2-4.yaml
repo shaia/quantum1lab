@@ -1,0 +1,34 @@
+# Videos of lesson 2.4 (eigenvalues and the spectral theorem). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200,
+# title and channel as below). Lengths from the watch page's lengthSeconds (1035 s and 5340 s). Caption tracks from the
+# watch page's caption list: PFDu9oVAE-g has human tracks in English and Hebrew (vssId ".en", ".iw"); Oi-JCJePLlc has a
+# human English track (".en"). The start and end of the MIT excerpt come from the OCW transcript of the lecture
+# (8.05 Fall 2013, Lecture 11, file c36976470d9a77bf4fb63138f882e090_Oi-JCJePLlc.srt, opened 2026-12-10): the statement
+# of the spectral theorem at 56:28, the proof of one direction from 58:54, and a short sketch of the other from 1:01:56,
+# after which he moves on to simultaneous diagonalization at 63:32 (reviewer, from the same .srt: "OK but let's take it
+# for granted now" at 63:22, "Then we have the next thing" at 63:32).
+- id: v-2-4-3b1b-eigen
+  youtubeId: PFDu9oVAE-g
+  title: Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra
+  channel: 3Blue1Brown
+  lang: en
+  captions: [en, he]
+  start: 0
+  minutes: 17
+  why: >-
+    לפי הכותרת והתיאור: הבנה חזותית של וקטורים עצמיים, ערכים עצמיים והתועלת של בסיס עצמי, למטריצות ממשיות. זו התמונה
+    הגאומטרית שמאחורי הגדרה 2.4.1 ומאחורי השאלה של הפתיחה: מה עושה מטריצה בבסיס שכולו וקטורים עצמיים.
+  verified: 2026-12-10
+- id: v-2-4-mit-spectral
+  youtubeId: Oi-JCJePLlc
+  title: 11. Uncertainty Principle and Compatible Observables (continued)
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 3388
+  end: 3812
+  minutes: 7
+  why: >-
+    לפי התמליל של ההרצאה באתר MIT OCW (קורס 8.05, סתיו 2013, מרצה: פרופ' ברטון צוויבך): מהדקה 56 הוא מנסח את משפט
+    הפירוק הספקטרלי, בסיס אורתונורמלי של וקטורים עצמיים לאופרטור נורמלי על מרחב מרוכב, ומשרטט את ההוכחה: קיום וקטור
+    עצמי מעל המרוכבים והקטנת הממד צעד אחר צעד. השוו למשפט 2.4.3.
+  verified: 2026-12-10

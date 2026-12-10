@@ -1,0 +1,357 @@
+---
+chapter: 3
+title: 'סיכום פרק 3: הנחות היסוד ומשוואת שרדינגר'
+---
+
+## הרעיון הגדול
+
+בפרק 2 בנינו שפה: קטים, מכפלה פנימית, אופרטורים הרמיטיים, ערכים עצמיים ופירוק ספקטרלי. פרק 3 מחבר את השפה הזו לניסוי בחמש **הנחות יסוד**. ארבע מהן מדברות על רגע אחד: מצב הוא וקטור מנורמל, ופאזה גלובלית אינה נמדדת (הנחה 3.1.1); גודל מדיד הוא אופרטור הרמיטי, והתוצאות האפשריות הן הערכים העצמיים שלו בלבד (הנחה 3.1.2); ההסתברות של תוצאה היא ריבוע הערך המוחלט של האמפליטודה, ועם ניוון סכום על כל המרחב העצמי (הנחה 3.1.3, כלל בורן); ומדידה משנה את המצב: היא מטילה אותו על המרחב העצמי של התוצאה (הנחה 3.1.4, קריסת המצב). החמישית מדברת על הזמן שבין מדידות: $i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}$ (הנחה 3.4.1, משוואת שרדינגר).
+
+כל השאר נגזר. מכלל בורן יוצאים הממוצע והפיזור של תוצאות, ערך התצפית ואי-הוודאות. משני הכתמים של שטרן-גרלך ומההסתברות $\frac12$ לצירים ניצבים יוצא המודל המלא של ספין חצי, עם מטריצות פאולי, חצי הזווית וספירת בלוך. מאי-שוויון קושי-שוורץ יוצא אי-שוויון רוברטסון, שהוא תכונה של המצב ולא של המכשיר. ומההרמיטיות של $\hat H$ יוצאים שימור הנורמה, אופרטור התפתחות אוניטרי, ומתכון אחד לכל בעיה של התפתחות בזמן: מפרקים לפי רמות האנרגיה, וכל רכיב מסתובב בפאזה $e^{-iE_kt/\hbar}$ משלו.
+
+החוט שעובר בכל הפרק הוא ההבדל בין פאזה גלובלית לפאזה יחסית. פאזה גלובלית אינה נמדדת: לא בהנחה 3.1.1, לא בבחירת האפס של האנרגיה, ולא בסיבוב של מצב סטציונרי. פאזה יחסית היא הכיוון על ספירת בלוך, היא מה שמבדיל צירוף מערבוב, והיא מה שמסתובב בתדירויות בוהר: הנקיפה של ספין בשדה, תנודות רבי, והתנודה של מולקולת האמוניה בין שני צדדיה.
+
+| השיעור | השאלה | הכלי המרכזי |
+|---|---|---|
+| 3.1 הנחות היסוד | מה אפשר למדוד, באיזו הסתברות, ומה קורה למצב במדידה | כלל בורן עם ניוון, קריסת המצב, סדרת מדידות (טענה 3.1.7) |
+| 3.2 ערך תצפית וספין | מה הממוצע והפיזור של התוצאות, ואיך בנוי הספין | ערך תצפית כמכפלה פנימית, אי-ודאות כסטיית תקן, מטריצות פאולי, תוצאה 3.2.7 |
+| 3.3 אי-הוודאות | אילו זוגות גדלים אפשר לקבוע יחד, ובאיזה מחיר | גדלים תואמים, משפט 3.3.2 (רוברטסון), מצבי שוויון, מדידה משותפת |
+| 3.4 משוואת שרדינגר | איך מצב משתנה בין מדידות | שימור הנורמה, אופרטור ההתפתחות, התפתחות בבסיס האנרגיה, מצבים סטציונריים |
+| 3.5 מערכת שתי רמות | מה קורה לספין בשדה ולשתי רמות מצומדות | נקיפת לרמור, נוסחת רבי, פיצול רמות מנוונות |
+
+## מה חייבים לזכור
+
+### הנחות היסוד (<LessonLink id="3.1">שיעור 3.1</LessonLink>)
+
+- **הנחה 3.1.1 (מצב):** המצב של מערכת פיסיקלית ברגע נתון מתואר בווקטור מנורמל $\ket\psi$ במרחב המצבים שלה, $\braket{\psi|\psi}=1$. כל וקטור מנורמל הוא מצב אפשרי; בפרט, כל צירוף לינארי מנורמל של מצבים הוא מצב. שני וקטורים מנורמלים שנבדלים רק בפאזה גלובלית, $\ket\psi$ ו-$e^{i\alpha}\ket\psi$ עם $\alpha$ ממשי, מתארים אותו מצב פיסיקלי. פאזה יחסית כן נמדדת: $\ket{+_x}$ ו-$\ket{-_x}$ נבדלים רק בסימן של רכיב אחד, ומנתח $x$ מעביר את הראשון תמיד ואת השני אף פעם (<LessonLink id="3.1" anchor="state-postulate">הנחה 3.1.1</LessonLink>).
+- **הנחה 3.1.2 (גודל נצפה):** לכל גודל פיסיקלי מדיד $A$ מתאים אופרטור הרמיטי $\hat A$ על מרחב המצבים. התוצאה של מדידה של $A$ היא תמיד אחד מהערכים העצמיים של $\hat A$, ורק הם, בכל מצב שבו המערכת נמצאת. ההרמיטיות נותנת ערכים עצמיים ממשיים (משפט 2.4.2) ופירוק ספקטרלי (משפט 2.4.3):
+
+  $$
+  \hat A=\sum_a a\,\hat P_a,\qquad \sum_a\hat P_a=\hat 1,
+  $$
+
+  כאשר $a$ רץ על הערכים העצמיים **השונים** ו-$\hat P_a$ הוא ההיטל על המרחב העצמי של $a$. האיברים שעל האלכסון של המטריצה אינם תוצאות: ל-$\hat S_x$ הם אפס, ומדידה נותנת רק $\pm\frac\hbar2$. גם ערכים עצמיים ממשיים אינם מספיקים: בלי בסיס אורתונורמלי של וקטורים עצמיים ההסתברויות אינן מסתכמות ל-$1$ (<LessonLink id="3.1" anchor="observable">הנחה 3.1.2</LessonLink>).
+- **הנחה 3.1.3 (כלל בורן):** יהי $\hat A=\sum_a a\,\hat P_a$ הפירוק הספקטרלי של גודל נצפה, ו-$\ket\psi$ מצב מנורמל. ההסתברות שמדידה של $A$ תיתן את הערך העצמי $a$ היא
+
+  $$
+  \begin{aligned}
+  P(a)&=\braket{\psi|\hat P_a|\psi}\\
+  &=\sum_{k=1}^{g_a}\big|\braket{a,k|\psi}\big|^2,
+  \end{aligned}
+  $$
+
+  כאשר $\ket{a,1},\dots,\ket{a,g_a}$ הוא בסיס אורתונורמלי כלשהו של המרחב העצמי של $a$, ו-$g_a$ הוא הממד של המרחב הזה (הניוון של $a$). כשאין ניוון, $g_a=1$, ו-$P(a)=|\braket{a|\psi}|^2$. הסכום אינו תלוי בבסיס שבוחרים במרחב העצמי, אף שכל מחובר לבדו תלוי בו. במצב שאינו מנורמל, $P(a)=\frac{\braket{\psi|\hat P_a|\psi}}{\braket{\psi|\psi}}$ (<LessonLink id="3.1" anchor="born">הנחה 3.1.3</LessonLink>, <LessonLink id="3.1" anchor="degenerate">כלל בורן עם ניוון</LessonLink>).
+- **הנחה 3.1.4 (קריסת המצב):** אם מדידה של $A$ במצב $\ket\psi$ נתנה את הערך העצמי $a$, אז מיד אחרי המדידה המצב הוא
+
+  $$
+  \ket{\psi_a}=\frac{\hat P_a\ket\psi}{\lVert\hat P_a\ket\psi\rVert}.
+  $$
+
+  בלי ניוון זה $\ket a$, עד כדי פאזה גלובלית. עם ניוון זה **אינו** וקטור בסיס: המדידה מוחקת את הרכיב שמחוץ למרחב העצמי ושומרת על היחס בין הרכיבים שבתוכו; ב-$\frac13(2\ket1+\ket2+2\ket3)$ עם התוצאה של המרחב העצמי שנפרש על ידי $\ket1,\ket2$ המצב אחרי המדידה הוא $\frac{1}{\sqrt5}(2\ket1+\ket2)$ (<LessonLink id="3.1" anchor="collapse">הנחה 3.1.4</LessonLink>).
+- **טענה 3.1.5 (ההסתברויות מסתכמות ל-1):** לכל גודל נצפה $\hat A$ ולכל מצב מנורמל $\ket\psi$: $P(a)=\lVert\hat P_a\ket\psi\rVert^2$, ולכן $0\le P(a)\le1$ לכל ערך עצמי $a$, ו-$\sum_aP(a)=1$. ההוכחה צריכה $\hat P_a^2=\hat P_a=\hat P_a^\dagger$ ו-$\sum_a\hat P_a=\hat 1$; בלי הרמיטיות, או בלי נרמול, הסכום אינו $1$ (<LessonLink id="3.1" anchor="collapse">טענה 3.1.5</LessonLink>).
+- **טענה 3.1.6 (מדידה חוזרת):** אם מדידה של $A$ נתנה את $a$, ומיד אחריה מודדים שוב את $A$, התוצאה היא $a$ בהסתברות $1$. "מיד" נחוץ: התפתחות בזמן, או מדידה של גודל אחר בין שתי המדידות, יכולות להעלים את הוודאות. ולהפך, תוצאה ודאית פירושה מצב עצמי (<LessonLink id="3.1" anchor="repeat">טענה 3.1.6</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-4">דוגמה 4</LessonLink>).
+- **טענה 3.1.7 (סדרת מדידות):** יהיו $\hat A$ ו-$\hat B$ גדלים נצפים בלי ניוון, עם וקטורים עצמיים $\ket a$ ו-$\ket b$. המערכת במצב $\ket\psi$; מודדים את $A$, ומיד אחר כך את $B$. ההסתברות שהמדידה הראשונה תיתן $a$ והשנייה $b$ היא
+
+  $$
+  P(a\to b)=\big|\braket{a|\psi}\big|^2\,\big|\braket{b|a}\big|^2 .
+  $$
+
+  $|\braket{b|a}|^2$ לבדו הוא ההסתברות **המותנית** $P(b\mid a)$, לא ההסתברות של הסדרה. בשרשרת $z$, $x$, $z$ של הפתיחה: $\frac12\cdot\frac12=\frac14$, ובלי המנתח האמצעי $0$ (<LessonLink id="3.1" anchor="sequence">טענה 3.1.7</LessonLink>).
+- **טענה 3.1.7א (סדרת מדידות, גם עם ניוון):** לכל שני גדלים נצפים $\hat A,\hat B$, אם מודדים את $A$ ומיד אחר כך את $B$: $P(a\to b)=\lVert\hat P_b\hat P_a\ket\psi\rVert^2$. כשההיטלים אינם מתחלפים, הסדר משנה. מדידה עם רישום משנה את המצב גם כשאינה חוסמת דבר; בלי שום רישום של הערוץ האמפליטודות מתחברות, והמצב חוזר (<LessonLink id="3.1" anchor="sequence">טענה 3.1.7א</LessonLink>).
+
+<Formula tex="\begin{aligned}P(a)&=\braket{\psi|\hat P_a|\psi}\\&=\sum_{k}\big|\braket{a,k|\psi}\big|^2,\\ \ket{\psi}&\longmapsto\frac{\hat P_a\ket\psi}{\lVert\hat P_a\ket\psi\rVert}\end{aligned}" label="הנחות 3.1.3 ו-3.1.4: כלל בורן וקריסת המצב" />
+
+<Formula tex="\begin{aligned}P(a\to b)&=\lVert\hat P_b\hat P_a\ket\psi\rVert^2\\&=\big|\braket{a|\psi}\big|^2\big|\braket{b|a}\big|^2\end{aligned}" label="טענות 3.1.7 ו-3.1.7א: סדרת מדידות" />
+
+### ערך תצפית, אי-ודאות וספין חצי (<LessonLink id="3.2">שיעור 3.2</LessonLink>)
+
+- **הגדרה 3.2.1 (ערך תצפית):** ערך התצפית של הגודל הנצפה $\hat A$ במצב המנורמל $\ket\psi$ הוא $\langle\hat A\rangle=\sum_aa\,P(a)$, כאשר הסכום עובר על הערכים העצמיים השונים של $\hat A$. זה הממוצע של תוצאות מדידה של $\hat A$ על הרבה עותקים שהוכנו כולם במצב $\ket\psi$. בדרך כלל הוא אינו ערך עצמי, ולכן אינו תוצאה של מדידה בודדת; הוא תמיד בין הערך העצמי הקטן ביותר לגדול ביותר (<LessonLink id="3.2" anchor="expectation">הגדרה 3.2.1</LessonLink>).
+- **טענה 3.2.2:** במצב המנורמל $\ket\psi$, $\langle\hat A\rangle=\braket{\psi|\hat A|\psi}$. בבסיס אורתונורמלי כלשהו, עם $\ket\psi=\sum_ic_i\ket i$ ו-$A_{ij}=\braket{i|\hat A|j}$:
+
+  $$
+  \langle\hat A\rangle=\sum_{i,j}c_i^*A_{ij}c_j ,
+  $$
+
+  שורה כפול מטריצה כפול עמודה, בלי ללכסן. לקט שאינו מנורמל מחלקים ב-$\braket{\psi|\psi}$ (<LessonLink id="3.2" anchor="expectation-braket">טענה 3.2.2</LessonLink>).
+- **הגדרה 3.2.3 (אי-ודאות):** אי-הוודאות של $\hat A$ במצב $\ket\psi$ היא $\Delta A=\sqrt{\left\langle\left(\hat A-\langle\hat A\rangle\right)^2\right\rangle}$, כאשר $\hat A-\langle\hat A\rangle$ פירושו $\hat A-\langle\hat A\rangle\hat 1$. זו סטיית התקן של התוצאות, באותן יחידות כמו $A$; היא תכונה של המצב, לא שגיאת מדידה (<LessonLink id="3.2" anchor="uncertainty">הגדרה 3.2.3</LessonLink>).
+- **טענה 3.2.4:** במצב המנורמל $\ket\psi$, עם $a_0=\langle\hat A\rangle$: (א)
+
+  $$
+  \begin{aligned}
+  (\Delta A)^2&=\langle\hat A^2\rangle-\langle\hat A\rangle^2\\
+  &=\lVert(\hat A-a_0)\ket\psi\rVert^2 ;
+  \end{aligned}
+  $$
+
+  (ב) $\Delta A=0$ אם ורק אם $\ket\psi$ וקטור עצמי של $\hat A$. קודם מחסרים ורק אז מוציאים שורש; $\langle\hat A^2\rangle-\langle\hat A\rangle^2$ היא השונות, לא אי-הוודאות (<LessonLink id="3.2" anchor="uncertainty">טענה 3.2.4</LessonLink>).
+- **הגדרה 3.2.5 (ספין חצי):** מרחב המצבים של הספין של האטומים בניסוי שטרן-גרלך הוא $\mathbb C^2$, עם הבסיס האורתונורמלי $\ket{+},\ket{-}$ של המצבים העצמיים של $\hat S_z$. רכיבי הספין בכיווני הצירים הם הגדלים הנצפים $\hat S_i=\frac\hbar2\sigma_i$, עם מטריצות פאולי בבסיס $\ket{+},\ket{-}$:
+
+  $$
+  \begin{aligned}
+  \sigma_x&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\\
+  \sigma_y&=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\\
+  \sigma_z&=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+  \end{aligned}
+  $$
+
+  רכיב הספין בכיוון של וקטור יחידה $\hat n$ הוא $\hat S_{\hat n}=\hat n\cdot\hat{\vec S}$, כלומר $n_x\hat S_x+n_y\hat S_y+n_z\hat S_z$. המודל בנוי משני הכתמים ומההסתברות $\frac12$ לצירים ניצבים; הציר y מחייב מקדמים מרוכבים, $\ket{\pm y}=\frac{1}{\sqrt2}(\ket{+}\pm i\ket{-})$ (<LessonLink id="3.2" anchor="spin-model">הגדרה 3.2.5</LessonLink>).
+- **טענה 3.2.6 (אלגברת פאולי):** (א) $\sigma_x^2=\sigma_y^2=\sigma_z^2=\hat 1$. (ב) $\sigma_x\sigma_y=i\sigma_z=-\sigma_y\sigma_x$, $\sigma_y\sigma_z=i\sigma_x=-\sigma_z\sigma_y$ ו-$\sigma_z\sigma_x=i\sigma_y=-\sigma_x\sigma_z$; בפרט $\{\sigma_i,\sigma_j\}=2\delta_{ij}\hat 1$. (ג) כל $\sigma_i$ הרמיטית, העקבה שלה $0$, והערכים העצמיים שלה $\pm1$, כל אחד פעם אחת; לכן הערכים העצמיים של כל $\hat S_i$ הם $\pm\frac\hbar2$. (ד) $[\hat S_x,\hat S_y]=i\hbar\hat S_z$, $[\hat S_y,\hat S_z]=i\hbar\hat S_x$ ו-$[\hat S_z,\hat S_x]=i\hbar\hat S_y$. מכאן שאין קט שהוא מצב עצמי גם של $\hat S_x$ וגם של $\hat S_y$ (<LessonLink id="3.2" anchor="pauli">טענה 3.2.6</LessonLink>).
+- **תוצאה 3.2.7 (ספין בכיוון כללי):** יהי $\hat n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$ וקטור יחידה, עם $0\le\theta\le\pi$. (א) ל-$\hat S_{\hat n}$ יש הערכים העצמיים $\pm\frac\hbar2$, עם הווקטורים העצמיים
+
+  $$
+  \begin{aligned}
+  \ket{+\hat n}&=\cos\tfrac\theta2\ket{+}+e^{i\varphi}\sin\tfrac\theta2\ket{-},\\
+  \ket{-\hat n}&=\sin\tfrac\theta2\ket{+}-e^{i\varphi}\cos\tfrac\theta2\ket{-}.
+  \end{aligned}
+  $$
+
+  (ב) אם המצב $\ket{+\hat n}$ ומודדים את $\hat S_{\hat m}$, אז $P(+\hat m\,|\,+\hat n)=|\braket{+\hat m|+\hat n}|^2$, והיא שווה ל-$\cos^2\frac\gamma2$, כאשר $\cos\gamma=\hat m\cdot\hat n$. (ג) במצב $\ket{+\hat n}$, $\langle\hat S_{\hat m}\rangle=\frac\hbar2\,\hat m\cdot\hat n$ לכל $\hat m$, ובפרט $\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$. זה הכלל $\cos^2\frac\theta2$ של שיעור 1.5, עכשיו כתוצאה של המודל. (בשיעור 3.1 אותם מצבים נכתבו $\ket{\pm_x}$ ו-$\ket{+_\theta}$.) (<LessonLink id="3.2" anchor="spin-direction">תוצאה 3.2.7</LessonLink>)
+- **ספירת בלוך:** לכל קט מנורמל $c_+\ket{+}+c_-\ket{-}$ יש כיוון $\hat n$ יחיד כך שהקט הוא $\ket{+\hat n}$ עד כדי פאזה גלובלית: $\cos\frac\theta2=|c_+|$, ו-$\varphi$ היא הפאזה של $c_-$ פחות הפאזה של $c_+$. מצבים אורתוגונליים הם נקודות מנוגדות, $180^\circ$ זו מזו, ולא בזווית $90^\circ$. שינוי של הפאזה היחסית מסובב את החץ סביב z: ההסתברויות של $\hat S_z$ אינן משתנות, ושל $\hat S_x$ ו-$\hat S_y$ כן (<LessonLink id="3.2" anchor="bloch">כל מצב הוא נקודה על כדור</LessonLink>).
+- **ערבוב סטטיסטי וטענה 3.2.8 (צירוף אינו ערבוב):** בערבוב, מקור שמכין כל מערכת במצב $\ket{\psi_k}$ בהסתברות $p_k$ בלי רישום, מחברים **הסתברויות**: $P(a)=\sum_kp_k\,P(a\,|\,\psi_k)$. בצירוף, שהוא קט אחד, מחברים **אמפליטודות**. המצב $\frac{1}{\sqrt2}(\ket{+}+\ket{-})$ והערבוב $M$ של $\ket{+}$ ו-$\ket{-}$, חצי-חצי: (א) במדידת $\hat S_z$ שניהם נותנים כל תוצאה בהסתברות $\frac12$; (ב) במדידת $\hat S_x$ הצירוף נותן $+\frac\hbar2$ בהסתברות $1$, ו-$M$ כל תוצאה בהסתברות $\frac12$; (ג) אין אף קט שנותן את הסטטיסטיקה של $M$ בכל שלושת הרכיבים: ב-$M$ $\langle\hat{\vec S}\rangle=0$, ובכל קט $|\langle\hat{\vec S}\rangle|=\frac\hbar2$ (<LessonLink id="3.2" anchor="mixture">טענה 3.2.8</LessonLink>).
+
+<Formula tex="\begin{aligned}\langle\hat A\rangle&=\sum_a a\,P(a)=\braket{\psi|\hat A|\psi},\\ (\Delta A)^2&=\langle\hat A^2\rangle-\langle\hat A\rangle^2\end{aligned}" label="טענות 3.2.2 ו-3.2.4: ערך תצפית ואי-ודאות" />
+
+<Formula tex="\begin{aligned}\hat S_i&=\frac{\hbar}{2}\sigma_i,\quad \sigma_x\sigma_y=i\sigma_z,\\ [\hat S_x,\hat S_y]&=i\hbar\hat S_z\end{aligned}" label="הגדרה 3.2.5 וטענה 3.2.6: ספין ומטריצות פאולי" />
+
+<Formula tex="\ket{+\hat n}=\cos\tfrac{\theta}{2}\ket{+}+e^{i\varphi}\sin\tfrac{\theta}{2}\ket{-}" label="תוצאה 3.2.7 (א): ספין בכיוון כללי" />
+
+<Formula tex="\begin{aligned}P(+\hat m\,|\,+\hat n)&=\cos^2\tfrac{\gamma}{2},\\ \langle\hat{\vec S}\rangle&=\tfrac{\hbar}{2}\hat n\end{aligned}" label="תוצאה 3.2.7 (ב) ו-(ג)" />
+
+### אי-שוויון אי-הוודאות (<LessonLink id="3.3">שיעור 3.3</LessonLink>)
+
+- **הגדרה 3.3.1 (גדלים נצפים תואמים):** שני גדלים נצפים $\hat A,\hat B$ נקראים **תואמים** אם הם מתחלפים, $[\hat A,\hat B]=0$. לתואמים יש בסיס עצמי משותף (משפט 2.5.1), אבל כש-$\hat A$ מנוון לא כל בסיס עצמי שלו מתאים: צריך לבחור בתוך המרחב העצמי שלו (<LessonLink id="3.3" anchor="compatible">הגדרה 3.3.1</LessonLink>).
+- **משפט 3.3.2 (אי-שוויון אי-הוודאות של רוברטסון):** לכל שני גדלים נצפים $\hat A,\hat B$ על $\mathbb C^n$ ולכל מצב מנורמל $\ket\psi$:
+
+  $$
+  \Delta A\,\Delta B\ge\frac12\left|\langle[\hat A,\hat B]\rangle\right|,
+  $$
+
+  כאשר כל ערכי התצפית ואי-הוודאויות לוקחים באותו מצב $\ket\psi$. אגף ימין, **החסם**, הוא מספר ממשי אי-שלילי שתלוי במצב. ההוכחה: $\Delta A=\lVert f\rVert$ ו-$\Delta B=\lVert g\rVert$ עם $\ket f=(\hat A-\langle\hat A\rangle)\ket\psi$ ו-$\ket g=(\hat B-\langle\hat B\rangle)\ket\psi$; קושי-שוורץ נותן $\Delta A\,\Delta B\ge|z|$ עם $z=\braket{f|g}$, ו-$|z|\ge|\mathrm{Im}\,z|=\frac12|\langle[\hat A,\hat B]\rangle|$. החצי בא מ-$\mathrm{Im}\,z=\frac{z-z^*}{2i}$. כש-$[\hat A,\hat B]=0$ המשפט אומר רק $\Delta A\,\Delta B\ge0$, לא שהמכפלה אפס (<LessonLink id="3.3" anchor="robertson">משפט 3.3.2</LessonLink>).
+- **טענה 3.3.3 (מצבי שוויון):** $\Delta A\,\Delta B=\frac12\left|\langle[\hat A,\hat B]\rangle\right|$ אם ורק אם $\ket g=0$, או שיש מספר **ממשי** $\lambda$ כך ש-
+
+  $$
+  \begin{aligned}
+  &(\hat A-\langle\hat A\rangle)\ket\psi\\
+  &\qquad=i\lambda\,(\hat B-\langle\hat B\rangle)\ket\psi .
+  \end{aligned}
+  $$
+
+  קטים מקבילים עם מקדם ממשי אינם מספיקים: אז קושי-שוורץ הוא שוויון, אבל $\mathrm{Re}\,z\ne0$ נזרק (<LessonLink id="3.3" anchor="equality">טענה 3.3.3</LessonLink>).
+- **טענה 3.3.4 (מדידה משותפת):** (א) אם $[\hat A,\hat B]=0$, יש בסיס אורתונורמלי של וקטורים עצמיים משותפים, ובכל אחד מהם $\Delta A=\Delta B=0$; ואם מודדים $\hat A$ ומקבלים $a$, אחר כך $\hat B$ ומקבלים $b$, מדידה נוספת של $\hat A$ נותנת $a$ בהסתברות $1$. (ב) אם $[\hat A,\hat B]\ne0$, אין בסיס אורתונורמלי של וקטורים עצמיים משותפים. (ג) גם כש-$[\hat A,\hat B]\ne0$ ייתכן וקטור עצמי משותף בודד, ובכל וקטור עצמי משותף $\langle[\hat A,\hat B]\rangle=0$. ל-$\hat S_x$ ו-$\hat S_y$ אין אף אחד (<LessonLink id="3.3" anchor="joint">טענה 3.3.4</LessonLink>).
+- **תוצאה 3.3.5 (אי-ודאות בספין):** (א) בכל מצב של ספין חצי, $\Delta S_x\,\Delta S_y\ge\frac\hbar2\left|\langle\hat S_z\rangle\right|$. (ב) במצב $\ket{+\hat n}=\cos\frac\theta2\ket++e^{i\phi}\sin\frac\theta2\ket-$:
+
+  $$
+  \begin{aligned}
+  (\Delta S_x)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\cos^2\phi\right),\\
+  (\Delta S_y)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\sin^2\phi\right).
+  \end{aligned}
+  $$
+
+  (ג) ההפרש בין שני האגפים בריבוע הוא
+
+  $$
+  \begin{aligned}
+  &(\Delta S_x\Delta S_y)^2-\left(\tfrac\hbar2\langle\hat S_z\rangle\right)^2\\
+  &\qquad=\frac{\hbar^4}{64}\sin^4\theta\,\sin^22\phi ,
+  \end{aligned}
+  $$
+
+  ולכן יש שוויון בדיוק במצבים שבמישור xz או במישור yz: ב-$\ket{+z}$ שני האגפים $\frac{\hbar^2}{4}$, וב-$\ket{+x}$ שניהם $0$. בכל זוג רכיבים החסם נקבע על ידי ערך התצפית של הרכיב השלישי (<LessonLink id="3.3" anchor="spin-bound">תוצאה 3.3.5</LessonLink>).
+- **מה אומר עקרון אי-הוודאות:** אי-שוויון רוברטסון הוא **תכונה של המצב**, לא של מכשיר מפריע. $\Delta A$ ו-$\Delta B$ נמדדות על עותקים **שונים** של אותו מצב, ההוכחה אינה מכילה שום מכשיר, והאי-שוויון מגביל את ההכנה. ההפרעה של מדידה קיימת, אבל היא טענה אחרת: הנחה 3.1.4 וטענה 3.1.7 (<LessonLink id="3.3" anchor="meaning">מה אומר עקרון אי-הוודאות</LessonLink>).
+
+<Formula tex="\Delta A\,\Delta B\ge\frac{1}{2}\left|\langle[\hat A,\hat B]\rangle\right|" label="משפט 3.3.2: אי-שוויון רוברטסון" />
+
+<Formula tex="\Delta S_x\,\Delta S_y\ge\frac{\hbar}{2}\left|\langle\hat S_z\rangle\right|" label="תוצאה 3.3.5 (א): אי-ודאות בספין" />
+
+### משוואת שרדינגר (<LessonLink id="3.4">שיעור 3.4</LessonLink>)
+
+- **הנחה 3.4.1 (משוואת שרדינגר):** בין מדידות, הקט של מערכת סגורה, כלומר מערכת שאינה מחליפה דבר עם סביבתה, מתפתח בזמן לפי
+
+  $$
+  i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)},
+  $$
+
+  כאשר $\hat H$, ההמילטוניאן, הוא הגודל הנצפה של האנרגיה: אופרטור הרמיטי, שהערכים העצמיים שלו הם האנרגיות שמדידה יכולה לתת. ברכיבים $i\hbar\,\dot c_i=\sum_jH_{ij}c_j$. מצב עצמי $\ket E$ מתפתח כ-$e^{-iEt/\hbar}\ket E$: לפי המוסכמה של הקורס הפאזה מסתובבת עם כיוון השעון כש-$E>0$ (<LessonLink id="3.4" anchor="schrodinger">הנחה 3.4.1</LessonLink>).
+- **טענה 3.4.2 (שימור הנורמה):** (א) אם $\hat H(t)$ הרמיטי בכל רגע, אז לכל פתרון של משוואת שרדינגר $\frac{d}{dt}\braket{\psi(t)|\psi(t)}=0$, ולכן הנורמה של הקט קבועה בזמן. (ב) אם $\hat H$ אינו הרמיטי, יש מצב התחלתי שהנורמה שלו משתנה. הזהות שמאחורי שניהם:
+
+  $$
+  \frac{d}{dt}\braket{\psi|\psi}=\frac{i}{\hbar}\braket{\psi|(\hat H^\dagger-\hat H)|\psi} .
+  $$
+
+  מטריצה כמו $\mathrm{diag}(E,E-i\gamma)$ אינה ההמילטוניאן של מערכת סגורה אלא מודל אפקטיבי לדעיכה (<LessonLink id="3.4" anchor="norm">טענה 3.4.2</LessonLink>).
+- **תוצאה 3.4.3 (אופרטור ההתפתחות בזמן):** ל-$\hat H$ הרמיטי שאינו תלוי בזמן, עם בסיס האנרגיה $\hat H\ket k=E_k\ket k$,
+
+  $$
+  \begin{aligned}
+  \hat U(t)&=e^{-i\hat Ht/\hbar}\\
+  &=\sum_ke^{-iE_kt/\hbar}\,\ket k\bra k .
+  \end{aligned}
+  $$
+
+  (א) לכל קט $\ket{\psi_0}$, הקט $\ket{\psi(t)}=\hat U(t)\ket{\psi_0}$ פותר את משוואת שרדינגר ומקיים $\ket{\psi(0)}=\ket{\psi_0}$. (ב) $\hat U(t)$ אוניטרי לכל $t$: $\hat U(t)^\dagger\hat U(t)=\hat 1$. (ג) $\hat U(t_1)\hat U(t_2)=\hat U(t_1+t_2)$ לכל $t_1,t_2$, ו-$\hat U(t)^\dagger=\hat U(-t)=\hat U(t)^{-1}$. אקספוננט של מטריצה אינו אקספוננט של כל איבר, $e^{\hat A}e^{\hat B}\ne e^{\hat A+\hat B}$ כשהם אינם מתחלפים, והקירוב $\hat 1-\frac{i\hat Ht}{\hbar}$ אינו אוניטרי (<LessonLink id="3.4" anchor="evolution-operator">תוצאה 3.4.3</LessonLink>).
+- **תוצאה 3.4.4 (התפתחות בבסיס האנרגיה):** יהי $\ket{\psi(0)}=\sum_kc_k\ket k$ בבסיס האנרגיה, $c_k=\braket{k|\psi(0)}$. (א) למשוואת שרדינגר יש פתרון אחד בלבד עם המצב ההתחלתי הזה:
+
+  $$
+  \begin{aligned}
+  \ket{\psi(t)}&=\sum_kc_k\,e^{-iE_kt/\hbar}\ket k\\
+  &=\hat U(t)\ket{\psi(0)} .
+  \end{aligned}
+  $$
+
+  (ב) ההסתברות $P(E)$ שמדידת אנרגיה ברגע $t$ תיתן ערך עצמי $E$ אינה תלויה ב-$t$, ולכן גם $\langle\hat H\rangle$ ו-$\Delta H$ אינם תלויים בזמן (<LessonLink id="3.4" anchor="energy-basis">תוצאה 3.4.4</LessonLink>).
+- **האפס של האנרגיה אינו נראה:** $\hat H\to\hat H+E_0\hat 1$ כופל את $\ket{\psi(t)}$ בפאזה הגלובלית $e^{-iE_0t/\hbar}$, ואף תחזית אינה משתנה. הקצב $\frac{E_k}{\hbar}$ של מקדם בודד אינו נמדד; רק הפרשים שלו נמדדים (<LessonLink id="3.4" anchor="shift">האפס של האנרגיה</LessonLink>).
+- **מצב סטציונרי וטענה 3.4.5:** מצב סטציונרי הוא וקטור עצמי של ההמילטוניאן. יהי $\hat H$ הרמיטי שאינו תלוי בזמן. (א) אם $\hat H\ket{\psi(0)}=E\ket{\psi(0)}$, אז $\ket{\psi(t)}=e^{-iEt/\hbar}\ket{\psi(0)}$, ולכל גודל נצפה $\hat A$ ההסתברות $P(a)$ של כל ערך עצמי, וגם $\langle\hat A\rangle$, אינם תלויים בזמן. (ב) אם $\ket{\psi(0)}=c_1\ket1+c_2\ket2$ עם $E_1\ne E_2$ ו-$c_1c_2\ne0$, אז לכל גודל נצפה $\hat A$, עם $\omega_{21}=\frac{E_2-E_1}{\hbar}$:
+
+  $$
+  \begin{aligned}
+  \langle\hat A\rangle(t)&=|c_1|^2A_{11}+|c_2|^2A_{22}\\
+  &+2\,\mathrm{Re}\left(c_1^*c_2A_{12}\,e^{-i\omega_{21}t}\right).
+  \end{aligned}
+  $$
+
+  הוא קבוע אם $A_{12}=0$, ומתנודד הרמונית בתדירות הזוויתית $|\omega_{21}|$ אם $A_{12}\ne0$. במצב סטציונרי הקט **כן** משתנה, בפאזה גלובלית; התחזיות לא. צירוף של רמות באנרגיות שונות אינו סטציונרי, וצירוף בתוך רמה מנוונת כן (<LessonLink id="3.4" anchor="stationary">טענה 3.4.5</LessonLink>).
+- **תדירות בוהר:** $\omega_{21}=\frac{E_2-E_1}{\hbar}$ תלויה רק בהפרש האנרגיות. בשלוש רמות יש שלוש תדירויות בוהר, וגודל נצפה מתנודד בתדירות של זוג רמות רק אם יש לו איבר מטריצה שמחבר את הזוג (<LessonLink id="3.4" anchor="two-energies">תדירות בוהר</LessonLink>).
+
+<Formula tex="i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}" label="הנחה 3.4.1: משוואת שרדינגר" />
+
+<Formula tex="\begin{aligned}\hat U(t)&=e^{-i\hat Ht/\hbar}\\&=\sum_k e^{-iE_kt/\hbar}\ket{k}\bra{k},\\ \ket{\psi(t)}&=\sum_k c_k\,e^{-iE_kt/\hbar}\ket{k}\end{aligned}" label="תוצאות 3.4.3 ו-3.4.4: אופרטור ההתפתחות" />
+
+### מערכת שתי רמות (<LessonLink id="3.5">שיעור 3.5</LessonLink>)
+
+- **מערכת שתי רמות:** מרחב המצבים $\mathbb C^2$, עם בסיס אורתונורמלי $\ket1,\ket2$ והמילטוניאן קבוע בזמן שהוא מטריצה הרמיטית $2\times2$. כל מטריצה כזו היא $h_0\hat 1+h_x\sigma_x+h_y\sigma_y+h_z\sigma_z$ עם $h$ ממשיים, ולכן כל מערכת שתי רמות היא, מתמטית, ספין חצי בשדה מגנטי. לספין, $\hat{\vec\mu}=\gamma\hat{\vec S}$, ובשדה $\vec B=B\hat z$: $\hat H=\omega\hat S_z$ עם $\omega=-\gamma B$, ברמות $E_\pm=\pm\frac{\hbar\omega}2$ (<LessonLink id="3.5" anchor="two-level">מערכת שתי רמות</LessonLink>).
+- **תוצאה 3.5.1 (נקיפת ספין):** יהי $\hat H=\omega\hat S_z$ עם $\omega>0$. (א) כל מצב מנורמל של ספין חצי שווה ל-$e^{i\chi}\ket{+\hat n}$, בזוויות $\theta$ ו-$\varphi_0$. (ב) אם $\ket{\psi(0)}=\ket{+\hat n}$, אז $\ket{\psi(t)}=e^{-i\omega t/2}\ket{+\hat n(t)}$, עם אותה $\theta$ ועם $\varphi(t)=\varphi_0+\omega t$. (ג) לכן
+
+  $$
+  \begin{aligned}
+  \langle\hat S_x\rangle(t)&=\tfrac\hbar2\sin\theta\cos(\varphi_0+\omega t),\\
+  \langle\hat S_y\rangle(t)&=\tfrac\hbar2\sin\theta\sin(\varphi_0+\omega t),\\
+  \langle\hat S_z\rangle(t)&=\tfrac\hbar2\cos\theta :
+  \end{aligned}
+  $$
+
+  הווקטור $\langle\hat{\vec S}\rangle$ מסתובב סביב ציר z, נגד כיוון השעון כשמסתכלים מ-$+z$ (מ-$+x$ אל $+y$), במהירות זוויתית $\omega$, תדירות לרמור, ששווה ל-$\frac{\Delta E}{\hbar}$. הרכיב $\langle\hat S_z\rangle$ קבוע. התדירות היא $\omega$ ולא $\frac\omega2$: כל מקדם מסתובב בקצב $\frac\omega2$, אבל רק הפאזה היחסית נמדדת (<LessonLink id="3.5" anchor="larmor">תוצאה 3.5.1</LessonLink>).
+- **תוצאה 3.5.2 (נוסחת רבי):** תהי מערכת שתי רמות עם $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ בבסיס $\ket1,\ket2$, עם $a,V$ ממשיים ולא שניהם אפס, ונסמן $\Omega=\sqrt{a^2+V^2}$. (א) הערכים העצמיים של $\hat H$ הם $\pm\Omega$. (ב) אם $\ket{\psi(0)}=\ket1$, אז
+
+  $$
+  \begin{aligned}
+  P_{1\to2}(t)&=\frac{V^2}{a^2+V^2}\\
+  &\quad\times\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}.
+  \end{aligned}
+  $$
+
+  (ג) הוספת קבוע, $\hat H+E_c\hat 1$, מזיזה את שני הערכים העצמיים ב-$E_c$ ואינה משנה את (ב). מעבר מלא רק בתהודה, $a=0$; ההסתברות מתנודדת בתדירות הזוויתית $\frac{2\Omega}\hbar$, כפולה מהארגומנט של $\sin^2$ חלקי $t$, וזמן המחזור שלה $\frac{\pi\hbar}\Omega$ (<LessonLink id="3.5" anchor="rabi">תוצאה 3.5.2</LessonLink>).
+- **תוצאה 3.5.3 (צימוד מפצל רמות מנוונות):** יהי $\hat H=E_0\hat 1-A\sigma_x$ בבסיס $\ket1=\ket L$, $\ket2=\ket R$, עם $A>0$. (א) הערכים העצמיים הם $E_0-A$ ו-$E_0+A$, עם המצבים העצמיים $\ket S=\frac{\ket L+\ket R}{\sqrt2}$ ו-$\ket{AS}=\frac{\ket L-\ket R}{\sqrt2}$; הפיצול הוא $\Delta E=2A$. (ב) אם $\ket{\psi(0)}=\ket L$, אז
+
+  $$
+  \begin{aligned}
+  \ket{\psi(t)}&=e^{-iE_0t/\hbar}\Big(\cos\frac{At}\hbar\ket L\\
+  &\quad+i\sin\frac{At}\hbar\ket R\Big),
+  \end{aligned}
+  $$
+
+  ו-$P_R(t)=\sin^2\frac{At}\hbar$, שמתנודדת בין $0$ ל-$1$ בזמן מחזור $\frac{\pi\hbar}A$. מצב היסוד $\ket S$ סטציונרי: $P(L)=P(R)=\frac12$ בכל רגע. באמוניה $2A=9.87\times10^{-5}\ \mathrm{eV}$, תדירות של $23.9\ \mathrm{GHz}$ (<LessonLink id="3.5" anchor="ammonia">תוצאה 3.5.3</LessonLink>, <LessonLink id="3.5" anchor="ammonia-ground">מצב היסוד אינו קופץ</LessonLink>).
+
+<Formula tex="\begin{aligned}\hat H&=\omega\hat S_z:\\ \langle\hat S_x\rangle&=\frac\hbar2\sin\theta\cos(\varphi_0+\omega t),\\ \langle\hat S_y\rangle&=\frac\hbar2\sin\theta\sin(\varphi_0+\omega t),\\ \langle\hat S_z\rangle&=\frac\hbar2\cos\theta\end{aligned}" label="תוצאה 3.5.1: נקיפת ספין" />
+
+<Formula tex="\begin{aligned}P_{1\to2}(t)&=\frac{V^2}{a^2+V^2}\\&\quad\times\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}\end{aligned}" label="תוצאה 3.5.2: נוסחת רבי" />
+
+## טעויות נפוצות
+
+- **חושבים שתוצאות המדידה האפשריות הן האיברים שעל האלכסון של המטריצה.** התוצאות הן הערכים העצמיים של $\hat A$, שאינם תלויים בבסיס; $A_{kk}=\braket{k|\hat A|k}$ הוא ערך תצפית במצב הבסיס. התיקון: <LessonLink id="3.1" anchor="observable">תוצאות מדידה הן ערכים עצמיים</LessonLink>.
+- **מעלים בריבוע את הרכיבים של המצב בבסיס שבו הוא כתוב, ולא בבסיס העצמי של הגודל הנמדד.** ההסתברות היא $|\braket{a|\psi}|^2$ עם הווקטור העצמי של $\hat A$: ב-$\ket{+_{120^\circ}}$ הרכיבים נותנים ל-$S_z$ את $\frac14$ ו-$\frac34$, ול-$S_x$ צריך את $\braket{\pm_x|\psi}$. התיקון: <LessonLink id="3.1" anchor="born">כלל בורן בבסיס העצמי</LessonLink>.
+- **בערך עצמי מנוון לוקחים את ההיטל על וקטור עצמי אחד בלבד.** $P(a)$ הוא סכום על בסיס של כל המרחב העצמי, והסכום, בניגוד לכל מחובר, אינו תלוי בבחירת הבסיס; גם המצב אחרי המדידה הוא ההיטל המנורמל, לא וקטור בסיס. התיקון: <LessonLink id="3.1" anchor="degenerate">כלל בורן עם ניוון</LessonLink>.
+- **נותנים את ההסתברות המותנית של המדידה האחרונה כשנשאלים על ההסתברות של כל הסדרה.** $|\braket{b|a}|^2$ הוא $P(b\mid a)$; הסדרה היא $P(a)\,P(b\mid a)$, ובשרשרת $z$, $x$, $z$ זה $\frac12\cdot\frac12=\frac14$. התיקון: <LessonLink id="3.1" anchor="sequence">סדרת מדידות</LessonLink>.
+- **חושבים שגם פאזה יחסית בין רכיבים אינה משנה דבר.** רק פאזה גלובלית אינה נמדדת; הפאזה היחסית היא הזווית $\varphi$ על ספירת בלוך, ו-$\ket{+x}$ ו-$\ket{+y}$, עם אותן הסתברויות של $\hat S_z$, נותנים במדידת $\hat S_x$ את $1$ ואת $\frac12$. התיקון: <LessonLink id="3.2" anchor="bloch">פאזה יחסית ומדידה בבסיס אחר</LessonLink>.
+- **חושבים שערך התצפית הוא ערך שיכול לצאת במדידה בודדת.** מדידה נותנת תמיד ערך עצמי; $\langle\hat S_z\rangle=-\frac\hbar4$ במצב שבאיור הוא ממוצע של $\pm\frac\hbar2$, ואינו אפילו התוצאה הסבירה ביותר. התיקון: <LessonLink id="3.2" anchor="expectation">ערך תצפית כממוצע</LessonLink>.
+- **כותבים את מצב הספין בכיוון $\hat n$ עם הזווית המלאה במקום חצי הזווית.** $\ket{+\hat n}=\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$; עם $\theta$ במקום $\frac\theta2$ הכיוון $\theta=\pi$ נותן את $\ket{+}$ במקום $\ket{-}$, ולכיוונים ניצבים $|\braket{+\hat m|+\hat n}|^2=\frac12$, לא $0$. התיקון: <LessonLink id="3.2" anchor="spin-direction">ספין בכיוון כללי</LessonLink>.
+- **חושבים שצירוף של שני מצבים הוא ערבוב: המערכת באחד מהם ואנחנו לא יודעים באיזה.** $\frac{1}{\sqrt2}(\ket{+}+\ket{-})=\ket{+x}$ נותן $+\frac\hbar2$ בוודאות לאורך x, וערבוב חצי-חצי נותן $\frac12$; בצירוף מחברים אמפליטודות, בערבוב הסתברויות. התיקון: <LessonLink id="3.2" anchor="mixture">צירוף מול ערבוב סטטיסטי</LessonLink>.
+- **חושבים שהחסם באי-שוויון רוברטסון הוא קבוע שאינו תלוי במצב.** החסם הוא $\frac12|\langle[\hat A,\hat B]\rangle|$, ערך תצפית במצב הנתון: ל-$\hat S_x,\hat S_y$ זה $\frac\hbar2|\langle\hat S_z\rangle|$, שמתאפס ב-$\ket{+x}$. התיקון: <LessonLink id="3.3" anchor="robertson">אי-שוויון רוברטסון</LessonLink>.
+- **חושבים שעקרון אי-הוודאות הוא ההפרעה של מכשיר המדידה.** $\Delta A$ ו-$\Delta B$ נמדדות על עותקים שונים של אותו מצב, וההוכחה היא קושי-שוורץ במרחב המצבים; האי-שוויון מגביל את ההכנה, ומכשיר טוב יותר אינו עוזר. התיקון: <LessonLink id="3.3" anchor="meaning">מה אומר עקרון אי-הוודאות</LessonLink>.
+- **מחשבים אקספוננט של מטריצה איבר אחרי איבר.** $e^{-i\hat Ht/\hbar}=\sum_ke^{-iE_kt/\hbar}\ket k\bra k$; ל-$\hat H=V\sigma_y$ זה $\cos\frac{Vt}{\hbar}\,\hat 1-i\sin\frac{Vt}{\hbar}\,\sigma_y$, מטריצת סיבוב, והגרסה "איבר אחרי איבר" אינה אוניטרית. התיקון: <LessonLink id="3.4" anchor="evolution-operator">אופרטור ההתפתחות בזמן</LessonLink>.
+- **חושבים שצירוף של מצבים עצמיים של האנרגיה הוא גם מצב סטציונרי.** כל רכיב צובר פאזה משלו, והפאזה היחסית מסתובבת בתדירות בוהר; צירוף סטציונרי רק כשכל רכיביו באותה אנרגיה. ולהפך, במצב סטציונרי הקט כן משתנה, בפאזה גלובלית. התיקון: <LessonLink id="3.4" anchor="stationary">מצבים סטציונריים</LessonLink>.
+- **חושבים שצימוד בין שתי רמות מעביר תמיד את כל ההסתברות.** המקסימום הוא $\frac{V^2}{a^2+V^2}$, והוא $1$ רק בתהודה, $a=0$; וההסתברות אינה מצטברת עם הזמן, היא חוזרת ל-$0$. התיקון: <LessonLink id="3.5" anchor="rabi">תנודות רבי</LessonLink>.
+
+## איך פותרים
+
+### הסתברות של תוצאת מדידה (כלל בורן, כולל ניוון)
+
+- **איך מזהים:** נתונים מטריצה של גודל נצפה ומצב, ושואלים "מה ההסתברות שמדידה תיתן..." או "מה המצב אחרי המדידה"; לפעמים המצב אינו מנורמל, ולפעמים לאחד הערכים העצמיים יש שני וקטורים עצמיים.
+- **המתכון:** (1) בודקים שהאופרטור הרמיטי. (2) מוצאים את הערכים העצמיים, ולכל אחד בסיס אורתונורמלי של המרחב העצמי שלו; מטריצה שאינה מערבבת וקטור בסיס עם האחרים מתפרקת לבלוקים. (3) $P(a)=\frac{1}{\braket{\psi|\psi}}\sum_k|\braket{a,k|\psi}|^2$, סכום על **כל** המרחב העצמי. (4) בודקים ש-$\sum_aP(a)=1$. (5) המצב אחרי התוצאה $a$: $\hat P_a\ket\psi$, מנורמל.
+- **המלכודת:** להעלות בריבוע רכיבים בבסיס הלא נכון; לקחת את ההיטל על וקטור עצמי אחד של ערך מנוון; לשכוח לנרמל (הסתברות גדולה מ-$1$ היא הסימן); לתת כתשובה איבר על האלכסון; לכתוב שהמצב קרס לוקטור בסיס של המרחב העצמי.
+- **דוגמאות פתורות:** <LessonLink id="3.1" anchor="ex-3-1-2">שיעור 3.1, דוגמה 2</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-3">שיעור 3.1, דוגמה 3</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-1">שיעור 3.1, דוגמה 1</LessonLink>.
+
+### סדרת מדידות ושרשרת מנתחים
+
+- **איך מזהים:** "מודדים את $A$ ומיד אחר כך את $B$"; שרשרת של מכשירי שטרן-גרלך שבכל אחד ערוץ חסום; "איזה חלק מהאטומים עובר"; "האם הסדר משנה".
+- **המתכון:** (1) כל מדידה היא שני דברים: הסתברות לפי כלל בורן, וקריסה לפי הנחה 3.1.4. (2) הסתברות הסדרה היא מכפלת ההסתברויות המותנות, $P(a)\,P(b\mid a)\cdots$; עם ניוון $\lVert\hat P_b\hat P_a\ket\psi\rVert^2$. (3) לספין, כל מעבר בין מנתחים בזווית $\gamma$ זה מזה הוא $\cos^2\frac\gamma2$. (4) כשתוצאה אמצעית נרשמת אבל אינה נבחרת, מחברים **הסתברויות** על כל התוצאות האמצעיות; כשאין שום רישום אין מדידה, ומחברים **אמפליטודות**. (5) אם $[\hat A,\hat B]=0$, מדידה חוזרת של $\hat A$ אחרי $\hat B$ נותנת שוב את $a$.
+- **המלכודת:** לתת $P(b\mid a)$ כשנשאלים על הסדרה; להניח שהמערכת "זוכרת" תוצאה מוקדמת אחרי מדידה של גודל שאינו מתחלף; לשכוח את הערוץ השני כשמנתח אינו חוסם; להחליף את הסדר.
+- **דוגמאות פתורות:** <LessonLink id="3.1" anchor="ex-3-1-5">שיעור 3.1, דוגמה 5</LessonLink>, <LessonLink id="3.1" anchor="ex-3-1-6">שיעור 3.1, דוגמה 6</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-5">שיעור 3.2, דוגמה 5</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-4">שיעור 3.3, דוגמה 4</LessonLink>.
+
+### ערך תצפית ואי-ודאות
+
+- **איך מזהים:** "חשבו את $\langle\hat A\rangle$ ואת $\Delta A$", "מה הממוצע ומה הפיזור של תוצאות מדידה", "באיזה מצב אין פיזור".
+- **המתכון:** (1) מנרמלים. (2) אם המצב כתוב בבסיס העצמי של $\hat A$: $\langle\hat A\rangle=\sum_aa\,P(a)$ ו-$\langle\hat A^2\rangle=\sum_aa^2P(a)$. אחרת $\langle\hat A\rangle=\sum_{ij}c_i^*A_{ij}c_j$, ובאותה דרך עם $\hat A^2$; לספין $\hat S_i^2=\frac{\hbar^2}{4}\hat 1$, ולכן $\langle\hat S_i^2\rangle=\frac{\hbar^2}{4}$ בכל מצב, ו-$\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)$, $\langle\sigma_y\rangle=2\,\mathrm{Im}(c_+^*c_-)$, $\langle\sigma_z\rangle=|c_+|^2-|c_-|^2$. (3) $\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$. (4) בדיקות: $\langle\hat A\rangle$ בין הערך העצמי הקטן לגדול; $\Delta A=0$ בדיוק במצב עצמי; פאזה גלובלית אינה משנה דבר.
+- **המלכודת:** קט לא מנורמל; שורש לפני החיסור; לדווח את השונות במקום את סטיית התקן; ממוצע פשוט של הערכים העצמיים; לשכוח את $\frac\hbar2$ בין $\hat S_i$ ל-$\sigma_i$.
+- **דוגמאות פתורות:** <LessonLink id="3.2" anchor="ex-3-2-1">שיעור 3.2, דוגמה 1</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-1">שיעור 3.3, דוגמה 1</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-3">שיעור 3.2, דוגמה 3</LessonLink>.
+
+### ספין בכיוון $\hat n$
+
+- **איך מזהים:** מנתח מוטה בזווית; "מה ההסתברות לקבל $+\frac\hbar2$ לאורך $\hat m$"; "לאיזה כיוון מצביע הספין במצב הזה"; מצב בצורה $\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$.
+- **המתכון:** (1) כיוון: $\hat n=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)$, והמצב $\ket{+\hat n}$ של תוצאה 3.2.7. (2) מקט לכיוון: כופלים בפאזה גלובלית כך ש-$c_+\ge0$; אז $\cos\frac\theta2=|c_+|$, ו-$\varphi$ היא הפאזה של $c_-$. (3) הסתברות לאורך $\hat m$: $P(+\hat m)=\frac{1+\hat m\cdot\hat n}{2}=\cos^2\frac\gamma2$, ו-$P(-\hat m)=1-P(+\hat m)$. (4) ערך תצפית: $\langle\hat S_{\hat m}\rangle=\frac\hbar2\,\hat m\cdot\hat n$; אי-ודאות: $\Delta S_{\hat m}=\frac\hbar2\sin\gamma$.
+- **המלכודת:** $\theta$ במקום $\frac\theta2$; לחשוב שכיוונים ניצבים נותנים מצבים אורתוגונליים (רק כיוונים מנוגדים); לקרוא את $\langle\hat S_{\hat m}\rangle$ כתוצאה של מדידה, כאילו הספין הוא וקטור קלאסי; לשכוח שהפאזה היחסית, לא רק הגדלים, קובעת את הכיוון.
+- **דוגמאות פתורות:** <LessonLink id="3.2" anchor="ex-3-2-4">שיעור 3.2, דוגמה 4</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-3">שיעור 3.2, דוגמה 3</LessonLink>, <LessonLink id="3.2" anchor="ex-3-2-6">שיעור 3.2, דוגמה 6</LessonLink>.
+
+### בדיקת אי-שוויון רוברטסון
+
+- **איך מזהים:** "בדקו את יחס אי-הוודאות במצב הנתון", "האם יש שוויון", "באילו מצבים החסם מושג"; זוג רכיבי ספין, או שתי מטריצות על $\mathbb C^3$.
+- **המתכון:** (1) מחשבים את המחליף $[\hat A,\hat B]$; לספין $[\hat S_x,\hat S_y]=i\hbar\hat S_z$ ובסדר מעגלי. (2) באותו מצב מחשבים $\langle\hat A\rangle$, $\langle\hat B\rangle$, $\Delta A$, $\Delta B$ ואת $\frac12|\langle[\hat A,\hat B]\rangle|$. (3) משווים. (4) לשאלת השוויון: בונים $\ket f=(\hat A-\langle\hat A\rangle)\ket\psi$ ו-$\ket g=(\hat B-\langle\hat B\rangle)\ket\psi$ ובודקים אם $\ket f=i\lambda\ket g$ עם $\lambda$ ממשי (טענה 3.3.3); לספין, שוויון בדיוק במישור xz או yz (תוצאה 3.3.5).
+- **המלכודת:** לשכוח את החצי; לחשוב שהחסם קבוע; להסיק מ-$[\hat A,\hat B]=0$ שהמכפלה אפס; להסיק מ-$[\hat A,\hat B]\ne0$ שאין אף וקטור עצמי משותף; לחשב את אי-הוודאויות במצבים שונים.
+- **דוגמאות פתורות:** <LessonLink id="3.3" anchor="ex-3-3-1">שיעור 3.3, דוגמה 1</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-5">שיעור 3.3, דוגמה 5</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-3">שיעור 3.3, דוגמה 3</LessonLink>.
+
+### התפתחות בזמן בבסיס האנרגיה
+
+- **איך מזהים:** $\hat H$ נתון ואינו תלוי בזמן, ושואלים על המצב, הסתברות או ערך תצפית ברגע $t$, על תדירויות, או על זמן החזרה של המצב.
+- **המתכון:** (1) מלכסנים את $\hat H$: $E_k$ ו-$\ket k$. (2) מפרקים את המצב ההתחלתי, $c_k=\braket{k|\psi(0)}$. (3) מוסיפים לכל רכיב $e^{-iE_kt/\hbar}$. (4) אם שואלים על בסיס אחר, חוזרים אליו במכפלות פנימיות. ההסתברויות של האנרגיה, $\langle\hat H\rangle$ ו-$\Delta H$ קבועים; $\langle\hat A\rangle(t)$ מתנודד בתדירות בוהר $\frac{E_l-E_k}{\hbar}$ של כל זוג שיש לו $A_{kl}\ne0$. קיצור דרך, בלי וקטורים עצמיים: אם $\hat H=E_c\hat 1+\Omega\hat X$ עם $\hat X^2=\hat 1$, אז
+
+  $$
+  \begin{aligned}
+  \hat U(t)&=e^{-iE_ct/\hbar}\Big(\cos\tfrac{\Omega t}{\hbar}\,\hat 1\\
+  &\qquad-i\sin\tfrac{\Omega t}{\hbar}\,\hat X\Big).
+  \end{aligned}
+  $$
+- **המלכודת:** אקספוננט איבר אחרי איבר; הסימן של הפאזה; לחשוב שההסתברויות של האנרגיה משתנות; לייחס משמעות לקצב $\frac{E_k}{\hbar}$ של מקדם בודד (קבוע שמוסיפים ל-$\hat H$ הוא פאזה גלובלית); קירוב של זמן קצר לזמן ארוך.
+- **דוגמאות פתורות:** <LessonLink id="3.4" anchor="ex-3-4-1">שיעור 3.4, דוגמה 1</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-5">שיעור 3.4, דוגמה 5</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-3">שיעור 3.4, דוגמה 3</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-3">שיעור 3.5, דוגמה 3</LessonLink>.
+
+### נקיפה ותנודות רבי
+
+- **איך מזהים:** ספין בשדה מגנטי ("תדירות לרמור", "לאן מצביע הספין אחרי זמן $t$"); מערכת שתי רמות עם $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ ("הסתברות המעבר", "מתי היא מרבית"); שתי רמות מנוונות עם צימוד, כמו מולקולת האמוניה.
+- **המתכון:** **נקיפה:** $\hat H=\omega\hat S_z$ עם $\omega=-\gamma B$; כותבים את המצב ההתחלתי כ-$\ket{+\hat n}$, ו-$\varphi(t)=\varphi_0+\omega t$ עם $\theta$ קבועה; $\Delta E=\hbar\omega$. **רבי:** $\Omega=\sqrt{a^2+V^2}$, הרמות $\pm\Omega$, $P_{\max}=\frac{V^2}{\Omega^2}$, המקסימום הראשון כש-$\frac{\Omega t}\hbar=\frac\pi2$, וההסתברות מתנודדת בתדירות הזוויתית $\frac{2\Omega}\hbar$. לשדה נטוי בזווית $\theta_B$: $a=\frac{\hbar\omega}{2}\cos\theta_B$, $V=\frac{\hbar\omega}{2}\sin\theta_B$. **רמות מנוונות:** $a=0$, הפיצול $2A$, $P_R=\sin^2\frac{At}\hbar$, ו-$\nu=\frac{2A}{2\pi\hbar}$. **שני פולסים:** בתוך כל קטע $\hat H$ קבוע, והאופרטור הכולל הוא מכפלת אופרטורי ההתפתחות של הקטעים, מימין לשמאל לפי הסדר בזמן.
+- **המלכודת:** $\frac\omega2$ במקום $\omega$; לחשוב שגם הרכיב לאורך השדה משתנה; מעבר מלא מחוץ לתהודה; לקרוא את התדירות מהארגומנט של $\sin^2$ ולקבל חצי ממנה; לחשוב שמצב היסוד של האמוניה "קופץ" בין הצדדים, או שהמערכת מגיעה לשיווי משקל.
+- **דוגמאות פתורות:** <LessonLink id="3.5" anchor="ex-3-5-1">שיעור 3.5, דוגמה 1</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-4">שיעור 3.5, דוגמה 4</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-5">שיעור 3.5, דוגמה 5</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-6">שיעור 3.5, דוגמה 6</LessonLink>.
+
+### הוכיחו, הראו, נכון או לא נכון
+
+- **איך מזהים:** "הוכיחו שתוצאה ודאית פירושה מצב עצמי", "הראו שגודל נצפה שמתחלף עם ההמילטוניאן נשמר", "הוכיחו חסם", או רשימה של טענות לסמן נכון או לא נכון.
+- **המתכון:** חוזרים לכלים של הפרק: $P(a)=\lVert\hat P_a\ket\psi\rVert^2$ ופירוק לחלק שבמרחב העצמי ולחלק שמאונך לו; $\Delta A=\lVert(\hat A-\langle\hat A\rangle)\ket\psi\rVert$; קושי-שוורץ; בסיס עצמי משותף לאופרטורים מתחלפים; התפתחות שמוסיפה רק פאזות בבסיס האנרגיה. להפרכה מחפשים דוגמה נגדית בין הדוגמאות הקטנות של הפרק: $\mathrm{diag}(1,1,-1)$, $\hat S_x$ ו-$\hat S_y$, $\ket{+x}$ מול הערבוב, $\mathrm{diag}(E,E-i\gamma)$.
+- **המלכודת:** להוכיח מקרה פרטי בלי ניוון ולהציג אותו ככללי; להפריך בלי לבדוק שהדוגמה הנגדית מקיימת את ההנחות; לבלבל בין "הקט קבוע" ל"התחזיות קבועות".
+- **דוגמאות פתורות:** <LessonLink id="3.1" anchor="ex-3-1-4">שיעור 3.1, דוגמה 4</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-6">שיעור 3.4, דוגמה 6</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-6">שיעור 3.3, דוגמה 6</LessonLink>, <LessonLink id="3.3" anchor="ex-3-3-2">שיעור 3.3, דוגמה 2</LessonLink>, <LessonLink id="3.4" anchor="ex-3-4-2">שיעור 3.4, דוגמה 2</LessonLink>, <LessonLink id="3.5" anchor="ex-3-5-2">שיעור 3.5, דוגמה 2</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+- [ ] אנחנו מנסחים את חמש הנחות היסוד (3.1.1–3.1.4 ו-3.4.1) במדויק, ומסבירים מאיזה ניסוי כל אחת באה.
+- [ ] אנחנו מבחינים בין פאזה גלובלית, שאינה נמדדת, לפאזה יחסית, שנמדדת, ומראים דוגמה לכל אחת.
+- [ ] אנחנו מסבירים למה גודל נצפה חייב להיות הרמיטי, ולמה איברי האלכסון של המטריצה אינם תוצאות מדידה.
+- [ ] אנחנו מחשבים הסתברויות לפי כלל בורן, גם במצב שאינו מנורמל וגם עם ניוון, ומוצאים את המצב אחרי המדידה.
+- [ ] אנחנו מוכיחים שההסתברויות מסתכמות ל-$1$, שמדידה חוזרת נותנת את אותה תוצאה, ושתוצאה ודאית פירושה מצב עצמי.
+- [ ] אנחנו מחשבים הסתברות של סדרת מדידות ושל שרשרת מנתחים, מבחינים בין הסתברות מותנית להסתברות של סדרה, ויודעים מתי מחברים הסתברויות ומתי אמפליטודות.
+- [ ] אנחנו מחשבים ערך תצפית ואי-ודאות בשתי דרכים, ומוכיחים ש-$\Delta A=0$ אם ורק אם המצב עצמי.
+- [ ] אנחנו כותבים את מטריצות פאולי ואת יחסי החילוף של הספין, ובונים את המודל של ספין חצי מתוך שני הכתמים וההסתברות $\frac12$ לצירים ניצבים.
+- [ ] אנחנו כותבים את $\ket{\pm\hat n}$, קוראים כיוון מתוך קט, ומחשבים $\cos^2\frac\gamma2$ ו-$\langle\hat{\vec S}\rangle=\frac\hbar2\hat n$.
+- [ ] אנחנו מראים במדידה שצירוף אינו ערבוב, ושאין קט שמחקה ערבוב חצי-חצי בכל הכיוונים.
+- [ ] אנחנו מוכיחים את אי-שוויון רוברטסון, מנסחים את תנאי השוויון, ובודקים את האי-שוויון בכל מצב של ספין חצי.
+- [ ] אנחנו מסבירים מה אפשר לקבוע בו זמנית לגדלים תואמים ולגדלים שאינם תואמים, ולמה אי-הוודאות היא תכונה של המצב ולא של המכשיר.
+- [ ] אנחנו מוכיחים שהנורמה נשמרת בדיוק כשההמילטוניאן הרמיטי, ובונים את $\hat U(t)$ מהפירוק הספקטרלי, או בקיצור הדרך כש-$\hat X^2=\hat 1$, בלי אקספוננט איבר אחרי איבר.
+- [ ] אנחנו פותרים בעיית התפתחות בזמן בארבעת הצעדים, ומסבירים מה קבוע ומה מתנודד, באילו תדירויות בוהר.
+- [ ] אנחנו מסבירים מהו מצב סטציונרי, ולמה הקט שלו משתנה והתחזיות לא.
+- [ ] אנחנו גוזרים את נקיפת לרמור, את נוסחת רבי ואת פיצול הרמות של האמוניה, וקוראים מהן תדירות, הסתברות מרבית וזמן מחזור בלי לטעות בפקטור $2$.
+- [ ] פתרנו את שאלות החזרה ואת שאלות המבחן של הפרק, וחזרנו לכל שאלה שטעינו בה בביטחון.

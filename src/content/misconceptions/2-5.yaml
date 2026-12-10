@@ -7,7 +7,7 @@
     המשפט אומר שקיים בסיס משותף, לא שכל בסיס עצמי של $\hat A$ משותף. כשלערך עצמי של $\hat A$ יש ניוון, $\hat B$
     רק משאיר את המרחב העצמי במקומו. $\hat 1$ מתחלף עם $X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, וכל וקטור הוא
     וקטור עצמי של $\hat 1$, אבל $X\begin{pmatrix}1\\ 0\end{pmatrix}=\begin{pmatrix}0\\ 1\end{pmatrix}$.
-  remedy: { lesson: '2.5', label: 'בסיס עצמי משותף והסרת ניוון' }
+  remedy: { lesson: '2.5', anchor: 'common-basis-limits', label: 'בסיס עצמי משותף והסרת ניוון' }
 
 - id: MC-c2-common-eigvec-implies-commute
   title: חושבים שווקטור עצמי משותף אחד מבטיח שהאופרטורים מתחלפים
@@ -16,7 +16,7 @@
   truth: >-
     החילוף שקול לבסיס שלם של וקטורים עצמיים משותפים (לאופרטורים הרמיטיים). וקטור משותף אחד אינו מספיק:
     $\mathrm{diag}(1,2,3)$ ו-$\begin{pmatrix}5&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$ חולקים את $(1,0,0)$ ואינם מתחלפים.
-  remedy: { lesson: '2.5', label: 'אופרטורים מתחלפים' }
+  remedy: { lesson: '2.5', anchor: 'common-basis-limits', label: 'אופרטורים מתחלפים' }
 
 - id: MC-c2-basis-change-direction
   title: מפעילים את מטריצת המעבר בכיוון ההפוך
@@ -25,7 +25,7 @@
   truth: >-
     הרכיב החדש הוא $\braket{u_m|\psi}=\sum_j (U^\dagger)_{mj}\psi_j$, ולכן $\psi'=U^\dagger\psi$ ו-$A'=U^\dagger AU$.
     בדיקה: וקטור הבסיס החדש $\ket{u_1}$ צריך לקבל את העמודה $(1,0,\dots)$, ו-$U^\dagger U=\hat 1$ נותן בדיוק את זה.
-  remedy: { lesson: '2.5', label: 'מעבר בין בסיסים' }
+  remedy: { lesson: '2.5', anchor: 'basis-change', label: 'מעבר בין בסיסים' }
 
 - id: MC-c2-basis-dependent-spectrum
   title: חושבים שהערכים העצמיים, העקבה או הדטרמיננטה תלויים בבסיס
@@ -35,7 +35,7 @@
     הערכים העצמיים הם של האופרטור, לא של המטריצה: $A'=U^\dagger AU$ ו-$A$ בעלות אותו פולינום אופייני.
     $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(AUU^\dagger)=\mathrm{Tr}\,A$ ו-$\det(U^\dagger AU)=|\det U|^2\det A=\det A$.
     האיברים עצמם, כמו $A_{11}$, כן תלויים בבסיס.
-  remedy: { lesson: '2.5', label: 'עקבה ודטרמיננטה' }
+  remedy: { lesson: '2.5', anchor: 'invariants', label: 'עקבה ודטרמיננטה' }
 
 - id: MC-c2-trace-any-order
   title: חושבים שהעקבה של מכפלה אינה תלויה בסדר הגורמים בכלל
@@ -44,4 +44,4 @@
   truth: >-
     העקבה אינווריאנטית רק תחת תמורה מעגלית: $\mathrm{Tr}(ABC)=\mathrm{Tr}(BCA)=\mathrm{Tr}(CAB)$. עם
     $E_{11},E_{12},E_{21}$ (מטריצות עם $1$ במקום אחד): $\mathrm{Tr}(E_{11}E_{12}E_{21})=1$ אבל $\mathrm{Tr}(E_{11}E_{21}E_{12})=0$.
-  remedy: { lesson: '2.5', label: 'תכונות העקבה' }
+  remedy: { lesson: '2.5', anchor: 'invariants', label: 'תכונות העקבה' }

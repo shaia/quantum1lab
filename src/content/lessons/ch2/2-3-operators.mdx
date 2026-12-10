@@ -1,0 +1,936 @@
+---
+id: '2.3'
+chapter: 2
+order: 3
+title: אופרטורים לינאריים
+subtitle: איך העתקה של מרחב המצבים הופכת למטריצה, מה קורה כשמעבירים אותה מצד אחד של מכפלה פנימית לצד השני, למה הסדר של שתי פעולות קובע, ושלוש משפחות של העתקות שכל התורה בנויה עליהן
+minutes: 170
+objectives:
+  - id: OBJ-2.3-1
+    text: להציג אופרטור לינארי כמטריצה בבסיס נתון ולחשב את פעולתו על מצב
+  - id: OBJ-2.3-2
+    text: לחשב את הצמוד ההרמיטי של אופרטור, של מכפלה ושל אופרטור מהצורה קט-ברא
+  - id: OBJ-2.3-3
+    text: לחשב מחליף של שני אופרטורים ולהשתמש בזהויות של מחליפים
+  - id: OBJ-2.3-4
+    text: לזהות אופרטור הרמיטי, אופרטור אוניטרי ואופרטור היטל לפי תכונותיהם
+prerequisites: ['2.1', '2.2']
+videos: [v-2-3-mit-adjoint, v-2-3-mit-dirac]
+figures: [fig-2-3a, fig-2-3b]
+---
+
+import Matrix2 from '~/sims/Matrix2.astro';
+
+<Spread
+  fig="fig-2-3a"
+  n="2.3א"
+  caption="מטריצה מרוכבת $2\times2$ ופעולתה על קט ב-$\mathbb{C}^2$. כל מספר מרוכב מצויר כחץ בתוך מעגל: אורך החץ הוא המודול, והזווית שלו מהכיוון ימינה היא הפאזה (שיעור 0.1); ליד כל חץ כתובים המודול והפאזה. למעלה ארבעת איברי המטריצה, $A_{11}$ ו-$A_{12}$ בשורה העליונה; באמצע הקט הנכנס $\ket{\psi}=\cos\frac{\theta}{2}\ket{1}+e^{i\varphi}\sin\frac{\theta}{2}\ket{2}$, שני חצים, אחד לכל רכיב; ולמטה הקט היוצא, תוצאת הפעולה של המטריצה עליו. המחוונים משנים את $\theta$, את $\varphi$ ואת המודול והפאזה של כל איבר. שלושה תגים בודקים שלוש תכונות שנגדיר בהגדרה 2.3.7: ✓ כשהתכונה מתקיימת, ואחרת כתוב לידם מה נכשל. הלחצנים במצבים ״ערכים עצמיים״ ו״חילוף״ שייכים לשיעורים 2.4 ו-2.5. כל המספרים מחושבים מהמטריצה עצמה, בלי קירוב."
+  figure={Matrix2}
+  figureProps={{ mode: 'action', A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [0, 0]], presets: ['hadamard', 'rotation', 'projector'], tasks: ['make-hermitian'] }}
+>
+
+<Hook title="הסדר קובע">
+
+הניחו ספר על השולחן, הכריכה למעלה. סובבו אותו ברבע סיבוב סביב ציר אנכי, ואחר כך ברבע סיבוב סביב ציר אופקי שמצביע אליכם. עכשיו החזירו אותו למקום ובצעו את אותם שני סיבובים בסדר ההפוך. הספר מגיע לשני מצבים שונים: כל אחת משתי הפעולות פשוטה, אבל התוצאה של שתיהן יחד תלויה בסדר.
+
+במכניקת הקוונטים כל פעולה על מצב, וגם כל גודל שמודדים (שיעור 3.1), היא העתקה לינארית של מרחב המצבים, כלומר מטריצה. כפל מטריצות אינו חילופי, וזה אינו פרט טכני: בשיעור 3.3 נראה שעקרון אי-הוודאות הוא בדיוק המחיר של התלות בסדר. בשיעור הזה נבנה את הכלים: המטריצה של העתקה כזו, ה"צמוד" שלה, הכלי שמודד את התלות בסדר, ושלוש משפחות של העתקות שיחזרו בכל פרק.
+
+</Hook>
+
+<Predict
+  id="pred-2-3"
+  prompt="למטריצה $M$ האיברים $M_{11}=M_{22}=1$ ו-$M_{12}=M_{21}=i$. היא סימטרית: $M^{T}=M$. לכל קט $\ket{\psi}$ ב-$\mathbb{C}^2$ מחשבים את המספר $\braket{\psi|M\psi}$, המכפלה הפנימית של $\ket{\psi}$ עם הקט $M\ket{\psi}$. מה נכון לגבי המספר הזה?"
+  choices={[
+    'הוא ממשי לכל קט: המטריצה סימטרית, וכמו מטריצה ממשית סימטרית באלגברה לינארית 1, היא נותנת מספרים ממשיים.',
+    'הוא ממשי לכל קט: האיברים על האלכסון ממשיים, והתרומות של שני האיברים המדומים שמחוץ לאלכסון מבטלות זו את זו.',
+    'יש קטים שבהם יש לו חלק מדומה שונה מאפס.',
+    'הוא מדומה טהור לכל קט, כי במטריצה יש איברים מדומים.',
+  ]}
+  answer={2}
+>
+
+נחזור לשאלה הזו אחרי טענה 2.3.8, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="מטריצה שפועלת על קט">
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [0, 0]] }}>
+
+באיור מטריצה שאיבריה $A_{11}=1$, $A_{12}=-i$ (מודול $1$, פאזה $270^\circ$), $A_{21}=1$ ו-$A_{22}=2$. הקט הנכנס הוא $\ket{1}$: כש-$\theta=0$ הרכיב השני אפס. השוו את שני החצים של הקט היוצא לעמודה **השמאלית** של המטריצה.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[0, 0], [1, 0]] }}>
+
+עכשיו הקט הנכנס הוא $\ket{2}$ ($\theta=180^\circ$). הקט היוצא הוא העמודה הימנית: $A_{12}=-i$ ו-$A_{22}=2$. בלוח הקריאה האורך שלו $2.236$, כלומר $\sqrt{5}$, אף שהקט הנכנס באורך $1$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [1, 0]] }}>
+
+הקט הנכנס הוא $\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$ ($\theta=90^\circ$, $\varphi=0$). לפני שאתם מסתכלים על הקט היוצא, נחשו אותו מהשניים הקודמים. אחר כך בדקו: באיזה חץ מופיעה הפאזה $315^\circ$, כלומר מינוס $45^\circ$?
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [0, 0]] }}>
+
+**משימה:** התג "הרמיטי" כבוי, והכיתוב שלידו אומר מה חסר. הזיזו בעצמכם את מחווני המודול והפאזה של איברי המטריצה עד שהתג יידלק. מה השינוי הקטן ביותר שמספיק? שימו לב גם מה קורה לשני התגים האחרים. צעדי הטקסט משנים את האיור בעצמם, אבל המשימה נספרת רק כשאתם מזיזים את המחוונים.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ preset: 'hadamard', psi: [[1, 0], [0, 0]] }}>
+
+לחצו על H: המטריצה $\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$. הזיזו את המחוונים $\theta$ ו-$\varphi$ ועקבו אחרי האורך של הקט היוצא בלוח הקריאה. אחר כך לחצו על "היטל" ושאלו את אותה שאלה: מה האורך הגדול ביותר שאפשר לקבל, ומה הקטן ביותר? מצאו קט נכנס שהקט היוצא שלו הוא אפס.
+
+</Step>
+
+</Explore>
+
+<Explain title="אופרטור, מטריצה, צמוד ומחליף" id="operators-section">
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [0, 0]] }} id="operator-def">
+
+<Note>
+**הטענות והוכחותיהן.** כל תוצאה ממוספרת בשיעור הזה היא **טענה**, טענה מתמטית, ואחריה **הוכחה** שבה כל צעד מנומק. **הגדרה** אינה מוכחת: היא קובעת שם. בשיעור הזה $i$ הוא תמיד היחידה המדומה, ולכן השורות והעמודות ממוספרות ב-$m,n,k$. מרחב המצבים הוא $\mathbb{C}^N$, עם בסיס אורתונורמלי $\{\ket{n}\}$ (שיעור 2.2).
+</Note>
+
+**הגדרה 2.3.1 (<Term id="linear-operator">אופרטור לינארי</Term>, <Term id="matrix-element">איבר מטריצה</Term>).** אופרטור לינארי $\hat A$ הוא העתקה שמתאימה לכל קט $\ket{\psi}$ קט $\hat A\ket{\psi}$, כך שלכל שני קטים ולכל שני מספרים מרוכבים $a,b$:
+
+$$
+\hat A\left(a\ket{\psi_1}+b\ket{\psi_2}\right)=a\hat A\ket{\psi_1}+b\hat A\ket{\psi_2}.
+$$
+
+נכתוב $\hat A\ket{\psi}$ גם $\ket{\hat A\psi}$, ו-$\braket{\phi|\hat A|\psi}$ למכפלה הפנימית של $\ket{\phi}$ עם הקט $\hat A\ket{\psi}$, כלומר $\braket{\phi|\hat A\psi}$. המספרים
+
+$$
+A_{mn}=\braket{m|\hat A|n}
+$$
+
+הם **איברי המטריצה** של $\hat A$ בבסיס $\{\ket{n}\}$, והמטריצה $A$, שבשורה $m$ ובעמודה $n$ שלה יושב $A_{mn}$, היא **המטריצה של $\hat A$** בבסיס הזה. אופרטור מסומן בכובע ($\hat A$), והמטריצה שלו בלי כובע ($A$).
+
+**דוגמאות.** אופרטור היחידה $\hat 1$, ששולח כל קט לעצמו, לינארי, והמטריצה שלו היא מטריצת היחידה: $\braket{m|\hat 1|n}=\braket{m|n}=\delta_{mn}$. המכפלה החיצונית $\ket{\phi}\bra{\chi}$ (הגדרה 2.2.4) שולחת את $\ket{\psi}$ ל-$\braket{\chi|\psi}\ket{\phi}$; היא לינארית כי המכפלה הפנימית לינארית בקט (טענה 2.1.3(ב)), ואיברי המטריצה שלה הם $\braket{m|\phi}\braket{\chi|n}=\phi_m\chi_n^*$.
+
+**דוגמאות נגדיות.** (1) ההעתקה שמחליפה כל רכיב של קט בצמוד שלו, $\psi_n\mapsto\psi_n^*$, אינה לינארית: היא שולחת את $i\ket{1}$ ל-$-i\ket{1}$, ולא ל-$i$ כפול התמונה של $\ket{1}$, שהיא $i\ket{1}$. (2) ההעתקה $\ket{\psi}\mapsto\ket{\psi}+\ket{1}$ אינה לינארית: עם $a=b=0$ ההגדרה דורשת שהקט אפס יישלח לאפס, והיא שולחת אותו ל-$\ket{1}$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[0, 0], [1, 0]] }} id="matrix-elements">
+
+**העמודה ה-$n$ היא $\hat A\ket{n}$.** לפי משפט 2.2.2 כל קט $\ket{\chi}$ מתפרק כ-$\ket{\chi}=\sum_m\braket{m|\chi}\ket{m}$. עם $\ket{\chi}=\hat A\ket{n}$:
+
+$$
+\hat A\ket{n}=\sum_m\braket{m|\hat A|n}\ket{m}=\sum_mA_{mn}\ket{m}.
+$$
+
+הרכיבים של $\hat A\ket{n}$ הם $A_{1n},A_{2n},\dots$: העמודה ה-$n$ של $A$. לכן כדי לכתוב את המטריצה של אופרטור מפעילים אותו על כל וקטור בסיס, ורושמים כל תמונה **בעמודה**.
+
+**הדוגמה של האיור.** האופרטור $\hat A$ שבאיור פועל כך: $\hat A\ket{1}=\ket{1}+\ket{2}$ ו-$\hat A\ket{2}=-i\ket{1}+2\ket{2}$. לכן
+
+$$
+A=\begin{pmatrix}1&-i\\ 1&2\end{pmatrix}.
+$$
+
+למשל $A_{12}=\braket{1|\hat A|2}=\braket{1|\left(-i\ket{1}+2\ket{2}\right)}$, וזה $A_{12}=-i\braket{1|1}+2\braket{1|2}=-i$. זה מה שראיתם בשני צעדי הסיור הראשונים: הקט היוצא מ-$\ket{1}$ הוא העמודה השמאלית, ומ-$\ket{2}$ הימנית.
+
+**הטעות הנפוצה.** מי שרושם את $\hat A\ket{1}$ בשורה מקבל את המשוחלפת $A^{T}=\begin{pmatrix}1&1\\ -i&2\end{pmatrix}$. העמודה הראשונה שלה, $\begin{pmatrix}1\\ -i\end{pmatrix}$, אינה $\hat A\ket{1}$: זו המטריצה של אופרטור אחר.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [1, 0]] }} id="action">
+
+**מכפלה של אופרטורים.** המכפלה $\hat A\hat B$ היא ההעתקה "קודם $\hat B$, אחר כך $\hat A$": $(\hat A\hat B)\ket{\psi}=\hat A\left(\hat B\ket{\psi}\right)$. היא לינארית:
+
+$$
+\begin{aligned}
+&\hat A\hat B\left(a\ket{\psi_1}+b\ket{\psi_2}\right)\\
+&=\hat A\left(a\hat B\ket{\psi_1}+b\hat B\ket{\psi_2}\right)\\
+&=a\hat A\hat B\ket{\psi_1}+b\hat A\hat B\ket{\psi_2}.
+\end{aligned}
+$$
+
+**טענה 2.3.2 (פעולה ברכיבים, מכפלת אופרטורים).** יהיו $\hat A,\hat B$ אופרטורים לינאריים עם המטריצות $A,B$ בבסיס האורתונורמלי $\{\ket{n}\}$.
+
+(א) אם $\ket{\psi}=\sum_nc_n\ket{n}$, אז הרכיבים של $\hat A\ket{\psi}$ הם
+
+$$
+\braket{m|\hat A|\psi}=\sum_nA_{mn}c_n:
+$$
+
+עמודת הרכיבים של $\hat A\ket{\psi}$ היא $A$ כפול עמודת הרכיבים של $\ket{\psi}$.
+
+(ב) המטריצה של $\hat A\hat B$ היא מכפלת המטריצות: $(\hat A\hat B)_{mn}=\sum_kA_{mk}B_{kn}=(AB)_{mn}$.
+
+(ג) $\hat A=\sum_{m,n}A_{mn}\ket{m}\bra{n}$.
+
+**הוכחה.** הרעיון: מפרקים לפי הבסיס (משפט 2.2.2, ובצורה אחרת יחס השלמות, משפט 2.2.5) ומעבירים את הסכום דרך $\hat A$ בעזרת הלינאריות.
+
+**1. (א).** לפי משפט 2.2.2, $\ket{\psi}=\sum_nc_n\ket{n}$. לפי הלינאריות של $\hat A$, $\hat A\ket{\psi}=\sum_nc_n\hat A\ket{n}$. המכפלה הפנימית לינארית בקט (טענה 2.1.3(ב)), ולכן
+
+$$
+\braket{m|\hat A\psi}=\sum_nc_n\braket{m|\hat A|n}=\sum_nA_{mn}c_n .
+$$
+
+במילים של יחס השלמות: הכנסנו $\hat 1=\sum_n\ket{n}\bra{n}$ בין $\hat A$ ל-$\ket{\psi}$.
+
+**2. (ב).** איבר המטריצה $(\hat A\hat B)_{mn}=\braket{m|\hat A\left(\hat B\ket{n}\right)}$ הוא הרכיב ה-$m$ של $\hat A$ מופעל על הקט $\hat B\ket{n}$. הרכיבים של הקט הזה הם $B_{kn}$ (העמודה ה-$n$ של $B$), ולכן לפי שלב 1, עם $\hat B\ket{n}$ במקום $\ket{\psi}$:
+
+$$
+(\hat A\hat B)_{mn}=\sum_kA_{mk}B_{kn}=(AB)_{mn}.
+$$
+
+**3. (ג).** נפעיל את האגף הימני על קט כלשהו $\ket{\psi}$. לפי הגדרה 2.2.4, $\ket{m}\bra{n}$ שולח את $\ket{\psi}$ ל-$\braket{n|\psi}\ket{m}=c_n\ket{m}$, ולכן
+
+$$
+\begin{aligned}
+\sum_{m,n}A_{mn}\ket{m}\braket{n|\psi}&=\sum_m\Big(\sum_nA_{mn}c_n\Big)\ket{m}\\
+&=\sum_m\braket{m|\hat A\psi}\ket{m}=\hat A\ket{\psi},
+\end{aligned}
+$$
+
+המעבר השני לפי שלב 1 והשלישי לפי משפט 2.2.2. שני האופרטורים שולחים כל קט לאותו קט, ולכן הם שווים. $\blacksquare$
+
+**בדיקה.** עם $\ket{\psi}=\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$ של הצעד השלישי בסיור, לפי (א):
+
+$$
+\begin{aligned}
+\frac{1}{\sqrt{2}}\begin{pmatrix}1&-i\\ 1&2\end{pmatrix}\begin{pmatrix}1\\ 1\end{pmatrix}&=\frac{1}{\sqrt{2}}\begin{pmatrix}1-i\\ 3\end{pmatrix},
+\end{aligned}
+$$
+
+סכום שתי העמודות חלקי $\sqrt{2}$. הפאזה של $1-i$ היא $315^\circ$ (מינוס $45^\circ$): זה החץ העליון של הקט היוצא. לפי טענה 2.2.3 ריבוע הנורמה הוא $\frac{|1-i|^2+|3|^2}{2}=\frac{2+9}{2}=\frac{11}{2}$, והנורמה $\sqrt{5.5}=2.345$, כמו בלוח הקריאה.
+
+**המטריצה תלויה בבסיס, האופרטור לא.** האופרטור $\hat X=\ket{1}\bra{2}+\ket{2}\bra{1}$ מחליף בין $\ket{1}$ ל-$\ket{2}$, והמטריצה שלו בבסיס $\{\ket{1},\ket{2}\}$ היא $\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$. בבסיס האורתונורמלי $\ket{\pm}=\frac{1}{\sqrt{2}}\left(\ket{1}\pm\ket{2}\right)$ מתקיים $\hat X\ket{+}=\ket{+}$ ו-$\hat X\ket{-}=-\ket{-}$, ולכן שם המטריצה שלו היא $\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$. אותו אופרטור, שתי מטריצות. איך עוברים בין שתי ההצגות נראה בשיעור 2.5.
+
+**הסדר במכפלה.** לפי (ב), $\hat A\hat B$ ו-$\hat B\hat A$ הן המטריצות $AB$ ו-$BA$, ומאלגברה לינארית 1 כפל מטריצות אינו חילופי. נחזור לזה בהגדרה 2.3.5.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[1, 0], [0, 0]] }} id="adjoint">
+
+במכפלה פנימית $\braket{\phi|\hat A\psi}$ האופרטור פועל על הקט שמימין. מה קורה אם רוצים להעביר אותו לצד של הברא?
+
+**הגדרה 2.3.3 (<Term id="hermitian-adjoint">הצמוד ההרמיטי</Term>).** הצמוד ההרמיטי של אופרטור לינארי $\hat A$ הוא האופרטור $\hat A^\dagger$ שמקיים, לכל שני קטים $\ket{\phi},\ket{\psi}$,
+
+$$
+\braket{\phi|\hat A^\dagger\psi}=\braket{\hat A\phi|\psi}.
+$$
+
+באגף ימין המכפלה הפנימית של הקט $\hat A\ket{\phi}$ עם $\ket{\psi}$. במילים: אופרטור שעובר מהקט אל הברא הופך לצמוד שלו. לפי טענה 2.1.3(א) אותה הגדרה היא
+
+$$
+\braket{\phi|\hat A^\dagger|\psi}=\braket{\psi|\hat A|\phi}^*,
+$$
+
+ובניסוח אחר: הברא של הקט $\hat A\ket{\phi}$ הוא $\bra{\phi}\hat A^\dagger$. שאופרטור כזה קיים ויחיד נוכיח בטענה 2.3.4(א).
+
+**דוגמה.** לאופרטור של האיור, $\braket{2|\hat A^\dagger|1}=\braket{1|\hat A|2}^*=(-i)^*=i$. כך לכל ארבעת האיברים:
+
+$$
+A^\dagger=\begin{pmatrix}1&1\\ i&2\end{pmatrix}.
+$$
+
+**שתי דוגמאות נגדיות.** "מתכון" של חצי מהעבודה נותן אופרטור אחר. המשוחלפת $A^{T}=\begin{pmatrix}1&1\\ -i&2\end{pmatrix}$ נותנת $(A^{T})_{21}=-i$, ולא $i$. הצמודה בלי שחלוף, $A^*=\begin{pmatrix}1&i\\ 1&2\end{pmatrix}$, נותנת $(A^*)_{21}=1$, ולא $i$. בשתיהן ההגדרה נכשלת כבר עם $\ket{\phi}=\ket{2}$ ו-$\ket{\psi}=\ket{1}$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[1, 0], [0, -1], [1, 0], [2, 0]], psi: [[0, 0], [1, 0]] }} id="adjoint-rules">
+
+**טענה 2.3.4 (חישוב הצמוד).** לכל אופרטורים לינאריים $\hat A,\hat B$, מספרים מרוכבים $c,d$ וקטים $\ket{\phi},\ket{\chi}$:
+
+(א) ל-$\hat A$ יש צמוד הרמיטי אחד ויחיד, והמטריצה שלו היא המשוחלפת והצמודה: $(A^\dagger)_{mn}=A_{nm}^*$.
+
+(ב) $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$.
+
+(ג) $(c\hat A+d\hat B)^\dagger=c^*\hat A^\dagger+d^*\hat B^\dagger$; בפרט $(c\hat A)^\dagger=c^*\hat A^\dagger$.
+
+(ד) $(\ket{\phi}\bra{\chi})^\dagger=\ket{\chi}\bra{\phi}$.
+
+(ה) $(\hat A^\dagger)^\dagger=\hat A$.
+
+**הוכחה.** הרעיון: אופרטור נקבע לגמרי לפי המכפלות הפנימיות שלו. לכן בכל סעיף מפעילים על $\ket{\phi}$ את האופרטור שאת הצמוד שלו מחפשים (למשל $\hat A\hat B$ ב-(ב)), מחשבים את המכפלה הפנימית של התוצאה עם $\ket{\psi}$, ומראים שהיא המכפלה הפנימית של $\ket{\phi}$ עם האגף הימני מופעל על $\ket{\psi}$: האגף הימני מקיים את ההגדרה של הצמוד, והוא הצמוד כי הצמוד יחיד. נתחיל בעובדה שעליה הכול נשען.
+
+**1. אופרטור נקבע לפי המכפלות הפנימיות.** נניח ש-$\braket{\phi|\hat X\psi}=\braket{\phi|\hat Y\psi}$ לכל $\ket{\phi},\ket{\psi}$. נקבע $\ket{\psi}$ ונבחר $\ket{\phi}=\hat X\ket{\psi}-\hat Y\ket{\psi}$. לפי הלינאריות בקט, ההפרש בין שני האגפים הוא $\braket{\phi|\phi}=0$, ולפי טענה 2.1.3(ד) $\ket{\phi}=0$, כלומר $\hat X\ket{\psi}=\hat Y\ket{\psi}$. זה נכון לכל $\ket{\psi}$, ולכן $\hat X=\hat Y$.
+
+**2. (א), יחידות.** אם $\hat Y$ ו-$\hat Y'$ מקיימים שניהם את הגדרה 2.3.3, אז $\braket{\phi|\hat Y\psi}=\braket{\hat A\phi|\psi}=\braket{\phi|\hat Y'\psi}$ לכל $\ket{\phi},\ket{\psi}$, ולפי שלב 1 $\hat Y=\hat Y'$.
+
+**3. (א), המטריצה.** לפי ההגדרה עם $\ket{\phi}=\ket{m}$, $\ket{\psi}=\ket{n}$, ואחר כך לפי טענה 2.1.3(א):
+
+$$
+(A^\dagger)_{mn}=\braket{m|\hat A^\dagger n}=\braket{\hat Am|n}=\braket{n|\hat Am}^*=A_{nm}^*.
+$$
+
+**4. (א), קיום.** נגדיר $\hat A^\dagger$ כאופרטור שהמטריצה שלו $A_{nm}^*$ (לפי טענה 2.3.2(ג) זה האופרטור $\sum_{m,n}A_{nm}^*\ket{m}\bra{n}$), ונבדוק את ההגדרה ברכיבים $\phi_m=\braket{m|\phi}$, $\psi_n=\braket{n|\psi}$, לפי טענה 2.2.3 וטענה 2.3.2(א):
+
+$$
+\begin{aligned}
+\braket{\phi|\hat A^\dagger\psi}&=\sum_{m,n}\phi_m^*A_{nm}^*\psi_n\\
+&=\Big(\sum_{n,m}\psi_n^*A_{nm}\phi_m\Big)^*\\
+&=\braket{\psi|\hat A\phi}^*=\braket{\hat A\phi|\psi}.
+\end{aligned}
+$$
+
+במעבר השני השתמשנו בכך שהצמוד של סכום ושל מכפלה הוא הסכום והמכפלה של הצמודים; במעבר האחרון בטענה 2.1.3(א).
+
+**5. אנטי-לינאריות בברא.** לכל $\ket{\alpha},\ket{\beta},\ket{\psi}$ ומספרים $a,b$, לפי טענה 2.1.3(א), אחר כך (ב), ושוב (א):
+
+$$
+\begin{aligned}
+\braket{a\alpha+b\beta|\psi}&=\braket{\psi|a\alpha+b\beta}^*\\
+&=\left(a\braket{\psi|\alpha}+b\braket{\psi|\beta}\right)^*\\
+&=a^*\braket{\alpha|\psi}+b^*\braket{\beta|\psi}.
+\end{aligned}
+$$
+
+**6. (ב).** לפי ההגדרה, פעם ל-$\hat A$ עם הקט $\hat B\ket{\phi}$ במקום $\ket{\phi}$, ופעם ל-$\hat B$ עם הקט $\hat A^\dagger\ket{\psi}$ במקום $\ket{\psi}$:
+
+$$
+\begin{aligned}
+\braket{\hat A\hat B\phi|\psi}&=\braket{\hat B\phi|\hat A^\dagger\psi}\\
+&=\braket{\phi|\hat B^\dagger\hat A^\dagger\psi}.
+\end{aligned}
+$$
+
+כלומר $\hat B^\dagger\hat A^\dagger$ מקיים את ההגדרה של הצמוד של $\hat A\hat B$, ולפי היחידות (שלב 2) הוא הצמוד.
+
+**7. (ג).** לפי שלב 5, ואחר כך ההגדרה ל-$\hat A$ ול-$\hat B$ והלינאריות בקט:
+
+$$
+\begin{aligned}
+\braket{(c\hat A+d\hat B)\phi|\psi}&=c^*\braket{\hat A\phi|\psi}+d^*\braket{\hat B\phi|\psi}\\
+&=\braket{\phi|\left(c^*\hat A^\dagger+d^*\hat B^\dagger\right)\psi},
+\end{aligned}
+$$
+
+ושוב לפי היחידות.
+
+**8. (ד).** נסמן $\hat O=\ket{\phi}\bra{\chi}$, כך ש-$\hat O\ket{\alpha}=\braket{\chi|\alpha}\ket{\phi}$. לכל $\ket{\alpha},\ket{\beta}$, לפי שלב 5 וטענה 2.1.3(א):
+
+$$
+\begin{aligned}
+\braket{\hat O\alpha|\beta}&=\braket{\chi|\alpha}^*\braket{\phi|\beta}=\braket{\alpha|\chi}\braket{\phi|\beta}\\
+&=\braket{\alpha|\left(\ket{\chi}\bra{\phi}\right)\beta},
+\end{aligned}
+$$
+
+כי $\left(\ket{\chi}\bra{\phi}\right)\ket{\beta}=\braket{\phi|\beta}\ket{\chi}$ והמכפלה הפנימית לינארית בקט. לפי היחידות, $\hat O^\dagger=\ket{\chi}\bra{\phi}$.
+
+**9. (ה).** לפי ההגדרה ל-$\hat A^\dagger$, אחר כך טענה 2.1.3(א), ההגדרה ל-$\hat A$, ושוב 2.1.3(א):
+
+$$
+\begin{aligned}
+\braket{\hat A^\dagger\phi|\psi}&=\braket{\psi|\hat A^\dagger\phi}^*\\
+&=\braket{\hat A\psi|\phi}^*=\braket{\phi|\hat A\psi}.
+\end{aligned}
+$$
+
+כלומר $\hat A$ מקיים את ההגדרה של הצמוד של $\hat A^\dagger$. $\blacksquare$
+
+**בדיקה ודוגמה נגדית ל-(ב).** במטריצות (ב) היא הכלל $(AB)^{T}=B^{T}A^{T}$ של אלגברה לינארית 1, ועוד צמוד מרוכב לכל איבר. הסדר מתהפך, ובלי ההיפוך הטענה נכשלת. עם $A=\begin{pmatrix}1&i\\ 0&0\end{pmatrix}$ ו-$B=\begin{pmatrix}0&0\\ 1&0\end{pmatrix}$:
+
+$$
+\begin{aligned}
+AB&=\begin{pmatrix}i&0\\ 0&0\end{pmatrix},\quad(AB)^\dagger=\begin{pmatrix}-i&0\\ 0&0\end{pmatrix},\\
+B^\dagger A^\dagger&=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}\begin{pmatrix}1&0\\ -i&0\end{pmatrix}=\begin{pmatrix}-i&0\\ 0&0\end{pmatrix},\\
+A^\dagger B^\dagger&=\begin{pmatrix}1&0\\ -i&0\end{pmatrix}\begin{pmatrix}0&1\\ 0&0\end{pmatrix}=\begin{pmatrix}0&1\\ 0&-i\end{pmatrix}.
+\end{aligned}
+$$
+
+ו-(ג) אומרת שמספר שיוצא מהצמוד יוצא צמוד: $(i\hat 1)^\dagger=-i\hat 1$, כי $\braket{i\phi|\psi}=-i\braket{\phi|\psi}$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[0, 0], [0, 1], [0, 0], [0, 0]], psi: [[0, 0], [1, 0]] }} id="commutator">
+
+**הגדרה 2.3.5 (<Term id="commutator">מחליף</Term>).** המחליף של שני אופרטורים הוא האופרטור
+
+$$
+[\hat A,\hat B]=\hat A\hat B-\hat B\hat A .
+$$
+
+$\hat A$ ו-$\hat B$ **מתחלפים** אם $[\hat A,\hat B]=0$, כלומר אם הסדר שבו מפעילים אותם אינו משנה.
+
+**דוגמה.** ניקח את $\hat P_1=\ket{1}\bra{1}$ ואת $\hat K=i\ket{1}\bra{2}-i\ket{2}\bra{1}$, עם המטריצות $\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$ ו-$\begin{pmatrix}0&i\\ -i&0\end{pmatrix}$. מכפלה של שני אופרטורי קט-ברא מחושבת לפי $\left(\ket{a}\bra{b}\right)\left(\ket{c}\bra{d}\right)=\braket{b|c}\,\ket{a}\bra{d}$: על כל $\ket{\psi}$ האגף השמאלי נותן $\ket{a}\bra{b}\left(\braket{d|\psi}\ket{c}\right)=\braket{d|\psi}\braket{b|c}\ket{a}$. מכאן, עם $\braket{1|1}=1$ ו-$\braket{1|2}=0$:
+
+$$
+\begin{aligned}
+\hat P_1\hat K&=i\ket{1}\bra{2},\qquad \hat K\hat P_1=-i\ket{2}\bra{1},\\
+[\hat P_1,\hat K]&=i\ket{1}\bra{2}+i\ket{2}\bra{1}=\begin{pmatrix}0&i\\ i&0\end{pmatrix}.
+\end{aligned}
+$$
+
+הצעד הזה שם באיור את $\hat P_1\hat K$ ואת הקט $\ket{2}$: הקט היוצא הוא $i\ket{1}$, באורך $1$. $\hat K$ מעביר את $\ket{2}$ ל-$i\ket{1}$, ו-$\hat P_1$ משאיר אותו.
+
+**מקרים שבהם החילוף מתקיים.** $\hat P_1$ ו-$\hat P_2=\ket{2}\bra{2}$ מתחלפים: שתי המטריצות אלכסוניות, ו-$\hat P_1\hat P_2=\hat P_2\hat P_1=0$. כל אופרטור מתחלף עם עצמו ועם $c\hat 1$, לכל מספר $c$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[0, 0], [0, 0], [0, -1], [0, 0]], psi: [[0, 0], [1, 0]] }} id="commutator-order">
+
+עכשיו באיור $\hat K\hat P_1$, על אותו קט $\ket{2}$: הקט היוצא הוא אפס. קודם $\hat P_1$ מוחק את $\ket{2}$, ול-$\hat K$ לא נשאר על מה לפעול. אותן שתי פעולות, בסדר הפוך, ותוצאה אחרת, כמו הספר של הפתיחה. הסדר בתוך המחליף קובע את הסימן: $[\hat K,\hat P_1]=\hat K\hat P_1-\hat P_1\hat K=-[\hat P_1,\hat K]$.
+
+</Step>
+
+<Step fig="fig-2-3a" set={{ A: [[0, 0], [0, 1], [0, 1], [0, 0]], psi: [[1, 0], [0, 0]] }} id="commutator-identities">
+
+**טענה 2.3.6 (זהויות של מחליפים).** לכל אופרטורים לינאריים $\hat A,\hat B,\hat C$:
+
+(א) $[\hat A,\hat B]=-[\hat B,\hat A]$; בפרט $[\hat A,\hat A]=0$.
+
+(ב) $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$.
+
+(ג) $[\hat A,\hat B]^\dagger=[\hat B^\dagger,\hat A^\dagger]$.
+
+(ד) אם $\hat A^\dagger=\hat A$ ו-$\hat B^\dagger=\hat B$, אז $[\hat A,\hat B]^\dagger=-[\hat A,\hat B]$: המחליף <Term id="anti-hermitian-operator">אנטי-הרמיטי</Term>. האופרטור $\hat C=-i[\hat A,\hat B]$ מקיים $\hat C^\dagger=\hat C$, ולכן $[\hat A,\hat B]=i\hat C$.
+
+**הוכחה.** הרעיון: (א) ו-(ב) הם פתיחת סוגריים, שבה אסור להחליף את הסדר של שני אופרטורים; (ג) ו-(ד) נובעים מכללי הצמוד של טענה 2.3.4. בכל השלבים משתמשים בכך שמכפלת אופרטורים אסוציאטיבית ומתפלגת על חיבור: לפי טענה 2.3.2(ב) אלה תכונות של כפל מטריצות מאלגברה לינארית 1.
+
+**1. (א).** לפי ההגדרה,
+
+$$
+[\hat B,\hat A]=\hat B\hat A-\hat A\hat B=-(\hat A\hat B-\hat B\hat A)=-[\hat A,\hat B].
+$$
+
+עם $\hat B=\hat A$: $[\hat A,\hat A]=-[\hat A,\hat A]$, ולכן $[\hat A,\hat A]=0$.
+
+**2. (ב).** פותחים את האגף הימני:
+
+$$
+\begin{aligned}
+&[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]\\
+&=\hat A\hat B\hat C-\hat B\hat A\hat C+\hat B\hat A\hat C-\hat B\hat C\hat A\\
+&=\hat A\hat B\hat C-\hat B\hat C\hat A=[\hat A,\hat B\hat C].
+\end{aligned}
+$$
+
+שני האיברים האמצעיים מתבטלים רק כי $\hat B$ נשאר משמאל ל-$\hat A\hat C$ בשניהם: בזהות, כל גורם נשאר במקומו, כמו בכלל המכפלה של נגזרת.
+
+**3. (ג).** לפי טענה 2.3.4(ג) עם $c=1$, $d=-1$, ואחר כך 2.3.4(ב):
+
+$$
+\begin{aligned}
+[\hat A,\hat B]^\dagger&=(\hat A\hat B)^\dagger-(\hat B\hat A)^\dagger\\
+&=\hat B^\dagger\hat A^\dagger-\hat A^\dagger\hat B^\dagger=[\hat B^\dagger,\hat A^\dagger].
+\end{aligned}
+$$
+
+**4. (ד).** לפי (ג) עם $\hat A^\dagger=\hat A$ ו-$\hat B^\dagger=\hat B$, ואחר כך (א): $[\hat A,\hat B]^\dagger=[\hat B,\hat A]=-[\hat A,\hat B]$. לכן, לפי טענה 2.3.4(ג) עם $(-i)^*=i$:
+
+$$
+\hat C^\dagger=\left(-i[\hat A,\hat B]\right)^\dagger=i[\hat A,\hat B]^\dagger=-i[\hat A,\hat B]=\hat C. \qquad\blacksquare
+$$
+
+**דוגמה.** $\hat P_1$ ו-$\hat K$ מקיימים $\hat P_1^\dagger=\hat P_1$ ו-$\hat K^\dagger=\hat K$ (לפי טענה 2.3.4(א): $K_{12}=i$ ו-$K_{21}^*=(-i)^*=i$). המחליף שלהם, $\begin{pmatrix}0&i\\ i&0\end{pmatrix}$, אינו שווה לצמוד שלו, $\begin{pmatrix}0&-i\\ -i&0\end{pmatrix}$, אלא למינוס הצמוד: הוא אנטי-הרמיטי, כמו ש-(ד) אומרת. התג "הרמיטי" באיור כבוי, והכיתוב שלידו מראה ש-$A_{12}$ אינו הצמוד של $A_{21}$. ו-$\hat C=-i[\hat P_1,\hat K]=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}=\hat X$, כלומר $[\hat P_1,\hat K]=i\hat X$.
+
+**בדיקה של (ב).** $K^2=\begin{pmatrix}0&i\\ -i&0\end{pmatrix}^2=\begin{pmatrix}1&0\\ 0&1\end{pmatrix}$, ולכן $[\hat P_1,\hat K^2]=[\hat P_1,\hat 1]=0$. לפי (ב), אותו מחליף הוא $[\hat P_1,\hat K]\hat K+\hat K[\hat P_1,\hat K]=i(\hat X\hat K+\hat K\hat X)$, ואכן
+
+$$
+XK+KX=\begin{pmatrix}-i&0\\ 0&i\end{pmatrix}+\begin{pmatrix}i&0\\ 0&-i\end{pmatrix}=0 .
+$$
+
+<Note>
+**למה זה חשוב.** בשיעור 3.1 כל גודל נצפה יהיה אופרטור שמקיים $\hat A^\dagger=\hat A$. לפי (ד), המחליף של שניים כאלה הוא תמיד $i$ כפול אופרטור כזה, וזה מה שהופך את אי-השוויון של רוברטסון בשיעור 3.3 לחסם על מכפלת אי-הוודאויות. בפרק 4 נפגוש את $[\hat x,\hat p]=i\hbar\hat 1$, ובבעיה W-2.3-10 בחוברת התרגול תוכיחו שבמרחב סופי-ממדי אין שני אופרטורים כאלה: משם הצורך במרחב אינסופי-ממדי.
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Spread
+  fig="fig-2-3b"
+  n="2.3ב"
+  caption="אותו איור, במשפחות של אופרטורים. הלחצנים בוחרים שלוש מטריצות מוכנות: H, כלומר $\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$; ״סיבוב״, סיבוב ממשי של המישור ב-$60^\circ$; ו״היטל״, כלומר $\ket{+}\bra{+}$ עם $\ket{+}=\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$. שלושת התגים הם שלוש התכונות של הגדרה 2.3.7, ולידם בלוח הקריאה $\det A$, $\mathrm{tr}\,A$ (סכום איברי האלכסון), והנורמות של הקט הנכנס ושל הקט היוצא. החצים מצוירים כמו באיור 2.3א."
+  figure={Matrix2}
+  figureProps={{ mode: 'action', preset: 'hadamard', psi: [[1, 0], [0, 0]], presets: ['hadamard', 'rotation', 'projector'] }}
+>
+
+<Explain title="אופרטורים הרמיטיים, אוניטריים והיטלים" id="families-section">
+
+<Step fig="fig-2-3b" set={{ preset: 'hadamard', psi: [[1, 0], [0, 0]] }} id="families">
+
+**הגדרה 2.3.7 (הרמיטי, אוניטרי, היטל).**
+
+(א) אופרטור $\hat A$ הוא <Term id="hermitian-operator">אופרטור הרמיטי</Term> אם $\hat A^\dagger=\hat A$. לפי טענה 2.3.4(א), ברכיבים: $A_{mn}=A_{nm}^*$ לכל $m,n$. כש-$m=n$ זה $A_{nn}=A_{nn}^*$: האלכסון ממשי. מחוץ לאלכסון כל שני איברים שמול שני צדי האלכסון צמודים זה לזה, ויכולים להיות מרוכבים.
+
+(ב) אופרטור $\hat U$ הוא <Term id="unitary-operator">אופרטור אוניטרי</Term> אם $\hat U^\dagger\hat U=\hat 1$.
+
+(ג) אופרטור $\hat P$ הוא <Term id="projection-operator">אופרטור היטל</Term> אם $\hat P^2=\hat P$ וגם $\hat P^\dagger=\hat P$.
+
+**הרמיטי: דוגמאות ודוגמאות נגדיות.** $\begin{pmatrix}3&2i\\ -2i&1\end{pmatrix}$ הרמיטית: האלכסון ממשי ו-$(2i)^*=-2i$. איברים מדומים מחוץ לאלכסון מותרים: גם $\hat K$ הרמיטי. מטריצה ממשית סימטרית הרמיטית, כי לאיבר ממשי $A^*_{nm}=A_{nm}$. אבל מטריצה מרוכבת סימטרית אינה בהכרח הרמיטית: למטריצה $M$ של הניבוי, $M^\dagger=\begin{pmatrix}1&-i\\ -i&1\end{pmatrix}\ne M$. גם האופרטור $\hat A$ של איור 2.3א אינו הרמיטי: $A_{12}=-i$ אבל $A_{21}^*=1$. זה מה שהמשימה של הסיור דרשה לתקן: למשל לשנות את הפאזה של $A_{12}$ מ-$270^\circ$ ל-$0^\circ$.
+
+**אוניטרי: דוגמאות ודוגמאות נגדיות.** המטריצה $H=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ שבאיור ממשית וסימטרית, ולכן $H^\dagger=H$, ו-$H^\dagger H=H^2=\frac12\begin{pmatrix}2&0\\ 0&2\end{pmatrix}=\hat 1$: היא אוניטרית וגם הרמיטית, ושני התגים דולקים. סיבוב ממשי $R=\begin{pmatrix}\cos\alpha&-\sin\alpha\\ \sin\alpha&\cos\alpha\end{pmatrix}$ מקיים $R^\dagger R=R^{T}R=\hat 1$ (לפי $\cos^2\alpha+\sin^2\alpha=1$): אוניטרי, ואינו הרמיטי כש-$\sin\alpha\neq0$. גם $\begin{pmatrix}1&0\\ 0&e^{i\alpha}\end{pmatrix}$ אוניטרית. לעומת זאת $2\hat 1$ אינו אוניטרי: $(2\hat 1)^\dagger(2\hat 1)=4\cdot\hat 1$.
+
+**הערה.** במרחב סופי-ממדי $\hat U^\dagger\hat U=\hat 1$ גורר גם $\hat U\hat U^\dagger=\hat 1$: מאלגברה לינארית 1, למטריצה ריבועית שיש לה הופכית משמאל, ההופכית הזו היא ההופכית שלה גם מימין. לכן $\hat U^\dagger=\hat U^{-1}$.
+
+**היטל: דוגמאות ודוגמאות נגדיות.** $\hat P_1=\ket{1}\bra{1}$ הוא היטל: $\hat P_1^2=\braket{1|1}\ket{1}\bra{1}=\hat P_1$, ולפי טענה 2.3.4(ד) $\hat P_1^\dagger=\hat P_1$. בלחצן "היטל" שבאיור, $\ket{+}\bra{+}$. ושתי דוגמאות נגדיות, אחת לכל תנאי: $2\hat P_1$ הרמיטי, אבל $(2\hat P_1)^2=4\hat P_1\neq2\hat P_1$. המטריצה $Q=\begin{pmatrix}1&1\\ 0&0\end{pmatrix}$ מקיימת $Q^2=Q$ אבל אינה הרמיטית, ולכן אינה היטל במובן של הגדרה 2.3.7; היא "מטילה באלכסון" ומותחת קטים: את $\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$, באורך $1$, היא שולחת ל-$\sqrt{2}\ket{1}$, באורך $\sqrt{2}$. למה התנאי $\hat P^\dagger=\hat P$ הוא שמונע את זה נראה אחרי טענה 2.3.8.
+
+</Step>
+
+<Step fig="fig-2-3b" set={{ A: [[1, 0], [0, 1], [0, 1], [1, 0]], psi: [[1, 0], [1, 0]] }} id="hermitian-real">
+
+**טענה 2.3.8 (תכונות).**
+
+(א) אם $\hat A$ הרמיטי, $\braket{\psi|\hat A|\psi}$ ממשי לכל קט $\ket{\psi}$.
+
+(ב) $\hat U$ אוניטרי אם ורק אם הוא שומר מכפלות פנימיות, $\braket{\hat U\phi|\hat U\psi}=\braket{\phi|\psi}$ לכל $\ket{\phi},\ket{\psi}$, ואם ורק אם העמודות של המטריצה שלו (בבסיס אורתונורמלי כלשהו) אורתונורמליות. בפרט אופרטור אוניטרי שומר נורמות: $\lVert\hat U\psi\rVert=\lVert\psi\rVert$.
+
+(ג) אם $U$ אוניטרית, $|\det U|=1$. הכיוון ההפוך אינו נכון.
+
+(ד) לקט $\ket{\phi}\neq0$: $\ket{\phi}\bra{\phi}$ הוא אופרטור היטל אם ורק אם $\lVert\phi\rVert=1$.
+
+**הוכחה.** הרעיון: (א) ו-(ב) הם הגדרה 2.3.3 עם $\ket{\phi}=\ket{\psi}$ או עם הקט $\hat U\ket{\psi}$; (ג) היא דטרמיננטה של $\hat U^\dagger\hat U=\hat 1$; ב-(ד) מחשבים את $\hat P^2$ ומגלים בו את המספר $\braket{\phi|\phi}$.
+
+**1. (א).** לפי טענה 2.1.3(א), אחר כך הגדרה 2.3.3 עם $\ket{\phi}=\ket{\psi}$, ואחר כך $\hat A^\dagger=\hat A$:
+
+$$
+\braket{\psi|\hat A\psi}^*=\braket{\hat A\psi|\psi}=\braket{\psi|\hat A^\dagger\psi}=\braket{\psi|\hat A\psi}.
+$$
+
+מספר ששווה לצמוד שלו ממשי.
+
+</Step>
+
+<Step fig="fig-2-3b" set={{ A: [[1, 0], [0, 1], [0, 1], [1, 0]], psi: [[1, 0], [1, 0]] }} id="predict-back">
+
+<Note>
+**בחזרה לניבוי.** התשובה השלישית. ל-$M=\begin{pmatrix}1&i\\ i&1\end{pmatrix}$ ול-$\ket{\psi}=\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$, כמו באיור: $M\ket{\psi}=\frac{1}{\sqrt{2}}\left((1+i)\ket{1}+(1+i)\ket{2}\right)$, ולפי טענה 2.2.3
+
+$$
+\braket{\psi|M\psi}=\tfrac12\left[(1+i)+(1+i)\right]=1+i .
+$$
+
+באופן כללי, לקט מנורמל, $\braket{\psi|M\psi}=|\psi_1|^2+|\psi_2|^2+i\left(\psi_1^*\psi_2+\psi_2^*\psi_1\right)$, וזה $1+2i\,\mathrm{Re}\left(\psi_1^*\psi_2\right)$: ממשי רק כש-$\mathrm{Re}(\psi_1^*\psi_2)=0$, למשל ב-$\ket{1}$ (ולכן גם התשובה הרביעית נכשלת). התשובה הראשונה היא האינטואיציה של אלגברה לינארית 1: מעל הממשיים "סימטרית" ו"הרמיטית" הן אותה תכונה, אבל מעל המרוכבים מה שמבטיח מספר ממשי הוא $M^\dagger=M$, עם הצמוד, וזה (א). התשובה השנייה מנחשת שהתרומות של שני האיברים שמחוץ לאלכסון מתבטלות; הן $\psi_1^*M_{12}\psi_2$ ו-$\psi_2^*M_{21}\psi_1$, וסכומן ממשי בדיוק כש-$M_{21}=M_{12}^*$, כי אז הן מספר והצמוד שלו. כאן $M_{21}=M_{12}$, והן מתחברות. בשיעור 3.2 המספר $\braket{\psi|\hat A|\psi}$ יהיה הממוצע של תוצאות מדידה, ו-(א) היא הסיבה שהוא ממשי.
+</Note>
+
+בלוח הקריאה $\lVert M\psi\rVert=1.414$. נסו קטים נכנסים אחרים: האורך נשאר $\sqrt{2}$. הסיבה: $M^\dagger M=2\cdot\hat 1$, כלומר $M$ היא $\sqrt{2}$ כפול מטריצה אוניטרית, ולפי (ב) להלן היא מותחת כל קט פי $\sqrt{2}$.
+
+</Step>
+
+<Step fig="fig-2-3b" set={{ A: [[2, 0], [0, 0], [0, 0], [0.5, 0]], psi: [[1, 0], [0, 0]] }} id="unitary-props">
+
+**2. (ב), שמירת מכפלות פנימיות.** אם $\hat U^\dagger\hat U=\hat 1$, לפי הגדרה 2.3.3 עם הקט $\hat U\ket{\psi}$ במקום $\ket{\psi}$:
+
+$$
+\braket{\hat U\phi|\hat U\psi}=\braket{\phi|\hat U^\dagger\hat U\psi}=\braket{\phi|\psi}.
+$$
+
+בכיוון ההפוך, אם $\braket{\hat U\phi|\hat U\psi}=\braket{\phi|\psi}$ לכל $\ket{\phi},\ket{\psi}$, אז לפי אותה הגדרה $\braket{\phi|\hat U^\dagger\hat U\psi}=\braket{\phi|\hat 1\psi}$ לכל $\ket{\phi},\ket{\psi}$, ולפי שלב 1 בהוכחה של טענה 2.3.4, $\hat U^\dagger\hat U=\hat 1$. עם $\ket{\phi}=\ket{\psi}$ מקבלים $\lVert\hat U\psi\rVert^2=\lVert\psi\rVert^2$.
+
+**3. (ב), העמודות.** לפי טענה 2.3.2(ב) וטענה 2.3.4(א):
+
+$$
+\begin{aligned}
+(U^\dagger U)_{mn}&=\sum_k(U^\dagger)_{mk}U_{kn}\\
+&=\sum_kU_{km}^*U_{kn}.
+\end{aligned}
+$$
+
+לפי טענה 2.2.3 זו המכפלה הפנימית של העמודה ה-$m$ עם העמודה ה-$n$ (העמודות הן הרכיבים של $\hat U\ket{m}$ ו-$\hat U\ket{n}$). לכן $U^\dagger U$ היא מטריצת היחידה, $\delta_{mn}$, בדיוק כשהעמודות אורתונורמליות.
+
+**4. (ג).** משתמשים בשלוש עובדות על דטרמיננטות. מאלגברה לינארית 1, $\det(XY)=\det X\det Y$ ו-$\det X^{T}=\det X$; ההוכחות שם משתמשות רק בחיבור ובכפל של מספרים, ולכן נכונות גם למטריצות מרוכבות. והדטרמיננטה היא סכום של מכפלות של איברים, ולכן הדטרמיננטה של המטריצה הצמודה $X^*$ היא $(\det X)^*$. מכאן $\det U^\dagger=\det\left((U^{T})^*\right)=(\det U)^*$, ו-
+
+$$
+\begin{aligned}
+1&=\det\hat 1=\det(U^\dagger U)\\
+&=(\det U)^*\det U\\
+&=|\det U|^2 .
+\end{aligned}
+$$
+
+**דוגמה נגדית לכיוון ההפוך.** $D=\begin{pmatrix}2&0\\ 0&\frac12\end{pmatrix}$, שבאיור עכשיו: $\det D=1$, אבל $D^\dagger D=\begin{pmatrix}4&0\\ 0&\frac14\end{pmatrix}\neq\hat 1$. היא מותחת את $\ket{1}$ לאורך $2$ (בלוח הקריאה) ומכווצת את $\ket{2}$ לאורך $\frac12$. הדטרמיננטה היא מספר אחד; אוניטריות היא $N^2$ תנאים על איברי $U^\dagger U$.
+
+**איפה זה בסיור.** בלחצן H הקט היוצא נשאר באורך $1$ לכל $\theta$ ו-$\varphi$: זה (ב). בלחצן "סיבוב" ($\alpha=60^\circ$) אותו דבר, והתג "הרמיטי" כבוי.
+
+</Step>
+
+<Step fig="fig-2-3b" set={{ preset: 'projector', psi: [[1, 0], [-1, 0]] }} id="projector-props">
+
+**5. (ד).** נסמן $\hat P=\ket{\phi}\bra{\phi}$. לפי טענה 2.3.4(ד) עם $\ket{\chi}=\ket{\phi}$, $\hat P^\dagger=\hat P$. לכל קט $\ket{\psi}$, לפי הגדרה 2.2.4 ולפי הלינאריות של $\hat P$:
+
+$$
+\begin{aligned}
+\hat P^2\ket{\psi}&=\hat P\left(\braket{\phi|\psi}\ket{\phi}\right)\\
+&=\braket{\phi|\psi}\braket{\phi|\phi}\ket{\phi}\\
+&=\lVert\phi\rVert^2\,\hat P\ket{\psi},
+\end{aligned}
+$$
+
+ולכן $\hat P^2=\lVert\phi\rVert^2\hat P$. אם $\lVert\phi\rVert=1$, אז $\hat P^2=\hat P$, ו-$\hat P$ היטל. להפך, אם $\hat P^2=\hat P$, אז $\left(\lVert\phi\rVert^2-1\right)\hat P=0$. נפעיל על $\ket{\phi}$, עם $\hat P\ket{\phi}=\lVert\phi\rVert^2\ket{\phi}$: $\left(\lVert\phi\rVert^2-1\right)\lVert\phi\rVert^2\ket{\phi}=0$. זה מספר כפול הקט $\ket{\phi}\neq0$, ולכן המספר אפס. לפי טענה 2.1.3(ד) $\lVert\phi\rVert^2\neq0$, ולכן $\lVert\phi\rVert^2=1$. $\blacksquare$
+
+**למה צריך $\ket{\phi}\neq0$.** עם $\ket{\phi}=0$ האופרטור $\ket{\phi}\bra{\phi}$ הוא אפס, וזה היטל ($0^2=0=0^\dagger$), אף ש-$\lVert\phi\rVert=0$.
+
+**קט לא מנורמל.** אם $\lVert\phi\rVert\neq1$, ההיטל על הכיוון של $\ket{\phi}$ הוא $\frac{\ket{\phi}\bra{\phi}}{\braket{\phi|\phi}}$: זה $\ket{\tilde\phi}\bra{\tilde\phi}$ עם הקט המנורמל $\ket{\tilde\phi}=\frac{\ket{\phi}}{\lVert\phi\rVert}$. למשל ל-$\ket{\phi}=\ket{1}+\ket{2}$, $\left(\ket{\phi}\bra{\phi}\right)^2=2\ket{\phi}\bra{\phi}$, וההיטל הוא $\frac12\ket{\phi}\bra{\phi}$: זה הלחצן "היטל" שבאיור.
+
+**מה היטל עושה.** לקט מנורמל $\ket{\phi}$, $\hat P\ket{\psi}=\braket{\phi|\psi}\ket{\phi}$ הוא הרכיב של $\ket{\psi}$ בכיוון $\ket{\phi}$ (משפט 2.2.2), והשארית ניצבת אליו:
+
+$$
+\braket{\phi|\psi-\hat P\psi}=\braket{\phi|\psi}-\braket{\phi|\psi}\braket{\phi|\phi}=0 .
+$$
+
+לכן, לפי פיתגורס ($\lVert a+b\rVert^2=\lVert a\rVert^2+\lVert b\rVert^2$ כש-$\braket{a|b}=0$, מפתיחת $\braket{a+b|a+b}$):
+
+$$
+\begin{aligned}
+\lVert\psi\rVert^2&=\lVert\hat P\psi\rVert^2+\lVert\psi-\hat P\psi\rVert^2\\
+&\ge\lVert\hat P\psi\rVert^2 .
+\end{aligned}
+$$
+
+כלומר, היטל לעולם אינו מאריך קט. בשאלה של הסיור: בלחצן "היטל" הקט היוצא ארוך ככל האפשר, באורך $1$, כשהקט הנכנס הוא $\ket{+}$, והוא אפס כשהקט הנכנס ניצב ל-$\ket{+}$, כמו $\frac{1}{\sqrt{2}}\left(\ket{1}-\ket{2}\right)$ שבאיור עכשיו. המטריצה $Q$ שמתחה קטים כי היא אינה הרמיטית, ולכן השארית שלה אינה ניצבת (אתגר W-2.3-c1 בחוברת התרגול).
+
+**הקשר ליחס השלמות.** לפי (ד) כל $\ket{n}\bra{n}$ של בסיס אורתונורמלי הוא היטל, ויחס השלמות (משפט 2.2.5) אומר שסכום כל ההיטלים האלה הוא $\hat 1$; סכום של חלק מהם בלבד הוא היטל על תת-מרחב, ולא $\hat 1$.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-2-3-1" title="הזזה מעגלית ב-ℂ³">
+
+ב-$\mathbb{C}^3$ עם בסיס אורתונורמלי $\ket{1},\ket{2},\ket{3}$, האופרטור הלינארי $\hat S$ מעביר כל וקטור בסיס לבא אחריו: $\hat S\ket{1}=\ket{2}$, $\hat S\ket{2}=\ket{3}$, $\hat S\ket{3}=\ket{1}$.
+
+(א) כתבו את המטריצה $S$, ואת $\hat S$ כסכום של אופרטורי קט-ברא.
+
+(ב) חשבו את $\hat S\ket{\psi}$ ל-$\ket{\psi}=\ket{1}+i\ket{2}-\ket{3}$, ואת הנורמה שלו.
+
+(ג) חשבו את $S^2$ ואת $S^3$.
+
+(ד) מצאו את $\hat S^\dagger$. האם $\hat S$ אוניטרי? האם הוא הרמיטי?
+
+<Solution>
+
+**נתון:** הפעולה של $\hat S$ על שלושת וקטורי הבסיס.
+
+**מבוקש:** המטריצה; $\hat S\ket{\psi}$ ונורמתו; $S^2,S^3$; $\hat S^\dagger$ ושתי התכונות.
+
+**רעיון:** כל תמונה של וקטור בסיס היא עמודה (העמודה ה-$n$ היא $\hat S\ket{n}$). מכפלות וצמוד מחשבים לפי טענות 2.3.2 ו-2.3.4, ואוניטריות בודקים לפי $\hat S^\dagger\hat S=\hat 1$ או לפי העמודות (טענה 2.3.8(ב)).
+
+**פתרון:** (א) העמודות הן $\hat S\ket{1}=\ket{2}$, $\hat S\ket{2}=\ket{3}$, $\hat S\ket{3}=\ket{1}$:
+
+$$
+\begin{aligned}
+S&=\begin{pmatrix}0&0&1\\ 1&0&0\\ 0&1&0\end{pmatrix},\\
+\hat S&=\ket{2}\bra{1}+\ket{3}\bra{2}+\ket{1}\bra{3},
+\end{aligned}
+$$
+
+השני לפי טענה 2.3.2(ג): $S_{21}=S_{32}=S_{13}=1$ ושאר האיברים אפס.
+
+(ב) לפי הלינאריות, $\hat S\ket{\psi}=\hat S\ket{1}+i\hat S\ket{2}-\hat S\ket{3}$, וזה $\ket{2}+i\ket{3}-\ket{1}$, כלומר הרכיבים $(-1,1,i)$. לפי טענה 2.2.3, $\lVert\hat S\psi\rVert^2=1+1+|i|^2=3$, ו-$\lVert\hat S\psi\rVert=\sqrt{3}$.
+
+(ג) לפי טענה 2.3.2(ב), $S^2$ היא המטריצה של "פעמיים צעד אחד קדימה":
+
+$$
+\begin{aligned}
+S^2&=\begin{pmatrix}0&1&0\\ 0&0&1\\ 1&0&0\end{pmatrix},\\
+S^3&=\begin{pmatrix}1&0&0\\ 0&1&0\\ 0&0&1\end{pmatrix}.
+\end{aligned}
+$$
+
+שלוש הזזות מחזירות כל וקטור בסיס למקומו, ולכן $\hat S^3=\hat 1$.
+
+(ד) לפי טענה 2.3.4(ג) ו-(ד), $\hat S^\dagger=\ket{1}\bra{2}+\ket{2}\bra{3}+\ket{3}\bra{1}$: צעד אחד **אחורה**. המטריצה היא $S^{T}$ (האיברים ממשיים), והיא שווה ל-$S^2$. לכן $\hat S^\dagger\hat S=\hat S^3=\hat 1$, ו-$\hat S$ אוניטרי. הוא אינו הרמיטי: $\hat S^\dagger\ket{1}=\ket{3}$ אבל $\hat S\ket{1}=\ket{2}$.
+
+**בדיקה:** העמודות של $S$ הן וקטורי הבסיס בסדר אחר, ולכן אורתונורמליות, כמו שטענה 2.3.8(ב) דורשת; ב-(ב) הנורמה נשמרה: $\lVert\psi\rVert^2=1+1+1=3$. ו-$\det S=1$ (תמורה מעגלית של שלושה איברים היא זוגית), ו-$|\det S|=1$ כמו בטענה 2.3.8(ג).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-3-2" title="נכון או לא נכון: הרמיטיות וצמודים">
+
+קבעו אם כל טענה נכונה, ונמקו: הוכחה קצרה, או דוגמה נגדית.
+
+(א) כל מטריצה ממשית סימטרית היא הרמיטית.
+
+(ב) לכל מטריצה הרמיטית כל האיברים ממשיים.
+
+(ג) $(i\hat 1)^\dagger=i\hat 1$.
+
+(ד) אם $\hat A$ הרמיטי, גם $i\hat A$ הרמיטי.
+
+<Solution>
+
+**נתון:** ההגדרה $\hat A^\dagger=\hat A$, וכללי הצמוד של טענה 2.3.4.
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** הצמוד הוא שני צעדים יחד, שחלוף וצמוד מרוכב; מי שזוכר רק אחד מהם נופל ב-(א) או ב-(ב). ב-(ג) וב-(ד) המספר שיוצא מהצמוד יוצא צמוד (טענה 2.3.4(ג)).
+
+**פתרון:** (א) **נכון.** אם $A_{mn}$ ממשיים ו-$A_{mn}=A_{nm}$, אז $A_{nm}^*=A_{nm}=A_{mn}$, וזה התנאי של הגדרה 2.3.7(א).
+
+(ב) **לא נכון.** $K=\begin{pmatrix}0&i\\ -i&0\end{pmatrix}$ הרמיטית: $K_{21}^*=(-i)^*=i=K_{12}$. רק האלכסון חייב להיות ממשי.
+
+(ג) **לא נכון.** לפי טענה 2.3.4(ג), $(i\hat 1)^\dagger=i^*\hat 1^\dagger=-i\hat 1$. ישירות מההגדרה: $\braket{i\phi|\psi}=-i\braket{\phi|\psi}$ (אנטי-לינאריות בברא), כלומר $\braket{\phi|(i\hat 1)^\dagger\psi}=\braket{\phi|(-i)\psi}$.
+
+(ד) **לא נכון** (אלא אם $\hat A=0$). $(i\hat A)^\dagger=-i\hat A^\dagger=-i\hat A$: האופרטור $i\hat A$ אנטי-הרמיטי. דוגמה: $i\hat P_1$, עם המטריצה $\begin{pmatrix}i&0\\ 0&0\end{pmatrix}$, שהאלכסון שלה אינו ממשי.
+
+**בדיקה:** ב-(ד), לפי טענה 2.3.8(א) $\braket{\psi|i\hat A|\psi}=i\braket{\psi|\hat A|\psi}$ הוא מדומה טהור, ולכן אינו ממשי לכל $\ket{\psi}$ שבו $\braket{\psi|\hat A|\psi}\neq0$; אילו $i\hat A$ היה הרמיטי, המספר הזה היה ממשי. ב-(ב), זו הסיבה שבטענה 2.3.6(ד) המחליף נכתב $i\hat C$: גם במטריצות הרמיטיות יש $i$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-3-3" title="הראו: כל אופרטור הוא הרמיטי ועוד i כפול הרמיטי">
+
+(א) הראו שלכל אופרטור לינארי $\hat A$, האופרטורים $\hat H_1=\frac12\left(\hat A+\hat A^\dagger\right)$ ו-$\hat H_2=\frac{1}{2i}\left(\hat A-\hat A^\dagger\right)$ הרמיטיים, ו-$\hat A=\hat H_1+i\hat H_2$.
+
+(ב) הראו שהפירוק יחיד: אם $\hat A=\hat G_1+i\hat G_2$ עם $\hat G_1,\hat G_2$ הרמיטיים, אז $\hat G_1=\hat H_1$ ו-$\hat G_2=\hat H_2$.
+
+(ג) מצאו את $H_1$ ואת $H_2$ לאופרטור של איור 2.3א, $A=\begin{pmatrix}1&-i\\ 1&2\end{pmatrix}$.
+
+(ד) מה נותן הפירוק לאופרטור $\ket{1}\bra{2}$?
+
+<Solution>
+
+**נתון:** $\hat A$ כלשהו; טענה 2.3.4.
+
+**מבוקש:** שני חלקים הרמיטיים, יחידות, ושני חישובים.
+
+**רעיון:** זה הפירוק $z=\mathrm{Re}\,z+i\,\mathrm{Im}\,z$ של מספר מרוכב, כש"צמוד" הוא $\dagger$: $\mathrm{Re}\,z=\frac12(z+z^*)$ ו-$\mathrm{Im}\,z=\frac{1}{2i}(z-z^*)$. בבדיקת ההרמיטיות משתמשים בטענה 2.3.4(ג) וב-(ה).
+
+**הוכחה:** (א) לפי טענה 2.3.4(ג) ו-(ה):
+
+$$
+\begin{aligned}
+\hat H_1^\dagger&=\tfrac12\left(\hat A^\dagger+\hat A\right)=\hat H_1,\\
+\hat H_2^\dagger&=\left(\tfrac{1}{2i}\right)^*\left(\hat A^\dagger-\hat A\right)\\
+&=-\tfrac{1}{2i}\left(\hat A^\dagger-\hat A\right)=\hat H_2,
+\end{aligned}
+$$
+
+כי $\left(\frac{1}{2i}\right)^*=-\frac{1}{2i}$. והסכום: $\hat H_1+i\hat H_2=\frac12\left(\hat A+\hat A^\dagger\right)+\frac12\left(\hat A-\hat A^\dagger\right)=\hat A$.
+
+(ב) לפי טענה 2.3.4(ג), $\hat A^\dagger=\hat G_1-i\hat G_2$. לכן $\hat A+\hat A^\dagger=2\hat G_1$ ו-$\hat A-\hat A^\dagger=2i\hat G_2$, כלומר $\hat G_1=\hat H_1$ ו-$\hat G_2=\hat H_2$.
+
+(ג) $A^\dagger=\begin{pmatrix}1&1\\ i&2\end{pmatrix}$ (מהשיעור), ולכן
+
+$$
+\begin{aligned}
+H_1&=\begin{pmatrix}1&\frac{1-i}{2}\\ \frac{1+i}{2}&2\end{pmatrix},\\
+H_2&=\frac{1}{2i}\begin{pmatrix}0&-1-i\\ 1-i&0\end{pmatrix}\\
+&=\begin{pmatrix}0&\frac{-1+i}{2}\\ \frac{-1-i}{2}&0\end{pmatrix}.
+\end{aligned}
+$$
+
+(ד) עם $\hat A=\ket{1}\bra{2}$, לפי טענה 2.3.4(ד) $\hat A^\dagger=\ket{2}\bra{1}$, ולכן $\hat H_1=\frac12\left(\ket{1}\bra{2}+\ket{2}\bra{1}\right)=\frac12\hat X$ ו-$\hat H_2=\frac{1}{2i}\left(\ket{1}\bra{2}-\ket{2}\bra{1}\right)=-\frac12\hat K$, כי $\hat K=i\ket{1}\bra{2}-i\ket{2}\bra{1}$ ו-$\frac1i=-i$. כלומר $\ket{1}\bra{2}=\frac12\left(\hat X-i\hat K\right)$: שני האופרטורים ההרמיטיים של השיעור הם ה"חלק הממשי" וה"חלק המדומה" של אופרטור קט-ברא.
+
+**בדיקה:** ב-(ג), האלכסונים של $H_1$ ושל $H_2$ ממשיים והאיברים שמחוץ לאלכסון צמודים זה לזה; ו-$(H_1+iH_2)_{12}=\frac{1-i}{2}+\frac{-i-1}{2}=-i$, $(H_1+iH_2)_{21}=\frac{1+i}{2}+\frac{-i+1}{2}=1$, כמו ב-$A$. ובעזרת טענה 2.3.8(א): $\braket{\psi|\hat A|\psi}=\braket{\psi|\hat H_1|\psi}+i\braket{\psi|\hat H_2|\psi}$, ושני המספרים ממשיים: הם החלק הממשי והחלק המדומה של $\braket{\psi|\hat A|\psi}$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-3-4" title="מחליפים של אופרטורי קט-ברא">
+
+ב-$\mathbb{C}^2$ נסמן $\hat E=\ket{1}\bra{2}$ ו-$\hat F=\ket{2}\bra{1}$.
+
+(א) חשבו את $\hat E\hat F$, את $\hat F\hat E$ ואת $\hat D=[\hat E,\hat F]$. מה הקשר בין $\hat E$ ל-$\hat F$?
+
+(ב) חשבו את $[\hat D,\hat E]$ ישירות, והסיקו ממנו את $[\hat D,\hat F]$ בלי לחשב מכפלות נוספות.
+
+(ג) חשבו את $[\hat E,\hat F\hat D]$ בשתי דרכים: ישירות, ולפי טענה 2.3.6(ב).
+
+(ד) סטודנט כותב $[\hat E,\hat F\hat D]=[\hat E,\hat F]\hat D+[\hat E,\hat D]\hat F$. בדקו.
+
+<Solution>
+
+**נתון:** $\hat E=\ket{1}\bra{2}$, $\hat F=\ket{2}\bra{1}$, והכלל $\left(\ket{a}\bra{b}\right)\left(\ket{c}\bra{d}\right)=\braket{b|c}\,\ket{a}\bra{d}$.
+
+**מבוקש:** כמה מחליפים, ובדיקה של זהות שגויה.
+
+**רעיון:** עם כלל המכפלה של אופרטורי קט-ברא כל מכפלה היא שורה אחת. ב-(ב) עוברים מ-$\hat E$ ל-$\hat F=\hat E^\dagger$ בעזרת טענה 2.3.6(ג), בלי חישוב חדש.
+
+**פתרון:** (א) $\hat E\hat F=\braket{2|2}\ket{1}\bra{1}=\ket{1}\bra{1}$ ו-$\hat F\hat E=\ket{2}\bra{2}$, ולכן
+
+$$
+\begin{aligned}
+\hat D&=\ket{1}\bra{1}-\ket{2}\bra{2}\\
+&=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.
+\end{aligned}
+$$
+
+לפי טענה 2.3.4(ד), $\hat F=\hat E^\dagger$.
+
+(ב) $\hat D\hat E=\left(\ket{1}\bra{1}-\ket{2}\bra{2}\right)\ket{1}\bra{2}=\ket{1}\bra{2}$ ו-$\hat E\hat D=\ket{1}\bra{2}\left(\ket{1}\bra{1}-\ket{2}\bra{2}\right)=-\ket{1}\bra{2}$, ולכן $[\hat D,\hat E]=2\hat E$. עכשיו לוקחים צמוד של שני האגפים. $\hat D^\dagger=\hat D$ (מטריצה ממשית אלכסונית), ולפי טענה 2.3.6(ג) $[\hat D,\hat E]^\dagger=[\hat E^\dagger,\hat D^\dagger]=[\hat F,\hat D]$, ואילו $(2\hat E)^\dagger=2\hat F$. לכן $[\hat F,\hat D]=2\hat F$, ולפי 2.3.6(א):
+
+$$
+[\hat D,\hat F]=-2\hat F .
+$$
+
+(ג) **ישירות.** $\hat F\hat D=\ket{2}\bra{1}\left(\ket{1}\bra{1}-\ket{2}\bra{2}\right)=\ket{2}\bra{1}=\hat F$, ולכן $[\hat E,\hat F\hat D]=[\hat E,\hat F]=\hat D$. **לפי הזהות.** $[\hat E,\hat D]=-[\hat D,\hat E]=-2\hat E$ ו-$\hat D^2=\hat 1$, ולכן
+
+$$
+\begin{aligned}
+&[\hat E,\hat F]\hat D+\hat F[\hat E,\hat D]\\
+&=\hat D^2-2\hat F\hat E\\
+&=\hat 1-2\ket{2}\bra{2}=\hat D .
+\end{aligned}
+$$
+
+(ד) $[\hat E,\hat F]\hat D+[\hat E,\hat D]\hat F=\hat D^2-2\hat E\hat F$, וזה $\hat 1-2\ket{1}\bra{1}=-\hat D$. זה אינו $\hat D$: הנוסחה של הסטודנט העבירה את $\hat F$ לימין, וזה מותר רק כשהוא מתחלף עם $\hat D$, ו-$[\hat D,\hat F]=-2\hat F\neq0$.
+
+**בדיקה:** במטריצות: $E=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$, $D=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$, $DE=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$, $ED=\begin{pmatrix}0&-1\\ 0&0\end{pmatrix}$, וההפרש $2E$. ההפרש בין הנוסחה הנכונה לשגויה הוא $\hat F[\hat E,\hat D]-[\hat E,\hat D]\hat F=-2[\hat F,\hat E]=2\hat D$, בדיוק הפער בין $\hat D$ ל-$-\hat D$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-3-5" title="הוכיחו: מאופרטור הרמיטי לאופרטור אוניטרי">
+
+יהי $\hat A$ אופרטור הרמיטי על $\mathbb{C}^N$.
+
+(א) הוכיחו שהאופרטור $\hat 1+i\hat A$ הפיך.
+
+(ב) הוכיחו ש-$\hat U=\left(\hat 1-i\hat A\right)\left(\hat 1+i\hat A\right)^{-1}$ אוניטרי.
+
+(ג) חשבו את $U$ עבור $\hat A=\hat K$, עם $K=\begin{pmatrix}0&i\\ -i&0\end{pmatrix}$, ובדקו ישירות שהוא אוניטרי.
+
+<Solution>
+
+**נתון:** $\hat A^\dagger=\hat A$.
+
+**מבוקש:** הפיכות, אוניטריות, ודוגמה.
+
+**רעיון:** מטריצה ריבועית הפיכה אם ורק אם היא שולחת לאפס רק את הקט אפס (אלגברה לינארית 1). אם $(\hat 1+i\hat A)\ket{\psi}=0$, המכפלה הפנימית עם $\ket{\psi}$ נותנת $\lVert\psi\rVert^2+i\lambda=0$, ולפי טענה 2.3.8(א) המספר $\lambda=\braket{\psi|\hat A|\psi}$ ממשי. ב-(ב) צריך שלוש עובדות: $(\hat 1+i\hat A)^\dagger=\hat 1-i\hat A$, השניים מתחלפים, והצמוד של הופכי הוא ההופכי של הצמוד.
+
+**הוכחה:** (א) נניח $(\hat 1+i\hat A)\ket{\psi}=0$. המכפלה הפנימית עם $\ket{\psi}$, לפי הלינאריות בקט:
+
+$$
+\braket{\psi|\psi}+i\braket{\psi|\hat A|\psi}=0 .
+$$
+
+לפי טענה 2.3.8(א) $\braket{\psi|\hat A|\psi}$ ממשי, ולכן האיבר השני מדומה טהור, והחלק הממשי של אגף שמאל הוא $\braket{\psi|\psi}$. הוא חייב להתאפס, ולפי טענה 2.1.3(ד) $\ket{\psi}=0$. לכן $\hat 1+i\hat A$ הפיך.
+
+(ב) נסמן $\hat B=\hat 1+i\hat A$. לפי טענה 2.3.4(ג), $\hat B^\dagger=\hat 1-i\hat A$, ולכן $\hat U=\hat B^\dagger\hat B^{-1}$.
+
+**1.** $\hat B$ ו-$\hat B^\dagger$ מתחלפים: $\hat B\hat B^\dagger=\hat 1+\hat A^2=\hat B^\dagger\hat B$ (פתיחת סוגריים; האיברים $\pm i\hat A$ מתבטלים).
+
+**2.** $(\hat B^{-1})^\dagger=(\hat B^\dagger)^{-1}$: הצמוד של $\hat B\hat B^{-1}=\hat 1$ הוא, לפי טענה 2.3.4(ב), $(\hat B^{-1})^\dagger\hat B^\dagger=\hat 1^\dagger=\hat 1$. כלומר $(\hat B^{-1})^\dagger$ הופכי משמאל של $\hat B^\dagger$, ולכן ההופכי שלו (אלגברה לינארית 1).
+
+**3.** לפי טענה 2.3.4(ב) ו-(ה), $\hat U^\dagger=(\hat B^{-1})^\dagger\hat B=(\hat B^\dagger)^{-1}\hat B$, ולכן, לפי שלב 1,
+
+$$
+\begin{aligned}
+\hat U^\dagger\hat U&=(\hat B^\dagger)^{-1}\hat B\hat B^\dagger\hat B^{-1}\\
+&=(\hat B^\dagger)^{-1}\hat B^\dagger\hat B\hat B^{-1}=\hat 1 .
+\end{aligned}
+$$
+
+(ג) $K^2=\hat 1$ (חישבנו בשיעור), ולכן $(\hat 1+i\hat K)(\hat 1-i\hat K)=\hat 1+\hat K^2=2\cdot\hat 1$, כלומר $(\hat 1+i\hat K)^{-1}=\frac12(\hat 1-i\hat K)$. מכאן
+
+$$
+\begin{aligned}
+\hat U&=\tfrac12(\hat 1-i\hat K)^2\\
+&=\tfrac12\left(\hat 1-2i\hat K-\hat K^2\right)=-i\hat K,\\
+U&=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}.
+\end{aligned}
+$$
+
+העמודות $\begin{pmatrix}0\\ -1\end{pmatrix}$ ו-$\begin{pmatrix}1\\ 0\end{pmatrix}$ אורתונורמליות, ולפי טענה 2.3.8(ב) $U$ אוניטרית: סיבוב ממשי ברבע סיבוב.
+
+**בדיקה:** במימד אחד, $\hat A$ הוא מספר ממשי $a$, ו-$\hat U$ הוא המספר $\frac{1-ia}{1+ia}$, שהמודול שלו $1$ כי המונה והמכנה צמודים: הקו הממשי עובר למעגל היחידה. ו-$\det U=1$, כך ש-$|\det U|=1$, כמו בטענה 2.3.8(ג).
+
+</Solution>
+
+</Example>
+
+<Example id="ex-2-3-6" title="הראו: מתי שני היטלים מתחלפים">
+
+יהיו $\ket{u},\ket{v}$ קטים מנורמלים, $\hat P_u=\ket{u}\bra{u}$ ו-$\hat P_v=\ket{v}\bra{v}$.
+
+(א) הראו ש-$[\hat P_u,\hat P_v]=\braket{u|v}\,\ket{u}\bra{v}-\braket{v|u}\,\ket{v}\bra{u}$.
+
+(ב) הראו שהמחליף מתאפס אם ורק אם $\braket{u|v}=0$, או $\ket{v}=e^{i\alpha}\ket{u}$ עם $\alpha$ ממשי.
+
+(ג) חשבו את המחליף עבור $\ket{u}=\ket{1}$ ו-$\ket{v}=\frac{1}{\sqrt{2}}\left(\ket{1}+\ket{2}\right)$.
+
+(ד) האם המכפלה $\hat P_u\hat P_v$ של שני היטלים היא היטל? נמקו.
+
+<Solution>
+
+**נתון:** $\lVert u\rVert=\lVert v\rVert=1$; לפי טענה 2.3.8(ד), $\hat P_u$ ו-$\hat P_v$ היטלים.
+
+**מבוקש:** המחליף, התנאי לחילוף, דוגמה, ושאלה על המכפלה.
+
+**רעיון:** כלל המכפלה של קט-ברא נותן את (א) בשורה. ב-(ב), אם המחליף אפס ו-$\braket{u|v}\neq0$, מפעילים אותו על $\ket{v}$ ומקבלים ש-$\ket{u}$ ו-$\ket{v}$ מקבילים. (ד) היא טענה 2.3.4(ב) על הצמוד של מכפלה.
+
+**הוכחה:** (א) $\hat P_u\hat P_v=\ket{u}\braket{u|v}\bra{v}=\braket{u|v}\ket{u}\bra{v}$ ו-$\hat P_v\hat P_u=\braket{v|u}\ket{v}\bra{u}$; ההפרש הוא הנוסחה.
+
+(ב) **אם.** כש-$\braket{u|v}=0$ גם $\braket{v|u}=\braket{u|v}^*=0$, ושני האיברים מתאפסים. כש-$\ket{v}=e^{i\alpha}\ket{u}$: $\bra{v}=e^{-i\alpha}\bra{u}$ (הברא הוא השורה הצמודה), ולכן $\hat P_v=e^{i\alpha}e^{-i\alpha}\ket{u}\bra{u}=\hat P_u$, ואופרטור מתחלף עם עצמו (טענה 2.3.6(א)).
+
+**רק אם.** נניח שהמחליף אפס ו-$\braket{u|v}\neq0$. נפעיל אותו על $\ket{v}$, עם $\braket{v|v}=1$:
+
+$$
+\begin{aligned}
+0&=\braket{u|v}\ket{u}-\braket{v|u}\braket{u|v}\ket{v}\\
+&=\braket{u|v}\left(\ket{u}-\braket{v|u}\ket{v}\right).
+\end{aligned}
+$$
+
+לכן $\ket{u}=\braket{v|u}\ket{v}$. לשני הקטים נורמה $1$, ולכן $|\braket{v|u}|=1$, כלומר $\braket{v|u}=e^{-i\alpha}$ עם $\alpha$ ממשי, ו-$\ket{v}=e^{i\alpha}\ket{u}$.
+
+(ג) $\braket{1|v}=\braket{v|1}=\frac{1}{\sqrt{2}}$, ולכן
+
+$$
+\begin{aligned}
+[\hat P_u,\hat P_v]&=\tfrac{1}{\sqrt{2}}\left(\ket{1}\bra{v}-\ket{v}\bra{1}\right)\\
+&=\tfrac12\left(\ket{1}\bra{2}-\ket{2}\bra{1}\right)\\
+&=\begin{pmatrix}0&\frac12\\ -\frac12&0\end{pmatrix}.
+\end{aligned}
+$$
+
+ההיטל של $\ket{1}$ וההיטל של הלחצן "היטל" באיור אינם מתחלפים: $\ket{1}$ ו-$\ket{+}$ אינם ניצבים ואינם מקבילים.
+
+(ד) לפי טענה 2.3.4(ב), $(\hat P_u\hat P_v)^\dagger=\hat P_v\hat P_u$. לכן $\hat P_u\hat P_v$ הרמיטי רק כשההיטלים מתחלפים; כשאינם מתחלפים, המכפלה אינה היטל. כשהם מתחלפים, לפי (ב) המכפלה היא $0$ (ניצבים) או $\hat P_u$ (מקבילים), ושני אלה היטלים.
+
+**בדיקה:** ב-(ג) המחליף של שני אופרטורים הרמיטיים אנטי-הרמיטי, כמו שטענה 2.3.6(ד) דורשת: הצמוד של $\begin{pmatrix}0&\frac12\\ -\frac12&0\end{pmatrix}$ הוא מינוס עצמו. במילים: שני כיוונים במרחב "מתחלפים" רק אם הם אותו כיוון או ניצבים זה לזה. בשיעור 3.3 נראה שזה ההבדל בין שתי שאלות שאפשר לשאול על מערכת יחד לבין שתיים שאי אפשר.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-2.3-columns-meaning', 'Q-2.3-adjoint-matrix', 'Q-2.3-commutator-element', 'Q-2.3-hermitian-which', 'Q-2.3-projector-constant']}
+/>
+
+<Watch id="v-2-3-mit-adjoint" title="צמודים, אופרטורים הרמיטיים ואוניטריים (רשות, באנגלית)">
+
+הרצאה 8 של הקורס 8.05 של MIT (מרצה: פרופ' ברטון צוויבך). ההרצאה כותבת מכפלה פנימית כ-$(u,v)$ ולא בסימון דיראק, ואופרטור בלי כובע. השוו את ההגדרה שלה לצמוד עם הגדרה 2.3.3, ואת האופרטורים ההרמיטיים והאוניטריים שלה עם הגדרה 2.3.7.
+
+</Watch>
+
+<Watch id="v-2-3-mit-dirac" title="אותו חומר בסימון דיראק (רשות, באנגלית)">
+
+ההרצאה שאחריה, "Dirac's Bra and Ket Notation": אופרטורי היטל, הצמוד בסימון דיראק, ואופרטורים הרמיטיים ואוניטריים. השוו את הצמוד בסימון דיראק עם טענה 2.3.4, ואת אופרטורי ההיטל עם טענה 2.3.8(ד). החלק על אי-ודאות שייך לשיעור 3.2.
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **הגדרה 2.3.1:** אופרטור לינארי $\hat A$; איברי המטריצה $A_{mn}=\braket{m|\hat A|n}$ (שורה $m$, עמודה $n$); העמודה ה-$n$ היא הרכיבים של $\hat A\ket{n}$.
+- **טענה 2.3.2:** $\braket{m|\hat A|\psi}=\sum_nA_{mn}c_n$; המטריצה של $\hat A\hat B$ היא $AB$; $\hat A=\sum_{m,n}A_{mn}\ket{m}\bra{n}$. המטריצה תלויה בבסיס.
+- **הגדרה 2.3.3 וטענה 2.3.4:** $\braket{\phi|\hat A^\dagger\psi}=\braket{\hat A\phi|\psi}$; $(A^\dagger)_{mn}=A_{nm}^*$ (שחלוף **וגם** צמוד); $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$; $(c\hat A)^\dagger=c^*\hat A^\dagger$; $(\ket{\phi}\bra{\chi})^\dagger=\ket{\chi}\bra{\phi}$; $(\hat A^\dagger)^\dagger=\hat A$.
+- **הגדרה 2.3.5 וטענה 2.3.6:** $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$; $[\hat A,\hat B]=-[\hat B,\hat A]$; $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$; $[\hat A,\hat B]^\dagger=[\hat B^\dagger,\hat A^\dagger]$; המחליף של שני אופרטורים הרמיטיים הוא $i\hat C$ עם $\hat C$ הרמיטי.
+- **הגדרה 2.3.7:** הרמיטי $\hat A^\dagger=\hat A$ (אלכסון ממשי, איברים מרוכבים מותרים מחוץ לו); אוניטרי $\hat U^\dagger\hat U=\hat 1$; היטל $\hat P^2=\hat P=\hat P^\dagger$.
+- **טענה 2.3.8:** להרמיטי $\braket{\psi|\hat A|\psi}$ ממשי (מטריצה מרוכבת סימטרית אינה מספיקה); אוניטרי שקול לשמירת מכפלות פנימיות ולעמודות אורתונורמליות; $|\det U|=1$, ולא להפך; לקט שאינו אפס, $\ket{\phi}\bra{\phi}$ היטל בדיוק כש-$\lVert\phi\rVert=1$ (ולקט לא מנורמל, $\frac{\ket{\phi}\bra{\phi}}{\braket{\phi|\phi}}$). היטל לעולם אינו מאריך קט.
+
+<Formula tex="\begin{aligned}A_{mn}&=\braket{m|\hat A|n},\\ \hat A&=\sum_{m,n}A_{mn}\ket{m}\bra{n}\end{aligned}" label="הגדרה 2.3.1 וטענה 2.3.2: המטריצה של אופרטור" />
+
+<Formula tex="\begin{aligned}(A^\dagger)_{mn}&=A_{nm}^*,\\ (\hat A\hat B)^\dagger&=\hat B^\dagger\hat A^\dagger,\\ (\ket{\phi}\bra{\chi})^\dagger&=\ket{\chi}\bra{\phi}\end{aligned}" label="טענה 2.3.4: חישוב הצמוד" />
+
+<Formula tex="\begin{aligned}[\hat A,\hat B\hat C]&=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C],\\ [\hat A,\hat B]^\dagger&=[\hat B^\dagger,\hat A^\dagger]\end{aligned}" label="טענה 2.3.6: זהויות של מחליפים" />
+
+<Formula tex="\begin{aligned}\hat A^\dagger&=\hat A,\\ \hat U^\dagger\hat U&=\hat 1,\\ \hat P^2&=\hat P=\hat P^\dagger\end{aligned}" label="הגדרה 2.3.7: הרמיטי, אוניטרי, היטל" />
+
+<Revisit id="pred-2-3" />
+
+</Summary>
+
+</Page>

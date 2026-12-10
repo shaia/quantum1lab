@@ -1,0 +1,520 @@
+# Workbook of lesson 2.1 — state vectors and Dirac notation.
+# Objectives (src/course.ts):
+#   OBJ-2.1-1  write states as kets in a complex vector space; compute a bra, an inner product and a norm
+#   OBJ-2.1-2  normalise a state; explain why states differing by a global phase are the same physical state
+#   OBJ-2.1-3  use the Cauchy–Schwarz inequality and orthogonality of states
+# Every number and identity below was recomputed with sympy on 2026-12-10 (screens/tools/lesson-2-1.py): inner products,
+# norms, the projection of W-07, the polarisation and parallelogram identities (symbolic residue 0), the overlap formula
+# of W-09, and both challenge keys. Chapter 2 has no probabilities: none appear here.
+lesson: '2.1'
+practice:
+  - id: W-2.1-01
+    level: basic
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      ב-$\mathbb{C}^3$ נתונים $\ket{\psi}=\begin{pmatrix}1\\ i\\ 1-i\end{pmatrix}$ ו-$\ket{\phi}=\begin{pmatrix}2\\ i\\ 1\end{pmatrix}$.
+
+      (א) כתבו את $\bra{\psi}$ ואת $\bra{\phi}$.
+
+      (ב) חשבו את $\braket{\phi|\psi}$ ואת $\braket{\psi|\phi}$, ובדקו את טענה 2.1.3 (א).
+
+      (ג) חשבו את $\lVert\psi\rVert$ ואת $\lVert\phi\rVert$, ובדקו את אי-שוויון קושי-שוורץ.
+    answer: >-
+      (א) $\bra{\psi}=(1,\ -i,\ 1+i)$, $\bra{\phi}=(2,\ -i,\ 1)$. (ב) $\braket{\phi|\psi}=4-i$, $\braket{\psi|\phi}=4+i$. (ג)
+      $\lVert\psi\rVert=2$, $\lVert\phi\rVert=\sqrt6$, ו-$\sqrt{17}\approx4.12\le2\sqrt6\approx4.90$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 2.1.2 הברא הוא שורת הצמודים, ו-$\braket{\phi|\psi}=\sum_i\phi_i^*\psi_i$ הוא שורה כפול עמודה.
+      - kind: computation
+        text: >-
+          (א) $\bra{\psi}=(1,\ -i,\ 1+i)$ ו-$\bra{\phi}=(2,\ -i,\ 1)$.
+      - kind: computation
+        text: >-
+          (ב) $\braket{\phi|\psi}=2\cdot1+(-i)(i)+1\cdot(1-i)=2+1+1-i=4-i$, ו-$\braket{\psi|\phi}=1\cdot2+(-i)(i)+(1+i)\cdot1=4+i$.
+          אכן $\braket{\psi|\phi}=\braket{\phi|\psi}^*$.
+      - kind: computation
+        text: >-
+          (ג) $\lVert\psi\rVert^2=1+1+|1-i|^2=4$, $\lVert\phi\rVert^2=4+1+1=6$. $|\braket{\phi|\psi}|^2=16+1=17$, ו-$17\le4\cdot6=24$.
+      - kind: check
+        text: >-
+          $\braket{\psi|\psi}$ ו-$\braket{\phi|\phi}$ יצאו ממשיים וחיוביים, כמו שטענה 2.1.3 (ד) דורשת. בלי הצמוד היה יוצא
+          $1+i^2+(1-i)^2=-2i$, שאינו אפילו ממשי.
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=4-i$, $\braket{\psi|\phi}=4+i$, $\lVert\psi\rVert=2$, $\lVert\phi\rVert=\sqrt6$, $\sqrt{17}\le2\sqrt6$.
+
+  - id: W-2.1-02
+    level: basic
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      (א) מצאו מספר חיובי $N$ כך ש-$N\begin{pmatrix}2-i\\ 1+i\\ 1\end{pmatrix}$ יהיה מנורמל.
+
+      (ב) כתבו עוד שני קטים מנורמלים, שונים מזה של (א) ושונים זה מזה, שמתארים אותו מצב פיסיקלי, ונמקו.
+
+      (ג) האם יש קט מנורמל שמתאר את אותו מצב ושהרכיב הראשון שלו ממשי וחיובי? אם כן, כתבו אותו.
+    answer: >-
+      (א) $N=\frac{1}{2\sqrt2}$. (ב) למשל הקט של (א) כפול מינוס 1 או כפול $i$. (ג) כן: הקט של (א) כפול
+      $e^{i\arctan(1/2)}=\frac{2+i}{\sqrt5}$, כלומר $\frac{1}{2\sqrt{10}}\begin{pmatrix}5\\ 1+3i\\ 2+i\end{pmatrix}$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\lVert\cdot\rVert^2=|2-i|^2+|1+i|^2+1=5+2+1=8$. לפי הגדרה 2.1.2 מחלקים בנורמה $\sqrt8=2\sqrt2$, ולכן
+          $N=\frac{1}{2\sqrt2}$.
+      - kind: theorem
+        text: >-
+          (ב) לפי טענה 2.1.5 (א), כפל של קט בפאזה גלובלית $e^{i\alpha}$ אינו משנה את הנורמה ואף $|\braket{\phi|\psi}|$, ולכן
+          הוא אותו מצב. למשל $\ket{\psi'}=-N\begin{pmatrix}2-i\\ 1+i\\ 1\end{pmatrix}$ ו-$\ket{\psi''}=iN\begin{pmatrix}2-i\\ 1+i\\ 1\end{pmatrix}$.
+      - kind: step
+        text: >-
+          (ג) הרכיב הראשון $\frac{2-i}{2\sqrt2}$ הוא $\frac{\sqrt5}{2\sqrt2}e^{-i\theta}$ עם $\theta=\arctan\frac12$. כפל ב-$e^{i\theta}=\frac{2+i}{\sqrt5}$
+          הופך אותו לממשי וחיובי: $(2-i)(2+i)=5$. הרכיבים האחרים: $(1+i)(2+i)=1+3i$ ו-$1\cdot(2+i)=2+i$, והכול מחולק
+          ב-$2\sqrt2\cdot\sqrt5=2\sqrt{10}$.
+      - kind: check
+        text: >-
+          הנורמה של הקט של (ג): $\frac{25+10+5}{40}=1$. בחירה כזו של פאזה, ״הרכיב הראשון חיובי״, היא מוסכמה נוחה ולא שינוי
+          של המצב.
+      - kind: result
+        text: >-
+          $N=\frac{1}{2\sqrt2}$; כל $e^{i\alpha}$ כפול הקט נותן אותו מצב; $\frac{1}{2\sqrt{10}}(5,\ 1+3i,\ 2+i)$ הוא הנציג עם רכיב
+          ראשון חיובי.
+
+  - id: W-2.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.1-1, OBJ-2.1-2]
+    prompt: >-
+      נכון או לא נכון? נמקו כל סעיף, ותנו דוגמה נגדית לכל טענה שגויה.
+
+      (א) $\lVert i\psi\rVert=i\lVert\psi\rVert$.
+
+      (ב) $\braket{\psi|\psi}$ ממשי לכל קט.
+
+      (ג) $\braket{\phi|\psi}$ ממשי לכל שני קטים.
+
+      (ד) אם $\braket{\phi|\psi}$ ממשי, אז $\braket{\psi|\phi}=\braket{\phi|\psi}$.
+    answer: >-
+      (א) לא נכון: $\lVert i\psi\rVert=|i|\lVert\psi\rVert=\lVert\psi\rVert$. (ב) נכון. (ג) לא נכון: $\braket{(1,0)|(i,0)}=i$. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          (א) ו-(ב) נובעים מההגדרה של הנורמה, (ד) מטענה 2.1.3 (א). ל-(ג) מספיקה דוגמה נגדית אחת.
+      - kind: step
+        text: >-
+          (א) לא נכון. לפי הגדרה 2.1.2, $\lVert c\psi\rVert=|c|\lVert\psi\rVert$, ו-$|i|=1$. נורמה היא אורך, מספר אי-שלילי; $i\lVert\psi\rVert$
+          אינו אפילו ממשי.
+      - kind: step
+        text: >-
+          (ב) נכון. $\braket{\psi|\psi}=\sum_i|\psi_i|^2$, סכום של מספרים ממשיים. (או: לפי טענה 2.1.3 (א), $\braket{\psi|\psi}=\braket{\psi|\psi}^*$.)
+      - kind: step
+        text: >-
+          (ג) לא נכון. $\ket{\phi}=\begin{pmatrix}1\\ 0\end{pmatrix}$ ו-$\ket{\psi}=\begin{pmatrix}i\\ 0\end{pmatrix}$: $\braket{\phi|\psi}=1\cdot i=i$.
+      - kind: step
+        text: >-
+          (ד) נכון. לפי טענה 2.1.3 (א), $\braket{\psi|\phi}=\braket{\phi|\psi}^*$, והצמוד של מספר ממשי הוא המספר עצמו.
+      - kind: check
+        text: >-
+          ב-(ג), החלפת הסדר נותנת $\braket{\psi|\phi}=(-i)\cdot1=-i=i^*$, כמו ש-(ד) צופה למקרה שאינו ממשי.
+      - kind: result
+        text: '(א) לא נכון; (ב) נכון; (ג) לא נכון; (ד) נכון.'
+
+  - id: W-2.1-04
+    level: mid
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      $\ket{u}=\frac{1}{\sqrt3}\begin{pmatrix}1\\ 1+i\end{pmatrix}$.
+
+      (א) מצאו את כל הקטים ב-$\mathbb{C}^2$ שאורתוגונליים ל-$\ket{u}$.
+
+      (ב) הראו שכל הקטים המנורמלים מביניהם מתארים מצב פיסיקלי אחד בלבד, וכתבו נציג שלו.
+
+      (ג) האם $\ket{u}$ והנציג של (ב) הם קבוצה אורתונורמלית?
+    answer: >-
+      (א) $b\begin{pmatrix}-1+i\\ 1\end{pmatrix}$ עם $b$ מרוכב כלשהו. (ב) $\frac{e^{i\alpha}}{\sqrt3}\begin{pmatrix}-1+i\\ 1\end{pmatrix}$: כולם נבדלים בפאזה גלובלית.
+      (ג) כן.
+    solution:
+      - kind: idea
+        text: >-
+          תנאי האורתוגונליות הוא משוואה לינארית אחת בשני רכיבים מרוכבים, ולכן הפתרונות הם כל הכפולות של קט אחד. אחרי נרמול
+          נשאר רק חופש של פאזה.
+      - kind: computation
+        text: >-
+          (א) $\ket{v}=\begin{pmatrix}a\\ b\end{pmatrix}$. $\bra{u}=\frac{1}{\sqrt3}(1,\ 1-i)$, ו-$\braket{u|v}=\frac{1}{\sqrt3}\left(a+(1-i)b\right)=0$
+          נותן $a=-(1-i)b=(-1+i)b$. לכן $\ket{v}=b\begin{pmatrix}-1+i\\ 1\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          (ב) $\lVert v\rVert^2=|b|^2\left(|-1+i|^2+1\right)=3|b|^2$. מנורמל פירושו $|b|=\frac{1}{\sqrt3}$, כלומר $b=\frac{e^{i\alpha}}{\sqrt3}$. כל
+          הקטים המנורמלים האלה נבדלים זה מזה רק בפאזה גלובלית, ולפי טענה 2.1.5 (א) הם מצב אחד; נציג:
+          $\frac{1}{\sqrt3}\begin{pmatrix}-1+i\\ 1\end{pmatrix}$.
+      - kind: step
+        text: >-
+          (ג) $\lVert u\rVert^2=\frac{1+2}{3}=1$, הנציג מנורמל לפי (ב), והם אורתוגונליים לפי (א): $\braket{e_i|e_j}=\delta_{ij}$.
+      - kind: check
+        text: >-
+          ישירות: $\braket{u|v}=\frac13\left((-1+i)+(1-i)\cdot1\right)=0$. ובלי הצמוד היה יוצא $a=-(1+i)b$, והקט
+          $\begin{pmatrix}-1-i\\ 1\end{pmatrix}$ נותן $\braket{u|\cdot}=\frac{1}{\sqrt3}\left(-1-i+1-i\right)=\frac{-2i}{\sqrt3}\ne0$.
+      - kind: result
+        text: >-
+          הקטים האורתוגונליים: $b(-1+i,\ 1)$; המנורמלים: $\frac{e^{i\alpha}}{\sqrt3}(-1+i,\ 1)$, מצב אחד; יחד עם $\ket{u}$ קבוצה
+          אורתונורמלית.
+
+  - id: W-2.1-05
+    level: mid
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      (א) הוכיחו את חוק המקבילית: לכל שני קטים
+      $\lVert\psi+\phi\rVert^2+\lVert\psi-\phi\rVert^2=2\lVert\psi\rVert^2+2\lVert\phi\rVert^2$.
+
+      (ב) הסבירו את השם: מה אומר החוק על מקבילית ב-$\mathbb{R}^2$ שצלעותיה $\vec a$ ו-$\vec b$?
+
+      (ג) בדקו את החוק עבור $\ket{\psi}=\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\ket{\phi}=\begin{pmatrix}i\\ 1\end{pmatrix}$.
+    answer: >-
+      (א) האיברים המעורבים מופיעים בשני הסכומים בסימנים הפוכים. (ב) סכום ריבועי האלכסונים שווה לסכום ריבועי ארבע הצלעות.
+      (ג) $\lVert\psi+\phi\rVert^2=4$, $\lVert\psi-\phi\rVert^2=4$, ו-$2\cdot2+2\cdot2=8$.
+    solution:
+      - kind: idea
+        text: >-
+          פותחים כל נורמה בריבוע כמו בדוגמה 3: $\lVert\psi\pm\phi\rVert^2=\lVert\psi\rVert^2+\lVert\phi\rVert^2\pm2\,\mathrm{Re}\braket{\phi|\psi}$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 2.1.3 (ב) ו-(ג), עם המקדם מינוס 1 ב-$\lVert\psi-\phi\rVert^2$:
+          $$\begin{aligned}\lVert\psi\pm\phi\rVert^2&=\braket{\psi|\psi}+\braket{\phi|\phi}\\&\quad\pm\left(\braket{\psi|\phi}+\braket{\phi|\psi}\right).\end{aligned}$$
+          בחיבור שתי השורות האיברים שבסוגריים מתבטלים, ונשאר $2\lVert\psi\rVert^2+2\lVert\phi\rVert^2$.
+      - kind: step
+        text: >-
+          (ב) במקבילית עם צלעות $\vec a,\vec b$ האלכסונים הם $\vec a+\vec b$ ו-$\vec a-\vec b$. החוק אומר שסכום ריבועי שני האלכסונים
+          שווה לסכום ריבועי ארבע הצלעות, $2|\vec a|^2+2|\vec b|^2$.
+      - kind: computation
+        text: >-
+          (ג) $\ket{\psi}+\ket{\phi}=\begin{pmatrix}1+i\\ 1+i\end{pmatrix}$, נורמה בריבוע $2+2=4$; $\ket{\psi}-\ket{\phi}=\begin{pmatrix}1-i\\ -1+i\end{pmatrix}$, נורמה
+          בריבוע $2+2=4$. $\lVert\psi\rVert^2=\lVert\phi\rVert^2=2$, ולכן אגף ימין $8$, כמו אגף שמאל.
+      - kind: check
+        text: >-
+          כאן $\braket{\phi|\psi}=(-i)\cdot1+1\cdot i=0$: הקטים אורתוגונליים, ולכן גם כל אחד מהאלכסונים לבד מקיים פיתגורס,
+          $4=2+2$.
+      - kind: result
+        text: >-
+          $\lVert\psi+\phi\rVert^2+\lVert\psi-\phi\rVert^2=2\lVert\psi\rVert^2+2\lVert\phi\rVert^2$; בדוגמה $4+4=8$.
+
+  - id: W-2.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.1-2]
+    prompt: >-
+      $\ket{\psi}=\frac{1}{\sqrt3}\begin{pmatrix}1\\ i\\ -1\end{pmatrix}$. אילו מהקטים הבאים מתארים אותו מצב פיסיקלי כמו $\ket{\psi}$? נמקו
+      בלי לחשב מכפלות פנימיות, ואחר כך בדקו בחישוב.
+
+      (א) $\frac{1}{\sqrt3}\begin{pmatrix}-i\\ 1\\ i\end{pmatrix}$
+
+      (ב) $\frac{1}{\sqrt3}\begin{pmatrix}1\\ -i\\ -1\end{pmatrix}$
+
+      (ג) $\frac{1}{\sqrt3}\begin{pmatrix}i\\ -1\\ -i\end{pmatrix}$
+
+      (ד) $\frac{1}{\sqrt3}\begin{pmatrix}1\\ i\\ 1\end{pmatrix}$
+    answer: >-
+      (א) ו-(ג) כן (הקטים $(-i)\ket{\psi}$ ו-$i\ket{\psi}$). (ב) ו-(ד) לא: בשניהם $|\braket{\psi|\cdot}|=\frac13$.
+    solution:
+      - kind: idea
+        text: >-
+          מחפשים מספר אחד $c$ שכופל את כל שלושת הרכיבים (טענה 2.1.5). אם אין כזה, לפי מסקנה 2.1.4א המכפלה הפנימית בערך
+          מוחלט קטנה מ-$1$.
+      - kind: step
+        text: >-
+          (א) $-i\cdot1=-i$, $-i\cdot i=1$, $-i\cdot(-1)=i$: זה $(-i)\ket{\psi}$, אותו מצב. (ג) $i\cdot1=i$, $i\cdot i=-1$, $i\cdot(-1)=-i$: זה
+          $i\ket{\psi}$, אותו מצב.
+      - kind: step
+        text: >-
+          (ב) הרכיבים הראשון והשלישי לא השתנו (יחס $1$) והשני הוצמד (יחס מינוס 1): אין מספר אחד. זה הצמוד של $\ket{\psi}$ רכיב-רכיב,
+          ולא פאזה גלובלית. (ד) רק הרכיב השלישי הפך סימן: פאזה יחסית.
+      - kind: computation
+        text: >-
+          (ב) $\braket{\psi|\cdot}=\frac13\left(1+(-i)(-i)+(-1)(-1)\right)=\frac13(1-1+1)=\frac13$. (ד) $\braket{\psi|\cdot}=\frac13\left(1+(-i)(i)+(-1)(1)\right)=\frac13(1+1-1)=\frac13$.
+      - kind: check
+        text: >-
+          ב-(א), $\braket{\psi|-i\psi}=-i$ וב-(ג) $\braket{\psi|i\psi}=i$: ערך מוחלט $1$ בשניהם, כמו שמסקנה 2.1.4א דורשת. וב-(ב):
+          הצמדה של כל הרכיבים **אינה** פאזה גלובלית, אף שהיא אינה משנה אף ערך מוחלט של רכיב.
+      - kind: result
+        text: '(א) ו-(ג) אותו מצב; (ב) ו-(ד) מצבים אחרים, עם $|\braket{\psi|\cdot}|=\frac13$.'
+
+  - id: W-2.1-07
+    level: mid
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      $\ket{\psi}=\begin{pmatrix}1\\ 2i\end{pmatrix}$ ו-$\ket{\phi}=\begin{pmatrix}3\\ -1+i\end{pmatrix}$. בצעו במספרים את ההוכחה של משפט 2.1.4:
+
+      (א) חשבו את $\braket{\phi|\psi}$, $\lVert\phi\rVert^2$, $\lVert\psi\rVert^2$, ובדקו את אי-השוויון.
+
+      (ב) חשבו את $\lambda=\frac{\braket{\phi|\psi}}{\braket{\phi|\phi}}$ ואת $\ket{\chi}=\ket{\psi}-\lambda\ket{\phi}$, ובדקו ש-$\braket{\phi|\chi}=0$.
+
+      (ג) בדקו ש-$\lVert\psi\rVert^2=|\lambda|^2\lVert\phi\rVert^2+\lVert\chi\rVert^2$.
+    answer: >-
+      (א) $\braket{\phi|\psi}=5-2i$, $\lVert\phi\rVert^2=11$, $\lVert\psi\rVert^2=5$; $\sqrt{29}\approx5.39\le\sqrt{55}\approx7.42$. (ב)
+      $\lambda=\frac{5-2i}{11}$, $\ket{\chi}=\frac{1}{11}\begin{pmatrix}-4+6i\\ 3+15i\end{pmatrix}$. (ג) $5=\frac{29}{11}+\frac{26}{11}$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\bra{\phi}=(3,\ -1-i)$, ו-$\braket{\phi|\psi}=3+(-1-i)(2i)=3-2i+2=5-2i$. $\lVert\phi\rVert^2=9+2=11$, $\lVert\psi\rVert^2=1+4=5$.
+          $|5-2i|^2=29\le55$.
+      - kind: computation
+        text: >-
+          (ב) $\lambda=\frac{5-2i}{11}$. $\lambda\cdot3=\frac{15-6i}{11}$ ו-$\lambda(-1+i)=\frac{(5-2i)(-1+i)}{11}=\frac{-3+7i}{11}$. לכן
+          $\chi_1=1-\frac{15-6i}{11}=\frac{-4+6i}{11}$ ו-$\chi_2=2i-\frac{-3+7i}{11}=\frac{3+15i}{11}$.
+      - kind: computation
+        text: >-
+          $\braket{\phi|\chi}=\frac{1}{11}\left(3(-4+6i)+(-1-i)(3+15i)\right)=\frac{1}{11}\left((-12+18i)+(12-18i)\right)=0$.
+      - kind: computation
+        text: >-
+          (ג) $|\lambda|^2\lVert\phi\rVert^2=\frac{29}{121}\cdot11=\frac{29}{11}$, ו-$\lVert\chi\rVert^2=\frac{16+36+9+225}{121}=\frac{286}{121}=\frac{26}{11}$. סכומם
+          $\frac{55}{11}=5=\lVert\psi\rVert^2$.
+      - kind: check
+        text: >-
+          $\lVert\chi\rVert^2=\frac{26}{11}>0$, ולכן אי-השוויון חזק, כמו שצריך: $\ket{\psi}$ אינו כפולה של $\ket{\phi}$ (היחס בין הרכיבים
+          הראשונים $\frac13$, ובין השניים $\frac{2i}{-1+i}=1-i$).
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=5-2i$, $|\braket{\phi|\psi}|=\sqrt{29}<\sqrt{55}$; $\ket{\chi}=\frac{1}{11}(-4+6i,\ 3+15i)$ אורתוגונלי ל-$\ket{\phi}$; $5=\frac{29}{11}+\frac{26}{11}$.
+
+  - id: W-2.1-08
+    level: exam
+    objectives: [OBJ-2.1-1]
+    prompt: >-
+      הוכיחו את זהות הקיטוב: לכל שני קטים
+
+      $$\begin{aligned}\braket{\phi|\psi}=\tfrac14\Big(&\lVert\phi+\psi\rVert^2-\lVert\phi-\psi\rVert^2\\&-i\lVert\phi+i\psi\rVert^2+i\lVert\phi-i\psi\rVert^2\Big).\end{aligned}$$
+
+      מה אומרת הזהות על אופרטור (פעולה לינארית) שמשמר את הנורמה של כל קט: האם הוא משמר גם כל מכפלה פנימית?
+    answer: >-
+      כל אחת מארבע הנורמות היא $\lVert\phi\rVert^2+\lVert\psi\rVert^2$ ועוד פעמיים חלק ממשי או מדומה של $z=\braket{\phi|\psi}$, והצירוף נותן $4z$.
+      כן: פעולה לינארית שמשמרת נורמות משמרת כל מכפלה פנימית.
+    solution:
+      - kind: idea
+        text: >-
+          המכפלה הפנימית היא מספר מרוכב, ושני הצירופים הראשונים מוציאים את החלק הממשי שלה, שני האחרונים את המדומה. נסמן
+          $z=\braket{\phi|\psi}$ ו-$S=\lVert\phi\rVert^2+\lVert\psi\rVert^2$.
+      - kind: computation
+        text: >-
+          לפי טענה 2.1.3, $\lVert\phi\pm\psi\rVert^2=S\pm(z+z^*)=S\pm2\,\mathrm{Re}\,z$. ההפרש: $\lVert\phi+\psi\rVert^2-\lVert\phi-\psi\rVert^2=4\,\mathrm{Re}\,z$.
+      - kind: computation
+        text: >-
+          $\lVert\phi+i\psi\rVert^2=S+\braket{\phi|i\psi}+\braket{i\psi|\phi}=S+iz-iz^*$. לפי $z-z^*=2i\,\mathrm{Im}\,z$, זה $S-2\,\mathrm{Im}\,z$.
+          באותו חישוב עם הכופל $(-i)$ במקום $i$: $\lVert\phi-i\psi\rVert^2=S+2\,\mathrm{Im}\,z$.
+      - kind: computation
+        text: >-
+          לכן $$\begin{aligned}&-i\lVert\phi+i\psi\rVert^2+i\lVert\phi-i\psi\rVert^2\\&=-i(S-2\,\mathrm{Im}\,z)+i(S+2\,\mathrm{Im}\,z)=4i\,\mathrm{Im}\,z,\end{aligned}$$ והסכום של כל
+          ארבעת האיברים $4\,\mathrm{Re}\,z+4i\,\mathrm{Im}\,z=4z$.
+      - kind: step
+        text: >-
+          אם פעולה לינארית $\ket{v}\mapsto\ket{v'}$ משמרת את הנורמה של כל קט, היא משמרת את ארבע הנורמות שבאגף ימין, כי
+          $(\phi\pm\psi)'=\phi'\pm\psi'$ ו-$(\phi\pm i\psi)'=\phi'\pm i\psi'$ לפי הלינאריות. לכן לפי הזהות $\braket{\phi'|\psi'}=\braket{\phi|\psi}$.
+      - kind: check
+        text: >-
+          עם $\ket{\phi}=\ket{\psi}$: $\frac14\left(4\lVert\psi\rVert^2-0-i\cdot2\lVert\psi\rVert^2+i\cdot2\lVert\psi\rVert^2\right)=\lVert\psi\rVert^2$, כי $|1+i|^2=|1-i|^2=2$. נכון.
+          ובסדר הצמדה הפוך (אנטי-לינארי בקט) הזהות הייתה יוצאת עם המקדמים $i$ ו-$(-i)$ מוחלפים: המוסכמה של הגדרה 2.1.1 קובעת את
+          הסימנים.
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=\frac14\left(\lVert\phi+\psi\rVert^2-\lVert\phi-\psi\rVert^2-i\lVert\phi+i\psi\rVert^2+i\lVert\phi-i\psi\rVert^2\right)$;
+          המכפלה הפנימית נקבעת כולה מנורמות, ולכן שימור נורמות על ידי פעולה לינארית שקול לשימור מכפלות פנימיות.
+
+  - id: W-2.1-09
+    level: exam
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      לכל זווית $0\le\theta\le\pi$ ולכל $\varphi$ ממשי נגדיר ב-$\mathbb{C}^2$ את הקט המנורמל
+      $\ket{\theta,\varphi}=\begin{pmatrix}\cos\frac\theta2\\ e^{i\varphi}\sin\frac\theta2\end{pmatrix}$, ואת וקטור היחידה במרחב
+      $\hat n=(\sin\theta\cos\varphi,\ \sin\theta\sin\varphi,\ \cos\theta)$.
+
+      (א) גזרו: $|\braket{\theta_1,\varphi_1|\theta_2,\varphi_2}|^2=\frac12\left(1+\hat n_1\cdot\hat n_2\right)$.
+
+      (ב) הראו ששני קטים כאלה אורתוגונליים אם ורק אם $\hat n_2=-\hat n_1$.
+
+      (ג) הראו שכל קט מנורמל ב-$\mathbb{C}^2$ הוא, עד כדי פאזה גלובלית, אחד מהקטים $\ket{\theta,\varphi}$.
+    answer: >-
+      (א) פתיחה של הערך המוחלט בריבוע וזהויות של זווית כפולה. (ב) $\hat n_1\cdot\hat n_2=-1$ רק לווקטורי יחידה הפוכים. (ג) מכפילים
+      בפאזה שהופכת את הרכיב הראשון לממשי ואי-שלילי.
+    solution:
+      - kind: idea
+        text: >-
+          המכפלה הפנימית היא סכום של שני איברים, $c_1c_2$ ו-$s_1s_2e^{i(\varphi_2-\varphi_1)}$ (עם $c_k=\cos\frac{\theta_k}{2}$, $s_k=\sin\frac{\theta_k}{2}$),
+          והערך המוחלט בריבוע שלו נתון בנוסחת הפאזה היחסית של שיעור 0.1. את הריבועים של חצאי זוויות ממירים לזוויות שלמות.
+      - kind: computation
+        text: >-
+          (א) $\braket{\theta_1,\varphi_1|\theta_2,\varphi_2}=c_1c_2+s_1s_2e^{i(\varphi_2-\varphi_1)}$, ולכן
+          $$\begin{aligned}|\cdot|^2&=c_1^2c_2^2+s_1^2s_2^2\\&\quad+2c_1c_2s_1s_2\cos(\varphi_2-\varphi_1).\end{aligned}$$
+      - kind: computation
+        text: >-
+          לפי $c^2=\frac{1+\cos\theta}{2}$, $s^2=\frac{1-\cos\theta}{2}$ ו-$2cs=\sin\theta$:
+          $c_1^2c_2^2+s_1^2s_2^2=\frac{1+\cos\theta_1\cos\theta_2}{2}$, ו-$2c_1c_2s_1s_2=\frac12\sin\theta_1\sin\theta_2$.
+      - kind: computation
+        text: >-
+          לכן $|\cdot|^2=\frac12\left(1+\cos\theta_1\cos\theta_2+\sin\theta_1\sin\theta_2\cos(\varphi_2-\varphi_1)\right)$, ו-$\cos(\varphi_2-\varphi_1)=\cos\varphi_1\cos\varphi_2+\sin\varphi_1\sin\varphi_2$
+          הופך את הסוגריים ל-$1+\hat n_1\cdot\hat n_2$.
+      - kind: step
+        text: >-
+          (ב) אורתוגונליים אם ורק אם $1+\hat n_1\cdot\hat n_2=0$. לשני וקטורי יחידה $\hat n_1\cdot\hat n_2=\cos\gamma$ עם $\gamma$ הזווית ביניהם,
+          ו-$\cos\gamma=-1$ רק כש-$\gamma=\pi$, כלומר $\hat n_2=-\hat n_1$.
+      - kind: step
+        text: >-
+          (ג) קט מנורמל $\begin{pmatrix}a\\ b\end{pmatrix}$, עם $|a|^2+|b|^2=1$. כופלים בפאזה גלובלית שהופכת את $a$ לממשי ואי-שלילי (אם $a=0$, כל
+          פאזה). אז $a\in[0,1]$, ולכן $a=\cos\frac\theta2$ עם $\theta\in[0,\pi]$ יחיד; $|b|=\sqrt{1-a^2}=\sin\frac\theta2$, ו-$b=e^{i\varphi}\sin\frac\theta2$ עם
+          $\varphi=\arg b$.
+      - kind: check
+        text: >-
+          $\hat n_1=\hat n_2$ נותן $\frac12(1+1)=1$, כמו שקט מנורמל עם עצמו צריך. ו-$\theta_1=0$, $\theta_2=\frac\pi3$: לפי הנוסחה $\frac12\left(1+\frac12\right)=\frac34$,
+          וישירות $\cos^2\frac\pi6=\frac34$. בשני ממדים המצבים מתאימים לנקודות על כדור היחידה, ומצבים אורתוגונליים לקטבים
+          מנוגדים, לא לווקטורים ״ניצבים״ במרחב: זה הכדור של בלוך, שיופיע בשיעור 3.2.
+      - kind: result
+        text: >-
+          $|\braket{\theta_1,\varphi_1|\theta_2,\varphi_2}|^2=\frac12(1+\hat n_1\cdot\hat n_2)$; אורתוגונליות אם ורק אם $\hat n_2=-\hat n_1$; כל מצב של
+          $\mathbb{C}^2$ הוא $\ket{\theta,\varphi}$ עד כדי פאזה גלובלית.
+
+  - id: W-2.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.1-2, OBJ-2.1-3]
+    prompt: >-
+      סטודנטית טוענת: ״לפי טענה 2.1.5 פאזה גלובלית לעולם אינה משנה דבר. לכן בצירוף $\ket{\phi}+\ket{\psi}$ אפשר להחליף את
+      $\ket{\psi}$ ב-$e^{i\alpha}\ket{\psi}$ בלי לשנות את המצב.״
+
+      (א) בדקו את הטענה עבור $\ket{\phi}=\begin{pmatrix}1\\ 0\end{pmatrix}$ ו-$\ket{\psi}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$: חשבו את
+      $\lVert\phi+e^{i\alpha}\psi\rVert^2$ כפונקציה של $\alpha$.
+
+      (ב) הסבירו איפה הטעות בטענה, ומה כן נכון.
+    answer: >-
+      (א) $2+\sqrt2\cos\alpha$, בין $2-\sqrt2$ ל-$2+\sqrt2$. (ב) פאזה של מחובר אחד היא פאזה **יחסית** בצירוף; רק פאזה שכופלת את
+      הצירוף כולו אינה משנה דבר.
+    solution:
+      - kind: idea
+        text: >-
+          טענה 2.1.5 (א) מדברת על פאזה שכופלת את **כל** הקט. בצירוף, הקט כולו הוא $\ket{\phi}+e^{i\alpha}\ket{\psi}$, והפאזה כופלת רק
+          חלק ממנו.
+      - kind: computation
+        text: >-
+          (א) לפי דוגמה 3, $\lVert\phi+e^{i\alpha}\psi\rVert^2=\lVert\phi\rVert^2+\lVert\psi\rVert^2+2\,\mathrm{Re}\left(e^{i\alpha}\braket{\phi|\psi}\right)$. כאן
+          $\lVert\phi\rVert=\lVert\psi\rVert=1$ ו-$\braket{\phi|\psi}=\frac{1}{\sqrt2}$, ולכן $\lVert\phi+e^{i\alpha}\psi\rVert^2=2+\sqrt2\cos\alpha$.
+      - kind: step
+        text: >-
+          הנורמה משתנה עם $\alpha$, מ-$2+\sqrt2$ ב-$\alpha=0$ עד $2-\sqrt2$ ב-$\alpha=\pi$. אחרי נרמול, הקטים
+          $\frac{\phi+\psi}{\lVert\phi+\psi\rVert}$ ו-$\frac{\phi-\psi}{\lVert\phi-\psi\rVert}$ אינם נבדלים בפאזה גלובלית: בשניהם הרכיב הראשון
+          חיובי, אבל הרכיב השני חיובי באחד ושלילי בשני, ולכן אין מספר אחד שכופל את הראשון ונותן את השני.
+      - kind: step
+        text: >-
+          (ב) הטעות: $e^{i\alpha}$ כופל את $\ket{\psi}$ בלבד, ולכן בתוך הצירוף זו פאזה **יחסית** בין שני המחוברים, וזו משנה את
+          המצב (טענה 2.1.5 (ב)). מה שנכון: $\ket{\psi}$ לבדו ו-$e^{i\alpha}\ket{\psi}$ לבדו הם אותו מצב; ו-$e^{i\alpha}\left(\ket{\phi}+\ket{\psi}\right)$
+          הוא אותו מצב כמו $\ket{\phi}+\ket{\psi}$.
+      - kind: check
+        text: >-
+          $2-\sqrt2\le\lVert\phi+e^{i\alpha}\psi\rVert^2\le2+\sqrt2$, בתוך החסמים של קושי-שוורץ ($2\pm2|\braket{\phi|\psi}|$). זה ההבדל בין
+          פסים בהירים לכהים בשני הסדקים של שיעור 1.5: הפאזה של אמפליטודה אחת לבדה קובעת את ההתאבכות.
+      - kind: result
+        text: >-
+          $\lVert\phi+e^{i\alpha}\psi\rVert^2=2+\sqrt2\cos\alpha$; פאזה גלובלית של מחובר היא פאזה יחסית בצירוף, ולכן הטענה שגויה.
+
+challenge:
+  - id: W-2.1-c1
+    stars: 1
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      בעקבות אי-שוויון קושי-שוורץ מגדירים את ה״זווית המוכללת״ $\theta$ בין שני קטים שונים מאפס לפי
+      $\cos\theta=\frac{|\braket{\alpha|\beta}|}{\lVert\alpha\rVert\,\lVert\beta\rVert}$, עם $0\le\theta\le\frac\pi2$.
+
+      (א) הסבירו למה ההגדרה תמיד נותנת זווית, כלומר למה אגף ימין בין $0$ ל-$1$.
+
+      (ב) האם ההגדרה מתיישבת לגמרי עם הזווית הרגילה בין וקטורים ממשיים ב-$\mathbb{R}^3$? בדקו את $\vec a=(1,0,0)$ ו-$\vec b=(-1,1,0)$.
+
+      (ג) הראו שהזווית המוכללת אינה משתנה כשכופלים את $\ket{\alpha}$ או את $\ket{\beta}$ בכל מספר מרוכב שאינו אפס. למה זה מתאים לזווית בין
+      **מצבים**?
+
+      (ד) מצאו את הזווית המוכללת בין $\ket{\alpha}=\begin{pmatrix}1+i\\ 1\\ i\end{pmatrix}$ ו-$\ket{\beta}=\begin{pmatrix}4-i\\ 0\\ 2-2i\end{pmatrix}$.
+    answer: >-
+      (א) משפט 2.1.4. (ב) לא לגמרי: ל-$\vec a,\vec b$ הזווית הרגילה $135^\circ$ והמוכללת $45^\circ$; הערך המוחלט ״מקפל״ זוויות
+      קהות. (ג) $|c|$ מצטמצם. (ד) $\braket{\alpha|\beta}=1-7i$, $\cos\theta=\frac{\sqrt{50}}{2\cdot5}=\frac{1}{\sqrt2}$, $\theta=45^\circ$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי משפט 2.1.4, $0\le|\braket{\alpha|\beta}|\le\lVert\alpha\rVert\lVert\beta\rVert$, ולכן היחס בין $0$ ל-$1$, ויש $\theta\in[0,\frac\pi2]$ יחיד
+          שה-$\cos$ שלו שווה לו.
+      - kind: step
+        text: >-
+          (ב) ב-$\mathbb{R}^3$ הזווית הרגילה היא $\cos\theta_{\mathrm{reg}}=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}$, בלי ערך מוחלט. ל-$\vec a=(1,0,0)$,
+          $\vec b=(-1,1,0)$: $\cos\theta_{\mathrm{reg}}=\frac{-1}{\sqrt2}$, $\theta_{\mathrm{reg}}=135^\circ$, ואילו $\cos\theta=\frac{1}{\sqrt2}$, $\theta=45^\circ$. ההגדרות
+          מסכימות רק לזוויות חדות; המוכללת היא הזווית בין הישרים, לא בין החצים.
+      - kind: step
+        text: >-
+          (ג) לפי טענה 2.1.3 ו-$\lVert c\alpha\rVert=|c|\lVert\alpha\rVert$: $\frac{|\braket{c\alpha|\beta}|}{\lVert c\alpha\rVert\lVert\beta\rVert}=\frac{|c^*|\,|\braket{\alpha|\beta}|}{|c|\,\lVert\alpha\rVert\lVert\beta\rVert}$, ו-$|c^*|=|c|$.
+          באותו אופן ל-$c\ket{\beta}$. כפל בפאזה גלובלית (וגם בגודל) אינו משנה את הזווית, ולכן היא תכונה של שני **מצבים**, לא
+          של הקטים שבחרנו לייצג אותם; וב-(ב) זו הסיבה שאין הבדל בין $\vec b$ ל-$-\vec b$.
+      - kind: computation
+        text: >-
+          (ד) $\bra{\alpha}=(1-i,\ 1,\ -i)$, ו-
+          $$\begin{aligned}\braket{\alpha|\beta}&=(1-i)(4-i)+0+(-i)(2-2i)\\&=(3-5i)+(-2-2i)=1-7i.\end{aligned}$$
+          $|\braket{\alpha|\beta}|=\sqrt{50}=5\sqrt2$, $\lVert\alpha\rVert^2=2+1+1=4$, $\lVert\beta\rVert^2=17+0+8=25$.
+      - kind: computation
+        text: >-
+          $\cos\theta=\frac{5\sqrt2}{2\cdot5}=\frac{\sqrt2}{2}$, ולכן $\theta=45^\circ$.
+      - kind: check
+        text: >-
+          $\frac{\sqrt2}{2}\le1$, כמו ש-(א) מבטיח. בלי הצמוד היה יוצא $(1+i)(4-i)+i(2-2i)=(5+3i)+(2+2i)=7+5i$, ו-$\cos\theta=\frac{\sqrt{74}}{10}\approx0.860$:
+          תשובה אחרת ושגויה. ״זווית״ כזו אינה זווית בכלל: לקט $(1,i)$ עם עצמו היא הייתה נותנת מכפלה אפס, כלומר $90^\circ$.
+      - kind: result
+        text: >-
+          $\cos\theta=\frac{1}{\sqrt2}$, $\theta=45^\circ$; ההגדרה תלויה רק במצבים, ומסכימה עם הזווית הרגילה רק לזוויות חדות.
+    source:
+      name: 'D. J. Jeffery, University of Nevada, Las Vegas, Quantum Mechanics, Homework 3: Formalism (after Griffiths, Introduction to Quantum Mechanics, p. 440)'
+      year: 2011
+      problem: 'Problem 11 (generalized angle)'
+      url: 'https://www.physics.unlv.edu/~jeffery/course/c_quantum/homewk/home03.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-2.1-c2
+    stars: 1
+    objectives: [OBJ-2.1-3]
+    prompt: >-
+      אורתוגונליות בלי מכפלה פנימית, רק בעזרת אורכים.
+
+      (א) הראו שלכל שני קטים, $\braket{\phi|\psi}=0$ אם ורק אם $\lVert\psi\rVert\le\lVert\psi+a\phi\rVert$ לכל מספר מרוכב $a$.
+
+      (ב) תנו פירוש גאומטרי: מהו הקט הקרוב ביותר ל-$\ket{\psi}$ מבין כל הכפולות $c\ket{\phi}$? הראו שהוא $\lambda\ket{\phi}$ של ההוכחה של משפט 2.1.4.
+
+      (ג) האם (א) נשאר נכון אם דורשים את אי-השוויון רק לכל $a$ **ממשי**? בדקו את $\ket{\phi}=\begin{pmatrix}1\\ 0\end{pmatrix}$, $\ket{\psi}=\begin{pmatrix}i\\ 1\end{pmatrix}$.
+    answer: >-
+      (א) $\lVert\psi+a\phi\rVert^2=\lVert\psi\rVert^2+2\,\mathrm{Re}\left(a\braket{\psi|\phi}\right)+|a|^2\lVert\phi\rVert^2$; אם $z=\braket{\phi|\psi}\ne0$, הבחירה
+      $a=-tz/\lVert\phi\rVert^2$ עם $0<t<2$ מקטינה את הנורמה. (ב) $c=\lambda=\frac{\braket{\phi|\psi}}{\lVert\phi\rVert^2}$. (ג) לא: כאן $\braket{\phi|\psi}=i$,
+      אבל $\lVert\psi+a\phi\rVert^2=2+a^2\ge2$ לכל $a$ ממשי.
+    solution:
+      - kind: computation
+        text: >-
+          לפי טענה 2.1.3, עם $z=\braket{\phi|\psi}$ (כך ש-$\braket{\psi|\phi}=z^*$):
+          $$\begin{aligned}\lVert\psi+a\phi\rVert^2&=\lVert\psi\rVert^2+a\braket{\psi|\phi}+a^*\braket{\phi|\psi}\\&\quad+|a|^2\lVert\phi\rVert^2\\&=\lVert\psi\rVert^2+2\,\mathrm{Re}(az^*)+|a|^2\lVert\phi\rVert^2.\end{aligned}$$
+      - kind: step
+        text: >-
+          (א), כיוון ראשון: אם $z=0$, אז $\lVert\psi+a\phi\rVert^2=\lVert\psi\rVert^2+|a|^2\lVert\phi\rVert^2\ge\lVert\psi\rVert^2$ לכל $a$.
+      - kind: step
+        text: >-
+          כיוון שני: נניח $z\ne0$; אז $\ket{\phi}\ne0$. נבחר $a=-tz/\lVert\phi\rVert^2$ עם $t$ ממשי. אז $az^*=-t|z|^2/\lVert\phi\rVert^2$ ו-$|a|^2\lVert\phi\rVert^2=t^2|z|^2/\lVert\phi\rVert^2$, ולכן
+          $\lVert\psi+a\phi\rVert^2-\lVert\psi\rVert^2=\frac{|z|^2}{\lVert\phi\rVert^2}(t^2-2t)$, שלילי לכל $0<t<2$. כלומר יש $a$ שבו אי-השוויון נכשל.
+      - kind: step
+        text: >-
+          (ב) $\lVert\psi-c\phi\rVert$ הוא המרחק מ-$\ket{\psi}$ לכפולה $c\ket{\phi}$. לפי החישוב (עם $a=-c$), ההפרש $\frac{|z|^2}{\lVert\phi\rVert^2}(t^2-2t)$
+          מינימלי ב-$t=1$, ואז $c=\frac{z}{\lVert\phi\rVert^2}=\lambda$. זה המינימום רק על הכפולות מהצורה $c=tz/\lVert\phi\rVert^2$; לכל $c$ מרוכב,
+          $\ket{\psi}-c\ket{\phi}=\ket{\chi}+b\ket{\phi}$ עם $b=\lambda-c$, ו-$\ket{\chi}=\ket{\psi}-\lambda\ket{\phi}$ אורתוגונלי ל-$\ket{\phi}$ (שלב 3 בהוכחת משפט 2.1.4).
+          לכן לפי הכיוון הראשון של (א), עם $\ket{\chi}$ במקום $\ket{\psi}$, $\lVert\psi-c\phi\rVert=\lVert\chi+b\phi\rVert\ge\lVert\chi\rVert=\lVert\psi-\lambda\phi\rVert$.
+      - kind: computation
+        text: >-
+          (ג) לא. $\braket{\phi|\psi}=i\ne0$, אבל לכל $a$ ממשי $\ket{\psi}+a\ket{\phi}=\begin{pmatrix}i+a\\ 1\end{pmatrix}$ ו-$\lVert\cdot\rVert^2=a^2+1+1\ge2=\lVert\psi\rVert^2$.
+          עם $a$ ממשי מקבלים רק $\mathrm{Re}\,z=0$; כדי לתפוס את החלק המדומה צריך $a$ מדומה: $a=-i$ נותן $\begin{pmatrix}0\\ 1\end{pmatrix}$ ונורמה בריבוע $1<2$.
+      - kind: check
+        text: >-
+          ב-(ג), $t=1$ של (א) נותן $a=-\frac{i}{1}=-i$, בדיוק הבחירה שהקטינה את הנורמה, והקט $\begin{pmatrix}0\\ 1\end{pmatrix}=\ket{\chi}$ אכן אורתוגונלי ל-$\ket{\phi}$.
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=0$ אם ורק אם $\ket{\psi}$ הוא הנקודה הקרובה ביותר לראשית על הישר $\ket{\psi}+a\ket{\phi}$; הקט הקרוב ביותר ל-$\ket{\psi}$
+          מבין הכפולות של $\ket{\phi}$ הוא $\lambda\ket{\phi}$; ובמרחב מרוכב חייבים $a$ מרוכב.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 5'
+      year: 2013
+      problem: 'Problem 4(b), the lemma: (u, v) = 0 if and only if |u| <= |u + av| for any a'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/f27e1a04f93fecaa9b34b70a54f6f6a4_MIT8_05F13_ps5.pdf'
+      verified: '2026-12-10'
+      adapted: true

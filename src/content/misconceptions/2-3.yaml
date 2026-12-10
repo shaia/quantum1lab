@@ -6,7 +6,7 @@
   truth: >-
     $A_{mn}=\braket{m|\hat A|n}$: שורה $m$, עמודה $n$. העמודה ה-$n$ היא הרכיבים של $\hat A\ket{n}$, כי
     $\hat A\ket{n}=\sum_m\ket{m}\braket{m|\hat A|n}$. החלפת שורות בעמודות נותנת את המטריצה המשוחלפת, אופרטור אחר.
-  remedy: { lesson: '2.3', label: 'המטריצה של אופרטור בבסיס' }
+  remedy: { lesson: '2.3', anchor: 'matrix-elements', label: 'המטריצה של אופרטור בבסיס' }
 
 - id: MC-c2-adjoint-half
   title: מחשבים צמוד הרמיטי כשחלוף בלבד, או כצמוד מרוכב בלבד
@@ -15,7 +15,7 @@
   truth: >-
     $A^\dagger=(A^{T})^*$: $(A^\dagger)_{mn}=A_{nm}^*$, שני הצעדים יחד. המטריצה הסימטרית
     $\begin{pmatrix}1&i\\ i&1\end{pmatrix}$ אינה הרמיטית, כי הצמוד שלה הוא $\begin{pmatrix}1&-i\\ -i&1\end{pmatrix}$.
-  remedy: { lesson: '2.3', label: 'הצמוד ההרמיטי' }
+  remedy: { lesson: '2.3', anchor: 'adjoint', label: 'הצמוד ההרמיטי' }
 
 - id: MC-c2-adjoint-product-order
   title: חושבים שהצמוד של מכפלה הוא מכפלת הצמודים באותו סדר
@@ -25,7 +25,7 @@
     $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$, כמו $(AB)^{T}=B^{T}A^{T}$. עם
     $A=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$, $B=A^\dagger$: $(AB)^\dagger=\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$, אבל
     $A^\dagger B^\dagger=\begin{pmatrix}0&0\\ 0&1\end{pmatrix}$.
-  remedy: { lesson: '2.3', label: 'הצמוד של מכפלה' }
+  remedy: { lesson: '2.3', anchor: 'adjoint-rules', label: 'הצמוד של מכפלה' }
 
 - id: MC-c2-operators-commute
   title: מניחים שאופרטורים מתחלפים כמו מספרים
@@ -34,7 +34,7 @@
   truth: >-
     כפל מטריצות אינו חילופי. ל-$Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$:
     $[Z,X]=\begin{pmatrix}0&2\\ -2&0\end{pmatrix}\neq0$. אופרטורים שאינם מתחלפים הם הלב של התורה.
-  remedy: { lesson: '2.3', label: 'מחליף של שני אופרטורים' }
+  remedy: { lesson: '2.3', anchor: 'commutator', label: 'מחליף של שני אופרטורים' }
 
 - id: MC-c2-commutator-symmetric
   title: מתעלמים מהסדר במחליף
@@ -42,7 +42,7 @@
     $[\hat A,\hat B]=[\hat B,\hat A]$, או $[\hat A,\hat B]=\hat B\hat A-\hat A\hat B$.
   truth: >-
     $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$, ולכן $[\hat B,\hat A]=-[\hat A,\hat B]$: המחליף אנטי-סימטרי.
-  remedy: { lesson: '2.3', label: 'הגדרת המחליף' }
+  remedy: { lesson: '2.3', anchor: 'commutator', label: 'הגדרת המחליף' }
 
 - id: MC-c2-commutator-identity-order
   title: משבשים את סדר הגורמים בזהות המחליף של מכפלה
@@ -51,7 +51,7 @@
   truth: >-
     $[\hat A,\hat B\hat C]=\hat B[\hat A,\hat C]+[\hat A,\hat B]\hat C$: כל גורם נשאר במקומו, כמו בכלל לייבניץ
     לנגזרת. אופרטורים אינם מתחלפים, ולכן אסור להעביר את $\hat B$ לימין.
-  remedy: { lesson: '2.3', label: 'זהויות של מחליפים' }
+  remedy: { lesson: '2.3', anchor: 'commutator-identities', label: 'זהויות של מחליפים' }
 
 - id: MC-c2-hermitian-real-entries
   title: חושבים שלמטריצה הרמיטית כל האיברים ממשיים
@@ -60,7 +60,7 @@
   truth: >-
     הרמיטיות היא $A_{mn}=A_{nm}^*$. רק האיברים שעל האלכסון חייבים להיות ממשיים; מחוץ לאלכסון איברים סימטריים
     זה לזה צמודים. $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$ הרמיטית, וערכיה העצמיים $\pm1$.
-  remedy: { lesson: '2.3', label: 'אופרטור הרמיטי' }
+  remedy: { lesson: '2.3', anchor: 'families', label: 'אופרטור הרמיטי' }
 
 - id: MC-c2-product-hermitian
   title: חושבים שמכפלה של שני אופרטורים הרמיטיים היא הרמיטית
@@ -69,7 +69,7 @@
   truth: >-
     $(\hat A\hat B)^\dagger=\hat B\hat A$, ולכן $\hat A\hat B$ הרמיטי בדיוק כשהם מתחלפים. $ZX=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$
     אינה הרמיטית. המחליף של שני הרמיטיים הוא אנטי-הרמיטי, $[\hat A,\hat B]^\dagger=-[\hat A,\hat B]$, ו-$i[\hat A,\hat B]$ הרמיטי.
-  remedy: { lesson: '2.3', label: 'הצמוד של מכפלה ושל מחליף' }
+  remedy: { lesson: '2.3', anchor: 'commutator-identities', label: 'הצמוד של מכפלה ושל מחליף' }
 
 - id: MC-c2-unitary-det-one
   title: חושבים שמטריצה עם דטרמיננטה בערך מוחלט אחד היא אוניטרית
@@ -78,13 +78,13 @@
   truth: >-
     אוניטריות היא $U^\dagger U=\hat 1$: העמודות בסיס אורתונורמלי. $|\det U|=1$ נובע ממנה, ולא להפך:
     $\begin{pmatrix}1&1\\ 0&1\end{pmatrix}$ בעלת דטרמיננטה $1$, אבל $U^\dagger U=\begin{pmatrix}1&1\\ 1&2\end{pmatrix}$.
-  remedy: { lesson: '2.3', label: 'אופרטור אוניטרי' }
+  remedy: { lesson: '2.3', anchor: 'unitary-props', label: 'אופרטור אוניטרי' }
 
 - id: MC-c2-projector-unnormalised
   title: חושבים שכל מכפלה חיצונית של וקטור עם עצמו היא אופרטור היטל
   belief: >-
     $\ket{\phi}\bra{\phi}$ הוא אופרטור היטל לכל $\ket{\phi}$, גם לא מנורמל; או: $\hat 1+\hat A$ הוא היטל כש-$\hat A^2=\hat 1$.
   truth: >-
-    היטל מקיים $\hat P^2=\hat P$. $(\ket{\phi}\bra{\phi})^2=\braket{\phi|\phi}\,\ket{\phi}\bra{\phi}$, ולכן צריך
-    $\braket{\phi|\phi}=1$ או לחלק ב-$\braket{\phi|\phi}$. באותו אופן $(\hat 1+\hat A)^2=2(\hat 1+\hat A)$, וההיטל הוא $\frac12(\hat 1+\hat A)$.
-  remedy: { lesson: '2.3', label: 'אופרטור היטל' }
+    היטל מקיים $\hat P^2=\hat P=\hat P^\dagger$. $(\ket{\phi}\bra{\phi})^2=\braket{\phi|\phi}\,\ket{\phi}\bra{\phi}$, ולכן צריך
+    $\braket{\phi|\phi}=1$ או לחלק ב-$\braket{\phi|\phi}$. באותו אופן $(\hat 1+\hat A)^2=2(\hat 1+\hat A)$, ולאופרטור הרמיטי $\hat A$ שמקיים $\hat A^2=\hat 1$ ההיטל הוא $\frac12(\hat 1+\hat A)$.
+  remedy: { lesson: '2.3', anchor: 'projector-props', label: 'אופרטור היטל' }

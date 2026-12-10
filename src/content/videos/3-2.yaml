@@ -1,0 +1,34 @@
+# Videos of lesson 3.2 (expectation value and spread; spin one half). Each id verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below). Lengths from the watch page's lengthSeconds (5071 s and 4566 s). Found through
+# the MIT OCW pages of 8.05 Fall 2013 (Lecture 4) and 8.04 Spring 2013 (Lecture 1), which embed these ids.
+# BWM0RXg-uvI: the watch page lists only an automatic English caption track (so captions: []); OCW publishes a full
+# transcript. Its start, 37:40, is where the OCW transcript begins "figuring out these operators" (S_x, S_y as Hermitian
+# 2x2 matrices); the Pauli matrices follow at about 55:00 and the spin states along an arbitrary direction at about
+# 1:04:40. lZ3bPUKo5zc: a human English track; the OCW description says the first ten minutes are course information,
+# so it starts at 10:00. No Hebrew video on these topics was found in this session.
+- id: v-3-2-mit-spin-matrices
+  youtubeId: BWM0RXg-uvI
+  title: '4. Spin One-half, Bras, Kets, and Operators'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 2260
+  minutes: 47
+  why: >-
+    לפי התיאור של ההרצאה (הקורס 8.05 ב-MIT, סתיו 2013, מרצה: פרופ' ברטון צוויבך): מצבים ואופרטורים של ספין חצי,
+    התכונות של מטריצות פאולי, ומצבי ספין בכיוון כלשהו. הקטע מתחיל במקום שבו הוא בונה את $\hat S_x$ ו-$\hat S_y$
+    כמטריצות הרמיטיות $2\times2$, כמו בהגדרה 3.2.5, וממשיך עד המצב $\ket{+\hat n}$ של תוצאה 3.2.7.
+  verified: 2026-12-10
+- id: v-3-2-mit-superposition
+  youtubeId: lZ3bPUKo5zc
+  title: 'Lecture 1: Introduction to Superposition'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 600
+  minutes: 66
+  why: >-
+    לפי התיאור של ההרצאה (הקורס 8.04 ב-MIT, אביב 2013, מרצה: פרופ' אלן אדמס) ולפי סיכום ההרצאה באתר הקורס:
+    סדרה של ניסויי מחשבה עם "קופסאות" שממיינות קרן אלקטרונים לפי שתי תכונות ("קשיות" ו"צבע"), כדי להדגים
+    אי-ודאות וצירוף. השוו לשרשרת המנתחים של שיעור 3.1 ולטענה 3.2.8, צירוף מול ערבוב.
+  verified: 2026-12-10

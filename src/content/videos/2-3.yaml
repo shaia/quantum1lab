@@ -1,0 +1,31 @@
+# Videos of lesson 2.3 (linear operators). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below); lengths from the watch page's lengthSeconds (4952 s and 4853 s); the caption list of each watch
+# page has an English track. Found through the MIT OCW 8.05 Fall 2013 lecture pages (Prof. Barton Zwiebach), whose
+# transcript files carry these ids; the descriptions quoted in `why` are the videos' own. No Hebrew video on linear
+# operators was found in this session.
+- id: v-2-3-mit-adjoint
+  youtubeId: a9FHHS6n-r4
+  title: '8. Linear Algebra: Vector Spaces and Operators (continued)'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 83
+  why: >-
+    הרצאה מלאה מהקורס 8.05 של MIT (סתיו 2013, מרצה: פרופ' ברטון צוויבך). לפי התיאור שלה: פונקציונלים לינאריים,
+    אופרטורים צמודים, ואופרטורים הרמיטיים ואוניטריים. ההרצאה כותבת מכפלה פנימית כ-$(u,v)$ ולא בסימון דיראק; השוו את
+    ההגדרה שלה של הצמוד להגדרה 2.3.3, ואת האופרטורים ההרמיטיים והאוניטריים להגדרה 2.3.7.
+  verified: 2026-12-10
+- id: v-2-3-mit-dirac
+  youtubeId: r2NMWEsNcTs
+  title: "9. Dirac's Bra and Ket Notation"
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 81
+  why: >-
+    ההרצאה שאחריה באותו קורס. לפי התיאור שלה: ממכפלה פנימית לסימון דיראק, אופרטורי היטל, הצמוד של אופרטור לינארי,
+    אופרטורים הרמיטיים ואוניטריים, ואי-הוודאות של אופרטור הרמיטי. זה אותו חומר של השיעור, הפעם בסימון שלנו; החלק על
+    אי-הוודאות שייך לשיעור 3.2.
+  verified: 2026-12-10

@@ -1,0 +1,36 @@
+# Videos of lesson 2.2 (bases and representations). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title
+# and channel as below). r2NMWEsNcTs is MIT OCW 8.05 (Fall 2013, Prof. Barton Zwiebach), Lecture 9: its OCW transcript
+# (.vtt) puts "suppose you have an orthonormal basis, e1 up to en" at 21:17 and the unit operator as "the sum of all
+# e i e i" at 34:57, and the lecture runs to 1:20:53; the segment below stops before the continuous (position) basis,
+# which is chapter 4. P2LTAUO1TdA is 3Blue1Brown's "Change of basis" (Essence of linear algebra, chapter 13); its
+# lesson page on 3blue1brown.com describes a second, non-perpendicular basis b1 = [2, 1], b2 = [-1, 1] and the
+# change-of-basis matrix; its length, 12:50 (lengthSeconds 770), was confirmed on the watch page by the 2.2 reviewer
+# on 2026-12-10 (oEmbed 200 for both ids re-checked the same day; r2NMWEsNcTs lengthSeconds 4853 = 1:20:53).
+# Caption tracks were not checked in this session. No Hebrew video on orthonormal bases was found.
+- id: v-2-2-mit-completeness
+  youtubeId: r2NMWEsNcTs
+  title: 9. Dirac's Bra and Ket Notation
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 1270
+  end: 2110
+  minutes: 14
+  why: >-
+    קטע מהרצאה 9 של הקורס 8.05 ב-MIT (פרופ' ברטון צוויבך), לפי התמליל שלה באתר OCW: בסיס אורתונורמלי, רכיבים
+    כמכפלות פנימיות, ואופרטור היחידה כסכום של מכפלות חיצוניות של וקטורי הבסיס, כלומר יחס השלמות של משפט 2.2.5.
+    המרצה כותב את הסוגריים של דיראק בסימון $(\,\cdot\,|$ במקום $\langle\,\cdot\,|$.
+  verified: 2026-12-10
+- id: v-2-2-3b1b-change-of-basis
+  youtubeId: P2LTAUO1TdA
+  title: Change of basis | Chapter 13, Essence of linear algebra
+  channel: 3Blue1Brown
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    לפי עמוד השיעור של 3Blue1Brown: אותו וקטור בשני בסיסים של המישור, כשהבסיס השני אינו ניצב ואינו מנורמל, והמטריצה
+    שמתרגמת קואורדינטות מבסיס לבסיס. זה הצד הממשי והגאומטרי של השיעור, ובמיוחד של הניבוי: בבסיס כזה הקואורדינטה אינה
+    ההיטל. החלק האחרון של הסרטון, על העתקות בבסיס אחר, שייך לשיעורים 2.3 ו-2.5.
+  verified: 2026-12-10

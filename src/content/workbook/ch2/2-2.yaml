@@ -1,0 +1,611 @@
+# Workbook of lesson 2.2 — bases and representations.
+# Objectives (src/course.ts):
+#   OBJ-2.2-1  expand a state in an orthonormal basis, coefficients as inner products
+#   OBJ-2.2-2  ket as a column, bra as a row in a given basis; inner products in that representation
+#   OBJ-2.2-3  use the completeness relation (sum of projectors on the basis = identity)
+# Every number below was recomputed with sympy on 2026-12-10 (screens/tools/lesson-2-2.py and lesson-2-2b.py):
+# components, norms, outer-product matrices, both Gram-Schmidt runs, the dual basis, both challenge keys.
+# Independently recomputed by the reviewer on 2026-12-10 (screens/tools/review-2.2.py); both challenges checked against the
+# MIT 8.05 Fall 2013 PS4 PDF (Problem 5 drops "Is Q hermitian?", Hermiticity being 2.3; Problem 7 moves from
+# polynomials on [-pi, pi] to C^3).
+lesson: '2.2'
+practice:
+  - id: W-2.2-01
+    level: basic
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      נתון $\ket\psi=\frac{1}{\sqrt{10}}\big(3\ket1+i\ket2\big)$, ו-$\ket{u_\pm}=\frac{1}{\sqrt2}(\ket1\pm\ket2)$,
+      $\ket{v_\pm}=\frac{1}{\sqrt2}(\ket1\pm i\ket2)$ שני בסיסים אורתונורמליים של $\mathbb{C}^2$.
+
+
+      (א) בדקו ש-$\ket\psi$ מנורמל.
+
+
+      (ב) מצאו את המקדמים של $\ket\psi$ בבסיס $\ket{v_\pm}$.
+
+
+      (ג) מצאו את המקדמים בבסיס $\ket{u_\pm}$, ובדקו את סכום הריבועים של הערכים המוחלטים בשני הבסיסים.
+    answer: >-
+      (ב) $\braket{v_+|\psi}=\frac{2}{\sqrt5}$, $\braket{v_-|\psi}=\frac{1}{\sqrt5}$. (ג) $\braket{u_\pm|\psi}=\frac{3\pm i}{2\sqrt5}$; בשני
+      הבסיסים סכום הריבועים $1$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי משפט 2.2.2 המקדם הוא $\braket{n|\psi}$, עם וקטור הבסיס בברא. הברא של $\ket{v_\pm}$ הוא
+          $\frac{1}{\sqrt2}(\bra1\mp i\bra2)$: המקדם $\pm i$ מתחלף בצמוד שלו.
+      - kind: computation
+        text: '(א) $\frac{|3|^2+|i|^2}{10}=\frac{9+1}{10}=1$.'
+      - kind: computation
+        text: >-
+          (ב) עם $\braket{1|\psi}=\frac{3}{\sqrt{10}}$ ו-$\braket{2|\psi}=\frac{i}{\sqrt{10}}$:
+          $$\begin{aligned}\braket{v_+|\psi}&=\tfrac{1}{\sqrt{20}}\big(3+(-i)(i)\big)=\tfrac{4}{\sqrt{20}}=\tfrac{2}{\sqrt5},\\
+          \braket{v_-|\psi}&=\tfrac{1}{\sqrt{20}}\big(3+(i)(i)\big)=\tfrac{2}{\sqrt{20}}=\tfrac{1}{\sqrt5}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ג) $\bra{u_\pm}=\frac{1}{\sqrt2}(\bra1\pm\bra2)$, ולכן $\braket{u_\pm|\psi}=\frac{3\pm i}{\sqrt{20}}=\frac{3\pm i}{2\sqrt5}$. סכום הריבועים: בבסיס
+          $\ket{v_\pm}$, $\frac45+\frac15=1$; בבסיס $\ket{u_\pm}$, $\frac{10}{20}+\frac{10}{20}=1$.
+      - kind: check
+        text: >-
+          לפי טענה 2.2.3 הסכום הוא $\lVert\psi\rVert^2=1$ בכל בסיס אורתונורמלי, אף שהמקדמים עצמם שונים. מי ששוכח את הצמוד
+          ב-(ב) מקבל $\frac{1}{\sqrt5}$ ו-$\frac{2}{\sqrt5}$, כלומר מחליף בין שני המקדמים; בנייה מחדש,
+          $\frac{2}{\sqrt5}\ket{v_+}+\frac{1}{\sqrt5}\ket{v_-}=\frac{1}{\sqrt{10}}(3\ket1+i\ket2)$, מאשרת את הסדר הנכון.
+      - kind: result
+        text: >-
+          $\ket\psi=\frac{2}{\sqrt5}\ket{v_+}+\frac{1}{\sqrt5}\ket{v_-}=\frac{3+i}{2\sqrt5}\ket{u_+}+\frac{3-i}{2\sqrt5}\ket{u_-}$, ובשני הבסיסים
+          $\sum|c|^2=1$.
+
+  - id: W-2.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      אילו מהזוגות הבאים הם בסיס אורתונורמלי של $\mathbb{C}^2$? נמקו כל סעיף. (הקטים כתובים כעמודות בבסיס הסטנדרטי.)
+
+
+      (א) $\frac{1}{\sqrt2}(1,1)^T$ ו-$\frac{1}{\sqrt2}(1,-1)^T$.
+
+
+      (ב) $\frac{1}{\sqrt2}(1,i)^T$ ו-$\frac{1}{\sqrt2}(i,1)^T$.
+
+
+      (ג) $\frac{1}{\sqrt2}(1,i)^T$ ו-$\frac{1}{\sqrt2}(i,-1)^T$.
+
+
+      (ד) $(1,0)^T$ ו-$\frac{1}{\sqrt2}(1,1)^T$. בזוג הזה, האם המקדמים של קט הם המכפלות הפנימיות שלו עם וקטורי הזוג?
+    answer: >-
+      (א) כן. (ב) כן: המכפלה הפנימית $\frac12(i-i)=0$. (ג) לא: הקט השני הוא $i$ כפול הראשון. (ד) בסיס, אבל לא אורתונורמלי
+      ($\braket{a|b}=\frac{1}{\sqrt2}$), ולכן לא.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 2.2.1 (ב), שני קטים מנורמלים ואורתוגונליים ב-$\mathbb{C}^2$ הם בסיס אורתונורמלי. בודקים נורמות ומכפלה
+          פנימית, עם צמוד בקט השמאלי.
+      - kind: step
+        text: >-
+          (א) כל אחד בנורמה $1$, והמכפלה הפנימית $\frac12(1-1)=0$: בסיס אורתונורמלי.
+      - kind: step
+        text: >-
+          (ב) נורמות $\frac12(1+1)=1$. המכפלה הפנימית $\frac12\big(1^*\cdot i+i^*\cdot1\big)=\frac12(i-i)=0$: בסיס אורתונורמלי.
+          (בלי צמוד היה יוצא $\frac12(i+i)=i$, ו"מסקנה" שגויה.)
+      - kind: step
+        text: >-
+          (ג) $\frac{1}{\sqrt2}(i,-1)^T=i\cdot\frac{1}{\sqrt2}(1,i)^T$: אותו כיוון, כפול פאזה. הם תלויים לינארית, והמכפלה
+          הפנימית שלהם $i$, שערכה המוחלט $1$. לא בסיס.
+      - kind: step
+        text: >-
+          (ד) הם בלתי תלויים, ולכן בסיס, אבל $\braket{a|b}=\frac{1}{\sqrt2}\ne0$. המקדמים אינם המכפלות הפנימיות: לקט
+          $(0,1)^T$, המכפלות הפנימיות עם $(1,0)^T$ ועם $\frac{1}{\sqrt2}(1,1)^T$ הן $0$ ו-$\frac{1}{\sqrt2}$, אבל
+          $(0,1)^T=-(1,0)^T+\sqrt2\cdot\frac{1}{\sqrt2}(1,1)^T$, כלומר המקדם של $(1,0)^T$ הוא $(-1)$ ושל $\frac{1}{\sqrt2}(1,1)^T$ הוא $\sqrt2$.
+      - kind: check
+        text: >-
+          (ג) מראה שבדיקת נורמות לבדה אינה מספיקה: שני הקטים מנורמלים. ו-(ד) מראה שאי-תלות אינה אורתוגונליות.
+      - kind: result
+        text: '(א) ו-(ב) בסיסים אורתונורמליים; (ג) לא בסיס; (ד) בסיס שאינו אורתונורמלי, ובו המקדמים אינם מכפלות פנימיות.'
+
+  - id: W-2.2-03
+    level: basic
+    objectives: [OBJ-2.2-2, OBJ-2.2-3]
+    prompt: >-
+      נתון $\ket\chi=\frac{1}{\sqrt5}\big(\ket1+2i\ket2\big)$.
+
+
+      (א) כתבו את המטריצה של $\ket\chi\bra\chi$ בבסיס $\ket1,\ket2$.
+
+
+      (ב) מצאו קט מנורמל $\ket{\chi_\perp}$ שאורתוגונלי ל-$\ket\chi$, כתבו את המטריצה של $\ket{\chi_\perp}\bra{\chi_\perp}$, ובדקו את
+      יחס השלמות.
+
+
+      (ג) חשבו את $\big(\ket\chi\bra\chi\big)\ket1$ בשתי דרכים: לפי ההגדרה, ובכפל מטריצה בעמודה.
+    answer: >-
+      (א) $\frac15\begin{pmatrix}1&-2i\\2i&4\end{pmatrix}$. (ב) למשל $\ket{\chi_\perp}=\frac{1}{\sqrt5}(2i\ket1+\ket2)$,
+      $\frac15\begin{pmatrix}4&2i\\-2i&1\end{pmatrix}$, והסכום $\hat1$. (ג) $\frac15(\ket1+2i\ket2)$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 2.2.4, המטריצה של $\ket\phi\bra\chi$ היא $\phi_i\chi_j^*$: העמודה של $\ket\phi$ כפול שורת הצמודים של
+          $\ket\chi$.
+      - kind: computation
+        text: >-
+          (א) העמודה $\frac{1}{\sqrt5}(1,2i)^T$, השורה $\frac{1}{\sqrt5}(1,-2i)$:
+          $$\ket\chi\bra\chi=\tfrac15\begin{pmatrix}1&-2i\\2i&4\end{pmatrix}.$$
+      - kind: computation
+        text: >-
+          (ב) ננסה $\ket{\chi_\perp}=\frac{1}{\sqrt5}(2i\ket1+\ket2)$: $\braket{\chi|\chi_\perp}=\frac15\big(1\cdot2i+(-2i)\cdot1\big)=0$,
+          והנורמה $\frac{4+1}{5}=1$. העמודה $\frac{1}{\sqrt5}(2i,1)^T$ והשורה $\frac{1}{\sqrt5}(-2i,1)$:
+          $$\ket{\chi_\perp}\bra{\chi_\perp}=\tfrac15\begin{pmatrix}4&2i\\-2i&1\end{pmatrix}.$$
+          הסכום: $\frac15\begin{pmatrix}5&0\\0&5\end{pmatrix}=\hat1$, כמו שמשפט 2.2.5 אומר על הבסיס $\ket\chi,\ket{\chi_\perp}$.
+      - kind: computation
+        text: >-
+          (ג) לפי ההגדרה, $\ket\chi\braket{\chi|1}=\frac{1}{\sqrt5}\ket\chi=\frac15(\ket1+2i\ket2)$, כי $\braket{\chi|1}=\frac{1}{\sqrt5}$.
+          ובמטריצה: העמודה הראשונה של (א), $\frac15(1,2i)^T$. אותו דבר.
+      - kind: check
+        text: >-
+          כל $\ket\chi_\perp$ אחר הוא $e^{i\lambda}$ כפול זה, ו-$\ket{\chi_\perp}\bra{\chi_\perp}$ אינו משתנה: $e^{i\lambda}\cdot e^{-i\lambda}=1$. לכן
+          המטריצה של (ב) נקבעת ביחידות, כמו שיחס השלמות דורש: היא $\hat1-\ket\chi\bra\chi$.
+      - kind: result
+        text: >-
+          $\ket\chi\bra\chi=\frac15\begin{pmatrix}1&-2i\\2i&4\end{pmatrix}$, $\ket{\chi_\perp}\bra{\chi_\perp}=\frac15\begin{pmatrix}4&2i\\-2i&1\end{pmatrix}$,
+          סכומם $\hat1$; $\big(\ket\chi\bra\chi\big)\ket1=\frac15(\ket1+2i\ket2)$.
+
+  - id: W-2.2-04
+    level: mid
+    objectives: [OBJ-2.2-1]
+    prompt: >-
+      $\{\ket n\}$ בסיס אורתונורמלי של $\mathbb{C}^d$, ו-$\ket\psi$ קט כלשהו.
+
+
+      (א) הוכיחו בעזרת טענה 2.2.3 ש-$|\braket{n|\psi}|\le\lVert\psi\rVert$ לכל $n$, ושיש שוויון אם ורק אם $\ket\psi$ הוא כפולה של
+      $\ket n$.
+
+
+      (ב) הראו שאותו אי-שוויון נובע גם מאי-שוויון קושי-שוורץ (משפט 2.1.4), ובדקו שתנאי השוויון זהה.
+
+
+      (ג) הסיקו שלמצב מנורמל יש לכל היותר רכיב אחד שערכו המוחלט גדול מ-$\frac{1}{\sqrt2}$, בכל בסיס אורתונורמלי.
+    answer: >-
+      (א) $|c_n|^2\le\sum_m|c_m|^2=\lVert\psi\rVert^2$, שוויון אם ורק אם כל שאר הרכיבים אפס. (ב) $|\braket{n|\psi}|\le\lVert n\rVert\lVert\psi\rVert$. (ג) שני
+      רכיבים כאלה היו נותנים $\sum|c|^2>1$.
+    solution:
+      - kind: theorem
+        text: >-
+          טענה 2.2.3: $\lVert\psi\rVert^2=\sum_m|c_m|^2$ עם $c_m=\braket{m|\psi}$. כל איבר בסכום אינו שלילי.
+      - kind: step
+        text: >-
+          (א) $|c_n|^2\le|c_n|^2+\sum_{m\ne n}|c_m|^2=\lVert\psi\rVert^2$, ומוציאים שורש (שני הצדדים אינם שליליים). שוויון אם ורק אם
+          $\sum_{m\ne n}|c_m|^2=0$, כלומר $c_m=0$ לכל $m\ne n$, ואז לפי משפט 2.2.2 $\ket\psi=c_n\ket n$. ולהפך: אם $\ket\psi=c\ket n$, אז
+          $|\braket{n|\psi}|=|c|=\lVert\psi\rVert$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 2.1.4, $|\braket{n|\psi}|\le\lVert n\rVert\,\lVert\psi\rVert=\lVert\psi\rVert$, כי $\lVert n\rVert=1$; ושוויון בדיוק כשהקטים
+          מקבילים, כלומר $\ket\psi=c\ket n$ או $\ket\psi=0$ (שהוא $c=0$). אותו תנאי.
+      - kind: step
+        text: >-
+          (ג) אם $|c_n|>\frac{1}{\sqrt2}$ ו-$|c_m|>\frac{1}{\sqrt2}$ עם $m\ne n$, אז $|c_n|^2+|c_m|^2>1$, ולכן
+          $\lVert\psi\rVert^2\ge|c_n|^2+|c_m|^2>1$, בסתירה לנרמול.
+      - kind: check
+        text: >-
+          דוגמה: $\ket\psi=\frac13\big(2\ket1+(1+2i)\ket2\big)$ מהשיעור: בבסיס $\ket{v_\pm}$ הרכיב $|c_+|=\sqrt{\frac{17}{18}}\approx0.97$, והשני
+          $\sqrt{\frac{1}{18}}\approx0.24$: רק אחד מעל $0.707$.
+      - kind: result
+        text: >-
+          $|\braket{n|\psi}|\le\lVert\psi\rVert$ עם שוויון בדיוק כש-$\ket\psi\propto\ket n$; במצב מנורמל לכל היותר רכיב אחד גדול מ-$\frac{1}{\sqrt2}$.
+
+  - id: W-2.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      $\ket\psi=\frac{1}{\sqrt2}\big(\ket1+i\ket2\big)$. סטודנט בוחר בסיס חדש, $\ket{1'}=\ket1$ ו-$\ket{2'}=i\ket2$, וטוען: "שיניתי רק את
+      הפאזה של וקטור הבסיס השני, ולכן העמודה של $\ket\psi$ בבסיס החדש היא שוב $\frac{1}{\sqrt2}(1,i)^T$".
+
+
+      (א) האם $\ket{1'},\ket{2'}$ בסיס אורתונורמלי? מהי העמודה האמיתית של $\ket\psi$ בבסיס החדש?
+
+
+      (ב) באופן כללי, אם $\ket{n'}=e^{i\theta_n}\ket n$, איך משתנים הרכיבים?
+
+
+      (ג) האם הקט $\ket\psi$ השתנה? מה כן השתנה, ומה לא?
+    answer: >-
+      (א) כן; העמודה $\frac{1}{\sqrt2}(1,1)^T$. (ב) $c_n'=e^{-i\theta_n}c_n$: הפאזה ההפוכה. (ג) הקט לא השתנה; העמודה השתנתה; הערכים
+      המוחלטים של הרכיבים וכל המכפלות הפנימיות לא השתנו.
+    solution:
+      - kind: idea
+        text: >-
+          רכיב הוא $\braket{n'|\psi}$, ווקטור הבסיס יושב בברא: פאזה שמכפילה אותו נכנסת כצמוד שלה.
+      - kind: computation
+        text: >-
+          (א) $\braket{2'|2'}=|i|^2=1$ ו-$\braket{1'|2'}=i\braket{1|2}=0$: בסיס אורתונורמלי. $\bra{2'}=-i\bra2$ (הגדרה 2.1.2), ולכן
+          $c_2'=\braket{2'|\psi}=-i\cdot\frac{i}{\sqrt2}=\frac{1}{\sqrt2}$, ו-$c_1'=\frac{1}{\sqrt2}$. העמודה $\frac{1}{\sqrt2}(1,1)^T$, לא $\frac{1}{\sqrt2}(1,i)^T$.
+      - kind: step
+        text: >-
+          (ב) $\bra{n'}=e^{-i\theta_n}\bra n$, ולכן $c_n'=\braket{n'|\psi}=e^{-i\theta_n}c_n$. בדיקה: $c_n'\ket{n'}=e^{-i\theta_n}c_n\,e^{i\theta_n}\ket n=c_n\ket n$,
+          כלומר כל איבר בפירוק נשאר אותו קט.
+      - kind: step
+        text: >-
+          (ג) הקט לא השתנה: $\ket\psi=c_1'\ket{1'}+c_2'\ket{2'}=\frac{1}{\sqrt2}(\ket1+i\ket2)$. השתנתה העמודה, כלומר ההצגה. לא השתנו
+          הערכים המוחלטים $|c_n'|=|c_n|$, הנורמה, והמכפלות הפנימיות עם כל קט אחר (טענה 2.2.3).
+      - kind: check
+        text: >-
+          הטענה של הסטודנט הייתה מובילה לסתירה: $\frac{1}{\sqrt2}(\ket{1'}+i\ket{2'})=\frac{1}{\sqrt2}(\ket1-\ket2)$, והמכפלה הפנימית שלו עם $\ket\psi$
+          היא $\frac{1+i}{2}$, שערכה המוחלט $\frac{1}{\sqrt2}\ne1$: זה אינו $\ket\psi$, ואף לא $\ket\psi$ כפול פאזה. העמודה היא תיאור בבסיס, לא הקט.
+      - kind: result
+        text: >-
+          (א) העמודה החדשה $\frac{1}{\sqrt2}(1,1)^T$; (ב) $c_n'=e^{-i\theta_n}c_n$; (ג) אותו קט, הצגה אחרת, אותם ערכים מוחלטים.
+
+  - id: W-2.2-06
+    level: mid
+    objectives: [OBJ-2.2-2]
+    prompt: >-
+      ב-$\mathbb{C}^3$, בבסיס $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+i\ket2)$, $\ket{e_2}=\frac{1}{\sqrt2}(\ket1-i\ket2)$, $\ket{e_3}=\ket3$ (דוגמה 1 בשיעור),
+      נתונות ההצגות
+      $$\ket\phi\to\tfrac{1}{\sqrt3}\begin{pmatrix}1\\ i\\ 1\end{pmatrix},\qquad \ket\psi\to\tfrac12\begin{pmatrix}1\\ 1\\ \sqrt2\,i\end{pmatrix}.$$
+
+
+      (א) חשבו את $\braket{\phi|\psi}$ מההצגות.
+
+
+      (ב) חשבו את $\lVert\phi+\psi\rVert^2$.
+
+
+      (ג) כתבו את $\ket\phi$ ואת $\ket\psi$ כעמודות בבסיס הסטנדרטי, וחשבו שוב את $\braket{\phi|\psi}$.
+    answer: >-
+      (א) $\braket{\phi|\psi}=\frac{1+(\sqrt2-1)i}{2\sqrt3}\approx0.289+0.120i$. (ב) $2+\frac{1}{\sqrt3}\approx2.577$. (ג)
+      $\ket\phi\to\big(\frac{1+i}{\sqrt6},\frac{1+i}{\sqrt6},\frac{1}{\sqrt3}\big)^T$, $\ket\psi\to\big(\frac{1}{\sqrt2},0,\frac{i}{\sqrt2}\big)^T$, ואותו $\braket{\phi|\psi}$.
+    solution:
+      - kind: theorem
+        text: >-
+          טענה 2.2.3: $\braket{\phi|\psi}=\sum_kb_k^*c_k$ בכל בסיס אורתונורמלי: שורת הצמודים של $\ket\phi$ כפול העמודה של $\ket\psi$.
+      - kind: computation
+        text: >-
+          (א) השורה של $\bra\phi$: $\frac{1}{\sqrt3}(1,-i,1)$. לכן
+          $$\begin{aligned}\braket{\phi|\psi}&=\tfrac{1}{2\sqrt3}\big(1\cdot1+(-i)\cdot1+1\cdot\sqrt2\,i\big)\\&=\tfrac{1+(\sqrt2-1)i}{2\sqrt3}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) $\lVert\phi+\psi\rVert^2=\lVert\phi\rVert^2+\lVert\psi\rVert^2+2\,\mathrm{Re}\braket{\phi|\psi}$. הנורמות: $\frac{1+1+1}{3}=1$ ו-$\frac{1+1+2}{4}=1$. לכן
+          $\lVert\phi+\psi\rVert^2=2+2\cdot\frac{1}{2\sqrt3}=2+\frac{1}{\sqrt3}$.
+      - kind: computation
+        text: >-
+          (ג) $\ket\phi=\frac{1}{\sqrt3}\big(\ket{e_1}+i\ket{e_2}+\ket{e_3}\big)$. $\ket{e_1}+i\ket{e_2}=\frac{1}{\sqrt2}\big((1+i)\ket1+(i+1)\ket2\big)$, כי
+          $i\cdot(-i)=1$. לכן $\ket\phi\to\big(\frac{1+i}{\sqrt6},\frac{1+i}{\sqrt6},\frac{1}{\sqrt3}\big)^T$. ו-$\ket{e_1}+\ket{e_2}=\sqrt2\ket1$, ולכן
+          $\ket\psi\to\big(\frac{1}{\sqrt2},0,\frac{i}{\sqrt2}\big)^T$. עכשיו
+          $$\begin{aligned}\braket{\phi|\psi}&=\tfrac{1-i}{\sqrt6}\cdot\tfrac{1}{\sqrt2}+\tfrac{1}{\sqrt3}\cdot\tfrac{i}{\sqrt2}\\&=\tfrac{1-i+\sqrt2\,i}{\sqrt{12}},\end{aligned}$$
+          אותו מספר, כי $\sqrt{12}=2\sqrt3$.
+      - kind: check
+        text: >-
+          לפי קושי-שוורץ $|\braket{\phi|\psi}|\le1$: כאן $|\braket{\phi|\psi}|\approx0.312$. ו-$\lVert\phi+\psi\rVert^2$ בין $0$ ל-$4$, כמו שצריך לשני
+          קטים מנורמלים.
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=\frac{1+(\sqrt2-1)i}{2\sqrt3}$ בשני הבסיסים; $\lVert\phi+\psi\rVert^2=2+\frac{1}{\sqrt3}\approx2.577$.
+
+  - id: W-2.2-07
+    level: mid
+    objectives: [OBJ-2.2-3]
+    prompt: >-
+      $\{\ket{e_k}\}_{k=1}^n$ בסיס אורתונורמלי של $\mathbb{C}^n$. נבנה את המטריצה $M$ שעמודתה ה-$k$ היא ההצגה של $\ket{e_k}$ בבסיס
+      הסטנדרטי, כלומר $M_{ik}=\braket{i|e_k}$.
+
+
+      (א) הראו ש-$\sum_iM_{ik}^*M_{il}=\delta_{kl}$: העמודות של $M$ אורתונורמליות.
+
+
+      (ב) הראו בעזרת יחס השלמות ש-$\sum_kM_{ik}M_{jk}^*=\delta_{ij}$: גם **השורות** של $M$ אורתונורמליות.
+
+
+      (ג) בדקו את (ב) על הבסיס של דוגמה 1 בשיעור.
+    answer: >-
+      (א) $\braket{e_k|e_l}=\sum_i\braket{e_k|i}\braket{i|e_l}$. (ב) $\braket{i|j}=\sum_k\braket{i|e_k}\braket{e_k|j}$. (ג) השורות
+      $\frac{1}{\sqrt2}(1,1,0)$, $\frac{1}{\sqrt2}(i,-i,0)$, $(0,0,1)$ אורתונורמליות.
+    solution:
+      - kind: idea
+        text: >-
+          בשני הסעיפים מכניסים יחידה: ב-(א) של הבסיס הסטנדרטי, וב-(ב) של הבסיס $\{\ket{e_k}\}$. כל מכפלה פנימית $\braket{e_k|i}$ היא
+          הצמוד של איבר של $M$.
+      - kind: step
+        text: >-
+          (א) לפי יחס השלמות של הבסיס הסטנדרטי, $\delta_{kl}=\braket{e_k|e_l}=\sum_i\braket{e_k|i}\braket{i|e_l}$, ו-$\braket{e_k|i}=\braket{i|e_k}^*=M_{ik}^*$.
+          לכן $\sum_iM_{ik}^*M_{il}=\delta_{kl}$.
+      - kind: step
+        text: >-
+          (ב) לפי יחס השלמות של $\{\ket{e_k}\}$ (משפט 2.2.5), $\delta_{ij}=\braket{i|j}=\bra i\Big(\sum_k\ket{e_k}\bra{e_k}\Big)\ket j=\sum_k\braket{i|e_k}\braket{e_k|j}$,
+          ו-$\braket{e_k|j}=M_{jk}^*$. לכן $\sum_kM_{ik}M_{jk}^*=\delta_{ij}$.
+      - kind: computation
+        text: >-
+          (ג) $M=\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt2}&0\\ \frac{i}{\sqrt2}&\frac{-i}{\sqrt2}&0\\0&0&1\end{pmatrix}$. שורה 1 עם שורה 2:
+          $\frac12\big(1\cdot(i)^*+1\cdot(-i)^*\big)=\frac12(-i+i)=0$. נורמת שורה 2: $\frac12(1+1)=1$. השורה השלישית אורתוגונלית לשתיים
+          האחרות ומנורמלת.
+      - kind: check
+        text: >-
+          (א) הוא האורתונורמליות של הבסיס, ו-(ב) היא השלמות שלו. בסעיף (ג) לא היה מובן מראש שהשורות אורתונורמליות: זה שקול ליחס
+          השלמות. לקבוצה שאינה שלמה, כמו שתי העמודות הראשונות ב-$\mathbb{C}^3$ לבדן, השורות אינן אורתונורמליות (השורה השלישית אפס).
+      - kind: result
+        text: >-
+          העמודות של $M$ אורתונורמליות לפי האורתונורמליות של הבסיס, והשורות שלה אורתונורמליות לפי יחס השלמות.
+
+  - id: W-2.2-08
+    level: exam
+    objectives: [OBJ-2.2-1, OBJ-2.2-3]
+    prompt: >-
+      ב-$\mathbb{C}^3$ נתונים $\ket{v_1}=\ket1+\ket2$, $\ket{v_2}=\ket2+i\ket3$, $\ket{v_3}=\ket1+\ket3$.
+
+
+      (א) גזרו בסיס אורתונורמלי בתהליך גרם-שמידט, בסדר הנתון.
+
+
+      (ב) פרקו את $\ket1$ לפי הבסיס שקיבלתם, ובדקו את התשובה בעזרת טענה 2.2.3.
+
+
+      (ג) האם סדר אחר של $\ket{v_k}$ היה נותן אותו בסיס? נמקו.
+    answer: >-
+      (א) $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+\ket2)$, $\ket{e_2}=\frac{1}{\sqrt6}(-\ket1+\ket2+2i\ket3)$,
+      $\ket{e_3}=\frac{1}{\sqrt6}\big((1-i)\ket1+(i-1)\ket2+(1+i)\ket3\big)$. (ב) המקדמים $\frac{1}{\sqrt2}$, $-\frac{1}{\sqrt6}$, $\frac{1+i}{\sqrt6}$. (ג)
+      בדרך כלל לא.
+    solution:
+      - kind: theorem
+        text: >-
+          טענה 2.2.6: $\ket{w_k}=\ket{v_k}-\sum_{j<k}\ket{e_j}\braket{e_j|v_k}$, $\ket{e_k}=\ket{w_k}/\lVert w_k\rVert$, עם $\ket{e_j}$ בברא.
+      - kind: computation
+        text: >-
+          (א) $\lVert v_1\rVert^2=2$, $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+\ket2)$. $\braket{e_1|v_2}=\frac{1}{\sqrt2}$, ולכן
+          $\ket{w_2}=\ket{v_2}-\frac12(\ket1+\ket2)=-\frac12\ket1+\frac12\ket2+i\ket3$, $\lVert w_2\rVert^2=\frac14+\frac14+1=\frac32$, ו-
+          $\ket{e_2}=\frac{1}{\sqrt6}(-\ket1+\ket2+2i\ket3)$.
+      - kind: computation
+        text: >-
+          $\braket{e_1|v_3}=\frac{1}{\sqrt2}$ ו-$\braket{e_2|v_3}=\frac{1}{\sqrt6}\big(-1+(2i)^*\big)=\frac{-1-2i}{\sqrt6}$. לכן
+          $$\begin{aligned}\ket{w_3}&=\ket{v_3}-\tfrac12(\ket1+\ket2)+\tfrac{1+2i}{6}(-\ket1+\ket2+2i\ket3)\\&=\tfrac{1-i}{3}\ket1+\tfrac{i-1}{3}\ket2+\tfrac{1+i}{3}\ket3,\end{aligned}$$
+          כי $\frac{(1+2i)\cdot2i}{6}=\frac{2i-4}{6}$. $\lVert w_3\rVert^2=3\cdot\frac29=\frac23$, ולכן
+          $\ket{e_3}=\sqrt{\tfrac32}\ket{w_3}=\frac{1}{\sqrt6}\big((1-i)\ket1+(i-1)\ket2+(1+i)\ket3\big)$.
+      - kind: computation
+        text: >-
+          (ב) $\braket{e_k|1}$ הוא הצמוד של הרכיב הראשון של $\ket{e_k}$: $\frac{1}{\sqrt2}$, $-\frac{1}{\sqrt6}$, $\frac{1+i}{\sqrt6}$. לפי משפט 2.2.2,
+          $\ket1=\frac{1}{\sqrt2}\ket{e_1}-\frac{1}{\sqrt6}\ket{e_2}+\frac{1+i}{\sqrt6}\ket{e_3}$. בדיקה לפי טענה 2.2.3:
+          $\frac12+\frac16+\frac26=1=\lVert1\rVert^2$.
+      - kind: step
+        text: >-
+          (ג) $\ket{e_1}$ הוא תמיד הכיוון של הווקטור הראשון. בסדר $\ket{v_3},\ket{v_1},\ket{v_2}$, למשל, $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+\ket3)$,
+          שאינו אף אחד מהקטים של (א) כפול פאזה: הערכים המוחלטים של המכפלות הפנימיות שלו עם $\ket{e_1},\ket{e_2},\ket{e_3}$ של (א) הם
+          $\frac12$, $\frac{\sqrt5}{\sqrt{12}}$ ו-$\frac{1}{\sqrt3}$, כולם קטנים מ-$1$, ולפי תנאי השוויון בקושי-שוורץ (משפט 2.1.4) הוא אינו
+          מקביל לאף אחד מהם. שני הבסיסים אורתונורמליים, ושניהם
+          פורשים את $\mathbb{C}^3$: לבסיס אורתונורמלי אין צורה יחידה.
+      - kind: check
+        text: >-
+          אורתוגונליות ישירה: $\braket{e_1|e_3}=\frac{1}{\sqrt{12}}\big((1-i)+(i-1)\big)=0$, ו-
+          $\braket{e_2|e_3}=\frac{1}{6}\big(-(1-i)+(i-1)+(-2i)(1+i)\big)=\frac16(-2+2i-2i+2)=0$.
+      - kind: result
+        text: >-
+          $\ket{e_1}=\frac{1}{\sqrt2}(1,1,0)^T$, $\ket{e_2}=\frac{1}{\sqrt6}(-1,1,2i)^T$, $\ket{e_3}=\frac{1}{\sqrt6}(1-i,\,i-1,\,1+i)^T$;
+          $\ket1\to\big(\frac{1}{\sqrt2},-\frac{1}{\sqrt6},\frac{1+i}{\sqrt6}\big)^T$; הבסיס תלוי בסדר.
+
+  - id: W-2.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.2-3]
+    prompt: >-
+      $\ket{e_1},\dots,\ket{e_k}$ קבוצה אורתונורמלית ב-$\mathbb{C}^n$ (ייתכן ש-$k<n$). לכל $\ket\psi$ נגדיר
+      $\ket\chi=\ket\psi-\sum_{j=1}^k\ket{e_j}\braket{e_j|\psi}$.
+
+
+      (א) הראו ש-$\lVert\chi\rVert^2=\lVert\psi\rVert^2-\sum_j|\braket{e_j|\psi}|^2$, והסיקו ש-$\sum_j|\braket{e_j|\psi}|^2\le\lVert\psi\rVert^2$.
+
+
+      (ב) הוכיחו: הקבוצה היא בסיס אם ורק אם $\sum_j|\braket{e_j|\psi}|^2=\lVert\psi\rVert^2$ לכל $\ket\psi$.
+
+
+      (ג) עבור $\ket1,\ket2$ ב-$\mathbb{C}^3$ ו-$\ket\psi=\frac{1}{\sqrt3}(\ket1+\ket2+\ket3)$, חשבו את שני האגפים ואת $\ket\chi$.
+    answer: >-
+      (א) איברי ההצלבה מבטלים פעמיים את הסכום. (ב) "אם": אז $\ket\chi=0$ לכל $\ket\psi$, כלומר כל קט הוא צירוף. "רק אם": טענה
+      2.2.3. (ג) $\frac23<1$, $\ket\chi=\frac{1}{\sqrt3}\ket3$.
+    solution:
+      - kind: idea
+        text: >-
+          $\sum_j\ket{e_j}\braket{e_j|\psi}$ הוא החלק של $\ket\psi$ בתת-המרחב שהקבוצה פורשת, ו-$\ket\chi$ הוא מה שנשאר בחוץ. הנורמה של
+          השארית מודדת כמה חסר לקבוצה כדי להיות שלמה.
+      - kind: computation
+        text: >-
+          (א) נסמן $c_j=\braket{e_j|\psi}$. לפי הלינאריות ו-$\braket{e_i|e_j}=\delta_{ij}$:
+          $$\begin{aligned}\braket{\chi|\chi}&=\braket{\psi|\psi}-\sum_jc_j\braket{\psi|e_j}-\sum_jc_j^*\braket{e_j|\psi}+\sum_{i,j}c_i^*c_j\delta_{ij}\\&=\lVert\psi\rVert^2-\sum_j|c_j|^2-\sum_j|c_j|^2+\sum_j|c_j|^2,\end{aligned}$$
+          כי $\braket{\psi|e_j}=c_j^*$. לכן $\lVert\chi\rVert^2=\lVert\psi\rVert^2-\sum_j|c_j|^2$, ומ-$\lVert\chi\rVert^2\ge0$ נובע אי-השוויון.
+      - kind: step
+        text: >-
+          (ב) "רק אם": אם הקבוצה בסיס, זו טענה 2.2.3. "אם": לפי (א), השוויון לכל $\ket\psi$ נותן $\lVert\chi\rVert=0$, כלומר
+          $\ket\psi=\sum_j\ket{e_j}\braket{e_j|\psi}$ לכל $\ket\psi$: הקבוצה פורשת את $\mathbb{C}^n$, והיא בלתי תלויה לפי טענה 2.2.1 (א), ולכן בסיס.
+      - kind: computation
+        text: >-
+          (ג) $|\braket{1|\psi}|^2+|\braket{2|\psi}|^2=\frac13+\frac13=\frac23$, ו-$\lVert\psi\rVert^2=1$. $\ket\chi=\ket\psi-\frac{1}{\sqrt3}\ket1-\frac{1}{\sqrt3}\ket2=\frac{1}{\sqrt3}\ket3$,
+          ו-$\lVert\chi\rVert^2=\frac13=1-\frac23$, כמו ש-(א) אומר.
+      - kind: check
+        text: >-
+          במילים: לקבוצה שאינה שלמה, סכום הריבועים "מפספס" את החלק של הקט שמחוץ לתת-המרחב; לבסיס אין מה לפספס. זו צורה שקולה
+          של יחס השלמות: $\sum_j\ket{e_j}\bra{e_j}=\hat1$ אם ורק אם $\ket\chi=0$ לכל $\ket\psi$.
+      - kind: result
+        text: >-
+          $\sum_j|\braket{e_j|\psi}|^2=\lVert\psi\rVert^2-\lVert\chi\rVert^2\le\lVert\psi\rVert^2$, עם שוויון לכל $\ket\psi$ בדיוק כשהקבוצה בסיס; בדוגמה
+          $\frac23$ ו-$\ket\chi=\frac{1}{\sqrt3}\ket3$.
+
+  - id: W-2.2-10
+    level: exam
+    objectives: [OBJ-2.2-1, OBJ-2.2-2]
+    prompt: >-
+      ב-$\mathbb{C}^2$ נתונים $\ket a=\ket1$ ו-$\ket b=\frac{1}{\sqrt2}(\ket1+i\ket2)$.
+
+
+      (א) הראו שהם בסיס שאינו אורתונורמלי.
+
+
+      (ב) מצאו קטים $\ket{\tilde a},\ket{\tilde b}$ שמקיימים $\braket{\tilde a|a}=1$, $\braket{\tilde a|b}=0$, $\braket{\tilde b|a}=0$, $\braket{\tilde b|b}=1$.
+
+
+      (ג) הראו שאם $\ket\psi=\alpha\ket a+\beta\ket b$, אז $\alpha=\braket{\tilde a|\psi}$ ו-$\beta=\braket{\tilde b|\psi}$. חשבו את $\alpha,\beta$
+      עבור $\ket\psi=\ket1+\ket2$, והשוו ל-$\braket{a|\psi}$, $\braket{b|\psi}$ ול-$\lVert\psi\rVert^2$.
+
+
+      (ד) הראו ש-$\ket a\bra{\tilde a}+\ket b\bra{\tilde b}=\hat1$.
+    answer: >-
+      (ב) $\ket{\tilde a}=\ket1-i\ket2$, $\ket{\tilde b}=\sqrt2\,i\ket2$. (ג) $\alpha=1+i$, $\beta=-\sqrt2\,i$; $\braket{a|\psi}=1$,
+      $\braket{b|\psi}=\frac{1-i}{\sqrt2}$; $|\alpha|^2+|\beta|^2=4\ne2=\lVert\psi\rVert^2$.
+    solution:
+      - kind: idea
+        text: >-
+          בבסיס שאינו אורתונורמלי המקדם אינו המכפלה הפנימית עם וקטור הבסיס, אבל הוא כן מכפלה פנימית עם קט אחר: קט שאורתוגונלי
+          לווקטור הבסיס השני. הקטים האלה נקראים הבסיס הדואלי.
+      - kind: step
+        text: >-
+          (א) $\ket b$ אינו כפולה של $\ket a$ (יש לו רכיב לאורך $\ket2$), ולכן הם בלתי תלויים, ושני קטים בלתי תלויים ב-$\mathbb{C}^2$ הם
+          בסיס. $\braket{a|b}=\frac{1}{\sqrt2}\ne0$: לא אורתונורמלי.
+      - kind: computation
+        text: >-
+          (ב) נכתוב $\ket{\tilde a}=\ket1+x\ket2$ (הרכיב הראשון נקבע מ-$\braket{\tilde a|a}=1$). אז
+          $\braket{\tilde a|b}=\frac{1}{\sqrt2}(1+x^*i)=0$ נותן $x^*=i$, כלומר $x=-i$: $\ket{\tilde a}=\ket1-i\ket2$. $\ket{\tilde b}$ אורתוגונלי
+          ל-$\ket a$, ולכן $\ket{\tilde b}=y\ket2$, ו-$\braket{\tilde b|b}=\frac{y^*i}{\sqrt2}=1$ נותן $y^*=-\sqrt2\,i$, כלומר $\ket{\tilde b}=\sqrt2\,i\ket2$.
+      - kind: computation
+        text: >-
+          (ג) לפי הלינאריות בקט, $\braket{\tilde a|\psi}=\alpha\braket{\tilde a|a}+\beta\braket{\tilde a|b}=\alpha$, ובאותו חשבון
+          $\braket{\tilde b|\psi}=\alpha\cdot0+\beta\cdot1=\beta$. עבור $\ket\psi=\ket1+\ket2$: $\alpha=1+(-i)^*\cdot1=1+i$ ו-
+          $\beta=(\sqrt2\,i)^*\cdot1=-\sqrt2\,i$. בדיקה: $(1+i)\ket1-\sqrt2\,i\cdot\frac{1}{\sqrt2}(\ket1+i\ket2)=\ket1+\ket2$. לעומתם
+          $\braket{a|\psi}=1$ ו-$\braket{b|\psi}=\frac{1-i}{\sqrt2}$, ו-$|\alpha|^2+|\beta|^2=2+2=4$, בעוד $\lVert\psi\rVert^2=2$.
+      - kind: step
+        text: >-
+          (ד) לכל $\ket\psi=\alpha\ket a+\beta\ket b$, לפי הגדרה 2.2.4 ו-(ג):
+          $\big(\ket a\bra{\tilde a}+\ket b\bra{\tilde b}\big)\ket\psi=\ket a\,\alpha+\ket b\,\beta=\ket\psi$. כל קט הוא צירוף כזה, כי $\ket a,\ket b$ בסיס.
+      - kind: check
+        text: >-
+          במטריצות: $\ket a\bra{\tilde a}=\begin{pmatrix}1&i\\0&0\end{pmatrix}$ ו-$\ket b\bra{\tilde b}=\begin{pmatrix}0&-i\\0&1\end{pmatrix}$, והסכום
+          $\hat1$. בבסיס אורתונורמלי הבסיס הדואלי הוא הבסיס עצמו, $\ket{\tilde n}=\ket n$, וחוזרים למשפט 2.2.2 וליחס השלמות.
+      - kind: result
+        text: >-
+          $\ket{\tilde a}=\ket1-i\ket2$, $\ket{\tilde b}=\sqrt2\,i\ket2$; $\alpha=1+i$, $\beta=-\sqrt2\,i$, שונים מ-$\braket{a|\psi},\braket{b|\psi}$;
+          $|\alpha|^2+|\beta|^2=4\ne\lVert\psi\rVert^2$; $\ket a\bra{\tilde a}+\ket b\bra{\tilde b}=\hat1$.
+
+challenge:
+  - id: W-2.2-c1
+    stars: 1
+    objectives: [OBJ-2.2-2, OBJ-2.2-3]
+    prompt: >-
+      במרחב מממד 3 עם בסיס אורתונורמלי $\ket1,\ket2,\ket3$, ועם קבועים מרוכבים $a,b$ (לא שניהם אפס), נגדיר
+      $\ket\psi=a\ket1-b\ket2+a\ket3$ ו-$\ket\phi=b\ket1+a\ket2$.
+
+
+      (א) כתבו את $\bra\psi$ ואת $\bra\phi$. חשבו את $\braket{\phi|\psi}$ ואת $\braket{\psi|\phi}$, ובדקו ש-$\braket{\phi|\psi}=\braket{\psi|\phi}^*$.
+
+
+      (ב) כתבו את $\ket\psi$ ואת $\ket\phi$ כעמודות ואת הברא שלהם כשורות בבסיס הנתון, וחזרו על (א) בכפל של שורה בעמודה.
+
+
+      (ג) מצאו את המטריצה $3\times3$ של $\hat A=\ket\phi\bra\psi$ בבסיס הנתון.
+
+
+      (ד) נגדיר $\hat Q=\ket\psi\bra\psi+\ket\phi\bra\phi$. בלי לכתוב את המטריצה של $\hat Q$, הסבירו למה יש קט $\ket\chi\ne0$ עם
+      $\hat Q\ket\chi=0$, ולכן $\hat Q$ אינו $\hat1$, ואף לא $c\hat1$ עם $c\ne0$. מצאו $\ket\chi$ כזה במפורש.
+    answer: >-
+      (א) $\braket{\phi|\psi}=ab^*-a^*b$, $\braket{\psi|\phi}=a^*b-ab^*$. (ג)
+      $\begin{pmatrix}ba^*&-bb^*&ba^*\\aa^*&-ab^*&aa^*\\0&0&0\end{pmatrix}$. (ד) קט אורתוגונלי ל-$\ket\psi$ ול-$\ket\phi$, למשל
+      $\ket\chi=-a^{*2}\ket1+a^*b^*\ket2+(a^{*2}+b^{*2})\ket3$.
+    solution:
+      - kind: idea
+        text: >-
+          הברא מקבל את הצמודים של המקדמים (הגדרה 2.1.2); המכפלה הפנימית והמכפלה החיצונית ברכיבים הן טענה 2.2.3 והגדרה 2.2.4. ב-(ד),
+          $\hat Q\ket\chi=\ket\psi\braket{\psi|\chi}+\ket\phi\braket{\phi|\chi}$, ולכן כל קט שאורתוגונלי לשניהם נשלח לאפס; ושני קטים
+          אינם יכולים לפרוש מרחב מממד 3.
+      - kind: computation
+        text: >-
+          (א) $\bra\psi=a^*\bra1-b^*\bra2+a^*\bra3$ ו-$\bra\phi=b^*\bra1+a^*\bra2$. לפי $\braket{m|n}=\delta_{mn}$:
+          $\braket{\phi|\psi}=b^*a+a^*(-b)=ab^*-a^*b$, ו-$\braket{\psi|\phi}=a^*b+(-b^*)a=a^*b-ab^*$. הצמוד של $ab^*-a^*b$ הוא
+          $a^*b-ab^*$: מתקיים. (שימו לב: $\braket{\phi|\psi}=2i\,\mathrm{Im}(ab^*)$, מספר מדומה טהור.)
+      - kind: computation
+        text: >-
+          (ב) $\ket\psi\to(a,-b,a)^T$, $\bra\psi\to(a^*,-b^*,a^*)$, $\ket\phi\to(b,a,0)^T$, $\bra\phi\to(b^*,a^*,0)$. השורה של $\bra\phi$ כפול העמודה
+          של $\ket\psi$: $b^*a-a^*b+0$, כמו ב-(א); והשורה של $\bra\psi$ כפול העמודה של $\ket\phi$: $a^*b-b^*a+0$.
+      - kind: computation
+        text: >-
+          (ג) עמודה של $\ket\phi$ כפול שורה של $\bra\psi$, $A_{ij}=\phi_i\psi_j^*$:
+          $$A=\begin{pmatrix}b\\a\\0\end{pmatrix}\begin{pmatrix}a^*&-b^*&a^*\end{pmatrix}=\begin{pmatrix}ba^*&-bb^*&ba^*\\aa^*&-ab^*&aa^*\\0&0&0\end{pmatrix}.$$
+      - kind: step
+        text: >-
+          (ד) לפי הגדרה 2.2.4, $\hat Q\ket\chi=\ket\psi\braket{\psi|\chi}+\ket\phi\braket{\phi|\chi}$. שני קטים פורשים תת-מרחב מממד 2 לכל היותר.
+          נשלים בסיס שלו לבסיס של $\mathbb{C}^3$ (אלגברה לינארית 1) ונפעיל על הבסיס הזה את תהליך גרם-שמידט (טענה 2.2.6): הקט האחרון
+          שהתהליך נותן, $\ket{e_3}$, אורתוגונלי ל-$\ket{e_1},\ket{e_2}$, שפורשים תת-מרחב שמכיל את $\ket\psi$ ואת $\ket\phi$. לכן הוא
+          אורתוגונלי לשניהם, ו-$\hat Q$ שולח אותו לאפס. במפורש, $\braket{\psi|\chi}=\sum_i\psi_i^*\chi_i$, ולכן צריך עמודה אורתוגונלית, בלי צמוד, לעמודות
+          $(a^*,-b^*,a^*)$ ו-$(b^*,a^*,0)$: המכפלה הווקטורית שלהן,
+          $\chi=\big(-a^{*2},\ a^*b^*,\ a^{*2}+b^{*2}\big)^T$.
+      - kind: check
+        text: >-
+          $\braket{\psi|\chi}=a^*(-a^{*2})+(-b^*)(a^*b^*)+a^*(a^{*2}+b^{*2})=0$ ו-$\braket{\phi|\chi}=b^*(-a^{*2})+a^*(a^*b^*)=0$. ו-$\ket\chi\ne0$:
+          אם $a\ne0$ הרכיב הראשון שונה מאפס, ואם $a=0$ השלישי הוא $b^{*2}\ne0$. למשל עם $a=1$, $b=i$: $\braket{\phi|\psi}=-2i$,
+          $\ket\chi\to(-1,-i,0)^T$, ו-$\hat Q\ket\chi=0$. גם כש-$\ket\psi,\ket\phi$ מנורמלים ואורתוגונליים, $\hat Q$ הוא סכום על קבוצה
+          שאינה שלמה, ולכן לפי יחס השלמות הוא אינו $\hat1$.
+      - kind: result
+        text: >-
+          $\braket{\phi|\psi}=ab^*-a^*b=\braket{\psi|\phi}^*$; $\hat A=\ket\phi\bra\psi$ היא המטריצה של (ג); $\hat Q\ket\chi=0$ עם
+          $\ket\chi=-a^{*2}\ket1+a^*b^*\ket2+(a^{*2}+b^{*2})\ket3\ne0$.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 4'
+      year: 2013
+      problem: 'Problem 5 (Bras and kets)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/482053f27718d2f9a7d13cb27d84da9a_MIT8_05F13_ps4.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-2.2-c2
+    stars: 1
+    objectives: [OBJ-2.2-1, OBJ-2.2-3]
+    prompt: >-
+      הקירוב הטוב ביותר בתת-מרחב. יהי $U$ תת-מרחב של $\mathbb{C}^n$ עם בסיס אורתונורמלי $\ket{e_1},\dots,\ket{e_k}$, ונגדיר
+      $\hat P_U=\sum_{j=1}^k\ket{e_j}\bra{e_j}$.
+
+
+      (א) הוכיחו שלכל קט $\ket v$ ולכל $\ket u\in U$: $\lVert v-u\rVert\ge\lVert v-\hat P_Uv\rVert$, עם שוויון רק ב-$\ket u=\hat P_U\ket v$. כלומר
+      $\hat P_U\ket v$ הוא הקט ב-$U$ הקרוב ביותר ל-$\ket v$.
+
+
+      (ב) ב-$\mathbb{C}^3$, יהי $U$ התת-מרחב שנפרש על ידי $\ket1+\ket3$ ו-$\ket1+i\ket2$. מצאו לו בסיס אורתונורמלי.
+
+
+      (ג) מצאו את הקט ב-$U$ הקרוב ביותר ל-$\ket v=\ket2$, ואת המרחק שלו מ-$\ket v$.
+
+
+      (ד) בדקו את (א) עם $\ket u=\frac12(\ket1+i\ket2)\in U$.
+    answer: >-
+      (ב) $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+\ket3)$, $\ket{e_2}=\frac{1}{\sqrt6}(\ket1+2i\ket2-\ket3)$. (ג)
+      $\hat P_U\ket2=\frac13(-i\ket1+2\ket2+i\ket3)$, במרחק $\frac{1}{\sqrt3}\approx0.577$. (ד) $\lVert v-u\rVert^2=\frac32\ge\frac13$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים $\ket v-\ket u=\big(\ket v-\hat P_U\ket v\big)+\big(\hat P_U\ket v-\ket u\big)$. החלק הראשון אורתוגונלי לכל $U$, והשני בתוך
+          $U$, ולכן ריבועי הנורמות שלהם מתחברים (פיתגורס), והמרחק מינימלי כשהחלק השני אפס.
+      - kind: step
+        text: >-
+          (א) לכל $m$: $\braket{e_m|v-P_Uv}=\braket{e_m|v}-\sum_j\braket{e_m|e_j}\braket{e_j|v}=\braket{e_m|v}-\braket{e_m|v}=0$. לכן
+          $\ket r=\ket v-\hat P_U\ket v$ אורתוגונלי לכל צירוף של ה-$\ket{e_j}$, ובפרט ל-$\ket s=\hat P_U\ket v-\ket u\in U$. אז
+          $\lVert r+s\rVert^2=\lVert r\rVert^2+\lVert s\rVert^2+2\,\mathrm{Re}\braket{r|s}=\lVert r\rVert^2+\lVert s\rVert^2\ge\lVert r\rVert^2$, עם שוויון רק ב-$\ket s=0$.
+      - kind: computation
+        text: >-
+          (ב) גרם-שמידט (טענה 2.2.6): $\ket{e_1}=\frac{1}{\sqrt2}(\ket1+\ket3)$. עם $\ket{v_2}=\ket1+i\ket2$, $\braket{e_1|v_2}=\frac{1}{\sqrt2}$, ולכן
+          $\ket{w_2}=\ket1+i\ket2-\frac12(\ket1+\ket3)=\frac12\ket1+i\ket2-\frac12\ket3$, $\lVert w_2\rVert^2=\frac14+1+\frac14=\frac32$, ו-
+          $\ket{e_2}=\frac{1}{\sqrt6}(\ket1+2i\ket2-\ket3)$.
+      - kind: computation
+        text: >-
+          (ג) $\braket{e_1|2}=0$ ו-$\braket{e_2|2}=\frac{(2i)^*}{\sqrt6}=-\frac{2i}{\sqrt6}$. לכן
+          $\hat P_U\ket2=-\frac{2i}{6}(\ket1+2i\ket2-\ket3)=\frac13(-i\ket1+2\ket2+i\ket3)$. השארית
+          $\ket2-\hat P_U\ket2=\frac13(i\ket1+\ket2-i\ket3)$, ו-$\lVert\cdot\rVert^2=\frac{1+1+1}{9}=\frac13$: המרחק $\frac{1}{\sqrt3}$.
+      - kind: computation
+        text: >-
+          (ד) $\ket v-\ket u=-\frac12\ket1+\big(1-\frac i2\big)\ket2$, ו-$\lVert v-u\rVert^2=\frac14+1+\frac14=\frac32\ge\frac13$. ולפי פיתגורס של (א),
+          $\lVert\hat P_Uv-u\rVert^2=\frac32-\frac13=\frac76$; חישוב ישיר: $\hat P_U\ket v-\ket u=\big(-\frac i3-\frac12\big)\ket1+\big(\frac23-\frac i2\big)\ket2+\frac i3\ket3$,
+          וריבוע הנורמה $\frac{13}{36}+\frac{25}{36}+\frac{4}{36}=\frac{42}{36}=\frac76$.
+      - kind: check
+        text: >-
+          השארית $\ket r=\frac13(i\ket1+\ket2-i\ket3)$ אורתוגונלית לשני הפורשים: המכפלה הפנימית של $\ket1+\ket3$ איתה היא
+          $\frac13(i-i)=0$, ושל $\ket1+i\ket2$ איתה $\frac13\big(i+(-i)\cdot1\big)=0$. ו-$\hat P_U$ הוא סכום של
+          מכפלות חיצוניות על קבוצה שאינה שלמה: לא $\hat1$, אלא ההיטל על $U$.
+      - kind: result
+        text: >-
+          $\hat P_U\ket v$ הוא הקט הקרוב ביותר ל-$\ket v$ ב-$U$; ב-(ג) $\hat P_U\ket2=\frac13(-i\ket1+2\ket2+i\ket3)$, במרחק $\frac{1}{\sqrt3}$.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 4'
+      year: 2013
+      problem: 'Problem 7 (Orthogonal projections and approximations, based on Axler)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/482053f27718d2f9a7d13cb27d84da9a_MIT8_05F13_ps4.pdf'
+      verified: '2026-12-10'
+      adapted: true

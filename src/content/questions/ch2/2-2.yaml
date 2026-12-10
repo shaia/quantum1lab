@@ -351,3 +351,31 @@ questions:
         feedback: >-
           הסכום הזה הוא $1$ לכל מצב מנורמל, ולכן אינו מבחין בין מצבים בכלל. יחס השלמות קובע את $\ket{\psi}$ מהמקדמים
           $\braket{n|\psi}$ עצמם, כולל הפאזות.
+
+  # Added with the lesson (2026-12-10): the lesson teaches Gram-Schmidt (claim 2.2.6), which the bank did not test.
+  - id: Q-2.2-gram-schmidt-order
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      בתהליך גרם-שמידט ב-$\mathbb{C}^2$ מתחילים מ-$\ket{v_1}=\ket{1}+2i\ket{2}$ ו-$\ket{v_2}=\ket{2}$. אחרי הנרמול
+      $\ket{e_1}=\frac{1}{\sqrt5}\left(\ket{1}+2i\ket{2}\right)$, ו-$\ket{w_2}=\ket{v_2}-\ket{e_1}\braket{e_1|v_2}$. חשבו את
+      $\lVert w_2\rVert^2$. תשובה מדויקת (אפשר לכתוב שבר, למשל 3/7).
+    answer: 0.2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac15$. $\braket{e_1|v_2}=\frac{(2i)^*}{\sqrt5}=-\frac{2i}{\sqrt5}$, ולכן
+      $\ket{w_2}=\ket{2}+\frac{2i}{5}\left(\ket{1}+2i\ket{2}\right)=\frac{2i}{5}\ket{1}+\frac15\ket{2}$, ו-$\lVert w_2\rVert^2=\frac{4}{25}+\frac{1}{25}$.
+      בדיקה: $\braket{e_1|w_2}=\frac{1}{\sqrt5}\left(\frac{2i}{5}+(-2i)\frac15\right)=0$.
+    wrongFeedback: >-
+      המקדם שמחסירים הוא $\braket{e_1|v_2}$, עם $\ket{e_1}$ בברא: הצמוד של הרכיב השני של $\ket{e_1}$, כפול $1$.
+    commonWrong:
+      - value: 3.4
+        feedback: >-
+          $\frac{17}{5}$ יוצא מ-$\braket{v_2|e_1}=\frac{2i}{\sqrt5}$ במקום $\braket{e_1|v_2}$: אז $\ket{w_2}=-\frac{2i}{5}\ket{1}+\frac95\ket{2}$, שאינו
+          אורתוגונלי ל-$\ket{e_1}$. במרחב מרוכב הסדר במכפלה הפנימית משנה.
+        misconception: MC-c2-coefficient-order
+      - value: 0.447213595500
+        feedback: '$\frac{1}{\sqrt5}=\lVert w_2\rVert$. המבוקש הוא ריבוע הנורמה.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$\braket{e_1|v_2}$ הוא הצמוד של הרכיב השני של $\ket{e_1}$.']

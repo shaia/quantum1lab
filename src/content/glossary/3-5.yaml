@@ -5,7 +5,7 @@
   symbol: '\hat H=\begin{pmatrix}H_{11}&H_{12}\\H_{12}^*&H_{22}\end{pmatrix}'
   definition: >-
     מערכת שמרחב המצבים שלה (או החלק הרלוונטי שלו) דו-ממדי: ספין חצי, שני מצבים של מולקולה, שתי רמות של אטום.
-    כל המילטוניאן שלה הוא $\hat H=h_0\mathbb 1+\vec h\cdot\vec\sigma$ עם $h_0$ ממשי ו-$\vec h$ וקטור ממשי, והערכים
+    כל המילטוניאן שלה הוא $\hat H=h_0\hat 1+\vec h\cdot\vec\sigma$ עם $h_0$ ממשי ו-$\vec h$ וקטור ממשי, והערכים
     העצמיים $h_0\pm|\vec h|$.
   reject: []
   lesson: '3.5'
@@ -44,5 +44,22 @@
     ההפרש בין שתי רמות אנרגיה שנוצרות מרמה אחת מנוונת כשמוסיפים צימוד בין המצבים. במולקולת האמוניה
     $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ נותן $E_0\mp A$, פיצול $2A$; מצב שמתחיל במצב ממוקם מתנודד
     בתדירות $\nu=\frac{\Delta E}{2\pi\hbar}$.
+  reject: []
+  lesson: '3.5'
+- id: gyromagnetic-ratio
+  term: יחס גירומגנטי
+  en: gyromagnetic ratio
+  symbol: '\hat{\vec\mu}=\gamma\hat{\vec S}'
+  definition: >-
+    המקדם $\gamma$ בין המומנט המגנטי של חלקיק לספין שלו, $\hat{\vec\mu}=\gamma\hat{\vec S}$. הוא תכונה של החלקיק: לאלקטרון
+    $\gamma<0$, לפרוטון $\gamma>0$. בשדה $B$ לאורך z ההמילטוניאן הוא $\hat H=-\gamma B\hat S_z$, ולכן תדירות לרמור היא $|\gamma|B$.
+  reject: []
+  lesson: '3.5'
+- id: two-level-resonance
+  term: תהודה (במערכת שתי רמות)
+  en: resonance (two-level system)
+  definition: >-
+    המצב שבו לשתי הרמות של מערכת שתי רמות אותה אנרגיה לפני הצימוד: ב-$\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ זה $a=0$. רק בתהודה
+    מצב שמתחיל ב-$\ket1$ עובר ל-$\ket2$ בוודאות; מחוץ לתהודה ההסתברות המרבית $\frac{V^2}{a^2+V^2}<1$.
   reject: []
   lesson: '3.5'

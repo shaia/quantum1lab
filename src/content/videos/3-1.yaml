@@ -1,0 +1,31 @@
+# Videos of lesson 3.1 (the postulates). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and channel
+# as below). Lengths from the watch page's lengthSeconds (4938 s and 4566 s); each watch page lists a human English
+# caption track. The start of the first segment (01:13:40, "let's write this in terms of boxes") was read from the OCW
+# transcript of the lecture (8.05 Fall 2013, file ..._AX9769eQV24.vtt); the second lecture's description says that its
+# first ten minutes are course information. No Hebrew video on the postulates was found in this session.
+- id: v-3-1-mit-sg-boxes
+  youtubeId: AX9769eQV24
+  title: 3. Wave Mechanics (continued) and Stern-Gerlach Experiment
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 4420
+  minutes: 9
+  why: >-
+    לפי הכותרת, התיאור ("Stern-Gerlach Experiment") ותמליל ההרצאה באתר של MIT: בקורס 8.05 (סתיו 2013, מרצה: פרופ'
+    ברטון צוויבך), מהדקה 73 ועד הסוף, מכשירי שטרן-גרלך כקופסאות: $z$ אחרי $z$, $z$ ואחריו $x$, ו-$z$, $x$, $z$. אותה
+    שרשרת כמו בפתיחה של השיעור ובטענה 3.1.7.
+  verified: 2026-12-10
+- id: v-3-1-mit-superposition
+  youtubeId: lZ3bPUKo5zc
+  title: 'Lecture 1: Introduction to Superposition'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 600
+  minutes: 66
+  why: >-
+    לפי התיאור: פרופ' אלן אדמס (קורס 8.04, אביב 2013) מציג סדרה של ניסויי מחשבה עם "קופסאות" שממיינות לפי שתי
+    תכונות, כדי להמחיש אי-ודאות וצירוף מצבים; עשר הדקות הראשונות הן מידע על הקורס, ולכן הקטע מתחיל אחריהן. אותו
+    מבנה כמו מנתחי $z$ ו-$x$ בשיעור.
+  verified: 2026-12-10

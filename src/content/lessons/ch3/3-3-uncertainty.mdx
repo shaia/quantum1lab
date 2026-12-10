@@ -1,0 +1,660 @@
+---
+id: '3.3'
+chapter: 3
+order: 3
+title: עקרון אי-הוודאות
+subtitle: למה אין מצב חד בשני גדלים שאינם מתחלפים, הוכחה מלאה מאי-שוויון קושי-שוורץ, המצבים שמשיגים שוויון, ומה אפשר לקבוע בו זמנית
+minutes: 160
+objectives:
+  - id: OBJ-3.3-1
+    text: להוכיח את אי-שוויון אי-הוודאות הכללי של רוברטסון בעזרת אי-שוויון קושי-שוורץ
+  - id: OBJ-3.3-2
+    text: להסביר מדוע גדלים נצפים שאינם מתחלפים אינם ניתנים למדידה משותפת, ומה כן ניתן לקבוע בו זמנית
+  - id: OBJ-3.3-3
+    text: לבדוק את אי-שוויון אי-הוודאות במצבים קונקרטיים של ספין חצי ולזהות מצבים שמשיגים בו שוויון
+prerequisites: ['2.1', '2.3', '2.4', '2.5', '3.1', '3.2']
+videos: [v-3-3-mit-robertson]
+figures: [fig-3-3a]
+---
+
+import BlochSphere from '~/sims/BlochSphere.astro';
+
+<Spread
+  fig="fig-3-3a"
+  n="3.3א"
+  caption="מצב של ספין חצי, $\cos\frac\theta2\ket{+}+e^{i\phi}\sin\frac\theta2\ket{-}$, מצויר כחץ מהמרכז אל הנקודה בכיוון $(\theta,\phi)$ על כדור היחידה, כמו בשיעור 3.2. גררו את קצה החץ, או הזיזו את המחוונים $\theta$ ו-$\phi$ (או לחצו על האיור והשתמשו במקשי החצים במקלדת); גרירה במקום אחר מסובבת את נקודת המבט. העמודות ולוח הקריאה מראים את $\langle S_x\rangle$, $\langle S_y\rangle$, $\langle S_z\rangle$ ביחידות $\hbar/2$, ובשורה האחרונה שני מספרים ביחידות $(\hbar/2)^2$: המכפלה $\Delta S_x\,\Delta S_y$, ומספר שני, אחרי הסימן ≥, שהאיור מסמן $\frac12|\langle[\hat S_x,\hat S_y]\rangle|$ ושמשמעותו תתברר בשיעור. כל המספרים מחושבים מהנוסחאות הסגורות של שיעור 3.2, לא בקירוב מספרי."
+  figure={BlochSphere}
+  figureProps={{ mode: 'state', presets: ['state'], theta: 0, phi: 0, tasks: ['robertson-equal'] }}
+>
+
+<Hook title="מכה שאיש אינו נותן">
+
+ב-1927 הציע הייזנברג ניסוי מחשבתי. כדי לראות היכן אלקטרון נמצא מאירים עליו, וכדי לראות בחדות רבה יותר צריך אור באורך גל קצר יותר; הפוטונים של אור כזה נותנים לאלקטרון מכה חזקה יותר בתנע. מכאן ההסבר שמופיע בספרים רבים: אי-אפשר לדעת גם את המקום וגם את התנע, כי המדידה של האחד מפריעה לשני.
+
+עכשיו ניסוי שאין בו מכות כאלה. מכינים מיליון ספינים, כולם באותו מצב. על חצי מהם מודדים רק את רכיב הספין בכיוון x, ועל החצי השני רק את הרכיב בכיוון y. אף ספין אינו נמדד פעמיים, ולכן שום מדידה אינה יכולה להפריע למדידה אחרת. האם משהו מגביל את שתי רשימות התוצאות יחד? ואם כן, מה?
+
+</Hook>
+
+<Predict
+  id="pred-3-3"
+  prompt="מכינים מספר גדול מאוד של ספינים, כולם במצב $\ket{+z}=\ket{+}$. על חצי מהם מודדים רק את $\hat S_x$, ועל החצי השני רק את $\hat S_y$; אף ספין אינו נמדד פעמיים. מחשבים את סטיית התקן $\Delta S_x$ של התוצאות בקבוצה הראשונה ואת $\Delta S_y$ בקבוצה השנייה. האם מכשירי מדידה עדינים יותר יכולים להקטין את המכפלה $\Delta S_x\,\Delta S_y$?"
+  choices={[
+    'כן, כמה שרוצים: אף ספין אינו נמדד פעמיים, ולכן אין הפרעה, ומכשיר מושלם ייתן מכפלה קטנה כרצוננו.',
+    'כן, אבל רק אם מודדים את שני הרכיבים על אותו ספין בבת אחת, במכשיר עדין מספיק.',
+    'לא: במצב הזה המכפלה היא $\\tfrac{\\hbar^2}{4}$ בכל מכשיר אידאלי, כזה שפועל לפי הנחות היסוד; היא נקבעת על ידי המצב.',
+    'לא, כי בכל מצב של ספין חצי $\\Delta S_x\\,\\Delta S_y\\ge\\tfrac{\\hbar^2}{4}$.',
+  ]}
+  answer={2}
+>
+
+נחזור לשאלה הזו בסוף ההסבר, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="מכפלת אי-הוודאויות על הכדור">
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 0, phi: 0, axis: null }}>
+
+החץ על ציר z: המצב $\ket{+z}=\ket{+}$. בלוח הקריאה $\langle S_z\rangle=1$ ו-$\langle S_x\rangle=\langle S_y\rangle=0$, ביחידות $\frac\hbar2$. בשורה האחרונה שני המספרים הם $1$, ביחידות $\left(\frac\hbar2\right)^2$. בדקו בעצמכם, לפי שיעור 3.2, ש-$\Delta S_x=\frac\hbar2$ במצב הזה: התוצאות $\pm\frac\hbar2$, כל אחת בהסתברות חצי.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.5707963267948966, phi: 0, axis: null }}>
+
+החץ על ציר x: המצב $\ket{+x}$, הווקטור העצמי של $\hat S_x$ עם הערך $+\frac\hbar2$. עכשיו $\langle S_x\rangle=1$, ולכן לתוצאות של $\hat S_x$ אין שום פיזור: $\Delta S_x=0$, והמכפלה $0$. גם המספר השני הוא $0$.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.5707963267948966, phi: 1.0471975511965976, axis: null }}>
+
+עדיין על קו המשווה, אבל בזווית $\phi=60^\circ$ בין x ל-y. המכפלה $0.433$, והמספר השני $0$. על כל קו המשווה המספר השני אפס, והמכפלה אינה אפס אלא בארבע נקודות.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.0471975511965976, phi: 0.7853981633974483, axis: null }}>
+
+**משימה:** כאן $\theta=60^\circ$ ו-$\phi=45^\circ$: המכפלה $0.625$, והמספר השני $0.5$. הזיזו בעצמכם את $\theta$ ואת $\phi$, וחפשו מצב שבו שני המספרים שווים זה לזה, אבל אינם $0$ ואינם $1$ (כלומר $|\langle S_z\rangle|$ בין $0.05$ ל-$0.95$). האם המכפלה יורדת אי-פעם מתחת למספר השני? אם לא מצאתם שוויון, נסו כמה ערכים של $\phi$ בין $0^\circ$ ל-$90^\circ$ עם אותו $\theta$. צעדי הטקסט מזיזים את האיור בעצמם, אבל המשימה נספרת רק כשאתם מזיזים אותו.
+
+</Step>
+
+</Explore>
+
+<Explain title="אי-שוויון רוברטסון: ניסוח, הוכחה, שוויון" id="robertson-section">
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 0, phi: 0, axis: null }} id="compatible">
+
+<Note>
+**שני סוגים של תוצאות ממוספרות.** בשיעור הזה **משפט** ו**טענה** הם טענות מתמטיות, ואחריהם **הוכחה**. **תוצאה** היא תוצאה פיסיקלית שנובעת מהנחות היסוד ומהמודל של ספין חצי, ואחריה **גזירה**. בשני המקרים כל צעד מנומק.
+</Note>
+
+**מה נצטרך משיעור 3.2.** לגודל נצפה $\hat A$ במצב מנורמל $\ket\psi$: ערך התצפית $\langle\hat A\rangle=\braket{\psi|\hat A|\psi}$ (טענה 3.2.2), ו<Term id="uncertainty">אי-ודאות</Term> $\Delta A$ (הגדרה 3.2.3), סטיית התקן של תוצאות מדידות של $\hat A$ על עותקים רבים של אותו מצב. לפי טענה 3.2.4,
+
+$$
+(\Delta A)^2=\langle\hat A^2\rangle-\langle\hat A\rangle^2=\big\lVert(\hat A-\langle\hat A\rangle\hat 1)\ket\psi\big\rVert^2,
+$$
+
+ו-$\Delta A=0$ אם ורק אם $\ket\psi$ וקטור עצמי של $\hat A$. בהמשך $\hat 1$ הוא אופרטור היחידה, ולפעמים נכתוב בקיצור $\hat A-\langle\hat A\rangle$ במקום $\hat A-\langle\hat A\rangle\hat 1$.
+
+**הגדרה 3.3.1 (<Term id="compatible-observables">גדלים נצפים תואמים</Term>).** שני גדלים נצפים $\hat A,\hat B$ (הנחה 3.1.2) נקראים **תואמים** אם הם מתחלפים, $[\hat A,\hat B]=0$.
+
+**דוגמה.** ב-$\mathbb C^3$, עם הבסיס $\ket1,\ket2,\ket3$:
+
+$$
+\hat A=\begin{pmatrix}2&0&0\\0&2&0\\0&0&5\end{pmatrix},\qquad \hat B=\begin{pmatrix}1&1&0\\1&1&0\\0&0&0\end{pmatrix}.
+$$
+
+$\hat A$ פועל כ-$2\hat 1$ על המרחב שנפרש על ידי $\ket1,\ket2$, ו-$\hat B$ משאיר את המרחב הזה בתוך עצמו ושולח את $\ket3$ לאפס; לכן $\hat A\hat B=\hat B\hat A$, וחישוב ישיר של שתי המכפלות נותן אותה מטריצה, $\begin{pmatrix}2&2&0\\2&2&0\\0&0&0\end{pmatrix}$. הם תואמים. בסיס עצמי משותף (משפט 2.5.1): $\frac{\ket1+\ket2}{\sqrt2}$, $\frac{\ket1-\ket2}{\sqrt2}$, $\ket3$, עם זוגות הערכים העצמיים $(a,b)=(2,2),(2,0),(5,0)$.
+
+**מלכודת הניוון.** $\ket1$ הוא וקטור עצמי של $\hat A$, אבל $\hat B\ket1=\ket1+\ket2$: הוא אינו וקטור עצמי של $\hat B$. משפט 2.5.1 מבטיח שיש בסיס משותף, לא שכל בסיס עצמי של $\hat A$ מתאים; כש-$\hat A$ מנוון צריך לבחור בתוך המרחב העצמי שלו (מסקנה 2.5.2).
+
+**דוגמה נגדית.** $\hat S_x$ ו-$\hat S_y$ של ספין חצי אינם תואמים: לפי טענה 3.2.6, $[\hat S_x,\hat S_y]=i\hbar\hat S_z\ne0$.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 0, phi: 0, axis: null }} id="robertson">
+
+**משפט 3.3.2 (<Term id="robertson-uncertainty-relation">אי-שוויון אי-הוודאות של רוברטסון</Term>).** לכל שני גדלים נצפים $\hat A,\hat B$ על $\mathbb C^n$ ולכל מצב מנורמל $\ket\psi$:
+
+$$
+\Delta A\,\Delta B\ge\frac12\left|\langle[\hat A,\hat B]\rangle\right|,
+$$
+
+כאשר כל ערכי התצפית ואי-הוודאויות לוקחים באותו מצב $\ket\psi$. אגף ימין, שנקרא לו **החסם**, הוא מספר ממשי אי-שלילי שתלוי במצב.
+
+**הוכחה.** הרעיון: לפי טענה 3.2.4, $\Delta A$ ו-$\Delta B$ הן הנורמות של שני קטים, $\ket f$ ו-$\ket g$. אי-שוויון קושי-שוורץ (משפט 2.1.4) חוסם את מכפלת הנורמות מלמטה בערך המוחלט של המכפלה הפנימית $\braket{f|g}$. הערך המוחלט הזה גדול או שווה לערך המוחלט של החלק המדומה, והחלק המדומה הוא בדיוק חצי מערך התצפית של המחליף.
+
+**1. שני הקטים.** נסמן $a=\langle\hat A\rangle$ ו-$b=\langle\hat B\rangle$. שניהם ממשיים לפי טענה 2.3.8 (א), כי $\hat A,\hat B$ הרמיטיים. נגדיר $\hat A'=\hat A-a\hat 1$, $\hat B'=\hat B-b\hat 1$, ו-
+
+$$
+\ket f=\hat A'\ket\psi,\qquad\ket g=\hat B'\ket\psi .
+$$
+
+לפי טענה 3.2.4, $\lVert f\rVert=\Delta A$ ו-$\lVert g\rVert=\Delta B$.
+
+**2. $\hat A'$ ו-$\hat B'$ הרמיטיים.** לפי טענה 2.3.4 (א) הצמוד של מטריצה הוא השחלוף הצמוד שלה, ולכן הצמוד של סכום הוא סכום הצמודים, ו-$\hat 1^\dagger=\hat 1$. לפי טענה 2.3.4 (ג), $(a\hat 1)^\dagger=a^*\hat 1=a\hat 1$, כי $a$ ממשי. לכן $\hat A'^\dagger=\hat A^\dagger-a\hat 1=\hat A'$. אותו נימוק, עם $b$ במקום $a$, נותן $\hat B'^\dagger=\hat B'$.
+
+**3. קושי-שוורץ.** נסמן $z=\braket{f|g}$. לפי משפט 2.1.4:
+
+$$
+|z|\le\lVert f\rVert\,\lVert g\rVert=\Delta A\,\Delta B .
+$$
+
+**4. מספר מרוכב והחלק המדומה שלו.** לכל מספר מרוכב $|z|^2=(\mathrm{Re}\,z)^2+(\mathrm{Im}\,z)^2\ge(\mathrm{Im}\,z)^2$, ולכן $|z|\ge|\mathrm{Im}\,z|$. נשתמש בנוסחה $\mathrm{Im}\,z=\frac{z-z^*}{2i}$.
+
+**5. $z$ ו-$z^*$ כערכי תצפית.** לפי הגדרת הצמוד (הגדרה 2.3.3) ולפי שלב 2:
+
+$$
+\begin{aligned}
+z&=\braket{\hat A'\psi|\hat B'\psi}=\braket{\psi|\hat A'^\dagger\hat B'\psi}\\
+&=\braket{\psi|\hat A'\hat B'|\psi}.
+\end{aligned}
+$$
+
+לפי טענה 2.1.3 (א), $z^*=\braket{g|f}$, ואותו חשבון עם התפקידים מוחלפים נותן $z^*=\braket{\psi|\hat B'\hat A'|\psi}$. מחסירים, ולפי הלינאריות של המכפלה הפנימית בקט (טענה 2.1.3 (ב)):
+
+$$
+z-z^*=\braket{\psi|\hat A'\hat B'-\hat B'\hat A'|\psi}=\braket{\psi|[\hat A',\hat B']|\psi}.
+$$
+
+**6. ההזזה אינה משנה את המחליף.** פותחים סוגריים; כפולה של $\hat 1$ מתחלפת עם כל אופרטור:
+
+$$
+\begin{aligned}
+\hat A'\hat B'&=\hat A\hat B-b\hat A-a\hat B+ab\,\hat 1,\\
+\hat B'\hat A'&=\hat B\hat A-a\hat B-b\hat A+ab\,\hat 1 .
+\end{aligned}
+$$
+
+בהפרש כל האיברים עם $a$ ו-$b$ מתבטלים, ונשאר $[\hat A',\hat B']=[\hat A,\hat B]$. לכן $z-z^*=\langle[\hat A,\hat B]\rangle$, ולפי שלב 4:
+
+$$
+\mathrm{Im}\,z=\frac{\langle[\hat A,\hat B]\rangle}{2i}.
+$$
+
+**7. ערך התצפית של המחליף מדומה טהור.** לפי טענה 2.3.6, $[\hat A,\hat B]^\dagger=[\hat B^\dagger,\hat A^\dagger]=[\hat B,\hat A]=-[\hat A,\hat B]$: המחליף של שני אופרטורים הרמיטיים הוא **אנטי-הרמיטי**, כלומר הצמוד שלו הוא מינוס עצמו. נגדיר $\hat C=-i[\hat A,\hat B]$. לפי טענה 2.3.4 (ג), $\hat C^\dagger=(-i)^*[\hat A,\hat B]^\dagger=i\cdot\left(-[\hat A,\hat B]\right)=\hat C$, ולכן $\hat C$ הרמיטי ו-$[\hat A,\hat B]=i\hat C$. לפי טענה 2.3.8 (א) $\langle\hat C\rangle$ ממשי, ולכן $\langle[\hat A,\hat B]\rangle=i\langle\hat C\rangle$ הוא מספר מדומה טהור, ו-$\mathrm{Im}\,z=\frac12\langle\hat C\rangle$, מספר ממשי כמו שחלק מדומה צריך להיות. בפרט
+
+$$
+|\mathrm{Im}\,z|=\frac12\left|\langle\hat C\rangle\right|=\frac12\left|\langle[\hat A,\hat B]\rangle\right| .
+$$
+
+**8. השרשרת.** משלבים 3, 4 ו-7:
+
+$$
+\Delta A\,\Delta B\ge|z|\ge|\mathrm{Im}\,z|=\frac12\left|\langle[\hat A,\hat B]\rangle\right| .\qquad\blacksquare
+$$
+
+**מאיפה החצי.** מהמכנה $2i$ בנוסחה של החלק המדומה. בלי החצי האי-שוויון שגוי: ב-$\ket{+z}$, לפי טענה 3.2.6, $\langle[\hat S_x,\hat S_y]\rangle=i\hbar\langle\hat S_z\rangle=i\frac{\hbar^2}{2}$, והמכפלה $\Delta S_x\,\Delta S_y=\frac\hbar2\cdot\frac\hbar2=\frac{\hbar^2}{4}$ (הצעד הראשון בחלק "מכפלת אי-הוודאויות על הכדור"). עם החצי: $\frac{\hbar^2}{4}\ge\frac{\hbar^2}{4}$, שוויון. בלעדיו היה צריך $\frac{\hbar^2}{4}\ge\frac{\hbar^2}{2}$.
+
+**ההנחה שהאופרטורים הרמיטיים נחוצה.** ניקח $\hat A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ ו-$\hat B=\hat A^\dagger=\begin{pmatrix}0&0\\1&0\end{pmatrix}$, שאינם הרמיטיים, ו"נחשב" לפי הנוסחה $\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$. חישוב ישיר נותן $[\hat A,\hat B]=\sigma_z$. במצב $\ket+$: $\hat A^2=0$ ו-$\braket{+|\hat A|+}=0$, ולכן הנוסחה נותנת $0$ ל-$\Delta A$, ואגף שמאל הוא $0$; אבל $\frac12|\braket{+|\sigma_z|+}|=\frac12$. ההוכחה נשברת בשלבים 2 ו-5: $\hat A'^\dagger\ne\hat A'$, ו-$\braket{f|g}$ אינו ערך התצפית של $\hat A'\hat B'$. (ממילא אופרטור כזה אינו גודל נצפה, ו-$\Delta A$ שלו אינו סטיית תקן של מדידות.)
+
+**מה המשפט אינו אומר.** כש-$[\hat A,\hat B]=0$ החסם הוא $0$, והמשפט אומר רק $\Delta A\,\Delta B\ge0$: הוא אינו אומר שהמכפלה אפס. למשל $\hat A=\hat B=\hat S_x$ מתחלפים, וב-$\ket{+z}$ המכפלה $(\Delta S_x)^2=\frac{\hbar^2}{4}$. ולהפך, כש-$[\hat A,\hat B]\ne0$, החסם **אינו קבוע**: הוא ערך תצפית במצב הנתון, ויכול להתאפס במצבים מסוימים, כמו שראיתם באיור ב-$\ket{+x}$.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.0471975511965976, phi: 0, axis: null }} id="equality">
+
+מתי ההוכחה אינה מאבדת דבר? בשני מקומות היא זרקה משהו: בקושי-שוורץ (שלב 3) ובחלק הממשי של $z$ (שלב 4). שוויון דורש ששניהם יהיו שוויונות.
+
+**טענה 3.3.3 (מצבי שוויון).** יהיו $\hat A,\hat B$, $\ket\psi$, $\ket f$ ו-$\ket g$ כמו בהוכחה של משפט 3.3.2. אז $\Delta A\,\Delta B=\frac12\left|\langle[\hat A,\hat B]\rangle\right|$ אם ורק אם $\ket g=0$, או שיש מספר **ממשי** $\lambda$ כך ש-
+
+$$
+(\hat A-\langle\hat A\rangle)\ket\psi=i\lambda\,(\hat B-\langle\hat B\rangle)\ket\psi,
+$$
+
+כלומר $\ket f=i\lambda\ket g$. גם $\lambda=0$ מותר: אז $\ket f=0$, כלומר (טענה 3.2.4) $\ket\psi$ וקטור עצמי של $\hat A$, ושני האגפים אפס.
+
+**הוכחה.** הרעיון: שוויון בשרשרת של שלב 8 קורה בדיוק כששני האי-שוויונות בה הם שוויונות. הראשון, קושי-שוורץ, הוא שוויון כש-$\ket f$ ו-$\ket g$ מקבילים; השני, $|z|\ge|\mathrm{Im}\,z|$, הוא שוויון כש-$\mathrm{Re}\,z=0$. נתרגם את שני התנאים לתנאי על המקדם שבין $\ket f$ ל-$\ket g$.
+
+**1. הכיוון "אם", כש-$\ket g=0$.** אז $\Delta B=\lVert g\rVert=0$, ולפי משפט 3.3.2 $0=\Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle|\ge0$: שני האגפים אפס.
+
+**2. הכיוון "אם", כש-$\ket f=i\lambda\ket g$ עם $\lambda$ ממשי.** לפי טענה 2.1.3 (ג):
+
+$$
+z=\braket{i\lambda g|g}=(i\lambda)^*\braket{g|g}=-i\lambda\lVert g\rVert^2 .
+$$
+
+זה מספר מדומה טהור, ולכן $|\mathrm{Im}\,z|=|\lambda|\,\lVert g\rVert^2$. מצד שני $\lVert f\rVert=|\lambda|\,\lVert g\rVert$, ולכן $\Delta A\,\Delta B=\lVert f\rVert\lVert g\rVert=|\lambda|\,\lVert g\rVert^2=|\mathrm{Im}\,z|$, ולפי שלב 7 של ההוכחה הקודמת זה $\frac12|\langle[\hat A,\hat B]\rangle|$.
+
+**3. הכיוון "רק אם".** נניח שוויון ו-$\ket g\ne0$. בשרשרת $\Delta A\,\Delta B\ge|z|\ge|\mathrm{Im}\,z|$ הקצוות שווים, ולכן שני האי-שוויונות הם שוויונות: $\lVert f\rVert\lVert g\rVert=|z|$, ו-$|z|=|\mathrm{Im}\,z|$.
+
+**4. מהשוויון הראשון.** לפי משפט 2.1.4, שוויון בקושי-שוורץ מתקיים רק כשאחד הקטים הוא כפולה של השני. אם $\ket f=0$, אז $\ket f=0\cdot\ket g$. אחרת $\ket g=c\ket f$ עם $c\ne0$ (כי $\ket g\ne0$), כלומר $\ket f=\frac1c\ket g$. בשני המקרים $\ket f=\mu\ket g$ עם מספר מרוכב $\mu$.
+
+**5. מהשוויון השני.** $|z|^2=(\mathrm{Re}\,z)^2+(\mathrm{Im}\,z)^2$, ולכן $|z|=|\mathrm{Im}\,z|$ פירושו $\mathrm{Re}\,z=0$. לפי טענה 2.1.3 (ג), $z=\braket{\mu g|g}=\mu^*\lVert g\rVert^2$, ו-$\lVert g\rVert^2>0$, ולכן $\mathrm{Re}\,\mu^*=\mathrm{Re}\,\mu=0$: $\mu=i\lambda$ עם $\lambda$ ממשי. $\blacksquare$
+
+**דוגמה: $\ket{+z}$ ו-$\hat S_x,\hat S_y$.** $\langle\hat S_x\rangle=\langle\hat S_y\rangle=0$, ולפי המטריצות של פאולי $\hat S_x\ket+=\frac\hbar2\ket-$ ו-$\hat S_y\ket+=\frac{i\hbar}{2}\ket-$. לכן $\ket f=\frac\hbar2\ket-=-i\ket g$: $\lambda=-1$, ממשי, ויש שוויון, כמו שראינו.
+
+**דוגמה נגדית: מקבילים, אבל עם מקדם ממשי.** על קו המשווה, $\ket\psi=\frac{1}{\sqrt2}\left(\ket++e^{i\phi}\ket-\right)$, ולפי תוצאה 3.2.7 (עם $\theta=\frac\pi2$) $\langle\hat S_x\rangle=\frac\hbar2\cos\phi$ ו-$\langle\hat S_y\rangle=\frac\hbar2\sin\phi$. בעזרת $e^{i\phi}-\cos\phi=i\sin\phi$ ו-$1-\cos\phi\,e^{i\phi}=\sin^2\phi-i\sin\phi\cos\phi=-i\sin\phi\,e^{i\phi}$, חישוב ישיר נותן
+
+$$
+\begin{aligned}
+\ket f&=\frac\hbar2\cdot\frac{i\sin\phi}{\sqrt2}\left(\ket+-e^{i\phi}\ket-\right),\\
+\ket g&=\frac\hbar2\cdot\frac{-i\cos\phi}{\sqrt2}\left(\ket+-e^{i\phi}\ket-\right).
+\end{aligned}
+$$
+
+שני הקטים מקבילים, וקושי-שוורץ הוא שוויון; אבל $\ket f=\mu\ket g$ עם $\mu=-\tan\phi$, מספר **ממשי**. ב-$\phi=60^\circ$, $\mu=-\sqrt3$, $z=\mu^*\lVert g\rVert^2=-\sqrt3\cdot\frac{\hbar^2}{16}$, כולו ממשי: $\mathrm{Im}\,z=0$ והחסם $0$, בעוד ש-$\Delta S_x\,\Delta S_y=|z|=\frac{\sqrt3}{16}\hbar^2$. זה המספר $0.433$ ביחידות $\left(\frac\hbar2\right)^2$ שראיתם באיור. שוויון בקושי-שוורץ לבדו אינו מספיק.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.5707963267948966, phi: 0, axis: null }} id="joint">
+
+עכשיו לשאלה מה אפשר לקבוע בו זמנית. "לקבוע" כאן פירושו להכין מצב שבו לשני הגדלים אין פיזור, או לחזור על מדידה ולקבל בוודאות את התוצאה הקודמת.
+
+**טענה 3.3.4 (מדידה משותפת).** יהיו $\hat A,\hat B$ גדלים נצפים על $\mathbb C^n$.
+
+(א) אם $[\hat A,\hat B]=0$, יש בסיס אורתונורמלי של וקטורים עצמיים משותפים, ובכל אחד מהם $\Delta A=\Delta B=0$. יתרה מזו: אם מודדים $\hat A$ ומקבלים $a$, אחר כך $\hat B$ ומקבלים $b$, אז מדידה נוספת של $\hat A$ נותנת $a$ בהסתברות $1$.
+
+(ב) אם $[\hat A,\hat B]\ne0$, אין בסיס אורתונורמלי של וקטורים עצמיים משותפים.
+
+(ג) גם כש-$[\hat A,\hat B]\ne0$ ייתכן וקטור עצמי משותף בודד, ובכל וקטור עצמי משותף $\langle[\hat A,\hat B]\rangle=0$.
+
+**הוכחה.** הרעיון: בבסיס עצמי משותף כל אופרטור היטל של $\hat A$ ושל $\hat B$ הוא סכום של היטלים על וקטורי הבסיס, ולכן ההיטלים מתחלפים; זה כל מה שהנחות המדידה צריכות. ולהפך, אם יש בסיס עצמי משותף המחליף מתאפס על כל וקטור בסיס, ולכן על כל קט.
+
+**1. (א), הבסיס.** לפי משפט 2.5.1 יש בסיס אורתונורמלי $\ket k$, $k=1,\dots,n$, עם $\hat A\ket k=a_k\ket k$ ו-$\hat B\ket k=b_k\ket k$. בכל $\ket k$, $\Delta A=\Delta B=0$ לפי טענה 3.2.4.
+
+**2. (א), ההיטלים.** יהי $a$ ערך עצמי של $\hat A$. וקטורי הבסיס עם $a_k=a$ נמצאים במרחב העצמי של $a$, ואלה עם $a_k\ne a$ ניצבים לו (משפט 2.4.2). לכן כל $\ket v$ במרחב העצמי, שלפי משפט 2.2.2 הוא $\sum_k\braket{k|v}\ket k$, הוא צירוף של $\ket k$ עם $a_k=a$ בלבד, והם בסיס אורתונורמלי של המרחב העצמי. לכן
+
+$$
+\hat P_a=\sum_{k:\,a_k=a}\ket k\bra k,\qquad \hat P_b=\sum_{k:\,b_k=b}\ket k\bra k .
+$$
+
+כיוון ש-$\braket{k|l}=\delta_{kl}$ (הדלתא של קרונקר: $1$ כש-$k=l$ ו-$0$ אחרת), המכפלה בכל סדר היא $\hat P_a\hat P_b=\hat P_b\hat P_a=\sum_{k:\,a_k=a,\ b_k=b}\ket k\bra k$.
+
+**3. (א), המדידות.** לפי הנחה 3.1.4, אחרי התוצאה $a$ המצב הוא $\hat P_a\ket\psi$ מנורמל, ואחרי התוצאה $b$ הוא $\ket{\psi_2}=\hat P_b\hat P_a\ket\psi/N$, עם $N$ הנורמה של $\hat P_b\hat P_a\ket\psi$; $N>0$, כי לפי כלל בורן הסתברות התוצאה $b$ היא $N^2/\lVert\hat P_a\ket\psi\rVert^2$, והתוצאה התקבלה. לפי שלב 2 ו-$\hat P_a^2=\hat P_a$:
+
+$$
+\hat P_a\ket{\psi_2}=\frac{\hat P_a\hat P_b\hat P_a\ket\psi}{N}=\frac{\hat P_b\hat P_a\hat P_a\ket\psi}{N}=\ket{\psi_2}.
+$$
+
+לפי כלל בורן (הנחה 3.1.3), $P(a)=\braket{\psi_2|\hat P_a|\psi_2}=\braket{\psi_2|\psi_2}=1$.
+
+**4. (ב).** נניח שיש בסיס אורתונורמלי $\ket k$ של וקטורים עצמיים משותפים. אז $[\hat A,\hat B]\ket k=\hat A b_k\ket k-\hat B a_k\ket k=(a_kb_k-b_ka_k)\ket k=0$ לכל $k$. כל קט הוא צירוף של ה-$\ket k$ (משפט 2.2.2), ו-$[\hat A,\hat B]$ לינארי, ולכן $[\hat A,\hat B]\ket\psi=0$ לכל $\ket\psi$, כלומר $[\hat A,\hat B]=0$, בסתירה להנחה.
+
+**5. (ג).** אם $\ket v$ וקטור עצמי משותף, אותו חשבון כמו בשלב 4 נותן $[\hat A,\hat B]\ket v=0$, ולכן $\langle[\hat A,\hat B]\rangle=0$ במצב הזה. ודוגמה לווקטור כזה כש-$[\hat A,\hat B]\ne0$: ב-$\mathbb C^3$,
+
+$$
+\hat A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix},\qquad \hat B=\begin{pmatrix}1&0&0\\0&0&-i\\0&i&0\end{pmatrix}.
+$$
+
+בבלוק של $\ket2,\ket3$ אלה $\sigma_z$ ו-$\sigma_y$, וחישוב ישיר נותן $[\hat A,\hat B]=\begin{pmatrix}0&0&0\\0&0&-2i\\0&-2i&0\end{pmatrix}\ne0$; ובכל זאת $\hat A\ket1=\ket1$ ו-$\hat B\ket1=\ket1$. $\blacksquare$
+
+**לספין חצי אין אפילו וקטור עצמי משותף אחד של $\hat S_x$ ו-$\hat S_y$.** לפי טענה 3.2.6, $\sigma_x\sigma_y=i\sigma_z$; לוקחים צמוד (טענה 2.3.4 (ב), (ג)) ומקבלים $\sigma_y\sigma_x=-i\sigma_z$, ולכן $\sigma_x\sigma_y=-\sigma_y\sigma_x$. אילו $\sigma_x\ket v=s\ket v$ ו-$\sigma_y\ket v=t\ket v$ עם $\ket v\ne0$, היה יוצא $st\ket v=\sigma_x\sigma_y\ket v=-\sigma_y\sigma_x\ket v=-ts\ket v$, כלומר $st=0$; אבל הערכים העצמיים של $\sigma_x,\sigma_y$ הם $\pm1$. לכן אין מצב של ספין חצי שבו גם $\Delta S_x=0$ וגם $\Delta S_y=0$.
+
+**למה אי-אפשר "למדוד את שניהם".** מדידה אידאלית של $\hat A$ משאירה את המערכת במצב עצמי של $\hat A$ (הנחה 3.1.4). מדידה משותפת של $\hat A$ ו-$\hat B$, שאחריה לשני הגדלים יש ערכים ודאיים, הייתה חייבת להשאיר את המערכת בווקטור עצמי משותף, לכל זוג תוצאות אפשרי; לפי (ב) אין מספיק כאלה כש-$[\hat A,\hat B]\ne0$, ול-$\hat S_x,\hat S_y$ אין אף אחד. ומדידות בזו אחר זו אינן תחליף: ספין שנמדד $+\frac\hbar2$ ב-z, ואחר כך נמדד ב-x, נותן במדידה חוזרת ב-z כל אחת מהתוצאות בהסתברות חצי (טענה 3.1.7). רק לגדלים תואמים (א) מבטיח שהמדידה השנייה אינה מוחקת את הראשונה.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 1.0471975511965976, phi: 0.7853981633974483, axis: null }} id="spin-bound">
+
+**תוצאה 3.3.5 (אי-ודאות בספין).**
+
+(א) בכל מצב של ספין חצי, $\Delta S_x\,\Delta S_y\ge\frac\hbar2\left|\langle\hat S_z\rangle\right|$.
+
+(ב) במצב $\ket{+\hat n}=\cos\frac\theta2\ket++e^{i\phi}\sin\frac\theta2\ket-$:
+
+$$
+\begin{aligned}
+(\Delta S_x)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\cos^2\phi\right),\\
+(\Delta S_y)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\sin^2\phi\right),\\
+\left|\langle\hat S_z\rangle\right|&=\frac\hbar2|\cos\theta| .
+\end{aligned}
+$$
+
+(ג) ההפרש בין שני האגפים בריבוע הוא
+
+$$
+(\Delta S_x\Delta S_y)^2-\left(\frac\hbar2\langle\hat S_z\rangle\right)^2=\frac{\hbar^4}{64}\sin^4\theta\,\sin^22\phi .
+$$
+
+לכן יש שוויון בדיוק כש-$\sin\theta=0$ או $\phi\in\{0,\frac\pi2,\pi,\frac{3\pi}2\}$, כלומר במצבים שבמישור xz או במישור yz (הקטבים שייכים לשניהם): למשל $\ket{+z}$, שבו שני האגפים $\frac{\hbar^2}{4}$, ו-$\ket{+x}$, שבו שניהם $0$. בכל מצב אחר אגף שמאל גדול ממש.
+
+**גזירה.** הרעיון: (א) הוא משפט 3.3.2 עם המחליף של טענה 3.2.6. ל-(ב) צריך רק ערכי תצפית, כי $\hat S_x^2$ ו-$\hat S_y^2$ הן כפולות של היחידה. (ג) הוא חשבון אלגברי.
+
+**1. (א).** לפי טענה 3.2.6, $[\hat S_x,\hat S_y]=i\hbar\hat S_z$, ולכן החסם של משפט 3.3.2 הוא $\frac12|\langle i\hbar\hat S_z\rangle|=\frac\hbar2|\langle\hat S_z\rangle|$.
+
+**2. כל מצב הוא $\ket{+\hat n}$.** יהי $\ket\psi=c_1\ket++c_2\ket-$ מנורמל. נכפול בפאזה גלובלית כך ש-$c_1\ge0$; לפי הנחה 3.1.1 זה אותו מצב. כיוון ש-$c_1^2+|c_2|^2=1$ ו-$0\le c_1\le1$, יש $\theta\in[0,\pi]$ עם $c_1=\cos\frac\theta2$ ו-$|c_2|=\sin\frac\theta2$, ו-$\phi$ עם $c_2=e^{i\phi}\sin\frac\theta2$.
+
+**3. ערכי התצפית.** לפי תוצאה 3.2.7, $\langle\hat m\cdot\hat{\vec S}\rangle=\frac\hbar2\,\hat m\cdot\hat n$. עם $\hat m$ בכיווני הצירים:
+
+$$
+\begin{aligned}
+\langle\hat S_x\rangle&=\tfrac\hbar2\sin\theta\cos\phi,\\
+\langle\hat S_y\rangle&=\tfrac\hbar2\sin\theta\sin\phi,\\
+\langle\hat S_z\rangle&=\tfrac\hbar2\cos\theta .
+\end{aligned}
+$$
+
+**4. השונויות.** לפי טענה 3.2.6, $\sigma_x^2=\hat 1$, ולכן $\hat S_x^2=\frac{\hbar^2}{4}\hat 1$ ו-$\langle\hat S_x^2\rangle=\frac{\hbar^2}{4}$ בכל מצב מנורמל. לפי טענה 3.2.4, $(\Delta S_x)^2=\frac{\hbar^2}{4}-\langle\hat S_x\rangle^2=\frac{\hbar^2}{4}\left(1-\sin^2\theta\cos^2\phi\right)$, ו-$\hat S_y$ באותה דרך. זה (ב).
+
+**5. (ג).** נסמן $s=\sin\theta$, ונחלק את שני הצדדים ב-$\left(\frac\hbar2\right)^4$:
+
+$$
+\begin{aligned}
+&(1-s^2\cos^2\phi)(1-s^2\sin^2\phi)-\cos^2\theta\\
+&=1-s^2(\cos^2\phi+\sin^2\phi)+s^4\cos^2\phi\sin^2\phi-\cos^2\theta\\
+&=(1-\sin^2\theta-\cos^2\theta)+s^4\cos^2\phi\sin^2\phi\\
+&=\tfrac14\sin^4\theta\,\sin^22\phi,
+\end{aligned}
+$$
+
+כי $\sin^2\theta+\cos^2\theta=1$ ו-$2\sin\phi\cos\phi=\sin2\phi$. כופלים בחזרה ב-$\frac{\hbar^4}{16}$ ומקבלים את (ג). (בצורה שקולה, כי $2\sin^22\phi=1-\cos4\phi$: $\frac{\hbar^4}{128}\sin^4\theta\,(1-\cos4\phi)$.)
+
+**6. השוויון.** אגף ימין של (ג) אי-שלילי, וזו בדיקה עצמאית של (א). הוא מתאפס אם ורק אם $\sin\theta=0$ או $\sin2\phi=0$, כלומר $\phi$ כפולה של $\frac\pi2$. ב-$\ket{+z}$ ($\theta=0$): $\Delta S_x=\Delta S_y=\frac\hbar2$, וגם $\frac\hbar2\cdot\frac\hbar2$ בחסם. ב-$\ket{+x}$ ($\theta=\frac\pi2$, $\phi=0$): $\Delta S_x=0$ והחסם $0$. $\blacksquare$
+
+**בדיקה מול טענה 3.3.3.** במישור xz ($\phi=0$, מקדמים ממשיים $c=\cos\frac\theta2$, $s'=\sin\frac\theta2$): $\langle\hat S_x\rangle=\frac\hbar2\cdot2cs'$, $\langle\hat S_y\rangle=0$, וחשבון ישיר נותן $\ket f=\frac\hbar2\cos\theta\,(-s',c)^T$ ו-$\ket g=\hat S_y\ket\psi=\frac{i\hbar}{2}(-s',c)^T$. לכן $\ket f=i\lambda\ket g$ עם $\lambda=-\cos\theta$, ממשי, כמו שהטענה דורשת. ב-$\ket{+x}$, $\lambda=0$.
+
+**הזוגות האחרים.** לפי טענה 3.2.6 המחליפים מעגליים: $[\hat S_y,\hat S_z]=i\hbar\hat S_x$ ו-$[\hat S_z,\hat S_x]=i\hbar\hat S_y$. לכן, למשל, $\Delta S_z\,\Delta S_x\ge\frac\hbar2|\langle\hat S_y\rangle|$: החסם של כל זוג נקבע על ידי ערך התצפית של הרכיב השלישי.
+
+**באיור.** במשימה מצאתם שוויון: אם $\theta$ אינו קרוב לקוטב, השוויון היה ב-$\phi$ שהיא כפולה של $90^\circ$, בדיוק כמו ש-(ג) אומר. וב-$\theta=60^\circ$, $\phi=45^\circ$ של הצעד הזה: $\frac14\cdot\frac{9}{16}\cdot1=\frac{9}{64}$, ואכן $0.625^2-0.5^2=0.140625=\frac{9}{64}$.
+
+</Step>
+
+<Step fig="fig-3-3a" set={{ mode: 'state', theta: 0, phi: 0, axis: null }} id="meaning">
+
+**הערה (מה אומר עקרון אי-הוודאות).** אי-שוויון רוברטסון הוא **תכונה של המצב**, לא של מכשיר מפריע. שלוש סיבות:
+
+- **מה נמדד.** $\Delta A$ היא סטיית התקן של תוצאות מדידות של $\hat A$ בלבד, על עותקים רבים של אותו מצב; $\Delta B$ היא סטיית התקן של מדידות של $\hat B$ בלבד, על עותקים **אחרים**. אף עותק אינו נמדד פעמיים, ולכן אין הזדמנות לשום הפרעה.
+- **מה נכנס להוכחה.** רק שני קטים, $\ket f$ ו-$\ket g$, במרחב המצבים, ואי-שוויון קושי-שוורץ. שום מכשיר, אינטראקציה או רעש אינם מופיעים בה.
+- **מה הוא מגביל.** את ההכנה: אין מצב שבו שני הפיזורים קטנים יחד יותר ממה שהחסם מרשה. מכשיר טוב יותר אינו עוזר, כי כדי לעקוף את החסם היה צריך מצב אחר, ואין כזה.
+
+**ומה עם ההפרעה?** גם היא קיימת, אבל זו טענה אחרת: לפי הנחה 3.1.4 מדידה משנה את המצב, ולכן מדידת $\hat S_x$ מוחקת את מה שמדידת $\hat S_z$ קבעה (טענה 3.1.7). המיקרוסקופ של הייזנברג מ-1927 הוא טיעון על הפרעה כזו. האי-שוויון שהוכחנו, שרוברטסון ניסח ב-1929 לכל זוג גדלים נצפים, אינו זקוק לה. בפרק 4 נפגוש את המקרה של מקום ותנע, שבו המחליף הוא כפולה של היחידה.
+
+<Note>
+**בחזרה לניבוי.** ב-$\ket{+z}$, $\Delta S_x=\Delta S_y=\frac\hbar2$, ולכן המכפלה $\frac{\hbar^2}{4}$: התשובה השלישית. היא נקבעת על ידי המצב, כי כל אחת מסטיות התקן היא תכונה של התפלגות התוצאות של מדידה אחת במצב הזה (הגדרה 3.2.3), ומכשיר אידאלי נותן בדיוק את ההתפלגות של כלל בורן; מכשיר עם רעש רק מוסיף פיזור. התשובות הראשונה והשנייה הן האינטואיציה הקלאסית שאי-הוודאות היא הפרעה של המדידה: אבל כאן אין הפרעה, ובכל זאת המכפלה קבועה; ומדידה משותפת מדויקת של שני הרכיבים על ספין אחד אינה אפשרית כלל, כי אין להם אף וקטור עצמי משותף (טענה 3.3.4 והפסקה שאחריה). התשובה הרביעית מניחה שהחסם קבוע; אבל הוא $\frac\hbar2|\langle\hat S_z\rangle|$, וב-$\ket{+x}$ המכפלה $0$ (תוצאה 3.3.5). מה שכן נכון לכל מצב של ספין חצי הוא $(\Delta S_x)^2+(\Delta S_y)^2\ge\frac{\hbar^2}{4}$: דוגמה 3.
+</Note>
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-3-3-1" title="מצב כללי: החסם והמכפלה">
+
+ספין חצי במצב $\ket\psi=\frac13\left(2\ket++(1+2i)\ket-\right)$.
+
+(א) בדקו שהמצב מנורמל, וחשבו את $\langle\hat S_x\rangle$, $\langle\hat S_y\rangle$ ו-$\langle\hat S_z\rangle$.
+
+(ב) חשבו את $\Delta S_x$, את $\Delta S_y$ ואת המכפלה שלהן, והשוו לחסם של רוברטסון. תנו מספרים ביחידות $\hbar$ ו-$\hbar^2$, שלוש ספרות משמעותיות.
+
+(ג) האם יש כאן שוויון? הסבירו לפי תוצאה 3.3.5.
+
+<Solution>
+
+**נתון:** $c_+=\frac23$, $c_-=\frac{1+2i}{3}$.
+
+**מבוקש:** שלושה ערכי תצפית, שתי אי-ודאויות, המכפלה והחסם.
+
+**רעיון:** ערכי התצפית של מטריצות פאולי במצב $(c_+,c_-)$ הם צורות פשוטות במקדמים: $\braket{\psi|\sigma_x|\psi}=c_+^*c_-+c_-^*c_+=2\,\mathrm{Re}(c_+^*c_-)$, ו-$\sigma_y\ket\psi=(-ic_-,ic_+)^T$ נותן $\braket{\psi|\sigma_y|\psi}=-ic_+^*c_-+ic_-^*c_+=2\,\mathrm{Im}(c_+^*c_-)$. אחר כך $\langle\hat S_i^2\rangle=\frac{\hbar^2}{4}$ (טענה 3.2.6).
+
+**פתרון:** (א) $|c_+|^2+|c_-|^2=\frac49+\frac{1+4}{9}=1$. $c_+^*c_-=\frac{2(1+2i)}{9}$, ולכן
+
+$$
+\begin{aligned}
+\langle\hat S_x\rangle&=\tfrac\hbar2\cdot\tfrac49,\qquad \langle\hat S_y\rangle=\tfrac\hbar2\cdot\tfrac89,\\
+\langle\hat S_z\rangle&=\tfrac\hbar2\left(\tfrac49-\tfrac59\right)=\tfrac\hbar2\cdot\left(-\tfrac19\right).
+\end{aligned}
+$$
+
+(ב) לפי טענה 3.2.4:
+
+$$
+\begin{aligned}
+\Delta S_x&=\tfrac\hbar2\sqrt{1-\tfrac{16}{81}}=\tfrac\hbar2\cdot\tfrac{\sqrt{65}}{9}=0.448\,\hbar,\\
+\Delta S_y&=\tfrac\hbar2\sqrt{1-\tfrac{64}{81}}=\tfrac\hbar2\cdot\tfrac{\sqrt{17}}{9}=0.229\,\hbar,\\
+\Delta S_x\Delta S_y&=\tfrac{\hbar^2}{4}\cdot\tfrac{\sqrt{1105}}{81}=0.103\,\hbar^2 .
+\end{aligned}
+$$
+
+החסם: $\frac\hbar2|\langle\hat S_z\rangle|=\frac\hbar2\cdot\frac\hbar2\cdot\frac19=\frac{\hbar^2}{36}=0.0278\,\hbar^2$. המכפלה גדולה ממנו בערך פי $3.7$.
+
+(ג) אין שוויון. לפי שלב 2 בגזירה של תוצאה 3.3.5, $\cos\frac\theta2=\frac23$ ו-$e^{i\phi}=\frac{1+2i}{\sqrt5}$, כלומר $\tan\phi=2$ ו-$\phi\approx63.4^\circ$: המצב אינו במישור xz ולא במישור yz, ו-$\sin\theta\ne0$.
+
+**בדיקה:** לפי תוצאה 3.3.5 (ג), עם $\cos\theta=\langle\sigma_z\rangle=-\frac19$, $\sin^2\theta=\frac{80}{81}$ ו-$\sin2\phi=2\cdot\frac{1}{\sqrt5}\cdot\frac{2}{\sqrt5}=\frac45$, ההפרש ביחידות $\left(\frac\hbar2\right)^4$ הוא $\frac14\cdot\frac{6400}{6561}\cdot\frac{16}{25}=\frac{1024}{6561}$. ישירות: $\frac{65\cdot17}{6561}-\frac{1}{81}=\frac{1105-81}{6561}=\frac{1024}{6561}$. ובנוסף $\left(\frac49\right)^2+\left(\frac89\right)^2+\left(\frac19\right)^2=\frac{81}{81}=1$, כמו שצריך לווקטור $\hat n$ של תוצאה 3.2.7.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-3-2" title="נכון או לא נכון: מה החסם אומר, ומה לא">
+
+קבעו אם כל טענה נכונה, ונמקו.
+
+(א) אם $[\hat A,\hat B]=0$, אז בכל מצב $\Delta A\,\Delta B=0$.
+
+(ב) אם במצב מסוים $\Delta A=0$, אז במצב הזה $\langle[\hat A,\hat B]\rangle=0$ לכל גודל נצפה $\hat B$.
+
+(ג) במצב $\ket{+x}$ החסם ל-$\Delta S_x\,\Delta S_y$ הוא אפס, ולכן במצב הזה גם $\Delta S_y=0$.
+
+(ד) ספין במצב $\ket{+z}$, שבו $\Delta S_z=0$. מודדים את $\hat S_x$, ואחר כך את $\hat S_z$. המדידה של $\hat S_z$ תיתן $+\frac\hbar2$ בוודאות.
+
+<Solution>
+
+**נתון:** משפט 3.3.2, טענה 3.3.4, הנחות המדידה.
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** רוברטסון הוא חסם **תחתון**, ותלוי במצב. כל טענה מנסה לחלץ ממנו יותר ממה שהוא אומר, או לבלבל אותו עם ההפרעה של המדידה.
+
+**פתרון:** (א) **לא נכון.** כשהמחליף אפס החסם אפס, והמשפט אומר רק $\Delta A\,\Delta B\ge0$. דוגמה נגדית: $\hat A=\hat B=\hat S_x$ מתחלפים, וב-$\ket{+z}$, $(\Delta S_x)^2=\frac{\hbar^2}{4}-0=\frac{\hbar^2}{4}$, ולכן המכפלה $\frac{\hbar^2}{4}$.
+
+(ב) **נכון.** לפי משפט 3.3.2, $0=\Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle|\ge0$. אותו דבר נובע ישירות: $\ket\psi$ וקטור עצמי של $\hat A$ (טענה 3.2.4), ולכן $\braket{\psi|\hat A\hat B|\psi}=\braket{\hat A\psi|\hat B\psi}=a\braket{\psi|\hat B|\psi}$ (עם $a$ ממשי) ו-$\braket{\psi|\hat B\hat A|\psi}=a\braket{\psi|\hat B|\psi}$.
+
+(ג) **לא נכון.** חסם אפס אינו אומר דבר על $\Delta S_y$. ב-$\ket{+x}$, $\langle\hat S_y\rangle=0$ (תוצאה 3.2.7 עם $\hat m\perp\hat n$) ו-$\langle\hat S_y^2\rangle=\frac{\hbar^2}{4}$, ולכן $\Delta S_y=\frac\hbar2$, הערך המרבי האפשרי. המכפלה אפס רק כי $\Delta S_x=0$.
+
+(ד) **לא נכון.** אחרי מדידת $\hat S_x$ המצב $\ket{+x}$ או $\ket{-x}$ (הנחה 3.1.4), ובכל אחד מהם $P(+z)=\cos^2\frac{90^\circ}{2}=\frac12$ (תוצאה 3.2.7). המדידה של $\hat S_x$ שינתה את המצב: זו ההפרעה, והיא אמיתית. אבל היא אינה רוברטסון: היא נובעת מקריסת המצב, ואילו רוברטסון עוסק במצב אחד, בלי מדידות בזו אחר זו.
+
+**בדיקה:** (א) ו-(ג) מראים יחד שהחסם אינו מכריע את המכפלה לשום כיוון: חסם אפס מתיר מכפלה גדולה, ומחליף שונה מאפס מתיר חסם אפס. (ב) עקבי עם טענה 3.3.4 (ג): בווקטור עצמי משותף ערך התצפית של המחליף אפס.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-3-3" title="הוכיחו: סכום השונויות של ספין חצי">
+
+(א) הוכיחו שבכל מצב של ספין חצי
+
+$$
+(\Delta S_x)^2+(\Delta S_y)^2+(\Delta S_z)^2=\frac{\hbar^2}{2}.
+$$
+
+(ב) הסיקו ש-$(\Delta S_x)^2+(\Delta S_y)^2\ge\frac{\hbar^2}{4}$ בכל מצב, ומצאו את המצבים שבהם יש שוויון.
+
+(ג) על קו המשווה החסם של רוברטסון ל-$\Delta S_x\,\Delta S_y$ הוא אפס. מה כל אחד משני האי-שוויונות אומר שם על האפשרות ש-$\hat S_x$ ו-$\hat S_y$ יהיו חדים יחד?
+
+<Solution>
+
+**נתון:** $\hat S_i=\frac\hbar2\sigma_i$, $\sigma_i^2=\hat 1$ (טענה 3.2.6); כל מצב הוא $\ket{+\hat n}$ עד כדי פאזה גלובלית (שלב 2 בגזירה של תוצאה 3.3.5).
+
+**מבוקש:** הוכחה של (א) ו-(ב), ומצבי השוויון; השוואה ב-(ג).
+
+**רעיון:** כל $\langle\hat S_i^2\rangle$ הוא $\frac{\hbar^2}{4}$, וסכום הריבועים של ערכי התצפית הוא $\frac{\hbar^2}{4}|\hat n|^2$. ההפרש הוא סכום השונויות.
+
+**הוכחה:** (א) לפי טענה 3.2.4, $(\Delta S_i)^2=\langle\hat S_i^2\rangle-\langle\hat S_i\rangle^2=\frac{\hbar^2}{4}-\langle\hat S_i\rangle^2$. סוכמים על $i=x,y,z$, ולפי שלב 3 בגזירה של תוצאה 3.3.5:
+
+$$
+\begin{aligned}
+\sum_i\langle\hat S_i\rangle^2&=\tfrac{\hbar^2}{4}\left(\sin^2\theta\cos^2\phi+\sin^2\theta\sin^2\phi+\cos^2\theta\right)\\
+&=\tfrac{\hbar^2}{4},
+\end{aligned}
+$$
+
+ולכן הסכום $3\cdot\frac{\hbar^2}{4}-\frac{\hbar^2}{4}=\frac{\hbar^2}{2}$.
+
+(ב) $(\Delta S_z)^2=\frac{\hbar^2}{4}-\langle\hat S_z\rangle^2\le\frac{\hbar^2}{4}$, ולכן לפי (א) $(\Delta S_x)^2+(\Delta S_y)^2=\frac{\hbar^2}{2}-(\Delta S_z)^2\ge\frac{\hbar^2}{4}$. שוויון אם ורק אם $\langle\hat S_z\rangle=0$, כלומר $\cos\theta=0$: כל המצבים שעל קו המשווה.
+
+(ג) על קו המשווה רוברטסון נותן רק $\Delta S_x\,\Delta S_y\ge0$, ומתיר ש-$\Delta S_x=0$ (כך ב-$\ket{+x}$). אבל לפי (ב) $(\Delta S_x)^2+(\Delta S_y)^2=\frac{\hbar^2}{4}$ שם, ולכן כש-$\Delta S_x=0$ בהכרח $\Delta S_y=\frac\hbar2$. אי-השוויון של (ב) אינו תלוי במצב, ואומר בכל מצב שלפחות אחד משני הרכיבים מפוזר: $\max(\Delta S_x,\Delta S_y)\ge\frac{\hbar}{2\sqrt2}$. רוברטסון לבדו אינו רואה זאת על קו המשווה.
+
+**בדיקה:** ב-$\ket{+z}$: $\frac{\hbar^2}{4}+\frac{\hbar^2}{4}+0=\frac{\hbar^2}{2}$. על קו המשווה ב-$\phi=60^\circ$: $(\Delta S_x)^2=\frac{\hbar^2}{4}\cdot\frac34$ ו-$(\Delta S_y)^2=\frac{\hbar^2}{4}\cdot\frac14$, וסכומם $\frac{\hbar^2}{4}$, שוויון ב-(ב), כמו שצריך.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-3-4" title="גדלים תואמים עם ניוון: מה אפשר לקבוע">
+
+ב-$\mathbb C^3$, עם הבסיס $\ket1,\ket2,\ket3$:
+
+$$
+\hat A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix},\qquad \hat B=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&2\end{pmatrix}.
+$$
+
+קבעו אם כל טענה נכונה, ונמקו.
+
+(א) $\hat A$ ו-$\hat B$ תואמים.
+
+(ב) $\ket1$ הוא וקטור עצמי של $\hat A$, ולכן גם של $\hat B$.
+
+(ג) יש מצב שבו $\Delta A=\Delta B=0$ ו-$\langle\hat B\rangle=1$; ומדידה של שני הגדלים קובעת את המצב עד כדי פאזה גלובלית.
+
+(ד) מודדים $\hat B$ ומקבלים את התוצאה $b=-1$, אחר כך $\hat A$, ואחר כך שוב $\hat B$: המדידה האחרונה תיתן $b=-1$ בוודאות.
+
+<Solution>
+
+**נתון:** שתי המטריצות; $\hat A$ מנוון (הערך $1$ פעמיים).
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** $\hat A$ הוא $\hat 1$ על המרחב שנפרש על ידי $\ket1,\ket2$, ו-$\hat B$ פועל שם כמו $\sigma_y$. לכן הבסיס המשותף הוא וקטורי העצמי של $\sigma_y$ בבלוק הזה, ו-$\ket3$.
+
+**פתרון:** (א) **נכון.** $\hat A\hat B$ כופל את השורה השלישית של $\hat B$ במינוס אחד, ו-$\hat B\hat A$ את העמודה השלישית; בשני המקרים יוצא $\begin{pmatrix}0&-i&0\\i&0&0\\0&0&-2\end{pmatrix}$.
+
+(ב) **לא נכון.** $\hat B\ket1=i\ket2$, שאינו כפולה של $\ket1$. משפט 2.5.1 מבטיח בסיס משותף, אבל בתוך המרחב העצמי המנוון של $\hat A$ צריך לבחור את הבסיס שמלכסן את $\hat B$ (מסקנה 2.5.2).
+
+(ג) **נכון.** בבלוק העליון $\hat B$ הוא $\sigma_y$, עם הווקטורים העצמיים $\ket{b_\pm}=\frac{1}{\sqrt2}(\ket1\pm i\ket2)$ והערכים $\pm1$: $\hat B\ket{b_+}=\frac{1}{\sqrt2}(\hat B\ket1+i\hat B\ket2)=\frac{1}{\sqrt2}(i\ket2+\ket1)=\ket{b_+}$. שניהם במרחב העצמי של $A=1$. במצב $\ket{b_+}$, לפי טענה 3.2.4, $\Delta A=\Delta B=0$ ו-$\langle\hat B\rangle=1$. הבסיס המשותף $\ket{b_+},\ket{b_-},\ket3$ מתויג בזוגות $(a,b)=(1,1),(1,-1),(-1,2)$, השונים זה מזה; לכן זוג התוצאות קובע את וקטור הבסיס, ו-$\{\hat A,\hat B\}$ קבוצה שלמה של גדלים נצפים מתחלפים (הגדרה 2.5.3).
+
+(ד) **נכון.** זו טענה 3.3.4 (א) עם התפקידים של $\hat A$ ו-$\hat B$ מוחלפים. בפרט: אחרי $b=-1$ המצב $\ket{b_-}$, שנמצא במרחב העצמי של $A=1$; מדידת $\hat A$ נותנת $1$ בוודאות ואינה משנה אותו, ו-$\hat B$ שוב נותן $b=-1$.
+
+**בדיקה:** ב-(ג), $\hat A\ket{b_+}=\ket{b_+}$ כי $\hat A$ הוא היחידה על $\ket1,\ket2$. ומדוע $\ket1$ אינו מתאים: $\ket1=\frac{1}{\sqrt2}(\ket{b_+}+\ket{b_-})$, צירוף של שני ערכים עצמיים שונים של $\hat B$, ולכן במצב $\ket1$, $\Delta B=1$ (התוצאות $\pm1$ בהסתברות חצי כל אחת), אף ש-$\Delta A=0$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-3-5" title="הראו: שלושה אופרטורים על C³, שוויון ואי-שוויון חזק">
+
+ב-$\mathbb C^3$ נתונים האופרטורים ההרמיטיים
+
+$$
+\begin{aligned}
+\hat J_x&=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\\
+\hat J_y&=\frac{\hbar}{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix},\\
+\hat J_z&=\hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.
+\end{aligned}
+$$
+
+(א) הראו ש-$[\hat J_x,\hat J_y]=i\hbar\hat J_z$, וכתבו את אי-שוויון רוברטסון ל-$\Delta J_x\,\Delta J_y$.
+
+(ב) חשבו את $\Delta J_x$, את $\Delta J_y$ ואת החסם במצבים $\ket1$ ו-$\ket2$.
+
+(ג) באיזה מהם יש שוויון? הסבירו לפי טענה 3.3.3: מצאו את $\lambda$, או הראו איזה שלב בהוכחה מאבד מידע.
+
+<Solution>
+
+**נתון:** שלוש המטריצות; המצבים $\ket1=(1,0,0)^T$ ו-$\ket2=(0,1,0)^T$.
+
+**מבוקש:** המחליף; אי-הוודאויות והחסם בשני המצבים; ניתוח השוויון.
+
+**רעיון:** המחליף הוא כפל מטריצות. ב-$\ket1$ וב-$\ket2$ ערכי התצפית של $\hat J_x,\hat J_y$ אפס, ולכן $\ket f=\hat J_x\ket\psi$ ו-$\ket g=\hat J_y\ket\psi$ הם פשוט עמודה של כל מטריצה, ו-$\Delta J_x=\lVert f\rVert$.
+
+**פתרון:** (א) נסמן $\hat J_x=\frac{\hbar}{\sqrt2}X$, $\hat J_y=\frac{\hbar}{\sqrt2}Y$. השורה הראשונה של $XY$ היא השורה השנייה של $Y$, השורה השנייה היא סכום השורות הראשונה והשלישית של $Y$, והשלישית שוב השורה השנייה של $Y$; כך
+
+$$
+\begin{aligned}
+XY&=\begin{pmatrix}i&0&-i\\0&0&0\\i&0&-i\end{pmatrix},\quad YX=\begin{pmatrix}-i&0&-i\\0&0&0\\i&0&i\end{pmatrix},\\
+XY-YX&=\begin{pmatrix}2i&0&0\\0&0&0\\0&0&-2i\end{pmatrix}.
+\end{aligned}
+$$
+
+לכן $[\hat J_x,\hat J_y]=\frac{\hbar^2}{2}\cdot2i\,\mathrm{diag}(1,0,-1)=i\hbar\hat J_z$, ולפי משפט 3.3.2 $\Delta J_x\,\Delta J_y\ge\frac\hbar2|\langle\hat J_z\rangle|$.
+
+(ב) ב-$\ket1$: $\ket f=\hat J_x\ket1=\frac{\hbar}{\sqrt2}\ket2$ ו-$\ket g=\hat J_y\ket1=\frac{i\hbar}{\sqrt2}\ket2$; ערכי התצפית $\braket{1|\hat J_x|1}=\braket{1|\hat J_y|1}=0$, ולכן $\Delta J_x=\Delta J_y=\frac{\hbar}{\sqrt2}$ והמכפלה $\frac{\hbar^2}{2}$. החסם $\frac\hbar2\cdot\hbar=\frac{\hbar^2}{2}$, כי $\langle\hat J_z\rangle=\hbar$.
+
+ב-$\ket2$: $\ket f=\frac{\hbar}{\sqrt2}(\ket1+\ket3)$ ו-$\ket g=\frac{\hbar}{\sqrt2}(-i\ket1+i\ket3)$, שוב עם ערכי תצפית אפס, ולכן $\Delta J_x=\Delta J_y=\hbar$ והמכפלה $\hbar^2$. החסם $0$, כי $\langle\hat J_z\rangle=0$.
+
+(ג) ב-$\ket1$ יש שוויון: $\ket f=-i\ket g$, כלומר $\lambda=-1$, ממשי. ב-$\ket2$ אי-השוויון חזק, והשלב שמאבד מידע הוא קושי-שוורץ: $\braket{f|g}=\frac{\hbar^2}{2}(1\cdot(-i)+1\cdot i)=0$, כלומר $\ket f\perp\ket g$, רחוקים ככל האפשר מלהיות מקבילים. כאן $|z|=0$ בעוד ש-$\lVert f\rVert\lVert g\rVert=\hbar^2$.
+
+**בדיקה:** בדוגמה 6 נראה שב-$\mathbb C^2$ הקטים $\ket f,\ket g$ תמיד מקבילים; כאן, ב-$\mathbb C^3$, יש מקום לשני כיוונים ניצבים ל-$\ket\psi$, ולכן קושי-שוורץ יכול להיות חזק. ויחידות: $\hat J$ ביחידות $\hbar$, המכפלה והחסם ביחידות $\hbar^2$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-3-3-6" title="הוכיחו: חסם חזק יותר, ולמה בספין חצי הוא מדויק">
+
+(א) הוכיחו שלכל שני גדלים נצפים ולכל מצב מנורמל
+
+$$
+(\Delta A\,\Delta B)^2\ge\frac14\left|\langle[\hat A,\hat B]\rangle\right|^2+\left(\tfrac12\langle\hat A\hat B+\hat B\hat A\rangle-\langle\hat A\rangle\langle\hat B\rangle\right)^2 .
+$$
+
+(ב) הוכיחו שב-$\mathbb C^2$ האי-שוויון של (א) הוא תמיד שוויון.
+
+(ג) הסיקו מ-(א) ו-(ב), בלי לחזור על החשבון של שלב 5 בגזירה של תוצאה 3.3.5, את הנוסחה $(\Delta S_x\Delta S_y)^2-\left(\frac\hbar2\langle\hat S_z\rangle\right)^2=\frac{\hbar^4}{64}\sin^4\theta\sin^22\phi$.
+
+<Solution>
+
+**נתון:** הסימונים של ההוכחה של משפט 3.3.2: $\ket f$, $\ket g$, $z=\braket{f|g}$, $a=\langle\hat A\rangle$, $b=\langle\hat B\rangle$.
+
+**מבוקש:** חסם שאינו זורק את $\mathrm{Re}\,z$; שוויון בממד 2; הנוסחה לספין.
+
+**רעיון:** בהוכחה של רוברטסון זרקנו את $(\mathrm{Re}\,z)^2$. אם שומרים אותו מקבלים (א). ב-$\mathbb C^2$ השלב היחיד שנשאר, קושי-שוורץ, הוא שוויון, כי $\ket f$ ו-$\ket g$ שניהם ניצבים ל-$\ket\psi$, ובמרחב דו-ממדי יש רק כיוון אחד כזה.
+
+**הוכחה:** (א) לפי שלבים 3 ו-4 של ההוכחה, $(\Delta A\Delta B)^2\ge|z|^2=(\mathrm{Re}\,z)^2+(\mathrm{Im}\,z)^2$, ולפי שלב 7, $(\mathrm{Im}\,z)^2=\frac14|\langle[\hat A,\hat B]\rangle|^2$. לפי שלב 5, $z+z^*=\braket{\psi|\hat A'\hat B'+\hat B'\hat A'|\psi}$. פותחים סוגריים כמו בשלב 6, אבל עכשיו בסכום:
+
+$$
+\hat A'\hat B'+\hat B'\hat A'=\hat A\hat B+\hat B\hat A-2b\hat A-2a\hat B+2ab\,\hat 1,
+$$
+
+וערך התצפית שלו $\langle\hat A\hat B+\hat B\hat A\rangle-2ab-2ab+2ab=\langle\hat A\hat B+\hat B\hat A\rangle-2ab$. לכן $\mathrm{Re}\,z=\frac{z+z^*}{2}=\frac12\langle\hat A\hat B+\hat B\hat A\rangle-ab$, וזה (א).
+
+(ב) $\braket{\psi|f}=\braket{\psi|\hat A|\psi}-a\braket{\psi|\psi}=a-a=0$, ובאותו אופן $\braket{\psi|g}=0$. ב-$\mathbb C^2$, עם $\ket\psi=(c_1,c_2)^T\ne0$, הקטים $(u_1,u_2)^T$ הניצבים ל-$\ket\psi$ מקיימים משוואה לינארית אחת, $c_1^*u_1+c_2^*u_2=0$, ולכן הם כל הכפולות של $(-c_2^*,c_1^*)^T$. לכן $\ket f$ ו-$\ket g$ כפולות של אותו קט, כלומר מקבילים, ולפי משפט 2.1.4 $|z|=\lVert f\rVert\lVert g\rVert$. אז שני האי-שוויונות בשרשרת של (א) הם שוויונות.
+
+(ג) לפי טענה 3.2.6, $\sigma_x\sigma_y=i\sigma_z$ ו-$\sigma_y\sigma_x=-i\sigma_z$ (הצמוד של הראשונה), ולכן $\hat S_x\hat S_y+\hat S_y\hat S_x=0$. לפי (א) ו-(ב), ולפי ערכי התצפית בשלב 3 של הגזירה של תוצאה 3.3.5:
+
+$$
+\begin{aligned}
+&(\Delta S_x\Delta S_y)^2-\left(\tfrac\hbar2\langle\hat S_z\rangle\right)^2=\langle\hat S_x\rangle^2\langle\hat S_y\rangle^2\\
+&=\tfrac{\hbar^4}{16}\sin^4\theta\cos^2\phi\sin^2\phi=\tfrac{\hbar^4}{64}\sin^4\theta\sin^22\phi .
+\end{aligned}
+$$
+
+**בדיקה:** התוצאה זהה לתוצאה 3.3.5 (ג), בדרך אחרת לגמרי. והיא מסבירה את המבנה: בספין חצי קושי-שוורץ תמיד הדוק, ולכן השוויון ברוברטסון תלוי רק בשאלה אם $\mathrm{Re}\,z=-\langle\hat S_x\rangle\langle\hat S_y\rangle$ מתאפס, כלומר אם אחד מ-$\langle\hat S_x\rangle,\langle\hat S_y\rangle$ אפס: המישורים yz ו-xz. ב-$\mathbb C^3$ (דוגמה 5) זה לא נכון יותר.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-3.3-robertson-statement', 'Q-3.3-commutator-imaginary', 'Q-3.3-disturbance', 'Q-3.3-bound-spin', 'Q-3.3-commuting-degenerate']}
+/>
+
+<Watch id="v-3-3-mit-robertson" title="הוכחת אי-שוויון אי-הוודאות ומצבי השוויון (רשות, באנגלית)">
+
+הרצאה 10 של הקורס 8.05 ב-MIT (סתיו 2013, מרצה: פרופ' ברטון צוויבך). הקטע מהדקה השמינית ועד בערך הדקה ה-39: הניסוח לשני אופרטורים הרמיטיים, ההוכחה דרך אי-שוויון שוורץ, והתנאים לשוויון. השוו להוכחה של משפט 3.3.2 ולטענה 3.3.3: איך הוא מטפל בחלק הממשי שנזרק, ואיפה מופיע אצלו המספר הממשי $\lambda$. אחרי הקטע ההרצאה עוברת לאי-ודאות של אנרגיה וזמן, שאינה חלק מהשיעור הזה.
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **הגדרה 3.3.1:** גדלים נצפים תואמים הם גדלים מתחלפים, $[\hat A,\hat B]=0$.
+- **משפט 3.3.2 (רוברטסון):** $\Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle|$. ההוכחה: $\Delta A=\lVert f\rVert$, $\Delta B=\lVert g\rVert$; קושי-שוורץ; $|z|\ge|\mathrm{Im}\,z|$; והחלק המדומה של $\braket{f|g}$ הוא חצי ערך התצפית של המחליף, שהוא מדומה טהור כי המחליף אנטי-הרמיטי. החסם תלוי במצב, ויכול להתאפס.
+- **טענה 3.3.3:** שוויון אם ורק אם $(\hat A-\langle\hat A\rangle)\ket\psi=i\lambda(\hat B-\langle\hat B\rangle)\ket\psi$ עם $\lambda$ **ממשי** (כולל $0$), או $(\hat B-\langle\hat B\rangle)\ket\psi=0$. קטים מקבילים עם מקדם ממשי אינם מספיקים.
+- **טענה 3.3.4:** לגדלים תואמים יש בסיס עצמי משותף, שבו שניהם חדים, ומדידה של אחד אינה מוחקת תוצאה של השני. לגדלים שאינם מתחלפים אין בסיס כזה, אבל ייתכן וקטור עצמי משותף בודד. ל-$\hat S_x,\hat S_y$ אין אף אחד.
+- **תוצאה 3.3.5:** $\Delta S_x\Delta S_y\ge\frac\hbar2|\langle\hat S_z\rangle|$; ב-$\ket{+\hat n}$, $(\Delta S_x)^2=\frac{\hbar^2}{4}(1-\sin^2\theta\cos^2\phi)$, $(\Delta S_y)^2=\frac{\hbar^2}{4}(1-\sin^2\theta\sin^2\phi)$, וההפרש בין הריבועים $\frac{\hbar^4}{64}\sin^4\theta\sin^22\phi$: שוויון בדיוק במישורים xz ו-yz.
+- **המשמעות:** רוברטסון הוא תכונה של המצב, על מדידות נפרדות בעותקים שונים, ולא תוצאה של מכשיר מפריע. ההפרעה של מדידה (קריסת המצב) היא תופעה אחרת.
+
+<Formula tex="\begin{aligned}\Delta A\,\Delta B&\ge\frac12\left|\langle[\hat A,\hat B]\rangle\right|,\\ \Delta S_x\,\Delta S_y&\ge\frac\hbar2\left|\langle\hat S_z\rangle\right|\end{aligned}" label="משפט 3.3.2 ותוצאה 3.3.5: אי-שוויון רוברטסון" />
+
+<Formula tex="(\hat A-\langle\hat A\rangle)\ket\psi=i\lambda\,(\hat B-\langle\hat B\rangle)\ket\psi,\quad\lambda\in\mathbb R" label="טענה 3.3.3: תנאי השוויון" />
+
+<Formula tex="\begin{aligned}(\Delta S_x)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\cos^2\phi\right),\\ (\Delta S_y)^2&=\frac{\hbar^2}{4}\left(1-\sin^2\theta\sin^2\phi\right)\end{aligned}" label="תוצאה 3.3.5: אי-ודאויות במצב |+n⟩" />
+
+<Revisit id="pred-3-3" />
+
+</Summary>
+
+</Page>

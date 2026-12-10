@@ -23,7 +23,7 @@
   symbol: '\hat U(t)=e^{-i\hat Ht/\hbar}'
   definition: >-
     האופרטור שמעביר את המצב מרגע $0$ לרגע $t$: $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$. להמילטוניאן שאינו תלוי בזמן
-    $\hat U(t)=e^{-i\hat Ht/\hbar}=\sum_ne^{-iE_nt/\hbar}\ket{n}\bra{n}$, והוא אוניטרי: $\hat U^\dagger\hat U=\mathbb 1$.
+    $\hat U(t)=e^{-i\hat Ht/\hbar}=\sum_ne^{-iE_nt/\hbar}\ket{n}\bra{n}$, והוא אוניטרי: $\hat U^\dagger\hat U=\hat 1$.
   reject: []
   lesson: '3.4'
 - id: stationary-state
@@ -33,5 +33,24 @@
   definition: >-
     מצב עצמי של ההמילטוניאן, $\hat H\ket E=E\ket E$. הוא מתפתח רק בפאזה גלובלית, $e^{-iEt/\hbar}\ket E$, ולכן כל
     ההסתברויות וכל ערכי התצפית בו קבועים בזמן. צירוף של מצבים עצמיים עם אנרגיות שונות אינו סטציונרי.
+  reject: []
+  lesson: '3.4'
+- id: closed-system
+  term: מערכת סגורה
+  en: closed (isolated) system
+  definition: >-
+    מערכת שאינה מחליפה דבר עם סביבתה: אין חלקיקים, אנרגיה או הסתברות שיוצאים ממנה או נכנסים אליה. לפי הנחת
+    היסוד 3.4.1 היא מתפתחת לפי משוואת שרדינגר עם המילטוניאן הרמיטי, ולכן הנורמה של המצב שלה נשמרת. מטריצה
+    לא הרמיטית במקום ההמילטוניאן היא מודל אפקטיבי של מערכת שאינה סגורה, למשל של רמה שדועכת.
+  reject: []
+  lesson: '3.4'
+- id: bohr-frequency
+  term: תדירות בוהר
+  en: Bohr (angular) frequency
+  symbol: '\omega_{21}=\frac{E_2-E_1}{\hbar}'
+  definition: >-
+    תדירות הזווית $\omega_{21}=\frac{E_2-E_1}{\hbar}$ של זוג רמות אנרגיה. בצירוף של שתי הרמות, ערכי התצפית של
+    גדלים נצפים שמחברים אותן מתנודדים בתדירות הזו; זו גם התדירות של האור שנפלט במעבר בין הרמות, כמו בכלל של
+    בוהר (שיעור 1.3).
   reject: []
   lesson: '3.4'

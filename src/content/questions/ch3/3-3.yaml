@@ -66,7 +66,7 @@ questions:
         misconception: MC-c3-robertson-constant-bound
       - text: 'כי מכפלה של שתי מטריצות הרמיטיות היא תמיד מטריצה מדומה'
         feedback: >-
-          $\sigma_x\sigma_x=\mathbb 1$ ממשית, ו-$\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ממשית ואינה הרמיטית.
+          $\sigma_x\sigma_x=\hat 1$ ממשית, ו-$\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ממשית ואינה הרמיטית.
           מה שנכון הוא שהמחליף אנטי-הרמיטי.
 
   - id: Q-3.3-disturbance
@@ -115,7 +115,7 @@ questions:
     answer: 0.07
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\tfrac{7}{100}\hbar^2$. $\hat S_x^2=\hat S_y^2=\tfrac{\hbar^2}{4}\mathbb 1$, ולכן $\Delta S_x^2=\tfrac{\hbar^2}{4}-(0.48\hbar)^2=0.0196\,\hbar^2$,
+      נכון, $\tfrac{7}{100}\hbar^2$. $\hat S_x^2=\hat S_y^2=\tfrac{\hbar^2}{4}\hat 1$, ולכן $\Delta S_x^2=\tfrac{\hbar^2}{4}-(0.48\hbar)^2=0.0196\,\hbar^2$,
       $\Delta S_x=0.14\,\hbar$, ו-$\Delta S_y=\tfrac\hbar2$. החסם $\tfrac\hbar2|\langle\hat S_z\rangle|=\tfrac\hbar2\cdot\tfrac{7}{50}\hbar=0.07\,\hbar^2$:
       שוויון.
     wrongFeedback: >-
@@ -220,7 +220,7 @@ questions:
           $\ket1$ הוא וקטור עצמי של $\hat A$ ואינו וקטור עצמי של $\hat B$. מתחלפים מבטיחים בסיס משותף, לא שכל וקטור
           עצמי של אחד שייך לשני.
         misconception: MC-c3-commuting-any-eigenbasis
-    hints: ['$\hat A=\mathbb 1$ על המרחב של $\ket1,\ket2$.']
+    hints: ['$\hat A=\hat 1$ על המרחב של $\ket1,\ket2$.']
 
   - id: Q-3.3-sequence-compatible
     type: numeric

@@ -1,0 +1,31 @@
+# Videos of lesson 2.1 (state vectors and Dirac notation). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds (603 s and 4853 s); the caption track list
+# of the Quantum Sense video has a human English track, the MIT lecture a human "CC (English)" track. Found through a
+# YouTube search for the lecture title and for "bra ket notation quantum mechanics inner product". No Hebrew video on
+# Dirac notation was found in this session.
+- id: v-2-1-qs-bras
+  youtubeId: lRR-qgjaKlg
+  title: 'Ch 6: What are bras and bra-ket notation? | Maths of Quantum Mechanics'
+  channel: Quantum Sense
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת והתיאור של הסרטון: פרק 6 בסדרה באנימציה על המתמטיקה של מכניקת הקוונטים, שמסביר באופן אינטואיטיבי מה
+    הברא ולמה צריך אותו, ומה הכוח של סימון הבראקט. השוו להגדרה 2.1.2: הברא כשורה של צמודים וכפונקציה לינארית על
+    קטים.
+  verified: 2026-12-10
+- id: v-2-1-mit-braket
+  youtubeId: r2NMWEsNcTs
+  title: "9. Dirac's Bra and Ket Notation"
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 81
+  why: >-
+    לפי התיאור של ההרצאה (MIT 8.05, סתיו 2013, מרצה: פרופ' ברטון צוויבך): מעבר ממכפלות פנימיות לסימון הבראקט, ומשם
+    לאופרטורי היטל, לצמוד של אופרטור ולאופרטורים הרמיטיים ואוניטריים. לשיעור הזה רלוונטי החלק על המכפלה הפנימית
+    והברא; השאר שייך לשיעורים 2.2 ו-2.3.
+  verified: 2026-12-10

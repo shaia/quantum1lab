@@ -1,0 +1,528 @@
+# Workbook of lesson 2.3 — linear operators.
+# Objectives (src/course.ts):
+#   OBJ-2.3-1  represent a linear operator as a matrix in a given basis and compute its action on a state
+#   OBJ-2.3-2  compute the Hermitian adjoint of an operator, of a product and of a ket-bra
+#   OBJ-2.3-3  compute the commutator of two operators and use commutator identities
+#   OBJ-2.3-4  recognise Hermitian, unitary and projection operators by their properties
+# Every matrix, product, commutator, adjoint and norm below was recomputed with sympy on 2026-12-10
+# (screens/tools/lesson-2.3.py, sections "Workbook", "c1" and "c2").
+lesson: '2.3'
+practice:
+  - id: W-2.3-01
+    level: basic
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      אופרטור לינארי על $\mathbb{C}^2$ פועל כך: $\hat A\ket{1}=2\ket{2}$ ו-$\hat A\ket{2}=\ket{1}-i\ket{2}$.
+
+      (א) כתבו את המטריצה $A$, ואת $\hat A$ כסכום של אופרטורי קט-ברא.
+
+      (ב) חשבו את $\hat A\ket{\psi}$ ל-$\ket{\psi}=i\ket{1}+\ket{2}$, ואת $\lVert\hat A\psi\rVert$ ואת $\lVert\psi\rVert$.
+
+      (ג) מהם $\braket{2|\hat A|1}$ ו-$\braket{1|\hat A|2}$? האם מ-(ב) נובע ש-$\hat A$ שומר נורמות?
+    answer: >-
+      (א) $A=\begin{pmatrix}0&1\\ 2&-i\end{pmatrix}$, $\hat A=2\ket{2}\bra{1}+\ket{1}\bra{2}-i\ket{2}\bra{2}$. (ב) $\hat A\ket{\psi}=\ket{1}+i\ket{2}$, ושתי
+      הנורמות $\sqrt{2}$. (ג) $2$ ו-$1$; לא: $\lVert\hat A\ket{1}\rVert=2$.
+    solution:
+      - kind: idea
+        text: >-
+          העמודה ה-$n$ של המטריצה היא הרכיבים של $\hat A\ket{n}$ (השיעור, "העמודה ה-$n$ היא $\hat A\ket{n}$"), והפעולה על קט כללי
+          היא כפל מטריצה בעמודה (טענה 2.3.2(א)).
+      - kind: step
+        text: >-
+          (א) $\hat A\ket{1}=2\ket{2}$ נותן את העמודה הראשונה $\begin{pmatrix}0\\ 2\end{pmatrix}$, ו-$\hat A\ket{2}=\ket{1}-i\ket{2}$ את השנייה
+          $\begin{pmatrix}1\\ -i\end{pmatrix}$. לפי טענה 2.3.2(ג), עם $A_{21}=2$, $A_{12}=1$, $A_{22}=-i$:
+          $\hat A=2\ket{2}\bra{1}+\ket{1}\bra{2}-i\ket{2}\bra{2}$.
+      - kind: computation
+        text: >-
+          (ב) לפי הלינאריות $\hat A\ket{\psi}=i\hat A\ket{1}+\hat A\ket{2}=2i\ket{2}+\ket{1}-i\ket{2}=\ket{1}+i\ket{2}$. לפי טענה 2.2.3
+          $\lVert\hat A\psi\rVert^2=1+|i|^2=2$ ו-$\lVert\psi\rVert^2=|i|^2+1=2$.
+      - kind: step
+        text: >-
+          (ג) $\braket{2|\hat A|1}=A_{21}=2$ ו-$\braket{1|\hat A|2}=A_{12}=1$. שוויון הנורמות ב-(ב) הוא מקרה: $\hat A\ket{1}=2\ket{2}$ באורך
+          $2$, ולכן $\hat A$ אינו שומר נורמות, ולפי טענה 2.3.8(ב) אינו אוניטרי.
+      - kind: check
+        text: >-
+          במטריצות: $\begin{pmatrix}0&1\\ 2&-i\end{pmatrix}\begin{pmatrix}i\\ 1\end{pmatrix}=\begin{pmatrix}1\\ 2i-i\end{pmatrix}=\begin{pmatrix}1\\ i\end{pmatrix}$, כמו ב-(ב).
+      - kind: result
+        text: >-
+          $A=\begin{pmatrix}0&1\\ 2&-i\end{pmatrix}$; $\hat A\ket{\psi}=\ket{1}+i\ket{2}$, $\lVert\hat A\psi\rVert=\lVert\psi\rVert=\sqrt{2}$; $A_{21}=2$, $A_{12}=1$;
+          $\hat A$ אינו שומר נורמות.
+
+  - id: W-2.3-02
+    level: basic
+    objectives: [OBJ-2.3-2]
+    prompt: >-
+      (א) חשבו את $B^\dagger$ ל-$B=\begin{pmatrix}1&i&0\\ 2&0&1-i\\ 0&3i&4\end{pmatrix}$, ובדקו ש-$(B^\dagger)^\dagger=B$.
+
+      (ב) ב-$\mathbb{C}^3$, $\hat O=3\ket{1}\bra{2}-2i\ket{2}\bra{3}$. כתבו את $\hat O^\dagger$ כסכום של אופרטורי קט-ברא וכמטריצה.
+
+      (ג) חשבו את $\braket{3|\hat O^\dagger|2}$ בשתי דרכים: מ-(ב), ומ-$\braket{2|\hat O|3}$.
+    answer: >-
+      (א) $B^\dagger=\begin{pmatrix}1&2&0\\ -i&0&-3i\\ 0&1+i&4\end{pmatrix}$. (ב) $\hat O^\dagger=3\ket{2}\bra{1}+2i\ket{3}\bra{2}$. (ג) $2i$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי טענה 2.3.4: $(B^\dagger)_{mn}=B_{nm}^*$ (שחלוף וצמוד), $(c\hat A+d\hat B)^\dagger=c^*\hat A^\dagger+d^*\hat B^\dagger$, ו-$(\ket{a}\bra{b})^\dagger=\ket{b}\bra{a}$.
+      - kind: computation
+        text: >-
+          (א) השורה הראשונה של $B^\dagger$ היא העמודה הראשונה של $B$, צמודה: $(1,2,0)$. השנייה: הצמודים של $(i,0,3i)$, כלומר
+          $(-i,0,-3i)$. השלישית: הצמודים של $(0,1-i,4)$, כלומר $(0,1+i,4)$. עוד פעם שחלוף וצמוד מחזיר את $B$, כי $(z^*)^*=z$.
+      - kind: computation
+        text: >-
+          (ב) $\hat O^\dagger=3^*\left(\ket{1}\bra{2}\right)^\dagger+(-2i)^*\left(\ket{2}\bra{3}\right)^\dagger=3\ket{2}\bra{1}+2i\ket{3}\bra{2}$, ובמטריצה
+          $O^\dagger=\begin{pmatrix}0&0&0\\ 3&0&0\\ 0&2i&0\end{pmatrix}$, המשוחלפת והצמודה של $O=\begin{pmatrix}0&3&0\\ 0&0&-2i\\ 0&0&0\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          (ג) מ-(ב): $\braket{3|\hat O^\dagger|2}=2i\braket{3|3}\braket{2|2}=2i$. מההגדרה: $\braket{3|\hat O^\dagger|2}=\braket{2|\hat O|3}^*=(-2i)^*=2i$.
+      - kind: check
+        text: >-
+          האלכסון של $B$ ממשי, אבל $B$ אינה הרמיטית: $B_{12}=i$ ו-$B_{21}^*=2$. והאיבר שאינו אפס ב-$O^\dagger$ בשורה $3$, עמודה $2$, הוא האיבר של
+          $O$ בשורה $2$, עמודה $3$, צמוד.
+      - kind: result
+        text: '$B^\dagger=\begin{pmatrix}1&2&0\\ -i&0&-3i\\ 0&1+i&4\end{pmatrix}$; $\hat O^\dagger=3\ket{2}\bra{1}+2i\ket{3}\bra{2}$; $\braket{3|\hat O^\dagger|2}=2i$.'
+
+  - id: W-2.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.3-4]
+    prompt: >-
+      לכל אחת מהמטריצות קבעו אם היא הרמיטית, אוניטרית, היטל (אפשר יותר מתכונה אחת, או אף אחת), ונמקו בשורה:
+      $M_1=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, $M_2=\begin{pmatrix}1&0\\ 0&i\end{pmatrix}$, $M_3=\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$,
+      $M_4=\frac12\begin{pmatrix}1&-i\\ i&1\end{pmatrix}$, $M_5=2\cdot\hat 1$.
+    answer: >-
+      $M_1$: הרמיטית ואוניטרית. $M_2$: אוניטרית בלבד. $M_3$: הרמיטית והיטל. $M_4$: הרמיטית והיטל. $M_5$: הרמיטית בלבד.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 2.3.7: הרמיטית $A_{mn}=A_{nm}^*$; אוניטרית $U^\dagger U=\hat 1$, כלומר עמודות אורתונורמליות (טענה 2.3.8(ב)); היטל
+          $P^2=P=P^\dagger$.
+      - kind: step
+        text: >-
+          $M_1$: ממשית וסימטרית, ולכן הרמיטית; העמודות הן וקטורי הבסיס בסדר הפוך, ולכן אוניטרית; $M_1^2=\hat 1\neq M_1$, ולכן אינה היטל.
+          $M_2$: $(M_2)_{22}=i$ אינו ממשי, ולכן אינה הרמיטית (וגם לא היטל); העמודות $\begin{pmatrix}1\\ 0\end{pmatrix}$ ו-$\begin{pmatrix}0\\ i\end{pmatrix}$
+          אורתונורמליות, ולכן אוניטרית.
+      - kind: step
+        text: >-
+          $M_3=\ket{1}\bra{1}$: היטל לפי טענה 2.3.8(ד), ולכן גם הרמיטית; העמודה השנייה אפס, ולכן אינה אוניטרית. $M_4=\ket{w}\bra{w}$ עם
+          $\ket{w}=\frac{1}{\sqrt{2}}\left(\ket{1}+i\ket{2}\right)$: האיברים $w_mw_n^*$ הם $\frac12\cdot1$, $\frac12\cdot(-i)$, $\frac12\cdot i$, $\frac12\cdot1$, ו-$\lVert w\rVert=1$,
+          ולכן לפי 2.3.8(ד) היטל והרמיטית; היא אינה אוניטרית, כי היא שולחת את $\ket{1}-i\ket{2}$, הניצב ל-$\ket{w}$, לאפס.
+      - kind: step
+        text: >-
+          $M_5$: ממשית ואלכסונית, ולכן הרמיטית; $M_5^\dagger M_5=4\cdot\hat 1$, ולכן אינה אוניטרית; $M_5^2=4\cdot\hat 1\neq M_5$, ולכן אינה היטל.
+      - kind: check
+        text: >-
+          $M_4^2=\frac14\begin{pmatrix}2&-2i\\ 2i&2\end{pmatrix}=M_4$, ו-$|\det M_2|=|i|=1$, כמו שאוניטריות דורשת. ו-$M_4$ מראה שהיטל יכול להכיל איברים מדומים.
+      - kind: result
+        text: '$M_1$ הרמיטית ואוניטרית; $M_2$ אוניטרית; $M_3$ ו-$M_4$ הרמיטיות והיטלים; $M_5$ הרמיטית בלבד.'
+
+  - id: W-2.3-04
+    level: mid
+    objectives: [OBJ-2.3-3]
+    prompt: >-
+      (א) הוכיחו את זהות יעקובי: לכל שלושה אופרטורים,
+      $[\hat A,[\hat B,\hat C]]+[\hat B,[\hat C,\hat A]]+[\hat C,[\hat A,\hat B]]=0$.
+
+      (ב) הסיקו: אם $\hat A$ מתחלף עם $\hat B$ ועם $\hat C$, הוא מתחלף גם עם $[\hat B,\hat C]$.
+
+      (ג) בדקו את (א) עם $\hat D,\hat E,\hat F$ של דוגמה 4 בשיעור, בעזרת $[\hat D,\hat E]=2\hat E$ ו-$[\hat D,\hat F]=-2\hat F$: חשבו כל אחד משלושת האיברים.
+    answer: >-
+      (ג) $[\hat D,[\hat E,\hat F]]=0$, $[\hat E,[\hat F,\hat D]]=2\hat D$, $[\hat F,[\hat D,\hat E]]=-2\hat D$; הסכום אפס.
+    solution:
+      - kind: idea
+        text: >-
+          פותחים כל מחליף כפול לארבע מכפלות של שלושה אופרטורים. יש שש מכפלות אפשריות של $\hat A,\hat B,\hat C$, וכל אחת מופיעה פעמיים, פעם בסימן
+          פלוס ופעם בסימן מינוס.
+      - kind: computation
+        text: >-
+          (א) $[\hat A,[\hat B,\hat C]]=\hat A\hat B\hat C-\hat A\hat C\hat B-\hat B\hat C\hat A+\hat C\hat B\hat A$. החלפה מעגלית
+          $\hat A\to\hat B\to\hat C\to\hat A$ נותנת $[\hat B,[\hat C,\hat A]]=\hat B\hat C\hat A-\hat B\hat A\hat C-\hat C\hat A\hat B+\hat A\hat C\hat B$, ועוד אחת
+          $[\hat C,[\hat A,\hat B]]=\hat C\hat A\hat B-\hat C\hat B\hat A-\hat A\hat B\hat C+\hat B\hat A\hat C$. בסכום: $\hat A\hat B\hat C$ מופיע בפלוס בראשון ובמינוס
+          בשלישי; $\hat A\hat C\hat B$ במינוס בראשון ובפלוס בשני; $\hat B\hat C\hat A$ במינוס בראשון ובפלוס בשני; $\hat C\hat B\hat A$ בפלוס בראשון ובמינוס
+          בשלישי; $\hat B\hat A\hat C$ במינוס בשני ובפלוס בשלישי; $\hat C\hat A\hat B$ במינוס בשני ובפלוס בשלישי. הסכום אפס.
+      - kind: step
+        text: >-
+          (ב) אם $[\hat A,\hat B]=[\hat A,\hat C]=0$, אז לפי טענה 2.3.6(א) גם $[\hat C,\hat A]=0$, ולפי (א)
+          $[\hat A,[\hat B,\hat C]]=-[\hat B,[\hat C,\hat A]]-[\hat C,[\hat A,\hat B]]=-[\hat B,0]-[\hat C,0]=0$.
+      - kind: computation
+        text: >-
+          (ג) $[\hat E,\hat F]=\hat D$, ולכן $[\hat D,[\hat E,\hat F]]=[\hat D,\hat D]=0$. $[\hat F,\hat D]=-[\hat D,\hat F]=2\hat F$, ולכן
+          $[\hat E,[\hat F,\hat D]]=2[\hat E,\hat F]=2\hat D$. $[\hat D,\hat E]=2\hat E$, ולכן $[\hat F,[\hat D,\hat E]]=2[\hat F,\hat E]=-2\hat D$. הסכום
+          $0+2\hat D-2\hat D=0$.
+      - kind: check
+        text: >-
+          ב-(ג) כל איבר לחוד אינו אפס, ורק הסכום מתאפס: הבדיקה אינה טריוויאלית. ובמטריצות $2\times2$ אפשר לבדוק גם בכפל ישיר של $D=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$,
+          $E=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$ ו-$F=\begin{pmatrix}0&0\\ 1&0\end{pmatrix}$.
+      - kind: result
+        text: >-
+          זהות יעקובי מתקיימת לכל שלושה אופרטורים; מי שמתחלף עם $\hat B$ ועם $\hat C$ מתחלף עם $[\hat B,\hat C]$; עם $\hat D,\hat E,\hat F$ האיברים $0$, $2\hat D$,
+          $-2\hat D$.
+
+  - id: W-2.3-05
+    level: mid
+    objectives: [OBJ-2.3-3]
+    prompt: >-
+      (א) הראו ש-$[\hat A\hat B,\hat C]=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B$.
+
+      (ב) הוכיחו באינדוקציה: לכל $n\ge1$,
+      $[\hat A,\hat B^n]=\sum_{k=0}^{n-1}\hat B^k[\hat A,\hat B]\hat B^{n-1-k}$ (עם $\hat B^0=\hat 1$).
+
+      (ג) הסיקו שאם $[\hat A,\hat B]$ מתחלף עם $\hat B$, אז $[\hat A,\hat B^n]=n\hat B^{n-1}[\hat A,\hat B]$.
+
+      (ד) ב-$\mathbb{C}^3$, $\hat Q=\ket{2}\bra{2}+2\ket{3}\bra{3}$ ו-$\hat N=\ket{1}\bra{2}+\ket{2}\bra{3}$. חשבו את $[\hat Q,\hat N]$ ואת $\hat N^2$, ואת
+      $[\hat Q,\hat N^2]$ פעמיים: ישירות, ולפי (ג).
+    answer: >-
+      (ד) $[\hat Q,\hat N]=-\hat N$, $\hat N^2=\ket{1}\bra{3}$, $[\hat Q,\hat N^2]=-2\ket{1}\bra{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) היא טענה 2.3.6(ב) "מהצד השני": מחליפים סדר במחליף לפי 2.3.6(א). (ב) היא אותה טענה, מופעלת שוב ושוב על $\hat B^{n+1}=\hat B^n\hat B$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 2.3.6(א) ו-(ב): $[\hat A\hat B,\hat C]=-[\hat C,\hat A\hat B]=-[\hat C,\hat A]\hat B-\hat A[\hat C,\hat B]=[\hat A,\hat C]\hat B+\hat A[\hat B,\hat C]$.
+      - kind: step
+        text: >-
+          (ב) עבור $n=1$ הסכום הוא האיבר $k=0$, כלומר $[\hat A,\hat B]$. אם הנוסחה נכונה ל-$n$, לפי טענה 2.3.6(ב) עם $\hat B^n$ ו-$\hat B$:
+          $[\hat A,\hat B^{n+1}]=[\hat A,\hat B^n]\hat B+\hat B^n[\hat A,\hat B]=\sum_{k=0}^{n-1}\hat B^k[\hat A,\hat B]\hat B^{n-k}+\hat B^n[\hat A,\hat B]$, והאיבר האחרון הוא
+          האיבר $k=n$ של הנוסחה ל-$n+1$.
+      - kind: step
+        text: >-
+          (ג) אם $[\hat A,\hat B]$ מתחלף עם $\hat B$, מעבירים בכל איבר את $\hat B^{n-1-k}$ לשמאל: כל איבר הוא $\hat B^{n-1}[\hat A,\hat B]$, ויש $n$ איברים.
+      - kind: computation
+        text: >-
+          (ד) $\hat Q\ket{1}=0$, $\hat Q\ket{2}=\ket{2}$, $\hat Q\ket{3}=2\ket{3}$, ו-$\bra{2}\hat Q=\bra{2}$, $\bra{3}\hat Q=2\bra{3}$. לכן $\hat Q\hat N=\ket{2}\bra{3}$ ו-$\hat N\hat Q=\ket{1}\bra{2}+2\ket{2}\bra{3}$,
+          ו-$[\hat Q,\hat N]=-\ket{1}\bra{2}-\ket{2}\bra{3}=-\hat N$. לפי כלל המכפלה של קט-ברא, $\hat N^2=\ket{1}\braket{2|2}\bra{3}=\ket{1}\bra{3}$.
+      - kind: computation
+        text: >-
+          ישירות: $[\hat Q,\hat N^2]=\hat Q\ket{1}\bra{3}-\ket{1}\bra{3}\hat Q=0-2\ket{1}\bra{3}$. לפי (ג), $[\hat Q,\hat N]=-\hat N$ מתחלף עם $\hat N$, ולכן
+          $[\hat Q,\hat N^2]=2\hat N(-\hat N)=-2\hat N^2=-2\ket{1}\bra{3}$.
+      - kind: check
+        text: >-
+          $\hat N^3=\ket{1}\bra{3}\left(\ket{1}\bra{2}+\ket{2}\bra{3}\right)=0$, ולפי (ג) $[\hat Q,\hat N^3]=3\hat N^2(-\hat N)=-3\hat N^3=0$, עקבי. ובמילים: $\hat N$ מוריד את
+          "מספר הקומה" $q$ (הערך של $\hat Q$ על וקטור הבסיס) באחד, ו-$\hat N^2$ בשניים.
+      - kind: result
+        text: '$[\hat A,\hat B^n]=n\hat B^{n-1}[\hat A,\hat B]$ כש-$[\hat A,\hat B]$ מתחלף עם $\hat B$; $[\hat Q,\hat N]=-\hat N$ ו-$[\hat Q,\hat N^2]=-2\ket{1}\bra{3}$.'
+
+  - id: W-2.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.3-2, OBJ-2.3-4]
+    prompt: >-
+      (א) הוכיחו: אם $\hat A$ ו-$\hat B$ הרמיטיים, $\hat A\hat B$ הרמיטי אם ורק אם $[\hat A,\hat B]=0$.
+
+      (ב) הוכיחו: לכל אופרטור $\hat A$, $\hat A^\dagger\hat A$ הרמיטי, ו-$\braket{\psi|\hat A^\dagger\hat A|\psi}=\lVert\hat A\psi\rVert^2\ge0$.
+
+      (ג) נכון או לא נכון: $\hat A^\dagger\hat A=\hat A\hat A^\dagger$ לכל $\hat A$.
+
+      (ד) תנו שני אופרטורים הרמיטיים שהמכפלה שלהם אינה הרמיטית.
+    answer: >-
+      (ג) לא נכון: ל-$\hat E=\ket{1}\bra{2}$, $\hat E^\dagger\hat E=\ket{2}\bra{2}$ ו-$\hat E\hat E^\dagger=\ket{1}\bra{1}$. (ד) למשל $\hat P_1\hat X=\ket{1}\bra{2}$.
+    solution:
+      - kind: theorem
+        text: 'לפי טענה 2.3.4(ב), $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$; ולפי (ה), $(\hat A^\dagger)^\dagger=\hat A$.'
+      - kind: step
+        text: >-
+          (א) $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger=\hat B\hat A$. לכן $\hat A\hat B$ הרמיטי, $(\hat A\hat B)^\dagger=\hat A\hat B$, בדיוק כש-$\hat B\hat A=\hat A\hat B$.
+      - kind: step
+        text: >-
+          (ב) $(\hat A^\dagger\hat A)^\dagger=\hat A^\dagger(\hat A^\dagger)^\dagger=\hat A^\dagger\hat A$. ולפי הגדרה 2.3.3 עם הקט $\hat A\ket{\psi}$ במקום $\ket{\psi}$,
+          ו-$\ket{\phi}=\ket{\psi}$: $\braket{\psi|\hat A^\dagger\hat A\psi}=\braket{\hat A\psi|\hat A\psi}=\lVert\hat A\psi\rVert^2\ge0$.
+      - kind: step
+        text: >-
+          (ג) לא נכון. עם $\hat E=\ket{1}\bra{2}$ ו-$\hat E^\dagger=\ket{2}\bra{1}$ (טענה 2.3.4(ד)): $\hat E^\dagger\hat E=\ket{2}\bra{2}$ ו-$\hat E\hat E^\dagger=\ket{1}\bra{1}$.
+      - kind: step
+        text: >-
+          (ד) $\hat P_1=\ket{1}\bra{1}$ ו-$\hat X=\ket{1}\bra{2}+\ket{2}\bra{1}$ הרמיטיים, ו-$\hat P_1\hat X=\ket{1}\bra{2}$, שהצמוד שלו $\ket{2}\bra{1}$ שונה ממנו. לפי (א)
+          זה קורה כי $[\hat P_1,\hat X]=\ket{1}\bra{2}-\ket{2}\bra{1}\neq0$.
+      - kind: check
+        text: >-
+          ב-(ב), עם $\hat E$: $\braket{\psi|\hat E^\dagger\hat E|\psi}=|\psi_2|^2\ge0$, ואכן $\hat E\ket{\psi}=\psi_2\ket{1}$. ו-(א) מסבירה למה בשיעור 3.1
+          מכפלה של שני גדלים נצפים אינה בהכרח גודל נצפה.
+      - kind: result
+        text: >-
+          (א) $\hat A\hat B$ הרמיטי בדיוק כשהם מתחלפים; (ב) $\hat A^\dagger\hat A$ הרמיטי ו-$\braket{\psi|\hat A^\dagger\hat A|\psi}=\lVert\hat A\psi\rVert^2$; (ג) לא נכון;
+          (ד) $\hat P_1\hat X=\ket{1}\bra{2}$.
+
+  - id: W-2.3-07
+    level: mid
+    objectives: [OBJ-2.3-1]
+    prompt: >-
+      $\hat K=i\ket{1}\bra{2}-i\ket{2}\bra{1}$, עם המטריצה $\begin{pmatrix}0&i\\ -i&0\end{pmatrix}$ בבסיס $\{\ket{1},\ket{2}\}$.
+
+      (א) הראו ש-$\ket{\pm i}=\frac{1}{\sqrt{2}}\left(\ket{1}\pm i\ket{2}\right)$ הם בסיס אורתונורמלי, חשבו את $\hat K\ket{+i}$ ואת $\hat K\ket{-i}$, וכתבו את
+      המטריצה של $\hat K$ בבסיס הזה.
+
+      (ב) כתבו את המטריצה של $\hat K$ בבסיס $\ket{\pm}=\frac{1}{\sqrt{2}}\left(\ket{1}\pm\ket{2}\right)$, לפי $\braket{a|\hat K|b}$ עם $a,b=\pm$.
+
+      (ג) הסבירו למה בכל שלושת הבסיסים ריבוע המטריצה הוא מטריצת היחידה.
+    answer: >-
+      (א) $\hat K\ket{+i}=-\ket{+i}$, $\hat K\ket{-i}=\ket{-i}$, המטריצה $\begin{pmatrix}-1&0\\ 0&1\end{pmatrix}$. (ב) $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$. (ג) $\hat K^2=\hat 1$
+      כאופרטור.
+    solution:
+      - kind: idea
+        text: >-
+          המטריצה של אופרטור בבסיס היא העמודות $\hat K\ket{n}$, כתובות ברכיבים של אותו בסיס. כשיודעים לכתוב את $\hat K\ket{n}$ כצירוף של וקטורי הבסיס החדש,
+          המקדמים הם העמודה.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 2.2.3, $\braket{+i|-i}=\frac12\left(1\cdot1+(i)^*(-i)\right)=\frac12\left(1+(-i)(-i)\right)=\frac12(1-1)=0$, ושתי הנורמות $\sqrt{\frac12(1+1)}=1$. $\hat K\ket{1}=-i\ket{2}$ ו-$\hat K\ket{2}=i\ket{1}$, ולכן
+          $\hat K\ket{+i}=\frac{1}{\sqrt{2}}\left(-i\ket{2}+i\cdot i\ket{1}\right)=-\frac{1}{\sqrt{2}}\left(\ket{1}+i\ket{2}\right)=-\ket{+i}$, ו-$\hat K\ket{-i}=\frac{1}{\sqrt{2}}\left(-i\ket{2}-i\cdot i\ket{1}\right)=\ket{-i}$.
+          המטריצה: $\begin{pmatrix}-1&0\\ 0&1\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          (ב) $\hat K\ket{+}=\frac{1}{\sqrt{2}}\left(-i\ket{2}+i\ket{1}\right)=i\ket{-}$ ו-$\hat K\ket{-}=\frac{1}{\sqrt{2}}\left(-i\ket{2}-i\ket{1}\right)=-i\ket{+}$. לכן
+          $\braket{+|\hat K|+}=\braket{-|\hat K|-}=0$, $\braket{-|\hat K|+}=i$, $\braket{+|\hat K|-}=-i$, והמטריצה $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$.
+      - kind: step
+        text: >-
+          (ג) $\hat K^2=\hat 1$ הוא שוויון בין אופרטורים, בלי בסיס: $\hat K^2\ket{1}=\hat K(-i\ket{2})=-i\cdot i\ket{1}=\ket{1}$, וכך גם $\ket{2}$. לפי טענה 2.3.2(ב) המטריצה של
+          $\hat K^2$ בכל בסיס היא ריבוע המטריצה של $\hat K$ באותו בסיס, והמטריצה של $\hat 1$ בכל בסיס אורתונורמלי היא $\delta_{mn}$.
+      - kind: check
+        text: >-
+          שלוש המטריצות הרמיטיות, כמו ש-$\hat K$ הרמיטי בכל בסיס אורתונורמלי (התנאי $\braket{a|\hat K|b}=\braket{b|\hat K|a}^*$ אינו תלוי בבסיס); והעקבה
+          (סכום האלכסון) של שלושתן $0$.
+      - kind: result
+        text: >-
+          בבסיס $\ket{\pm i}$: $\begin{pmatrix}-1&0\\ 0&1\end{pmatrix}$; בבסיס $\ket{\pm}$: $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$; בכל בסיס ריבוע המטריצה הוא $\hat 1$, כי
+          $\hat K^2=\hat 1$.
+
+  - id: W-2.3-08
+    level: exam
+    objectives: [OBJ-2.3-4]
+    prompt: >-
+      טענה 2.3.8(א) אומרת שלאופרטור הרמיטי $\braket{\psi|\hat A|\psi}$ ממשי לכל $\ket{\psi}$. כאן הכיוון ההפוך.
+
+      (א) הוכיחו: אם $\braket{\psi|\hat A|\psi}$ ממשי לכל $\ket{\psi}\in\mathbb{C}^N$, אז $\hat A$ הרמיטי. הדרכה: השתמשו בתנאי עם $\ket{\psi}=\ket{\phi}+\ket{\chi}$ ועם
+      $\ket{\psi}=\ket{\phi}+i\ket{\chi}$.
+
+      (ב) הראו שהטענה נכשלת במרחב וקטורי ממשי: למטריצה $R=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$, $u^{T}Ru=0$ לכל $u\in\mathbb{R}^2$, אבל $R^{T}\neq R$.
+      איזה קט מרוכב מראה ש-$\braket{\psi|R\psi}$ אינו תמיד ממשי?
+    answer: >-
+      (א) משני התנאים $\braket{\phi|\hat A\chi}=\braket{\chi|\hat A\phi}^*$, כלומר $\hat A^\dagger=\hat A$. (ב) למשל $\ket{\psi}=\frac{1}{\sqrt{2}}\left(\ket{1}+i\ket{2}\right)$:
+      $\braket{\psi|R\psi}=-i$.
+    solution:
+      - kind: idea
+        text: >-
+          המספר $\braket{\psi|\hat A|\psi}$ לכל $\ket{\psi}$ יודע הכול על $\hat A$: מסכום ומהפרש מתאימים של שני קטים "שולפים" את האיברים המעורבים
+          $a=\braket{\phi|\hat A|\chi}$ ו-$b=\braket{\chi|\hat A|\phi}$. התנאי של ממשיות נותן את $a+b$ ואת $i(a-b)$ ממשיים, ומזה $a=b^*$.
+      - kind: computation
+        text: >-
+          (א) נסמן $f(\psi)=\braket{\psi|\hat A|\psi}$. לפי הלינאריות בקט והאנטי-לינאריות בברא:
+          $f(\phi+\chi)=f(\phi)+f(\chi)+a+b$ ו-$f(\phi+i\chi)=f(\phi)+f(\chi)+ia-ib$ (המקדם $i$ יוצא מהברא כ-$-i$, ומשני הצדדים יחד כ-$(-i)(i)=1$).
+          כל ה-$f$ ממשיים, ולכן $a+b$ ממשי ו-$i(a-b)$ ממשי.
+      - kind: computation
+        text: >-
+          $a+b=a^*+b^*$, ומ-$i(a-b)$ ממשי: $a-b=-(a-b)^*=-a^*+b^*$. חיבור שתי המשוואות נותן $2a=2b^*$, כלומר
+          $\braket{\phi|\hat A\chi}=\braket{\chi|\hat A\phi}^*=\braket{\hat A\phi|\chi}$ (טענה 2.1.3(א)). זו ההגדרה 2.3.3 עם $\hat A$ בתפקיד הצמוד, ולפי
+          היחידות של הצמוד (טענה 2.3.4(א)) $\hat A^\dagger=\hat A$.
+      - kind: computation
+        text: >-
+          (ב) $u^{T}Ru=u_1(-u_2)+u_2u_1=0$ לכל $u$ ממשי, ו-$R^{T}=-R\neq R$. במרחב ממשי אי אפשר לבחור את $\ket{\phi}+i\ket{\chi}$, וההוכחה של (א)
+          נשענת בדיוק על זה. עם $\ket{\psi}=\frac{1}{\sqrt{2}}\left(\ket{1}+i\ket{2}\right)$: $R\ket{\psi}=\frac{1}{\sqrt{2}}\left(-i\ket{1}+\ket{2}\right)$, ו-$\braket{\psi|R\psi}=\frac12\left(1\cdot(-i)+(-i)\cdot1\right)=-i$.
+      - kind: check
+        text: >-
+          עם (א) וטענה 2.3.8(א): $\hat A$ הרמיטי אם ורק אם $\braket{\psi|\hat A|\psi}$ ממשי לכל $\ket{\psi}$. לכן התשובה הנכונה לניבוי של השיעור הייתה חייבת להיות
+          "יש קטים שבהם יש לו חלק מדומה": $M$ אינה הרמיטית.
+      - kind: result
+        text: >-
+          (א) $\braket{\psi|\hat A|\psi}\in\mathbb{R}$ לכל $\ket{\psi}$ גורר $\hat A^\dagger=\hat A$; (ב) במרחב ממשי זה נכשל ($R$), ובמרחב מרוכב $R$ נותנת
+          $\braket{\psi|R\psi}=-i$.
+
+  - id: W-2.3-09
+    level: exam
+    objectives: [OBJ-2.3-4]
+    prompt: >-
+      (א) יהיו $a,c$ מספרים מרוכבים עם $|a|^2+|c|^2=1$, ו-$\varphi$ ממשי. הראו שהמטריצה
+      $U=\begin{pmatrix}a&-e^{i\varphi}c^*\\ c&e^{i\varphi}a^*\end{pmatrix}$ אוניטרית, וש-$\det U=e^{i\varphi}$.
+
+      (ב) הוכיחו שכל מטריצה אוניטרית $2\times2$ היא מהצורה הזו.
+
+      (ג) כמה פרמטרים ממשיים קובעים מטריצה אוניטרית $2\times2$? מצאו את $a,c,\varphi$ של $H=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$ ושל סיבוב ממשי
+      $R(\alpha)=\begin{pmatrix}\cos\alpha&-\sin\alpha\\ \sin\alpha&\cos\alpha\end{pmatrix}$.
+    answer: >-
+      (א) $U^\dagger U=(|a|^2+|c|^2)\hat 1=\hat 1$, $\det U=e^{i\varphi}$. (ג) ארבעה; $H$: $a=c=\frac{1}{\sqrt{2}}$, $\varphi=\pi$; $R(\alpha)$: $a=\cos\alpha$, $c=\sin\alpha$, $\varphi=0$.
+    solution:
+      - kind: theorem
+        text: 'לפי טענה 2.3.8(ב), $U$ אוניטרית אם ורק אם העמודות שלה אורתונורמליות.'
+      - kind: computation
+        text: >-
+          (א) העמודה הראשונה $(a,c)$ באורך $1$. העמודה השנייה $e^{i\varphi}(-c^*,a^*)$ באורך $\sqrt{|c|^2+|a|^2}=1$. המכפלה הפנימית שלהן:
+          $a^*\left(-e^{i\varphi}c^*\right)+c^*\left(e^{i\varphi}a^*\right)=0$. ו-$\det U=e^{i\varphi}aa^*+e^{i\varphi}cc^*=e^{i\varphi}$.
+      - kind: step
+        text: >-
+          (ב) תהי $U$ אוניטרית, עם עמודה ראשונה $(a,c)$ ושנייה $(b,d)$. לפי טענה 2.3.8(ב) $|a|^2+|c|^2=1$, $|b|^2+|d|^2=1$ ו-$a^*b+c^*d=0$. המשוואה
+          האחרונה היא משוואה לינארית אחת ב-$(b,d)$ עם מקדמים $(a^*,c^*)\neq(0,0)$, ולכן (אלגברה לינארית 1) הפתרונות שלה הם ישר אחד: כל הכפולות
+          של פתרון אחד שאינו אפס. $(b,d)=(-c^*,a^*)$ הוא פתרון, באורך $1$. לכן $(b,d)=\lambda(-c^*,a^*)$, והנורמה נותנת $|\lambda|=1$, כלומר
+          $\lambda=e^{i\varphi}$.
+      - kind: step
+        text: >-
+          (ג) $a,c$ הם ארבעה מספרים ממשיים עם תנאי אחד, ועוד $\varphi$: ארבעה פרמטרים. ל-$H$: העמודה הראשונה נותנת $a=c=\frac{1}{\sqrt{2}}$, והשנייה
+          $\frac{1}{\sqrt{2}}(1,-1)=e^{i\varphi}\frac{1}{\sqrt{2}}(-1,1)$, כלומר $e^{i\varphi}=-1$, $\varphi=\pi$. ל-$R(\alpha)$: $a=\cos\alpha$, $c=\sin\alpha$, והעמודה
+          השנייה $(-\sin\alpha,\cos\alpha)$ היא $(-c^*,a^*)$, כלומר $\varphi=0$.
+      - kind: check
+        text: >-
+          $\det H=\frac12(-1-1)=-1=e^{i\pi}$ ו-$\det R(\alpha)=\cos^2\alpha+\sin^2\alpha=1=e^{0}$, כמו ש-(א) צופה; ובשניהם $|\det|=1$, כמו בטענה 2.3.8(ג).
+      - kind: result
+        text: >-
+          כל מטריצה אוניטרית $2\times2$ היא $\begin{pmatrix}a&-e^{i\varphi}c^*\\ c&e^{i\varphi}a^*\end{pmatrix}$ עם $|a|^2+|c|^2=1$, ו-$\det U=e^{i\varphi}$; ארבעה פרמטרים
+          ממשיים; $H$: $\varphi=\pi$, $R(\alpha)$: $\varphi=0$.
+
+  - id: W-2.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.3-3]
+    prompt: >-
+      העקבה של מטריצה ריבועית היא סכום איברי האלכסון: $\mathrm{Tr}\,A=\sum_nA_{nn}$.
+
+      (א) הוכיחו ש-$\mathrm{Tr}(AB)=\mathrm{Tr}(BA)$ לכל שתי מטריצות $N\times N$ מרוכבות.
+
+      (ב) הוכיחו שאין שתי מטריצות $N\times N$ עם $[A,B]=c\cdot\hat 1$ ו-$c\neq0$.
+
+      (ג) בפרק 4 נפגוש את $[\hat x,\hat p]=i\hbar\hat 1$. מה (ב) אומרת על מרחב המצבים של חלקיק על קו?
+
+      (ד) בדקו את (א) על המחליפים של השיעור: מה העקבה של $[\hat P_1,\hat K]$ ושל $[\hat E,\hat F]$?
+    answer: >-
+      (ב) $\mathrm{Tr}[A,B]=0$ אבל $\mathrm{Tr}(c\hat 1)=cN\neq0$. (ג) הוא אינו סופי-ממדי. (ד) שתיהן $0$.
+    solution:
+      - kind: idea
+        text: >-
+          העקבה של מכפלה היא סכום כפול שבו שני האינדקסים סימטריים; לכן העקבה של כל מחליף אפס, ואילו העקבה של $c\hat 1$ היא $c$ כפול הממד.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 2.3.2(ב), $\mathrm{Tr}(AB)=\sum_m(AB)_{mm}=\sum_m\sum_kA_{mk}B_{km}$. החלפת סדר הסכימה (סכום סופי) וכפל מספרים חילופי נותנים
+          $\sum_k\sum_mB_{km}A_{mk}=\sum_k(BA)_{kk}=\mathrm{Tr}(BA)$.
+      - kind: step
+        text: >-
+          (ב) העקבה לינארית, ולכן לפי (א) $\mathrm{Tr}[A,B]=\mathrm{Tr}(AB)-\mathrm{Tr}(BA)=0$. אבל $\mathrm{Tr}(c\hat 1)=\sum_{n=1}^{N}c=cN\neq0$. סתירה.
+      - kind: step
+        text: >-
+          (ג) אילו מרחב המצבים היה $\mathbb{C}^N$, היו $\hat x$ ו-$\hat p$ מטריצות $N\times N$ עם $[\hat x,\hat p]=i\hbar\hat 1$, ו-(ב) אוסרת זאת. לכן מרחב המצבים של
+          חלקיק על קו אינסופי-ממדי, ושם עקבה של אופרטור כללי אינה מוגדרת, כך שהטיעון אינו עובר. זו הסיבה שפרקים 2 ו-3 עובדים עם ספין ומערכות סופיות,
+          ופרק 4 צריך כלים חדשים.
+      - kind: computation
+        text: >-
+          (ד) $[\hat P_1,\hat K]=\begin{pmatrix}0&i\\ i&0\end{pmatrix}$, עקבה $0$; $[\hat E,\hat F]=\hat D=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$, עקבה $1-1=0$.
+      - kind: check
+        text: >-
+          (ב) אינה אוסרת מחליף שהוא מטריצה אלכסונית שאינה כפולה של $\hat 1$: $[\hat E,\hat F]=\hat D$, שעקבתה אפס. רק כפולה של היחידה, שכל איברי האלכסון שלה
+          שווים ושונים מאפס, נפסלת.
+      - kind: result
+        text: >-
+          $\mathrm{Tr}(AB)=\mathrm{Tr}(BA)$, ולכן כל מחליף של מטריצות הוא בעל עקבה אפס, ו-$[A,B]=c\hat 1$ עם $c\neq0$ בלתי אפשרי בממד סופי; היחס
+          $[\hat x,\hat p]=i\hbar\hat 1$ דורש מרחב אינסופי-ממדי.
+
+challenge:
+  - id: W-2.3-c1
+    stars: 1
+    objectives: [OBJ-2.3-4]
+    prompt: >-
+      יהי $\hat P$ אופרטור לינארי על $\mathbb{C}^N$ עם $\hat P^2=\hat P$, לא בהכרח הרמיטי. נסמן ב-$\mathcal{N}$ את קבוצת הקטים ש-$\hat P$ שולח לאפס,
+      וב-$\mathcal{R}$ את קבוצת הקטים מהצורה $\hat P\ket{\chi}$.
+
+      (א) הראו שכל קט $\ket{\psi}$ נכתב באופן יחיד כ-$\ket{\psi}=\ket{u}+\ket{w}$ עם $\ket{u}\in\mathcal{N}$ ו-$\ket{w}\in\mathcal{R}$.
+
+      (ב) הראו שאם $\hat P^\dagger=\hat P$, כל קט ב-$\mathcal{N}$ ניצב לכל קט ב-$\mathcal{R}$.
+
+      (ג) הראו שאם $\hat P^\dagger=\hat P$, אז $\lVert\hat P\psi\rVert\le\lVert\psi\rVert$ לכל $\ket{\psi}$.
+
+      (ד) מצאו מטריצה $2\times2$ עם $P^2=P$ שאינה הרמיטית, קט ש-$P$ מאריכה, וקט ב-$\mathcal{N}$ שאינו ניצב ל-$\mathcal{R}$.
+    answer: >-
+      (א) $\ket{w}=\hat P\ket{\psi}$, $\ket{u}=\ket{\psi}-\hat P\ket{\psi}$. (ד) למשל $P=\begin{pmatrix}1&2\\ 0&0\end{pmatrix}$: $P\ket{2}=2\ket{1}$, ו-$\mathcal{N}$ נפרש
+      על ידי $\ket{u}=-2\ket{1}+\ket{2}$, שהמכפלה הפנימית שלו עם $\ket{1}\in\mathcal{R}$ היא מינוס $2$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat P^2=\hat P$ לבדו אומר ש-$\hat P$ "מטיל" על $\mathcal{R}$ לאורך $\mathcal{N}$, אבל לא שהכיוון ניצב. ההרמיטיות היא שמכריחה את $\mathcal{N}$ להיות ניצב ל-$\mathcal{R}$,
+          ומזה פיתגורס נותן את (ג). זו הסיבה שהגדרה 2.3.7 דורשת את שני התנאים.
+      - kind: step
+        text: >-
+          (א) קיום: $\ket{w}=\hat P\ket{\psi}\in\mathcal{R}$, ו-$\ket{u}=\ket{\psi}-\hat P\ket{\psi}$ מקיים $\hat P\ket{u}=\hat P\ket{\psi}-\hat P^2\ket{\psi}=0$. יחידות: אם
+          $\ket{x}\in\mathcal{N}\cap\mathcal{R}$, אז $\ket{x}=\hat P\ket{\chi}$ ולכן $\hat P\ket{x}=\hat P^2\ket{\chi}=\hat P\ket{\chi}=\ket{x}$, אבל גם $\hat P\ket{x}=0$; לכן $\ket{x}=0$. אם
+          $\ket{u}+\ket{w}=\ket{u'}+\ket{w'}$, אז $\ket{u}-\ket{u'}=\ket{w'}-\ket{w}$ נמצא בשתי הקבוצות (שתיהן סגורות לחיבור ולכפל בסקלר, מהלינאריות), ולכן אפס.
+      - kind: step
+        text: >-
+          (ב) יהיו $\ket{u}\in\mathcal{N}$ ו-$\ket{w}=\hat P\ket{\chi}$. לפי הגדרה 2.3.3 (עם $\hat P^\dagger$ בתפקיד האופרטור ו-$(\hat P^\dagger)^\dagger=\hat P$, טענה 2.3.4(ה)):
+          $\braket{u|\hat P\chi}=\braket{\hat P^\dagger u|\chi}=\braket{\hat Pu|\chi}=0$.
+      - kind: step
+        text: >-
+          (ג) לפי (א) $\ket{\psi}=\ket{u}+\ket{w}$ עם $\ket{w}=\hat P\ket{\psi}$, ולפי (ב) $\braket{u|w}=0$. לכן
+          $\lVert\psi\rVert^2=\lVert u\rVert^2+\lVert w\rVert^2\ge\lVert w\rVert^2=\lVert\hat P\psi\rVert^2$ (פתיחת $\braket{u+w|u+w}$; האיברים המעורבים מתאפסים).
+      - kind: computation
+        text: >-
+          (ד) $P=\begin{pmatrix}1&2\\ 0&0\end{pmatrix}$: $P^2=\begin{pmatrix}1&2\\ 0&0\end{pmatrix}=P$, ו-$P^\dagger=\begin{pmatrix}1&0\\ 2&0\end{pmatrix}\neq P$. $P\ket{2}=2\ket{1}$, באורך $2$
+          במקום $1$. $P(x,y)=(x+2y,0)$, ולכן $\mathcal{N}$ הוא הכפולות של $(-2,1)$ ו-$\mathcal{R}$ הכפולות של $(1,0)$; המכפלה הפנימית שלהם, $(-2)\cdot1+1\cdot0$, היא מינוס $2$, ולא אפס.
+      - kind: check
+        text: >-
+          ב-(ד) גם $\hat 1-P=\begin{pmatrix}0&-2\\ 0&1\end{pmatrix}$ מקיימת $(\hat 1-P)^2=\hat 1-P$: היא שולחת כל קט לחלק ה-$\mathcal{N}$ שלו. ולהשוואה, הלחצן "היטל"
+          באיור 2.3ב הוא הרמיטי, ובו $\mathcal{N}$ (הכפולות של $\ket{1}-\ket{2}$) ניצב ל-$\mathcal{R}$ (הכפולות של $\ket{1}+\ket{2}$).
+      - kind: result
+        text: >-
+          $\mathbb{C}^N$ מתפרק לסכום של $\mathcal{N}$ ו-$\mathcal{R}$ לכל $\hat P$ עם $\hat P^2=\hat P$; ההרמיטיות נותנת $\mathcal{N}\perp\mathcal{R}$ ו-$\lVert\hat P\psi\rVert\le\lVert\psi\rVert$;
+          $\begin{pmatrix}1&2\\ 0&0\end{pmatrix}$ נכשלת בשניהם.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Assignment 5'
+      year: 2013
+      problem: 'Problem 4(a), 4(b) case (1) and 4(c) (Projectors and the P^2 = P condition); W-2.1-c2 uses the separate lemma of 4(b)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/f27e1a04f93fecaa9b34b70a54f6f6a4_MIT8_05F13_ps5.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-2.3-c2
+    stars: 2
+    objectives: [OBJ-2.3-1, OBJ-2.3-2, OBJ-2.3-4]
+    prompt: >-
+      למערכת שלושה מצבי בסיס אורתונורמליים $\ket{1},\ket{2},\ket{3}$, ואופרטור $\hat A$ מוגדר לפי פעולתו עליהם:
+      $\hat A\ket{1}=-i\alpha\ket{3}$, $\hat A\ket{2}=\alpha\ket{2}$, $\hat A\ket{3}=i\alpha\ket{1}$, עם $\alpha$ ממשי ושונה מאפס.
+
+      (א) כתבו את המטריצה של $\hat A$.
+
+      (ב) הראו ש-$\hat A$ הרמיטי.
+
+      (ג) חשבו את $\hat A^2$, והסיקו ש-$\hat A/\alpha$ אוניטרי.
+
+      (ד) הראו ש-$\ket{\gamma}=\frac{1}{\sqrt{2}}\left(\ket{1}+i\ket{3}\right)$ מקיים $\hat A\ket{\gamma}=-\alpha\ket{\gamma}$. כתבו את $\hat P_\gamma=\ket{\gamma}\bra{\gamma}$ כמטריצה, ובדקו
+      שזה אופרטור היטל.
+
+      (ה) הראו ש-$\hat A=\alpha\left(\hat 1-2\hat P_\gamma\right)$, והסבירו בעזרת זה את (ב) ואת (ג) בלי מטריצות.
+    answer: >-
+      (א) $A=\begin{pmatrix}0&0&i\alpha\\ 0&\alpha&0\\ -i\alpha&0&0\end{pmatrix}$. (ג) $\hat A^2=\alpha^2\hat 1$. (ד)
+      $P_\gamma=\frac12\begin{pmatrix}1&0&-i\\ 0&0&0\\ i&0&1\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          העמודה ה-$n$ היא $\hat A\ket{n}$. הרמיטיות בודקים לפי $A_{mn}=A_{nm}^*$. החלק האחרון מראה ש-$\hat A$ הוא "שיקוף" סביב המישור הניצב ל-$\ket{\gamma}$, מוכפל
+          ב-$\alpha$: קט בכיוון $\ket{\gamma}$ הופך סימן, וקט ניצב לו נשאר.
+      - kind: step
+        text: >-
+          (א) העמודות: $\hat A\ket{1}\to(0,0,-i\alpha)$, $\hat A\ket{2}\to(0,\alpha,0)$, $\hat A\ket{3}\to(i\alpha,0,0)$, ולכן
+          $A=\begin{pmatrix}0&0&i\alpha\\ 0&\alpha&0\\ -i\alpha&0&0\end{pmatrix}$.
+      - kind: step
+        text: >-
+          (ב) האלכסון ממשי ($0,\alpha,0$, כי $\alpha$ ממשי), ו-$A_{31}^*=(-i\alpha)^*=i\alpha=A_{13}$; שאר האיברים שמחוץ לאלכסון אפס. לכן $A^\dagger=A$.
+      - kind: computation
+        text: >-
+          (ג) $\hat A^2\ket{1}=\hat A(-i\alpha\ket{3})=-i\alpha\cdot i\alpha\ket{1}=\alpha^2\ket{1}$, $\hat A^2\ket{2}=\alpha^2\ket{2}$, $\hat A^2\ket{3}=\hat A(i\alpha\ket{1})=i\alpha(-i\alpha)\ket{3}=\alpha^2\ket{3}$.
+          לכן $\hat A^2=\alpha^2\hat 1$. עם $\hat U=\hat A/\alpha$: $\hat U^\dagger=\hat A^\dagger/\alpha=\hat U$ (טענה 2.3.4(ג), $\alpha$ ממשי), ו-$\hat U^\dagger\hat U=\hat A^2/\alpha^2=\hat 1$.
+      - kind: computation
+        text: >-
+          (ד) $\hat A\ket{\gamma}=\frac{1}{\sqrt{2}}\left(-i\alpha\ket{3}+i\cdot i\alpha\ket{1}\right)=-\frac{\alpha}{\sqrt{2}}\left(\ket{1}+i\ket{3}\right)=-\alpha\ket{\gamma}$. האיברים של
+          $\ket{\gamma}\bra{\gamma}$ הם $\gamma_m\gamma_n^*$ עם $\gamma=\frac{1}{\sqrt{2}}(1,0,i)$: $P_\gamma=\frac12\begin{pmatrix}1&0&-i\\ 0&0&0\\ i&0&1\end{pmatrix}$. $\lVert\gamma\rVert^2=\frac12(1+1)=1$,
+          ולפי טענה 2.3.8(ד) זה היטל; ובדיקה ישירה: $P_\gamma^2=\frac14\begin{pmatrix}2&0&-2i\\ 0&0&0\\ 2i&0&2\end{pmatrix}=P_\gamma$ ו-$P_\gamma^\dagger=P_\gamma$.
+      - kind: computation
+        text: >-
+          (ה) $\hat 1-2P_\gamma=\begin{pmatrix}0&0&i\\ 0&1&0\\ -i&0&0\end{pmatrix}$, ו-$\alpha$ כפול זה הוא $A$. לפי טענה 2.3.4(ג), עם $\alpha$ ממשי ו-$\hat P_\gamma^\dagger=\hat P_\gamma$,
+          $\hat A^\dagger=\hat A$: זה (ב). ו-$\left(\hat 1-2\hat P_\gamma\right)^2=\hat 1-4\hat P_\gamma+4\hat P_\gamma^2=\hat 1$, ולכן $\hat A^2=\alpha^2\hat 1$, ועם ההרמיטיות $\hat A/\alpha$
+          אוניטרי: זה (ג).
+      - kind: check
+        text: >-
+          $\hat A\ket{2}=\alpha\ket{2}$ ו-$\ket{2}$ ניצב ל-$\ket{\gamma}$, כמו שהשיקוף צופה: $\alpha\left(\hat 1-2\hat P_\gamma\right)\ket{2}=\alpha\ket{2}$. וגם
+          $\ket{1}-i\ket{3}$, הניצב ל-$\ket{\gamma}$ (המכפלה הפנימית $\frac{1}{\sqrt{2}}\left(1+(i)^*(-i)\right)=0$), נשלח ל-$\alpha$ כפול עצמו:
+          $\hat A\ket{1}-i\hat A\ket{3}=-i\alpha\ket{3}-i\cdot i\alpha\ket{1}=\alpha\left(\ket{1}-i\ket{3}\right)$.
+      - kind: result
+        text: >-
+          $A=\begin{pmatrix}0&0&i\alpha\\ 0&\alpha&0\\ -i\alpha&0&0\end{pmatrix}$ הרמיטית, $\hat A^2=\alpha^2\hat 1$, $\hat A/\alpha$ אוניטרי, $\hat P_\gamma$ היטל, ו-$\hat A=\alpha(\hat 1-2\hat P_\gamma)$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2015
+      problem: 'August 2015, Problem 3 (Vector Spaces and Dirac Notation)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMFall2015.pdf'
+      verified: '2026-12-10'
+      adapted: true

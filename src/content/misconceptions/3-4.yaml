@@ -6,7 +6,7 @@
   truth: >-
     $i\hbar\frac{d}{dt}\ket{\psi}=\hat H\ket{\psi}$, ולכן $c_n(t)=c_n(0)\,e^{-iE_nt/\hbar}$ ו-$\hat U(t)=e^{-i\hat Ht/\hbar}$.
     הסימן הפוך משנה את כיוון הסיבוב של הפאזה היחסית, למשל את כיוון הנקיפה של ספין.
-  remedy: { lesson: '3.4', label: 'משוואת שרדינגר והמוסכמה על הסימן' }
+  remedy: { lesson: '3.4', anchor: 'schrodinger', label: 'משוואת שרדינגר והמוסכמה על הסימן' }
 
 - id: MC-c3-norm-conserved-automatically
   title: חושבים שכל משוואת תנועה, או כל המילטוניאן, שומרים על הנורמה
@@ -18,7 +18,7 @@
     בדיוק כש-$\hat H^\dagger=\hat H$. עם המטריצה הלא הרמיטית $\mathrm{diag}(E,E-i\gamma)$, שאינה המילטוניאן של מערכת
     סגורה אלא מודל אפקטיבי לדעיכה, הרכיב השני דועך כ-$e^{-\gamma t/\hbar}$, וגם
     $1-i\hat Ht/\hbar$ אינו אוניטרי: $(1+i\hat Ht/\hbar)(1-i\hat Ht/\hbar)=1+\hat H^2t^2/\hbar^2$.
-  remedy: { lesson: '3.4', label: 'שימור הנורמה' }
+  remedy: { lesson: '3.4', anchor: 'norm', label: 'שימור הנורמה' }
 
 - id: MC-c3-exp-entrywise
   title: מחשבים אקספוננט של מטריצה כאילו הייתה מספר, איבר איבר
@@ -27,9 +27,9 @@
     מטריצות.
   truth: >-
     $e^{\hat M}=\sum_k\frac{\hat M^k}{k!}$, ובפירוק ספקטרלי $e^{-i\hat Ht/\hbar}=\sum_n e^{-iE_nt/\hbar}\ket{n}\bra{n}$. ל-$\hat H=V\sigma_x$
-    זה $\cos\frac{Vt}{\hbar}\,\mathbb 1-i\sin\frac{Vt}{\hbar}\,\sigma_x$, ולא מטריצה של אקספוננטים. ו-$e^{\hat A}e^{\hat B}=e^{\hat A+\hat B}$
+    זה $\cos\frac{Vt}{\hbar}\,\hat 1-i\sin\frac{Vt}{\hbar}\,\sigma_x$, ולא מטריצה של אקספוננטים. ו-$e^{\hat A}e^{\hat B}=e^{\hat A+\hat B}$
     מובטח רק כש-$[\hat A,\hat B]=0$.
-  remedy: { lesson: '3.4', label: 'בניית אופרטור ההתפתחות בזמן' }
+  remedy: { lesson: '3.4', anchor: 'evolution-operator', label: 'בניית אופרטור ההתפתחות בזמן' }
 
 - id: MC-c3-stationary-is-frozen
   title: חושבים שבמצב סטציונרי שום דבר אינו משתנה, גם לא הווקטור, או שהחלקיק עומד במקום
@@ -38,7 +38,7 @@
   truth: >-
     $\ket{\psi(t)}=e^{-iEt/\hbar}\ket{E}$: הווקטור מסתובב בפאזה גלובלית. כל ההסתברויות וערכי התצפית קבועים
     בזמן, כי הפאזה הגלובלית מתבטלת בכלל בורן; זה התוכן של "סטציונרי", ולא שהמערכת אינה זזה.
-  remedy: { lesson: '3.4', label: 'מצבים סטציונריים' }
+  remedy: { lesson: '3.4', anchor: 'stationary', label: 'מצבים סטציונריים' }
 
 - id: MC-c3-superposition-stationary
   title: חושבים שצירוף של מצבים עצמיים של האנרגיה הוא גם מצב סטציונרי
@@ -47,7 +47,7 @@
   truth: >-
     כל רכיב צובר פאזה משלו, והפאזה היחסית $e^{-i(E_2-E_1)t/\hbar}$ משתנה. ערכי התצפית של גדלים שאינם מתחלפים
     עם $\hat H$ מתנודדים בתדירות $\frac{E_2-E_1}{\hbar}$. צירוף הוא סטציונרי רק כשכל רכיביו באותה אנרגיה (ניוון).
-  remedy: { lesson: '3.4', label: 'צירוף של מצבים סטציונריים' }
+  remedy: { lesson: '3.4', anchor: 'stationary', label: 'צירוף של מצבים סטציונריים' }
 
 - id: MC-c3-energy-distribution-changes
   title: חושבים שההסתברויות של תוצאות מדידת האנרגיה משתנות בזמן
@@ -56,4 +56,15 @@
   truth: >-
     $|c_n(t)|^2=|c_n(0)e^{-iE_nt/\hbar}|^2=|c_n(0)|^2$: ההתפלגות של האנרגיה, ולכן גם $\langle\hat H\rangle$ ו-$\Delta H$,
     קבועים בזמן כש-$\hat H$ אינו תלוי בזמן. מה שמשתנה הן הפאזות היחסיות.
-  remedy: { lesson: '3.4', label: 'פתרון בפירוק לפי מצבים עצמיים' }
+  remedy: { lesson: '3.4', anchor: 'energy-basis', label: 'פתרון בפירוק לפי מצבים עצמיים' }
+
+- id: MC-c3-energy-frequency-observable
+  title: חושבים שמצב באנרגיה E מכיל שעון שמתקתק בקצב E חלקי ħ ושאפשר למדוד אותו
+  belief: >-
+    המקדם של רמה באנרגיה $E$ מסתובב בקצב $\frac{E}{\hbar}$, ולכן יש גדלים נצפים שמתנודדים בתדירות $\frac{E}{\hbar}$;
+    הוספת קבוע לכל האנרגיות מאיצה את כל התנודות.
+  truth: >-
+    הקצב שבו מסתובב מקדם בודד תלוי בבחירת האפס של האנרגיה: $\hat H\to\hat H+E_0\hat 1$ כופל את המצב בפאזה
+    הגלובלית $e^{-iE_0t/\hbar}$, ואף תחזית אינה משתנה. נמדדות רק תדירויות בוהר $\frac{E_k-E_l}{\hbar}$, והן מופיעות
+    רק בצירוף של רמות שונות, בערכי התצפית של גדלים שמחברים אותן.
+  remedy: { lesson: '3.4', anchor: 'shift', label: 'האפס של האנרגיה אינו נראה' }

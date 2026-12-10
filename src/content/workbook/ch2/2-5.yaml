@@ -1,0 +1,512 @@
+# Workbook of lesson 2.5 — commuting operators and change of basis.
+# Objectives (src/course.ts):
+#   OBJ-2.5-1  prove that commuting Hermitian operators have a common eigenbasis; use it to lift a degeneracy
+#   OBJ-2.5-2  pass between two representations of a state and of an operator with a unitary matrix
+#   OBJ-2.5-3  use the trace and the determinant as basis-independent quantities
+# Every matrix product, commutator, eigenproblem, trace, determinant and change of basis below was recomputed with sympy
+# on 2026-12-10 (screens/tools/lesson-2.5.py), including both challenge keys.
+# Convention (lesson 2.5): U_ij = <i|j'>, the columns of U are the new basis kets; c' = U^dagger c, A' = U^dagger A U.
+lesson: '2.5'
+practice:
+  - id: W-2.5-01
+    level: basic
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      $A=\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$ ו-$B=\begin{pmatrix}3&-1\\ -1&3\end{pmatrix}$.
+
+      (א) הראו ש-$A$ ו-$B$ מתחלפות, בלי לכפול מטריצות.
+
+      (ב) מצאו בסיס עצמי משותף, ולכל וקטור בו את הזוג $(a,b)$ של הערכים העצמיים.
+
+      (ג) האם $\{A\}$ לבדה קבוצה שלמה של אופרטורים מתחלפים?
+    answer: >-
+      (א) $B=4\cdot\hat 1-A$. (ב) $\frac{1}{\sqrt2}(1,1)$ עם $(2,2)$ ו-$\frac{1}{\sqrt2}(1,-1)$ עם $(0,4)$. (ג) כן: לערכים העצמיים
+      $2$ ו-$0$ של $A$ אין ניוון.
+    solution:
+      - kind: idea
+        text: >-
+          אם $B$ היא צירוף של $\hat 1$ ושל $A$, היא מתחלפת עם $A$, כי $\hat 1$ ו-$A$ מתחלפות עם $A$. אז כל בסיס עצמי של
+          $A$ הוא בסיס עצמי של $B$.
+      - kind: step
+        text: >-
+          (א) $A+B=\begin{pmatrix}4&0\\ 0&4\end{pmatrix}$, כלומר $B=4\cdot\hat 1-A$. לכן $AB=4A-A^2=BA$.
+      - kind: computation
+        text: >-
+          (ב) $A(1,1)=(2,2)$ ו-$A(1,-1)=(0,0)$: הערכים העצמיים של $A$ הם $2$ ו-$0$. על אותם וקטורים $B=4-A$ נותנת $4-2=2$
+          ו-$4-0=4$. הבסיס $\frac{1}{\sqrt2}(1,1)$, $\frac{1}{\sqrt2}(1,-1)$ אורתונורמלי.
+      - kind: step
+        text: >-
+          (ג) לפי הגדרה 2.5.3, אופרטור אחד בלי ניוון הוא קבוצה שלמה: $a=2$ ו-$a=0$ מזהים כל אחד וקטור יחיד עד כדי פאזה.
+      - kind: check
+        text: >-
+          $\mathrm{Tr}\,A=2=2+0$ ו-$\mathrm{Tr}\,B=6=2+4$, לפי טענה 2.5.5 (ג). ו-$\det B=9-1=8=2\cdot4$.
+      - kind: result
+        text: >-
+          $[A,B]=0$ כי $B=4\cdot\hat 1-A$; הבסיס המשותף $\frac{1}{\sqrt2}(1,\pm1)$ עם הזוגות $(2,2)$ ו-$(0,4)$; $\{A\}$ שלמה.
+
+  - id: W-2.5-02
+    level: basic
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      הבסיס החדש של $\mathbb C^2$ הוא $\ket{u_1}=\frac{1}{\sqrt2}\big(\ket{1}+i\ket{2}\big)$, $\ket{u_2}=\frac{1}{\sqrt2}\big(\ket{1}-i\ket{2}\big)$,
+      והקט $\ket{\psi}=\frac15\big(3\ket{1}+4\ket{2}\big)$.
+
+      (א) כתבו את $U$ (העמודות הן וקטורי הבסיס החדש ברכיבים בבסיס הישן) ובדקו שהיא אוניטרית.
+
+      (ב) מצאו את עמודת הרכיבים $c'$ של $\ket{\psi}$ בבסיס החדש.
+
+      (ג) בדקו את התשובה בשתי דרכים: $Uc'$ צריכה להחזיר את העמודה הישנה, ו-$\sum|c'_j|^2$ צריך להיות $1$.
+    answer: >-
+      $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}$, $c'=\frac{1}{5\sqrt2}\big(3-4i,\ 3+4i\big)$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 2.5.4 (ב), $c'=U^\dagger c$: הרכיב החדש הוא $c'_j=\braket{u_j|\psi}$, והברא $\bra{u_j}$ הוא השורה הצמודה.
+      - kind: computation
+        text: >-
+          (א) $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}$ ו-$U^\dagger=\frac{1}{\sqrt2}\begin{pmatrix}1&-i\\ 1&i\end{pmatrix}$.
+          $(U^\dagger U)_{11}=\frac12(1+(-i)i)=1$, $(U^\dagger U)_{12}=\frac12(1+(-i)(-i))=\frac12(1-1)=0$, ובאותו אופן
+          $(U^\dagger U)_{22}=1$: $U^\dagger U=\hat 1$.
+      - kind: computation
+        text: >-
+          (ב) $c'=U^\dagger c=\frac{1}{\sqrt2}\cdot\frac15\begin{pmatrix}3-4i\\ 3+4i\end{pmatrix}$.
+      - kind: check
+        text: >-
+          (ג) $Uc'=\frac{1}{10}\big((3-4i)+(3+4i),\ i(3-4i)-i(3+4i)\big)=\frac{1}{10}(6,\ 8)=\frac15(3,4)$. ו-$|c'_1|^2+|c'_2|^2=\frac{25+25}{50}=1$.
+          מי שמחשב $Uc$ במקום $U^\dagger c$ מקבל $\frac{1}{5\sqrt2}(7,\ -i)$: גם הוא מנורמל, ולכן בדיקת הנורמה לבדה אינה תופסת את
+          הטעות; הבדיקה $Uc'=c$ כן.
+      - kind: result
+        text: >-
+          $c'=\frac{1}{5\sqrt2}\big(3-4i,\ 3+4i\big)$.
+
+  - id: W-2.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      $\hat A$ מוצג בבסיס $\{\ket{1},\ket{2}\}$ במטריצה $A=\begin{pmatrix}2&i\\ -i&0\end{pmatrix}$ ובבסיס
+      $\frac{1}{\sqrt2}(\ket{1}\pm\ket{2})$ במטריצה $A'$.
+
+      (א) **לפני כל חישוב**: אילו מהמספרים הבאים חייבים לצאת זהים ב-$A$ וב-$A'$, ולמה? העקבה; הדטרמיננטה; $A_{11}$;
+      $\sum_{i,j}|A_{ij}|^2$; סכום כל ארבעת האיברים.
+
+      (ב) חשבו את $A'$ ובדקו את התשובות של (א).
+    answer: >-
+      (א) העקבה, הדטרמיננטה ו-$\sum|A_{ij}|^2$ חייבים להישמר; $A_{11}$ וסכום האיברים לא. (ב)
+      $A'=\begin{pmatrix}1&1-i\\ 1+i&1\end{pmatrix}$: $2,\ -1,\ 6$ זהים; $A_{11}=2$ לעומת $1$, וסכום האיברים $2$ לעומת $4$.
+    solution:
+      - kind: idea
+        text: >-
+          מה שמוגדר בלי להזכיר בסיס נשמר: העקבה והדטרמיננטה (טענה 2.5.5 (ב)), ו-$\sum|A_{ij}|^2=\mathrm{Tr}(A^\dagger A)$, עקבה של
+          מכפלה שעוברת אותו מעבר בסיס. איבר בודד וסכום האיברים תלויים בוקטורי הבסיס.
+      - kind: step
+        text: >-
+          (א) $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}\,A$ ו-$\det(U^\dagger AU)=\det A$. $(U^\dagger AU)^\dagger(U^\dagger AU)=U^\dagger A^\dagger AU$, ולכן
+          $\mathrm{Tr}(A'^\dagger A')=\mathrm{Tr}(A^\dagger A)$. $A_{11}=\braket{1|\hat A|1}$ תלוי בווקטור $\ket{1}$, וסכום האיברים אינו עקבה של שום
+          מכפלה כזו.
+      - kind: computation
+        text: >-
+          (ב) $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}=U^\dagger$. $AU=\frac{1}{\sqrt2}\begin{pmatrix}2+i&2-i\\ -i&-i\end{pmatrix}$, ו-$U^\dagger$
+          משמאל מחבר ומחסר את השורות: $A'=\frac12\begin{pmatrix}2&2-2i\\ 2+2i&2\end{pmatrix}=\begin{pmatrix}1&1-i\\ 1+i&1\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          עקבה: $2+0=2$ ו-$1+1=2$. דטרמיננטה: $0-i(-i)=-1$ ו-$1-(1-i)(1+i)=1-2=-1$. $\sum|A_{ij}|^2$: $4+1+1+0=6$ ו-$1+2+2+1=6$.
+          $A_{11}$: $2$ לעומת $1$. סכום האיברים: $2+i-i+0=2$ לעומת $1+(1-i)+(1+i)+1=4$.
+      - kind: check
+        text: >-
+          הערכים העצמיים הם שורשי $\lambda^2-2\lambda-1=0$, כלומר $1\pm\sqrt2$, לשתי המטריצות; ו-$(1+\sqrt2)^2+(1-\sqrt2)^2=6$, כמו
+          $\sum|A_{ij}|^2$, כי למטריצה הרמיטית $\mathrm{Tr}(A^\dagger A)=\mathrm{Tr}(A^2)=\sum_k a_k^2$.
+      - kind: result
+        text: >-
+          נשמרים: העקבה ($2$), הדטרמיננטה ($-1$), $\sum|A_{ij}|^2$ ($6$). לא נשמרים: $A_{11}$ ($2\to1$) וסכום האיברים ($2\to4$).
+
+  - id: W-2.5-04
+    level: mid
+    objectives: [OBJ-2.5-2]
+    prompt: >-
+      הבסיס החדש מסובב בזווית $\theta$: $\ket{u_1}=\cos\theta\ket{1}+\sin\theta\ket{2}$, $\ket{u_2}=-\sin\theta\ket{1}+\cos\theta\ket{2}$, והאופרטור
+      הוא $Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$.
+
+      (א) מצאו את $Z'=U^\dagger ZU$ כפונקציה של $\theta$, וכתבו אותה במפורש ב-$\theta=30^\circ$.
+
+      (ב) מהם הרכיבים של $\ket{1}$ בבסיס החדש ב-$\theta=30^\circ$?
+
+      (ג) באיזו זווית $\theta$ בתחום $|\theta|<90^\circ$ מתקבל $Z'=X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$? מהו הבסיס החדש אז?
+    answer: >-
+      (א) $Z'=\begin{pmatrix}\cos2\theta&-\sin2\theta\\ -\sin2\theta&-\cos2\theta\end{pmatrix}$; ב-$30^\circ$:
+      $\begin{pmatrix}1/2&-\sqrt3/2\\ -\sqrt3/2&-1/2\end{pmatrix}$. (ב) $\big(\frac{\sqrt3}{2},\ -\frac12\big)$. (ג) $\theta=-45^\circ$:
+      $\ket{u_1}=\frac{1}{\sqrt2}(\ket{1}-\ket{2})$, $\ket{u_2}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$.
+    solution:
+      - kind: idea
+        text: >-
+          טענה 2.5.4: $U=\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$ ממשית, ולכן $U^\dagger=U^T$. מחשבים $U^TZU$ פעם אחת
+          לכל $\theta$, ואז מציבים.
+      - kind: computation
+        text: >-
+          (א) נסמן $c=\cos\theta$, $s=\sin\theta$. $ZU=\begin{pmatrix}c&-s\\ -s&-c\end{pmatrix}$ ו-
+          $$\begin{aligned}U^TZU&=\begin{pmatrix}c&s\\ -s&c\end{pmatrix}\begin{pmatrix}c&-s\\ -s&-c\end{pmatrix}\\&=\begin{pmatrix}c^2-s^2&-2cs\\ -2cs&s^2-c^2\end{pmatrix},\end{aligned}$$
+          כלומר $\cos2\theta$ ו-$\sin2\theta$. ב-$\theta=30^\circ$: $\cos60^\circ=\frac12$, $\sin60^\circ=\frac{\sqrt3}{2}$.
+      - kind: computation
+        text: >-
+          (ב) $c'=U^Tc$ עם $c=(1,0)$: העמודה הראשונה של $U^T$, $(\cos\theta,\ -\sin\theta)=\big(\frac{\sqrt3}{2},-\frac12\big)$. זה גם
+          $\big(\braket{u_1|1},\braket{u_2|1}\big)$ ישירות.
+      - kind: step
+        text: >-
+          (ג) צריך $\cos2\theta=0$ ו-$-\sin2\theta=1$, כלומר $2\theta=-90^\circ$, $\theta=-45^\circ$. אז $\ket{u_1}=\frac{1}{\sqrt2}(\ket{1}-\ket{2})$ ו-$\ket{u_2}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$.
+      - kind: check
+        text: >-
+          לכל $\theta$: $\mathrm{Tr}\,Z'=\cos2\theta-\cos2\theta=0$ ו-$\det Z'=-\cos^22\theta-\sin^22\theta=-1$, כמו ל-$Z$. ב-(ג), $Z'=X$ פירושו
+          שהאופרטור שמטריצתו $Z$ בבסיס הישן מוצג במטריצה $X$ בבסיס החדש: זה המצב של שני הסטודנטים בפתיחת השיעור.
+      - kind: result
+        text: >-
+          $Z'=\begin{pmatrix}\cos2\theta&-\sin2\theta\\ -\sin2\theta&-\cos2\theta\end{pmatrix}$; $\ket{1}\to\big(\frac{\sqrt3}{2},-\frac12\big)$ ב-$30^\circ$;
+          $Z'=X$ ב-$\theta=-45^\circ$.
+
+  - id: W-2.5-05
+    level: exam
+    qualitative: true
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      (א) הוכיחו: אם לשני אופרטורים הרמיטיים $\hat A$, $\hat B$ על $\mathbb C^2$ יש וקטור עצמי משותף $\ket{v}$, הם מתחלפים.
+
+      (ב) הראו בדוגמה נגדית שהטענה נכשלת ב-$\mathbb C^3$, והסבירו איזה צעד בהוכחה של (א) נשבר שם.
+    answer: >-
+      (א) הקט המאונך ל-$\ket{v}$ הוא גם וקטור עצמי של שניהם, ולכן יש בסיס עצמי משותף, ולפי משפט 2.5.1 הם מתחלפים. (ב)
+      $A=\mathrm{diag}(0,1,-1)$ ו-$B=\begin{pmatrix}2&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$: הוקטור $\ket{1}$ משותף, אבל $[A,B]\neq0$. ב-$\mathbb C^3$
+      המשלים המאונך דו-ממדי, ושם המטריצות אינן חייבות להתחלף.
+    solution:
+      - kind: idea
+        text: >-
+          אופרטור הרמיטי שומר על המשלים המאונך של וקטור עצמי שלו. ב-$\mathbb C^2$ המשלים הזה חד-ממדי, ולכן הוקטור שבו הוא
+          וקטור עצמי של שני האופרטורים.
+      - kind: step
+        text: >-
+          (א) נניח $\lVert v\rVert=1$, $\hat A\ket{v}=a\ket{v}$, $\hat B\ket{v}=b\ket{v}$, עם $a$, $b$ ממשיים (משפט 2.4.2). לפי טענה 2.2.6 (גרם-שמידט)
+          יש $\ket{w}$ מנורמל עם $\braket{v|w}=0$, ולפי טענה 2.2.1 $\{\ket{v},\ket{w}\}$ בסיס אורתונורמלי.
+      - kind: step
+        text: >-
+          לפי ההגדרה של הצמוד (2.3.3), $\hat A^\dagger=\hat A$ וטענה 2.1.3 (ג):
+          $\braket{v|\hat A|w}=\braket{\hat Av|w}=\braket{av|w}=a^*\braket{v|w}=0$. לכן לפי משפט 2.2.2
+          $\hat A\ket{w}=\braket{v|\hat A|w}\ket{v}+\braket{w|\hat A|w}\ket{w}=\braket{w|\hat A|w}\ket{w}$: $\ket{w}$ וקטור עצמי של $\hat A$. אותו חשבון,
+          עם $b$ במקום $a$, נותן שהוא וקטור עצמי של $\hat B$.
+      - kind: theorem
+        text: >-
+          $\{\ket{v},\ket{w}\}$ הוא בסיס עצמי משותף, ולפי הכיוון הראשון של משפט 2.5.1 $[\hat A,\hat B]=0$.
+      - kind: computation
+        text: >-
+          (ב) $A=\mathrm{diag}(0,1,-1)$ ו-$B=\begin{pmatrix}2&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$ הרמיטיות, ו-$\ket{1}$ וקטור עצמי של שתיהן ($0$ ו-$2$).
+          $(AB)_{23}=1\cdot1=1$ ו-$(BA)_{23}=1\cdot(-1)=-1$, ולכן $[A,B]_{23}=2\neq0$.
+      - kind: step
+        text: >-
+          מה נשבר: ההוכחה של (א) מראה שגם ב-$\mathbb C^3$ שני האופרטורים שומרים על המשלים המאונך של $\ket{1}$, המרחב של $\ket{2},\ket{3}$.
+          אבל המרחב הזה דו-ממדי, ואין סיבה ש-$\hat A$ ו-$\hat B$ יתחלפו בתוכו: כאן הם $\mathrm{diag}(1,-1)$ ו-$X$, כמו $Z$ ו-$X$.
+      - kind: result
+        text: >-
+          ב-$\mathbb C^2$ וקטור עצמי משותף אחד של אופרטורים הרמיטיים גורר חילוף; ב-$\mathbb C^3$ לא, למשל $\mathrm{diag}(0,1,-1)$ ו-$B$ שלמעלה.
+
+  - id: W-2.5-06
+    level: mid
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      $A=\begin{pmatrix}2&1&0\\ 1&2&0\\ 0&0&3\end{pmatrix}$ ו-$B=\begin{pmatrix}0&0&1\\ 0&0&1\\ 1&1&0\end{pmatrix}$.
+
+      (א) הראו ש-$[A,B]=0$.
+
+      (ב) מצאו את הערכים העצמיים של $A$ ואת המרחב העצמי המנוון שלה.
+
+      (ג) הסירו את הניוון: מצאו בסיס עצמי משותף, ולכל וקטור את הזוג $(a,b)$.
+    answer: >-
+      (א) $AB=BA=3B$. (ב) $3,3,1$; $E_3$ נפרש על ידי $\frac{1}{\sqrt2}(1,1,0)$ ו-$(0,0,1)$. (ג) $\frac12(1,1,\sqrt2)$ עם $(3,\sqrt2)$,
+      $\frac12(1,1,-\sqrt2)$ עם $(3,-\sqrt2)$, $\frac{1}{\sqrt2}(1,-1,0)$ עם $(1,0)$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) השורות של $A$ כפול העמודות של $B$: $AB=\begin{pmatrix}0&0&3\\ 0&0&3\\ 3&3&0\end{pmatrix}$. השורות של $B$ בוחרות שורות של $A$:
+          השורה הראשונה והשנייה של $B$ נותנות את השורה השלישית של $A$, $(0,0,3)$, והשלישית נותנת את סכום שתי הראשונות, $(3,3,0)$. לכן
+          $BA=AB=3B$.
+      - kind: computation
+        text: >-
+          (ב) הבלוק $\begin{pmatrix}2&1\\ 1&2\end{pmatrix}$ נותן $3$ על $\frac{1}{\sqrt2}(1,1,0)$ ו-$1$ על $\frac{1}{\sqrt2}(1,-1,0)$, ו-$\ket{3}$ נותן $3$.
+          הערכים העצמיים $3,3,1$, ו-$E_3$ נפרש על ידי $e_1=\frac{1}{\sqrt2}(1,1,0)$ ו-$e_2=(0,0,1)$.
+      - kind: idea
+        text: >-
+          לפי מסקנה 2.5.2 מלכסנים את המטריצה $2\times2$ של $B$ בבסיס $e_1,e_2$ של $E_3$.
+      - kind: computation
+        text: >-
+          (ג) $Be_1=\frac{1}{\sqrt2}(0,0,2)=\sqrt2\,e_2$ ו-$Be_2=(1,1,0)=\sqrt2\,e_1$. לכן $B_3=\begin{pmatrix}0&\sqrt2\\ \sqrt2&0\end{pmatrix}$, עם ערכים עצמיים
+          $\pm\sqrt2$ ועמודות עצמיות $\frac{1}{\sqrt2}(1,\pm1)$. הווקטורים: $\frac{1}{\sqrt2}(e_1\pm e_2)=\frac12(1,1,\pm\sqrt2)$. ב-$E_1$:
+          $B(1,-1,0)=(0,0,0)$, כלומר $b=0$.
+      - kind: check
+        text: >-
+          $\mathrm{Tr}\,B=0=\sqrt2-\sqrt2+0$ ו-$\mathrm{Tr}\,A=7=3+3+1$. הזוגות $(3,\sqrt2)$, $(3,-\sqrt2)$, $(1,0)$ שונים, ולכן $\{A,B\}$ קבוצה שלמה.
+      - kind: result
+        text: >-
+          בסיס משותף: $\frac12(1,1,\sqrt2)$: $(3,\sqrt2)$; $\frac12(1,1,-\sqrt2)$: $(3,-\sqrt2)$; $\frac{1}{\sqrt2}(1,-1,0)$: $(1,0)$.
+
+  - id: W-2.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      עם $A$ ו-$B$ של הבעיה הקודמת, קבעו לכל קבוצה אם היא קבוצה שלמה של אופרטורים מתחלפים, ונמקו:
+
+      (א) $\{A\}$; (ב) $\{A,A^2\}$; (ג) $\{A,B\}$; (ד) $\{B\}$.
+
+      (ה) מהתשובה של (ד) הסיקו ש-$A$ היא פונקציה של $B$, ומצאו אותה. בדקו בכפל מטריצות.
+    answer: >-
+      (א) לא; (ב) לא; (ג) כן; (ד) כן, כי לערכים העצמיים $\sqrt2,-\sqrt2,0$ של $B$ אין ניוון. (ה) $A=\hat 1+B^2$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 2.5.3 הקבוצה שלמה אם בבסיס העצמי המשותף לכל שני וקטורים רשימות שונות של ערכים עצמיים.
+      - kind: step
+        text: >-
+          (א) $A$ לבדה: לשני וקטורים $a=3$. לא שלמה. (ב) $A^2$ קבועה על כל מרחב עצמי של $A$ ($9$ על $E_3$), ולכן אינה מבחינה בין שני
+          הווקטורים עם $a=3$: הזוגות $(3,9)$, $(3,9)$, $(1,1)$. לא שלמה. (ג) הזוגות $(3,\sqrt2)$, $(3,-\sqrt2)$, $(1,0)$ שונים: שלמה.
+      - kind: step
+        text: >-
+          (ד) הערכים העצמיים של $B$ על שלושת הווקטורים הם $\sqrt2$, $-\sqrt2$, $0$, שונים זה מזה: $B$ לבדה שלמה.
+      - kind: idea
+        text: >-
+          (ה) אופרטור בלי ניוון קובע את הבסיס, וכל אופרטור שמתחלף איתו אלכסוני באותו בסיס (שלבים 3–4 בהוכחה של משפט 2.5.1). אז
+          $A=g(B)$ לכל פונקציה $g$ שמקיימת $g(b)=a$ על כל אחד מהזוגות.
+      - kind: computation
+        text: >-
+          צריך $g(\sqrt2)=3$, $g(-\sqrt2)=3$, $g(0)=1$: $g(b)=1+b^2$ מתאימה. ישירות,
+          $B^2=\begin{pmatrix}1&1&0\\ 1&1&0\\ 0&0&2\end{pmatrix}$, ו-$\hat 1+B^2=\begin{pmatrix}2&1&0\\ 1&2&0\\ 0&0&3\end{pmatrix}=A$.
+      - kind: check
+        text: >-
+          ההפך אינו נכון: $B$ אינה פונקציה של $A$, כי על שני הווקטורים עם $a=3$ יש ל-$B$ ערכים שונים, ופונקציה של $A$ נותנת
+          על שניהם אותו $g(3)$.
+      - kind: result
+        text: >-
+          לא שלמות: $\{A\}$, $\{A,A^2\}$. שלמות: $\{A,B\}$, $\{B\}$. $A=\hat 1+B^2$.
+
+  - id: W-2.5-08
+    level: mid
+    objectives: [OBJ-2.5-3]
+    prompt: >-
+      (א) הראו שלכל אופרטור הרמיטי $\hat A$ על $\mathbb C^n$, $\det e^{\hat A}=e^{\mathrm{Tr}\hat A}$.
+
+      (ב) $A=\begin{pmatrix}0&1&0\\ 1&0&1\\ 0&1&0\end{pmatrix}$. מצאו את הערכים העצמיים מהפולינום האופייני, ובדקו אותם מול $\mathrm{Tr}\,A$,
+      $\det A$ ו-$\mathrm{Tr}(A^2)$.
+
+      (ג) חשבו את $\mathrm{Tr}\,e^{A}$ (תשובה מדויקת וערך מספרי) ואת $\det e^{A}$.
+    answer: >-
+      (ב) $0,\ \sqrt2,\ -\sqrt2$. (ג) $\mathrm{Tr}\,e^A=1+2\cosh\sqrt2=5.356$, $\det e^A=1$.
+    solution:
+      - kind: theorem
+        text: >-
+          (א) לפי טענה 2.5.5 (ד) עם $f(x)=e^x$: $\det e^{\hat A}=\prod_ke^{a_k}=e^{\sum_ka_k}$, ולפי 2.5.5 (ג) $\sum_ka_k=\mathrm{Tr}\,\hat A$.
+      - kind: computation
+        text: >-
+          (ב) פיתוח לפי השורה הראשונה:
+          $$\begin{aligned}\det(A-\lambda\hat 1)&=-\lambda(\lambda^2-1)-1\cdot(-\lambda)\\&=-\lambda^3+2\lambda,\end{aligned}$$
+          שמתאפס ב-$\lambda=0,\pm\sqrt2$.
+      - kind: check
+        text: >-
+          $\mathrm{Tr}\,A=0=0+\sqrt2-\sqrt2$; $\det A=0=0\cdot\sqrt2\cdot(-\sqrt2)$; $\mathrm{Tr}(A^2)=\sum_{i,j}|A_{ij}|^2=4=0+2+2$.
+      - kind: computation
+        text: >-
+          (ג) לפי 2.5.5 (ד): $\mathrm{Tr}\,e^A=e^0+e^{\sqrt2}+e^{-\sqrt2}=1+2\cosh\sqrt2=5.356$. ולפי (א), $\det e^A=e^{\mathrm{Tr}A}=e^0=1$.
+      - kind: check
+        text: >-
+          $e^{\mathrm{Tr}A}=1$ שונה מ-$\mathrm{Tr}\,e^A$: העקבה של פונקציה אינה הפונקציה של העקבה. וגם לא $\sum_ie^{A_{ii}}=3$, הפעלה על
+          האלכסון בלבד.
+      - kind: result
+        text: >-
+          ערכים עצמיים $0,\pm\sqrt2$; $\mathrm{Tr}\,e^A=1+2\cosh\sqrt2\approx5.356$; $\det e^A=1$.
+
+  - id: W-2.5-09
+    level: exam
+    objectives: [OBJ-2.5-2, OBJ-2.5-3]
+    prompt: >-
+      (א) הראו שלכל שני קטים $\mathrm{Tr}\big(\ket{\phi}\bra{\chi}\big)=\braket{\chi|\phi}$, ושלכל אופרטור $\braket{\psi|\hat A|\psi}=\mathrm{Tr}\big(\hat A\ket{\psi}\bra{\psi}\big)$.
+
+      (ב) הראו שהעקבה של אופרטור היטל היא הממד של המרחב שעליו הוא מטיל. מצאו בלי לחשב וקטורים עצמיים את הממד הזה עבור
+      $P=\frac13\begin{pmatrix}2&-1&-1\\ -1&2&-1\\ -1&-1&2\end{pmatrix}$, אחרי שתבדקו ש-$P$ אכן היטל.
+
+      (ג) הראו שאם $c'=U^\dagger c$ ו-$A'=U^\dagger AU$, אז $c'^\dagger A'c'=c^\dagger Ac$. חשבו את המספר הזה עבור
+      $A=\begin{pmatrix}1&1&0\\ 1&0&1\\ 0&1&-1\end{pmatrix}$ ו-$c=\frac{1}{\sqrt3}(1,1,i)$.
+    answer: >-
+      (ב) $\mathrm{Tr}\,P=2$: מישור. (ג) $\frac23$.
+    solution:
+      - kind: step
+        text: >-
+          (א) בבסיס אורתונורמלי $\{\ket{i}\}$: $\mathrm{Tr}(\ket{\phi}\bra{\chi})=\sum_i\braket{i|\phi}\braket{\chi|i}=\sum_i\braket{\chi|i}\braket{i|\phi}=\braket{\chi|\phi}$, לפי
+          יחס השלמות (משפט 2.2.5). עם $\ket{\phi}=\hat A\ket{\psi}$ ו-$\ket{\chi}=\ket{\psi}$: $\mathrm{Tr}(\hat A\ket{\psi}\bra{\psi})=\braket{\psi|\hat A|\psi}$.
+      - kind: step
+        text: >-
+          (ב) היטל $\hat P$ ($\hat P^2=\hat P=\hat P^\dagger$) הרמיטי, ואם $\hat P\ket{v}=\lambda\ket{v}$ אז $\lambda^2\ket{v}=\hat P^2\ket{v}=\lambda\ket{v}$, ולכן
+          $\lambda\in\{0,1\}$. לפי טענה 2.5.5 (ג), $\mathrm{Tr}\,\hat P$ הוא מספר הפעמים שהערך העצמי $1$ מופיע, כלומר הממד של המרחב העצמי
+          של $1$, שהוא המרחב שעליו $\hat P$ מטיל.
+      - kind: computation
+        text: >-
+          ל-$P$: ממשית וסימטרית, ולכן הרמיטית. $P^2$: האיבר $(1,1)$ הוא $\frac19(4+1+1)=\frac23$ והאיבר $(1,2)$ הוא $\frac19(-2-2+1)=-\frac13$, וכך
+          כל האיברים: $P^2=P$. $\mathrm{Tr}\,P=\frac{2+2+2}{3}=2$: $P$ מטיל על מישור.
+      - kind: step
+        text: >-
+          (ג) $c'^\dagger A'c'=(U^\dagger c)^\dagger U^\dagger AU\,U^\dagger c=c^\dagger UU^\dagger AUU^\dagger c=c^\dagger Ac$, לפי $(MN)^\dagger=N^\dagger M^\dagger$ ו-$UU^\dagger=\hat 1$
+          (טענה 2.5.4 (א)).
+      - kind: computation
+        text: >-
+          $\sqrt3\,Ac=(1+1,\ 1+i,\ 1-i)=(2,\ 1+i,\ 1-i)$, והשורה הצמודה $\sqrt3\,c^\dagger=(1,1,-i)$. לכן
+          $c^\dagger Ac=\frac13\big(2+(1+i)-i(1-i)\big)=\frac13(2+1+i-i-1)=\frac23$.
+      - kind: check
+        text: >-
+          $A$ הרמיטית, ולכן התוצאה ממשית (טענה 2.3.8 (א)), כמו שיצא. ו-$P$ הוא $\hat 1-\ket{n}\bra{n}$ עם $\ket{n}=\frac{1}{\sqrt3}(1,1,1)$: היטל על המישור
+          המאונך ל-$\ket{n}$, ממד $2$, כמו שהעקבה אמרה.
+      - kind: result
+        text: >-
+          $\mathrm{Tr}(\ket{\phi}\bra{\chi})=\braket{\chi|\phi}$; $\mathrm{Tr}\,P=2$; $c^\dagger Ac=\frac23$ בכל בסיס.
+
+  - id: W-2.5-10
+    level: exam
+    objectives: [OBJ-2.5-2, OBJ-2.5-3]
+    prompt: >-
+      $A=\begin{pmatrix}1&2\\ 2&-2\end{pmatrix}$.
+
+      (א) מצאו ערכים עצמיים ווקטורים עצמיים מנורמלים.
+
+      (ב) מצאו $U$ אוניטרית עם $U^\dagger AU=\mathrm{diag}(2,-3)$.
+
+      (ג) הראו ש-$A^5=U\,\mathrm{diag}(2^5,(-3)^5)\,U^\dagger$, וחשבו בעזרת זה את $(A^5)_{11}$ ואת $\mathrm{Tr}(A^5)$.
+
+      (ד) מה משתנה ב-(ב) וב-(ג) אם מחליפים את סדר העמודות של $U$, או כופלים עמודה ב-$-1$?
+    answer: >-
+      (א) $\lambda_1=2$ עם $\frac{1}{\sqrt5}(2,1)$, $\lambda_2=-3$ עם $\frac{1}{\sqrt5}(1,-2)$. (ב) $U=\frac{1}{\sqrt5}\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$. (ג)
+      $(A^5)_{11}=-23$, $\mathrm{Tr}(A^5)=-211$. (ד) סדר העמודות מחליף את סדר האלכסון; סימן לא משנה דבר; $A^5$ לא משתנה.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\mathrm{Tr}\,A=-1$, $\det A=-2-4=-6$: $\lambda^2+\lambda-6=(\lambda-2)(\lambda+3)$. ל-$2$: $(A-2)(x,y)=(-x+2y,\ 2x-4y)=0$ נותן
+          $x=2y$, $\frac{1}{\sqrt5}(2,1)$. ל-$\lambda=-3$: $(4x+2y,\ 2x+y)=0$ נותן $y=-2x$, $\frac{1}{\sqrt5}(1,-2)$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 2.5.4 (ג), כשהעמודות של $U$ הן הבסיס העצמי בסדר $(2,-3)$, $U^\dagger AU$ היא המטריצה בבסיס העצמי:
+          $\mathrm{diag}(2,-3)$. $U$ ממשית ועמודותיה אורתונורמליות ($2\cdot1+1\cdot(-2)=0$), ולכן אוניטרית.
+      - kind: step
+        text: >-
+          (ג) $A=UDU^\dagger$, ולכן $A^5=UDU^\dagger UDU^\dagger\cdots UDU^\dagger=UD^5U^\dagger$, כי כל $U^\dagger U$ באמצע הוא $\hat 1$.
+      - kind: computation
+        text: >-
+          $(A^5)_{11}=\sum_kU_{1k}\,d_k^5\,U_{1k}^*=\frac{4}{5}\cdot32+\frac15\cdot(-243)=\frac{128-243}{5}=-23$. $\mathrm{Tr}(A^5)=32-243=-211$ (טענה 2.5.5 (ד)).
+      - kind: check
+        text: >-
+          כפל ישיר: $A^2=\begin{pmatrix}5&-2\\ -2&8\end{pmatrix}$, $A^4=\begin{pmatrix}29&-26\\ -26&68\end{pmatrix}$,
+          $A^5=A^4A=\begin{pmatrix}-23&110\\ 110&-188\end{pmatrix}$: האיבר $(A^5)_{11}=-23$ והעקבה $\mathrm{Tr}(A^5)=-211$.
+      - kind: step
+        text: >-
+          (ד) החלפת העמודות נותנת $U^\dagger AU=\mathrm{diag}(-3,2)$: אותו בסיס, בסדר אחר. כפל עמודה ב-$-1$ (או בכל פאזה) לא משנה את
+          $U^\dagger AU$, כי וקטור עצמי מוגדר עד כדי מספר. ב-(ג) $UD^5U^\dagger$ לא משתנה בשני המקרים: $A^5$ היא תכונה של האופרטור,
+          לא של הבחירה.
+      - kind: result
+        text: >-
+          $U=\frac{1}{\sqrt5}\begin{pmatrix}2&1\\ 1&-2\end{pmatrix}$; $(A^5)_{11}=-23$; $\mathrm{Tr}(A^5)=-211$.
+
+challenge:
+  - id: W-2.5-c1
+    stars: 1
+    objectives: [OBJ-2.5-1, OBJ-2.5-2]
+    prompt: >-
+      $A=\begin{pmatrix}1&0&-1\\ 0&0&0\\ -1&0&1\end{pmatrix}$ ו-$B=\begin{pmatrix}2&1&-1\\ 1&0&1\\ -1&1&2\end{pmatrix}$.
+
+      (א) הראו ש-$A$ ו-$B$ מתחלפות.
+
+      (ב) מצאו את הערכים העצמיים של $A$ ושל $B$.
+
+      (ג) מצאו מטריצה אוניטרית $U$ שמלכסנת את שתיהן בבת אחת: $U^\dagger AU$ ו-$U^\dagger BU$ אלכסוניות.
+
+      (ד) הגיעו לאותו בסיס בדרך השנייה: הסירו את הניוון של $A$ בעזרת $B$, כמו במסקנה 2.5.2.
+    answer: >-
+      (ב) $A$: $2,0,0$; $B$: $3,2,-1$. (ג) $U=\Big(\frac{1}{\sqrt2}(1,0,-1),\ \frac{1}{\sqrt3}(1,1,1),\ \frac{1}{\sqrt6}(1,-2,1)\Big)$ (עמודות), עם
+      $U^\dagger AU=\mathrm{diag}(2,0,0)$ ו-$U^\dagger BU=\mathrm{diag}(3,2,-1)$.
+    solution:
+      - kind: computation
+        text: >-
+          (א) $AB=\begin{pmatrix}3&0&-3\\ 0&0&0\\ -3&0&3\end{pmatrix}$. $A$ ו-$B$ ממשיות וסימטריות, ולכן $BA=B^TA^T=(AB)^T$, ו-$AB$ סימטרית: $BA=AB$.
+      - kind: computation
+        text: >-
+          (ב) $A(1,0,-1)=(2,0,-2)$: ערך עצמי $2$. $A(1,0,1)=0$ ו-$A(0,1,0)=0$: ערך עצמי $0$ עם ניוון $2$. ל-$B$ הפולינום האופייני
+          $\det(B-\lambda\hat 1)=-(\lambda-3)(\lambda-2)(\lambda+1)$: $B(1,0,-1)=(3,0,-3)$, $B(1,1,1)=(2,2,2)$, $B(1,-2,1)=(-1,2,-1)$.
+      - kind: idea
+        text: >-
+          (ג) ל-$B$ אין ניוון, ולכן כל וקטור עצמי שלה הוא וקטור עצמי של $A$ (שלבים 3–4 בהוכחה של משפט 2.5.1): הבסיס העצמי של $B$
+          הוא הבסיס המשותף.
+      - kind: computation
+        text: >-
+          $A$ על הווקטורים העצמיים של $B$: $A(1,0,-1)=2(1,0,-1)$, $A(1,1,1)=(0,0,0)$, $A(1,-2,1)=(0,0,0)$. מנרמלים ושמים כעמודות:
+          $U=\Big(\frac{1}{\sqrt2}(1,0,-1),\ \frac{1}{\sqrt3}(1,1,1),\ \frac{1}{\sqrt6}(1,-2,1)\Big)$. לפי טענה 2.5.4 (ג), $U^\dagger AU=\mathrm{diag}(2,0,0)$ ו-$U^\dagger BU=\mathrm{diag}(3,2,-1)$.
+      - kind: computation
+        text: >-
+          (ד) בסיס של המרחב העצמי $E_0$ של $A$: $e_1=\frac{1}{\sqrt2}(1,0,1)$, $e_2=(0,1,0)$. $Be_1=\frac{1}{\sqrt2}(1,2,1)=e_1+\sqrt2\,e_2$ ו-$Be_2=(1,0,1)=\sqrt2\,e_1$,
+          ולכן $B_0=\begin{pmatrix}1&\sqrt2\\ \sqrt2&0\end{pmatrix}$, עם ערכים עצמיים $b=2$ ו-$b=-1$ ועמודות $(\sqrt2,1)$ ו-$(1,-\sqrt2)$. הווקטורים
+          $\sqrt2e_1+e_2=(1,1,1)$ ו-$e_1-\sqrt2e_2=\frac{1}{\sqrt2}(1,-2,1)$: אותם כיוונים כמו ב-(ג).
+      - kind: check
+        text: >-
+          $\mathrm{Tr}\,A=2=2+0+0$, $\mathrm{Tr}\,B=4=3+2-1$, $\det B=-6=3\cdot2\cdot(-1)$. הזוגות $(2,3)$, $(0,2)$, $(0,-1)$ שונים: $\{A,B\}$
+          שלמה, וגם $\{B\}$ לבדה.
+      - kind: result
+        text: >-
+          $[A,B]=0$; $A$: $2,0,0$; $B$: $3,2,-1$; $U$ עם העמודות $\frac{1}{\sqrt2}(1,0,-1)$, $\frac{1}{\sqrt3}(1,1,1)$, $\frac{1}{\sqrt6}(1,-2,1)$.
+    source:
+      name: 'MIT OpenCourseWare, 8.321 Quantum Theory I (Fall 2017), Problem Set 2'
+      year: 2017
+      problem: 'Problem 4 (two commuting matrices, simultaneous diagonalization)'
+      url: 'https://www.ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/98814bbcf468a1feda9c87fa06108de7_MIT8_321F17_Pset2.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-2.5-c2
+    stars: 1
+    objectives: [OBJ-2.5-1]
+    prompt: >-
+      שלושה אופרטורים הרמיטיים על $\mathbb C^n$: $\hat A_1$ ו-$\hat A_2$ **אינם** מתחלפים, אבל כל אחד מהם מתחלף עם $\hat H$:
+      $[\hat A_1,\hat H]=[\hat A_2,\hat H]=0$.
+
+      (א) הוכיחו שלפחות לאחד הערכים העצמיים של $\hat H$ יש ניוון.
+
+      (ב) הראו בדוגמה ב-$\mathbb C^3$ שהמצב הזה אפשרי.
+
+      (ג) הראו שבכל מרחב עצמי לא מנוון של $\hat H$, וקטור הבסיס הוא וקטור עצמי משותף של $\hat A_1$ ושל $\hat A_2$, ולכן ה"אשמה" בכך
+      ש-$[\hat A_1,\hat A_2]\neq0$ נמצאת כולה במרחבים העצמיים המנוונים.
+    answer: >-
+      (א) אחרת הבסיס העצמי של $\hat H$ היה בסיס עצמי משותף של $\hat A_1$ ו-$\hat A_2$, ולפי משפט 2.5.1 הם היו מתחלפים. (ב) $\hat H=\mathrm{diag}(1,1,2)$,
+      $\hat A_1$ ו-$\hat A_2$ שפועלים כ-$X$ וכ-$Z$ על $\ket{1},\ket{2}$ ומאפסים את $\ket{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          הוכחה בדרך השלילה: בלי ניוון, אופרטור שמתחלף עם $\hat H$ אלכסוני בבסיס העצמי של $\hat H$, ושני אופרטורים אלכסוניים באותו בסיס
+          מתחלפים.
+      - kind: step
+        text: >-
+          (א) נניח שלאף ערך עצמי של $\hat H$ אין ניוון, ויהי $\{\ket{h_k}\}$ הבסיס העצמי האורתונורמלי שלו (משפט 2.4.3). לפי שלבים 3–4 בהוכחה
+          של משפט 2.5.1, מ-$[\hat A_1,\hat H]=0$ נובע שכל $\ket{h_k}$ הוא וקטור עצמי של $\hat A_1$, ומ-$[\hat A_2,\hat H]=0$ שהוא וקטור עצמי של $\hat A_2$.
+      - kind: theorem
+        text: >-
+          אז $\{\ket{h_k}\}$ בסיס עצמי משותף של $\hat A_1$ ו-$\hat A_2$, ולפי הכיוון הראשון של משפט 2.5.1 $[\hat A_1,\hat A_2]=0$: סתירה. לכן ל-$\hat H$
+          יש ערך עצמי מנוון.
+      - kind: computation
+        text: >-
+          (ב) $\hat H=\mathrm{diag}(1,1,2)$, $\hat A_1=\begin{pmatrix}0&1&0\\ 1&0&0\\ 0&0&0\end{pmatrix}$, $\hat A_2=\mathrm{diag}(1,-1,0)$. $\hat H$ הוא $1$ כפול היחידה על
+          הבלוק של $\ket{1},\ket{2}$ ו-$2$ על $\ket{3}$, ושני ה-$\hat A$ אינם מערבבים את הבלוק עם $\ket{3}$, ולכן מתחלפים עם $\hat H$. אבל בבלוק הם $X$
+          ו-$Z$, ו-$[\hat A_1,\hat A_2]=\begin{pmatrix}0&-2&0\\ 2&0&0\\ 0&0&0\end{pmatrix}\neq0$.
+      - kind: step
+        text: >-
+          (ג) אם $E_h$ חד-ממדי, שלבים 3–4 שם נותנים ש-$\ket{h}$ וקטור עצמי של $\hat A_1$ ושל $\hat A_2$, ולכן $[\hat A_1,\hat A_2]\ket{h}=0$. לפי שלב 3 שם,
+          כל $\hat A_i$ שומר על כל $E_h$, ולכן גם $[\hat A_1,\hat A_2]$; המחליף יכול להיות שונה מאפס רק על המרחבים המנוונים. בדוגמה של (ב),
+          $[\hat A_1,\hat A_2]\ket{3}=0$, והמחליף חי כולו בבלוק המנוון.
+      - kind: check
+        text: >-
+          הדוגמה של (ב) מקיימת את (א): לערך העצמי $1$ של $\hat H$ יש ניוון $2$. ובפרק 3 זה יחזור: גדלים נצפים שמתחלפים עם ההמילטוניאן אבל
+          לא זה עם זה מכריחים ניוון ברמות האנרגיה.
+      - kind: result
+        text: >-
+          ל-$\hat H$ יש ערך עצמי מנוון; דוגמה: $\hat H=\mathrm{diag}(1,1,2)$ עם $X$ ו-$Z$ על הבלוק המנוון.
+    source:
+      name: 'MIT OpenCourseWare, 8.321 Quantum Theory I (Fall 2017), Problem Set 2'
+      year: 2017
+      problem: 'Problem 2 (adapted from Sakurai, Problem 1.17: two non-commuting observables that commute with H)'
+      url: 'https://www.ocw.mit.edu/courses/8-321-quantum-theory-i-fall-2017/98814bbcf468a1feda9c87fa06108de7_MIT8_321F17_Pset2.pdf'
+      verified: '2026-12-10'
+      adapted: true

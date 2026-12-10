@@ -1,0 +1,555 @@
+# Workbook of lesson 3.4 — the Schrödinger equation and the time-evolution operator.
+# Objectives (src/course.ts):
+#   OBJ-3.4-1  state the time-dependent Schrödinger equation and show that it conserves the norm
+#   OBJ-3.4-2  build the time-evolution operator for a time-independent Hamiltonian and prove it is unitary
+#   OBJ-3.4-3  solve the time evolution by expanding in eigenstates of H; explain why an energy eigenstate is stationary
+# Every number and formula below was recomputed on 2026-12-10 with screens/tools/lesson-3-4.py (sympy/numpy):
+# probabilities, <H>, Delta H, relative phases (hbar = 0.6582119569 meV ps, CODATA 2018), the eigenvectors of W-03, U(t) and
+# P(1->2) of W-06, the return probability of W-08 (closed form and its minimum 0.041), d|psi|^2/dt of W-09, H of W-10, the
+# small-t expansion of c1 and every number of c2.
+lesson: '3.4'
+practice:
+  - id: W-3.4-01
+    level: basic
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      ל-$\hat H=\mathrm{diag}(E_1,E_2)$ בבסיס $\ket1,\ket2$, עם $E_1\ne E_2$.
+
+      (א) הראו שהקט $\ket{\psi(t)}=\frac{1}{\sqrt2}\left(e^{-iE_1t/\hbar}\ket1+e^{-iE_2t/\hbar}\ket2\right)$ פותר את משוואת שרדינגר, ושהנורמה שלו $1$ בכל רגע.
+
+      (ב) הראו שהקט $\ket{\chi(t)}=\frac{1}{\sqrt2}\left(e^{iE_1t/\hbar}\ket1+e^{iE_2t/\hbar}\ket2\right)$ אינו פותר אותה (אם $E_1,E_2$ אינם שניהם אפס). איזו משוואה הוא כן פותר?
+
+      (ג) הראו שהקט $\ket{\phi(t)}=\frac{1}{\sqrt2}e^{-iE_1t/\hbar}\left(\ket1+\ket2\right)$ אינו פותר אותה, אף שהנורמה שלו $1$ בכל רגע.
+    answer: >-
+      (א) כל רכיב מקיים $i\hbar\dot c_k=E_kc_k$, והנורמה $\frac12+\frac12=1$. (ב) הוא פותר את
+      $(-i\hbar)\frac{d}{dt}\ket\chi=\hat H\ket\chi$, הסימן ההפוך. (ג) הרכיב השני נותן $E_1c_2$ במקום $E_2c_2$.
+    solution:
+      - kind: idea
+        text: >-
+          ברכיבים משוואת שרדינגר היא $i\hbar\dot c_k=\sum_jH_{kj}c_j$, וכאן $\hat H$ אלכסוני, ולכן $i\hbar\dot c_k=E_kc_k$ לכל רכיב
+          בנפרד. בודקים כל רכיב.
+      - kind: computation
+        text: >-
+          (א) $c_k(t)=\frac{1}{\sqrt2}e^{-iE_kt/\hbar}$, ו-$i\hbar\dot c_k=i\hbar\left(-\frac{iE_k}{\hbar}\right)c_k=E_kc_k$. הנורמה בריבוע
+          $|c_1|^2+|c_2|^2=\frac12+\frac12=1$, כי $|e^{-iE_kt/\hbar}|=1$.
+      - kind: computation
+        text: >-
+          (ב) $c_k(t)=\frac{1}{\sqrt2}e^{iE_kt/\hbar}$ נותן $i\hbar\dot c_k=i\hbar\cdot\frac{iE_k}{\hbar}c_k=-E_kc_k$. זה שווה ל-$E_kc_k$ רק
+          כש-$E_k=0$. הקט פותר את $(-i\hbar)\frac{d}{dt}\ket\chi=\hat H\ket\chi$: המשוואה עם הסימן ההפוך, שבה הפאזות מסתובבות נגד
+          כיוון השעון.
+      - kind: computation
+        text: >-
+          (ג) הרכיב השני הוא $c_2(t)=\frac{1}{\sqrt2}e^{-iE_1t/\hbar}$, ולכן $i\hbar\dot c_2=E_1c_2$, אבל המשוואה דורשת $E_2c_2$, ו-$E_1\ne E_2$.
+          שימור נורמה אינו מספיק: גם קט שאינו פותר את המשוואה יכול להיות מנורמל.
+      - kind: check
+        text: >-
+          לפי תוצאה 3.4.4 הפתרון עם $\ket{\psi(0)}=\frac{1}{\sqrt2}(\ket1+\ket2)$ יחיד, והוא הקט של (א); הקטים של (ב) ו-(ג) מתחילים
+          באותו מצב, ולכן אינם יכולים להיות פתרונות.
+      - kind: result
+        text: >-
+          (א) פותר, נורמה $1$; (ב) פותר את המשוואה עם $(-i\hbar)$; (ג) אינו פותר, כי לרכיב השני הפאזה של הרמה הראשונה.
+
+  - id: W-3.4-02
+    level: basic
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      ל-$\hat H$ שתי רמות, $E_1=1.00\ \mathrm{meV}$ ו-$E_2=4.00\ \mathrm{meV}$, עם המצבים העצמיים $\ket1,\ket2$. ב-$t=0$ המצב
+      $\frac{\sqrt3}{2}\ket1+\frac{i}{2}\ket2$. נתון $\hbar=0.6582\ \mathrm{meV\,ps}$.
+
+      (א) מה ההסתברויות של תוצאות מדידת האנרגיה ברגע $t=0.500\ \mathrm{ps}$?
+
+      (ב) חשבו את $\langle\hat H\rangle$ ואת $\Delta H$ ב-meV.
+
+      (ג) מהי הפאזה של $\frac{c_2(t)}{c_1(t)}$ ברגע $t=0.500\ \mathrm{ps}$, ברדיאנים בתחום $(-\pi,\pi]$?
+
+      (ד) אחרי כמה זמן חוזר המצב בפעם הראשונה למצב ההתחלתי, עד כדי פאזה גלובלית? (ב-ps, שלוש ספרות משמעותיות)
+    answer: >-
+      (א) $\frac34$ ו-$\frac14$, בכל רגע. (ב) $\langle\hat H\rangle=1.75\ \mathrm{meV}$, $\Delta H=1.30\ \mathrm{meV}$. (ג) $\varphi=-0.708$.
+      (ד) $1.38\ \mathrm{ps}$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי תוצאה 3.4.4 $c_k(t)=c_ke^{-iE_kt/\hbar}$ ו-$P(E_k)=|c_k|^2$ בכל רגע; $\langle\hat H\rangle=\sum_kE_k|c_k|^2$ ו-$(\Delta H)^2=\langle\hat H^2\rangle-\langle\hat H\rangle^2$
+          (טענה 3.2.4).
+      - kind: computation
+        text: >-
+          (א) $P(E_1)=\left|\frac{\sqrt3}{2}\right|^2=\frac34$, $P(E_2)=\left|\frac i2\right|^2=\frac14$; הזמן אינו נכנס.
+      - kind: computation
+        text: >-
+          (ב) $\langle\hat H\rangle=\frac34\cdot1.00+\frac14\cdot4.00=1.75\ \mathrm{meV}$, $\langle\hat H^2\rangle=\frac34\cdot1.00+\frac14\cdot16.0=4.75\ \mathrm{meV^2}$,
+          ו-$\Delta H=\sqrt{4.75-3.0625}\ \mathrm{meV}=\sqrt{1.6875}\ \mathrm{meV}=1.30\ \mathrm{meV}$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{c_2(t)}{c_1(t)}=\frac{i}{\sqrt3}e^{-i(E_2-E_1)t/\hbar}$. הפאזה של $i$ היא $\frac\pi2$, ולכן הפאזה היא
+          $$\varphi=\frac\pi2-\frac{3.00\cdot0.500}{0.6582}=1.571-2.279=-0.708,$$ שכבר בתחום.
+      - kind: computation
+        text: >-
+          (ד) אחרי הוצאת הפאזה הגלובלית $e^{-iE_1t/\hbar}$ נשארת הפאזה היחסית $e^{-i(E_2-E_1)t/\hbar}$, שחוזרת ל-$1$ בפעם הראשונה כש-$\frac{(E_2-E_1)t}{\hbar}=2\pi$:
+          $t=\frac{2\pi\cdot0.6582}{3.00}\ \mathrm{ps}=1.38\ \mathrm{ps}$.
+      - kind: check
+        text: >-
+          $\frac34+\frac14=1$; $E_1<\langle\hat H\rangle<E_2$. ב-(ג), ב-$t=0$ הפאזה $\frac\pi2$, והיא יורדת בקצב $\frac{3.00}{0.6582}=4.56$ רדיאנים
+          לפיקו-שנייה: הפאזה של $c_2$ מסתובבת עם כיוון השעון מהר יותר מזו של $c_1$, כי $E_2>E_1$.
+      - kind: result
+        text: >-
+          $P=\frac34,\frac14$ קבועות; $\langle\hat H\rangle=1.75\ \mathrm{meV}$, $\Delta H=1.30\ \mathrm{meV}$; $\varphi=-0.708$; $1.38\ \mathrm{ps}$.
+
+  - id: W-3.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      $\hat H=\varepsilon\begin{pmatrix}2&0&0\\0&1&1\\0&1&1\end{pmatrix}$ בבסיס $\ket1,\ket2,\ket3$, עם $\varepsilon>0$. אילו מהמצבים הבאים
+      סטציונריים? לכל מצב סטציונרי תנו את האנרגיה שלו, ולכל מצב שאינו סטציונרי הסבירו למה.
+
+      (א) $\ket1$
+
+      (ב) $\ket2$
+
+      (ג) $\frac{1}{\sqrt3}\left(\ket1+\ket2+\ket3\right)$
+
+      (ד) $\frac{1}{\sqrt2}\left(\ket2-\ket3\right)$
+
+      (ה) $\frac{1}{\sqrt2}\left(\ket1+\ket2\right)$
+    answer: >-
+      סטציונריים: (א) עם $2\varepsilon$, (ג) עם $2\varepsilon$, (ד) עם $0$. לא סטציונריים: (ב) ו-(ה), כי $\hat H$ אינו מכפיל אותם במספר.
+    solution:
+      - kind: idea
+        text: >-
+          מצב סטציונרי הוא וקטור עצמי של $\hat H$ (ההגדרה שלפני טענה 3.4.5). בודקים אם $\hat H\ket\psi$ הוא כפולה של $\ket\psi$. לא צריך
+          ללכסן את $\hat H$ קודם.
+      - kind: computation
+        text: >-
+          (א) $\hat H\ket1=2\varepsilon\ket1$: סטציונרי. (ב) $\hat H\ket2=\varepsilon(\ket2+\ket3)$, שאינו כפולה של $\ket2$: לא סטציונרי.
+      - kind: computation
+        text: >-
+          (ג) $\hat H(\ket1+\ket2+\ket3)=\varepsilon(2\ket1+2\ket2+2\ket3)$: סטציונרי עם $2\varepsilon$. (ד) $\hat H(\ket2-\ket3)=\varepsilon(\ket2+\ket3-\ket2-\ket3)=0$:
+          סטציונרי עם האנרגיה $0$.
+      - kind: computation
+        text: >-
+          (ה) $\hat H(\ket1+\ket2)=\varepsilon(2\ket1+\ket2+\ket3)$, שאינו כפולה של $\ket1+\ket2$ (יש לו רכיב על $\ket3$): לא סטציונרי.
+      - kind: step
+        text: >-
+          למה (ג) סטציונרי אף ש-(ב) לא: הערך העצמי $2\varepsilon$ מנוון, עם המרחב העצמי שנפרש על ידי $\ket1$ ו-$\frac{1}{\sqrt2}(\ket2+\ket3)$, ו-(ג)
+          הוא $\frac{1}{\sqrt3}\ket1+\sqrt{\frac23}\cdot\frac{1}{\sqrt2}(\ket2+\ket3)$, צירוף בתוך המרחב הזה. לפי טענה 3.4.5 (א) כל וקטור במרחב
+          עצמי מקבל פאזה גלובלית בלבד.
+      - kind: check
+        text: >-
+          $\mathrm{Tr}\hat H=4\varepsilon=2\varepsilon+2\varepsilon+0$ (טענה 2.5.5), בהתאם לערכים העצמיים שמצאנו. ב-(ה) יש רכיבים בשתי
+          אנרגיות שונות: $\ket1$ ב-$2\varepsilon$, ו-$\ket2=\frac{1}{\sqrt2}\left[\frac{\ket2+\ket3}{\sqrt2}+\frac{\ket2-\ket3}{\sqrt2}\right]$ מכיל גם את
+          האנרגיה $0$.
+      - kind: result
+        text: >-
+          (א) $2\varepsilon$, (ג) $2\varepsilon$, (ד) $0$ סטציונריים; (ב) ו-(ה) אינם.
+
+  - id: W-3.4-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.4-2]
+    prompt: >-
+      $\hat H$ הרמיטי ואינו תלוי בזמן, ו-$\hat U(t)=e^{-i\hat Ht/\hbar}$.
+
+      (א) הוכיחו ששני מצבים התחלתיים שונים, $\ket{\psi_0}\ne\ket{\phi_0}$, לעולם אינם מתפתחים לאותו קט: $\hat U(t)\ket{\psi_0}\ne\hat U(t)\ket{\phi_0}$ לכל $t$.
+
+      (ב) הוכיחו: אם ברגע $t$ המצב הוא $\ket\chi$, אז ב-$t=0$ הוא היה $\hat U(-t)\ket\chi$.
+
+      (ג) מדידה (הנחה 3.1.4) יכולה להעביר שני מצבים שונים לאותו מצב. תנו דוגמה בספין חצי, והסבירו במה זה שונה מההתפתחות של
+      (א)–(ב).
+    answer: >-
+      (א) מ-$\hat U\ket{\psi_0}=\hat U\ket{\phi_0}$ מכפילים ב-$\hat U^\dagger$ ומקבלים $\ket{\psi_0}=\ket{\phi_0}$. (ב) $\hat U(-t)\hat U(t)=\hat 1$. (ג) מדידת
+      $\hat S_z$ שנותנת $+\frac\hbar2$ מעבירה גם את $\ket{+x}$ וגם את $\ket{+y}$ ל-$\ket+$: קריסה אינה הפיכה, ההתפתחות כן.
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 3.4.3 $\hat U(t)$ אוניטרי, ולכן הפיך עם ההפכי $\hat U(t)^\dagger=\hat U(-t)$. אופרטור הפיך אינו שולח שני קטים שונים
+          לאותו קט.
+      - kind: step
+        text: >-
+          (א) נניח $\hat U(t)\ket{\psi_0}=\hat U(t)\ket{\phi_0}$. מכפילים משמאל ב-$\hat U(t)^\dagger$ ומשתמשים ב-$\hat U^\dagger\hat U=\hat 1$
+          (תוצאה 3.4.3 (ב)): $\ket{\psi_0}=\ket{\phi_0}$, בסתירה להנחה.
+      - kind: step
+        text: >-
+          (ב) $\ket\chi=\hat U(t)\ket{\psi(0)}$. לפי תוצאה 3.4.3 (ג) $\hat U(-t)\hat U(t)=\hat U(0)=\hat 1$, ולכן
+          $\hat U(-t)\ket\chi=\hat U(-t)\hat U(t)\ket{\psi(0)}=\ket{\psi(0)}$.
+      - kind: step
+        text: >-
+          (ג) מדידת $\hat S_z$ במצב $\ket{+x}=\frac{1}{\sqrt2}(\ket++\ket-)$ נותנת $+\frac\hbar2$ בהסתברות $\frac12$, ואחריה המצב $\ket+$. אותו
+          דבר במצב $\ket{+y}=\frac{1}{\sqrt2}(\ket++i\ket-)$. שני מצבים שונים הגיעו לאותו מצב, ולכן אין דרך לשחזר מהמצב שאחרי המדידה
+          את המצב שלפניה. ההיטל $\hat P_+$ אינו הפיך, ו-$\hat U$ הפיך.
+      - kind: check
+        text: >-
+          (א) נכון גם במובן של מצבים פיסיקליים: אם $\hat U\ket{\psi_0}=e^{i\alpha}\hat U\ket{\phi_0}$, אותו חשבון נותן $\ket{\psi_0}=e^{i\alpha}\ket{\phi_0}$, כי
+          $\hat U$ לינארי. מצבים שונים נשארים שונים.
+      - kind: result
+        text: >-
+          ההתפתחות לפי משוואת שרדינגר הפיכה וחד-חד-ערכית ($\hat U(-t)$ מחזיר את העבר); קריסה במדידה אינה הפיכה.
+
+  - id: W-3.4-05
+    level: mid
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      (א) הוכיחו ישירות ממשוואת שרדינגר, בלי $\hat U$: אם $\ket{\psi(t)}$ ו-$\ket{\phi(t)}$ שני פתרונות עם אותו $\hat H(t)$ הרמיטי,
+      אז $\braket{\phi(t)|\psi(t)}$ קבוע בזמן. הסיקו ששני מצבים אורתוגונליים נשארים אורתוגונליים.
+
+      (ב) במודל האפקטיבי של דעיכה $\hat H=\mathrm{diag}(E,\,E-i\gamma)$, $\gamma>0$, שני המצבים ההתחלתיים
+      $\ket{\psi(0)}=\frac{1}{\sqrt2}(\ket1+\ket2)$ ו-$\ket{\phi(0)}=\frac{1}{\sqrt2}(\ket1-\ket2)$ אורתוגונליים. חשבו את $\braket{\phi(t)|\psi(t)}$.
+    answer: >-
+      (א) $\frac{d}{dt}\braket{\phi|\psi}=\frac i\hbar\braket{\phi|(\hat H^\dagger-\hat H)|\psi}=0$. (ב)
+      $\braket{\phi(t)|\psi(t)}=\frac12\left(1-e^{-2\gamma t/\hbar}\right)$, שונה מאפס לכל $t>0$.
+    solution:
+      - kind: idea
+        text: >-
+          אותו חשבון כמו בהוכחה של טענה 3.4.2, עם שני קטים שונים במקום אחד: הנגזרת של המכפלה הפנימית היא ערך מטריצה של
+          $\hat H^\dagger-\hat H$.
+      - kind: step
+        text: >-
+          (א) ברכיבים $\braket{\phi|\psi}=\sum_ib_i^*c_i$ (טענה 2.2.3), ולפי כלל המכפלה $\frac{d}{dt}\braket{\phi|\psi}=\sum_i\left(\dot b_i^{\,*}c_i+b_i^*\dot c_i\right)$.
+          מציבים $\dot c_i=-\frac i\hbar\sum_jH_{ij}c_j$ ו-$\dot b_i^{\,*}=\frac i\hbar\sum_jH_{ij}^*b_j^*$.
+      - kind: step
+        text: >-
+          מחליפים את השמות $i\leftrightarrow j$ בסכום הראשון ומשתמשים ב-$H_{ji}^*=(H^\dagger)_{ij}$:
+          $\frac{d}{dt}\braket{\phi|\psi}=\frac i\hbar\sum_{i,j}b_i^*\left[(H^\dagger)_{ij}-H_{ij}\right]c_j=\frac i\hbar\braket{\phi|(\hat H^\dagger-\hat H)|\psi}$, וזה $0$
+          כש-$\hat H^\dagger=\hat H$. בפרט אם $\braket{\phi(0)|\psi(0)}=0$, המכפלה $0$ בכל רגע.
+      - kind: computation
+        text: >-
+          (ב) לפי הדוגמה הנגדית של טענה 3.4.2, $c_1(t)=c_1(0)e^{-iEt/\hbar}$ ו-$c_2(t)=c_2(0)e^{-iEt/\hbar}e^{-\gamma t/\hbar}$. לכן
+          $\ket{\psi(t)}=\frac{e^{-iEt/\hbar}}{\sqrt2}\left(\ket1+e^{-\gamma t/\hbar}\ket2\right)$ ו-$\ket{\phi(t)}=\frac{e^{-iEt/\hbar}}{\sqrt2}\left(\ket1-e^{-\gamma t/\hbar}\ket2\right)$, ו-
+          $$\braket{\phi(t)|\psi(t)}=\frac12\left(1-e^{-2\gamma t/\hbar}\right).$$
+      - kind: check
+        text: >-
+          ב-$t=0$ זה $0$, כמו שצריך. לפי (א) הנגזרת היא $\frac i\hbar\braket{\phi|(\hat H^\dagger-\hat H)|\psi}$ עם $\hat H^\dagger-\hat H=\mathrm{diag}(0,2i\gamma)$:
+          ב-$t=0$ זה $\frac i\hbar\cdot2i\gamma\cdot\left(-\frac12\right)=\frac{\gamma}{\hbar}$, ואכן הנגזרת של $\frac12(1-e^{-2\gamma t/\hbar})$ ב-$0$ היא $\frac\gamma\hbar$.
+      - kind: result
+        text: >-
+          בהמילטוניאן הרמיטי כל המכפלות הפנימיות נשמרות; במודל האפקטיבי של דעיכה מצבים אורתוגונליים מפסיקים להיות אורתוגונליים.
+
+  - id: W-3.4-06
+    level: mid
+    objectives: [OBJ-3.4-2]
+    prompt: >-
+      ל-$\hat H=\varepsilon\left(\sin\theta\,\sigma_x+\cos\theta\,\sigma_z\right)$ בבסיס $\ket1,\ket2$, עם $\varepsilon>0$ ו-$0\le\theta\le\pi$.
+
+      (א) מצאו את $\hat U(t)$ בלי ללכסן את $\hat H$.
+
+      (ב) המערכת מתחילה ב-$\ket1$. מצאו את ההסתברות $P_{1\to2}(t)$ למצוא אותה ב-$\ket2$, וחשבו אותה ל-$\theta=\frac\pi3$.
+
+      (ג) לאיזה $\theta$ המעבר מ-$\ket1$ ל-$\ket2$ יכול להיות מלא? ומה קורה ב-$\theta=0$?
+    answer: >-
+      (א) $\hat U(t)=\cos\frac{\varepsilon t}{\hbar}\,\hat 1-i\sin\frac{\varepsilon t}{\hbar}\left(\sin\theta\,\sigma_x+\cos\theta\,\sigma_z\right)$. (ב)
+      $P_{1\to2}=\sin^2\theta\,\sin^2\frac{\varepsilon t}{\hbar}$; ב-$\theta=\frac\pi3$ זה $\frac34\sin^2\frac{\varepsilon t}{\hbar}$. (ג) רק ב-$\theta=\frac\pi2$; ב-$\theta=0$ אין מעבר.
+    solution:
+      - kind: idea
+        text: >-
+          נסמן $\hat X=\sin\theta\,\sigma_x+\cos\theta\,\sigma_z$. אם $\hat X^2=\hat 1$, טענה 2.4.6 (ב) נותנת את האקספוננט בלי לכסון, כמו
+          בדוגמה 3 בשיעור.
+      - kind: computation
+        text: >-
+          (א) $\sigma_x^2=\sigma_z^2=\hat 1$ ו-$\sigma_x\sigma_z+\sigma_z\sigma_x=0$ (חשבון ישיר: $\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ו-$\sigma_z\sigma_x=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$), ולכן
+          $\hat X^2=\sin^2\theta\,\hat 1+\cos^2\theta\,\hat 1=\hat 1$. לפי טענה 2.4.6 (ב) עם $\theta'=-\frac{\varepsilon t}{\hbar}$:
+          $\hat U(t)=\cos\frac{\varepsilon t}{\hbar}\,\hat 1-i\sin\frac{\varepsilon t}{\hbar}\,\hat X$.
+      - kind: computation
+        text: >-
+          (ב) $X_{21}=\sin\theta$ (מ-$\sigma_x$; ל-$\sigma_z$ אין איבר מחוץ לאלכסון), ולכן $\braket{2|\hat U(t)|1}=-i\sin\theta\,\sin\frac{\varepsilon t}{\hbar}$ ו-
+          $P_{1\to2}=\sin^2\theta\,\sin^2\frac{\varepsilon t}{\hbar}$. ב-$\theta=\frac\pi3$, $\sin^2\theta=\frac34$.
+      - kind: step
+        text: >-
+          (ג) המקסימום על $t$ הוא $\sin^2\theta$, ושווה ל-$1$ רק ב-$\theta=\frac\pi2$, כש-$\hat H=\varepsilon\sigma_x$. ב-$\theta=0$, $\hat H=\varepsilon\sigma_z$
+          אלכסוני, $\ket1$ מצב סטציונרי, ו-$P_{1\to2}=0$ תמיד.
+      - kind: check
+        text: >-
+          ב-$\theta=\frac\pi4$ זו התוצאה $\frac12\sin^2\frac{Vt}{\hbar}$ של דוגמה 3 בשיעור (עם $V=\varepsilon$). הערכים העצמיים של $\hat H$ הם $\pm\varepsilon$ לכל $\theta$
+          ($\hat X^2=\hat 1$ ו-$\mathrm{Tr}\hat X=0$), ו-$\sin^2\frac{\varepsilon t}{\hbar}=\frac12\left(1-\cos\frac{2\varepsilon t}{\hbar}\right)$ מתנודד בתדירות בוהר $\frac{2\varepsilon}{\hbar}$.
+      - kind: result
+        text: >-
+          $\hat U=\cos\frac{\varepsilon t}{\hbar}\,\hat 1-i\sin\frac{\varepsilon t}{\hbar}\,\hat X$; $P_{1\to2}=\sin^2\theta\sin^2\frac{\varepsilon t}{\hbar}$ ($\frac34\sin^2\frac{\varepsilon t}{\hbar}$ ב-$\frac\pi3$);
+          מעבר מלא רק ב-$\theta=\frac\pi2$.
+
+  - id: W-3.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-3.4-1, OBJ-3.4-3]
+    prompt: >-
+      $\hat H$ הרמיטי ואינו תלוי בזמן. קבעו אם כל טענה נכונה, ונמקו (בדוגמה נגדית, אם היא לא נכונה).
+
+      (א) אם ערך התצפית של גודל נצפה אחד $\hat A$ קבוע בזמן, המצב סטציונרי.
+
+      (ב) הקירוב $\ket{\psi(t)}\approx\left(\hat 1-\frac{i\hat Ht}{\hbar}\right)\ket{\psi(0)}$ שומר על הנורמה.
+
+      (ג) גם $e^{\hat Ht/\hbar}$, בלי $i$, אוניטרי, כי $\hat H$ הרמיטי.
+
+      (ד) שני מצבים התחלתיים שנבדלים רק בפאזות היחסיות של רכיביהם בבסיס האנרגיה נותנים אותה התפלגות של האנרגיה בכל רגע.
+    answer: >-
+      (א) לא נכון. (ב) לא נכון: הנורמה בריבוע $1+\frac{t^2}{\hbar^2}\langle\hat H^2\rangle$. (ג) לא נכון: ערכיו העצמיים $e^{E_kt/\hbar}$. (ד) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          (א) ו-(ד) נבחנים לפי תוצאה 3.4.4 וטענה 3.4.5; (ב) ו-(ג) לפי האוניטריות: אופרטור אוניטרי שומר על הנורמה, והערכים העצמיים שלו
+          בערך מוחלט $1$ (טענה 2.4.6 (ג)).
+      - kind: step
+        text: >-
+          (א) לא נכון. ב-$\frac{1}{\sqrt2}(\ket1+\ket2)$ עם $E_1\ne E_2$ ו-$\hat A=\mathrm{diag}(1,-1)$, $A_{12}=0$, ולכן לפי טענה 3.4.5 (ב)
+          $\langle\hat A\rangle=\frac12-\frac12=0$ קבוע; אבל המצב אינו סטציונרי: ל-$\ket1\bra2+\ket2\bra1$ ערך התצפית $\cos\omega_{21}t$.
+      - kind: computation
+        text: >-
+          (ב) לא נכון. $\left(\hat 1-\frac{i\hat Ht}{\hbar}\right)^\dagger=\hat 1+\frac{i\hat Ht}{\hbar}$, ולכן הנורמה בריבוע של הקט המקורב היא
+          $\braket{\psi|\left(\hat 1+\frac{\hat H^2t^2}{\hbar^2}\right)|\psi}=1+\frac{t^2}{\hbar^2}\langle\hat H^2\rangle$, גדולה מ-$1$ בכל מצב שבו
+          $\hat H\ket\psi\ne0$ (כי $\langle\hat H^2\rangle=\lVert\hat H\psi\rVert^2$). השגיאה מסדר $t^2$: הקירוב טוב רק כש-$\frac{|E_k|t}{\hbar}\ll1$.
+      - kind: step
+        text: >-
+          (ג) לא נכון. $e^{\hat Ht/\hbar}=\sum_ke^{E_kt/\hbar}\ket k\bra k$, והערכים העצמיים $e^{E_kt/\hbar}$ ממשיים חיוביים, ושווים ל-$1$ בערכם המוחלט רק
+          כש-$E_k=0$. לפי טענה 2.4.6 (ג) הוא אינו אוניטרי, אלא אם כל $E_k=0$.
+      - kind: step
+        text: >-
+          (ד) נכון. לפי תוצאה 3.4.4 (ב) $P(E)=\sum_{k:E_k=E}|c_k|^2$, ושינוי של פאזות אינו משנה אף $|c_k|$. אבל ההתפלגויות של גדלים
+          אחרים (כמו $\ket1\bra2+\ket2\bra1$) כן תלויות בפאזות היחסיות.
+      - kind: check
+        text: >-
+          (ב) ו-(ג) הן אותה לקח: האוניטריות דורשת את ה-$i$ ואת ההרמיטיות יחד, ואת האקספוננט כולו, לא רק את שני האיברים הראשונים שלו.
+      - kind: result
+        text: >-
+          (א) לא; (ב) לא, הנורמה גדלה; (ג) לא; (ד) כן.
+
+  - id: W-3.4-08
+    level: exam
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      ל-$\hat H$ שלוש רמות, $E_1=0$, $E_2=2\hbar\omega$, $E_3=3\hbar\omega$ ($\omega>0$), וב-$t=0$ המצב $\ket{\psi(0)}=\frac{1}{\sqrt3}(\ket1+\ket2+\ket3)$.
+
+      (א) מצאו את $R(t)=\left|\braket{\psi(0)|\psi(t)}\right|^2$, ההסתברות שמדידה ששואלת "האם המצב הוא $\ket{\psi(0)}$?" תענה "כן", כפונקציה
+      של $x=\omega t$.
+
+      (ב) מהו הזמן הקצר ביותר $T>0$ שבו $R=1$?
+
+      (ג) הוכיחו ש-$R(t)>0$ לכל $t$: המצב לעולם אינו אורתוגונלי למצב ההתחלתי.
+    answer: >-
+      (א) $R=\frac13+\frac29\left(\cos x+\cos2x+\cos3x\right)$. (ב) $T=\frac{2\pi}{\omega}$. (ג) שלושה מספרים באורך $1$ שסכומם $0$ חייבים להיות
+      בזוויות של $120^\circ$ זה מזה, וזה אינו קורה כאן.
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 3.4.4 $\braket{\psi(0)|\psi(t)}=\sum_k|c_k|^2e^{-iE_kt/\hbar}=\frac13\left(1+e^{-2ix}+e^{-3ix}\right)$, סכום של שלושה מספרים
+          על מעגל היחידה, חלקי $3$. $R=1$ כשהשלושה שווים; $R=0$ כשסכומם אפס.
+      - kind: computation
+        text: >-
+          (א) $|1+a+b|^2=3+2\,\mathrm{Re}(a)+2\,\mathrm{Re}(b)+2\,\mathrm{Re}(a^*b)$ עם $a=e^{-2ix}$, $b=e^{-3ix}$, $a^*b=e^{-ix}$. לכן
+          $$R=\frac19\left(3+2\cos2x+2\cos3x+2\cos x\right)=\frac13+\frac29\left(\cos x+\cos2x+\cos3x\right).$$
+      - kind: step
+        text: >-
+          (ב) $R=1$ רק כש-$|1+a+b|=3$, כלומר $a=b=1$ (אי-שוויון המשולש מתקיים בשוויון רק כשכל המחוברים באותו כיוון): $2x$ ו-$3x$ כפולות
+          של $2\pi$. אז גם $x=3x-2x$ כפולה של $2\pi$, ולהפך. הקטן ביותר: $x=2\pi$, $T=\frac{2\pi}{\omega}$.
+      - kind: step
+        text: >-
+          (ג) נניח $1+a+b=0$ עם $|a|=|b|=1$. אז $b=-1-a$, ו-$|1+a|^2=1$ נותן $2+2\,\mathrm{Re}(a)=1$, כלומר $\mathrm{Re}(a)=-\frac12$: $a=e^{\pm2\pi i/3}$ ו-$b=e^{\mp2\pi i/3}$.
+          כאן $a=e^{-2ix}$ ו-$b=e^{-3ix}$; נכתוב את התנאים על הזוויות $2x$ ו-$3x$ מודולו $2\pi$, בתחום $[0,2\pi)$.
+          מקרה ראשון, $a=e^{2\pi i/3}$ ו-$b=e^{-2\pi i/3}$: $2x\equiv\frac{4\pi}{3}$ ו-$3x\equiv\frac{2\pi}{3}$. אז $x=3x-2x\equiv\frac{2\pi}{3}-\frac{4\pi}{3}\equiv\frac{4\pi}{3}$,
+          ומכאן $2x\equiv\frac{8\pi}{3}\equiv\frac{2\pi}{3}$, בסתירה ל-$2x\equiv\frac{4\pi}{3}$.
+          מקרה שני, $a=e^{-2\pi i/3}$ ו-$b=e^{2\pi i/3}$: $2x\equiv\frac{2\pi}{3}$ ו-$3x\equiv\frac{4\pi}{3}$. אז $x\equiv\frac{4\pi}{3}-\frac{2\pi}{3}=\frac{2\pi}{3}$, ומכאן
+          $2x\equiv\frac{4\pi}{3}$, בסתירה ל-$2x\equiv\frac{2\pi}{3}$. לכן $1+a+b\ne0$ לכל $x$, ו-$R>0$ תמיד.
+      - kind: check
+        text: >-
+          ב-$x=0$, $R=\frac13+\frac29\cdot3=1$. בחישוב מספרי על מחזור שלם הערך הקטן ביותר של $R$ הוא כ-$0.041$, ליד $x\approx1.29$: קטן,
+          אבל לא אפס, בהתאם ל-(ג). הממוצע של $R$ על מחזור הוא $\frac13=\sum_k|c_k|^4$.
+      - kind: result
+        text: >-
+          $R=\frac13+\frac29(\cos\omega t+\cos2\omega t+\cos3\omega t)$; $T=\frac{2\pi}{\omega}$; $R$ לעולם אינו מתאפס.
+
+  - id: W-3.4-09
+    level: exam
+    objectives: [OBJ-3.4-1]
+    prompt: >-
+      מודל אפקטיבי (לא מערכת סגורה): רמה $\ket1$ שאינה דועכת בעצמה מצומדת לרמה $\ket2$ שדועכת. במשוואת שרדינגר מכניסים את
+      המטריצה הלא הרמיטית $\hat H=\begin{pmatrix}E&V\\V&E-i\gamma\end{pmatrix}$, עם $V\ne0$ ממשי ו-$\gamma>0$.
+
+      (א) הוכיחו ש-$\frac{d}{dt}\braket{\psi|\psi}=-\frac{2\gamma}{\hbar}|c_2(t)|^2$. הסיקו שהנורמה לעולם אינה גדלה.
+
+      (ב) הוכיחו: אם $\ket{\psi(0)}\ne0$, הנורמה אינה קבועה על אף קטע זמן.
+
+      (ג) למה, במודל הזה, גם ההסתברות שהתחילה ב-$\ket1$ "דולפת" החוצה, אף ש-$H_{11}=E$ ממשי?
+    answer: >-
+      (א) לפי שלב 3 בהוכחה של טענה 3.4.2, עם $\hat H^\dagger-\hat H=\mathrm{diag}(0,2i\gamma)$. (ב) $N(t)\ge N(0)e^{-2\gamma t/\hbar}>0$, ואילו נורמה קבועה
+      על קטע מחייבת שם $c_2\equiv0$, ואז המשוואה נותנת $c_1\equiv0$, סתירה. (ג) הצימוד $V$ מעביר אמפליטודה ל-$\ket2$, ומשם היא דועכת.
+    solution:
+      - kind: idea
+        text: >-
+          החלק הלא הרמיטי של $\hat H$ נמצא רק באיבר $H_{22}$, ולכן רק $|c_2|^2$ נכנס לקצב שבו הנורמה יורדת. כדי שהנורמה תהיה קבועה
+          צריך ש-$c_2$ יתאפס לאורך זמן, והצימוד $V$ אינו מאפשר זאת.
+      - kind: computation
+        text: >-
+          (א) $\hat H^\dagger=\begin{pmatrix}E&V\\V&E+i\gamma\end{pmatrix}$, ולכן $\hat H^\dagger-\hat H=\mathrm{diag}(0,2i\gamma)$. לפי שלב 3 בהוכחה של טענה
+          3.4.2, שלא השתמש בהרמיטיות: $\frac{d}{dt}\braket{\psi|\psi}=\frac i\hbar\cdot2i\gamma|c_2|^2=-\frac{2\gamma}{\hbar}|c_2|^2\le0$. פונקציה שהנגזרת שלה אינה
+          חיובית אינה עולה (אינפי 1).
+      - kind: step
+        text: >-
+          (ב) נסמן $N(t)=\braket{\psi(t)|\psi(t)}$. **שלב 1: $N(t)>0$ לכל $t\ge0$.** כיוון ש-$|c_2|^2\le N$, לפי (א)
+          $\dot N\ge-\frac{2\gamma}{\hbar}N$. לכן הנגזרת של $e^{2\gamma t/\hbar}N(t)$ היא $e^{2\gamma t/\hbar}\left(\dot N+\frac{2\gamma}{\hbar}N\right)\ge0$, והפונקציה הזו אינה
+          יורדת: $N(t)\ge N(0)e^{-2\gamma t/\hbar}>0$.
+      - kind: step
+        text: >-
+          **שלב 2.** נניח ש-$N$ קבועה על קטע $I$. לפי (א), $c_2(t)=0$ לכל $t\in I$, ולכן גם $\dot c_2=0$ בתוך $I$. הרכיב השני של המשוואה,
+          $i\hbar\dot c_2=Vc_1+(E-i\gamma)c_2$, נותן שם $Vc_1=0$, ו-$V\ne0$, ולכן $c_1=0$. אז $\ket{\psi(t)}=0$ ו-$N(t)=0$ בתוך $I$, בסתירה לשלב 1.
+          לכן $N$ אינה קבועה על אף קטע.
+      - kind: step
+        text: >-
+          (ג) גם כש-$c_2(0)=0$, המשוואה $i\hbar\dot c_2=Vc_1+\dots$ נותנת $\dot c_2(0)=\frac{V}{i\hbar}c_1(0)\ne0$: הצימוד מעביר אמפליטודה מ-$\ket1$
+          ל-$\ket2$, ושם, לפי (א), היא דועכת. כך כל ההסתברות יוצאת לבסוף מהמודל, אף ש-$\ket1$ עצמו אינו דועך.
+      - kind: check
+        text: >-
+          ב-$V=0$ המטריצה אלכסונית, ו-$|c_2|^2=|c_2(0)|^2e^{-2\gamma t/\hbar}$, כמו בדוגמה הנגדית של טענה 3.4.2, בהתאם ל-(א); ואז (ב) נכשל
+          למצב $\ket1$: הנורמה שלו קבועה, כי הוא אינו מצומד לשום דבר. ההנחה $V\ne0$ נחוצה. החסם של שלב 1 מתקיים בשוויון למצב $\ket2$
+          כש-$V=0$.
+      - kind: result
+        text: >-
+          $\frac{d}{dt}\braket{\psi|\psi}=-\frac{2\gamma}{\hbar}|c_2|^2\le0$; עם $V\ne0$ הנורמה יורדת ממש על כל קטע; הצימוד מוביל גם את ההסתברות של
+          $\ket1$ לדעיכה.
+
+  - id: W-3.4-10
+    level: exam
+    objectives: [OBJ-3.4-2]
+    prompt: >-
+      אופרטור ההתפתחות של מערכת שתי רמות, בבסיס $\ket1,\ket2$, הוא
+      $\hat U(t)=\begin{pmatrix}\cos\omega t&-\sin\omega t\\\sin\omega t&\cos\omega t\end{pmatrix}$, עם $\omega>0$.
+
+      (א) הראו ש-$\hat U(t)$ אוניטרי ושמתקיים $\hat U(t_1)\hat U(t_2)=\hat U(t_1+t_2)$.
+
+      (ב) מצאו את ההמילטוניאן: הראו ש-$\hat H=i\hbar\frac{d\hat U}{dt}\Big|_{t=0}$, וחשבו אותו. האם הוא הרמיטי?
+
+      (ג) מהן רמות האנרגיה? המערכת מתחילה ב-$\ket1$: מצאו את ההסתברות למצוא אותה ב-$\ket2$ ברגע $t$, ובדקו שהיא מתנודדת בתדירות
+      בוהר של שתי הרמות.
+    answer: >-
+      (א) עמודות אורתונורמליות; זהויות הסכום של $\cos$ ו-$\sin$. (ב) $\hat H=\hbar\omega\sigma_y$, הרמיטי. (ג) $\pm\hbar\omega$;
+      $P_{1\to2}=\sin^2\omega t=\frac12(1-\cos2\omega t)$, בתדירות $2\omega=\frac{\hbar\omega-(-\hbar\omega)}{\hbar}$.
+    solution:
+      - kind: idea
+        text: >-
+          הכיוון ההפוך מתוצאה 3.4.3: כאן $\hat U$ נתון ומחפשים את $\hat H$. כיוון ש-$\hat U(t)\ket{\psi_0}$ פותר את משוואת שרדינגר לכל
+          $\ket{\psi_0}$, $i\hbar\frac{d\hat U}{dt}=\hat H\hat U$, וב-$t=0$, $\hat U(0)=\hat 1$.
+      - kind: computation
+        text: >-
+          (א) העמודות $(\cos\omega t,\sin\omega t)$ ו-$(-\sin\omega t,\cos\omega t)$ ממשיות, באורך $1$ ומכפלתן $0$, ולכן $\hat U^\dagger\hat U=\hat 1$. כפל
+          מטריצות ונוסחאות הסכום $\cos(a+b)=\cos a\cos b-\sin a\sin b$ ו-$\sin(a+b)=\sin a\cos b+\cos a\sin b$ נותנים $\hat U(t_1)\hat U(t_2)=\hat U(t_1+t_2)$.
+      - kind: computation
+        text: >-
+          (ב) $i\hbar\frac{d}{dt}\hat U(t)\ket{\psi_0}=\hat H\hat U(t)\ket{\psi_0}$ לכל $\ket{\psi_0}$, ולכן $i\hbar\frac{d\hat U}{dt}=\hat H\hat U$; ב-$t=0$:
+          $$\hat H=i\hbar\frac{d\hat U}{dt}\Big|_0=i\hbar\omega\begin{pmatrix}0&-1\\1&0\end{pmatrix}=\hbar\omega\begin{pmatrix}0&-i\\i&0\end{pmatrix}=\hbar\omega\sigma_y .$$
+          $\sigma_y^\dagger=\sigma_y$, ולכן $\hat H$ הרמיטי.
+      - kind: check
+        text: >-
+          בדיקה הפוכה: $\sigma_y^2=\hat 1$, ולכן לפי טענה 2.4.6 (ב) $e^{-i\omega t\sigma_y}=\cos\omega t\,\hat 1-i\sin\omega t\,\sigma_y=\begin{pmatrix}\cos\omega t&-\sin\omega t\\\sin\omega t&\cos\omega t\end{pmatrix}$:
+          ה-$\hat U$ הנתון.
+      - kind: computation
+        text: >-
+          (ג) הערכים העצמיים של $\sigma_y$ הם $\pm1$, ולכן הרמות $\pm\hbar\omega$. $\braket{2|\hat U(t)|1}=\sin\omega t$, ו-$P_{1\to2}=\sin^2\omega t=\frac12(1-\cos2\omega t)$:
+          תדירות זווית $2\omega=\frac{\hbar\omega-(-\hbar\omega)}{\hbar}$, תדירות בוהר של שתי הרמות.
+      - kind: result
+        text: >-
+          $\hat U$ אוניטרי ומקיים את חוק ההרכבה; $\hat H=\hbar\omega\sigma_y$, הרמיטי, ברמות $\pm\hbar\omega$; $P_{1\to2}=\sin^2\omega t$.
+
+challenge:
+  - id: W-3.4-c1
+    stars: 1
+    objectives: [OBJ-3.4-2, OBJ-3.4-3]
+    prompt: >-
+      מערכת עם המילטוניאן $\hat H$ הרמיטי שאינו תלוי בזמן, במרחב ממד סופי, מתחילה במצב מנורמל $\ket{\psi(0)}$. נגדיר את הגודל
+      $R(t)=\left|\braket{\psi(0)|\psi(t)}\right|^2$, הריבוע של החפיפה בין המצב בזמן $t$ למצב ההתחלתי.
+
+      (א) הסבירו למה $R(t)\le1$ לכל $t$. מהו $R(t)$ אם $\ket{\psi(0)}$ הוא מצב עצמי של האנרגיה?
+
+      (ב) הראו שלזמנים קצרים $R(t)=1-\frac{(\Delta H)^2t^2}{\hbar^2}+O(t^4)$, כאשר $\Delta H$ אי-הוודאות באנרגיה במצב ההתחלתי.
+
+      (ג) בדקו את (ב) על מערכת שתי רמות, עם $|c_1|^2=p_1$, $|c_2|^2=p_2$ והפרש אנרגיות $\Delta=E_2-E_1$: מצאו את $R(t)$ בדיוק.
+    answer: >-
+      (א) לפי קושי-שוורץ ואוניטריות, $R\le\lVert\psi(0)\rVert^2\lVert\psi(t)\rVert^2=1$; במצב עצמי $R=1$ תמיד. (ב)
+      $R=\sum_{j,k}p_jp_k\cos\frac{(E_j-E_k)t}{\hbar}$. (ג) $R=1-4p_1p_2\sin^2\frac{\Delta t}{2\hbar}$.
+    solution:
+      - kind: idea
+        text: >-
+          בבסיס האנרגיה $\braket{\psi(0)|\psi(t)}=\sum_kp_ke^{-iE_kt/\hbar}$ עם $p_k=|c_k|^2$ (תוצאה 3.4.4): ממוצע של פאזות, משוקלל
+          בהסתברויות של האנרגיה. כל עוד הפאזות קרובות זו לזו $R$ קרוב ל-$1$, והפיזור שלהן נקבע מהפיזור של $E_k$, כלומר מ-$\Delta H$.
+      - kind: step
+        text: >-
+          (א) לפי אי-שוויון קושי-שוורץ (משפט 2.1.4) $|\braket{\psi(0)|\psi(t)}|\le\lVert\psi(0)\rVert\,\lVert\psi(t)\rVert$, ולפי תוצאה 3.4.3 (ב) $\hat U$ אוניטרי ולכן
+          $\lVert\psi(t)\rVert=1$. לכן $R\le1$. במצב עצמי, לפי טענה 3.4.5 (א), $\ket{\psi(t)}=e^{-iEt/\hbar}\ket{\psi(0)}$ ו-$R=|e^{-iEt/\hbar}|^2=1$ לכל $t$.
+      - kind: computation
+        text: >-
+          (ב) $R=\sum_{j,k}p_jp_ke^{i(E_j-E_k)t/\hbar}$. האיברים $(j,k)$ ו-$(k,j)$ צמודים זה לזה, ולכן
+          $R=\sum_{j,k}p_jp_k\cos\frac{(E_j-E_k)t}{\hbar}$. לפי טור טיילור $\cos u=1-\frac{u^2}{2}+O(u^4)$, ועם $\sum_kp_k=1$:
+          $$R=1-\frac{t^2}{2\hbar^2}\sum_{j,k}p_jp_k(E_j-E_k)^2+O(t^4).$$
+      - kind: computation
+        text: >-
+          פותחים את הריבוע: $\sum_{j,k}p_jp_k(E_j^2-2E_jE_k+E_k^2)=2\langle\hat H^2\rangle-2\langle\hat H\rangle^2=2(\Delta H)^2$ (טענה 3.2.4, עם
+          $\langle\hat H^m\rangle=\sum_kp_kE_k^m$). לכן $R=1-\frac{(\Delta H)^2t^2}{\hbar^2}+O(t^4)$.
+      - kind: computation
+        text: >-
+          (ג) $R=p_1^2+p_2^2+2p_1p_2\cos\frac{\Delta t}{\hbar}=(p_1+p_2)^2-2p_1p_2\left(1-\cos\frac{\Delta t}{\hbar}\right)=1-4p_1p_2\sin^2\frac{\Delta t}{2\hbar}$.
+          לזמנים קצרים $\sin^2u\approx u^2$ נותן $R\approx1-\frac{p_1p_2\Delta^2t^2}{\hbar^2}$, ו-$(\Delta H)^2=p_1E_1^2+p_2E_2^2-(p_1E_1+p_2E_2)^2=p_1p_2\Delta^2$: מתאים ל-(ב).
+      - kind: check
+        text: >-
+          במקור הבעיה התיקון הבא נכתב $O(t^3)$; בממד סופי $R$ פונקציה זוגית של $t$ (סכום של קוסינוסים), ולכן התיקון הוא מסדר $t^4$. ב-(ג), ב-$p_1=p_2=\frac12$
+          המצב מגיע לחפיפה $0$ ב-$t=\frac{\pi\hbar}{\Delta}$; כש-$p_1\ne p_2$ הוא לעולם אינו אורתוגונלי למצב ההתחלתי.
+      - kind: result
+        text: >-
+          $R\le1$, ו-$R\equiv1$ במצב עצמי; $R=1-\frac{(\Delta H)^2t^2}{\hbar^2}+O(t^4)$; בשתי רמות $R=1-4p_1p_2\sin^2\frac{\Delta t}{2\hbar}$.
+    source:
+      name: 'MIT OpenCourseWare, 8.05 Quantum Physics II (Fall 2013, Prof. Barton Zwiebach), Problem Set 6'
+      year: 2013
+      problem: 'Problem 1 (Exploring the time evolution of an overlap)'
+      url: 'https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/51a5a211444a150a2204a98da2afba2e_MIT8_05F13_ps6.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-3.4-c2
+    stars: 2
+    objectives: [OBJ-3.4-3]
+    prompt: >-
+      מערכת קוונטית מתוארת בשלושה מצבי בסיס $\ket1,\ket2,\ket3$, וההמילטוניאן בבסיס הזה הוא
+      $$\hat H=\frac{\hbar\omega}{2}\begin{pmatrix}2&0&0\\0&1&i\\0&-i&1\end{pmatrix},\qquad\omega>0 .$$
+
+      (א) מצאו את רמות האנרגיה ואת המצבים העצמיים.
+
+      (ב) המערכת מתחילה במצב $\ket{\psi(0)}=\frac{1}{\sqrt2}\left(\ket1+\ket2\right)$. מצאו את $\ket{\psi(t)}$.
+
+      (ג) חשבו את ההסתברויות $P_1(t),P_2(t),P_3(t)$ למצוא את המערכת במצבים $\ket1,\ket2,\ket3$. הסבירו מה קבוע ומה מתנודד, ובאיזו
+      תדירות.
+
+      (ד) $\ket n$ הם מצבים עצמיים של גודל נצפה $\hat O$ עם $\hat O\ket n=(-1)^nn\ket n$. חשבו את $\langle\hat O\rangle(t)$.
+    answer: >-
+      (א) $0$ עם $\frac{1}{\sqrt2}(\ket2+i\ket3)$; $\hbar\omega$ (מנוון) עם $\ket1$ ו-$\frac{1}{\sqrt2}(\ket2-i\ket3)$. (ג) $P_1=\frac12$,
+      $P_2=\frac{1+\cos\omega t}{4}$, $P_3=\frac{1-\cos\omega t}{4}$. (ד) $\langle\hat O\rangle=\frac{5\cos\omega t-3}{4}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat H$ מתפרק לבלוק $1\times1$ על $\ket1$ ולבלוק $2\times2$ על $\ket2,\ket3$. מלכסנים את הבלוק, מפרקים את המצב ההתחלתי לפי
+          המצבים העצמיים, מוסיפים פאזות (תוצאה 3.4.4) וחוזרים לבסיס $\ket n$.
+      - kind: computation
+        text: >-
+          (א) $\hat H\ket1=\hbar\omega\ket1$. הבלוק $\begin{pmatrix}1&i\\-i&1\end{pmatrix}$: עקבה $2$, דטרמיננטה $1-1=0$, ולכן ערכיו העצמיים $0$ ו-$2$
+          (טענה 2.5.5). לערך $2$: $\begin{pmatrix}1&i\\-i&1\end{pmatrix}\begin{pmatrix}1\\-i\end{pmatrix}=\begin{pmatrix}2\\-2i\end{pmatrix}$, ולערך $0$: $\begin{pmatrix}1&i\\-i&1\end{pmatrix}\begin{pmatrix}1\\i\end{pmatrix}=0$. לכן
+          הרמות: $0$ עם $\ket b=\frac{1}{\sqrt2}(\ket2+i\ket3)$, ו-$\hbar\omega$, מנוונת, עם $\ket1$ ו-$\ket a=\frac{1}{\sqrt2}(\ket2-i\ket3)$.
+      - kind: computation
+        text: >-
+          (ב) $\ket2=\frac{1}{\sqrt2}(\ket a+\ket b)$, ולכן $\ket{\psi(0)}=\frac{1}{\sqrt2}\ket1+\frac12\ket a+\frac12\ket b$, ולפי תוצאה 3.4.4:
+          $$\ket{\psi(t)}=e^{-i\omega t}\left(\tfrac{1}{\sqrt2}\ket1+\tfrac12\ket a\right)+\tfrac12\ket b .$$
+          בבסיס $\ket n$: $\braket{1|\psi}=\frac{e^{-i\omega t}}{\sqrt2}$, $\braket{2|\psi}=\frac{1+e^{-i\omega t}}{2\sqrt2}$, $\braket{3|\psi}=\frac{i\left(1-e^{-i\omega t}\right)}{2\sqrt2}$.
+      - kind: computation
+        text: >-
+          (ג) $P_1=\frac12$. $|1+e^{-i\omega t}|^2=2+2\cos\omega t$ ו-$|1-e^{-i\omega t}|^2=2-2\cos\omega t$, ולכן $P_2=\frac{1+\cos\omega t}{4}$ ו-$P_3=\frac{1-\cos\omega t}{4}$.
+          $P_1$ קבוע כי $\ket1$ ו-$\ket a$ באותה אנרגיה, ו-$\ket1$ אינו מצומד ל-$\ket b$: אין פאזה יחסית שמשתנה ונוגעת בו. $P_2$ ו-$P_3$ מתנודדים
+          בתדירות בוהר $\omega=\frac{\hbar\omega-0}{\hbar}$ של הזוג $\ket a,\ket b$.
+      - kind: computation
+        text: >-
+          (ד) $\hat O=\mathrm{diag}(-1,2,-3)$, ולכן
+          $$\langle\hat O\rangle=-\tfrac12+2\cdot\tfrac{1+\cos\omega t}{4}-3\cdot\tfrac{1-\cos\omega t}{4}=\tfrac{5\cos\omega t-3}{4}.$$
+      - kind: check
+        text: >-
+          $P_1+P_2+P_3=\frac12+\frac24=1$ בכל רגע. ב-$t=0$: $P_2=\frac12$, $P_3=0$ ו-$\langle\hat O\rangle=-\frac12+1=\frac12=\frac{5-3}{4}$, כמו במצב ההתחלתי.
+          $\langle\hat H\rangle=\hbar\omega\left(\frac12+\frac14\right)=\frac34\hbar\omega$ קבוע, לפי תוצאה 3.4.4 (ב).
+      - kind: result
+        text: >-
+          רמות $0$ ו-$\hbar\omega$ (מנוונת); $P_1=\frac12$, $P_{2,3}=\frac{1\pm\cos\omega t}{4}$; $\langle\hat O\rangle=\frac{5\cos\omega t-3}{4}$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2015
+      problem: 'January 2015, Problem 4 (Finite Quantum System)'
+      url: 'https://ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMSpring2015.pdf'
+      verified: '2026-12-10'
+      adapted: true
