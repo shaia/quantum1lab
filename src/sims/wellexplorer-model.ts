@@ -558,6 +558,8 @@ export interface EvolveStats {
   norm: number;
   /** ⟨x⟩(t) */
   ex: number;
+  /** Δx(t) = √(⟨x²⟩ − ⟨x⟩²) */
+  dx: number;
   /** ⟨H⟩ = Σ |cᵢ|² Eᵢ (constant) */
   eh: number;
 }
@@ -592,6 +594,7 @@ export function evolveStats(w: Well, comps: Comp[], t: number): EvolveStats {
   }
   let s0 = 0;
   let s1 = 0;
+  let s2 = 0;
   for (let k = 0; k <= n; k++) {
     let r = 0;
     let m = 0;
@@ -604,9 +607,13 @@ export function evolveStats(w: Well, comps: Comp[], t: number): EvolveStats {
     const wgt = k === 0 || k === n ? 1 : k % 2 ? 4 : 2;
     s0 += wgt * dens;
     s1 += wgt * dens * (lo + k * h);
+    s2 += wgt * dens * (lo + k * h) ** 2;
   }
   const eh = comps.reduce((s, c) => s + (c.cr * c.cr + c.ci * c.ci) * w.energies[c.i]!, 0);
-  return { norm: (s0 * h) / 3, ex: (s1 * h) / 3, eh };
+  const nrm = (s0 * h) / 3;
+  const ex = (s1 * h) / 3;
+  const x2 = (s2 * h) / 3;
+  return { norm: nrm, ex, dx: Math.sqrt(Math.max(0, x2 / nrm - (ex / nrm) ** 2)), eh };
 }
 
 export interface Peaks {

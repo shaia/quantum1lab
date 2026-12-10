@@ -164,11 +164,17 @@ test.describe('WellExplorer', () => {
     await fig.getByRole('button', { name: 'הפעלה' }).click();
     await expect.poll(() => num(fig, 't')).toBeGreaterThan(0.2);
     await fig.getByRole('button', { name: 'עצירה' }).click();
+    // the click is applied on the next render: wait for the button to say "play" again, then t must not move
+    await expect(fig.getByRole('button', { name: 'הפעלה' })).toBeVisible();
     const t1 = await num(fig, 't');
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(400);
     expect(await num(fig, 't')).toBe(t1);
     expect(await num(fig, 'norm')).toBeCloseTo(1, 3);
     expect(await num(fig, 'Eh')).toBe(eh0);
+    // Δx² = 1 − cos²(t)/2 for (ψ₀ + ψ₁)/√2; |c|² = ½ each
+    expect(await num(fig, 'dx')).toBeCloseTo(Math.sqrt(1 - Math.cos(t1) ** 2 / 2), 3);
+    await expect(ro(fig, 'c2')).toHaveAttribute('data-probs', '0.500000,0.500000');
+    await expect(ro(fig, 'c2').locator('[data-value]')).toContainText('|c₀|² = 0.50, |c₁|² = 0.50');
     // ⟨x⟩ of (ψ₀ + ψ₁)/√2 is cos(t)/√2
     expect(await num(fig, 'Ex')).toBeCloseTo(Math.SQRT1_2 * Math.cos(t1), 3);
     const f = await open(page, 'finite-evolve');

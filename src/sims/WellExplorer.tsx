@@ -454,10 +454,16 @@ function drawTop(
   }
   ctx.restore();
 
-  // level numbers at the right edge
-  for (let i = 0; i < w.count; i++) {
+  // level numbers at the left edge; a level closer than a label height to one already labelled goes unlabelled
+  // (the selected level is always labelled first)
+  const labelled: number[] = [];
+  const order = [sel, ...Array.from({ length: w.count }, (_, i) => i).filter((i) => i !== sel)];
+  for (const i of order) {
+    const y = py(w.energies[i]!);
+    if (labelled.some((v) => Math.abs(v - y) < 14)) continue;
+    labelled.push(y);
     const selected = i === sel;
-    lab(ctx, col, String(i + w.nFirst), box.x + 5, py(w.energies[i]!) - 4, { align: 'left', color: selected ? col.ink : col.ink2, size: selected ? 13 : 11, weight: selected ? 700 : 500 });
+    lab(ctx, col, String(i + w.nFirst), box.x + 5, y - 4, { align: 'left', color: selected ? col.ink : col.ink2, size: selected ? 13 : 11, weight: selected ? 700 : 500 });
   }
 }
 
@@ -556,6 +562,9 @@ function useMotion(): boolean {
 
 // -------------------------------------------------------------------------------------------- component
 
+const SUB = '₀₁₂₃₄₅₆₇₈₉';
+const sub = (n: number) => String(n).replace(/\d/g, (d) => SUB[Number(d)]!);
+
 const tPos = (t: number, tMax: number) => Math.round((T_POS_MAX * t) / tMax);
 const tOfPos = (v: number, tMax: number) => (tMax * v) / T_POS_MAX;
 
@@ -632,6 +641,8 @@ export default function WellExplorer(props: WellExplorerProps) {
       const step = acc;
       acc = 0;
       setS((prev) => {
+        // a frame queued before the pause click must not move t after it
+        if (!prev.playing) return prev;
         const wp = buildWell(paramsOf(prev, maxLevels));
         const P = periodOf(wp, components(wp, prev.coeffs));
         let t = prev.t + (step * P) / 8;
@@ -776,6 +787,14 @@ export default function WellExplorer(props: WellExplorerProps) {
           {w.T !== null && ro('T', osc ? 'מחזור:' : 'זמן החזרה:', `T = ${decimal(w.T, 3)}`, w.T)}
           {ro('norm', '∫|Ψ|² =', fixed(stats.norm, 3), stats.norm)}
           {ro('Ex', '⟨x⟩ =', decimal(stats.ex, 3), stats.ex)}
+          {ro('dx', 'Δx =', decimal(stats.dx, 3), stats.dx)}
+          {ro(
+            'c2',
+            'הסתברויות:',
+            comps.map((c) => `|c${sub(c.n)}|² = ${(c.cr * c.cr + c.ci * c.ci).toFixed(2)}`).join(', '),
+            comps.reduce((t, c) => t + c.cr * c.cr + c.ci * c.ci, 0),
+            { 'data-probs': comps.map((c) => (c.cr * c.cr + c.ci * c.ci).toFixed(6)).join(','), 'data-ns': comps.map((c) => c.n).join(',') },
+          )}
           {ro('Eh', '⟨H⟩ =', decimal(stats.eh, 3), stats.eh)}
         </>
       )}

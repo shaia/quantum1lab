@@ -166,6 +166,10 @@ describe('evolution', () => {
     let worst = 0;
     for (const t of [0, 0.7, 1.9, 3.3]) worst = Math.max(worst, Math.abs(evolveStats(w, comps, t).ex - Math.SQRT1_2 * Math.cos(t)));
     expect(worst).toBeLessThan(1e-5);
+    // Δx² = ⟨x²⟩ − ⟨x⟩² = 1 − cos²(t)/2
+    let wdx = 0;
+    for (const t of [0, 0.7, 1.9, 3.3]) wdx = Math.max(wdx, Math.abs(evolveStats(w, comps, t).dx - Math.sqrt(1 - Math.cos(t) ** 2 / 2)));
+    expect(wdx).toBeLessThan(1e-5);
   });
 });
 
