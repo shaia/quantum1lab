@@ -60,3 +60,39 @@
     $V=\infty$).
   reject: []
   lesson: '5.1'
+- id: classically-allowed-region
+  term: אזור מותר קלאסית
+  en: classically allowed region
+  definition: >-
+    התחום שבו $E>V(x)$: חלקיק קלאסי באנרגיה $E$ יכול להיות שם, עם אנרגיה קינטית $E-V(x)>0$. בתחום כזה
+    $\psi''/\psi=-\frac{2m}{\hbar^2}(E-V)<0$: פונקציית הגל מתעקמת לכיוון הציר ומתנודדת.
+  reject: []
+  lesson: '5.1'
+- id: logarithmic-derivative
+  term: נגזרת לוגריתמית
+  en: logarithmic derivative
+  symbol: '\psi''/\psi'
+  definition: >-
+    המנה $\frac{\psi'}{\psi}=\frac{d}{dx}\ln|\psi|$. בנקודה שבה הפוטנציאל סופי ו-$\psi\ne0$ היא רציפה, כי גם $\psi$ וגם
+    $\psi'$ רציפות; לכן אפשר להחליף את שני תנאי ההתאמה בתנאי אחד עליה, שאינו תלוי בנרמול. לזנב הדועך
+    $\psi=e^{-\kappa x}$ מתקיים $\psi'/\psi=-\kappa$.
+  reject: []
+  lesson: '5.1'
+- id: shooting-method
+  term: שיטת הירי
+  en: shooting method
+  definition: >-
+    דרך למצוא את האנרגיות של המצבים הקשורים: מתחילים בצד אחד עם הפתרון שדועך שם, מבצעים אינטגרציה של משוואת שרדינגר
+    הבלתי תלויה בזמן לצד השני, ובודקים לאיזה כיוון הפתרון מתפוצץ שם. בין שתי אנרגיות שבהן הכיוונים הפוכים יש אנרגיה
+    שבה הפתרון דועך בשני הצדדים, כלומר רמה קשורה.
+  reject: []
+  lesson: '5.1'
+- id: wronskian
+  term: וורונסקיאן
+  en: Wronskian
+  symbol: 'W=\psi_1\psi_2''-\psi_2\psi_1'''
+  definition: >-
+    לשני פתרונות $\psi_1,\psi_2$ של משוואה לינארית מסדר שני, $W=\psi_1\psi_2'-\psi_2\psi_1'$. לשני פתרונות של משוואת
+    שרדינגר הבלתי תלויה בזמן באותה אנרגיה $W$ קבוע, והוא אפס אם ורק אם הפתרונות פרופורציוניים.
+  reject: []
+  lesson: '5.1'

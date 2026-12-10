@@ -7,7 +7,7 @@
     $\int|e^{ikx}|^2\,dx=\infty$: גל מישורי אינו ניתן לנרמול, ולכן אינו מצב פיסיקלי (כמו $\ket{x_0}$). הוא פתרון של
     משוואת שרדינגר שמשמש כבסיס; מצב פיסיקלי הוא חבילת גלים $\int\varphi(p)\,e^{ipx/\hbar}\,dp/\sqrt{2\pi\hbar}$ עם
     $\Delta p>0$.
-  remedy: { lesson: '4.3', label: 'למה גל מישורי אינו מצב פיסיקלי' }
+  remedy: { lesson: '4.3', anchor: 'plane-wave', label: 'למה גל מישורי אינו מצב פיסיקלי' }
 
 - id: MC-c4-free-dispersion-linear
   title: לגל חומר יש יחס נפיצה ליניארי כמו לאור
@@ -16,7 +16,7 @@
   truth: >-
     $E=\frac{p^2}{2m}$ נותן $\omega(k)=\frac{\hbar k^2}{2m}$, יחס ריבועי: הרכיבים עם $k$ גדול נעים מהר יותר, ולכן
     החבילה מתפשטת. $E=pc$ נכון לפוטון, לא לאלקטרון איטי.
-  remedy: { lesson: '4.3', label: 'יחס הנפיצה של חלקיק חופשי' }
+  remedy: { lesson: '4.3', anchor: 'free-hamiltonian', label: 'יחס הנפיצה של חלקיק חופשי' }
 
 - id: MC-c4-phase-velocity-is-particle
   title: החלקיק נע במהירות הפאזה
@@ -25,7 +25,7 @@
   truth: >-
     מרכז החבילה נע במהירות החבורה $v_g=\frac{d\omega}{dk}=\frac{\hbar k}{m}=\frac pm$, המהירות הקלאסית. מהירות הפאזה
     $\frac{\hbar k}{2m}$ היא מהירות של קווי פאזה שווה בתוך החבילה, ואינה מהירות של דבר שאפשר למדוד במכשיר מקום.
-  remedy: { lesson: '4.3', label: 'מהירות פאזה ומהירות חבורה' }
+  remedy: { lesson: '4.3', anchor: 'group-velocity', label: 'מהירות פאזה ומהירות חבורה' }
 
 - id: MC-c4-spread-adds-linearly
   title: הרוחב של חבילה מתפשטת הוא הרוחב ההתחלתי ועוד פיזור המהירויות כפול הזמן
@@ -35,7 +35,7 @@
     לחבילה גאוסית שמתחילה בלי מתאם בין מקום לתנע, הריבועים מתחברים:
     $\sigma(t)^2=\sigma^2+(\Delta v\,t)^2$, כלומר $\sigma(t)=\sigma\sqrt{1+(t/\tau)^2}$ עם $\tau=\frac{2m\sigma^2}{\hbar}$.
     בזמנים קצרים הרוחב כמעט לא משתנה, ורק עבור $t\gg\tau$ הוא גדל ליניארית.
-  remedy: { lesson: '4.3', label: 'התפשטות חבילה גאוסית' }
+  remedy: { lesson: '4.3', anchor: 'spreading', label: 'התפשטות חבילה גאוסית' }
 
 - id: MC-c4-narrow-spreads-slower
   title: חבילה צרה יותר מתפשטת לאט יותר
@@ -44,7 +44,7 @@
   truth: >-
     $\Delta p=\frac{\hbar}{2\sigma}$ גדל כש-$\sigma$ קטן, וזמן ההתפשטות $\tau=\frac{2m\sigma^2}{\hbar}$ קטן כמו $\sigma^2$:
     חבילה צרה פי $10$ מתפשטת מהר פי $100$.
-  remedy: { lesson: '4.3', label: 'זמן ההתפשטות' }
+  remedy: { lesson: '4.3', anchor: 'spread-numbers', label: 'זמן ההתפשטות' }
 
 - id: MC-c4-spreading-changes-momentum
   title: כשחבילה חופשית מתפשטת גם פיזור התנע שלה גדל
@@ -53,7 +53,7 @@
   truth: >-
     לחלקיק חופשי $\varphi(p,t)=\varphi(p,0)\,e^{-ip^2t/(2m\hbar)}$: רק הפאזה משתנה, ו-$|\varphi(p,t)|^2$ קבוע. לכן
     $\Delta p$ קבוע ו-$\Delta x\,\Delta p$ גדל עם הזמן; אי-השוויון מתקיים בקלות.
-  remedy: { lesson: '4.3', label: 'התפלגות התנע של חבילה חופשית' }
+  remedy: { lesson: '4.3', anchor: 'packet', label: 'התפלגות התנע של חבילה חופשית' }
 
 - id: MC-c4-wavenumber-vs-wavelength
   title: מבלבלים בין מספר הגל לבין ההופכי של אורך הגל
@@ -62,4 +62,4 @@
   truth: >-
     $k=\frac{2\pi}{\lambda}$, ולכן $p=\hbar k=\frac{2\pi\hbar}{\lambda}$. השמטת ה-$2\pi$ ביחס של דה-ברויי מקטינה את
     האנרגיה פי $(2\pi)^2\approx39.5$.
-  remedy: { lesson: '4.3', label: 'גל מישורי: מספר גל ותנע' }
+  remedy: { lesson: '4.3', anchor: 'free-hamiltonian', label: 'גל מישורי: מספר גל ותנע' }

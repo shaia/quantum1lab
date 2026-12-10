@@ -1,0 +1,30 @@
+# Videos of lesson 5.3 (the finite well). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below); lengths from the watch page's lengthSeconds (1349 s and 638 s; the OCW 8.04 Spring 2016 lecture
+# list gives 22:30 and 10:39); each watch page lists an English caption track. Found through the MIT OCW 8.04 Spring
+# 2016 resource pages "Finite square well. Setting up the problem" and "Finite square well energy eigenstates"
+# (Lecture 11, L11.4 and L11.5, Prof. Barton Zwiebach), whose transcript files carry these ids. No Hebrew video of
+# the finite well was found in this session.
+- id: v-5-3-mit-setup
+  youtubeId: CdAKFagtXpQ
+  title: Finite square well. Setting up the problem
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 23
+  why: >-
+    לפי הכותרת ודף המשאב של הקורס 8.04 ב-MIT (אביב 2016, הרצאה 11, מרצה: פרופ' ברטון צוויבך): הצבת הבעיה של הבור
+    הסופי. השוו לגזירה של תוצאה 5.3.1: איך הוא בוחר את הפתרון בכל אזור, ואיך הוא משתמש בתנאי ההתאמה.
+  verified: 2026-12-10
+- id: v-5-3-mit-eigenstates
+  youtubeId: jd4es6Bo600
+  title: Finite square well energy eigenstates
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת ודף המשאב של אותו קורס (הקטע שאחרי הקודם): המצבים העצמיים של הבור הסופי. השוו לפתרון הגרפי ולספירת
+    המצבים של תוצאה 5.3.2.
+  verified: 2026-12-10

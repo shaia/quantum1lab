@@ -1,0 +1,564 @@
+# Workbook of lesson 4.2 — the momentum operator and the canonical commutation relation.
+# Objectives (src/course.ts):
+#   OBJ-4.2-1  momentum as the generator of translations; derive its position-representation form
+#   OBJ-4.2-2  prove [x,p] = i hbar and deduce the Heisenberg uncertainty principle
+#   OBJ-4.2-3  pass between psi(x) and phi(p) by the Fourier transform; expectation values of p
+# Every number and closed form below was recomputed with sympy on 2026-12-10 (screens/tools/lesson-4-2.py): the
+# translation of the Gaussian, the Heisenberg numbers of W-02, the Lorentzian of W-03, the cos-modulated Gaussian of W-05,
+# x = i hbar d/dp of W-07, the Lorentzian state of W-08, the oscillator bound of W-09, the fringes of W-10, the complex
+# Gaussian of c1 and the Taylor check of c2.
+lesson: '4.2'
+practice:
+  - id: W-4.2-01
+    level: basic
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      אופרטור ההזזה מוגדר על ידי $\hat T(a)\ket{x}=\ket{x+a}$ לכל $x$ (הגדרה 4.2.1).
+
+      (א) הוכיחו ש-$\hat T(a)\hat T(b)=\hat T(a+b)$ ו-$\hat T(0)=\hat 1$.
+
+      (ב) הוכיחו ש-$\hat T(a)^\dagger=\hat T(-a)$, הפעם בעזרת איברי המטריצה $\braket{x|\hat T(a)^\dagger|x'}=\braket{x'|\hat T(a)|x}^*$, בלי להשתמש בפונקציות גל.
+
+      (ג) חלקיק במצב $\psi(x)=\left(\frac2\pi\right)^{1/4}e^{-(x-1)^2}$ ($x$ במטרים). כתבו את $\hat T(2)\psi$ ואת $\hat T(-1)\psi$. היכן השיא של כל אחת?
+    answer: >-
+      (א) שני הצדדים שולחים $\ket x$ ל-$\ket{x+a+b}$. (ב) $\braket{x|\hat T(a)^\dagger|x'}=\delta(x-x'+a)=\braket{x|\hat T(-a)|x'}$. (ג)
+      $\left(\frac2\pi\right)^{1/4}e^{-(x-3)^2}$ עם שיא ב-$x=3$, ו-$\left(\frac2\pi\right)^{1/4}e^{-x^2}$ עם שיא ב-$x=0$.
+    solution:
+      - kind: idea
+        text: >-
+          אופרטור לינארי נקבע לפי פעולתו על בסיס (כאן הבסיס הרציף $\ket x$), או לפי איברי המטריצה שלו בבסיס הזה. ב-(ג)
+          משתמשים ב-$(\hat T(a)\psi)(x)=\psi(x-a)$.
+      - kind: step
+        text: >-
+          (א) $\hat T(a)\hat T(b)\ket x=\hat T(a)\ket{x+b}=\ket{x+b+a}=\hat T(a+b)\ket x$ לכל $x$; לפי הלינאריות זה נכון על כל
+          $\ket\psi=\int\psi(x)\ket x\,dx$. ו-$\hat T(0)\ket x=\ket x$, ולכן $\hat T(0)=\hat 1$.
+      - kind: step
+        text: >-
+          (ב) לפי הגדרת הצמוד (הגדרה 2.3.3) והצמידות של המכפלה הפנימית בהחלפת סדר:
+          $\braket{x|\hat T(a)^\dagger|x'}=\braket{\hat T(a)x|x'}=\braket{x'|\hat T(a)x}^*=\braket{x'|x+a}^*=\delta(x'-x-a)$, כי
+          הדלתא ממשית.
+      - kind: step
+        text: >-
+          מנגד, $\braket{x|\hat T(-a)|x'}=\braket{x|x'-a}=\delta(x-x'+a)$, ולפי $\delta(-u)=\delta(u)$ (שיעור 0.3) זו אותה פונקציה.
+          לשני האופרטורים אותם איברי מטריצה בבסיס שלם, ולכן $\hat T(a)^\dagger=\hat T(-a)$.
+      - kind: computation
+        text: >-
+          (ג) $(\hat T(2)\psi)(x)=\psi(x-2)=\left(\frac2\pi\right)^{1/4}e^{-(x-3)^2}$: השיא זז מ-$1$ ל-$3$, שני מטרים ימינה.
+          $(\hat T(-1)\psi)(x)=\psi(x+1)=\left(\frac2\pi\right)^{1/4}e^{-x^2}$: השיא ב-$0$.
+      - kind: check
+        text: >-
+          לפי (א), $\hat T(-1)\hat T(2)=\hat T(1)$: הזזה ב-$a=2$ ואחר כך ב-$a=-1$ מביאה את השיא מ-$1$ ל-$2$. והנרמול נשמר:
+          $\int\sqrt{\frac2\pi}e^{-2(x-3)^2}dx=\sqrt{\frac2\pi}\sqrt{\frac\pi2}=1$, כמו שאוניטריות דורשת.
+      - kind: result
+        text: >-
+          $\hat T(a)\hat T(b)=\hat T(a+b)$, $\hat T(a)^\dagger=\hat T(-a)$; $\hat T(2)\psi$ שיאה ב-$x=3$, ו-$\hat T(-1)\psi$ שיאה ב-$x=0$.
+
+  - id: W-4.2-02
+    level: basic
+    objectives: [OBJ-4.2-2]
+    prompt: >-
+      נתונים $\hbar=1.0546\times10^{-34}\ \mathrm{J\,s}$, $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$m_ec^2=0.510999\ \mathrm{MeV}$. תשובות
+      בשלוש ספרות משמעותיות.
+
+      (א) גרגר אבק במסה $1.00\ \mu\mathrm{g}$ נמצא במצב עם $\Delta x=1.00\ \mu\mathrm{m}$. מהו הערך המזערי האפשרי של
+      אי-הוודאות במהירות שלו, $\Delta v=\frac{\Delta p}{m}$?
+
+      (ב) אלקטרון נמצא במצב עם $\Delta x=0.0500\ \mathrm{nm}$. מהו הערך המזערי של $c\,\Delta p$, ומהו החסם התחתון שנובע
+      מזה על ערך התצפית של האנרגיה הקינטית $\frac{\hat p^2}{2m_e}$, ב-eV?
+    answer: >-
+      (א) $\Delta v\ge5.27\times10^{-20}\ \mathrm{m/s}$. (ב) $c\,\Delta p\ge1.97\times10^3\ \mathrm{eV}$, ו-$\langle\frac{\hat p^2}{2m_e}\rangle\ge3.81\ \mathrm{eV}$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי מסקנה 4.2.5, $\Delta p\ge\frac{\hbar}{2\Delta x}$. לאנרגיה הקינטית: $\langle\hat p^2\rangle=(\Delta p)^2+\langle\hat p\rangle^2\ge(\Delta p)^2$
+          (הגדרה 3.2.3 וטענה 3.2.4).
+      - kind: computation
+        text: >-
+          (א) $m=1.00\times10^{-9}\ \mathrm{kg}$, $\Delta x=1.00\times10^{-6}\ \mathrm{m}$:
+          $\Delta v\ge\frac{\hbar}{2m\Delta x}=\frac{1.0546\times10^{-34}}{2\times10^{-15}}\ \mathrm{m/s}=5.27\times10^{-20}\ \mathrm{m/s}$.
+      - kind: computation
+        text: >-
+          (ב) $c\,\Delta p\ge\frac{\hbar c}{2\Delta x}=\frac{197.327}{0.100}\ \mathrm{eV}=1973\ \mathrm{eV}$. לכן
+          $\left\langle\frac{\hat p^2}{2m_e}\right\rangle\ge\frac{(c\Delta p)^2}{2m_ec^2}=\frac{1973.27^2}{2\times510999}\ \mathrm{eV}=3.81\ \mathrm{eV}$.
+      - kind: check
+        text: >-
+          (א) בכמות כזו אף מכשיר אינו מבחין: בעולם היומיומי החסם זניח. (ב) $3.81\ \mathrm{eV}$ הוא מאותו סדר גודל כמו אנרגיות
+          קשירה של אטומים (אנרגיית היינון של מימן $13.6\ \mathrm{eV}$): אלקטרון כלוא בגודל של אטום חייב אנרגיה קינטית של כמה
+          eV. יחידות: $\frac{(\mathrm{eV})^2}{\mathrm{eV}}=\mathrm{eV}$.
+      - kind: result
+        text: >-
+          (א) $\Delta v\ge5.27\times10^{-20}\ \mathrm{m/s}$; (ב) $c\Delta p\ge1.97\ \mathrm{keV}$ ואנרגיה קינטית ממוצעת לפחות $3.81\ \mathrm{eV}$.
+
+  - id: W-4.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      חלקיק במצב $\psi(x)=\sqrt{2\kappa}\,e^{-\kappa x}$ עבור $x>0$ ו-$\psi(x)=0$ עבור $x<0$, עם $\kappa>0$.
+
+      (א) חשבו את $\phi(p)$ ואת $|\phi(p)|^2$.
+
+      (ב) בדקו ש-$\int|\phi|^2dp=1$. (נתון: $\int_{-\infty}^{\infty}\frac{dp}{p^2+c^2}=\frac\pi c$ ל-$c>0$.)
+
+      (ג) מהו התנע הסביר ביותר, ומהו $\langle\hat p\rangle$? האם $\Delta p$ סופי? הסבירו לפי הצורה של $\psi$.
+    answer: >-
+      (א) $\phi(p)=\sqrt{\frac{\hbar\kappa}{\pi}}\,\frac{1}{\hbar\kappa+ip}$, $|\phi|^2=\frac{\hbar\kappa}{\pi(\hbar^2\kappa^2+p^2)}$. (ג) הסביר ביותר $p=0$,
+      $\langle\hat p\rangle=0$, ו-$\Delta p=\infty$ כי $\psi$ קופצת ב-$x=0$.
+    solution:
+      - kind: idea
+        text: >-
+          טענה 4.2.7 (א), עם אינטגרל של אקספוננט על חצי ישר. ב-(ג), $|\phi|^2$ דועכת רק כמו $\frac{1}{p^2}$, ולכן $p^2|\phi|^2$ אינה דועכת.
+      - kind: computation
+        text: >-
+          (א) $\phi(p)=\frac{\sqrt{2\kappa}}{\sqrt{2\pi\hbar}}\int_0^\infty e^{-(\kappa+ip/\hbar)x}dx=\sqrt{\frac{\kappa}{\pi\hbar}}\cdot\frac{1}{\kappa+ip/\hbar}=\sqrt{\frac{\hbar\kappa}{\pi}}\,\frac{1}{\hbar\kappa+ip}$,
+          כי $\mathrm{Re}(\kappa+ip/\hbar)=\kappa>0$ והאקספוננט דועך. $|\hbar\kappa+ip|^2=\hbar^2\kappa^2+p^2$, ולכן $|\phi|^2=\frac{\hbar\kappa}{\pi(\hbar^2\kappa^2+p^2)}$.
+      - kind: computation
+        text: >-
+          (ב) עם $c=\hbar\kappa$: $\int|\phi|^2dp=\frac{\hbar\kappa}{\pi}\cdot\frac{\pi}{\hbar\kappa}=1$, כמו שטענה 4.2.7 (ב) דורשת.
+      - kind: step
+        text: >-
+          (ג) $|\phi|^2$ זוגית ב-$p$ ומקסימלית ב-$p=0$, ולכן $p=0$ הסביר ביותר ו-$\langle\hat p\rangle=\int p|\phi|^2dp=0$; גם טענה
+          4.2.3 (ב) נותנת זאת, כי $\psi$ ממשית. אבל $p^2|\phi|^2\to\frac{\hbar\kappa}{\pi}$ כש-$|p|\to\infty$, והאינטגרל שלה
+          מתבדר: $\Delta p=\infty$.
+      - kind: step
+        text: >-
+          הסיבה: $\psi$ קופצת מ-$0$ ל-$\sqrt{2\kappa}$ ב-$x=0$. כמו בתיבה שבשיעור, קפיצה ב-$\psi$ דורשת רכיבי תנע גבוהים
+          בעוצמה שאינה דועכת מספיק מהר, וטענה 4.2.7 (ג) אינה חלה כי $\psi$ אינה רציפה.
+      - kind: check
+        text: >-
+          יחידות: $\frac{\hbar\kappa}{p^2}$ ביחידות אחד חלקי תנע, כמו צפיפות הסתברות בתנע. $|\phi|^2$ יורדת לחצי מערכה
+          המרבי ב-$p=\pm\hbar\kappa$; ב-$\kappa\to\infty$ ($\psi$ צרה מאוד) המרחק הזה גדל: יחס הרוחבים.
+      - kind: result
+        text: >-
+          $|\phi|^2=\frac{\hbar\kappa}{\pi(\hbar^2\kappa^2+p^2)}$, מנורמלת; הסביר ביותר $p=0$, $\langle\hat p\rangle=0$, ו-$\Delta p=\infty$ בגלל הקפיצה
+          של $\psi$.
+
+  - id: W-4.2-04
+    level: mid
+    objectives: [OBJ-4.2-2]
+    prompt: >-
+      (א) הוכיחו באינדוקציה ש-$[\hat x,\hat p^n]=i\hbar\,n\,\hat p^{\,n-1}$ לכל $n\ge1$. היעזרו בזהות
+      $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$ (טענה 2.3.6).
+
+      (ב) הוכיחו באותה דרך ש-$[\hat p,\hat x^n]=-i\hbar\,n\,\hat x^{\,n-1}$.
+
+      (ג) הסיקו שלכל פולינום $V$, $[\hat p,V(\hat x)]=-i\hbar\,V'(\hat x)$, ובדקו זאת ישירות על פונקציה $\psi$ בהצגת המקום.
+    answer: >-
+      (א)–(ב) באינדוקציה, מ-$[\hat x,\hat p]=i\hbar$; (ג) לפי לינאריות המחליף, ובהצגת המקום
+      $[\hat p,V]\psi=-i\hbar(V\psi)'+i\hbar V\psi'=-i\hbar V'\psi$.
+    solution:
+      - kind: idea
+        text: >-
+          כל צעד באינדוקציה מוסיף גורם אחד, והזהות של טענה 2.3.6 מפרקת את המחליף לשני איברים: אחד מהנחת האינדוקציה ואחד
+          ממשפט 4.2.4.
+      - kind: step
+        text: >-
+          (א) בסיס: $n=1$ הוא משפט 4.2.4. צעד: נניח את הטענה ל-$n$. עם $\hat B=\hat p^n$ ו-$\hat C=\hat p$:
+          $[\hat x,\hat p^{n+1}]=[\hat x,\hat p^n]\hat p+\hat p^n[\hat x,\hat p]=i\hbar n\hat p^{n-1}\hat p+\hat p^n\,i\hbar=i\hbar(n+1)\hat p^n$.
+      - kind: step
+        text: >-
+          (ב) בסיס: $[\hat p,\hat x]=-[\hat x,\hat p]=-i\hbar$ (טענה 2.3.6). צעד:
+          $[\hat p,\hat x^{n+1}]=[\hat p,\hat x^n]\hat x+\hat x^n[\hat p,\hat x]=-i\hbar n\hat x^{n-1}\hat x-i\hbar\hat x^n=-i\hbar(n+1)\hat x^n$.
+      - kind: step
+        text: >-
+          (ג) המחליף לינארי בכל ארגומנט, ולכן ל-$V(\hat x)=\sum_nc_n\hat x^n$:
+          $[\hat p,V(\hat x)]=\sum_nc_n(-i\hbar n\hat x^{n-1})=-i\hbar V'(\hat x)$.
+      - kind: check
+        text: >-
+          ישירות: $[\hat p,V]\psi=-i\hbar(V\psi)'-V\cdot(-i\hbar\psi')=-i\hbar V'\psi-i\hbar V\psi'+i\hbar V\psi'=-i\hbar V'\psi$. החישוב
+          הישיר לא משתמש בכך ש-$V$ פולינום: הנוסחה נכונה לכל $V$ גזירה. ב-$V=x$ זה $[\hat p,\hat x]=-i\hbar$.
+      - kind: result
+        text: >-
+          $[\hat x,\hat p^n]=i\hbar n\hat p^{n-1}$, $[\hat p,\hat x^n]=-i\hbar n\hat x^{n-1}$, ו-$[\hat p,V(\hat x)]=-i\hbar V'(\hat x)$.
+
+  - id: W-4.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      יהי $\psi_0(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/4\sigma^2}$ הגאוסיאן הממשי, וחלקיק במצב $\psi(x)=N\psi_0(x)\cos k_0x$, עם $k_0>0$ ו-$N>0$.
+      נתון: $\int\psi_0^2\cos^2k_0x\,dx=\frac{1+e^{-2k_0^2\sigma^2}}{2}$.
+
+      (א) מצאו את $N$, וכתבו את $\phi(p)$ בעזרת $\phi_0$, ההתמרה של $\psi_0$ (תוצאה 4.2.8 עם $p_0=0$).
+
+      (ב) הראו ש-$\langle\hat p\rangle=0$ ו-$(\Delta p)^2=\frac{\hbar^2}{4\sigma^2}+\frac{\hbar^2k_0^2}{1+e^{-2k_0^2\sigma^2}}$.
+
+      (ג) עם $\sigma=1.00\ \mathrm{nm}$ ו-$k_0=3.00\ \mathrm{nm^{-1}}$: חשבו את $c\,\Delta p$ ב-eV ($\hbar c=197.327\ \mathrm{eV\,nm}$). האם מדידת תנע
+      עשויה לתת ערך קרוב ל-$0$? תארו את $|\psi|^2$ ואת $|\phi|^2$.
+    answer: >-
+      (א) $N=\sqrt{\frac{2}{1+e^{-2k_0^2\sigma^2}}}$, $\phi=\frac N2\left[\phi_0(p-\hbar k_0)+\phi_0(p+\hbar k_0)\right]$. (ג) $c\Delta p=600\ \mathrm{eV}$;
+      $|\phi|^2$ שתי פסגות ב-$\pm\hbar k_0$, ותוצאה ליד $0$ כמעט בלתי אפשרית.
+    solution:
+      - kind: idea
+        text: >-
+          $\cos k_0x=\frac{e^{ik_0x}+e^{-ik_0x}}{2}$, וכל פאזה מזיזה את $\phi_0$ (טענה 4.2.7א (א)). $\langle\hat p^2\rangle=\int p^2|\phi|^2dp$
+          הוא סכום של שני איברים "ישרים" ואיבר הצלבה אחד.
+      - kind: computation
+        text: >-
+          (א) $1=N^2\int\psi_0^2\cos^2k_0x=N^2\frac{1+e^{-2k_0^2\sigma^2}}{2}$. וההתמרה לינארית, ולכן
+          $\phi(p)=\frac N2\left[\phi_0(p-\hbar k_0)+\phi_0(p+\hbar k_0)\right]$.
+      - kind: step
+        text: >-
+          (ב) $\phi_0$ זוגית, ולכן $|\phi(p)|^2$ זוגית ב-$p$ ו-$\langle\hat p\rangle=0$. נסמן $E=e^{-2k_0^2\sigma^2}$ ו-$s=\frac{\hbar}{2\sigma}$, סטיית התקן
+          של $|\phi_0|^2$.
+      - kind: computation
+        text: >-
+          האיברים הישרים: $\int p^2\phi_0(p\mp\hbar k_0)^2dp=\hbar^2k_0^2+s^2$ (שונות ועוד ממוצע בריבוע). איבר ההצלבה: לפי תוצאה 4.2.8
+          $\phi_0(p-\hbar k_0)\phi_0(p+\hbar k_0)=\phi_0(p)^2E$, כי $(p-\hbar k_0)^2+(p+\hbar k_0)^2=2p^2+2\hbar^2k_0^2$, ולכן
+          $\int p^2\phi_0(p-\hbar k_0)\phi_0(p+\hbar k_0)dp=Es^2$.
+      - kind: computation
+        text: >-
+          $(\Delta p)^2=\frac{N^2}{4}\left[2(\hbar^2k_0^2+s^2)+2Es^2\right]=\frac{\hbar^2k_0^2}{1+E}+s^2$, עם $N^2=\frac{2}{1+E}$ ו-$s^2=\frac{\hbar^2}{4\sigma^2}$.
+      - kind: computation
+        text: >-
+          (ג) $k_0\sigma=3$, ולכן $E=e^{-18}=1.5\times10^{-8}$, זניח: $(\Delta p)^2=\hbar^2(9.00+0.25)\ \mathrm{nm^{-2}}$, $\Delta p=3.041\,\hbar/\mathrm{nm}$,
+          ו-$c\Delta p=197.327\times3.041\ \mathrm{eV}=600\ \mathrm{eV}$.
+      - kind: step
+        text: >-
+          $|\phi|^2$ היא שתי גבעות ברוחב $s=0.5\,\hbar/\mathrm{nm}$ סביב $\pm3\,\hbar/\mathrm{nm}$: שש סטיות תקן מ-$0$, ולכן תוצאה ליד $0$ כמעט
+          לא תופיע, אף ש-$\langle\hat p\rangle=0$. $|\psi|^2=N^2\psi_0^2\cos^2k_0x$: מעטפת גאוסית עם פסים במרווח $\frac{\pi}{k_0}=1.05\ \mathrm{nm}$,
+          גל עומד: צירוף של חלקיק שנע ימינה וחלקיק שנע שמאלה.
+      - kind: check
+        text: >-
+          ב-$k_0\to0$: $E\to1$, $N\to1$, ו-$(\Delta p)^2\to\frac{\hbar^2}{4\sigma^2}$, הגאוסיאן של תוצאה 4.2.8. דרך שנייה, $\hbar^2\int|\psi'|^2dx$ (טענה 4.2.7 (ג)),
+          נותנת אותו ביטוי.
+      - kind: result
+        text: >-
+          $N=\sqrt{2/(1+e^{-2k_0^2\sigma^2})}$; $\langle\hat p\rangle=0$, $(\Delta p)^2=\frac{\hbar^2}{4\sigma^2}+\frac{\hbar^2k_0^2}{1+e^{-2k_0^2\sigma^2}}$; בנתונים
+          $c\Delta p=600\ \mathrm{eV}$, ושתי פסגות תנע ב-$\pm\hbar k_0$.
+
+  - id: W-4.2-06
+    level: mid
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      נגדיר את "אופרטור הדחיפה" $\hat S(b)$, עם $b$ ממשי, על ידי $(\hat S(b)\psi)(x)=e^{ibx/\hbar}\psi(x)$.
+
+      (א) הראו ש-$\hat S(b)$ אוניטרי, ושהוא מזיז את התפלגות התנע ב-$b$ בלי לשנות את התפלגות המקום.
+
+      (ב) הראו ש-$\hat S(b)^\dagger\,\hat p\,\hat S(b)=\hat p+b\hat 1$, ובאותה דרך ש-$\hat T(a)^\dagger\,\hat x\,\hat T(a)=\hat x+a\hat 1$.
+
+      (ג) כתבו $\hat S(\varepsilon)=\hat 1-\frac{i\varepsilon}{\hbar}\hat K+O(\varepsilon^2)$. מהו היוצר $\hat K$? השוו ליוצר ההזזות.
+    answer: >-
+      (א) $|e^{ibx/\hbar}|=1$, ו-$\phi\to\phi(p-b)$. (ב) חישוב ישיר בהצגת המקום. (ג) $\hat K=-\hat x$: המקום (עם סימן מינוס) יוצר
+      הזזות בתנע, כמו שהתנע יוצר הזזות במקום.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat S(b)$ הוא כפל בפאזה. האוניטריות נובעת מ-$|e^{ibx/\hbar}|=1$, וההזזה בתנע היא טענה 4.2.7א (א). ב-(ב) מפעילים את
+          שני האגפים על פונקציה $\psi$ ומשתמשים בכלל המכפלה.
+      - kind: step
+        text: >-
+          (א) $\braket{\hat S\chi|\hat S\psi}=\int e^{-ibx/\hbar}\chi^*e^{ibx/\hbar}\psi\,dx=\braket{\chi|\psi}$, ולכן $\hat S^\dagger\hat S=\hat 1$; וגם $\hat S(-b)$ הוא
+          ההפכי. $|\hat S\psi|^2=|\psi|^2$, ולפי טענה 4.2.7א (א) עם $p_0=b$ פונקציית הגל בתנע היא $\phi(p-b)$.
+      - kind: computation
+        text: >-
+          (ב) $\hat S^\dagger=\hat S(-b)$ הוא כפל ב-$e^{-ibx/\hbar}$. לכן
+          $\hat S^\dagger\hat p\hat S\psi=e^{-ibx/\hbar}(-i\hbar)\left(\frac{ib}{\hbar}e^{ibx/\hbar}\psi+e^{ibx/\hbar}\psi'\right)=b\psi-i\hbar\psi'=(\hat p+b)\psi$.
+      - kind: computation
+        text: >-
+          $\hat T(a)\psi=\psi(x-a)$; $\hat x$ כופל ב-$x$: $x\psi(x-a)$; ו-$\hat T(a)^\dagger=\hat T(-a)$ מציב $x+a$ במקום $x$:
+          $(\hat T^\dagger\hat x\hat T\psi)(x)=(x+a)\psi(x)$.
+      - kind: step
+        text: >-
+          (ג) $e^{i\varepsilon x/\hbar}=1+\frac{i\varepsilon x}{\hbar}+O(\varepsilon^2)=1-\frac{i\varepsilon}{\hbar}(-x)+O(\varepsilon^2)$, ולכן $\hat K=-\hat x$. הוא הרמיטי,
+          כמו שאוניטריות דורשת (תוצאה 4.2.2 (א)).
+      - kind: check
+        text: >-
+          (ב) עקבי עם $[\hat x,\hat p]=i\hbar$: לסדר ראשון ב-$\varepsilon$, $\hat S^\dagger\hat p\hat S=\hat p+\frac{i\varepsilon}{\hbar}[\hat x,\hat p]=\hat p+\varepsilon$.
+          והתפקידים סימטריים: $\hat p$ מזיז את $\hat x$, ו-$\hat x$ מזיז את $\hat p$.
+      - kind: result
+        text: >-
+          $\hat S(b)$ אוניטרי, מזיז את התנע ב-$b$; $\hat S^\dagger\hat p\hat S=\hat p+b$, $\hat T^\dagger\hat x\hat T=\hat x+a$; היוצר $\hat K=-\hat x$.
+
+  - id: W-4.2-07
+    level: mid
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      (א) הראו שההתמרה של $x\psi(x)$ היא $i\hbar\frac{d\phi}{dp}$, כלומר $\braket{p|\hat x|\psi}=i\hbar\,\phi'(p)$. (מותר לגזור תחת סימן
+      האינטגרל.)
+
+      (ב) הראו שבהצגת התנע, שבה $\hat p$ הוא כפל ב-$p$ ו-$\hat x=i\hbar\frac{d}{dp}$, מתקיים שוב $[\hat x,\hat p]=i\hbar$. מה השתנה
+      בסימן לעומת $\hat p=-i\hbar\frac{d}{dx}$?
+
+      (ג) גאוסיאן ממשי שמרכזו ב-$x_0$, $\psi(x)=\psi_0(x-x_0)$, עם $\psi_0$ ו-$\phi_0$ של תוצאה 4.2.8 ($p_0=0$). חשבו את
+      $\langle\hat x\rangle=\int\phi^*\,i\hbar\phi'\,dp$ בהצגת התנע.
+    answer: >-
+      (א) $\frac{d}{dp}e^{-ipx/\hbar}=-\frac{ix}{\hbar}e^{-ipx/\hbar}$. (ב) $[i\hbar\frac{d}{dp},p]\phi=i\hbar\phi$; הסימן של ה-$i$ הפוך. (ג)
+      $\langle\hat x\rangle=x_0$.
+    solution:
+      - kind: idea
+        text: >-
+          הגזירה של האקספוננט לפי $p$ מורידה $x$, כמו שהגזירה לפי $x$ הורידה $p$ בטענה 4.2.7 (ג). ב-(ג), $\phi=e^{-ipx_0/\hbar}\phi_0$
+          (טענה 4.2.7א (ב)).
+      - kind: computation
+        text: >-
+          (א) $i\hbar\phi'(p)=\frac{i\hbar}{\sqrt{2\pi\hbar}}\int\left(-\frac{ix}{\hbar}\right)e^{-ipx/\hbar}\psi\,dx=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}x\psi\,dx$.
+      - kind: computation
+        text: >-
+          (ב) $\hat x\hat p\phi=i\hbar(p\phi)'=i\hbar\phi+i\hbar p\phi'$ ו-$\hat p\hat x\phi=i\hbar p\phi'$; ההפרש $i\hbar\phi$. במקום $\hat p=-i\hbar\frac{d}{dx}$
+          מופיע $\hat x=+i\hbar\frac{d}{dp}$, כי בהתמרה ההפוכה סימן המעריך הפוך; הסימן הזה הוא שנותן אותו מחליף $+i\hbar$.
+      - kind: computation
+        text: >-
+          (ג) $\phi'=\left(-\frac{ix_0}{\hbar}\phi_0+\phi_0'\right)e^{-ipx_0/\hbar}$, ולכן
+          $\langle\hat x\rangle=\int\phi_0\,i\hbar\left(-\frac{ix_0}{\hbar}\phi_0+\phi_0'\right)dp=x_0\int\phi_0^2dp+i\hbar\int\phi_0\phi_0'dp=x_0+0$,
+          כי $\phi_0$ ממשית ו-$\int\phi_0\phi_0'=\frac12\big[\phi_0^2\big]=0$.
+      - kind: check
+        text: >-
+          זה הצד השני של טענה 4.2.3 (ב): $\phi$ ממשית נותנת $\langle\hat x\rangle=0$, ו"מיקום" יושב בפאזה $e^{-ipx_0/\hbar}$ של $\phi$, כמו
+          שהתנע ישב בפאזה של $\psi$ (דוגמה 4).
+      - kind: result
+        text: >-
+          $\braket{p|\hat x|\psi}=i\hbar\phi'(p)$; בהצגת התנע $[\hat x,\hat p]=i\hbar$ עם $\hat x=+i\hbar\frac{d}{dp}$; לגאוסיאן שמרכזו ב-$x_0$,
+          $\langle\hat x\rangle=x_0$.
+
+  - id: W-4.2-08
+    level: exam
+    objectives: [OBJ-4.2-2, OBJ-4.2-3]
+    prompt: >-
+      חלקיק במצב $\psi(x)=\frac{N}{x^2+a^2}$, עם $a>0$ ו-$N>0$. נתונים:
+      $\int\frac{dx}{(x^2+a^2)^2}=\frac{\pi}{2a^3}$, $\int\frac{x^2dx}{(x^2+a^2)^2}=\frac{\pi}{2a}$, ו-$\int\frac{\cos qx}{x^2+a^2}dx=\frac\pi ae^{-a|q|}$ (כל
+      האינטגרלים על כל הישר).
+
+      (א) מצאו את $N$ ואת $\Delta x$.
+
+      (ב) הראו ש-$\phi(p)=\sqrt{\frac a\hbar}\,e^{-a|p|/\hbar}$, וחשבו את $\Delta p$ ואת $\Delta x\,\Delta p$.
+
+      (ג) ל-$\phi$ יש "חוד" ב-$p=0$, ו-$\psi$ דועכת לאט, כמו $x^{-2}$. הראו ש-$\langle\hat x^4\rangle=\infty$, והסבירו את הקשר בין
+      שתי העובדות.
+    answer: >-
+      (א) $N=\sqrt{\frac{2a^3}{\pi}}$, $\Delta x=a$. (ב) $\Delta p=\frac{\hbar}{\sqrt2\,a}$, $\Delta x\Delta p=\frac{\hbar}{\sqrt2}$. (ג) $x^4|\psi|^2\to N^2$ אינה
+      דועכת.
+    solution:
+      - kind: idea
+        text: >-
+          $\psi$ זוגית וממשית, ולכן $\langle\hat x\rangle=\langle\hat p\rangle=0$ וההתמרה היא אינטגרל של קוסינוס. $|\phi|^2$ היא אקספוננט
+          דו-צדדי, שהמומנטים שלו ידועים.
+      - kind: computation
+        text: >-
+          (א) $1=N^2\frac{\pi}{2a^3}$, ולכן $N^2=\frac{2a^3}{\pi}$. $\langle\hat x^2\rangle=N^2\frac{\pi}{2a}=a^2$, ולכן $\Delta x=a$.
+      - kind: computation
+        text: >-
+          (ב) החלק עם $\sin\frac{px}{\hbar}$ אי-זוגי, ולכן $\phi(p)=\frac{N}{\sqrt{2\pi\hbar}}\cdot\frac\pi ae^{-a|p|/\hbar}$, ו-$\frac{N\pi}{a\sqrt{2\pi\hbar}}=\sqrt{\frac{2a^3}{\pi}}\cdot\frac{\pi}{a\sqrt{2\pi\hbar}}=\sqrt{\frac{a}{\hbar}}$.
+      - kind: computation
+        text: >-
+          $|\phi|^2=\frac a\hbar e^{-2a|p|/\hbar}$. בדיקת נרמול: $2\cdot\frac a\hbar\cdot\frac{\hbar}{2a}=1$. ו-$\langle\hat p^2\rangle=2\cdot\frac a\hbar\int_0^\infty p^2e^{-2ap/\hbar}dp=\frac{2a}{\hbar}\cdot\frac{2}{(2a/\hbar)^3}=\frac{\hbar^2}{2a^2}$,
+          לפי $\int_0^\infty p^2e^{-\lambda p}dp=\frac{2}{\lambda^3}$. לכן $\Delta p=\frac{\hbar}{\sqrt2\,a}$ ו-$\Delta x\Delta p=\frac{\hbar}{\sqrt2}=0.707\hbar$.
+      - kind: step
+        text: >-
+          (ג) $x^4|\psi|^2=\frac{N^2x^4}{(x^2+a^2)^2}\to N^2$ כש-$|x|\to\infty$, ולכן $\int x^4|\psi|^2dx=\infty$. החוד של $\phi$ ב-$p=0$ (נגזרת
+          שקופצת מ-$\frac{a}{\hbar}\sqrt{\frac a\hbar}$ למינוס אותו מספר) הוא הסיבה: זה אותו מנגנון כמו בדוגמה 5, עם התפקידים של $x$ ו-$p$
+          מוחלפים. אי-חלקות בהצגה אחת היא דעיכה איטית בהצגה השנייה. ככל ש-$\langle\hat x^2\rangle$ סופי, $\Delta x$ קיים, אבל
+          מומנטים גבוהים יותר אינם.
+      - kind: check
+        text: >-
+          דרך שנייה ל-$\langle\hat p^2\rangle$, לפי טענה 4.2.7 (ג): $\psi'=-\frac{2Nx}{(x^2+a^2)^2}$, ו-$\hbar^2\int|\psi'|^2dx=\frac{\hbar^2}{2a^2}$, אותו
+          דבר. $0.707\hbar\ge0.5\hbar$, כמו שמסקנה 4.2.5 דורשת.
+      - kind: result
+        text: >-
+          $N=\sqrt{2a^3/\pi}$, $\Delta x=a$; $\phi(p)=\sqrt{a/\hbar}\,e^{-a|p|/\hbar}$, $\Delta p=\frac{\hbar}{\sqrt2a}$, $\Delta x\Delta p=\frac{\hbar}{\sqrt2}$; $\langle\hat x^4\rangle=\infty$.
+
+  - id: W-4.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.2-2]
+    prompt: >-
+      לחלקיק במסה $m$ בפוטנציאל של אוסצילטור הרמוני, $V=\frac12m\omega^2x^2$, ההמילטוניאן $\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2$.
+
+      (א) הראו שבכל מצב $\langle\hat H\rangle\ge\frac{(\Delta p)^2}{2m}+\frac12m\omega^2(\Delta x)^2$.
+
+      (ב) הראו בעזרת עקרון אי-הוודאות ש-$\langle\hat H\rangle\ge\frac12\hbar\omega$ בכל מצב.
+
+      (ג) איזה מצב משיג שוויון ב-(ב)? (מצאו את $\langle\hat x\rangle$, $\langle\hat p\rangle$ ו-$\Delta x$, וזהו את הצורה בעזרת דוגמה 6.)
+
+      (ד) מה אומרת התוצאה על אוסצילטור "נח בתחתית", ולמה זה אינו סותר את המכניקה הקלאסית בגבול של גוף מאקרוסקופי?
+    answer: >-
+      (ב) $\langle\hat H\rangle\ge\frac{\hbar^2}{8m(\Delta x)^2}+\frac12m\omega^2(\Delta x)^2\ge\frac12\hbar\omega$. (ג) הגאוסיאן הממשי עם $\langle\hat x\rangle=\langle\hat p\rangle=0$ ו-$\sigma^2=\frac{\hbar}{2m\omega}$.
+      (ד) אין מצב עם אנרגיה $0$; $\frac12\hbar\omega$ זניח לגוף מאקרוסקופי.
+    solution:
+      - kind: idea
+        text: >-
+          $\langle\hat A^2\rangle=(\Delta A)^2+\langle\hat A\rangle^2\ge(\Delta A)^2$ (טענה 3.2.4). אחר כך מקטינים לפי $\Delta p\ge\frac{\hbar}{2\Delta x}$,
+          ונשארת פונקציה של משתנה אחד, $\Delta x$, שמוצאים לה מינימום.
+      - kind: step
+        text: >-
+          (א) $\langle\hat H\rangle=\frac{\langle\hat p^2\rangle}{2m}+\frac12m\omega^2\langle\hat x^2\rangle$, ו-$\langle\hat p^2\rangle\ge(\Delta p)^2$,
+          $\langle\hat x^2\rangle\ge(\Delta x)^2$.
+      - kind: computation
+        text: >-
+          (ב) לפי מסקנה 4.2.5, $(\Delta p)^2\ge\frac{\hbar^2}{4(\Delta x)^2}$. נסמן $u=(\Delta x)^2>0$ ו-$f(u)=\frac{\hbar^2}{8mu}+\frac12m\omega^2u$.
+          $f'(u)=-\frac{\hbar^2}{8mu^2}+\frac12m\omega^2=0$ ב-$u_*=\frac{\hbar}{2m\omega}$, ושם $f=\frac{\hbar\omega}{4}+\frac{\hbar\omega}{4}=\frac{\hbar\omega}{2}$. זה מינימום,
+          כי $f\to\infty$ בשני הקצוות.
+      - kind: step
+        text: >-
+          (ג) כל אי-שוויון בשרשרת צריך להיות שוויון: $\langle\hat p\rangle=\langle\hat x\rangle=0$; $\Delta x\Delta p=\frac\hbar2$, שלפי דוגמה 6
+          מושג רק בגאוסיאן $e^{-(x-x_0)^2/4\sigma^2+ip_0x/\hbar}$, כאן עם $x_0=p_0=0$; ו-$(\Delta x)^2=u_*$, כלומר $\sigma^2=\frac{\hbar}{2m\omega}$.
+      - kind: step
+        text: >-
+          (ד) אוסצילטור קלאסי נח בתחתית, $x=p=0$, באנרגיה $0$. מצב קוונטי כזה היה צריך $\Delta x=\Delta p=0$, בסתירה לעקרון
+          אי-הוודאות: לכל מצב יש לפחות $\frac12\hbar\omega$. לגוף של גרם עם $\omega=1\ \mathrm{s^{-1}}$, $\frac12\hbar\omega\approx5\times10^{-35}\ \mathrm{J}$:
+          זניח לחלוטין.
+      - kind: check
+        text: >-
+          יחידות: $\frac{\hbar^2}{mu}$ ו-$m\omega^2u$ שתיהן אנרגיה, ו-$u_*=\frac{\hbar}{2m\omega}$ אורך בריבוע. בפרק 7 נראה שהגאוסיאן הזה הוא
+          מצב היסוד של האוסצילטור, והאנרגיה שלו בדיוק $\frac12\hbar\omega$: החסם הדוק.
+      - kind: result
+        text: >-
+          $\langle\hat H\rangle\ge\frac12\hbar\omega$ בכל מצב, עם שוויון בגאוסיאן הממשי סביב $0$ עם $\sigma^2=\frac{\hbar}{2m\omega}$.
+
+  - id: W-4.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.2-3]
+    prompt: >-
+      יהי $\psi_0$ הגאוסיאן הממשי של תוצאה 4.2.8 ($p_0=0$) ברוחב $\sigma$, ו-$\phi_0$ ההתמרה שלו. חלקיק במצב
+      $\psi(x)=N\left[\psi_0\!\left(x-\tfrac d2\right)+e^{i\alpha}\psi_0\!\left(x+\tfrac d2\right)\right]$, עם $d\gg\sigma$ ו-$\alpha$ ממשי.
+
+      (א) הראו ש-$|\phi(p)|^2=2N^2\phi_0(p)^2\left[1+\cos\left(\frac{pd}{\hbar}+\alpha\right)\right]$. מהו המרווח בין הפסים בתנע?
+
+      (ב) נתון $\int\psi_0\!\left(x-\tfrac d2\right)\psi_0\!\left(x+\tfrac d2\right)dx=e^{-d^2/8\sigma^2}$. מצאו את $N$, והסבירו למה כש-$d=10\sigma$ אפשר לכתוב
+      $N^2=\frac12$ ו-$|\psi|^2\approx\frac12\left[\psi_0^2\!\left(x-\tfrac d2\right)+\psi_0^2\!\left(x+\tfrac d2\right)\right]$.
+
+      (ג) נכון או לא נכון: מדידות מקום אינן יכולות להבחין בין $\alpha=0$ ל-$\alpha=\pi$, ולכן גם מדידות תנע אינן יכולות. נמקו.
+    answer: >-
+      (א) מרווח $\frac{2\pi\hbar}{d}$. (ב) $N^2=\frac{1}{2(1+e^{-d^2/8\sigma^2}\cos\alpha)}$; ב-$d=10\sigma$, $e^{-12.5}=3.7\times10^{-6}$. (ג) לא נכון: ב-$\alpha=0$
+      יש מקסימום ב-$p=0$, וב-$\alpha=\pi$ אפס שם.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 4.2.7א (ב), הזזה ב-$\pm\frac d2$ כופלת את $\phi_0$ בפאזה $e^{\mp ipd/2\hbar}$. שתי הפאזות מתאבכות, כמו שני סדקים: בתנע
+          מופיעים פסים, אף שבמקום שתי הגבעות כמעט אינן חופפות.
+      - kind: computation
+        text: >-
+          (א) $\phi(p)=N\phi_0(p)\left[e^{-ipd/2\hbar}+e^{i\alpha}e^{ipd/2\hbar}\right]$. $\phi_0$ ממשית, ו-$|e^{-iu}+e^{i\alpha}e^{iu}|^2=2+2\cos(2u+\alpha)$ עם
+          $u=\frac{pd}{2\hbar}$. לכן $|\phi|^2=2N^2\phi_0^2\left[1+\cos\left(\frac{pd}{\hbar}+\alpha\right)\right]$. הקוסינוס חוזר על עצמו כש-$p$ גדל ב-$\frac{2\pi\hbar}{d}$.
+      - kind: computation
+        text: >-
+          (ב) $1=\int|\psi|^2=N^2\left[1+1+2\cos\alpha\,e^{-d^2/8\sigma^2}\right]$, כי איבר ההצלבה הוא $e^{i\alpha}$ ועוד הצמוד שלו כפול החפיפה הנתונה.
+          לכן $N^2=\frac{1}{2(1+e^{-d^2/8\sigma^2}\cos\alpha)}$. ב-$d=10\sigma$: $e^{-100/8}=e^{-12.5}=3.7\times10^{-6}$, ושני התיקונים (בנרמול
+          ובאיבר ההצלבה של $|\psi|^2$, שגודלו לכל היותר כגודל החפיפה) זניחים.
+      - kind: step
+        text: >-
+          (ג) **לא נכון.** לפי (ב), $|\psi|^2$ כמעט אינה תלויה ב-$\alpha$: מדידות מקום אינן מבחינות. אבל לפי (א), ב-$\alpha=0$
+          $|\phi(0)|^2=4N^2\phi_0(0)^2$, מקסימום, וב-$\alpha=\pi$ $|\phi(0)|^2=0$. הפאזה היחסית בין שתי הגבעות נמדדת בתנע. זו
+          טענה 4.1.6 שוב: אותה $|\psi|^2$, מצבים שונים.
+      - kind: check
+        text: >-
+          מספר הפסים: המעטפת $\phi_0^2$ ברוחב $\frac{\hbar}{2\sigma}$, והמרווח $\frac{2\pi\hbar}{d}$, ולכן בערך $\frac{d}{4\pi\sigma}$ פסים בסטיית תקן אחת. באיור
+          4.2ב, עם $\hbar=1$, $\sigma=1$ ו-$sep=4$, המרווח $\frac{2\pi}{4}=1.57$. ב-$d\to0$ ו-$\alpha=0$ חוזרים לגאוסיאן אחד, בלי פסים.
+      - kind: result
+        text: >-
+          $|\phi|^2=2N^2\phi_0^2[1+\cos(pd/\hbar+\alpha)]$, פסים במרווח $\frac{2\pi\hbar}{d}$; $N^2=\frac{1}{2(1+e^{-d^2/8\sigma^2}\cos\alpha)}$; הפאזה $\alpha$ אינה
+          נראית במקום אבל נראית בתנע.
+
+challenge:
+  - id: W-4.2-c1
+    stars: 1
+    objectives: [OBJ-4.2-2, OBJ-4.2-3]
+    prompt: >-
+      גאוסיאן מרוכב: $\psi(x)=N\exp\left(-\frac{x^2}{2w^2}\right)$, עם $w$ מספר מרוכב שמקיים $\mathrm{Re}(w^2)>0$, ו-$N>0$.
+
+      (א) הראו ש-$\mathrm{Re}\frac{1}{w^2}=\frac{\mathrm{Re}(w^2)}{|w|^4}$, וחשבו את $\Delta x$ ואת $\Delta p$ בעזרת $|w|$ ו-$\mathrm{Re}(w^2)$. ($\Delta p$
+      תלוי רק ב-$\mathrm{Re}(w^2)$.)
+
+      (ב) חשבו את $|\phi(p)|^2$, בדקו את הנרמול שלה (פרסבל), וחשבו ממנה שוב את $\Delta p$.
+
+      (ג) כתבו $w=|w|e^{i\theta}$. הראו ש-$\Delta x\,\Delta p=\frac{\hbar}{2\cos2\theta}$. מתי יש שוויון בעקרון אי-הוודאות, ומה קורה כש-$\theta\to\frac\pi4$?
+    answer: >-
+      (א) $\Delta x=\frac{|w|^2}{\sqrt{2\,\mathrm{Re}(w^2)}}$, $\Delta p=\frac{\hbar}{\sqrt{2\,\mathrm{Re}(w^2)}}$. (ב) $|\phi|^2\propto e^{-\mathrm{Re}(w^2)p^2/\hbar^2}$. (ג)
+      שוויון רק ב-$\theta=0$ או $\pi$ ($w^2$ ממשי); כש-$\theta\to\frac\pi4$ המכפלה מתבדרת.
+    solution:
+      - kind: idea
+        text: >-
+          נסמן $\frac{1}{w^2}=A+iB$ עם $A,B$ ממשיים. אז $\psi=Ne^{-Ax^2/2}e^{-iBx^2/2}$: גאוסיאן ממשי כפול פאזה ריבועית. $|\psi|^2$ תלויה רק ב-$A$,
+          והפאזה הריבועית מוסיפה תנע (דוגמה 4) ולכן מגדילה את $\Delta p$.
+      - kind: computation
+        text: >-
+          (א) $\frac{1}{w^2}=\frac{(w^*)^2}{|w|^4}$, ו-$\mathrm{Re}\,(w^*)^2=\mathrm{Re}\,w^2$; לכן $A=\frac{\mathrm{Re}(w^2)}{|w|^4}>0$ ו-$\psi$ ניתנת לנרמול. $|\psi|^2=N^2e^{-Ax^2}$ היא
+          צפיפות נורמלית עם $\frac{1}{2(\Delta x)^2}=A$, כלומר $(\Delta x)^2=\frac{1}{2A}=\frac{|w|^4}{2\,\mathrm{Re}(w^2)}$.
+      - kind: computation
+        text: >-
+          $\langle\hat p\rangle=0$ ($\psi$ זוגית). $\psi'=-(A+iB)x\psi$, ולפי טענה 4.2.7 (ג):
+          $\langle\hat p^2\rangle=\hbar^2(A^2+B^2)\langle x^2\rangle=\frac{\hbar^2(A^2+B^2)}{2A}$. ו-$A^2+B^2=\left|\frac{1}{w^2}\right|^2=\frac{1}{|w|^4}$, ולכן
+          $(\Delta p)^2=\frac{\hbar^2}{2A|w|^4}=\frac{\hbar^2}{2\,\mathrm{Re}(w^2)}$.
+      - kind: computation
+        text: >-
+          (ב) בהשלמה לריבוע כמו בתוצאה 4.2.8, עם $\frac{1}{2w^2}$ במקום $\frac{1}{4\sigma^2}$: $\phi(p)\propto e^{-w^2p^2/2\hbar^2}$, ולכן
+          $|\phi|^2=C\,e^{-\mathrm{Re}(w^2)p^2/\hbar^2}$. נורמלית עם $\frac{1}{2s^2}=\frac{\mathrm{Re}(w^2)}{\hbar^2}$, כלומר $s=\frac{\hbar}{\sqrt{2\,\mathrm{Re}(w^2)}}=\Delta p$.
+      - kind: computation
+        text: >-
+          הקבוע: $|\phi|^2=\frac{N^2|w|^2}{\hbar}e^{-\mathrm{Re}(w^2)p^2/\hbar^2}$ (המודול של $\frac{1}{\sqrt{2\pi\hbar}}\sqrt{2\pi w^2}$ בריבוע), עם
+          $N^2=\sqrt{A/\pi}$. אז $\int|\phi|^2dp=\frac{N^2|w|^2}{\hbar}\cdot\hbar\sqrt{\frac{\pi}{\mathrm{Re}(w^2)}}=\sqrt{\frac{A}{\pi}}|w|^2\sqrt{\frac{\pi}{A|w|^4}}=1$.
+      - kind: computation
+        text: >-
+          (ג) $\mathrm{Re}(w^2)=|w|^2\cos2\theta$, ולכן $\Delta x\Delta p=\frac{\hbar|w|^2}{2\,\mathrm{Re}(w^2)}=\frac{\hbar}{2\cos2\theta}$, בלי תלות ב-$|w|$. השוויון $\frac\hbar2$
+          רק כש-$\cos2\theta=1$, כלומר $\theta=0$ או $\pi$: $w^2$ ממשי, $B=0$, בלי פאזה ריבועית, בהתאם לדוגמה 6. כש-$\theta\to\frac\pi4$,
+          $\mathrm{Re}(w^2)\to0$: $|\psi|^2$ מתפרסת על כל הישר ($A\to0$) והמכפלה מתבדרת.
+      - kind: check
+        text: >-
+          ב-$\theta=0$, $w$ ממשי ו-$\Delta x=\frac{w}{\sqrt2}$, $\Delta p=\frac{\hbar}{\sqrt2w}$: הגאוסיאן של תוצאה 4.2.8 עם $\sigma=\frac{w}{\sqrt2}$. ב-$\theta=\pi$,
+          $w=-|w|$ ו-$w^2$ זהה, אותו מצב: התשובה סבירה. יחידות: $\frac{\hbar}{\sqrt{\mathrm{Re}(w^2)}}$ הוא תנע.
+      - kind: result
+        text: >-
+          $\Delta x=\frac{|w|^2}{\sqrt{2\mathrm{Re}(w^2)}}$, $\Delta p=\frac{\hbar}{\sqrt{2\mathrm{Re}(w^2)}}$, $\Delta x\Delta p=\frac{\hbar}{2\cos2\theta}$: שוויון רק ל-$w^2$ ממשי.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Assignment 5'
+      year: 2016
+      problem: 'Problem 2 (Complex Gaussians and the uncertainty product), parts (a)-(c)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/fcad31ce526fc0b219362cc29def5314_MIT8_04S16_ps5_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-4.2-c2
+    stars: 2
+    objectives: [OBJ-4.2-1]
+    prompt: >-
+      (א) מצאו את הפונקציות העצמיות של $\hat p=-i\hbar\frac{d}{dx}$ עם הערך העצמי $\hbar k$ על ידי פתרון ישיר של משוואת הערך העצמי.
+
+      (ב) נגדיר את $e^{-i\hat pa/\hbar}$ בטור החזקות $\sum_{n=0}^\infty\frac{1}{n!}\left(-\frac{ia}{\hbar}\right)^n\hat p^{\,n}$. הראו, בהשוואה לטור טיילור,
+      ש-$e^{-i\hat pa/\hbar}\psi(x)=\psi(x-a)$ לכל $\psi$ שטור הטיילור שלה סביב $x$ מתכנס ל-$\psi(x-a)$. בדקו זאת במפורש על
+      $\psi=x^2$.
+
+      (ג) בלי להשתמש ב-(א): הראו בעזרת (ב) בלבד שכל פונקציה עצמית $u$ של $\hat p$ עם הערך העצמי $\hbar k$ היא $u(x)=u(0)e^{ikx}$.
+      (רמז: הזיזו את $u$ מהנקודה $x=0$.)
+    answer: >-
+      (א) $u=Ae^{ikx}$. (ב) $\left(-\frac{ia}{\hbar}\right)^n\hat p^{\,n}=(-a)^n\frac{d^n}{dx^n}$, והטור הוא טיילור של $\psi(x-a)$; ב-$x^2$: $x^2-2ax+a^2$. (ג)
+      $u(x-a)=e^{-ika}u(x)$; ב-$x=0$ ו-$a=-y$: $u(y)=e^{iky}u(0)$.
+    solution:
+      - kind: idea
+        text: >-
+          (ב) הוא "התנע יוצר הזזות" בכיוון ההפוך לזה של תוצאה 4.2.2: שם גזרנו את $\hat p$ מההזזה, כאן בונים את ההזזה מ-$\hat p$.
+          ב-(ג), אופרטור שפועל על וקטור עצמי דרך הערך העצמי הופך את משוואת ההזזה למשוואה פונקציונלית.
+      - kind: computation
+        text: >-
+          (א) $-i\hbar u'=\hbar ku$, כלומר $u'=iku$, והפתרון הכללי $u=Ae^{ikx}$ (משוואה לינארית מסדר ראשון).
+      - kind: computation
+        text: >-
+          (ב) $\hat p^n=(-i\hbar)^n\frac{d^n}{dx^n}$, ו-$\left(-\frac{ia}{\hbar}\right)^n(-i\hbar)^n=(-i\cdot-i)^na^n=(-1)^na^n$. לכן
+          $e^{-i\hat pa/\hbar}\psi(x)=\sum_n\frac{(-a)^n}{n!}\psi^{(n)}(x)$, שהוא טור טיילור של $\psi$ סביב $x$, מוערך בנקודה $x-a$: $\psi(x-a)$.
+      - kind: computation
+        text: >-
+          ב-$\psi=x^2$ הטור סופי: $x^2+(-a)(2x)+\frac{a^2}{2}\cdot2=x^2-2ax+a^2=(x-a)^2$.
+      - kind: step
+        text: >-
+          (ג) אם $\hat pu=\hbar ku$, אז $\hat p^nu=(\hbar k)^nu$, ולכן הטור של (ב) נותן $e^{-i\hat pa/\hbar}u=\sum_n\frac{(-ika)^n}{n!}u=e^{-ika}u$. ההנחה
+          של (ב) מתקיימת ל-$u$: ממשוואת הערך העצמי $u^{(n)}=(ik)^nu$, ו-$u$ רציפה, ולכן חסומה ב-$M$ על הקטע שבין $x-a$ ל-$x$; לפי
+          השארית של לגרנז' בטור טיילור, השגיאה אחרי $n$ איברים קטנה מ-$M\frac{|ka|^{n+1}}{(n+1)!}\to0$. לכן לפי (ב) אגף שמאל הוא
+          $u(x-a)$: $u(x-a)=e^{-ika}u(x)$ לכל $x$ ו-$a$.
+      - kind: step
+        text: >-
+          מציבים $x=0$ ו-$a=-y$: $u(y)=e^{iky}u(0)$. זה הגל המישורי של (א), עם $A=u(0)$.
+      - kind: check
+        text: >-
+          $e^{-ika}$ הוא הערך העצמי של $\hat T(a)$ על $e^{ikx}$, כמו בדוגמה 1 בשיעור. וההנחה ב-(ב) נחוצה: לפונקציה כמו $e^{-1/x^2}$
+          (עם $0$ ב-$x=0$) כל הנגזרות ב-$0$ מתאפסות, ולכן הטור סביב $0$ נותן $0$ ולא את הערך שלה ב-$-a$.
+      - kind: result
+        text: >-
+          הפונקציות העצמיות של $\hat p$ הן $e^{ikx}$; $e^{-i\hat pa/\hbar}\psi(x)=\psi(x-a)$ לפונקציות שטור הטיילור שלהן מתכנס; ומ-(ב) לבדה
+          נובע $u(x)=u(0)e^{ikx}$.
+    source:
+      name: 'New Mexico State University, Department of Physics, Quantum Mechanics Qualifying Exam'
+      year: 2021
+      problem: 'Problem 1, parts (a)-(c) (momentum eigenfunctions and the translation operator); part (d), the probability current, omitted'
+      url: 'https://phys.nmsu.edu/qualifying-exams/QM2021.pdf'
+      verified: '2026-12-10'
+      adapted: true

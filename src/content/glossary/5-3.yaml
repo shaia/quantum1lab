@@ -17,6 +17,16 @@
     לאי-זוגיים. פותרים אותה בצורה גרפית או מספרית.
   reject: ['טרנסצנדנטאלית']
   lesson: '5.3'
+- id: well-strength
+  term: עוצמת הבור
+  en: well-strength parameter
+  symbol: 'z_0'
+  definition: >-
+    המספר חסר הממדים $z_0=\frac{a\sqrt{2mV_0}}{\hbar}$ של בור סופי בעומק $V_0$ ובחצי רוחב $a$. הוא קובע לבדו את מבנה
+    המצבים הקשורים: את מספרם, $\lceil 2z_0/\pi\rceil$, ואת האנרגיות שלהם ביחידות של $V_0$. בור עמוק או רחב יותר הוא
+    בור "חזק" יותר.
+  reject: []
+  lesson: '5.3'
 - id: decay-length
   term: אורך דעיכה
   en: decay length

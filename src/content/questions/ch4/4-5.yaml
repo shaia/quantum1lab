@@ -88,53 +88,65 @@ questions:
           $\hat A$ (בתמונת שרדינגר) קבוע, אבל $\hat A_H(t)=\hat U^\dagger\hat A\hat U$ תלוי בזמן דרך $\hat U$, אלא אם $[\hat H,\hat A]=0$.
         misconception: MC-c4-no-explicit-t-constant
 
+  # Reviewed 2026-12-10: the key was the lesson's x_H = x + pt/m verbatim; now the Heisenberg operator of x^2, which
+  # needs 4.5.2א (a) and an ordered square (screens/tools/review-4.5.py).
   - id: Q-4.5-free-x
     type: expr
     objectives: [OBJ-4.5-2]
-    level: basic
+    level: mid
     prompt: >-
-      לחלקיק חופשי, פתרון משוואת הייזנברג הוא $\hat x_H(t)=\hat x+f(t)\,\hat p$. מהי $f(t)$? (בעזרת t ו-m)
+      לחלקיק חופשי, האופרטור של $\hat x^2$ בתמונת הייזנברג נכתב כ-$(\hat x^2)_H(t)=\hat x^2+f(t)\,(\hat x\hat p+\hat p\hat x)+g(t)\,\hat p^2$.
+      מהי $f(t)$? (בעזרת t ו-m)
     answer: 't/m'
-    answerTex: '$\hat x_H(t)=\hat x+\frac{\hat p\,t}{m}$, כלומר $f(t)=\frac tm$'
+    answerTex: '$(\hat x^2)_H(t)=\hat x^2+\frac tm(\hat x\hat p+\hat p\hat x)+\frac{t^2}{m^2}\hat p^2$, כלומר $f(t)=\frac tm$'
     variables: [t, m]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\frac{d\hat p_H}{dt}=0$ ו-$\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}=\frac{\hat p}{m}$, ולכן $\hat x_H$ ליניארי בזמן: התנועה
-      הקלאסית, כמשוואה בין אופרטורים.
-    wrongFeedback: 'חשבו $\frac i\hbar[\hat H,\hat x_H]$ עם $\hat H=\frac{\hat p_H^2}{2m}$ ו-$[\hat x_H,\hat p_H]=i\hbar$.'
+      נכון. לפי טענה 4.5.2א (א), $(\hat x^2)_H=\hat x_H^2$, ועם $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$ מעלים בריבוע בלי להחליף סדר:
+      $\big(\hat x+\frac{\hat pt}{m}\big)^2=\hat x^2+\frac tm(\hat x\hat p+\hat p\hat x)+\frac{t^2}{m^2}\hat p^2$. ערך התצפית של זה הוא
+      $\langle\hat x^2\rangle(t)$ בכל מצב התחלתי.
+    wrongFeedback: 'כתבו $(\hat x^2)_H=\hat x_H\hat x_H$ (טענה 4.5.2א) עם $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$, ופתחו סוגריים בלי להחליף את הסדר של $\hat x$ ו-$\hat p$.'
     commonWrong:
       - expr: 't/(2*m)'
         feedback: >-
-          $\frac{\hat p}{2m}$ היא מהירות הפאזה. $\frac i\hbar\cdot\frac{1}{2m}[\hat p^2,\hat x]=\frac i\hbar\cdot\frac{1}{2m}(-2i\hbar\hat p)=\frac{\hat p}{m}$.
+          זה מתקבל מ-$\hat x_H=\hat x+\frac{\hat pt}{2m}$: $\frac{\hat p}{2m}$ היא מהירות הפאזה. $\frac i\hbar\cdot\frac{1}{2m}[\hat p^2,\hat x]=\frac{\hat p}{m}$,
+          ולכן $\hat x_H=\hat x+\frac{\hat pt}{m}$.
         misconception: MC-c4-phase-velocity-is-particle
       - expr: '-t/m'
         feedback: >-
-          זה $\hat x_H(-t)$, שמתקבל מ-$e^{-i\hat Ht/\hbar}\hat x\,e^{i\hat Ht/\hbar}$ או מסימן הפוך במשוואת הייזנברג.
+          זה $(\hat x^2)_H(-t)$, שמתקבל מ-$e^{-i\hat Ht/\hbar}\hat x^2e^{i\hat Ht/\hbar}$ או מסימן הפוך במשוואת הייזנברג.
         misconception: MC-c4-heisenberg-order
+      - expr: 't^2/m^2'
+        feedback: >-
+          זה $g(t)$, המקדם של $\hat p^2$. המקדם של $\hat x\hat p+\hat p\hat x$ בא מהמכפלות המעורבות, $\hat x\cdot\frac{\hat pt}{m}+\frac{\hat pt}{m}\cdot\hat x$.
 
   - id: Q-4.5-force-p
     type: expr
     objectives: [OBJ-4.5-2]
     level: basic
     prompt: >-
-      חלקיק בכוח קבוע $F$: $\hat H=\frac{\hat p^2}{2m}-F\hat x$. פתרון משוואת הייזנברג לתנע הוא $\hat p_H(t)=\hat p+g(t)$, כאשר
-      $g(t)$ מספר. מהי $g(t)$? (בעזרת F ו-t)
-    answer: 'F*t'
-    answerTex: '$\hat p_H(t)=\hat p+Ft$'
+      חלקיק בכוח קבוע $F$: $\hat H=\frac{\hat p^2}{2m}-F\hat x$. בתמונת הייזנברג, האופרטור של $\hat p^2$ נכתב כ-$(\hat p^2)_H(t)=\hat p^2+g(t)\,\hat p+h(t)\,\hat 1$,
+      כאשר $g(t)$ ו-$h(t)$ מספרים. מהי $g(t)$? (בעזרת F ו-t)
+    answer: '2*F*t'
+    answerTex: '$(\hat p^2)_H(t)=(\hat p+Ft)^2=\hat p^2+2Ft\,\hat p+F^2t^2$, כלומר $g(t)=2Ft$'
     variables: [F, t]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x_H,\hat p_H]=\frac i\hbar(-F)(i\hbar)=F$, מספר קבוע, ולכן $\hat p_H(t)=\hat p+Ft$:
-      החוק השני של ניוטון.
-    wrongFeedback: 'רק האיבר $V(\hat x)=-F\hat x$ לא מתחלף עם $\hat p$. השתמשו ב-$[\hat x_H,\hat p_H]=i\hbar$.'
+      נכון. $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x_H,\hat p_H]=\frac i\hbar(-F)(i\hbar)=F$, ולכן $\hat p_H(t)=\hat p+Ft$; ולפי טענה 4.5.2א (א)
+      $(\hat p^2)_H=\hat p_H^2=\hat p^2+2Ft\,\hat p+F^2t^2$ ($Ft$ מספר, ולכן מתחלף עם $\hat p$). ערך התצפית: $\langle\hat p^2\rangle$ גדל
+      ב-$2Ft\langle\hat p\rangle+F^2t^2$, האנרגיה הקינטית שהכוח מוסיף.
+    wrongFeedback: 'פתרו קודם את $\hat p_H(t)$ (רק $V=-F\hat x$ אינו מתחלף עם $\hat p$), ואז השתמשו ב-$(\hat p^2)_H=\hat p_H^2$.'
     commonWrong:
-      - expr: '-F*t'
+      - expr: 'F*t'
         feedback: >-
-          טעות סימן: $\frac i\hbar\cdot(-F)\cdot i\hbar=+F$. הכוח, $\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle=+F$, מאיץ בכיוון החיובי.
+          זה המקדם של $\hat p$ ב-$\hat p_H$, לא ב-$\hat p_H^2$. בריבוע של $\hat p+Ft$ יש שני איברים מעורבים, $\hat p\cdot Ft+Ft\cdot\hat p=2Ft\,\hat p$.
+      - expr: '-2*F*t'
+        feedback: >-
+          טעות סימן: $\frac i\hbar\cdot(-F)\cdot i\hbar=+F$, ולכן $\hat p_H=\hat p+Ft$. הכוח, $\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle=+F$, מאיץ בכיוון החיובי.
         misconception: MC-c4-ehrenfest-commutator-sign
       - expr: '0'
         feedback: >-
-          התנע נשמר רק כשהפוטנציאל קבוע. כאן $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$.
+          התנע נשמר רק כשהפוטנציאל קבוע. כאן $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$, ו-$\hat p_H\ne\hat p$.
         misconception: MC-c4-momentum-always-conserved
 
   - id: Q-4.5-conserved-criterion
@@ -251,25 +263,31 @@ questions:
     objectives: [OBJ-4.5-2]
     level: mid
     prompt: >-
-      חלקיק בכוח קבוע $F$, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל עם $\langle\hat x\rangle(0)=a$ ו-$\langle\hat p\rangle(0)=p$. פתרו
-      את משוואות הייזנברג וכתבו את $\langle\hat x\rangle(t)$. (בעזרת a, p, F, t ו-m)
-    answer: 'a + p*t/m + F*t^2/(2*m)'
-    answerTex: '$\langle\hat x\rangle(t)=a+\frac{pt}{m}+\frac{Ft^2}{2m}$'
-    variables: [a, p, F, t, m]
+      חבילת גלים של חלקיק במסה $m$ נזרקת כלפי מעלה בשדה הכובד: $\hat H=\frac{\hat p^2}{2m}+mg\hat z$, הציר $z$ כלפי מעלה, וב-$t=0$
+      $\langle\hat z\rangle=0$ ו-$\langle\hat p\rangle=p>0$. פתרו את משוואות הייזנברג ומצאו את הגובה המרבי שאליו מגיע $\langle\hat z\rangle(t)$.
+      (בעזרת p, m ו-g)
+    answer: 'p^2/(2*m^2*g)'
+    answerTex: '$\max_t\langle\hat z\rangle(t)=\frac{p^2}{2m^2g}$, בזמן $t=\frac{p}{mg}$'
+    variables: [p, m, g]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\hat p_H=\hat p+Ft$ ו-$\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}$, ולכן $\hat x_H(t)=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$. ערך
-      התצפית במצב ההתחלתי נותן את המסלול הקלאסי.
-    wrongFeedback: 'פתרו קודם את $\hat p_H(t)$, ואז בצעו אינטגרל של $\frac{\hat p_H}{m}$.'
+      נכון. כוח קבוע $F=-mg$: $\hat p_H(t)=\hat p-mgt$ ו-$\hat z_H(t)=\hat z+\frac{\hat pt}{m}-\frac{gt^2}{2}$, ולכן
+      $\langle\hat z\rangle(t)=\frac{pt}{m}-\frac{gt^2}{2}$. הנגזרת מתאפסת כש-$\langle\hat p\rangle(t)=p-mgt=0$, ב-$t=\frac p{mg}$, ושם
+      $\langle\hat z\rangle=\frac{p^2}{2m^2g}$: הגובה של אבן שנזרקה במהירות $\frac pm$, בלי $\hbar$ ובלי תלות בצורת החבילה.
+    wrongFeedback: 'פתרו קודם את $\hat p_H(t)$, בצעו אינטגרל של $\frac{\hat p_H}{m}$, ומצאו את הזמן שבו $\langle\hat p\rangle(t)=0$.'
     commonWrong:
-      - expr: 'a + p*t/m'
+      - expr: 'p^2/(4*m^2*g)'
         feedback: >-
-          זו תנועה חופשית: הנחתם ש-$\hat p_H$ קבוע. כאן $[\hat H,\hat p]=-i\hbar F\neq0$ ו-$\hat p_H=\hat p+Ft$.
+          זה מתקבל מ-$\langle\hat z\rangle=\frac{pt}{m}-gt^2$, בלי ה-$\frac12$. האינטגרל של $\frac{\hat p_H}{m}=\frac{\hat p}{m}-gt$ נותן
+          $\langle\hat z\rangle(t)=\frac{pt}{m}-\frac{gt^2}{2}$, והשיא הוא בזמן שבו התנע מתאפס, $t=\frac p{mg}$.
+      - expr: 'p^2/(m^2*g)'
+        feedback: >-
+          זה $\frac pm\cdot\frac p{mg}$: המהירות ההתחלתית כפול זמן העלייה, כאילו התנע לא קטן בדרך. $\hat p_H=\hat p-mgt$, והמהירות
+          הממוצעת בעלייה היא חצי מההתחלתית.
         misconception: MC-c4-momentum-always-conserved
-      - expr: 'a + p*t/m - F*t^2/(2*m)'
+      - expr: 'p^2/(2*m*g)'
         feedback: >-
-          סימן הפוך של הכוח: $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x,\hat p]=+F$.
-        misconception: MC-c4-ehrenfest-commutator-sign
+          בדקו יחידות: $\frac{p^2}{2mg}$ הוא $\mathrm{kg\cdot m}$, לא אורך. המהירות היא $\frac pm$, ולכן הגובה $\frac{(p/m)^2}{2g}$.
 
   - id: Q-4.5-free-solve
     type: rank
@@ -305,11 +323,12 @@ questions:
       - text: '$\hat H$'
         correct: true
         feedback: 'נכון: $[\hat H,\hat H]=0$. ההמילטוניאן אינו תלוי בזמן, והאנרגיה נשמרת.'
-      - text: '$\hat p-Ft$'
+      - text: '$\hat x-\frac{\hat pt}{m}+\frac{Ft^2}{2m}$'
         correct: true
         feedback: >-
-          נכון: $\frac{d}{dt}\langle\hat p-Ft\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle-F=F-F=0$. גודל עם תלות מפורשת בזמן
-          יכול להישמר; הערך שלו הוא התנע ההתחלתי.
+          נכון: $\frac i\hbar\langle[\hat H,\hat x]\rangle=\frac{\langle\hat p\rangle}{m}$, $-\frac tm\cdot\frac i\hbar\langle[\hat H,\hat p]\rangle=-\frac{Ft}{m}$, והתלות
+          המפורשת בזמן תורמת $\frac{Ft}{m}-\frac{\langle\hat p\rangle}{m}$; הסכום אפס. גודל עם תלות מפורשת בזמן יכול להישמר; בתמונת
+          הייזנברג הוא $\hat x_H-\frac{\hat p_Ht}{m}+\frac{Ft^2}{2m}=\hat x$, והערך שלו הוא $\langle\hat x\rangle(0)$.
       - text: '$\hat p$'
         feedback: >-
           $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$, ו-$\frac{d}{dt}\langle\hat p\rangle=F$. הפוטנציאל $V=-Fx$ אינו סימטרי
@@ -386,29 +405,33 @@ questions:
     objectives: [OBJ-4.5-2]
     level: exam
     prompt: >-
-      חלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל במצב גאוסי עם $\Delta x(0)=a$, $\Delta p(0)=\frac{\hbar}{2a}$
-      ו-$\langle\hat x\hat p+\hat p\hat x\rangle=2\langle\hat x\rangle\langle\hat p\rangle$ (אין מתאם). חשבו בעזרת
-      $\hat x_H(t)$ את $\Delta x(t)$. (בעזרת a, hbar, t ו-m)
-    answer: 'sqrt(a^2 + hbar^2*t^2/(4*m^2*a^2))'
-    answerTex: '$\Delta x(t)=\sqrt{a^2+\frac{\hbar^2t^2}{4m^2a^2}}$, בלי תלות ב-$F$'
+      חלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל במצב (גאוסיאן עם פאזה ריבועית, כמו בדוגמה 5 בשיעור) שבו
+      $\Delta x(0)=a$, $\Delta p(0)=\frac{\hbar}{a}$ והמתאם $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle=-\sqrt3\,\hbar$.
+      חשבו בעזרת $\hat x_H(t)$ את $\Delta x(t)$ לכל $t\ge0$. (בעזרת a, hbar, t ו-m)
+    answer: 'sqrt(a^2 - sqrt(3)*hbar*t/m + hbar^2*t^2/(m^2*a^2))'
+    answerTex: '$\Delta x(t)=\sqrt{a^2-\frac{\sqrt3\,\hbar t}{m}+\frac{\hbar^2t^2}{m^2a^2}}$, בלי תלות ב-$F$'
     variables: [a, hbar, t, m]
     domain: [0.5, 2]
     correctFeedback: >-
       נכון. $\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$; האיבר האחרון מספר ואינו משנה פיזור. לכן
       $(\Delta x)^2(t)=(\Delta x)^2+\frac tm\left(\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle\right)+\frac{(\Delta p)^2t^2}{m^2}$,
-      והאיבר האמצעי אפס. כוח קבוע מזיז את החבילה ואינו משנה את ההתפשטות.
+      עם המתאם השלילי $c=-\sqrt3\hbar$: החבילה מתכווצת עד $\Delta x=\frac a2$ בזמן $t^*=\frac{\sqrt3\,ma^2}{2\hbar}$, ורק אחר כך מתפשטת. בנקודת
+      המוקד $\Delta x\,\Delta p=\frac a2\cdot\frac\hbar a=\frac\hbar2$.
     wrongFeedback: >-
-      חשבו $\langle\hat x_H^2\rangle-\langle\hat x_H\rangle^2$ עם $\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$. שימו לב ל-$\hat x\hat p+\hat p\hat x$
-      (לא $2\hat x\hat p$).
+      חשבו $\langle\hat x_H^2\rangle-\langle\hat x_H\rangle^2$ עם $\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$, או השתמשו בתוצאה 4.5.4 (ג). שימו לב
+      שהמתאם כאן אינו אפס.
     commonWrong:
-      - expr: 'a + hbar*t/(2*m*a)'
-        feedback: >-
-          חיברתם את הסטיות ליניארית. בלי מתאם, הריבועים מתחברים: $(\Delta x)^2+\left(\frac{\Delta p\,t}{m}\right)^2$.
-        misconception: MC-c4-spread-adds-linearly
       - expr: 'sqrt(a^2 + hbar^2*t^2/(m^2*a^2))'
         feedback: >-
-          השתמשתם ב-$\Delta p=\frac\hbar a$. הנתון הוא $\Delta p=\frac{\hbar}{2a}$, מצב שמשיג שוויון באי-הוודאות.
-        misconception: MC-c4-uncertainty-bound-hbar
+          השמטתם את האיבר האמצעי. הוא אפס רק כשהמתאם אפס, כמו בגאוסיאן של תוצאה 4.2.8; כאן הוא $\frac tm c=-\frac{\sqrt3\hbar t}{m}$, והחבילה מתכווצת
+          בהתחלה.
+      - expr: 'sqrt(a^2 + sqrt(3)*hbar*t/m + hbar^2*t^2/(m^2*a^2))'
+        feedback: >-
+          סימן הפוך של המתאם. המתאם הנתון שלילי: החלקים של החבילה נעים פנימה, והרוחב קטן בהתחלה.
+      - expr: 'a + hbar*t/(m*a)'
+        feedback: >-
+          חיברתם את הסטיות ליניארית ושכחתם את המתאם. הריבועים הם שמתחברים, $(\Delta x)^2+\frac tm c+\left(\frac{\Delta p\,t}{m}\right)^2$.
+        misconception: MC-c4-spread-adds-linearly
     hints: ['$\mathrm{Var}(\hat x+c\,\hat p+d)=\mathrm{Var}(\hat x)+c\left(\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle\right)+c^2\mathrm{Var}(\hat p)$.']
 
   - id: Q-4.5-periodic
@@ -478,3 +501,34 @@ questions:
         feedback: >-
           $[\hat H,\hat G]=[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p\neq0$. השימור בא מהאיבר $\partial_t\hat G$, לא ממחליף אפס.
         misconception: MC-c4-x-p-commute
+
+  # Added by the lesson writer (2026-12-10): the lesson's Predict and result 4.5.4 (c) teach that a constant force does not
+  # change the spreading; no question detected the two misconceptions behind it.
+  - id: Q-4.5-falling-width
+    type: mc
+    objectives: [OBJ-4.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני אטומים זהים מוכנים באותו מצב התחלתי, עם $\Delta z(0)=2.00\ \mathrm{\mu m}$. הראשון בתוך מלכודת שמבטלת את הכובד ונע
+      כחלקיק חופשי; השני משוחרר ונופל בשדה הכובד, $\hat H=\frac{\hat p^2}{2m}+mg\hat z$. אחרי זמן $t$ הרוחב של הראשון
+      $\Delta z=6.00\ \mathrm{\mu m}$. מה הרוחב של השני באותו זמן?
+    choices:
+      - text: '$6.00\ \mathrm{\mu m}$'
+        correct: true
+        feedback: >-
+          נכון. $\hat z_H(t)=\hat z+\frac{\hat pt}{m}-\frac{gt^2}{2}\hat 1$, והאיבר של הכובד הוא מספר כפול $\hat 1$: הוא מזיז את
+          ההתפלגות ואינו משנה את הפיזור. לכן $(\Delta z)^2(t)$ זהה לזה של החלקיק החופשי (תוצאה 4.5.4 (ג)).
+      - text: 'יותר מ-$6.00\ \mathrm{\mu m}$, כי האטום הנופל נע מהר יותר'
+        feedback: >-
+          ההתפשטות באה מפיזור התנעים, לא מהמהירות הממוצעת. לפי $\hat p_H(t)=\hat p-mgt\hat 1$ הכובד מוסיף לכל התנעים אותו מספר, ו-$\Delta p$ אינו משתנה.
+        misconception: MC-c4-force-changes-spreading
+      - text: 'פחות מ-$6.00\ \mathrm{\mu m}$, כי הכובד מושך את כל חלקי החבילה יחד'
+        feedback: >-
+          הכובד מושך את כל החלקים באותה תאוצה, ולכן אינו מקרב אותם זה לזה. ב-$\hat z_H(t)$ הוא מופיע רק כמספר.
+        misconception: MC-c4-force-changes-spreading
+      - text: '$2.00\ \mathrm{\mu m}$: האטום הנופל נע כגוף שלם ואינו מתפשט'
+        feedback: >-
+          התאוצה המשותפת אינה עוצרת את ההתפשטות: האיבר $\frac{\hat pt}{m}$ ב-$\hat z_H(t)$ קיים גם בנפילה, ומוסיף לרוחב
+          $\frac{(\Delta p)^2t^2}{m^2}$ כמו לחלקיק החופשי.
+        misconception: MC-c4-falling-packet-rigid

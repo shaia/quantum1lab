@@ -6,7 +6,7 @@
   truth: >-
     במוסכמה של הקורס $\hat p=-i\hbar\,\partial_x$, כך ש-$\hat p\,e^{ipx/\hbar}=p\,e^{ipx/\hbar}$: גל מישורי עם $p>0$
     נע ימינה. ה-$i$ הכרחי כדי ש-$\hat p$ יהיה הרמיטי; הסימן נקבע מ-$\braket{x|p}=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$.
-  remedy: { lesson: '4.2', label: 'אופרטור התנע בהצגת המקום' }
+  remedy: { lesson: '4.2', anchor: 'generator', label: 'אופרטור התנע בהצגת המקום' }
 
 - id: MC-c4-derivative-hermitian
   title: הנגזרת לפי המקום היא אופרטור הרמיטי
@@ -16,7 +16,7 @@
     באינטגרציה בחלקים (עם $\psi\to0$ באינסוף) $\braket{\phi|\hat D\psi}=-\braket{\hat D\phi|\psi}$: $\hat D$ אנטי-הרמיטי.
     למשל ב-$\psi=e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\hat D\psi}=ik_0$, מדומה. לכן $\hat p=-i\hbar\hat D$
     הרמיטי: הכפל במקדם המדומה הופך אותו להרמיטי.
-  remedy: { lesson: '4.2', label: 'למה יש i באופרטור התנע' }
+  remedy: { lesson: '4.2', anchor: 'hermitian', label: 'למה יש i באופרטור התנע' }
 
 - id: MC-c4-translation-direction
   title: הזזה ב-a ימינה מחליפה את פונקציית הגל בערכה ב-x ועוד a
@@ -25,7 +25,7 @@
   truth: >-
     $\braket{x|\hat T(a)|\psi}=\psi(x-a)$: הערך שהיה ב-$x-a$ עובר ל-$x$, כלומר הגרף זז ימינה. מכאן
     $\hat T(\varepsilon)\approx1-\frac{i\varepsilon}{\hbar}\hat p$ נותן $\psi-\varepsilon\psi'$ ו-$\hat p=-i\hbar\,\partial_x$.
-  remedy: { lesson: '4.2', label: 'התנע כיוצר ההזזות' }
+  remedy: { lesson: '4.2', anchor: 'translation', label: 'התנע כיוצר ההזזות' }
 
 - id: MC-c4-commutator-order
   title: הופכים את הסדר במחליף של מקום ותנע
@@ -34,7 +34,7 @@
   truth: >-
     $[\hat x,\hat p]\psi=x(-i\hbar\psi')-(-i\hbar)(x\psi)'=i\hbar\psi$, ולכן $[\hat x,\hat p]=i\hbar$ ו-$[\hat p,\hat x]=-i\hbar$.
     מחליף הופך סימן כשמחליפים את הסדר.
-  remedy: { lesson: '4.2', label: 'הוכחת יחס החילוף הקנוני' }
+  remedy: { lesson: '4.2', anchor: 'ccr', label: 'הוכחת יחס החילוף הקנוני' }
 
 - id: MC-c4-x-p-commute
   title: המקום והתנע מתחלפים כי הם פועלים על דברים שונים
@@ -43,7 +43,7 @@
   truth: >-
     הגזירה פועלת גם על הגורם $x$: $\hat p(x\psi)=-i\hbar(\psi+x\psi')$. ההפרש הוא $i\hbar\psi\neq0$. בגלל זה אין מצב
     משותף עם $\Delta x=0$ ו-$\Delta p=0$.
-  remedy: { lesson: '4.2', label: 'יחס החילוף הקנוני' }
+  remedy: { lesson: '4.2', anchor: 'ccr', label: 'יחס החילוף הקנוני' }
 
 - id: MC-c4-uncertainty-bound-hbar
   title: החסם התחתון של מכפלת אי-הוודאויות הוא קבוע פלאנק המצומצם או קבוע פלאנק
@@ -52,7 +52,7 @@
   truth: >-
     מרוברטסון עם $[\hat x,\hat p]=i\hbar$: $\Delta x\,\Delta p\ge\frac12|\langle[\hat x,\hat p]\rangle|=\frac\hbar2$, והשוויון
     מושג בגאוסיאן. לכן במצב המינימלי $\Delta p=\frac{\hbar}{2\Delta x}$.
-  remedy: { lesson: '4.2', label: 'עקרון אי-הוודאות של הייזנברג' }
+  remedy: { lesson: '4.2', anchor: 'heisenberg', label: 'עקרון אי-הוודאות של הייזנברג' }
 
 - id: MC-c4-every-state-minimal
   title: בכל מצב מכפלת אי-הוודאויות שווה בדיוק לחסם
@@ -61,7 +61,7 @@
   truth: >-
     זה אי-שוויון. השוויון מושג רק בגאוסיאן (עם פאזה ליניארית). ב-$e^{-|x|/a}/\sqrt a$ למשל
     $\Delta x\,\Delta p=\frac{\hbar}{\sqrt2}$, ובפונקציה קפיצה על קטע $\Delta p=\infty$ אף ש-$\Delta x$ סופי.
-  remedy: { lesson: '4.2', label: 'מתי מושג השוויון' }
+  remedy: { lesson: '4.2', anchor: 'ex-4-2-6', label: 'מתי מושג השוויון' }
 
 - id: MC-c4-heisenberg-is-disturbance
   title: עקרון אי-הוודאות של הייזנברג הוא ההפרעה שמדידת המקום גורמת לתנע
@@ -70,7 +70,7 @@
   truth: >-
     $\Delta x$ ו-$\Delta p$ הם פיזורים של שתי סדרות מדידות על עותקים זהים של אותו מצב: בחלק מודדים רק $x$ ובחלק
     רק $p$. האי-שוויון הוא תכונה של המצב, שנובעת מ-$[\hat x,\hat p]=i\hbar$, ולא של המכשיר.
-  remedy: { lesson: '4.2', label: 'מה אומר עקרון אי-הוודאות' }
+  remedy: { lesson: '4.2', anchor: 'heisenberg', label: 'מה אומר עקרון אי-הוודאות' }
 
 - id: MC-c4-fourier-sign
   title: טועים בסימן המעריך כשעוברים מפונקציית הגל במקום לזו שבתנע
@@ -79,7 +79,7 @@
   truth: >-
     $\varphi(p)=\braket{p|\psi}=\int\braket{p|x}\braket{x|\psi}\,dx$, ו-$\braket{p|x}=\braket{x|p}^*=e^{-ipx/\hbar}/\sqrt{2\pi\hbar}$.
     עם הסימן ההפוך, $e^{ip_0x/\hbar}$ היה נותן התפלגות סביב $p=-p_0$.
-  remedy: { lesson: '4.2', label: 'התמרת פורייה בין ההצגות' }
+  remedy: { lesson: '4.2', anchor: 'momentum-wf', label: 'התמרת פורייה בין ההצגות' }
 
 - id: MC-c4-fourier-normalisation
   title: טועים בקבוע הנרמול של התמרת פורייה עם קבוע פלאנק
@@ -88,7 +88,7 @@
   truth: >-
     עם $\braket{x|p}=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$ המקדם בשני הכיוונים הוא $\frac{1}{\sqrt{2\pi\hbar}}$, וזה מה ששומר
     על הנרמול: $\int|\varphi(p)|^2\,dp=\int|\psi(x)|^2\,dx=1$ (פרסבל). היחידות של $\varphi$ הן $1/\sqrt{\text{momentum}}$.
-  remedy: { lesson: '4.2', label: 'נרמול ההתמרה' }
+  remedy: { lesson: '4.2', anchor: 'momentum-states', label: 'נרמול ההתמרה' }
 
 - id: MC-c4-narrow-x-narrow-p
   title: פונקציית גל צרה במקום היא גם צרה בתנע
@@ -97,7 +97,7 @@
   truth: >-
     ההתמרה של גאוסיאן ברוחב $\sigma$ היא גאוסיאן ברוחב $\frac{\hbar}{2\sigma}$: צמצום במקום מרחיב בתנע. זה יחס
     הרוחבים של פורייה, ועקרון אי-הוודאות הוא הניסוח הכמותי שלו.
-  remedy: { lesson: '4.2', label: 'יחס הרוחבים במקום ובתנע' }
+  remedy: { lesson: '4.2', anchor: 'shift-scale', label: 'יחס הרוחבים במקום ובתנע' }
 
 - id: MC-c4-real-psi-moves
   title: פונקציית גל ממשית יכולה לשאת תנע ממוצע שאינו אפס
@@ -106,4 +106,13 @@
   truth: >-
     לפונקציה ממשית ומנורמלת $\langle\hat p\rangle=-i\hbar\int\psi\psi'\,dx=-\frac{i\hbar}{2}\big[\psi^2\big]_{-\infty}^{\infty}=0$.
     תנע ממוצע דורש פאזה שתלויה ב-$x$, כמו $e^{ip_0x/\hbar}$.
-  remedy: { lesson: '4.2', label: 'ערך התצפית של התנע' }
+  remedy: { lesson: '4.2', anchor: 'hermitian', label: 'ערך התצפית של התנע' }
+
+- id: MC-c4-x-p-independent
+  title: התפלגות התנע אינה תלויה בצורה של פונקציית הגל במקום
+  belief: >-
+    המקום והתנע הם שני גדלים נפרדים, כמו בכדור קלאסי: אפשר לכווץ את פונקציית הגל במקום בלי לשנות את הפיזור בתנע.
+  truth: >-
+    התפלגות התנע נקבעת מאותה $\psi$: $\phi(p)$ היא התמרת פורייה שלה. כיווץ $\psi_s(x)=\sqrt{s}\,\psi(sx)$ נותן
+    $\phi_s(p)=\phi(p/s)/\sqrt{s}$, ולכן $\Delta x$ קטן פי $s$ ו-$\Delta p$ גדל פי $s$, בכל צורה.
+  remedy: { lesson: '4.2', anchor: 'shift-scale', label: 'כיווץ במקום מרחיב בתנע' }

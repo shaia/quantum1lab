@@ -1,0 +1,616 @@
+---
+id: '4.4'
+chapter: 4
+order: 4
+title: משפט אהרנפסט והגבול הקלאסי
+subtitle: איך ערך תצפית משתנה בזמן, החוק השני של ניוטון לממוצעים, ולמה מרכז החבילה נע בדיוק כמו חלקיק קלאסי רק בפוטנציאלים מסוימים
+minutes: 150
+objectives:
+  - id: OBJ-4.4-1
+    text: לגזור את קצב השינוי של ערך תצפית מהמחליף עם ההמילטוניאן
+  - id: OBJ-4.4-2
+    text: להוכיח את משפט אהרנפסט עבור ערכי התצפית של המקום והתנע
+  - id: OBJ-4.4-3
+    text: להסביר מתי ערכי התצפית נעים לפי החוק השני של ניוטון ומתי לא, ומהו הגבול הקלאסי
+prerequisites: ['2.3', '3.2', '3.4', '4.1', '4.2', '4.3']
+videos: [v-4-4-dl-general, v-4-4-pmp-ehrenfest]
+figures: [fig-4-4a]
+---
+
+import PacketLab from '~/sims/PacketLab.astro';
+
+<Spread
+  fig="fig-4-4a"
+  n="4.4א"
+  caption="חבילת גלים בפוטנציאל $V(x)$, בזמן. למעלה: הפוטנציאל בקו עבה, ערך התצפית של האנרגיה בקו מקווקו, וצפיפות ההסתברות $|\Psi|^2$ כשטח מלא; על קו הבסיס מעוין מסמן את ערך התצפית $\langle x\rangle$ ועיגול חלול את המקום של חלקיק קלאסי $x_{\rm cl}$. החלקיק הקלאסי מתחיל באותו מקום ובאותה מהירות כמו החבילה, $x_{\rm cl}(0)=\langle x\rangle(0)$ ו-$m\dot x_{\rm cl}(0)=\langle p\rangle(0)$, ונע לפי משוואת ניוטון $m\ddot x=-V'(x)$. למטה, כפונקציה של הזמן ולפי הבחירה בכפתורים: $\langle x\rangle(t)$ בקו מלא מול $x_{\rm cl}(t)$ בקו מנוקד, $\langle p\rangle(t)$ מול התנע הקלאסי, או רוחב החבילה $\Delta x(t)$. את הפוטנציאל בוחרים בכפתורים: חלקיק חופשי, כוח קבוע $V=-Fx$, אוסצילטור הרמוני $V=\frac12\omega^2x^2$, אוסצילטור עם איבר רביעי $V=\frac12\omega^2x^2+\frac14\lambda x^4$, ובור כפול $V=-\frac12\omega^2x^2+\frac14\lambda x^4$, עם שני שקעים ומחסום ביניהם. הצירים חסרי ממדים: $\hbar=m=1$, האורך ביחידות של אורך שרירותי $L_0$ והזמן ביחידות $mL_0^2/\hbar$. ההתפתחות מחושבת בפתרון מספרי של משוואת שרדינגר על רשת, והמסלול הקלאסי בפתרון מספרי של משוואת ניוטון: הם עדות, לא הוכחה. לוח הקריאה מראה גם את הנורמה, כבדיקה של החישוב."
+  figure={PacketLab}
+  figureProps={{ mode: 'ehrenfest', modes: ['ehrenfest'], potential: 'harmonic', omega: 1, x0: 3, p0: 0, sigma: 0.5, tasks: ['ehrenfest-exact', 'ehrenfest-fails', 'force-drift'] }}
+>
+
+<Hook title="איפה מסתתר החוק של ניוטון?">
+
+זרקו אבן, והיא נעה בפרבולה, לפי $m\ddot x=F$. משוואת שרדינגר של שיעור 3.4, $i\hbar\frac{d}{dt}\ket{\psi}=\hat H\ket{\psi}$, אינה מדברת על מסלול, על מהירות או על כוח: היא אומרת איך קט משתנה במרחב המצבים. ובכל זאת אבן עשויה מאטומים, והאטומים מצייתים למכניקת הקוונטים. מאיפה בא החוק השני של ניוטון?
+
+בשיעור 4.3 ראינו רמז: המרכז של חבילה חופשית נע במהירות $\frac{p_0}{m}$, כמו חלקיק חופשי קלאסי. בשיעור הזה נשאל מה קורה כשפועל כוח. נגזור חוק מדויק לממוצעים של המקום והתנע, ונבדוק מתי הוא החוק של ניוטון ומתי הוא משהו אחר.
+
+</Hook>
+
+<Predict
+  id="pred-4-4"
+  prompt="שתי חבילות גאוסיות משוחררות במנוחה, עם ערך תצפית אפס של התנע, מאותו מקום $x_0\ne0$: אחת בפוטנציאל $V=\frac12m\omega^2x^2$ והשנייה בפוטנציאל $V=\lambda x^4$. החבילות רחבות: הרוחב שלהן דומה ל-$|x_0|$. באיזו מהן ערך התצפית של המקום, $\langle x\rangle(t)$, זהה בדיוק, בכל זמן, למקום של חלקיק קלאסי שמשוחרר במנוחה מ-$x_0$ באותו פוטנציאל?"
+  choices={[
+    'בשתיהן: ערך התצפית של המקום הוא המקום של החלקיק, והוא מציית לחוק של ניוטון בכל פוטנציאל.',
+    'באף אחת מהן: החבילות רחבות, ולכן בשתיהן יש תיקון קוונטי שמרחיק את המרכז מהמסלול הקלאסי.',
+    'רק בפוטנציאל הריבועי, בלי קשר לרוחב החבילה.',
+    'באף אחת מהן: ערך התצפית של המקום אינו זז בכלל, כי אופרטור המקום אינו תלוי בזמן.',
+  ]}
+  answer={2}
+>
+
+נחזור לשאלה הזו אחרי שנוכיח את משפט אהרנפסט, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="מרכז החבילה מול המסלול הקלאסי">
+
+<Step fig="fig-4-4a" set={{ potential: 'harmonic', omega: 1, x0: 3, p0: 0, sigma: 0.5, t: 0, playing: false }}>
+
+באיור חבילה גאוסית ברוחב $\sigma=0.5$, משוחררת במנוחה ב-$x_0=3$ בפוטנציאל ריבועי עם $\omega=1$ (ביחידות של האיור). לחצו ▶. למטה עקבו אחרי שתי עקומות: $\langle x\rangle(t)$ של החבילה, והמסלול הקלאסי המנוקד של חלקיק שמתחיל באותו מקום ובאותה מהירות. מה עושה הרוחב $\Delta x$ בזמן הזה?
+
+</Step>
+
+<Step fig="fig-4-4a" set={{ potential: 'harmonic', omega: 1, x0: 3, p0: 0, sigma: 0.5, t: 0, playing: false }}>
+
+**משימה:** שנו בעצמכם את המקום ההתחלתי $x_0$ או את התנע ההתחלתי $p_0$, והפעילו את האיור לפחות למשך מחזור שלם, $2\pi\approx6.28$ ביחידות של האיור. בלוח הקריאה, ״פער״ הוא $|\langle x\rangle-x_{\rm cl}|$: רשמו את הערך הגדול ביותר שראיתם. נסו גם רוחב $\sigma$ אחר. צעדי הטקסט מזיזים את האיור בעצמם, אבל המשימה נספרת רק כשאתם משנים אותו.
+
+</Step>
+
+<Step fig="fig-4-4a" set={{ potential: 'quartic', omega: 1, lambda: 0.3, x0: 2, p0: 0, sigma: 0.4, t: 0, playing: false }}>
+
+עכשיו לפוטנציאל הריבועי נוסף איבר רביעי: $V=\frac12\omega^2x^2+\frac14\lambda x^4$, עם $\omega=1$ ו-$\lambda=0.3$, וחבילה צרה ברוחב $\sigma=0.4$ משוחררת במנוחה ב-$x_0=2$. הפעילו ועקבו אחרי הפער. **משימה:** הרחיבו בעצמכם את החבילה במחוון $\sigma$ והפעילו שוב. מה קורה לפער? השוו למה שראיתם בפוטנציאל הריבועי.
+
+</Step>
+
+<Step fig="fig-4-4a" set={{ potential: 'force', F: 0.5, x0: -5, p0: 0, sigma: 1, t: 0, playing: false, bottom: 'p' }}>
+
+**משימה:** בפוטנציאל של כוח קבוע, $V=-Fx$, קבעו בעצמכם ערך אחר של $F$ (לא אפס) והפעילו את האיור עד $t=2$ לפחות. בלוח התחתון מוצג עכשיו ערך התצפית של התנע מול התנע של החלקיק הקלאסי: איך הוא משתנה בזמן? ומה עושה הפער בין $\langle x\rangle$ ל-$x_{\rm cl}$ בלוח הקריאה?
+
+</Step>
+
+</Explore>
+
+<Explain title="קצב השינוי של ערך תצפית" id="rate-section">
+
+<Step fig="fig-4-4a" set={{ potential: 'harmonic', omega: 1, x0: 3, p0: 0, sigma: 0.5, t: 0, playing: false }} id="rate">
+
+<Note>
+**שני סוגים של תוצאות ממוספרות.** בשיעור הזה **טענה** ו**משפט** הם טענות מתמטיות, ואחריהן **הוכחה**. **תוצאה** היא תוצאה פיסיקלית שנובעת מהנחות היסוד, ואחריה **גזירה**. בשני המקרים כל צעד מנומק.
+</Note>
+
+**מה רוצים.** בשיעור 3.4 למדנו איך הקט $\ket{\psi(t)}$ משתנה בזמן. מה שנמדד הוא הסתברויות וערכי תצפית, ולכן נשאל איך ערך תצפית $\langle\hat A\rangle(t)=\braket{\psi(t)|\hat A|\psi(t)}$ משתנה בזמן, בלי לפתור קודם את משוואת שרדינגר.
+
+**<Term id="explicit-time-dependence">תלות מפורשת בזמן</Term>.** לרוב הגודל הנצפה עצמו קבוע, כמו $\hat x$, $\hat p$ או $\hat H=\frac{\hat p^2}{2m}$, ורק המצב משתנה. לפעמים הזמן מופיע בהגדרה של האופרטור, כמו ב-$\hat A(t)=\hat x-\frac{\hat p\,t}{m}$, או בהמילטוניאן של חלקיק בכוח חיצוני שמשתנה בזמן, $\hat H(t)=\frac{\hat p^2}{2m}-F(t)\hat x$. אז $\hat A$ תלוי בזמן במפורש, ו-$\frac{\partial\hat A}{\partial t}$ הוא הנגזרת של האופרטור עצמו: בבסיס אורתונורמלי קבוע, האופרטור שאיברי המטריצה שלו הם $\frac{d}{dt}A_{ij}(t)$. בדוגמה הראשונה $\frac{\partial\hat A}{\partial t}=-\frac{\hat p}{m}$.
+
+**תוצאה 4.4.1 (קצב השינוי של ערך תצפית).** יהי $\ket{\psi(t)}$ פתרון מנורמל של משוואת שרדינגר (הנחה 3.4.1) עם המילטוניאן הרמיטי $\hat H$, ויהי $\hat A$ גודל נצפה. אז
+
+$$
+\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\big\langle[\hat H,\hat A]\big\rangle+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle ,
+$$
+
+ואם $\hat A$ אינו תלוי בזמן במפורש, האיבר האחרון אפס: $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$.
+
+**גזירה.** הרעיון: $\braket{\psi|\hat A|\psi}$ הוא מכפלה של שלושה גורמים שכל אחד מהם יכול להשתנות בזמן, ולכן כלל המכפלה נותן שלושה איברים. משוואת שרדינגר מחליפה את הנגזרת של הקט ב-$\hat H$ שפועל מימין, והמשוואה הצמודה לה מחליפה את הנגזרת של הברא ב-$\hat H$ שפועל משמאל. ההפרש בין $\hat H\hat A$ לבין $\hat A\hat H$ הוא המחליף.
+
+**1. כלל המכפלה.** בבסיס אורתונורמלי קבוע, לפי טענה 3.2.2 וטענה 2.3.2, $\langle\hat A\rangle=\sum_{i,j}c_i^*A_{ij}c_j$, וכל אחד מהמספרים $c_i^*$, $A_{ij}$, $c_j$ יכול להיות תלוי בזמן. לפי כלל המכפלה, איבר אחרי איבר:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\langle\hat A\rangle&=\sum_{i,j}\dot c_i^{\,*}A_{ij}c_j+\sum_{i,j}c_i^*\dot A_{ij}c_j\\
+&\quad+\sum_{i,j}c_i^*A_{ij}\dot c_j .
+\end{aligned}
+$$
+
+בכתיב של דיראק: $\left(\frac{d}{dt}\bra\psi\right)\hat A\ket\psi+\braket{\psi|\tfrac{\partial\hat A}{\partial t}|\psi}+\bra\psi\hat A\left(\frac{d}{dt}\ket\psi\right)$. בבסיס רציף, כמו בסיס המקום של שיעור 4.1, הסכומים הופכים לאינטגרלים והצעדים זהים; כמו בשיעור 4.1, אנחנו עובדים כאן ברמה של פיסיקאים ומניחים שמותר לגזור בתוך האינטגרל.
+
+**2. משוואת שרדינגר והצמודה לה.** לפי הנחה 3.4.1, $\frac{d}{dt}\ket\psi=-\frac{i}{\hbar}\hat H\ket\psi$. הברא של הקט הזה (שיעור 3.4, בפסקה "בכתיב של דיראק" שאחרי טענה 3.4.2) הוא $\frac{d}{dt}\bra\psi=\frac{i}{\hbar}\bra\psi\hat H^\dagger=\frac{i}{\hbar}\bra\psi\hat H$, כי $\hat H$ הרמיטי.
+
+**3. הצבה.** מציבים בשלב 1:
+
+$$
+\begin{aligned}
+\frac{d}{dt}\langle\hat A\rangle&=\frac{i}{\hbar}\braket{\psi|\hat H\hat A|\psi}-\frac{i}{\hbar}\braket{\psi|\hat A\hat H|\psi}+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle\\
+&=\frac{i}{\hbar}\big\langle[\hat H,\hat A]\big\rangle+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle .\qquad\blacksquare
+\end{aligned}
+$$
+
+לא השתמשנו בכך ש-$\hat H$ אינו תלוי בזמן: התוצאה נכונה גם להמילטוניאן $\hat H(t)$.
+
+**בדיקה: התשובה ממשית.** $\langle\hat A\rangle$ ממשי, ולכן גם הקצב שלו. לפי טענה 2.3.6 (ד), המחליף של שני אופרטורים הרמיטיים הוא $[\hat H,\hat A]=i\hat C$ עם $\hat C$ הרמיטי, ולכן $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle=\frac{i\cdot i}{\hbar}\langle\hat C\rangle=-\frac{\langle\hat C\rangle}{\hbar}$, מספר ממשי. בלי ה-$i$ שלפני המחליף היה יוצא מספר מדומה. והסדר בתוך המחליף קובע את הסימן: $[\hat A,\hat H]=-[\hat H,\hat A]$ (טענה 2.3.6 (א)). בהמשך נבדוק את הסימן על חלקיק חופשי.
+
+**דוגמה: שימור האנרגיה.** אם $\hat H$ אינו תלוי בזמן, ניקח $\hat A=\hat H$: $[\hat H,\hat H]=0$, ולכן $\frac{d}{dt}\langle\hat H\rangle=0$ בכל מצב, בהתאם לתוצאה 3.4.4 (ב).
+
+**דוגמה נגדית: כשהזמן מופיע בהמילטוניאן.** ל-$\hat H(t)=\frac{\hat p^2}{2m}-F(t)\hat x$, שוב $[\hat H(t),\hat H(t)]=0$, אבל עכשיו $\frac{\partial\hat H}{\partial t}=-\dot F(t)\,\hat x$, ולכן $\frac{d}{dt}\langle\hat H\rangle=-\dot F(t)\langle\hat x\rangle$. כוח חיצוני שמשתנה בזמן מכניס או מוציא אנרגיה, ומי ששוכח את האיבר $\langle\partial_t\hat H\rangle$ מקבל שימור אנרגיה שאינו קיים.
+
+</Step>
+
+<Step fig="fig-4-4a" set={{ potential: 'harmonic', omega: 1, x0: 3, p0: 0, sigma: 0.5, t: 0, playing: false }} id="stationary-expect">
+
+**מצב סטציונרי: שום ערך תצפית אינו זז.** יהי $\hat H\ket E=E\ket E$, ו-$\hat A$ שאינו תלוי בזמן במפורש. כי $\hat H$ הרמיטי ו-$E$ ממשי, $\bra E\hat H=E\bra E$, ולכן
+
+$$
+\braket{E|[\hat H,\hat A]|E}=E\braket{E|\hat A|E}-E\braket{E|\hat A|E}=0 .
+$$
+
+לפי טענה 3.4.5 (א) המצב נשאר $\ket E$ עד כדי פאזה, ולכן לפי תוצאה 4.4.1 $\frac{d}{dt}\langle\hat A\rangle=0$ בכל רגע, גם כש-$[\hat H,\hat A]\ne0$. זו טענה 3.4.5 (א) שוב, מזווית אחרת: אופרטור שאינו מתחלף עם $\hat H$ אינו מבטיח שערך התצפית שלו זז. בפרט, במצב סטציונרי $\langle\hat x\rangle$ קבוע, ואינו מתנודד בין שני קצוות כמו חלקיק קלאסי.
+
+**ובצירוף של שתי רמות.** ב-$\ket{\psi(0)}=c_1\ket1+c_2\ket2$ (סימונים של טענה 3.4.5 (ב)) נסמן $z(t)=c_1^*c_2A_{12}e^{-i\omega_{21}t}$. האיברים של $[\hat H,\hat A]$ בבסיס הזה הם $(E_i-E_j)A_{ij}$, ולכן $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle=\frac{i}{\hbar}(E_1-E_2)(z-z^*)=2\omega_{21}\,\mathrm{Im}\,z$, כי $z-z^*=2i\,\mathrm{Im}\,z$. מצד שני, הנגזרת של הנוסחה של טענה 3.4.5 (ב) היא $\frac{d}{dt}2\,\mathrm{Re}\,z=2\,\mathrm{Re}(-i\omega_{21}z)=2\omega_{21}\,\mathrm{Im}\,z$. שתי הדרכים נותנות אותו קצב.
+
+</Step>
+
+</Explain>
+
+<Explain title="המחליפים של המקום והתנע עם ההמילטוניאן" id="commutator-section">
+
+<Step fig="fig-4-4a" set={{ potential: 'force', F: 0.5, x0: -5, p0: 0, sigma: 1, t: 0, playing: false, bottom: 'x' }} id="commutators">
+
+**ההמילטוניאן של חלקיק על קו.** לחלקיק במסה $m$ בפוטנציאל $V(x)$ ההמילטוניאן הוא
+
+$$
+\hat H=\frac{\hat p^2}{2m}+V(\hat x),
+$$
+
+האנרגיה הקלאסית $\frac{p^2}{2m}+V(x)$, כשבמקום $x$ ו-$p$ באים האופרטורים. כש-$V=0$ זה ההמילטוניאן של החלקיק החופשי של שיעור 4.3. האופרטור $V(\hat x)$ הוא פונקציה של האופרטור $\hat x$: לפי הגדרה 4.1.1 $\hat x\ket x=x\ket x$, וכמו בהגדרה 2.4.5 $V(\hat x)\ket x=V(x)\ket x$. כש-$V$ ממשית $V(\hat x)$ הרמיטי, ולכן $\bra xV(\hat x)=V(x)\bra x$, ובהצגת המקום
+
+$$
+\big(V(\hat x)\psi\big)(x)=\braket{x|V(\hat x)|\psi}=V(x)\,\psi(x):
+$$
+
+כפל בפונקציה $V(x)$. עם $\hat p=-i\hbar\frac{d}{dx}$ (תוצאה 4.2.2), $(\hat H\psi)(x)=-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)$.
+
+**פונקציות מבחן.** כמו בהוכחה של משפט 4.2.4, נבדוק שוויון של אופרטורים לפי הפעולה שלהם על פונקציות. כאן נדרוש יותר: פונקציות $\psi$ חלקות (גזירות כמה פעמים שצריך), שהן והנגזרות שלהן שואפות לאפס ב-$\pm\infty$. נקרא להן **פונקציות מבחן**; על פונקציות כאלה $\hat p$ הרמיטי (טענה 4.2.3), ואינטגרציה בחלקים אינה משאירה איברי שפה.
+
+**טענה 4.4.2 (שני מחליפים).**
+
+(א) $[\hat x,\hat p^2]=2i\hbar\,\hat p$.
+
+(ב) אם $V$ פונקציה ממשית וגזירה, אז על כל פונקציית מבחן $[\hat p,V(\hat x)]\psi=-i\hbar\,V'\psi$, כלומר $[\hat p,V(\hat x)]=-i\hbar\,V'(\hat x)$, ובאופן שקול $[V(\hat x),\hat p]=i\hbar\,V'(\hat x)$.
+
+**הוכחה.** הרעיון: (א) הוא אלגברה של מחליפים, בלי שום הצגה: כלל המכפלה של טענה 2.3.6 (ב) ויחס החילוף הקנוני. (ב) הוא כלל המכפלה של נגזרות: הנגזרת של $V\psi$ היא שני איברים, ואחד מהם מתבטל מול $V\hat p\psi$.
+
+**1. (א).** לפי טענה 2.3.6 (ב) עם $\hat A=\hat x$, $\hat B=\hat C=\hat p$, ולפי משפט 4.2.4, $[\hat x,\hat p]=i\hbar\hat 1$:
+
+$$
+[\hat x,\hat p\hat p]=[\hat x,\hat p]\hat p+\hat p[\hat x,\hat p]=i\hbar\hat p+i\hbar\hat p=2i\hbar\hat p .
+$$
+
+**2. (ב).** לפי $\hat p=-i\hbar\frac{d}{dx}$ ולפי כלל המכפלה, $\big(\hat p(V\psi)\big)(x)=-i\hbar V'(x)\psi(x)-i\hbar V(x)\psi'(x)$, ואילו $\big(V\hat p\psi\big)(x)=-i\hbar V(x)\psi'(x)$. ההפרש:
+
+$$
+\big([\hat p,V(\hat x)]\psi\big)(x)=-i\hbar\,V'(x)\,\psi(x).
+$$
+
+השוויון $[V(\hat x),\hat p]=i\hbar V'(\hat x)$ נובע מטענה 2.3.6 (א). $\blacksquare$
+
+**בדיקה.** עם $V(x)=x$, (ב) נותנת $[\hat p,\hat x]=-i\hbar$, כלומר $[\hat x,\hat p]=i\hbar$: משפט 4.2.4. עם $V(x)=x^2$, $[\hat p,\hat x^2]=-2i\hbar\hat x$, ואותו דבר יוצא מטענה 2.3.6 (ב): $[\hat p,\hat x\hat x]=[\hat p,\hat x]\hat x+\hat x[\hat p,\hat x]=-2i\hbar\hat x$.
+
+**דוגמה נגדית: פוטנציאל לא גזיר.** (ב) דורשת ש-$V$ גזירה. במדרגה, $V=V_0$ עבור $x>0$ ו-$V=0$ עבור $x<0$, הנגזרת אינה קיימת ב-$0$; הנגזרת "בפועל" היא $V_0\,\delta(x)$ (שיעור 0.3), והכוח כולו מרוכז בנקודה אחת. בשיעור הזה נשתמש רק בפוטנציאלים גזירים.
+
+**סדר האופרטורים.** במכניקה הקלאסית $xp=px$. כאן $\hat x\hat p-\hat p\hat x=i\hbar$, ולכן $\hat x\hat p$ **אינו** הרמיטי: לפי טענה 2.3.4, $(\hat x\hat p)^\dagger=\hat p^\dagger\hat x^\dagger=\hat p\hat x\ne\hat x\hat p$. ערך התצפית שלו אינו ממשי: $\langle\hat p\hat x\rangle=\langle\hat x\hat p\rangle^*$, ולכן $\langle\hat x\hat p\rangle-\langle\hat x\hat p\rangle^*=\langle[\hat x,\hat p]\rangle=i\hbar$, כלומר $\mathrm{Im}\langle\hat x\hat p\rangle=\frac\hbar2$ בכל מצב. כשנוסחה קלאסית מכילה מכפלה $xp$, הגרסה הקוונטית שהיא גודל נצפה היא הצירוף הסימטרי $\frac12(\hat x\hat p+\hat p\hat x)$, שהוא הרמיטי. בחישוב של מחליף מותר רק מה שטענה 2.3.6 מרשה, ואסור להעביר $\hat x$ אל מעבר ל-$\hat p$. דוגמה 3 מראה איפה זה נכנס.
+
+</Step>
+
+</Explain>
+
+<Explain title="משפט אהרנפסט" id="ehrenfest-section">
+
+<Step fig="fig-4-4a" set={{ potential: 'force', F: 0.5, x0: -5, p0: 0, sigma: 1, t: 4, playing: false, bottom: 'x' }} id="ehrenfest">
+
+**משפט 4.4.3 (<Term id="ehrenfest-theorem">משפט אהרנפסט</Term>).** יהי $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ עם $V$ ממשית וגזירה, ויהי $\ket{\psi(t)}$ פתרון מנורמל של משוואת שרדינגר שפונקציית הגל שלו היא פונקציית מבחן בכל רגע. אז
+
+$$
+\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m},\qquad\frac{d}{dt}\langle\hat p\rangle=-\big\langle V'(\hat x)\big\rangle ,
+$$
+
+ולכן $m\frac{d^2}{dt^2}\langle\hat x\rangle=\langle F(\hat x)\rangle$, כאשר $F(x)=-V'(x)$ הוא הכוח הקלאסי.
+
+**הוכחה.** הרעיון: מפעילים את תוצאה 4.4.1 על $\hat x$ ועל $\hat p$, שאינם תלויים בזמן במפורש. כל מה שצריך הם שני המחליפים עם $\hat H$, וטענה 4.4.2 נותנת אותם.
+
+**1. המחליף עם $\hat x$.** לפי הלינאריות של המחליף, $[\hat H,\hat x]=\frac{1}{2m}[\hat p^2,\hat x]+[V(\hat x),\hat x]$. לפי טענה 2.3.6 (א) וטענה 4.4.2 (א), $[\hat p^2,\hat x]=-[\hat x,\hat p^2]=-2i\hbar\hat p$. ו-$[V(\hat x),\hat x]=0$: בהצגת המקום שני האופרטורים הם כפל בפונקציה, ו-$V(x)\,x\,\psi-x\,V(x)\,\psi=0$. לכן $[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p$.
+
+**2. המשוואה הראשונה.** לפי תוצאה 4.4.1, $\frac{d}{dt}\langle\hat x\rangle=\frac{i}{\hbar}\cdot\left(-\frac{i\hbar}{m}\right)\langle\hat p\rangle=\frac{\langle\hat p\rangle}{m}$.
+
+**3. המחליף עם $\hat p$.** $[\hat p^2,\hat p]=0$, כי $\hat p$ מתחלף עם עצמו, ולפי טענה 4.4.2 (ב) $[V(\hat x),\hat p]=i\hbar V'(\hat x)$. לכן $[\hat H,\hat p]=i\hbar V'(\hat x)$.
+
+**4. המשוואה השנייה.** לפי תוצאה 4.4.1, $\frac{d}{dt}\langle\hat p\rangle=\frac{i}{\hbar}\cdot i\hbar\langle V'(\hat x)\rangle=-\langle V'(\hat x)\rangle$.
+
+**5. החוק השני.** גוזרים את המשוואה של שלב 2 לפי הזמן ומציבים את זו של שלב 4: $m\frac{d^2}{dt^2}\langle\hat x\rangle=\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$. $\blacksquare$
+
+**מה המשפט אומר.** לפי טענה 4.1.5, בהצגת המקום
+
+$$
+\big\langle V'(\hat x)\big\rangle=\int_{-\infty}^{\infty}V'(x)\,|\psi(x,t)|^2\,dx :
+$$
+
+הכוח הקלאסי, ממוצע על פני התפלגות המקום. ערך התצפית של התנע משתנה לפי **ממוצע הכוח**, לא לפי הכוח שפועל במקום הממוצע. המשפט מדויק, בלי קירוב; אבל בצד ימין עומדת כל ההתפלגות, ולא רק $\langle\hat x\rangle$, ולכן באופן כללי שתי המשוואות אינן מערכת סגורה עבור $\langle\hat x\rangle$ ו-$\langle\hat p\rangle$.
+
+**בדיקה: חלקיק חופשי.** עם $V=0$: $\langle\hat p\rangle$ קבוע ו-$\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}$, **בדיוק**, לכל חבילה. זו מהירות החבורה של תוצאה 4.3.4, הפעם בלי ההנחה שהחבילה צרה בתנע, וזה ערך התצפית של תוצאה 4.3.5. הסימן נכון: החבילה נעה בכיוון התנע שלה. מי שהיה כותב $[\hat A,\hat H]$ במקום $[\hat H,\hat A]$ היה מקבל חבילה שנעה נגד התנע.
+
+**דוגמה נגדית: האיבר המפורש.** לחלקיק חופשי ניקח $\hat A(t)=\hat x-\frac{\hat p\,t}{m}$. לפי שלבים 1 ו-3 עם $V=0$, $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle=\frac{\langle\hat p\rangle}{m}$, ו-$\left\langle\frac{\partial\hat A}{\partial t}\right\rangle=-\frac{\langle\hat p\rangle}{m}$. הסכום אפס: $\langle\hat x\rangle-\frac{\langle\hat p\rangle t}{m}$ קבוע, ושווה ל-$\langle\hat x\rangle(0)$, בהתאם לבדיקה הקודמת. מי ששוכח את האיבר $\langle\partial_t\hat A\rangle$ מקבל קצב $\frac{\langle\hat p\rangle}{m}\ne0$, בסתירה לפתרון המפורש.
+
+**דוגמה נגדית להנחות.** ההוכחה השתמשה בכך ש-$V$ גזירה ושפונקציית הגל דועכת. בפוטנציאל עם קיר אינסופי $V'$ אינו קיים בקיר, והמשפט בצורה הזו אינו חל שם.
+
+**באיור, בצעד הזה,** כוח קבוע $F=0.5$, וב-$t=4$: לפי המשפט, $\frac{d}{dt}\langle\hat p\rangle=F$, ולכן $\langle p\rangle=Ft=2$ ו-$\langle x\rangle=-5+\frac{Ft^2}{2m}=-1$. השוו ללוח הקריאה.
+
+</Step>
+
+<Step fig="fig-4-4a" set={{ potential: 'quartic', omega: 1, lambda: 0.3, x0: 2, p0: 0, sigma: 1.2, t: 1, playing: false, bottom: 'x' }} id="when-newton">
+
+**מתי זה החוק של ניוטון.** חלקיק קלאסי במקום $\langle\hat x\rangle$ מרגיש את הכוח $F=-V'(\langle\hat x\rangle)$, והחבילה מרגישה את הממוצע $\langle F(\hat x)\rangle=-\langle V'(\hat x)\rangle$. אם שני אלה שווים, $\langle\hat x\rangle$ פותר את משוואת ניוטון.
+
+**טענה 4.4.4 (מתי זה ניוטון).**
+
+(א) אם $V(x)=a+bx+cx^2$ ($a$, $b$, $c$ קבועים ממשיים), אז $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$ בכל מצב, ו-$\langle\hat x\rangle(t)$ הוא **בדיוק** המסלול הקלאסי $x_{\rm cl}(t)$: הפתרון של $m\ddot x=-V'(x)$ עם $x(0)=\langle\hat x\rangle(0)$ ו-$m\dot x(0)=\langle\hat p\rangle(0)$.
+
+(ב) אם $V'''$ רציפה ו-$V$ אינה ממעלה שתיים לכל היותר, השוויון אינו נכון לכל מצב. נסמן $\bar x=\langle\hat x\rangle$ ו-$u=x-\bar x$. ל-$V=\lambda x^4$, בכל מצב
+
+$$
+\big\langle V'(\hat x)\big\rangle=4\lambda\left(\bar x^3+3\bar x\,(\Delta x)^2+\langle u^3\rangle\right),
+$$
+
+ולכן בכל מצב שבו $|\psi|^2$ סימטרית סביב $\bar x\ne0$ ו-$\Delta x>0$, $\langle V'(\hat x)\rangle-V'(\bar x)=12\lambda\bar x(\Delta x)^2\ne0$. ולפוטנציאל חלק כללי, כשההתפלגות צרה,
+
+$$
+\big\langle V'(\hat x)\big\rangle=V'(\bar x)+\tfrac12V'''(\bar x)(\Delta x)^2+\tfrac16V''''(\bar x)\langle u^3\rangle+\dots
+$$
+
+**הוכחה.** הרעיון: ממוצע הוא לינארי, ולכן הממוצע של פונקציה לינארית של $x$ הוא אותה פונקציה של הממוצע. כש-$V'$ אינה לינארית, פיתוח סביב $\bar x$ מראה שהפיזור סביב הממוצע נכנס לכוח.
+
+**1. (א), הכוח.** $V'(x)=b+2cx$. לפי טענה 4.1.5 ולפי הנרמול (טענה 4.1.3), $\langle V'(\hat x)\rangle=\int(b+2cx)|\psi|^2dx=b+2c\langle\hat x\rangle=V'(\langle\hat x\rangle)$, בלי שום הנחה על הצורה או על הרוחב של $\psi$.
+
+**2. (א), המסלול.** נסמן $X(t)=\langle\hat x\rangle(t)$. לפי משפט 4.4.3 ושלב 1, $m\ddot X=-\langle V'(\hat x)\rangle=-V'(X)$, ו-$\dot X(0)=\frac{\langle\hat p\rangle(0)}{m}$. זו משוואת ניוטון עם אותם תנאי התחלה כמו של $x_{\rm cl}$. כאן היא משוואה לינארית מסדר שני, $m\ddot X=-b-2cX$, ולמשוואה כזו יש פתרון אחד בלבד עם $X(0)$ ו-$\dot X(0)$ נתונים. לכן $X(t)=x_{\rm cl}(t)$ לכל $t$.
+
+**3. (ב), $V=\lambda x^4$.** $V'(x)=4\lambda x^3=4\lambda(\bar x+u)^3=4\lambda\left(\bar x^3+3\bar x^2u+3\bar xu^2+u^3\right)$. ממצעים לפי $|\psi|^2$: $\langle u\rangle=\langle\hat x\rangle-\bar x=0$, ו-$\langle u^2\rangle=(\Delta x)^2$ לפי הגדרה 3.2.3. זו הנוסחה. אם $|\psi|^2$ סימטרית סביב $\bar x$, האינטגרנד של $\langle u^3\rangle$ אי-זוגי סביב $\bar x$ ו-$\langle u^3\rangle=0$, ונשאר $12\lambda\bar x(\Delta x)^2$.
+
+**4. (ב), הפיתוח הכללי.** לפי טיילור סביב $\bar x$, $V'(\bar x+u)=V'(\bar x)+V''(\bar x)u+\frac12V'''(\bar x)u^2+\frac16V''''(\bar x)u^3+\dots$. ממצעים איבר אחרי איבר, עם $\langle u\rangle=0$ ו-$\langle u^2\rangle=(\Delta x)^2$. ל-$V=\lambda x^4$ הפיתוח נעצר אחרי ארבעה איברים, ו-$\frac12\cdot24\lambda\bar x=12\lambda\bar x$, $\frac16\cdot24\lambda=4\lambda$: זה שלב 3.
+
+**5. (ב), השוויון נכשל.** אם $V'''\equiv0$, אז $V$ ממעלה שתיים לכל היותר (שלוש אינטגרציות). אחרת יש $x_0$ עם $V'''(x_0)\ne0$, נניח $V'''(x_0)>0$ (המקרה השני זהה עם סימן הפוך), ולפי הרציפות $V'''>0$ בקטע $|x-x_0|<\delta$. ניקח פונקציית מבחן $\psi$ שמתאפסת מחוץ לקטע הזה ושזוגית סביב $x_0$, למשל $\psi(x)=Ne^{-1/(\delta^2-(x-x_0)^2)}$ בתוך הקטע ו-$0$ מחוצה לו; אז $\langle\hat x\rangle=x_0$ ו-$\langle u\rangle=0$. לפי טיילור עם שארית לגרנז' (אינפי 1), לכל $0<|u|<\delta$
+
+$$
+\begin{aligned}
+V'(x_0+u)&=V'(x_0)+V''(x_0)u+R(u),\\
+R(u)&=\tfrac12V'''(\xi)\,u^2>0,
+\end{aligned}
+$$
+
+עם $\xi$ בין $x_0$ ל-$x_0+u$, ולכן $V'''(\xi)>0$. ממצעים: $\langle V'(\hat x)\rangle-V'(x_0)=\int R(u)|\psi|^2\,dx>0$, כי $R(u)|\psi|^2$ חיובית בכל הקטע חוץ מנקודה אחת. במצב הזה $\langle V'(\hat x)\rangle\ne V'(\langle\hat x\rangle)$. $\blacksquare$
+
+**מה לא הוכחנו.** בשלב 4 מיצענו טור אינסופי איבר אחרי איבר; זה מוצדק לפולינום (הטור סופי) ולהתפלגות צרה מספיק, ולא הוכחנו מתי בדיוק. ובשלב 5 הנחנו ש-$V'''$ רציפה: לפוטנציאל בלי נגזרת שלישית רציפה לא הוכחנו את (ב).
+
+**בחזרה לניבוי.** בפוטנציאל הריבועי $V'(x)=m\omega^2x$ לינארית, ולפי (א) $\langle\hat x\rangle(t)$ הוא המסלול הקלאסי בדיוק, בכל רוחב ובכל צורה: התשובה השלישית. ב-$V=\lambda x^4$ החבילה משוחררת סימטרית סביב $x_0$, ולפי (ב) ממוצע הכוח גדול בגודלו מהכוח במרכז ב-$12\lambda x_0(\Delta x)^2$: המרכז מואץ חזק יותר מחלקיק קלאסי, וכבר ברגע הראשון הוא נפרד מהמסלול הקלאסי. כך ראיתם במשימות: בפוטנציאל הריבועי הפער נשאר אפס (עד דיוק החישוב) לכל $x_0$, $p_0$ ו-$\sigma$; וכשהוספנו לו איבר רביעי, הפער גדל ככל שהחבילה רחבה יותר. דוגמה 5 מחשבת את זה בדיוק בפוטנציאל של האיור, $\frac12m\omega^2x^2+\varepsilon x^4$ עם $\varepsilon=\frac\lambda4$. התשובה הראשונה היא האינטואיציה הקלאסית, שערך התצפית הוא מקום של חלקיק; השנייה מניחה שרוחב גדול תמיד מקלקל, אבל כש-$V'$ לינארית הרוחב אינו נכנס לממוצע בכלל; והרביעית שוכחת שהמצב משתנה גם כשהאופרטור קבוע.
+
+**באיור, בצעד הזה,** האוסצילטור עם האיבר הרביעי ($\omega=1$, $\lambda=0.3$), חבילה רחבה, $\sigma=1.2$, שמשוחררת במנוחה ב-$x_0=2$, ב-$t=1$: השוו את הקו המלא לקו המנוקד, ואת הפער בלוח הקריאה. לפי דוגמה 5, ב-$t=0$ ממוצע הכוח גדול בגודלו מהכוח במרכז ב-$12\varepsilon x_0\sigma^2=3\lambda x_0\sigma^2$.
+
+</Step>
+
+</Explain>
+
+<Explain title="הגבול הקלאסי" id="limit-section">
+
+<Step fig="fig-4-4a" set={{ potential: 'double-well', omega: 1, lambda: 0.1, x0: 0, p0: 0, sigma: 0.4, t: 3.5, playing: false, bottom: 'x' }} id="classical-limit">
+
+**הערה (<Term id="classical-limit">הגבול הקלאסי</Term>).** משפט 4.4.3 נכון תמיד. השאלה היא מתי $\langle\hat x\rangle$ מתאר את מה שרואים: חלקיק שנמצא בכל רגע בערך במקום אחד ונע לפי ניוטון. לפי טענה 4.4.4, תוצאה 4.3.5 והבור הכפול שבהמשך, צריך שלושה דברים.
+
+**1. חבילה צרה ביחס לשינוי של הכוח.** ההפרש בין ממוצע הכוח לכוח במרכז הוא בקירוב $\frac12V'''(\bar x)(\Delta x)^2$. הוא זניח כש-$\frac12|V'''(\bar x)|(\Delta x)^2\ll|V'(\bar x)|$: הרוחב קטן בהרבה מהאורך שעליו הכוח משתנה באופן ניכר.
+
+**2. החבילה נשארת צרה לאורך זמן התצפית.** לפי תוצאה 4.3.5, חבילה חופשית ברוחב $\sigma$ מתרחבת משמעותית אחרי זמן מסדר $\tau=\frac{2m\sigma^2}{\hbar}$; בנוכחות כוח קצב ההתפשטות יכול להשתנות, אבל זה סדר הגודל. לאלקטרון עם $\sigma=1\ \mu\mathrm{m}$, $\tau=\frac{2m_e\sigma^2}{\hbar}=1.73\times10^{-8}\ \mathrm{s}$. לגוף מקרוסקופי $m$ עצום, ו-$\tau$ ארוך מכל זמן תצפית: זו הסיבה שאבן נעה לפי ניוטון. המסה הגדולה עוזרת **דרך** $\tau$, לא בזכות עצמה.
+
+**3. חבילה אחת.** המצב צריך להיות חבילה אחת, לא צירוף של חבילות רחוקות. באיור, בצעד הזה, בור כפול: פוטנציאל עם שני שקעים, ב-$x=\pm3.16$, ומחסום ביניהם, שהשיא שלו ב-$x=0$. ב-$t=0$ חבילה צרה ($\sigma=0.4$) נמצאת במנוחה על ראש המחסום. האיור מראה את הרגע $t=3.5$; הזיזו את $t$ בעצמכם מ-$0$ והלאה. החבילה מחליקה לשני הצדדים ומתפצלת לשני חלקים, אחד בכל שקע. ב-$\langle x\rangle$ לא קורה דבר: לפי הסימטריה הוא נשאר $0$ (דוגמה 6 מוכיחה את זה), בדיוק כמו חלקיק קלאסי שעומד במנוחה על ראש המחסום. אבל ב-$t=3.5$ ההסתברות למצוא את החלקיק בקטע $|x|<0.5$ סביב $\langle x\rangle$ קטנה מאחוז. משפט אהרנפסט מתקיים, והפער אפס, ובכל זאת $\langle x\rangle$ אינו מקום שבו החלקיק נמצא: המשפט עוסק בממוצעים, לא במסלולים. כאן נכשל התנאי הראשון: אחרי הפיצול $\Delta x$ גדול כמו המרחק בין השקעים, והכוח מחליף סימן בתוך ההתפלגות.
+
+**ומה עם $\hbar\to0$?** אומרים לפעמים שהגבול הקלאסי הוא "$\hbar\to0$" או "גוף כבד". $\hbar$ אינו מופיע במשוואות של משפט 4.4.3 בכלל; מה שקובע הוא הרוחב של ההתפלגות לעומת האורך שעליו הכוח משתנה, ומשך הזמן שבו הרוחב הזה נשמר. $\hbar$ נכנס דרך הגבולות על הרוחב: לפי מסקנה 4.2.5 אי אפשר להכין חבילה צרה במקום שהיא גם חדה בתנע, ו-$\tau$ פרופורציוני ל-$\frac{m}{\hbar}$. גוף כבד במצב של שתי חבילות רחוקות, "כאן" ו"שם", אינו מתנהג כגוף קלאסי, גם אם $m$ עצום.
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-4-4-1" title="נכון או לא נכון: ערכי תצפית בזמן">
+
+$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ עם $V$ גזירה. קבעו אם כל טענה נכונה, ונמקו.
+
+(א) $\hat x$ אינו תלוי בזמן במפורש, ולכן לכל מצב $\frac{d}{dt}\langle\hat x\rangle=0$.
+
+(ב) במצב עצמי של $\hat H$ (מנורמל, ופונקציית הגל שלו היא פונקציית מבחן), ממוצע הכוח מתאפס: $\langle V'(\hat x)\rangle=0$.
+
+(ג) אם $[\hat H,\hat A]\ne0$, אז $\langle\hat A\rangle$ משתנה בזמן בכל מצב.
+
+(ד) בכל פוטנציאל: אם ברגע מסוים $\langle\hat p\rangle=0$, אז באותו רגע $\frac{d}{dt}\langle\hat x\rangle=0$. ואם $\langle\hat p\rangle=0$ בכל רגע, אז $\langle\hat x\rangle$ קבוע.
+
+<Solution>
+
+**נתון:** $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$; תוצאה 4.4.1 ומשפט 4.4.3.
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** כל אחת מהטענות נבחנת באחת משתי נוסחאות: קצב השינוי של ערך תצפית, $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$, ושתי המשוואות של אהרנפסט. במצב סטציונרי משתמשים בכך ששום ערך תצפית אינו זז.
+
+**פתרון:** (א) **לא נכון.** לפי תוצאה 4.4.1 הקצב הוא $\frac{i}{\hbar}\langle[\hat H,\hat x]\rangle=\frac{\langle\hat p\rangle}{m}$ (משפט 4.4.3). המצב משתנה, גם כשהאופרטור קבוע: חבילה חופשית עם $\langle\hat p\rangle\ne0$ זזה.
+
+(ב) **נכון.** במצב עצמי של $\hat H$ כל ערך תצפית של אופרטור שאינו תלוי בזמן במפורש קבוע (הפסקה "מצב סטציונרי" שאחרי תוצאה 4.4.1). בפרט $\langle\hat p\rangle$ קבוע, ולפי משפט 4.4.3 $0=\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$. במצב סטציונרי הכוחות שפועלים על החלקיק, ממוצעים על פני התפלגות המקום שלו, מתקזזים.
+
+(ג) **לא נכון.** דוגמה נגדית: $\hat A=\hat x$ ומצב עצמי של $\hat H$. $[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p\ne0$, אבל ערך התצפית של המחליף במצב עצמי אפס, ו-$\langle\hat x\rangle$ קבוע. מחליף שונה מאפס אומר רק שיש מצבים שבהם $\langle\hat A\rangle$ זז.
+
+(ד) **החלק הראשון נכון, השני גם.** המשוואה $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ נכונה בכל פוטנציאל, בכל רגע, ולכן $\langle\hat p\rangle=0$ ברגע מסוים נותן $\frac{d}{dt}\langle\hat x\rangle=0$ באותו רגע. אם זה נכון בכל רגע, הנגזרת של $\langle\hat x\rangle$ אפס על כל ציר הזמן, ו-$\langle\hat x\rangle$ קבוע. שימו לב: $\langle\hat p\rangle=0$ **ברגע אחד** אינו אומר ש-$\langle\hat x\rangle$ נשאר במקום; חבילה שמשוחררת במנוחה בפוטנציאל ריבועי, מחוץ למינימום ($\langle\hat x\rangle(0)\ne0$), מתחילה לנוע מיד, כי $\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle\ne0$.
+
+**בדיקה:** (ב) ו-(ג) מתיישבות עם טענה 3.4.5 (א): במצב סטציונרי שום ערך תצפית אינו זז, ובפרט גם $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle=0$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-4-2" title="פרוטון נגד שדה חשמלי אחיד">
+
+פרוטון ($m_p=1.6726\times10^{-27}\ \mathrm{kg}$, מטען $e=1.6022\times10^{-19}\ \mathrm{C}$) נמצא בשדה חשמלי אחיד $\mathcal E=500\ \mathrm{V/m}$ בכיוון $+x$, כך ש-$V(x)=-e\mathcal Ex$. ב-$t=0$ מכינים אותו בחבילה עם $\langle\hat x\rangle(0)=0$ ו-$\langle\hat p\rangle(0)=-m_pv_0$, עם $v_0=1.00\times10^4\ \mathrm{m/s}$: הוא נע נגד הכוח.
+
+(א) כתבו את $\langle\hat p\rangle(t)$ ואת $\langle\hat x\rangle(t)$.
+
+(ב) מתי $\langle\hat p\rangle=0$, ומה אז $\langle\hat x\rangle$, במילימטרים? שלוש ספרות משמעותיות.
+
+(ג) האם התשובות תלויות ברוחב או בצורה של החבילה?
+
+<Solution>
+
+**נתון:** $V=-e\mathcal Ex$, $e\mathcal E=8.011\times10^{-17}\ \mathrm{N}$; $\langle\hat x\rangle(0)=0$, $\langle\hat p\rangle(0)=-m_pv_0$.
+
+**מבוקש:** $\langle\hat p\rangle(t)$, $\langle\hat x\rangle(t)$; זמן העצירה והמרחק; תלות ברוחב.
+
+**רעיון:** $V'=-e\mathcal E$ קבוע, ולכן לפי טענה 4.4.4 (א) ערכי התצפית נעים בדיוק כמו חלקיק קלאסי בכוח קבוע $e\mathcal E$.
+
+**פתרון:** (א) לפי משפט 4.4.3, $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle=e\mathcal E$, ולכן $\langle\hat p\rangle(t)=-m_pv_0+e\mathcal Et$. ו-$\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m_p}$, ולכן
+
+$$
+\langle\hat x\rangle(t)=-v_0t+\frac{e\mathcal E}{2m_p}t^2 .
+$$
+
+(ב) $\langle\hat p\rangle=0$ ב-
+
+$$
+t_1=\frac{m_pv_0}{e\mathcal E}=\frac{1.6726\times10^{-27}\cdot1.00\times10^4}{8.011\times10^{-17}}\ \mathrm{s}=2.09\times10^{-7}\ \mathrm{s},
+$$
+
+ואז $\langle\hat x\rangle(t_1)=-v_0t_1+\frac{v_0t_1}{2}=-\frac{v_0t_1}{2}=-1.04\ \mathrm{mm}$: הפרוטון התקדם $1.04\ \mathrm{mm}$ נגד הכוח ועצר.
+
+(ג) **לא.** בשלבים (א) ו-(ב) השתמשנו רק ב-$\langle V'(\hat x)\rangle=-e\mathcal E$, שנכון לכל התפלגות כי $V'$ קבוע. חבילה רחבה, צרה או בעלת שתי גבעות: לכולן אותו $\langle\hat x\rangle(t)$.
+
+**בדיקה:** יחידות: $\frac{\mathrm{kg\cdot m/s}}{\mathrm{N}}=\mathrm{s}$. אנרגיה: האנרגיה הקינטית של חלקיק קלאסי במהירות $v_0$, $\frac12m_pv_0^2$, שווה לעבודה $e\mathcal E\cdot d$ עם $d=\frac{m_pv_0^2}{2e\mathcal E}=1.04\ \mathrm{mm}$, אותו מספר. ולמה (ג) מפתיע: חבילה חופשית ברוחב $10\ \mathrm{nm}$ מתרחבת משמעותית כבר אחרי $\tau=\frac{2m_p\sigma^2}{\hbar}=3.17\times10^{-9}\ \mathrm{s}$, פחות מ-$t_1$ פי 66. עד העצירה החבילה כבר אינה צרה, ובכל זאת המרכז שלה נע בדיוק לפי ניוטון.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-4-3" title="גזרו: משפט הוויריאל">
+
+$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ עם $V$ גזירה, ומצבים שפונקציית הגל שלהם היא פונקציית מבחן.
+
+(א) גזרו:
+
+$$
+\frac{d}{dt}\big\langle\hat x\hat p+\hat p\hat x\big\rangle=\frac{2\langle\hat p^2\rangle}{m}-2\big\langle\hat xV'(\hat x)\big\rangle .
+$$
+
+(ב) הסיקו שבמצב סטציונרי $2\langle\hat T\rangle=\langle\hat xV'(\hat x)\rangle$, כאשר $\hat T=\frac{\hat p^2}{2m}$ היא האנרגיה הקינטית.
+
+(ג) ל-$V=\lambda x^4$: הביעו במצב סטציונרי את $\langle\hat T\rangle$ ואת האנרגיה $E$ בעזרת $\langle V\rangle$.
+
+<Solution>
+
+**נתון:** תוצאה 4.4.1, טענה 4.4.2, טענה 2.3.6.
+
+**מבוקש:** קצב השינוי של $\langle\hat x\hat p+\hat p\hat x\rangle$; הקשר במצב סטציונרי; המקרה $\lambda x^4$.
+
+**רעיון:** $\hat x\hat p+\hat p\hat x$ הוא הגרסה ההרמיטית של $2xp$ (פסקת "סדר האופרטורים"). מחשבים את המחליף שלו עם כל אחד משני חלקי $\hat H$ בכלל המכפלה של טענה 2.3.6 (ב), בלי להחליף סדר של $\hat x$ ו-$\hat p$. במצב סטציונרי הקצב אפס.
+
+**גזירה:** (א) נסמן $\hat C=\hat x\hat p+\hat p\hat x$. **החלק הקינטי.** לפי טענה 2.3.6 (ב), $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$, עם $[\hat p^2,\hat x]=-2i\hbar\hat p$ (טענה 4.4.2 (א) וטענה 2.3.6 (א)) ו-$[\hat p^2,\hat p]=0$:
+
+$$
+\begin{aligned}
+[\hat p^2,\hat x\hat p]&=[\hat p^2,\hat x]\hat p+\hat x[\hat p^2,\hat p]=-2i\hbar\hat p^2,\\
+[\hat p^2,\hat p\hat x]&=[\hat p^2,\hat p]\hat x+\hat p[\hat p^2,\hat x]=-2i\hbar\hat p^2 .
+\end{aligned}
+$$
+
+לכן $\left[\frac{\hat p^2}{2m},\hat C\right]=-\frac{2i\hbar}{m}\hat p^2$.
+
+**החלק הפוטנציאלי.** $[V(\hat x),\hat x]=0$, ולפי טענה 4.4.2 (ב) $[V(\hat x),\hat p]=i\hbar V'(\hat x)$:
+
+$$
+\begin{aligned}
+[V,\hat x\hat p]&=[V,\hat x]\hat p+\hat x[V,\hat p]=i\hbar\,\hat xV'(\hat x),\\
+[V,\hat p\hat x]&=[V,\hat p]\hat x+\hat p[V,\hat x]=i\hbar\,V'(\hat x)\hat x .
+\end{aligned}
+$$
+
+$V'(\hat x)$ ו-$\hat x$ הם שניהם כפל בפונקציה של $x$, ולכן מתחלפים: $V'(\hat x)\hat x=\hat xV'(\hat x)$. לכן $[V(\hat x),\hat C]=2i\hbar\,\hat xV'(\hat x)$.
+
+**הצבה בתוצאה 4.4.1.**
+
+$$
+\begin{aligned}
+\frac{d}{dt}\langle\hat C\rangle&=\frac{i}{\hbar}\left\langle-\frac{2i\hbar}{m}\hat p^2+2i\hbar\,\hat xV'(\hat x)\right\rangle\\
+&=\frac{2\langle\hat p^2\rangle}{m}-2\big\langle\hat xV'(\hat x)\big\rangle .
+\end{aligned}
+$$
+
+(ב) במצב סטציונרי כל ערך תצפית קבוע (הפסקה "מצב סטציונרי" שאחרי תוצאה 4.4.1), ולכן צד שמאל אפס: $\frac{\langle\hat p^2\rangle}{m}=\langle\hat xV'(\hat x)\rangle$, כלומר $2\langle\hat T\rangle=\langle\hat xV'(\hat x)\rangle$. זה <Term id="virial-theorem">משפט הוויריאל</Term>.
+
+(ג) ל-$V=\lambda x^4$, $xV'(x)=4\lambda x^4=4V(x)$, ולכן $2\langle\hat T\rangle=4\langle V\rangle$, כלומר $\langle\hat T\rangle=2\langle V\rangle$, ו-$E=\langle\hat H\rangle=\langle\hat T\rangle+\langle V\rangle=3\langle V\rangle$.
+
+**בדיקה:** בפוטנציאל ריבועי $xV'=m\omega^2x^2=2V$, ומשפט הוויריאל נותן $\langle\hat T\rangle=\langle V\rangle$, כמו הממוצעים על פני מחזור של מתנד קלאסי. וסדר האופרטורים: $2\hat x\hat p=\hat C+i\hbar$, ולכן $\frac{d}{dt}\langle2\hat x\hat p\rangle$ שווה לאותו ביטוי, כי ההפרש קבוע; אבל $\langle2\hat x\hat p\rangle$ עצמו אינו ממשי ואינו ערך תצפית של גודל נצפה, ו-$\hat C$ כן.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-4-4" title="חבילה רחבה בפוטנציאל מחזורי">
+
+חלקיק בפוטנציאל $V(x)=V_0\cos qx$ ($V_0>0$, $q>0$; המחזור $\frac{2\pi}{q}$). ברגע מסוים $|\psi|^2$ גאוסית סביב $\bar x$ ברוחב $s$: $|\psi(x)|^2=\frac{1}{\sqrt{2\pi s^2}}e^{-(x-\bar x)^2/2s^2}$.
+
+(א) הראו ש-$\langle V'(\hat x)\rangle=e^{-q^2s^2/2}\,V'(\bar x)$. נתון: $\int_{-\infty}^{\infty}\cos(qu)\,\frac{e^{-u^2/2s^2}}{\sqrt{2\pi s^2}}\,du=e^{-q^2s^2/2}$.
+
+(ב) מה קורה לממוצע הכוח כשהחבילה רחבה כמו מחזור אחד, $qs=2\pi$? השוו לחלקיק קלאסי במקום $\bar x$.
+
+(ג) באיזה תחום של $s$ ממוצע הכוח קרוב לכוח הקלאסי? השוו לתנאי הראשון בהערה על הגבול הקלאסי.
+
+<Solution>
+
+**נתון:** $V'(x)=-V_0q\sin qx$; $|\psi|^2$ גאוסית סביב $\bar x$ ברוחב $s$; האינטגרל של הקוסינוס.
+
+**מבוקש:** ממוצע הכוח; גבול של חבילה רחבה; תנאי לקירוב קלאסי.
+
+**רעיון:** כותבים $x=\bar x+u$ ופותחים את $\sin(q\bar x+qu)$ לפי נוסחת הסכום. החלק שהוא אי-זוגי ב-$u$ מתאפס בממוצע, והחלק הזוגי הוא האינטגרל הנתון.
+
+**פתרון:** (א) $\sin(q\bar x+qu)=\sin q\bar x\cos qu+\cos q\bar x\sin qu$. לפי טענה 4.1.5,
+
+$$
+\begin{aligned}
+\langle V'(\hat x)\rangle&=-V_0q\sin q\bar x\,\langle\cos qu\rangle\\
+&\quad-V_0q\cos q\bar x\,\langle\sin qu\rangle .
+\end{aligned}
+$$
+
+$\sin(qu)$ אי-זוגית והגאוסיאן זוגי, ולכן $\langle\sin qu\rangle=0$; לפי הנתון $\langle\cos qu\rangle=e^{-q^2s^2/2}$. לכן $\langle V'(\hat x)\rangle=-V_0q\sin(q\bar x)\,e^{-q^2s^2/2}=e^{-q^2s^2/2}V'(\bar x)$.
+
+(ב) ב-$qs=2\pi$, $e^{-2\pi^2}=2.7\times10^{-9}$: ממוצע הכוח כמעט אפס, בכל $\bar x$. חלקיק קלאסי ב-$\bar x$ מרגיש את הכוח המלא, $-V'(\bar x)$, עד $V_0q$ בגודלו. החבילה פרושה על פני מחזור שלם ויותר, הכוחות בחלקים השונים שלה מתקזזים, ומרכז החבילה כמעט אינו מואץ: ברגע הזה הוא נע כמו חלקיק חופשי, שלא כמו חלקיק קלאסי.
+
+(ג) $e^{-q^2s^2/2}\approx1-\frac{q^2s^2}{2}$ כש-$qs\ll1$, כלומר כש-$s\ll\frac1q$, המחזור חלקי $2\pi$; למשל ב-$qs=0.5$ הגורם $0.88$, וב-$qs=1$ הוא $0.61$. התנאי מההערה: $\frac12|V'''|s^2\ll|V'|$. כאן $V'''(x)=V_0q^3\sin qx$, ולכן $\frac{|V'''|}{|V'|}=q^2$ והתנאי הוא $\frac{q^2s^2}{2}\ll1$: אותו תנאי.
+
+**בדיקה:** ב-$s\to0$ הגורם $\to1$, ונקבל את הכוח הקלאסי. והפיתוח הכללי של טענה 4.4.4 (ב): $V'(\bar x)+\frac12V'''(\bar x)s^2=V'(\bar x)\left(1-\frac{q^2s^2}{2}\right)$, שני האיברים הראשונים של $e^{-q^2s^2/2}V'(\bar x)$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-4-5" title="גזרו: מתנד עם תוספת קטנה של $x^4$">
+
+חלקיק בפוטנציאל $V(x)=\frac12m\omega^2x^2+\varepsilon x^4$ עם $\varepsilon>0$.
+
+(א) גזרו את המשוואה של $\frac{d^2}{dt^2}\langle\hat x\rangle$ לפי משפט אהרנפסט.
+
+(ב) ברגע מסוים $|\psi|^2$ סימטרית סביב $a$ ו-$\Delta x=s$. הראו ש-
+
+$$
+m\frac{d^2}{dt^2}\langle\hat x\rangle=-\left(m\omega^2+12\varepsilon s^2\right)a-4\varepsilon a^3 .
+$$
+
+(ג) השוו לכוח על חלקיק קלאסי במקום $a$, כש-$|a|\ll s$. מה ההפרש היחסי, והאם הוא נעלם כשהמשרעת קטנה?
+
+(ד) מתי אפשר להזניח את ההפרש? חשבו אותו ל-$\varepsilon=0.01\,\frac{m\omega^2}{L_0^2}$ עם $s=0.5L_0$ ועם $s=L_0$, כאשר $L_0$ אורך כלשהו.
+
+<Solution>
+
+**נתון:** $V'(x)=m\omega^2x+4\varepsilon x^3$; ברגע הנתון $\langle\hat x\rangle=a$, $\Delta x=s$, $|\psi|^2$ סימטרית סביב $a$.
+
+**מבוקש:** משוואת אהרנפסט; התאוצה ברגע הנתון; ההשוואה לקלאסי; תנאי להזנחה.
+
+**רעיון:** משפט 4.4.3 נותן את ממוצע הכוח. החלק הריבועי של $V$ נותן כוח לינארי, שהממוצע שלו הוא הכוח במרכז (טענה 4.4.4 (א)); החלק $\varepsilon x^4$ נותן תוספת שתלויה ברוחב (טענה 4.4.4 (ב)).
+
+**גזירה:** (א) לפי משפט 4.4.3, $m\frac{d^2}{dt^2}\langle\hat x\rangle=-\langle V'(\hat x)\rangle=-m\omega^2\langle\hat x\rangle-4\varepsilon\langle\hat x^3\rangle$. המשוואה אינה סגורה: $\langle\hat x^3\rangle$ אינו פונקציה של $\langle\hat x\rangle$ בלבד.
+
+(ב) לפי טענה 4.4.4 (ב) עם $\lambda=\varepsilon$, ועם $\langle u^3\rangle=0$ בגלל הסימטריה, $\langle4\varepsilon\hat x^3\rangle=4\varepsilon(a^3+3as^2)$. לכן
+
+$$
+\begin{aligned}
+m\frac{d^2}{dt^2}\langle\hat x\rangle&=-m\omega^2a-4\varepsilon a^3-12\varepsilon as^2\\
+&=-\left(m\omega^2+12\varepsilon s^2\right)a-4\varepsilon a^3 .
+\end{aligned}
+$$
+
+(ג) על חלקיק קלאסי ב-$a$ פועל הכוח $F_{\rm cl}=-m\omega^2a-4\varepsilon a^3$. כש-$|a|\ll s$ (ובפרט $\varepsilon a^2\ll m\omega^2$) האיבר $4\varepsilon a^3$ זניח בשני המקרים, והכוחות הם $F_{\rm cl}\approx-m\omega^2a$ לעומת $\langle F\rangle\approx-(m\omega^2+12\varepsilon s^2)a$. ההפרש היחסי הוא $\frac{12\varepsilon s^2}{m\omega^2}$, **ואינו תלוי ב-$a$**: הוא אינו נעלם כשהמשרעת קטנה. חלקיק קלאסי בתנודה קטנה אינו מרגיש את $\varepsilon x^4$ (האיבר הזה ממעלה שלישית ב-$a$), אבל החבילה פרושה על רוחב $s$ ו"מרגישה" את הקירות התלולים יותר של $\varepsilon x^4$ גם כשהמרכז שלה כמעט אינו זז. ברגע הנתון זה כאילו קבוע הקפיץ גדל מ-$m\omega^2$ ל-$m\omega^2+12\varepsilon s^2$.
+
+(ד) ההפרש זניח כש-$12\varepsilon s^2\ll m\omega^2$, כלומר כש-$s\ll\sqrt{m\omega^2/12\varepsilon}$: החבילה צרה ביחס לאורך שבו האיבר הרביעי מתחיל לשלוט בכוח (שני חלקי הכוח, $m\omega^2x$ ו-$4\varepsilon x^3$, משתווים ב-$|x|=\sqrt{m\omega^2/4\varepsilon}$). עם $\varepsilon=0.01\,\frac{m\omega^2}{L_0^2}$: ב-$s=0.5L_0$ ההפרש $12\cdot0.01\cdot0.25=0.03$, שלושה אחוזים; ב-$s=L_0$ הוא $0.12$.
+
+**בדיקה:** ב-$\varepsilon=0$ ההפרש מתאפס, בהתאם לטענה 4.4.4 (א): בפוטנציאל ריבועי ממוצע הכוח הוא הכוח במרכז בכל רוחב. יחידות: $\varepsilon x^4$ היא אנרגיה, ולכן $\varepsilon s^2$ ביחידות של אנרגיה חלקי אורך בריבוע, כמו $m\omega^2$. והסתייגות: (ב) נכון **ברגע** שבו ההתפלגות סימטרית; בזמן ההתפלגות משנה צורה ו-$s$ משתנה, ולכן זו אינה משוואת תנועה סגורה.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-4-6" title="הראו: ערך תצפית שנמצא איפה שהחלקיק אינו">
+
+$V$ זוגית, $V(-x)=V(x)$, עם שני שקעים ב-$\pm b$ ומחסום ביניהם, שהשיא שלו ב-$x=0$. ב-$t=0$ פונקציית הגל זוגית, $\psi(-x,0)=\psi(x,0)$: למשל חבילה גאוסית צרה וממשית סביב $x=0$, במנוחה על ראש המחסום.
+
+(א) הראו ש-$\psi(-x,t)=\psi(x,t)$ לכל $t$, והסיקו ש-$\langle\hat x\rangle(t)=0$ ו-$\langle\hat p\rangle(t)=0$ לכל $t$.
+
+(ב) הראו שהתוצאה מתיישבת עם משפט אהרנפסט, ושחלקיק קלאסי שמתחיל באותם תנאים, $x(0)=0$ ו-$\dot x(0)=0$, נשאר ב-$x=0$ לעולם.
+
+(ג) אחרי זמן מה $|\psi|^2$ מרוכזת סביב $\pm b$ ו-$|\psi(0,t)|^2$ קטנה מאוד. מה מדידת מקום תמצא? איזה תנאי של הגבול הקלאסי נכשל?
+
+<Solution>
+
+**נתון:** $V(-x)=V(x)$; $\psi(-x,0)=\psi(x,0)$.
+
+**מבוקש:** הסימטריה נשמרת; $\langle\hat x\rangle=\langle\hat p\rangle=0$; ההשוואה לאהרנפסט ולמסלול הקלאסי; פירוש.
+
+**רעיון:** השיקוף $x\mapsto-x$ אינו משנה את משוואת שרדינגר כש-$V$ זוגית, ולכן הפונקציה המשוקפת היא פתרון עם אותו מצב התחלתי, ולפי היחידות היא אותו פתרון. ממוצע של פונקציה אי-זוגית לפי צפיפות זוגית הוא אפס.
+
+**הוכחה:** (א) נגדיר $\phi(x,t)=\psi(-x,t)$. לפי כלל השרשרת $\partial_x^2\phi(x,t)=(\partial_x^2\psi)(-x,t)$, ולכן
+
+$$
+\begin{aligned}
+i\hbar\,\partial_t\phi(x,t)&=-\frac{\hbar^2}{2m}(\partial_x^2\psi)(-x,t)+V(-x)\psi(-x,t)\\
+&=-\frac{\hbar^2}{2m}\partial_x^2\phi(x,t)+V(x)\phi(x,t),
+\end{aligned}
+$$
+
+כי $V(-x)=V(x)$: $\phi$ פותרת את אותה משוואה. ב-$t=0$, $\phi(x,0)=\psi(-x,0)=\psi(x,0)$. למשוואת שרדינגר יש פתרון אחד בלבד עם מצב התחלתי נתון (תוצאה 3.4.4 (א); בבסיס רציף, ברמה של פיסיקאים), ולכן $\phi=\psi$, כלומר $\psi(-x,t)=\psi(x,t)$. מכאן $|\psi|^2$ זוגית, $x|\psi|^2$ אי-זוגית, ו-$\langle\hat x\rangle(t)=\int x|\psi(x,t)|^2dx=0$. לפי משפט 4.4.3, $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle=0$.
+
+(ב) $V$ זוגית, ולכן $V'$ אי-זוגית, ו-$\langle V'(\hat x)\rangle=\int V'(x)|\psi|^2dx=0$: לפי משפט 4.4.3 $\langle\hat p\rangle$ קבוע, וזה אכן קבוע, $0$. לחלקיק הקלאסי: $V'(0)=0$ (ל-$V'$ אי-זוגית $V'(0)=-V'(0)$), ולכן $x(t)=0$ פותר את $m\ddot x=-V'(x)$ עם התנאים הנתונים: שיווי משקל על ראש המחסום. כלומר $\langle\hat x\rangle(t)=x_{\rm cl}(t)=0$ בכל רגע, והפער אפס.
+
+(ג) מדידת מקום תמצא את החלקיק ליד אחד משני השקעים, $x\approx\pm b$, כל אחד בהסתברות $\frac12$ (לפי הסימטריה), וכמעט אף פעם ליד $0$, המקום של $\langle\hat x\rangle$ ושל החלקיק הקלאסי. $\langle\hat x\rangle=0$ הוא ממוצע של תוצאות ליד $\pm b$, לא מקום של חלקיק. התנאי שנכשל הוא שהחבילה צרה ביחס לשינוי הכוח: $\Delta x\approx b$, והכוח מחליף סימן בתוך ההתפלגות. ומעבר לזה, המצב אינו חבילה אחת.
+
+**בדיקה:** גם קבוצה של חלקיקים קלאסיים שמתחילים ליד ראש המחסום עם פיזור קטן במקום ובמהירות מתפצלת לשני השקעים, והממוצע שלה נשאר $0$. ההבדל הקוונטי הוא שאי אפשר לבטל את הפיזור: לפי מסקנה 4.2.5, $\Delta x\,\Delta p\ge\frac\hbar2$, ולכן אין מצב שבו החלקיק במנוחה בדיוק על ראש המחסום. שיווי המשקל הקלאסי הלא יציב אינו קיים כמצב קוונטי.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-4.4-rate-formula', 'Q-4.4-stationary', 'Q-4.4-dpdt-form', 'Q-4.4-commutator-hp', 'Q-4.4-which-potentials']}
+/>
+
+<Watch id="v-4-4-dl-general" title="קצב השינוי של ערך תצפית (רשות, באנגלית)">
+
+סרטון קצר של הערוץ Dietterich Labs, "The Generalized Ehrenfest Theorem": גזירה של הנוסחה לקצב השינוי של ערך תצפית של גודל נצפה כללי. השוו את הדרך שלו לגזירה של תוצאה 4.4.1: איפה נכנסת משוואת שרדינגר, ואיפה הצמודה שלה.
+
+</Watch>
+
+<Watch id="v-4-4-pmp-ehrenfest" title="משפט אהרנפסט (רשות, באנגלית)">
+
+סרטון קצר של הערוץ Pretty Much Physics: גזירה של שתי המשוואות של משפט אהרנפסט, ומתי הן המשוואות הקלאסיות. השוו לטענה 4.4.4: באילו פוטנציאלים המשוואות שלו הן בדיוק משוואות ניוטון, ולמה.
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **תוצאה 4.4.1:** $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle+\langle\partial_t\hat A\rangle$. הסדר בתוך המחליף ($\hat H$ ראשון) וה-$i$ קובעים סימן וממשיות. ל-$\hat H$ שאינו תלוי בזמן $\langle\hat H\rangle$ נשמר; במצב סטציונרי שום ערך תצפית אינו זז, גם כשהמחליף אינו אפס.
+- **טענה 4.4.2:** $[\hat x,\hat p^2]=2i\hbar\hat p$ ו-$[\hat p,V(\hat x)]=-i\hbar V'(\hat x)$. $\hat x\hat p$ אינו הרמיטי; הצירוף הסימטרי $\hat x\hat p+\hat p\hat x$ כן.
+- **משפט 4.4.3 (אהרנפסט):** $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, בדיוק: החוק השני של ניוטון, עם **ממוצע הכוח**.
+- **טענה 4.4.4:** כש-$V$ ממעלה שתיים לכל היותר (חופשי, כוח קבוע, ריבועי), $\langle\hat x\rangle(t)$ הוא המסלול הקלאסי בדיוק, בכל מצב. אחרת $\langle V'\rangle=V'(\bar x)+\frac12V'''(\bar x)(\Delta x)^2+\dots$; ל-$\lambda x^4$, $\langle V'\rangle=4\lambda(\bar x^3+3\bar x(\Delta x)^2+\langle u^3\rangle)$.
+- **הגבול הקלאסי:** חבילה אחת, צרה ביחס לאורך שעליו הכוח משתנה, ונשארת צרה בזמן התצפית ($\tau=\frac{2m\sigma^2}{\hbar}$ ארוך). $\langle\hat x\rangle$ הוא ממוצע, לא מסלול: בחבילה שהתפצלה הוא יכול לשבת במקום שבו החלקיק אינו נמצא.
+
+<Formula tex="\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle" label="תוצאה 4.4.1: קצב השינוי של ערך תצפית" />
+
+<Formula tex="\begin{aligned}[\hat x,\hat p^2]&=2i\hbar\,\hat p,\\ [\hat p,V(\hat x)]&=-i\hbar\,V'(\hat x)\end{aligned}" label="טענה 4.4.2: שני מחליפים" />
+
+<Formula tex="\begin{aligned}\frac{d}{dt}\langle\hat x\rangle&=\frac{\langle\hat p\rangle}{m},\\ \frac{d}{dt}\langle\hat p\rangle&=-\langle V'(\hat x)\rangle\end{aligned}" label="משפט 4.4.3: משפט אהרנפסט" />
+
+<Formula tex="\langle V'(\hat x)\rangle=V'(\bar x)+\tfrac12V'''(\bar x)(\Delta x)^2+\dots" label="טענה 4.4.4: ממוצע הכוח מול הכוח בממוצע" />
+
+<Revisit id="pred-4-4" />
+
+</Summary>
+
+</Page>

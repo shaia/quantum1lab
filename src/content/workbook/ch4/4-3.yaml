@@ -1,0 +1,502 @@
+# Workbook of lesson 4.3 — the free particle and wave packets.
+# Objectives (src/course.ts):
+#   OBJ-4.3-1  solve the free Schroedinger equation with plane waves; why a plane wave is not a physical state
+#   OBJ-4.3-2  build a wave packet; phase velocity vs group velocity; group velocity = classical velocity
+#   OBJ-4.3-3  the spreading of a Gaussian packet in time; estimate the spreading time
+# Every number and formula below was recomputed on 2026-12-10 in screens/tools/lesson-4-3.py (sympy for the formulas:
+# the evolved Gaussian, the chirp, the relativistic group velocity, the complex-Gaussian uncertainty product; numpy and
+# scipy for the numbers). Constants from src/physics/constants.ts (CODATA 2018), rounded as stated in each prompt.
+# Review 2026-12-10: everything recomputed again in screens/tools/review-4.3.py; c2 replaced (the MIT PS5 Problem 2 it
+# used is W-4.2-c1's source) by the OU August 2021 qualifier, Problem 4, checked there with sympy.
+lesson: '4.3'
+practice:
+  - id: W-4.3-01
+    level: basic
+    objectives: [OBJ-4.3-1, OBJ-4.3-2]
+    prompt: >-
+      נייטרון תרמי חופשי נמצא בחבילת גלים שהרכיב המרכזי שלה הוא בעל אנרגיה קינטית $E_0=0.0253\ \mathrm{eV}$. נתונים
+      $m_nc^2=939.565\ \mathrm{MeV}$, $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$.
+
+      (א) מהו אורך הגל $\lambda_0$ של הרכיב המרכזי, ב-$\mathrm{nm}$?
+
+      (ב) מהן מהירות החבורה ומהירות הפאזה, ב-$\mathrm{m/s}$? (שלוש ספרות משמעותיות.)
+    answer: '(א) $\lambda_0=0.180\ \mathrm{nm}$. (ב) $v_g=2.20\times10^3\ \mathrm{m/s}$, $v_{ph}=1.10\times10^3\ \mathrm{m/s}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את $p_0c=\sqrt{2m_nc^2E_0}$ ב-eV. אורך הגל מ-$p_0=\hbar k_0=\frac{2\pi\hbar}{\lambda_0}$ (תוצאה 4.3.1), והמהירויות מתוצאה
+          4.3.4: $v_g=\frac{p_0}{m}$ ו-$v_{ph}=\frac{v_g}{2}$.
+      - kind: computation
+        text: >-
+          $p_0c=\sqrt{2\cdot939.565\times10^6\cdot0.0253}\ \mathrm{eV}=6895\ \mathrm{eV}$, ולכן
+          $\lambda_0=\frac{2\pi\hbar c}{p_0c}=\frac{2\pi\cdot197.327}{6895}\ \mathrm{nm}=0.180\ \mathrm{nm}$.
+      - kind: computation
+        text: >-
+          $v_g=c\,\frac{p_0c}{m_nc^2}=2.998\times10^8\cdot\frac{6895}{939.565\times10^6}\ \mathrm{m/s}=2.20\times10^3\ \mathrm{m/s}$, ו-$v_{ph}=\frac{v_g}{2}=1.10\times10^3\ \mathrm{m/s}$.
+      - kind: check
+        text: >-
+          בדיקה בלי $p$: $\frac12m_nv_g^2=\frac12\cdot939.565\times10^6\ \mathrm{eV}\cdot\left(\frac{2200}{2.998\times10^8}\right)^2=0.0253\ \mathrm{eV}$.
+          אורך הגל דומה למרחקים בין אטומים בגביש, ולכן נייטרונים תרמיים מתאבכים בגבישים (שיעור 1.4).
+      - kind: result
+        text: '$\lambda_0=0.180\ \mathrm{nm}$; $v_g=2.20\times10^3\ \mathrm{m/s}$; $v_{ph}=1.10\times10^3\ \mathrm{m/s}$.'
+
+  - id: W-4.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.3-1]
+    prompt: >-
+      לכל אחת מהפונקציות הבאות של חלקיק חופשי, קבעו (1) אם אפשר לנרמל אותה, ו-(2) אם היא פונקציה עצמית של
+      $\hat H=\frac{\hat p^2}{2m}$. כאן $k\ne0$, $\sigma>0$, $L>0$.
+
+      (א) $e^{ikx}$.
+
+      (ב) $\sin kx$.
+
+      (ג) $e^{-x^2/4\sigma^2}e^{ikx}$.
+
+      (ד) $e^{ikx}$ עבור $|x|<L$, ואפס מחוץ לקטע.
+
+      (ה) הסיקו: האם יש לחלקיק חופשי מצב פיסיקלי סטציונרי?
+    answer: >-
+      (א), (ב): פונקציות עצמיות, לא ניתנות לנרמול. (ג), (ד): ניתנות לנרמול, לא פונקציות עצמיות. (ה) לא: אין
+      פונקציה עצמית של $\hat H$ החופשי שניתנת לנרמול.
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה עצמית של $\hat H$ החופשי מקיימת $\psi''=-\frac{2mE}{\hbar^2}\psi$ בכל הישר. כל הפתרונות של המשוואה הזו ידועים,
+          ואף אחד מהם אינו דועך בשני הכיוונים.
+      - kind: step
+        text: >-
+          (א) לפי תוצאה 4.3.1 היא פונקציה עצמית, ולפי טענה 4.3.2 אינה ניתנת לנרמול. (ב) $\sin kx=\frac{e^{ikx}-e^{-ikx}}{2i}$,
+          צירוף של שתי פונקציות עצמיות באותה אנרגיה, ולכן פונקציה עצמית; $\int_{-L}^{L}\sin^2kx\,dx=L-\frac{\sin2kL}{2k}\to\infty$.
+      - kind: step
+        text: >-
+          (ג) $|\psi|^2=e^{-x^2/2\sigma^2}$, שהאינטגרל שלו $\sqrt{2\pi}\,\sigma$ סופי. הנגזרת השנייה היא
+          $\left[\left(ik-\frac{x}{2\sigma^2}\right)^2-\frac{1}{2\sigma^2}\right]\psi$, והגורם בסוגריים תלוי ב-$x$, ולכן אין
+          $E$ קבוע עם $\hat H\psi=E\psi$. (ד) $|\psi|^2=1$ על קטע באורך $2L$, אינטגרל $2L$. אבל היא אינה רציפה ב-$\pm L$, ושם
+          $\psi''$ אינה כפולה של $\psi$: היא צירוף של הרבה גלים מישוריים.
+      - kind: step
+        text: >-
+          (ה) לפי $E$: אם $E>0$, הפתרונות $Ae^{ikx}+Be^{-ikx}$, ו-$|\psi|^2$ מחזורית ואינה דועכת (אלא אם $A=B=0$). אם $E=0$,
+          $\psi=a+bx$, שאינה דועכת. אם $E<0$, $\psi=Ae^{\kappa x}+Be^{-\kappa x}$, ואחד המחוברים מתפוצץ בכל כיוון שבו מקדמו
+          אינו אפס. בכל המקרים אין פתרון מנורמל שאינו אפס.
+      - kind: check
+        text: >-
+          זה מתיישב עם תוצאה 4.3.5, שבה החבילה הגאוסית משנה את צורתה: מצב מנורמל של חלקיק חופשי אינו יכול להיות סטציונרי. בבור (שיעור 5.2) המצב שונה: תנאי השפה בוחרים
+          $k$ בדידים, והמצבים העצמיים כן מנורמלים.
+      - kind: result
+        text: >-
+          (א), (ב): עצמיות ולא מנורמלות; (ג), (ד): מנורמלות ולא עצמיות; (ה) לחלקיק חופשי אין מצב פיסיקלי סטציונרי.
+
+  - id: W-4.3-03
+    level: basic
+    objectives: [OBJ-4.3-3]
+    prompt: >-
+      חשבו את זמן ההתפשטות $\tau=\frac{2m\sigma^2}{\hbar}$ של חבילה גאוסית חופשית (עם $\Delta x\,\Delta p=\frac\hbar2$) עבור:
+
+      (א) פרוטון ($m_p=1.6726\times10^{-27}\ \mathrm{kg}$) עם $\sigma=0.500\ \mathrm{nm}$.
+
+      (ב) מולקולת $\mathrm{C_{60}}$ (מסה $720$ יחידות מסה אטומיות, $1\ \mathrm{u}=1.6605\times10^{-27}\ \mathrm{kg}$) עם
+      $\sigma=1.00\ \mathrm{nm}$.
+
+      השתמשו ב-$\hbar=1.0546\times10^{-34}\ \mathrm{J\,s}$ (שלוש ספרות משמעותיות).
+    answer: '(א) $\tau=7.93\ \mathrm{ps}$. (ב) $\tau=22.7\ \mathrm{ns}$.'
+    solution:
+      - kind: theorem
+        text: 'לפי תוצאה 4.3.5, $\tau=\frac{2m\sigma^2}{\hbar}$: ביחידות SI התשובה יוצאת בשניות.'
+      - kind: computation
+        text: >-
+          (א) $\tau=\frac{2\cdot1.6726\times10^{-27}\cdot(0.5\times10^{-9})^2}{1.0546\times10^{-34}}\ \mathrm{s}=7.93\times10^{-12}\ \mathrm{s}=7.93\ \mathrm{ps}$.
+      - kind: computation
+        text: >-
+          (ב) $m=720\cdot1.6605\times10^{-27}\ \mathrm{kg}=1.196\times10^{-24}\ \mathrm{kg}$, ולכן
+          $\tau=\frac{2\cdot1.196\times10^{-24}\cdot10^{-18}}{1.0546\times10^{-34}}\ \mathrm{s}=2.27\times10^{-8}\ \mathrm{s}=22.7\ \mathrm{ns}$.
+      - kind: check
+        text: >-
+          יחידות: $\frac{\mathrm{kg\,m^2}}{\mathrm{J\,s}}=\frac{\mathrm{kg\,m^2}}{\mathrm{kg\,m^2\,s^{-2}\,s}}=\mathrm{s}$. היחס בין (ב) ל-(א) הוא
+          $\frac{720\cdot1.6605}{1.6726}\cdot4=2.86\times10^3$: פי המסה ופי $\sigma^2$.
+      - kind: result
+        text: '(א) $7.93\ \mathrm{ps}$; (ב) $22.7\ \mathrm{ns}$.'
+
+  - id: W-4.3-04
+    level: mid
+    objectives: [OBJ-4.3-2]
+    prompt: >-
+      (א) הראו שבחבילה חופשית $\langle\hat H\rangle=\frac{\langle\hat p\rangle^2+(\Delta p)^2}{2m}$, ושהוא אינו תלוי בזמן.
+
+      (ב) חשבו את $\langle\hat H\rangle$ לחבילה הגאוסית של תוצאה 4.3.5.
+
+      (ג) אלקטרון בחבילה גאוסית עם $\sigma=0.500\ \mathrm{nm}$ ו-$\frac{p_0^2}{2m_e}=10.0\ \mathrm{eV}$. בכמה עולה $\langle\hat H\rangle$ על
+      $10.0\ \mathrm{eV}$? ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$.)
+    answer: >-
+      (ב) $\langle\hat H\rangle=\frac{p_0^2}{2m}+\frac{\hbar^2}{8m\sigma^2}$. (ג) ב-$0.0381\ \mathrm{eV}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat H=\frac{\hat p^2}{2m}$, ולכן $\langle\hat H\rangle=\frac{\langle\hat p^2\rangle}{2m}$; ו-$\langle\hat p^2\rangle$ נקבע מהתפלגות התנע, שקבועה בזמן
+          (תוצאה 4.3.3 (ב)).
+      - kind: step
+        text: >-
+          (א) לפי ההגדרה של אי-ודאות, $(\Delta p)^2=\langle\hat p^2\rangle-\langle\hat p\rangle^2$, כלומר $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2$.
+          חלוקה ב-$2m$ נותנת את הנוסחה. לפי תוצאה 4.3.3 (ב), $|\phi(p,t)|^2$ אינה תלויה בזמן, ולכן גם
+          $\langle\hat p^2\rangle=\int p^2|\phi(p,t)|^2dp$.
+      - kind: computation
+        text: >-
+          (ב) לגאוסיאן $\langle\hat p\rangle=p_0$ ו-$\Delta p=\frac{\hbar}{2\sigma}$ (תוצאה 4.2.8), ולכן
+          $\langle\hat H\rangle=\frac{p_0^2}{2m}+\frac{\hbar^2}{8m\sigma^2}$.
+      - kind: computation
+        text: >-
+          (ג) $\frac{\hbar^2}{8m_e\sigma^2}=\frac{(\hbar c)^2}{8m_ec^2\sigma^2}=\frac{197.327^2}{8\cdot510999\cdot0.25}\ \mathrm{eV}=0.0381\ \mathrm{eV}$.
+      - kind: check
+        text: >-
+          האנרגיה הנוספת חיובית תמיד: גם חבילה עם $p_0=0$ אינה במנוחה, כי $\Delta p>0$. והיא קטנה כש-$\sigma$ גדל, כמו
+          שחבילה רחבה מתקרבת לגל מישורי עם אנרגיה $\frac{p_0^2}{2m}$.
+      - kind: result
+        text: '$\langle\hat H\rangle=\frac{p_0^2}{2m}+\frac{\hbar^2}{8m\sigma^2}$, קבוע בזמן; בדוגמה, $10.0381\ \mathrm{eV}$, כלומר $0.0381\ \mathrm{eV}$ מעל.'
+
+  - id: W-4.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.3-2]
+    prompt: >-
+      שלוש חבילות גלים, בשלושה תווכים: (1) גלים במים עמוקים, $\omega=\sqrt{gk}$; (2) אור בריק, $\omega=ck$; (3) אלקטרון
+      חופשי, $\omega=\frac{\hbar k^2}{2m}$.
+
+      (א) לכל אחת, מצאו את היחס $\frac{v_{ph}}{v_g}$.
+
+      (ב) צופה רץ עם המעטפת. לכל אחת: האם הוא רואה את הפסגות נעות קדימה, אחורה, או עומדות? איפה פסגה "נולדת" ואיפה
+      היא "נעלמת"?
+    answer: >-
+      (א) $2$, $1$, $\frac12$. (ב) מים: קדימה, נולדות בגב ונעלמות בחזית; אור: עומדות; אלקטרון: אחורה, נולדות בחזית ונעלמות
+      בגב.
+    solution:
+      - kind: idea
+        text: >-
+          $v_{ph}=\frac\omega k$ ו-$v_g=\frac{d\omega}{dk}$ (תוצאה 4.3.4). לחזקה $\omega\propto k^n$, $v_g=n\frac{\omega}{k}$, ולכן $\frac{v_{ph}}{v_g}=\frac1n$.
+          במערכת של המעטפת הפסגות נעות ב-$v_{ph}-v_g$.
+      - kind: step
+        text: >-
+          (א) מים: $n=\frac12$, יחס $2$. אור: $n=1$, יחס $1$. אלקטרון: $n=2$, יחס $\frac12$.
+      - kind: step
+        text: >-
+          (ב) מים: $v_{ph}-v_g=v_g>0$, הפסגות עוברות קדימה דרך החבילה: נולדות בגב (שם המעטפת קטנה) ונעלמות בחזית.
+          אור: $v_{ph}-v_g=0$, הפסגות עומדות במקומן בתוך המעטפת. אלקטרון: $v_{ph}-v_g=-\frac{v_g}{2}<0$, הפסגות נעות
+          אחורה: נולדות בחזית ונעלמות בגב.
+      - kind: check
+        text: >-
+          המקרה של המים הוא החידה של מודול 12 בקורס הגלים (פסגה שנולדת בגב הטבעת ועוקפת אותה); לאלקטרון ההפך, כמו שראיתם
+          באיור 4.3א עם $\mathrm{Re}\,\Psi$. ובכל שלושת המקרים $|\Psi|^2$ אינה רואה את הפסגות.
+      - kind: result
+        text: >-
+          $\frac{v_{ph}}{v_g}=2,1,\frac12$; פסגות קדימה (מים), עומדות (אור), אחורה (אלקטרון).
+
+  - id: W-4.3-06
+    level: mid
+    objectives: [OBJ-4.3-2]
+    prompt: >-
+      לחלקיק חופשי יחסותי $E=\sqrt{p^2c^2+m^2c^4}$. נניח, כמו בתוצאה 4.3.1, ש-$E=\hbar\omega$ ו-$p=\hbar k$.
+
+      (א) הראו ש-$v_g=\frac{d\omega}{dk}=\frac{pc^2}{E}$, והראו שזו המהירות של החלקיק (רמז: $p=\gamma mv$, $E=\gamma mc^2$).
+
+      (ב) הראו ש-$v_{ph}\,v_g=c^2$, והסיקו ש-$v_{ph}>c$.
+
+      (ג) בגבול $pc\ll mc^2$, $v_g\to\frac pm$, אבל $v_{ph}$ אינה שואפת ל-$\frac{p}{2m}$. למה, ולמה זה לא סותר את תוצאה 4.3.4?
+    answer: >-
+      (א) $v_g=\frac{pc^2}{E}=v$. (ב) $v_{ph}=\frac Ep$, $v_{ph}v_g=c^2$. (ג) $E$ כולל את אנרגיית המנוחה $mc^2$, קבוע שמשנה את
+      $\omega$ ולא את $\frac{d\omega}{dk}$.
+    solution:
+      - kind: idea
+        text: >-
+          $\frac{d\omega}{dk}=\frac{dE}{dp}$, כי $\omega=\frac E\hbar$ ו-$k=\frac p\hbar$. גוזרים את השורש. מהירות הפאזה רגישה לכל קבוע
+          שמוסיפים לאנרגיה; מהירות החבורה לא.
+      - kind: computation
+        text: >-
+          (א) $\frac{dE}{dp}=\frac{2pc^2}{2\sqrt{p^2c^2+m^2c^4}}=\frac{pc^2}{E}$. עם $p=\gamma mv$ ו-$E=\gamma mc^2$:
+          $\frac{pc^2}{E}=\frac{\gamma mvc^2}{\gamma mc^2}=v$.
+      - kind: computation
+        text: >-
+          (ב) $v_{ph}=\frac\omega k=\frac Ep$, ולכן $v_{ph}v_g=\frac Ep\cdot\frac{pc^2}{E}=c^2$. כיוון ש-$v_g=v<c$ לחלקיק עם מסה,
+          $v_{ph}=\frac{c^2}{v_g}>c$.
+      - kind: step
+        text: >-
+          (ג) $E=mc^2\sqrt{1+\frac{p^2}{m^2c^2}}\approx mc^2+\frac{p^2}{2m}$. אז $v_g=\frac{dE}{dp}\approx\frac pm$, אבל
+          $v_{ph}=\frac Ep\approx\frac{mc^2}{p}$, עצום. ההבדל מ-$\frac{p}{2m}$ הוא הקבוע $mc^2$: הוספת קבוע $V_0$ לאנרגיה מכפילה את
+          $\Psi$ בפאזה גלובלית $e^{-iV_0t/\hbar}$ (דוגמה 2 בשיעור), משנה את $v_{ph}$ ולא את $v_g$ ולא את $|\Psi|^2$. תוצאה 4.3.4
+          מדברת על $v_g$, שמסכים.
+      - kind: check
+        text: '$v_{ph}v_g=c^2$ הוא הקשר של גלי פלזמה במודול 12 בקורס הגלים, עם $\omega_p=\frac{mc^2}{\hbar}$.'
+      - kind: result
+        text: >-
+          $v_g=\frac{pc^2}{E}=v$; $v_{ph}=\frac{c^2}{v}>c$; מהירות הפאזה תלויה באפס של האנרגיה ואינה נמדדת, ומהירות החבורה
+          שואפת ל-$\frac pm$.
+
+  - id: W-4.3-07
+    level: mid
+    objectives: [OBJ-4.3-3]
+    prompt: >-
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\sigma=2.00\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$
+      ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$, $c=2.998\times10^8\ \mathrm{m/s}$).
+
+      (א) חשבו את $\tau$ ב-$\mathrm{fs}$.
+
+      (ב) אחרי כמה זמן הרוחב מוכפל?
+
+      (ג) אחרי כמה זמן $\Delta x=1.00\ \mu\mathrm{m}$? האם כאן משנה אם מחברים את הרוחבים ליניארית או בריבוע?
+    answer: '(א) $\tau=69.1\ \mathrm{fs}$. (ב) $\sqrt3\,\tau=120\ \mathrm{fs}$. (ג) $t=34.6\ \mathrm{ps}$; כמעט לא משנה (ההפרש $0.2\%$).'
+    solution:
+      - kind: computation
+        text: >-
+          (א) $\tau=\frac{2m_ec^2\sigma^2}{(\hbar c)\,c}=\frac{2\cdot510999\cdot4.00}{197.327\cdot2.998\times10^{17}}\ \mathrm{s}=6.91\times10^{-14}\ \mathrm{s}=69.1\ \mathrm{fs}$.
+      - kind: step
+        text: >-
+          (ב) $\sigma\sqrt{1+(t/\tau)^2}=2\sigma$ נותן $(t/\tau)^2=3$, כלומר $t=\sqrt3\,\tau=120\ \mathrm{fs}$.
+      - kind: computation
+        text: >-
+          (ג) $\sqrt{1+(t/\tau)^2}=\frac{1000\ \mathrm{nm}}{2.00\ \mathrm{nm}}=500$, ולכן $t=\tau\sqrt{500^2-1}=69.1\ \mathrm{fs}\cdot500=3.46\times10^{-11}\ \mathrm{s}=34.6\ \mathrm{ps}$.
+          חיבור ליניארי, $\sigma+\frac{\Delta p}{m}t=1\ \mu\mathrm{m}$, היה נותן $t=\tau\cdot499=34.5\ \mathrm{ps}$.
+      - kind: check
+        text: >-
+          כש-$t\gg\tau$ הרוחב ההתחלתי זניח בשתי הנוסחאות, ולכן הן כמעט מסכימות; ההבדל ביניהן חשוב רק סביב $t\sim\tau$. ו-$\tau$
+          גדול פי 4 מזה של $\sigma=1\ \mathrm{nm}$ ($17.3\ \mathrm{fs}$), כמו ש-$\tau\propto\sigma^2$ דורש.
+      - kind: result
+        text: '$\tau=69.1\ \mathrm{fs}$; הכפלה ב-$120\ \mathrm{fs}$; $1\ \mu\mathrm{m}$ אחרי $34.6\ \mathrm{ps}$.'
+
+  - id: W-4.3-08
+    level: exam
+    objectives: [OBJ-4.3-2, OBJ-4.3-3]
+    prompt: >-
+      חלקיק חופשי מתחיל בחבילה הגאוסית של תוצאה 4.3.5 עם $x_0=0$ ו-$p_0=\frac\hbar\sigma$ (כלומר $p_0=2\Delta p$): הוא נע ימינה.
+      נסמן $\Phi(z)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^ze^{-u^2/2}du$; נתון $\Phi(-\sqrt2)=0.0786$ ו-$\Phi(-2)=0.0228$.
+
+      (א) הראו שההסתברות למצוא את החלקיק ב-$x<0$ בזמן $t$ היא $P(t)=\Phi\left(-\frac{2t/\tau}{\sqrt{1+(t/\tau)^2}}\right)$.
+
+      (ב) חשבו את $P(0)$, את $P(\tau)$ ואת הגבול כש-$t\to\infty$.
+
+      (ג) חלקיק קלאסי שנע ימינה מ-$x=0$ אינו נמצא לעולם ב-$x<0$. הסבירו מאיפה בא הגבול של (ב), בעזרת התפלגות התנע.
+    answer: '(ב) $P(0)=\frac12$, $P(\tau)=0.0786$, $P(\infty)=0.0228$. (ג) $P(p<0)=\Phi(-2)$: הרכיבים עם תנע שלילי.'
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 4.3.5, $|\Psi(x,t)|^2$ גאוסיאן עם ממוצע $\mu=\frac{p_0t}{m}$ וסטיית תקן $\sigma(t)$. ההסתברות שמשתנה גאוסי קטן
+          מאפס היא $\Phi\left(\frac{0-\mu}{\sigma(t)}\right)$ (שיעור 0.2, תקנון).
+      - kind: computation
+        text: >-
+          (א) $\frac{\mu}{\sigma(t)}=\frac{p_0t/m}{\sigma\sqrt{1+(t/\tau)^2}}$, ו-$\frac{p_0t}{m\sigma}=\frac{\hbar t}{m\sigma^2}=\frac{2t}{\tau}$, כי
+          $\tau=\frac{2m\sigma^2}{\hbar}$. לכן $P(t)=\Phi\left(-\frac{2t/\tau}{\sqrt{1+(t/\tau)^2}}\right)$.
+      - kind: computation
+        text: >-
+          (ב) $P(0)=\Phi(0)=\frac12$. $P(\tau)=\Phi\left(-\frac{2}{\sqrt2}\right)=\Phi(-\sqrt2)=0.0786$. כש-$t\to\infty$,
+          $\frac{2t/\tau}{\sqrt{1+(t/\tau)^2}}\to2$, ו-$P\to\Phi(-2)=0.0228$.
+      - kind: step
+        text: >-
+          (ג) $|\phi(p)|^2$ גאוסיאן עם ממוצע $p_0=2\Delta p$, ולכן $P(p<0)=\Phi\left(-\frac{p_0}{\Delta p}\right)=\Phi(-2)$: זה בדיוק הגבול.
+          אחרי זמן ארוך, לפי דוגמה 6 בשיעור, המקום מראה את התנע ($x\approx\frac{pt}{m}$), והרכיבים עם $p<0$ נמצאים
+          משמאל. הם היו בחבילה מההתחלה; החבילה "נע ימינה" רק בממוצע.
+      - kind: check
+        text: >-
+          $P(t)$ יורד מ-$\frac12$ (חצי מהחבילה משמאל ב-$t=0$, כי היא סימטרית סביב $0$) אל $0.0228$ ולא אל אפס. P מונוטונית:
+          $\frac{u}{\sqrt{1+u^2}}$ עולה ב-$u$.
+      - kind: result
+        text: '$P(0)=0.5$, $P(\tau)=0.0786$, $P(\infty)=\Phi(-2)=0.0228$, ההסתברות לתנע שלילי.'
+
+  - id: W-4.3-09
+    level: exam
+    objectives: [OBJ-4.3-2, OBJ-4.3-3]
+    prompt: >-
+      תהי $\Psi(x,t)=\frac{1}{\sqrt{2\pi}}\int\tilde\phi(k)e^{i(kx-\omega(k)t)}dk$ חבילה חופשית עם $\tilde\phi$ מרוכזת סביב $k_0$, ונסמן
+      $v_g=\frac{\hbar k_0}{m}$, $\omega_0=\omega(k_0)$.
+
+      (א) הראו, **בלי קירוב**, ש-$\Psi(x,t)=e^{i(k_0x-\omega_0t)}F(x-v_gt,\,t)$, עם
+      $F(y,t)=\frac{1}{\sqrt{2\pi}}\int\tilde\phi(k_0+\kappa)\,e^{i\kappa y-i\hbar\kappa^2t/2m}\,d\kappa$.
+
+      (ב) הראו ש-$F(y,t)$ פותרת את משוואת שרדינגר החופשית במשתנים $y$ ו-$t$, ומצאו את $F(y,0)$ בעזרת $\Psi(y,0)$.
+
+      (ג) הסיקו: הצורה של $|\Psi(x,t)|^2$ היא הצורה של חבילה עם אותו $|\Psi(x,0)|^2$ ועם $\langle p\rangle=0$, מוזזת ב-$v_gt$. מה זה
+      אומר על תלות ההתפשטות ב-$p_0$?
+    answer: >-
+      (ב) $F(y,0)=e^{-ik_0y}\Psi(y,0)$. (ג) $|\Psi(x,t)|^2=|F(x-v_gt,t)|^2$: ההתפשטות אינה תלויה ב-$p_0$.
+    solution:
+      - kind: idea
+        text: >-
+          לחלקיק חופשי הפיתוח $\omega(k_0+\kappa)=\omega_0+v_g\kappa+\frac{\hbar\kappa^2}{2m}$ מדויק (תוצאה 4.3.4, שלב 1). האיבר הריבועי הוא בדיוק
+          יחס הנפיצה של רכיב עם מספר גל $\kappa$, ולכן מה שנשאר אחרי הוצאת הגל הנושא הוא שוב חבילה חופשית.
+      - kind: step
+        text: >-
+          (א) עם $k=k_0+\kappa$, $kx-\omega t=(k_0x-\omega_0t)+\kappa(x-v_gt)-\frac{\hbar\kappa^2t}{2m}$. מוציאים את $e^{i(k_0x-\omega_0t)}$
+          מהאינטגרל, ומה שנשאר הוא $F(x-v_gt,t)$ לפי ההגדרה.
+      - kind: step
+        text: >-
+          (ב) $F(y,t)=\frac{1}{\sqrt{2\pi}}\int\tilde\phi(k_0+\kappa)e^{i(\kappa y-\omega(\kappa)t)}d\kappa$ עם $\omega(\kappa)=\frac{\hbar\kappa^2}{2m}$: זו
+          חבילה חופשית במשקל $\kappa\mapsto\tilde\phi(k_0+\kappa)$, ולפי תוצאה 4.3.3 (א) היא פותרת את משוואת שרדינגר החופשית ב-$(y,t)$.
+          ב-$t=0$, לפי (א), $\Psi(y,0)=e^{ik_0y}F(y,0)$, כלומר $F(y,0)=e^{-ik_0y}\Psi(y,0)$.
+      - kind: step
+        text: >-
+          (ג) $|e^{i(k_0x-\omega_0t)}|=1$, ולכן $|\Psi(x,t)|^2=|F(x-v_gt,t)|^2$. $F$ מתחילה ב-$e^{-ik_0y}\Psi(y,0)$: אותה צפיפות כמו
+          $\Psi(y,0)$, ותנע ממוצע $\langle p\rangle-\hbar k_0=0$ (הכפל ב-$e^{-ik_0y}$ מזיז את $\tilde\phi$ ב-$k_0$). היא מתפתחת לפי משוואת
+          שרדינגר בלי שום זכר ל-$k_0$. לכן הצורה, ובפרט $\Delta x(t)$, אינה תלויה ב-$p_0$; $p_0$ קובע רק את ההזזה $v_gt$.
+      - kind: check
+        text: >-
+          לגאוסיאן זה מה שתוצאה 4.3.5 נותנת: $\sigma(t)$ אינו תלוי ב-$p_0$, והמרכז ב-$x_0+v_gt$. זו "טרנספורמציית גליליי" של מכניקת
+          הקוונטים: מעבר למערכת שנעה ב-$v_g$ מסיר את הגל הנושא.
+      - kind: result
+        text: >-
+          $\Psi(x,t)=e^{i(k_0x-\omega_0t)}F(x-v_gt,t)$ בדיוק, $F$ פתרון חופשי עם $F(y,0)=e^{-ik_0y}\Psi(y,0)$; ההתפשטות אינה תלויה ב-$p_0$.
+
+  - id: W-4.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.3-3]
+    prompt: >-
+      ענן של חלקיקים **קלאסיים** חופשיים: לכל חלקיק מקום התחלתי $X$ ומהירות $V$, משתנים מקריים בלתי תלויים, עם סטיות
+      תקן $\sigma$ ו-$\Delta v$.
+
+      (א) הראו שרוחב הענן בזמן $t$, סטיית התקן של $X+Vt$, הוא $\sqrt{\sigma^2+(\Delta v)^2t^2}$.
+
+      (ב) השוו לתוצאה 4.3.5. מה **קוונטי** בהתפשטות של חבילת גלים, אם ענן קלאסי מתפשט באותה נוסחה?
+
+      (ג) האם חבילה קוונטית היא "ענן של חלקיקים קלאסיים עם מסלולים"? הביאו תופעה אחת מהשיעור שענן כזה אינו מסביר.
+    answer: >-
+      (א) $\mathrm{Var}(X+Vt)=\sigma^2+t^2(\Delta v)^2$. (ב) ב-$\Delta v=\frac{\Delta p}{m}\ge\frac{\hbar}{2m\sigma}$: אי אפשר לבחור
+      $\Delta v=0$. (ג) לא: למשל, הצירוף של שני גלים מישוריים בדוגמה 3 נותן אפסים של צפיפות (התאבכות).
+    solution:
+      - kind: idea
+        text: >-
+          השונות של סכום של משתנים בלתי תלויים היא סכום השונויות, כי האיבר המעורב מתאפס. בצד הקוונטי ההבדל אינו בנוסחה אלא
+          בכך ש-$\Delta v$ אינו חופשי.
+      - kind: computation
+        text: >-
+          (א) עם $\bar X$, $\bar V$ הממוצעים: $X+Vt-(\bar X+\bar Vt)=(X-\bar X)+t(V-\bar V)$. בריבוע ובממוצע:
+          $\sigma^2+t^2(\Delta v)^2+2t\langle(X-\bar X)(V-\bar V)\rangle$. לפי האי-תלות, הממוצע של המכפלה הוא מכפלת הממוצעים,
+          $0\cdot0=0$.
+      - kind: step
+        text: >-
+          (ב) לפי תוצאה 4.3.5, $\Delta x(t)^2=\sigma^2+\left(\frac{\Delta p}{m}\right)^2t^2$: אותה נוסחה עם $\Delta v=\frac{\Delta p}{m}$. הקוונטי הוא
+          ש-$\Delta p\ge\frac{\hbar}{2\sigma}$ (מסקנה 4.2.5): ענן קלאסי יכול להיות עם $\Delta v=0$ ולא להתפשט בכלל, וחבילה קוונטית
+          ברוחב $\sigma$ חייבת פיזור מהירויות של לפחות $\frac{\hbar}{2m\sigma}$, וככל שהיא צרה יותר הוא גדול יותר.
+      - kind: step
+        text: >-
+          (ג) לא. לענן קלאסי צפיפות שהיא סכום של צפיפויות חיוביות, ואין בו התאבכות: אם שני ענני חלקיקים חופפים, הצפיפויות
+          מתחברות. בדוגמה 3, צירוף של שני גלים מישוריים נותן $|\Psi|^2=2+2\cos(\Delta k\,x-\Delta\omega\,t)$, שמתאפס בנקודות; וגם
+          המתאם בין מקום לתנע של תוצאה 4.3.5 נובע מפאזה, לא ממסלולים.
+      - kind: check
+        text: >-
+          במקרה של חבילה גאוסית אחת הדמיון לענן קלאסי מדויק עבור $|\Psi|^2$, ודוגמה 6 בשיעור מנצלת אותו. ההבדל מופיע ברגע
+          שיש יותר מחבילה אחת שחופפות.
+      - kind: result
+        text: >-
+          $\sqrt{\sigma^2+(\Delta v)^2t^2}$; הקוונטי הוא $\Delta v\ge\frac{\hbar}{2m\sigma}$; חבילה אינה ענן מסלולים, כי צירופים
+          מתאבכים.
+
+challenge:
+  - id: W-4.3-c1
+    stars: 1
+    objectives: [OBJ-4.3-3]
+    prompt: >-
+      (א) פרוטון חופשי ממוקם בתוך $\Delta x=10^{-10}\ \mathrm{m}$. העריכו את הזמן שבו החבילה שלו מתפשטת באופן ניכר. חזרו על
+      ההערכה לפרוטון שממוקם בתוך $1\ \mathrm{cm}$. ($m_p=1.6726\times10^{-27}\ \mathrm{kg}$, $\hbar=1.0546\times10^{-34}\ \mathrm{J\,s}$.)
+
+      (ב) חבילת גלים עם תנע ממוצע $p$ מקיימת $\Delta x\,\Delta p\sim\hbar$. הראו שהתנאי $\Delta p\ll p$ מבטיח שהחבילה כמעט אינה
+      מתפשטת בזמן שלוקח לה לעבור על פני נקודה קבועה.
+    answer: >-
+      (א) $\tau=\frac{2m\Delta x^2}{\hbar}\approx3.2\times10^{-13}\ \mathrm{s}$ ו-$3.2\times10^3\ \mathrm{s}$ (כשעה). (ב) היחס בין זמן המעבר
+      לזמן ההתפשטות הוא $\sim\frac{\Delta p}{p}\ll1$.
+    solution:
+      - kind: idea
+        text: >-
+          "מתפשטת באופן ניכר" פירושו שהרוחב גדל בסדר גודל של עצמו: לפי תוצאה 4.3.5 זה קורה בזמן $\sim\tau=\frac{2m\sigma^2}{\hbar}$, או
+          בהערכה בלי גאוסיאן, כשפיזור המהירויות כפול הזמן משתווה לרוחב, $\frac{\Delta p}{m}t\sim\Delta x$.
+      - kind: computation
+        text: >-
+          (א) עם $\sigma=10^{-10}\ \mathrm{m}$: $\tau=\frac{2\cdot1.6726\times10^{-27}\cdot10^{-20}}{1.0546\times10^{-34}}\ \mathrm{s}=3.2\times10^{-13}\ \mathrm{s}$.
+          עם $\sigma=10^{-2}\ \mathrm{m}$, פי $10^{16}$: $3.2\times10^3\ \mathrm{s}$, בערך $53$ דקות.
+      - kind: step
+        text: >-
+          (ב) החבילה עוברת על פני נקודה בזמן $t_{\mathrm{pass}}\sim\frac{\Delta x}{v}=\frac{m\Delta x}{p}$. היא מתפשטת באופן ניכר בזמן
+          $t_s\sim\frac{m\Delta x}{\Delta p}$ (רוחב חלקי פיזור המהירויות). היחס $\frac{t_{\mathrm{pass}}}{t_s}\sim\frac{\Delta p}{p}$, ולכן אם
+          $\Delta p\ll p$, בזמן המעבר הרוחב כמעט לא משתנה.
+      - kind: check
+        text: >-
+          עם $\Delta x\Delta p\sim\hbar$, $t_s\sim\frac{m\Delta x^2}{\hbar}$, אותו סדר גודל כמו $\tau$ (עד גורם 2). והתנאי $\Delta p\ll p$ הוא
+          התנאי "צרה ב-$k$" של תוצאה 4.3.4: $\Delta k\ll k_0$.
+      - kind: result
+        text: >-
+          $\tau\approx3\times10^{-13}\ \mathrm{s}$ ל-$10^{-10}\ \mathrm{m}$ וכשעה ל-$1\ \mathrm{cm}$; $\frac{t_{\mathrm{pass}}}{t_s}\sim\frac{\Delta p}{p}\ll1$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 4'
+      year: 2016
+      problem: 'Problem 1 (Exercises on packets changing shape)'
+      url: 'https://www.ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/63aa28d2a3cf3e7f49c701147195e4a1_MIT8_04S16_ps4_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-4.3-c2
+    stars: 2
+    objectives: [OBJ-4.3-2, OBJ-4.3-3]
+    prompt: >-
+      חלקיק חופשי במסה $m$ נע בממד אחד. ב-$t=0$ פונקציית הגל המנורמלת שלו היא
+      $\psi(x,0)=\left(\frac{\alpha}{\pi}\right)^{1/4}e^{ik_0x-\alpha x^2/2}$, עם $\alpha>0$ ו-$k_0$ ממשי. השתמשו בהתמרה
+      $\tilde\phi(k,t)=\frac{1}{\sqrt{2\pi}}\int\psi(x,t)e^{-ikx}dx$ של תוצאה 4.3.3, ובאינטגרלים
+      $\int e^{-ax^2}e^{-iqx}dx=\sqrt{\frac\pi a}\,e^{-q^2/4a}$ (לכל $a$ מרוכב עם $\mathrm{Re}\,a>0$ ולכל $q$) ו-$\int k^2e^{-k^2/b}dk=\frac b2\sqrt{\pi b}$
+      (לכל $b>0$).
+
+      (א) מצאו את $\tilde\phi(k,t)$ לכל $t>0$ ואת צפיפות ההסתברות $P(k,t)=|\tilde\phi(k,t)|^2$. מהו מספר הגל הסביר ביותר?
+
+      (ב) חשבו את $\psi(x,t)$ ואת $P(x,t)=|\psi(x,t)|^2$. איך המקום הסביר ביותר משתנה בזמן?
+
+      (ג) חשבו את $\langle\hat x\rangle_t$ ואת $\langle\hat p\rangle_t$, והראו ש-$\langle\hat p\rangle_t=m\frac{d\langle\hat x\rangle_t}{dt}$ ו-$\frac{d\langle\hat p\rangle_t}{dt}=m\frac{d^2\langle\hat x\rangle_t}{dt^2}=0$.
+
+      (ד) חשבו את $\langle\hat p^2\rangle_t$ ואת $\langle\hat x^2\rangle_t$, ובדקו את עקרון אי-הוודאות.
+    answer: >-
+      עם $v=\frac{\hbar k_0}{m}$ ו-$\tau=\frac{m}{\hbar\alpha}$: (א) $\tilde\phi(k,t)=(\pi\alpha)^{-1/4}e^{-(k-k_0)^2/2\alpha}e^{-i\hbar k^2t/2m}$,
+      $P(k,t)=\frac{1}{\sqrt{\pi\alpha}}e^{-(k-k_0)^2/\alpha}$, הסביר ביותר $k_0$ בכל זמן. (ב)
+      $P(x,t)=\sqrt{\frac{\alpha}{\pi(1+t^2/\tau^2)}}\exp\left[-\frac{\alpha(x-vt)^2}{1+t^2/\tau^2}\right]$, המקום הסביר ביותר $vt$. (ג)
+      $\langle\hat x\rangle_t=vt$, $\langle\hat p\rangle_t=\hbar k_0$. (ד) $\langle\hat p^2\rangle=\hbar^2\left(k_0^2+\frac\alpha2\right)$,
+      $\langle\hat x^2\rangle_t=v^2t^2+\frac{1+t^2/\tau^2}{2\alpha}$, $\Delta x\,\Delta p=\frac\hbar2\sqrt{1+t^2/\tau^2}\ge\frac\hbar2$.
+    solution:
+      - kind: idea
+        text: >-
+          שלושת הצעדים של תוצאה 4.3.3: התמרה ב-$t=0$, כפל כל רכיב בפאזה $e^{-i\omega(k)t}$, והתמרה חזרה. כל האינטגרלים גאוסיים,
+          ואת הממוצעים קוראים מהתפלגויות נורמליות (שיעור 0.2) בלי לחשב אינטגרלים נוספים.
+      - kind: computation
+        text: >-
+          (א) עם $a=\frac\alpha2$ ו-$q=k-k_0$: $\tilde\phi(k,0)=\frac{1}{\sqrt{2\pi}}\left(\frac\alpha\pi\right)^{1/4}\sqrt{\frac{2\pi}{\alpha}}\,e^{-(k-k_0)^2/2\alpha}=(\pi\alpha)^{-1/4}e^{-(k-k_0)^2/2\alpha}$.
+          לפי תוצאה 4.3.3 (ב), $\tilde\phi(k,t)=\tilde\phi(k,0)e^{-i\hbar k^2t/2m}$, ולכן $P(k,t)=\frac{1}{\sqrt{\pi\alpha}}e^{-(k-k_0)^2/\alpha}$: אינה תלויה
+          בזמן, והמקסימום שלה ב-$k=k_0$.
+      - kind: computation
+        text: >-
+          (ב) לפי תוצאה 4.3.3 (א), עם $k=k_0+\kappa$ ו-$\omega_0=\frac{\hbar k_0^2}{2m}$, המעריך הוא
+          $i(k_0x-\omega_0t)-A\kappa^2+i\kappa(x-vt)$ עם $A=\frac{1}{2\alpha}\left(1+\frac{it}{\tau}\right)$, כי $\frac{\hbar t}{2m}=\frac{1}{2\alpha}\cdot\frac{t}{\tau}$.
+          $\mathrm{Re}\,A>0$, ולכן האינטגרל על $\kappa$ הוא $\sqrt{\frac\pi A}\,e^{-(x-vt)^2/4A}$, ו-$\frac{1}{\sqrt{2\pi}}(\pi\alpha)^{-1/4}\sqrt{\frac\pi A}=\left(\frac\alpha\pi\right)^{1/4}\frac{1}{\sqrt{1+it/\tau}}$.
+          לכן $\psi(x,t)=\left(\frac\alpha\pi\right)^{1/4}\frac{1}{\sqrt{1+it/\tau}}\exp\left[i(k_0x-\omega_0t)-\frac{\alpha(x-vt)^2}{2(1+it/\tau)}\right]$.
+      - kind: computation
+        text: >-
+          $|1+it/\tau|=\sqrt{1+t^2/\tau^2}$ ו-$\mathrm{Re}\frac{1}{1+it/\tau}=\frac{1}{1+t^2/\tau^2}$, ולכן
+          $P(x,t)=\sqrt{\frac{\alpha}{\pi(1+t^2/\tau^2)}}\exp\left[-\frac{\alpha(x-vt)^2}{1+t^2/\tau^2}\right]$: גאוסיאן שהמקסימום שלו ב-$x=vt$. המקום
+          הסביר ביותר נע במהירות קבועה $v=\frac{\hbar k_0}{m}$, מהירות החבורה של תוצאה 4.3.4.
+      - kind: computation
+        text: >-
+          (ג) $P(x,t)$ התפלגות נורמלית עם ממוצע $vt$ ושונות $s^2=\frac{1+t^2/\tau^2}{2\alpha}$ (כי $\frac{1}{2s^2}=\frac{\alpha}{1+t^2/\tau^2}$), ולכן
+          $\langle\hat x\rangle_t=\frac{\hbar k_0t}{m}$. $P(k,t)$ נורמלית עם ממוצע $k_0$ ושונות $\frac\alpha2$, ו-$p=\hbar k$ (שלב 6 בגזירה של תוצאה
+          4.3.3), ולכן $\langle\hat p\rangle_t=\hbar k_0$. אז $m\frac{d\langle\hat x\rangle_t}{dt}=\hbar k_0=\langle\hat p\rangle_t$, ו-$\frac{d\langle\hat p\rangle_t}{dt}=0=m\frac{d^2\langle\hat x\rangle_t}{dt^2}$.
+      - kind: computation
+        text: >-
+          (ד) עם $k=k_0+\kappa$: $\langle k^2\rangle=k_0^2+2k_0\langle\kappa\rangle+\langle\kappa^2\rangle=k_0^2+0+\frac{1}{\sqrt{\pi\alpha}}\cdot\frac\alpha2\sqrt{\pi\alpha}$ (האינטגרל
+          הנתון עם $b=\alpha$), ולכן $\langle\hat p^2\rangle_t=\hbar^2\left(k_0^2+\frac\alpha2\right)$ ו-$\Delta p=\hbar\sqrt{\frac\alpha2}$. במקום,
+          $\langle\hat x^2\rangle_t=\langle\hat x\rangle_t^2+s^2=\frac{\hbar^2k_0^2t^2}{m^2}+\frac{1+t^2/\tau^2}{2\alpha}$. לכן
+          $\Delta x\,\Delta p=\sqrt{\frac{1+t^2/\tau^2}{2\alpha}}\cdot\hbar\sqrt{\frac\alpha2}=\frac\hbar2\sqrt{1+\frac{t^2}{\tau^2}}\ge\frac\hbar2$, עם שוויון רק ב-$t=0$.
+      - kind: check
+        text: >-
+          עם $\alpha=\frac{1}{2\sigma^2}$: $\left(\frac\alpha\pi\right)^{1/4}=(2\pi\sigma^2)^{-1/4}$, $\frac{\alpha x^2}{2}=\frac{x^2}{4\sigma^2}$, $\tau=\frac{m}{\hbar\alpha}=\frac{2m\sigma^2}{\hbar}$,
+          $\Delta x=\sigma\sqrt{1+t^2/\tau^2}$ ו-$\Delta p=\frac{\hbar}{2\sigma}$: בדיוק תוצאה 4.3.5 עם $x_0=0$ ו-$p_0=\hbar k_0$. ב-$t=0$, $\psi(x,t)$ חוזרת
+          ל-$\psi(x,0)$. יחידות: $\alpha x^2$ חסר ממדים, כלומר $\alpha$ הוא אחד חלקי אורך בריבוע, ולכן $\frac{m}{\hbar\alpha}$ הוא זמן.
+      - kind: result
+        text: >-
+          $P(k,t)=\frac{1}{\sqrt{\pi\alpha}}e^{-(k-k_0)^2/\alpha}$ קבועה; $P(x,t)$ גאוסיאן סביב $\frac{\hbar k_0t}{m}$ עם שונות $\frac{1+t^2/\tau^2}{2\alpha}$,
+          $\tau=\frac{m}{\hbar\alpha}$; $\langle\hat p\rangle=\hbar k_0=m\frac{d\langle\hat x\rangle}{dt}$; $\Delta x\,\Delta p=\frac\hbar2\sqrt{1+t^2/\tau^2}$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2021
+      problem: 'August 2021, Problem 4 (Free particle in 1D)'
+      url: 'https://www.ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMFall2021.pdf'
+      verified: '2026-12-10'
+      adapted: true

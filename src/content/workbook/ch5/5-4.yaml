@@ -1,0 +1,519 @@
+# Workbook of lesson 5.4 — the delta well and piecewise potentials.
+# Objectives (src/course.ts):
+#   OBJ-5.4-1  derive the jump condition on psi' at a delta potential
+#   OBJ-5.4-2  find the single bound state of the delta well and its energy
+#   OBJ-5.4-3  solve two delta wells and a well next to a wall; explain the level splitting of a double well
+# Conventions as in the bank: V = -alpha delta(x), kappa0 = m alpha/hbar^2, double well at +-d (separation 2d), wall at
+# x = 0 with the delta at x = b. Every number recomputed on 2026-12-10 with screens/tools/lesson-5-4.py (scipy brentq for
+# the transcendental roots, sympy for the integrals); hbar^2/2m_e = 0.0380998 eV nm^2 and m_mu/m_e = 206.768 from CODATA 2018.
+lesson: '5.4'
+practice:
+  - id: W-5.4-01
+    level: basic
+    objectives: [OBJ-5.4-1]
+    prompt: >-
+      פוטנציאל שהוא סכום של חלק סופי ודלתא: $V(x)=U(x)-\alpha\,\delta(x-x_0)$, כאשר $U$ חסום על קטע סביב $x_0$ (למשל
+      מדרגה שקופצת ב-$x_0$).
+
+      (א) הראו שתנאי הקפיצה של תוצאה 5.4.1 אינו משתנה: $\psi'(x_0^+)-\psi'(x_0^-)=-\frac{2m\alpha}{\hbar^2}\psi(x_0)$.
+
+      (ב) מה תנאי ההתאמה ב-$x_0$ כש-$\alpha=0$?
+    answer: >-
+      (א) האיבר $\int U\psi\,dx$ על קטע ברוחב $2\varepsilon$ חסום ב-$2\varepsilon\max|U|\max|\psi|$ ושואף לאפס, ולכן רק
+      הדלתא תורמת. (ב) $\psi$ ו-$\psi'$ רציפות, כמו בטענה 5.1.2.
+    solution:
+      - kind: idea
+        text: >-
+          חוזרים על הגזירה של תוצאה 5.4.1 עם איבר נוסף, $U\psi$, ומראים שהוא מתנהג כמו איבר האנרגיה: אינטגרל של פונקציה חסומה
+          על קטע שמתכווץ.
+      - kind: step
+        text: >-
+          המשוואה: $\psi''=\frac{2m}{\hbar^2}\left(U-E\right)\psi-\frac{2m\alpha}{\hbar^2}\delta(x-x_0)\psi$. אינטגרציה על
+          $[x_0-\varepsilon,x_0+\varepsilon]$ נותנת באגף שמאל $\psi'(x_0+\varepsilon)-\psi'(x_0-\varepsilon)$, ואיבר הדלתא נותן
+          $\frac{2m\alpha}{\hbar^2}\psi(x_0)$ כפול מינוס אחד, לפי תכונת הסינון ($\psi$ רציפה).
+      - kind: computation
+        text: >-
+          אם $|U|\le M_U$ ו-$|\psi|\le M$ על הקטע, אז
+          $\left|\frac{2m}{\hbar^2}\int_{x_0-\varepsilon}^{x_0+\varepsilon}(U-E)\psi\,dx\right|\le\frac{2m}{\hbar^2}\left(M_U+|E|\right)M\cdot2\varepsilon\to0$.
+      - kind: step
+        text: >-
+          (ב) עם $\alpha=0$ אגף ימין בגבול אפס: $\psi'$ רציפה, וזו בדיוק טענה 5.1.2. קפיצה סופית של $U$ (מדרגה) אינה שוברת את
+          $\psi'$; רק $\psi''$ קופצת.
+      - kind: result
+        text: >-
+          (א) $\psi'(x_0^+)-\psi'(x_0^-)=-\frac{2m\alpha}{\hbar^2}\psi(x_0)$, בלי תלות ב-$U$; (ב) $\psi$ ו-$\psi'$ רציפות.
+
+  - id: W-5.4-02
+    level: basic
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      אלקטרון קשור לבור דלתא בעוצמה $\alpha=0.200\ \mathrm{eV\,nm}$ ($\frac{\hbar^2}{2m_e}=0.0381\ \mathrm{eV\,nm^2}$).
+
+      (א) חשבו את האנרגיה ב-eV ואת אורך הדעיכה ב-nm.
+
+      (ב) מחליפים את האלקטרון במיואון, חלקיק בעל אותו מטען וכבד ממנו פי $206.8$, באותו בור. פי כמה משתנים האנרגיה ואורך
+      הדעיכה? חשבו אותם.
+    answer: >-
+      (א) $E=-0.262\ \mathrm{eV}$, $\frac1{\kappa_0}=0.381\ \mathrm{nm}$. (ב) האנרגיה גדלה פי $206.8$, ל-$E=-54.3\ \mathrm{eV}$,
+      ואורך הדעיכה קטן פי $206.8$, ל-$1.84\times10^{-3}\ \mathrm{nm}$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 5.4.2, $\kappa_0=\frac{m\alpha}{\hbar^2}$ לינארי במסה ו-$E_0=-\frac{m\alpha^2}{2\hbar^2}$ גם הוא לינארי במסה.
+          כותבים אותם בעזרת $\frac{\hbar^2}{2m}$.
+      - kind: computation
+        text: >-
+          (א) $\kappa_0=\frac{\alpha}{2\cdot\hbar^2/2m}=\frac{0.200}{0.0762}\ \mathrm{nm}^{-1}=2.62\ \mathrm{nm}^{-1}$, ולכן
+          $\frac1{\kappa_0}=0.381\ \mathrm{nm}$, ו-$E_0=-\frac{\alpha^2}{4\cdot\hbar^2/2m}=-\frac{0.0400}{0.1524}\ \mathrm{eV}=-0.262\ \mathrm{eV}$.
+      - kind: computation
+        text: >-
+          (ב) $\kappa_0\propto m$ ו-$E_0\propto m$: $E_0=-0.262\cdot206.8\ \mathrm{eV}=-54.3\ \mathrm{eV}$, ו-$\frac1{\kappa_0}=\frac{0.381}{206.8}\ \mathrm{nm}=1.84\times10^{-3}\ \mathrm{nm}$.
+      - kind: check
+        text: >-
+          $E_0=-\frac{\hbar^2\kappa_0^2}{2m}$: עם $\kappa_0$ גדול פי $206.8$ ו-$m$ גדולה פי $206.8$, היחס הוא $\frac{206.8^2}{206.8}=206.8$,
+          אותו מספר. חלקיק כבד יותר קשור חזק יותר ומרוכז יותר באותו בור.
+      - kind: result
+        text: >-
+          אלקטרון: $E=-0.262\ \mathrm{eV}$, $\frac1{\kappa_0}=0.381\ \mathrm{nm}$. מיואון: $E=-54.3\ \mathrm{eV}$, $\frac1{\kappa_0}=1.84\times10^{-3}\ \mathrm{nm}$.
+
+  - id: W-5.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-5.4-1, OBJ-5.4-2]
+    prompt: >-
+      לכל אחת מהפונקציות הבאות (עם $\kappa>0$ ו-$A>0$) קבעו אם היא יכולה להיות מצב קשור של בור דלתא
+      $V=-\alpha\,\delta(x)$, $\alpha>0$, ונמקו.
+
+      (א) $\psi=Ae^{-\kappa|x|}$ עם $\kappa=\kappa_0$.
+
+      (ב) $\psi=-Ae^{-\kappa_0|x|}$, חוד כלפי מטה.
+
+      (ג) $\psi=A\,\mathrm{sgn}(x)\,e^{-\kappa|x|}$.
+
+      (ד) $\psi=Ae^{-\kappa_1x}$ ב-$x>0$ ו-$\psi=Ae^{\kappa_2x}$ ב-$x<0$, עם $\kappa_1\ne\kappa_2$.
+    answer: >-
+      (א) כן. (ב) כן: זה אותו מצב, כפול הפאזה הגלובלית $e^{i\pi}=-1$. (ג) לא: קופצת ב-$0$. (ד) לא: מחוץ ל-$0$ האנרגיה קובעת
+      $\kappa$ אחד לשני הצדדים.
+    solution:
+      - kind: idea
+        text: >-
+          שלוש דרישות: $\psi$ רציפה, הקפיצה ב-$\psi'$ לפי תוצאה 5.4.1, ומחוץ ל-$0$ אותה אנרגיה בשני הצדדים, כלומר אותו
+          $\kappa=\sqrt{-2mE}/\hbar$.
+      - kind: step
+        text: >-
+          (א) זה המצב של תוצאה 5.4.2, עד כדי נרמול. (ב) כאן $\psi(0)=-A<0$, והקפיצה $\psi'(0^+)-\psi'(0^-)=2\kappa_0A=-2\kappa_0\psi(0)$:
+          תנאי הקפיצה מתקיים. החוד כלפי מטה כי $\psi$ שלילית; זה אותו מצב כמו (א), כפול $e^{i\pi}=-1$ (שיעור 2.1).
+      - kind: step
+        text: >-
+          (ג) $\psi(0^-)=-A$ ו-$\psi(0^+)=A$: הפונקציה קופצת, ולפי תוצאה 5.4.1 $\psi$ רציפה תמיד. זה המצב האי-זוגי שאין לבור
+          דלתא.
+      - kind: step
+        text: >-
+          (ד) ב-$x>0$ המשוואה $\psi''=\kappa^2\psi$ עם $\kappa^2=-\frac{2mE}{\hbar^2}$ נותנת $\kappa_1=\kappa$, וב-$x<0$ באותו אופן
+          $\kappa_2=\kappa$. מצב עצמי יש לו אנרגיה אחת, ולכן $\kappa_1=\kappa_2$.
+      - kind: check
+        text: >-
+          (ב) מראה שכיוון החוד אינו נקבע מהפוטנציאל לבדו אלא גם מהסימן של $\psi$: בבור, בכל מקום שבו $\psi>0$ החוד כלפי מעלה, ובו
+          $\psi<0$ כלפי מטה. $|\psi|^2$ זהה ב-(א) וב-(ב).
+      - kind: result
+        text: '(א) כן; (ב) כן, אותו מצב; (ג) לא, לא רציפה; (ד) לא, שני מספרי דעיכה שונים פירושם שתי אנרגיות.'
+
+  - id: W-5.4-04
+    level: mid
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      פונקציית הגל בתנע של המצב הקשור של בור הדלתא.
+
+      (א) גזרו את $\phi(p)=\braket{p|\psi_0}$ עבור $\psi_0=\sqrt{\kappa_0}\,e^{-\kappa_0|x|}$, לפי ההגדרה של שיעור 4.2,
+      $\phi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$.
+
+      (ב) מה ההסתברות שמדידת תנע תיתן $|p|<\hbar\kappa_0$? נתון
+      $\int\frac{du}{(1+u^2)^2}=\frac{u}{2(1+u^2)}+\frac12\arctan u$.
+
+      (ג) חשבו את $\langle\hat p^2\rangle$ מ-$\phi$, והשוו ל-$2m\langle\hat T\rangle$.
+    answer: >-
+      (א) $\phi(p)=\sqrt{\frac2\pi}\,\frac{(\hbar\kappa_0)^{3/2}}{p^2+\hbar^2\kappa_0^2}$. (ב) $\frac12+\frac1\pi=0.818$.
+      (ג) $\langle\hat p^2\rangle=\hbar^2\kappa_0^2=2m\langle\hat T\rangle$.
+    solution:
+      - kind: idea
+        text: >-
+          $\psi_0$ זוגית, ולכן ההתמרה היא אינטגרל של $\cos\frac{px}{\hbar}$ על חצי הקו, אינטגרל סטנדרטי של אקספוננט כפול
+          קוסינוס. אחר כך כל מה שנשאל הוא אינטגרל של $|\phi|^2$, בהצבה $u=\frac{p}{\hbar\kappa_0}$.
+      - kind: computation
+        text: >-
+          (א) החלק האי-זוגי $\sin\frac{px}{\hbar}$ של $e^{-ipx/\hbar}$ נותן אפס, ולכן
+          $$\begin{aligned}\phi(p)&=\frac{2\sqrt{\kappa_0}}{\sqrt{2\pi\hbar}}\int_0^\infty e^{-\kappa_0x}\cos\frac{px}{\hbar}\,dx\\&=\frac{2\sqrt{\kappa_0}}{\sqrt{2\pi\hbar}}\cdot\frac{\kappa_0}{\kappa_0^2+p^2/\hbar^2}\\&=\sqrt{\frac2\pi}\,\frac{(\hbar\kappa_0)^{3/2}}{p^2+\hbar^2\kappa_0^2}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) $|\phi|^2dp=\frac{2}{\pi}\frac{du}{(1+u^2)^2}$ עם $u=\frac{p}{\hbar\kappa_0}$. לפי האינטגרל הנתון,
+          $$\begin{aligned}P&=\frac2\pi\Big[\frac{u}{2(1+u^2)}+\frac12\arctan u\Big]_{-1}^{1}\\&=\frac2\pi\left(\frac12+\frac\pi4\right)=\frac1\pi+\frac12=0.818.\end{aligned}$$
+          ובאותו אינטגרל על כל הקו, $\frac2\pi\cdot\frac\pi2=1$: $\phi$ מנורמלת, כמו שמשפט פרסבל (טענה 4.2.7, שיעור 4.2) דורש.
+      - kind: computation
+        text: >-
+          (ג) $\langle\hat p^2\rangle=\hbar^2\kappa_0^2\cdot\frac2\pi\int\frac{u^2\,du}{(1+u^2)^2}=\hbar^2\kappa_0^2\cdot\frac2\pi\cdot\frac\pi2=\hbar^2\kappa_0^2$.
+          ומהצד השני, $\langle\hat T\rangle=\frac{\hbar^2\kappa_0^2}{2m}=-E_0$ (דוגמה 3 בשיעור), ולכן $2m\langle\hat T\rangle=\hbar^2\kappa_0^2$.
+      - kind: check
+        text: >-
+          יחידות: $(\hbar\kappa_0)^{3/2}/p^2$ ביחידות של אחד חלקי שורש של תנע, כמו פונקציית גל בתנע. ו-$\phi$ דועכת רק כמו
+          $\frac{1}{p^2}$: החוד של $\psi_0$ ב-$0$ נותן תנעים גבוהים; $\langle\hat p^4\rangle$ היה מתבדר.
+      - kind: result
+        text: >-
+          $\phi(p)=\sqrt{\frac2\pi}\,\frac{(\hbar\kappa_0)^{3/2}}{p^2+\hbar^2\kappa_0^2}$; $P(|p|<\hbar\kappa_0)=\frac12+\frac1\pi=0.818$;
+          $\langle\hat p^2\rangle=\hbar^2\kappa_0^2$.
+
+  - id: W-5.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      בבור דלתא כפול רחב ($\kappa_0d\gg1$) מכינים את החלקיק במצב $\psi_L$ של השיעור, מרוכז בבור השמאלי.
+
+      (א) למה $\psi_L$ אינו מצב סטציונרי, אף שכל בור לבדו "קושר" את החלקיק?
+
+      (ב) מעמיקים מעט את הבור הימני בלבד, כך שלבור בודד ימני הרמה נמוכה ב-$\varepsilon$ מזו של השמאלי, עם $\varepsilon\gg\Delta E$.
+      האם החלקיק עדיין עובר כולו לבור הימני? היעזרו בנוסחת רבי (תוצאה 3.5.2).
+
+      (ג) למה הפיצול באמוניה (שיעור 3.5) זעיר, פחות מאלפית של eV?
+    answer: >-
+      (א) הוא צירוף של שתי רמות שונות, $E_{\text{even}}$ ו-$E_{\text{odd}}$. (ב) לא: ההסתברות המרבית בערך
+      $\frac{\Delta E^2}{\varepsilon^2}\ll1$. (ג) מה שעובר הוא אטומים, כבדים פי אלפים מאלקטרון, והפיצול קטן אקספוננציאלית
+      במכפלה של קבוע הדעיכה ברוחב המחסום.
+    solution:
+      - kind: idea
+        text: >-
+          הכול נובע מהתמונה של מערכת שתי רמות בבסיס $\psi_L,\psi_R$: $\hat H=\bar E\,\hat 1-\frac{\Delta E}{2}\sigma_x$. שינוי באחד
+          הבורות מוסיף איבר אלכסוני, וזה המצב של נוסחת רבי.
+      - kind: step
+        text: >-
+          (א) $\psi_L=\frac{\psi_{\text{even}}-\psi_{\text{odd}}}{\sqrt2}$, ושני הרכיבים צוברים פאזות בקצבים שונים,
+          $e^{-iE_{\text{even}}t/\hbar}$ ו-$e^{-iE_{\text{odd}}t/\hbar}$. מצב סטציונרי חייב להיות מצב עצמי, ו-$\psi_L$ אינו כזה כי
+          $E_{\text{even}}\ne E_{\text{odd}}$. "כל בור קושר" נכון לבור בודד; עם שני בורות, הזנב של המצב השמאלי מגיע לבור הימני.
+      - kind: step
+        text: >-
+          (ב) בבסיס $\psi_L,\psi_R$ ההבדל בעומק מוסיף לאלכסון $\pm\frac{\varepsilon}{2}$, כלומר $a=\frac\varepsilon2$ ו-$V=-\frac{\Delta E}{2}$
+          בסימון של תוצאה 3.5.2. ההסתברות המרבית למעבר היא $\frac{V^2}{a^2+V^2}=\frac{\Delta E^2}{\varepsilon^2+\Delta E^2}\approx\frac{\Delta E^2}{\varepsilon^2}\ll1$:
+          החלקיק נשאר כמעט כולו בשמאלי. מעבר מלא קורה רק בתהודה, כששני הבורות זהים.
+      - kind: step
+        text: >-
+          (ג) לפי (ד) של תוצאה 5.4.3, הפיצול פרופורציוני ל-$e^{-2\kappa_0d}$: אקספוננט של קבוע הדעיכה כפול המרחק בין הבורות. באמוניה
+          מה שעובר את המחסום אינו אלקטרון אלא אטומים: בתנועת ההיפוך החנקן ושלושת המימנים זזים זה מול זה, והמסה האפקטיבית
+          (המסה המצומצמת, כ-$2.5$ יחידות מסה אטומית) כבדה פי אלפים מאלקטרון. לכן קבוע הדעיכה מתחת למחסום,
+          $\kappa=\sqrt{2m(V-E)}/\hbar$, גדול מאוד, והאקספוננט זעיר.
+      - kind: check
+        text: >-
+          ב-(ב), כש-$\varepsilon\to0$ חוזרים לתהודה ולהסתברות מרבית $1$, כמו בתוצאה 3.5.3. ב-(ג) הכיוון נכון גם בבדיקת יחידות:
+          $\kappa d$ חסר ממדים, ו-$\kappa\propto\sqrt m$.
+      - kind: result
+        text: >-
+          (א) $\psi_L$ הוא צירוף של שתי רמות שונות; (ב) לא, ההסתברות המרבית $\frac{\Delta E^2}{\varepsilon^2+\Delta E^2}$; (ג) הפיצול
+          אקספוננציאלי בקבוע הדעיכה כפול המרחק, ותנועה של אטומים כבדים דועכת מהר מאוד מתחת למחסום.
+
+  - id: W-5.4-06
+    level: mid
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      בור דלתא $V=-\alpha\,\delta(x-b)$ ליד קיר אינסופי ב-$x=0$. באיזה מרחק $b$, ביחידות של $\frac1{\kappa_0}$, אנרגיית הקשירה
+      היא בדיוק חצי מזו של בור חופשי, $E=\frac{E_0}{2}$? ארבע ספרות משמעותיות. (נתון:
+      $\mathrm{arccoth}\,c=\frac12\ln\frac{c+1}{c-1}$.)
+    answer: '$\kappa_0b=0.8683$.'
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 5.4.4, $\kappa\left(1+\coth\kappa b\right)=2\kappa_0$. כאן $\kappa$ נתון, $\kappa=\frac{\kappa_0}{\sqrt2}$ (כי
+          $E\propto\kappa^2$), והנעלם הוא $b$: המשוואה הופכת למשוואה מפורשת.
+      - kind: computation
+        text: >-
+          מציבים $\kappa=\frac{\kappa_0}{\sqrt2}$: $1+\coth\kappa b=2\sqrt2$, כלומר $\coth\kappa b=2\sqrt2-1=1.8284$. לכן
+          $$\begin{aligned}\kappa b&=\frac12\ln\frac{2\sqrt2}{2\sqrt2-2}=0.6140,\\\kappa_0b&=\sqrt2\cdot0.6140=0.8683.\end{aligned}$$
+      - kind: check
+        text: >-
+          $0.8683>\frac12$, כלומר מעל הסף של תוצאה 5.4.4, כמו שצריך למצב שקיים. והצבה: עם $\kappa_0=1$ ו-$b=0.8683$, פתרון מספרי
+          של $\kappa(1+\coth\kappa b)=2$ נותן $\kappa=0.7071=\frac1{\sqrt2}$.
+      - kind: result
+        text: '$b=\frac{0.8683}{\kappa_0}$.'
+
+  - id: W-5.4-07
+    level: mid
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      (א) לפי (ג) של תוצאה 5.4.3, $E_{\text{even}}<E_0<E_{\text{odd}}$. האם מזה לבד נובע משהו על הממוצע
+      $\frac{E_{\text{even}}+E_{\text{odd}}}{2}$? הראו שבסדר המוביל ב-$e^{-2\kappa_0d}$ הממוצע שווה ל-$E_0$.
+
+      (ב) הראו שבבעיית הקיר של תוצאה 5.4.4 האנרגיה עולה כשהבור מתקרב לקיר: $\frac{dE}{db}<0$.
+    answer: >-
+      (א) לפי שלב 10 בגזירה, $E_{\text{even,odd}}\approx E_0(1\pm2e^{-2\kappa_0d})$, והתיקונים מתבטלים בממוצע. (ב) $\kappa$ עולה
+      עם $b$, ולכן $E=-\frac{\hbar^2\kappa^2}{2m}$ יורדת עם $b$: מתקרבים לקיר, האנרגיה עולה.
+    solution:
+      - kind: idea
+        text: >-
+          (א) הסדר של (ג) אומר רק שהרמות משני צדי $E_0$; את הממוצע נותנים הפיתוחים של שלב 10. (ב) משתמשים בכך שאגף שמאל
+          של משוואת הקוונטיזציה יורד ב-$b$ ועולה ב-$\kappa$.
+      - kind: step
+        text: >-
+          (א) (ג) נותן $E_{\text{even}}<E_0<E_{\text{odd}}$, ומזה לבד אין דבר על הסכום: הרמה התחתונה יכולה לרדת יותר מכפי שהעליונה
+          עולה, או פחות. לפי שלב 10, $E_{\text{even}}\approx E_0(1+2e^{-2\kappa_0d})$ ו-$E_{\text{odd}}\approx E_0(1-2e^{-2\kappa_0d})$, ולכן
+          $\frac{E_{\text{even}}+E_{\text{odd}}}{2}=E_0+O(e^{-4\kappa_0d})$: הממוצע זז רק בסדר השני.
+      - kind: step
+        text: >-
+          (ב) נכתוב $F(\kappa,b)=\kappa\left(1+\coth\kappa b\right)$. לכל $\kappa$ קבוע, $\coth\kappa b$ יורדת ב-$b$, ולכן $F$ יורדת ב-$b$;
+          ו-$F$ עולה ב-$\kappa$ (שלב 6 של תוצאה 5.4.3). אם $b$ גדל, $F(\kappa,b)$ קטן מ-$2\kappa_0$, וכדי להחזיר את השוויון $\kappa$
+          חייב לגדול. לכן $\kappa$ עולה עם $b$, ו-$E=-\frac{\hbar^2\kappa^2}{2m}$ יורדת.
+      - kind: check
+        text: >-
+          (א) במספרים של דוגמה 6 בשיעור: $\frac{-1.6572-1.6227}{2}=-1.6400\ \mathrm{eV}$, ו-$E_0=-1.6404\ \mathrm{eV}$. (ב) בגבולות:
+          כש-$b\to\infty$, $E\to E_0$, וכש-$b\to\frac{1}{2\kappa_0}$, $E\to0$.
+      - kind: result
+        text: >-
+          (א) הממוצע שווה ל-$E_0$ עד תיקון מסדר $e^{-4\kappa_0d}$; (ב) $\frac{dE}{db}<0$: הקיר מעלה את הרמה יותר ככל שהוא קרוב.
+
+  - id: W-5.4-08
+    level: exam
+    objectives: [OBJ-5.4-1, OBJ-5.4-2]
+    prompt: >-
+      בור דלתא על שפה של מדרגה: $V(x)=V_0$ ב-$x<0$, $V(x)=-\alpha\,\delta(x)$ ב-$x=0$, ו-$V(x)=0$ ב-$x>0$, עם $V_0>0$
+      ו-$\alpha>0$. נסמן $g=\frac{2m\alpha}{\hbar^2}$ ו-$q_0=\frac{\sqrt{2mV_0}}{\hbar}$.
+
+      (א) גזרו את התנאי למצב קשור עם $E<0$, והראו ש-$\kappa=\frac{g^2-q_0^2}{2g}$.
+
+      (ב) הראו שיש מצב קשור אם ורק אם $g>q_0$. האם כל בור דלתא על מדרגה קושר?
+
+      (ג) אלקטרון עם $V_0=1.00\ \mathrm{eV}$ ו-$\alpha=0.300\ \mathrm{eV\,nm}$ ($\frac{\hbar^2}{2m_e}=0.0381\ \mathrm{eV\,nm^2}$): מצאו את
+      האנרגיה ב-eV ואת העוצמה המינימלית $\alpha$ שעוד קושרת.
+    answer: >-
+      (א) $\kappa+\sqrt{\kappa^2+q_0^2}=g$, ולכן $\kappa=\frac{g^2-q_0^2}{2g}$. (ב) $\kappa>0$ אם ורק אם $g>q_0$: לא כל בור קושר.
+      (ג) $E=-0.196\ \mathrm{eV}$; $\alpha_{\min}=0.195\ \mathrm{eV\,nm}$.
+    solution:
+      - kind: idea
+        text: >-
+          פוטנציאל קבוע בחלקים עם דלתא בנקודת המעבר: בכל צד אקספוננט דועך, עם קבוע דעיכה אחר בכל צד, ובנקודה עצמה רציפות
+          וקפיצה. לפי W-5.4-01 המדרגה אינה משנה את תנאי הקפיצה.
+      - kind: step
+        text: >-
+          (א) ב-$x>0$: $\psi=Ae^{-\kappa x}$ עם $\kappa=\frac{\sqrt{-2mE}}{\hbar}$. ב-$x<0$: $V_0-E>0$, ו-$\psi=Ae^{\kappa_1x}$ עם
+          $\kappa_1=\frac{\sqrt{2m(V_0-E)}}{\hbar}=\sqrt{\kappa^2+q_0^2}$ (אותו $A$, לפי הרציפות).
+      - kind: computation
+        text: >-
+          הקפיצה: $\psi'(0^+)-\psi'(0^-)=-\kappa A-\kappa_1A=-gA$, ולכן $\kappa+\sqrt{\kappa^2+q_0^2}=g$. מעבירים:
+          $\sqrt{\kappa^2+q_0^2}=g-\kappa$, ומעלים בריבוע: $q_0^2=g^2-2g\kappa$, כלומר $\kappa=\frac{g^2-q_0^2}{2g}$.
+      - kind: step
+        text: >-
+          (ב) מצב קשור דורש $\kappa>0$, כלומר $g>q_0$. (ההעלאה בריבוע לא הוסיפה פתרון: $g-\kappa=\frac{g^2+q_0^2}{2g}>0$.) לא כל בור
+          קושר: הצד של המדרגה דוחה, ובור חלש מדי, $\alpha<\frac{\hbar^2q_0}{2m}$, אינו קושר. כש-$V_0\to0$,
+          $q_0\to0$ וחוזרים ל-$\kappa=\frac g2=\kappa_0$, תוצאה 5.4.2.
+      - kind: computation
+        text: >-
+          (ג) $g=\frac{0.300}{0.0381}\ \mathrm{nm}^{-1}=7.874\ \mathrm{nm}^{-1}$, $q_0=\sqrt{\frac{1.00}{0.0381}}\ \mathrm{nm}^{-1}=5.123\ \mathrm{nm}^{-1}$, ולכן
+          $\kappa=\frac{62.00-26.25}{15.75}\ \mathrm{nm}^{-1}=2.270\ \mathrm{nm}^{-1}$ ו-$E=-0.0381\cdot2.270^2\ \mathrm{eV}=-0.196\ \mathrm{eV}$.
+          הסף: $g>q_0$ פירושו $\alpha>q_0\cdot\frac{\hbar^2}{2m}=5.123\cdot0.0381\ \mathrm{eV\,nm}=0.195\ \mathrm{eV\,nm}$.
+      - kind: check
+        text: >-
+          $\kappa_1=\sqrt{2.270^2+5.123^2}\ \mathrm{nm}^{-1}=5.604\ \mathrm{nm}^{-1}$, ו-$\kappa+\kappa_1=7.874\ \mathrm{nm}^{-1}=g$. בלי המדרגה
+          האנרגיה הייתה $E_0=-\frac{g^2}{4}\cdot0.0381\ \mathrm{eV}=-0.591\ \mathrm{eV}$: המדרגה מעלה את הרמה, כמו הקיר בתוצאה 5.4.4 (הקיר
+          הוא הגבול $q_0\to\infty$, ושם בור בדיוק על הקיר אינו קושר).
+      - kind: result
+        text: >-
+          $\kappa=\frac{g^2-q_0^2}{2g}$, מצב קשור אם ורק אם $g>q_0$; במספרים $E=-0.196\ \mathrm{eV}$ ו-$\alpha_{\min}=0.195\ \mathrm{eV\,nm}$.
+
+  - id: W-5.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      מה קורה למצב האי-זוגי של הבור הכפול בדיוק בסף, $2\kappa_0d=1$, ומעט מעליו?
+
+      (א) הראו שב-$E=0$ ובסף, הפונקציה $\psi=x$ ב-$|x|\le d$ ו-$\psi=d\,\mathrm{sgn}(x)$ ב-$|x|>d$ מקיימת את משוואת שרדינגר
+      בכל קטע ואת תנאי הקפיצה בשתי הדלתאות. האם היא מצב קשור?
+
+      (ב) מעט מעל הסף, $2\kappa_0d=1+\eta$ עם $0<\eta\ll1$, השתמשו ב-$y\coth y\approx1+\frac{y^2}{3}$ (ל-$y$ קטן) והראו ש-$\kappa_{\text{odd}}d\approx\eta$.
+      מה זה אומר על הרוחב של המצב?
+    answer: >-
+      (א) כן היא מקיימת: $\psi'(d^-)=1$, $\psi'(d^+)=0$, וההפרש $\psi'(d^+)-\psi'(d^-)=-1=-2\kappa_0d$. היא אינה מנורמלת, ולכן אינה מצב קשור. (ב)
+      $\kappa_{\text{odd}}\approx2\kappa_0-\frac1d$, כלומר $\kappa d\approx\eta$; אורך הדעיכה $\frac1\kappa\approx\frac d\eta\gg d$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-$E=0$ ו-$V=0$ המשוואה היא $\psi''=0$, ופתרונות הם קווים ישרים. בסף המצב "מתחיל" להופיע, וקצב הדעיכה שלו מתחיל מאפס.
+      - kind: step
+        text: >-
+          (א) בכל קטע $\psi''=0=\frac{2m}{\hbar^2}(V-E)\psi$ עם $V=E=0$. $\psi$ רציפה ב-$\pm d$. ב-$x=d$: $\psi'(d^-)=1$ ו-$\psi'(d^+)=0$,
+          כלומר $\psi'(d^+)-\psi'(d^-)=-1$; תנאי הקפיצה דורש $\psi'(d^+)-\psi'(d^-)=-2\kappa_0\psi(d)=-2\kappa_0d$, ובסף $2\kappa_0d=1$ שני ההפרשים שווים. ב-$x=-d$ לפי האי-זוגיות. אבל
+          $\int|\psi|^2dx=\infty$, כי $|\psi|=d$ עד אינסוף: זה אינו מצב קשור, אלא הגבול שאליו המצב מתקרב.
+      - kind: computation
+        text: >-
+          (ב) $\kappa\left(1+\coth\kappa d\right)=\kappa+\frac1d\,(\kappa d)\coth\kappa d\approx\kappa+\frac1d+\frac{\kappa^2d}{3}$. שוויון ל-$2\kappa_0=\frac{1+\eta}{d}$
+          נותן $\kappa+\frac{\kappa^2d}{3}=\frac\eta d$, ובסדר הראשון $\kappa d\approx\eta$. לכן $E_{\text{odd}}\approx-\frac{\hbar^2\eta^2}{2md^2}$ ו-$\frac1\kappa\approx\frac d\eta$.
+      - kind: check
+        text: >-
+          מספרית, עם $d=1$: $2\kappa_0=1.05$ נותן $\kappa=0.0492$ (הקירוב: $0.05$), ו-$2\kappa_0=1.1$ נותן $0.0969$ (הקירוב: $0.1$).
+          ב-$\eta\to0$ המצב מתפשט על אורך אינסופי ומשתווה ל-(א).
+      - kind: result
+        text: >-
+          (א) הפתרון של $E=0$ קיים בדיוק בסף ואינו מנורמל; (ב) $\kappa_{\text{odd}}d\approx2\kappa_0d-1$, והמצב החדש רחב מאוד, באורך
+          $\frac{d}{2\kappa_0d-1}$, וקשור חלש מאוד.
+
+  - id: W-5.4-10
+    level: exam
+    objectives: [OBJ-5.4-2]
+    prompt: >-
+      חלקיק במצב הקשור של בור הדלתא $V=-\alpha\,\delta(x)$. ברגע $t=0$ העוצמה מוכפלת בבת אחת, $\alpha\to2\alpha$, מהר כל כך
+      שפונקציית הגל אינה מספיקה להשתנות.
+
+      (א) מה ההסתברות שמדידת אנרגיה מיד אחר כך תמצא את החלקיק במצב הקשור של הבור החדש? תשובה מדויקת.
+
+      (ב) חשבו את $\langle\hat H'\rangle$ מיד אחרי השינוי, ביחידות $E_0=-\frac{m\alpha^2}{2\hbar^2}$ (האנרגיה המקורית).
+
+      (ג) מה האנרגיה הממוצעת של החלק שאינו קשור? האם היא בטווח הנכון?
+    answer: >-
+      (א) $\frac89$. (ב) $\langle\hat H'\rangle=3E_0$. (ג) $-5E_0>0$: חיובית, כמו שמצבים שאינם קשורים צריכים.
+    solution:
+      - kind: idea
+        text: >-
+          פונקציית הגל ב-$t=0$ היא עדיין $\psi_0$, אבל ההמילטוניאן אחר. לפי כלל בורן (שיעור 3.1) ההסתברות היא ריבוע המכפלה
+          הפנימית עם המצב העצמי החדש. ב-(ב) $\langle\hat T\rangle$ לא השתנה ו-$\langle\hat V'\rangle$ הוכפל.
+      - kind: computation
+        text: >-
+          (א) המצב החדש $\psi_0'=\sqrt{2\kappa_0}\,e^{-2\kappa_0|x|}$. לכן
+          $$\begin{aligned}\braket{\psi_0'|\psi_0}&=2\sqrt{2}\,\kappa_0\int_0^\infty e^{-3\kappa_0x}dx\\&=\frac{2\sqrt2}{3},\end{aligned}$$
+          וההסתברות $\frac89=0.889$.
+      - kind: computation
+        text: >-
+          (ב) לפי דוגמה 3 בשיעור, $\langle\hat T\rangle=-E_0$ ו-$\langle\hat V\rangle=-\alpha|\psi_0(0)|^2=2E_0$. אחרי השינוי
+          $\langle\hat V'\rangle=-2\alpha|\psi_0(0)|^2=4E_0$, ו-$\langle\hat H'\rangle=-E_0+4E_0=3E_0$.
+      - kind: computation
+        text: >-
+          (ג) האנרגיה של הרמה החדשה $4E_0$ (העוצמה כפולה, $E\propto\alpha^2$). לפי $\langle\hat H'\rangle=\frac89\cdot4E_0+\frac19\bar E_s$:
+          $\bar E_s=9\left(3E_0-\frac{32}{9}E_0\right)=-5E_0$. כיוון ש-$E_0<0$, זה חיובי.
+      - kind: check
+        text: >-
+          מצבים שאינם קשורים בבור החדש הם באנרגיות $E\ge0$ (שיעור 5.1), ולכן הממוצע שלהם חייב להיות חיובי: $-5E_0>0$. וההסתברות
+          $\frac89<1$: המצב הישן אינו מצב עצמי של ההמילטוניאן החדש. אותו $\frac89$ יוצא גם בהקטנה $\alpha\to\frac\alpha2$, כי המכפלה
+          הפנימית $\frac{2\sqrt{\kappa_1\kappa_2}}{\kappa_1+\kappa_2}$ תלויה רק ביחס.
+      - kind: result
+        text: '(א) $P=\frac89$; (ב) $\langle\hat H''\rangle=3E_0$; (ג) $\bar E_s=-5E_0>0$.'
+
+challenge:
+  - id: W-5.4-c1
+    stars: 1
+    objectives: [OBJ-5.4-3]
+    prompt: >-
+      חלקיק במסה $m$ בבור כפול $V(x)=-\alpha\left[\delta(x-a)+\delta(x+a)\right]$, $\alpha>0$, הפעם במרחק קבוע $2a$ בין הבורות
+      ובעוצמה משתנה. נגדיר את הפרמטר חסר הממדים $\lambda=\frac{ma\alpha}{\hbar^2}$ ונמדוד אנרגיות ביחידות $\frac{\hbar^2}{ma^2}$.
+
+      (א) כתבו את משוואות הקוונטיזציה בעזרת $y=\kappa a$ ו-$\lambda$, ואת האנרגיה $\varepsilon=\frac{E}{\hbar^2/ma^2}$ בעזרת $y$.
+
+      (ב) תארו את הגרף של רמות האנרגיה כפונקציה של $\lambda$: מתי יש רמה אחת ומתי שתיים, איפה מופיעה השנייה, ולאילו
+      עקומות פשוטות שואפות הרמות כש-$\lambda$ קטן וכש-$\lambda$ גדול. חשבו את שתי הרמות ב-$\lambda=1$ וב-$\lambda=2$.
+
+      (ג) מצאו נוסחה פשוטה לפיצול בין שתי הרמות כשהמרחק בין הבורות גדול ($\lambda\gg1$), ובדקו אותה ב-$\lambda=3$.
+    answer: >-
+      (א) $y(1+\tanh y)=2\lambda$, $y(1+\coth y)=2\lambda$, $\varepsilon=-\frac{y^2}{2}$. (ב) רמה אחת ל-$\lambda\le\frac12$, שתיים ל-$\lambda>\frac12$; ב-$\lambda=1$
+      $\varepsilon=-0.615,\,-0.317$; ב-$\lambda=2$ $\varepsilon=-2.069,\,-1.921$. (ג) $\Delta\varepsilon\approx2\lambda^2e^{-2\lambda}$; ב-$\lambda=3$ $0.04462$ מול מדויק $0.04463$.
+    solution:
+      - kind: idea
+        text: >-
+          זו תוצאה 5.4.3 עם $d=a$, כתובה ביחידות שבהן המרחק קבוע: $\kappa_0a=\lambda$. הגרף נבנה מהתכונות שהוכחנו (קיום, סף, סדר)
+          ומהגבולות $\lambda\to0$ (בור אחד בעוצמה $2\alpha$) ו-$\lambda\to\infty$ (שני בורות נפרדים).
+      - kind: step
+        text: >-
+          (א) בתוצאה 5.4.3 נכפול את $\kappa(1+\tanh\kappa a)=2\kappa_0$ ב-$a$: $y(1+\tanh y)=2\lambda$, ובאותו אופן $y(1+\coth y)=2\lambda$.
+          $E=-\frac{\hbar^2\kappa^2}{2m}=-\frac{\hbar^2}{ma^2}\cdot\frac{y^2}{2}$, כלומר $\varepsilon=-\frac{y^2}{2}$.
+      - kind: step
+        text: >-
+          (ב) הזוגית קיימת לכל $\lambda>0$. האי-זוגית קיימת אם ורק אם $2\kappa_0a>1$, כלומר $\lambda>\frac12$, ומופיעה ב-$\varepsilon=0$
+          (ב-$y\to0$). כש-$\lambda\to0$, $\tanh y\approx y$ ו-$y\approx2\lambda$: $\varepsilon\approx-2\lambda^2$, הרמה של בור אחד בעוצמה
+          $2\alpha$. כש-$\lambda\to\infty$ שתי הרמות שואפות ל-$-\frac{\lambda^2}{2}$, הרמה של בור בודד, הזוגית מלמטה והאי-זוגית
+          מלמעלה.
+      - kind: computation
+        text: >-
+          פתרון מספרי (חצייה): ב-$\lambda=1$, $y_{\text{even}}=1.1089$ ו-$y_{\text{odd}}=0.7968$, כלומר $\varepsilon=-0.615$ ו-$-0.317$
+          (בור בודד: $-0.5$). ב-$\lambda=2$: $\varepsilon=-2.069$ ו-$-1.921$ (בור בודד: $-2$).
+      - kind: computation
+        text: >-
+          (ג) לפי (ד) של תוצאה 5.4.3: $\Delta E\approx\frac{2\hbar^2\kappa_0^2}{m}e^{-2\kappa_0a}$, וביחידות $\frac{\hbar^2}{ma^2}$:
+          $\Delta\varepsilon\approx2\lambda^2e^{-2\lambda}$. ב-$\lambda=3$: $18e^{-6}=0.04462$; הפתרון המדויק נותן $\varepsilon_{\text{odd}}-\varepsilon_{\text{even}}=-4.47738-(-4.52201)=0.04463$.
+      - kind: check
+        text: >-
+          ב-$\lambda=1$ ($\kappa_0a=1$) הקירוב נותן $2e^{-2}=0.271$ מול $0.297$ מדויק, השגיאה של $9\%$ שהשיעור מזכיר. הרמות
+          משני צדי $\varepsilon_0=-\frac{\lambda^2}{2}$ בכל $\lambda$, כמו ש-(ג) של תוצאה 5.4.3 דורשת.
+      - kind: result
+        text: >-
+          $y(1+\tanh y)=2\lambda$, $y(1+\coth y)=2\lambda$, $\varepsilon=-\frac{y^2}{2}$; שתי רמות מ-$\lambda=\frac12$; $\Delta\varepsilon\approx2\lambda^2e^{-2\lambda}$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 7'
+      year: 2016
+      problem: 'Problem 1 (Two delta functions)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/e56c39618b49183ed4e855ae38e2f0d0_MIT8_04S16_ps7_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-5.4-c2
+    stars: 2
+    objectives: [OBJ-5.4-1, OBJ-5.4-2]
+    prompt: >-
+      חלקיק במסה $m$ בבור אינסופי עם קירות ב-$x=\pm a$, ובמרכזו בור דלתא: $V(x)=-\alpha\,\delta(x)$ ב-$|x|<a$, ו-$V=\infty$
+      ב-$|x|\ge a$. נסמן $g=\frac{2m\alpha}{\hbar^2}$.
+
+      (א) גזרו את תנאי הקפיצה של $\psi'$ ב-$x=0$.
+
+      (ב) הסבירו למה המצבים האי-זוגיים של הבור האינסופי אינם מושפעים מהדלתא, ומה הרמות שלהם.
+
+      (ג) הראו שהמצבים הזוגיים עם $E>0$ מקיימים $\tan ka=\frac{2k}{g}$, כאשר $E=\frac{\hbar^2k^2}{2m}$. הראו שכש-$\alpha$ קטן הרמה
+      התחתונה יורדת בערך ב-$\frac{\alpha}{a}$ ביחס לבור בלי דלתא.
+
+      (ד) הראו שכאשר $ga>2$ מצב היסוד באנרגיה שלילית, ומצאו את המשוואה שלו. מה קורה כשמרחיקים את הקירות, $a\to\infty$?
+
+      (ה) בלי קירות: חשבו את $\langle\hat H\rangle$ של בור הדלתא במצב $\psi_b=\left(\frac{2b}{\pi}\right)^{1/4}e^{-bx^2}$, ומצאו את $b$
+      שנותן לו ערך מינימלי. הראו שהמינימום גבוה מ-$E_0=-\frac{m\alpha^2}{2\hbar^2}$, והסבירו למה זה חייב להיות כך. נתונים
+      $\int e^{-cx^2}dx=\sqrt{\frac\pi c}$ ו-$\int x^2e^{-cx^2}dx=\frac{1}{2c}\sqrt{\frac\pi c}$.
+    answer: >-
+      (א) $\psi'(0^+)-\psi'(0^-)=-g\psi(0)$. (ב) הם מתאפסים ב-$0$: $E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}$ ל-$n$ זוגי, בלי שינוי. (ג) $\Delta E_1\approx-\frac\alpha a$.
+      (ד) $\tanh qa=\frac{2q}{g}$, $E=-\frac{\hbar^2q^2}{2m}$; כש-$a\to\infty$, $q\to\frac g2=\kappa_0$. (ה) $b=\frac{2m^2\alpha^2}{\pi\hbar^4}$,
+      $\langle\hat H\rangle_{\min}=-\frac{m\alpha^2}{\pi\hbar^2}=\frac2\pi E_0>E_0$.
+    solution:
+      - kind: idea
+        text: >-
+          הקירות נותנים $\psi(\pm a)=0$ (שיעור 5.2), והדלתא נותנת קפיצה ב-$0$ (תוצאה 5.4.1). הפוטנציאל זוגי, ולכן לפי משפט 5.1.7
+          מפרידים זוגיים ואי-זוגיים: האי-זוגיים מתאפסים ב-$0$ ואינם מרגישים את הדלתא, והזוגיים כן. ב-(ה), $\langle\hat H\rangle$
+          בכל מצב הוא ממוצע של אנרגיות אפשריות, ולכן אינו יורד מתחת לרמה הנמוכה ביותר.
+      - kind: step
+        text: >-
+          (א) כמו בגזירה של תוצאה 5.4.1: אינטגרציה של $\psi''=-g\,\delta(x)\psi-\frac{2mE}{\hbar^2}\psi$ על $[-\varepsilon,\varepsilon]$ ושאיפה
+          $\varepsilon\to0$ נותנות $\psi'(0^+)-\psi'(0^-)=-g\psi(0)$.
+      - kind: step
+        text: >-
+          (ב) מצב אי-זוגי מקיים $\psi(0)=0$, ולכן הקפיצה אפס: הוא פותר את הבעיה בלי הדלתא. אלה $\sin\frac{n\pi(x+a)}{2a}$ עם $n$ זוגי,
+          המצבים של בור ברוחב $2a$ שמתאפסים במרכז, עם $E_n=\frac{n^2\pi^2\hbar^2}{2m(2a)^2}$.
+      - kind: computation
+        text: >-
+          (ג) זוגי עם $E>0$: $\psi=A\sin k(a-|x|)$, שמתאפס בשני הקירות. $\psi'(0^+)=-Ak\cos ka$ ו-$\psi'(0^-)=+Ak\cos ka$, ולכן
+          $\psi'(0^+)-\psi'(0^-)=-2Ak\cos ka=-gA\sin ka$, כלומר $\tan ka=\frac{2k}{g}$. בלי דלתא ($g\to0$) צריך $\cos ka=0$, $ka=\frac\pi2$. עבור $g$ קטן
+          נכתוב $ka=\frac\pi2-\epsilon$; אז $\tan ka\approx\frac1\epsilon$, ו-$\frac1\epsilon\approx\frac{2}{ga}\cdot\frac\pi2$, כלומר $\epsilon\approx\frac{ga}{\pi}$.
+          $\Delta E=\frac{\hbar^2}{2ma^2}\left[(ka)^2-\frac{\pi^2}{4}\right]\approx-\frac{\hbar^2}{2ma^2}\cdot\pi\epsilon=-\frac{\hbar^2g}{2ma}=-\frac{\alpha}{a}$.
+      - kind: computation
+        text: >-
+          (ד) זוגי עם $E<0$: $\psi=A\sinh q(a-|x|)$ עם $E=-\frac{\hbar^2q^2}{2m}$. הקפיצה: $-2Aq\cosh qa=-gA\sinh qa$, כלומר
+          $\tanh qa=\frac{2q}{g}$. הפונקציה $\frac{\tanh y}{y}$ יורדת מ-$1$ (ב-$y\to0$) לאפס, ולכן יש פתרון $y=qa>0$ של $\frac{\tanh y}{y}=\frac{2}{ga}$
+          אם ורק אם $\frac{2}{ga}<1$, כלומר $ga>2$. כש-$a\to\infty$, $\tanh qa\to1$ ו-$q\to\frac g2=\kappa_0$: בור הדלתא החופשי.
+      - kind: computation
+        text: >-
+          (ה) $\psi_b$ מנורמל. $\langle\hat T\rangle=\frac{\hbar^2}{2m}\int|\psi_b'|^2dx=\frac{\hbar^2b}{2m}$, ו-$\langle\hat V\rangle=-\alpha|\psi_b(0)|^2=-\alpha\sqrt{\frac{2b}{\pi}}$.
+          הנגזרת של $\frac{\hbar^2b}{2m}-\alpha\sqrt{\frac{2b}{\pi}}$ לפי $b$ מתאפסת ב-$\sqrt b=\frac{m\alpha}{\hbar^2}\sqrt{\frac2\pi}$, כלומר
+          $b=\frac{2m^2\alpha^2}{\pi\hbar^4}$, ושם $\langle\hat H\rangle=-\frac{m\alpha^2}{\pi\hbar^2}=\frac2\pi E_0$. כיוון ש-$\frac2\pi<1$ ו-$E_0<0$, זה גבוה מ-$E_0$.
+          למה חייב: לפי שיעור 3.2, $\langle\hat H\rangle$ הוא ממוצע של התוצאות האפשריות של מדידת אנרגיה, משוקלל בהסתברויות; התוצאות
+          הן $E_0$ או אנרגיות של מצבים לא קשורים, $E\ge0$, ולכן $\langle\hat H\rangle\ge E_0$.
+      - kind: check
+        text: >-
+          (ג) מספרית, עם $ga=0.1$: $ka=1.5383$ והירידה $0.0505\frac{\hbar^2}{ma^2}$, מול $\frac{ga}{2}=0.05$ בקירוב. (ד) בסף $ga=2$,
+          $\psi=a-|x|$ ב-$E=0$: $\psi'(0^+)-\psi'(0^-)=-2=-g\psi(0)=-ga$. (ה) הגאוסיאן אין לו חוד, ולכן הוא מצב פחות טוב מ-$e^{-\kappa_0|x|}$,
+          אבל הוא נותן $\frac2\pi=64\%$ מאנרגיית הקשירה.
+      - kind: result
+        text: >-
+          $\psi'(0^+)-\psi'(0^-)=-g\psi(0)$; אי-זוגיים ללא שינוי; $\tan ka=\frac{2k}{g}$ ו-$\Delta E_1\approx-\frac\alpha a$; ב-$ga>2$
+          $\tanh qa=\frac{2q}{g}$; $\langle\hat H\rangle_{\min}=\frac2\pi E_0$.
+    source:
+      name: 'University of Illinois at Urbana-Champaign, Department of Physics, Quantum Mechanics Qualifying Exam'
+      year: 2011
+      problem: 'QMFall11A, Problem 4 (delta-function well in an infinite square well)'
+      url: 'https://ws.engr.illinois.edu/sitemanager/getfile.asp?id=2792'
+      verified: '2026-12-10'
+      adapted: true

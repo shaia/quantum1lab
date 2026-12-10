@@ -1,0 +1,32 @@
+# Videos of lesson 4.3 (the free particle and wave packets). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200,
+# title and channel as below); lengths from the watch page's lengthSeconds (631 s and 583 s); the caption track list of
+# each watch page has a human English track. Found through the MIT OCW 8.04 Spring 2016 resource pages (Lecture 4, L4.4
+# "Group velocity and stationary phase approximation"; Lecture 7, "Time evolution of a free particle wavepacket"; Prof.
+# Barton Zwiebach), whose transcript PDFs are named with these ids and were read in this session. No Hebrew video of wave
+# packets was found in this session.
+- id: v-4-3-mit-group-velocity
+  youtubeId: '-UgQEHHXTRM'
+  title: Group velocity and stationary phase approximation
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת והתמליל של הקטע (הקורס 8.04 ב-MIT, אביב 2016, מרצה: פרופ' ברטון צוויבך): חבילה שבנויה מגלים
+    $e^{i(kx-\omega(k)t)}$ עם משקל מרוכז סביב $k_0$, ומהירות החבורה $\frac{d\omega}{dk}$ בדרך של "הפאזה הסטציונרית".
+    השוו לגזירה של תוצאה 4.3.4, שמפתחת את $\omega(k)$ סביב $k_0$.
+  verified: 2026-12-10
+- id: v-4-3-mit-free-evolution
+  youtubeId: ipXNYnO7yRk
+  title: Time evolution of a free particle wavepacket
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת והתמליל של הקטע מאותו קורס: התפתחות של חבילה חופשית בשלושה צעדים, התמרת פורייה, הוספת הפאזה
+    $e^{-i\omega(k)t}$ והתמרה חזרה, כמו בתוצאה 4.3.3. בסופו הגאוסיאן $e^{-x^2/4a^2}$ והזמן $\frac{2ma^2}{\hbar}$, ה-$\tau$ של
+    תוצאה 4.3.5.
+  verified: 2026-12-10

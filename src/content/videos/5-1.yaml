@@ -1,0 +1,41 @@
+# Videos of lesson 5.1 (the time-independent Schrödinger equation in 1D). Each id verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below). Found through the MIT OCW 8.04 Spring 2016 lecture-videos gallery
+# (Prof. Barton Zwiebach); segment numbers from the OCW file names (L10.4, L12.1, L12.6). Lengths from the watch pages'
+# lengthSeconds (789 s, 754 s, 926 s). Caption tracks were not checked in this session, so `captions` is left empty.
+# No Hebrew video on these topics was found in this session.
+- id: v-5-1-mit-continuity
+  youtubeId: gMnQ21-pjOA
+  title: Comments on the spectrum and continuity conditions
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, מרצה: פרופ' ברטון צוויבך): הערות על הספקטרום ועל
+    תנאי הרציפות של פונקציית הגל ושל הנגזרת שלה. השוו לטענה 5.1.2: באילו פוטנציאלים $\psi'$ רציפה ובאילו לא.
+  verified: 2026-12-10
+- id: v-5-1-mit-nondegeneracy
+  youtubeId: EdXaUfRynx8
+  title: Nondegeneracy of bound states in 1D. Real solutions
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 13
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הרצאה 12): אי-ניוון של מצבים קשורים במימד אחד ופתרונות ממשיים. השוו
+    למשפט 5.1.6 ולטענה 5.1.5.
+  verified: 2026-12-10
+- id: v-5-1-mit-shooting
+  youtubeId: 45M-BtYAcwg
+  title: Energy eigenstates on a generic symmetric potential. Shooting method
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: []
+  start: 0
+  minutes: 15
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הרצאה 12): מצבים עצמיים בפוטנציאל סימטרי כללי ושיטת הירי. השוו
+    לתוצאה 5.1.4, למשפט 5.1.7 ולאיור 5.1א.
+  verified: 2026-12-10

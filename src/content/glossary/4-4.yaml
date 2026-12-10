@@ -17,3 +17,22 @@
     ש-$\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)$, ונשארת צרה לאורך זמן התצפית.
   reject: []
   lesson: '4.4'
+- id: explicit-time-dependence
+  term: תלות מפורשת בזמן
+  en: explicit time dependence
+  symbol: '\partial_t\hat A'
+  definition: >-
+    אופרטור תלוי בזמן במפורש כשהזמן מופיע בהגדרה שלו, כמו $\hat x-\frac{\hat p\,t}{m}$ או $\frac{\hat p^2}{2m}-F(t)\hat x$. האופרטורים
+    $\hat x$, $\hat p$ ו-$\frac{\hat p^2}{2m}+V(\hat x)$ אינם תלויים בזמן במפורש, אף שערכי התצפית שלהם יכולים להשתנות, כי
+    המצב משתנה.
+  reject: []
+  lesson: '4.4'
+- id: virial-theorem
+  term: משפט הוויריאל
+  en: virial theorem
+  symbol: '2\langle\hat T\rangle=\langle\hat xV''(\hat x)\rangle'
+  definition: >-
+    במצב סטציונרי של $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, ערך התצפית של האנרגיה הקינטית $\hat T=\frac{\hat p^2}{2m}$
+    מקיים $2\langle\hat T\rangle=\langle\hat xV'(\hat x)\rangle$. לפוטנציאל $V=c\,|x|^n$ זה $2\langle\hat T\rangle=n\langle V\rangle$.
+  reject: ['משפט הויריאל']
+  lesson: '4.4'

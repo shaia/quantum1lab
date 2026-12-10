@@ -111,7 +111,7 @@ questions:
       - text: '$-V''(\langle\hat x\rangle)$'
         feedback: >-
           זה הכוח במקום הממוצע, לא הממוצע של הכוח. השניים שווים לכל מצב רק כש-$V'$ ליניארי. ב-$V=\lambda x^4$ ובחבילה
-          סביב $x_0$ ברוחב $\sigma$: $\langle V'\rangle=4\lambda(x_0^3+3x_0\sigma^2)\neq4\lambda x_0^3$.
+          גאוסית סביב $x_0$ ברוחב $\sigma$: $\langle V'\rangle=4\lambda(x_0^3+3x_0\sigma^2)\neq4\lambda x_0^3$.
         misconception: MC-c4-ehrenfest-classical-always
       - text: '$+\langle V''(\hat x)\rangle$'
         feedback: >-
@@ -211,7 +211,7 @@ questions:
     domain: [0.5, 2]
     correctFeedback: >-
       נכון. $[\hat p^2,\hat p]=0$ ו-$[\alpha\hat x^3,\hat p]=3i\hbar\alpha\hat x^2$. לכן $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\cdot3i\hbar\alpha\langle\hat x^2\rangle=-3\alpha\langle\hat x^2\rangle$.
-    wrongFeedback: 'השתמשו ב-$[f(\hat x),\hat p]=i\hbar f''(\hat x)$ (שיעור 4.2).'
+    wrongFeedback: 'השתמשו ב-$[f(\hat x),\hat p]=i\hbar f''(\hat x)$ (טענה 4.4.2).'
     commonWrong:
       - expr: '-3*alpha*x^2'
         feedback: >-
@@ -366,7 +366,7 @@ questions:
     domain: [0.5, 2]
     correctFeedback: >-
       נכון. $\frac{d}{dt}\langle\hat p\rangle=-\langle4\lambda\hat x^3\rangle$, ולגאוסיאן $\langle\hat x^3\rangle=a^3+3as^2$. האיבר
-      $3as^2$ הוא התיקון הקוונטי לחוק ניוטון, והוא נעלם רק כש-$s\ll a$.
+      $3as^2$ הוא התיקון לחוק ניוטון שבא מהרוחב של ההתפלגות, והוא זניח רק כש-$s\ll|a|$.
     wrongFeedback: >-
       משפט אהרנפסט נותן $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ממוצע על פני ההתפלגות. חשבו $\langle\hat x^3\rangle$ לגאוסיאן.
     commonWrong:

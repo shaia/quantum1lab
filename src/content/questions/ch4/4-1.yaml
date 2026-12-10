@@ -537,3 +537,36 @@ questions:
           אין חסם כזה: ל-$\langle\hat x^2\rangle$ יש יחידות של אורך בריבוע, וגאוסיאן ברוחב $\sigma$ נותן $\sigma^2$, גדול כרצוננו.
         misconception: MC-c4-normalisable-finite-spread
     hints: ['נסו $|\psi|^2\propto\frac{1}{x^2+a^2}$.']
+
+  # Added with the lesson (2026-12-10): the misconception of its Predict, read |psi|^2 from the graph of Re psi.
+  - id: Q-4.1-real-part-node
+    type: mc
+    objectives: [OBJ-4.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק במצב $\chi(x)=e^{3ix}\phi(x)$, כאשר $\phi(x)=(2\pi)^{-1/4}e^{-x^2/4}$ (המקום ב-$\mathrm{nm}$, ו-$x$ ב-$\mathrm{nm}$
+      גם במעריך). החלק הממשי $\mathrm{Re}\,\chi=\phi(x)\cos3x$ מתאפס ב-$x=\frac{\pi}{6}\ \mathrm{nm}$. מה צפיפות ההסתברות
+      $|\chi|^2$ בנקודה $x=\frac{\pi}{6}\ \mathrm{nm}$?
+    choices:
+      - text: '$|\phi(\pi/6)|^2$, בערך $0.348\ \mathrm{nm}^{-1}$: אותה צפיפות כמו של $\phi$'
+        correct: true
+        feedback: >-
+          נכון. $|\chi|^2=|e^{3ix}|^2|\phi|^2=|\phi|^2$, כי $|e^{3ix}|=1$. היכן ש-$\cos3x=0$, $|\sin3x|=1$, והחלק המדומה
+          נושא את כל הגודל: $|\chi|^2=(\mathrm{Re}\,\chi)^2+(\mathrm{Im}\,\chi)^2=\phi^2(\cos^23x+\sin^23x)$.
+      - text: 'אפס: היכן ש-$\mathrm{Re}\,\chi=0$ אי אפשר למצוא את החלקיק'
+        feedback: >-
+          הצפיפות היא $(\mathrm{Re}\,\chi)^2+(\mathrm{Im}\,\chi)^2$, לא $(\mathrm{Re}\,\chi)^2$. ב-$x=\frac\pi6$ החלק המדומה
+          הוא $\phi\sin\frac\pi2=\phi$, ולכן $|\chi|^2=\phi^2$, בדיוק כמו בלי הפאזה.
+        misconception: MC-c4-real-part-is-density
+      - text: 'חצי מ-$|\phi(\pi/6)|^2$: הצפיפות מתחלקת שווה בשווה בין החלק הממשי למדומה'
+        feedback: >-
+          החלוקה בין $(\mathrm{Re}\,\chi)^2$ ל-$(\mathrm{Im}\,\chi)^2$ משתנה מנקודה לנקודה, אבל הסכום שלהם תמיד
+          $\phi^2(\cos^23x+\sin^23x)=\phi^2$. כאן כל הצפיפות בחלק המדומה.
+        misconception: MC-c4-real-part-is-density
+      - text: 'אי אפשר לדעת בלי לנרמל מחדש את $\chi$, כי הפאזה משנה את הנורמה'
+        feedback: >-
+          $\int|\chi|^2\,dx=\int|\phi|^2\,dx=1$: כפל בפאזה $e^{3ix}$, שערכה המוחלט $1$ בכל נקודה, אינו משנה את הצפיפות
+          ולכן גם לא את הנורמה.
+        misconception: MC-c4-modulus-determines-state
+    hints: ['$|e^{i\theta}|=1$ לכל $\theta$ ממשי.']

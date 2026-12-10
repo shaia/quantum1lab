@@ -1,0 +1,29 @@
+# Videos of lesson 5.4 (the delta well and piecewise potentials). Each id verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below). Found through the MIT OCW 8.04 Spring 2016 lecture list (Lecture 13, L13.1
+# "Delta function potential I: Preliminaries", 16:14, and L13.2 "Delta function potential I: Solving for the bound
+# state", 15:21, Prof. Barton Zwiebach); OCW hosts an English transcript for each (file names carry the YouTube ids).
+# No Hebrew video of the delta well was found in this session.
+- id: v-5-4-mit-delta-prelim
+  youtubeId: vcuY46RwoV0
+  title: 'Delta function potential I: Preliminaries'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 16
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, הרצאה 13, מרצה: פרופ' ברטון צוויבך): הקטע הראשון על
+    פוטנציאל הדלתא, ההכנה לפתרון. השוו לגזירה של תוצאה 5.4.1, ושימו לב לסימון של עוצמת הדלתא בהרצאה.
+  verified: 2026-12-10
+- id: v-5-4-mit-delta-bound
+  youtubeId: 1dW_izzvfOk
+  title: 'Delta function potential I: Solving for the bound state'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הקטע שאחרי הקודם): פתרון המצב הקשור של בור הדלתא. השוו לגזירה של תוצאה
+    5.4.2.
+  verified: 2026-12-10

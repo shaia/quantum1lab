@@ -4,7 +4,8 @@
 #   OBJ-5.3-2  solve them graphically and count the bound states from the depth and width
 #   OBJ-5.3-3  explain penetration into the classically forbidden region and the decay length
 # Bound states: -V0 < E < 0, k = sqrt(2m(E+V0))/hbar, kappa = sqrt(-2mE)/hbar, z = ka, z0 = a sqrt(2 m V0)/hbar.
-# Even: tan z = sqrt(z0^2/z^2 - 1); odd: -cot z = sqrt(z0^2/z^2 - 1); N = floor(2 z0/pi) + 1.
+# Even: tan z = sqrt(z0^2/z^2 - 1); odd: -cot z = sqrt(z0^2/z^2 - 1); N = ceil(2 z0/pi), which is floor(2 z0/pi) + 1
+# whenever 2 z0/pi is not an integer (every z0 in this bank); the lesson explains the threshold case.
 # Roots found with scipy brentq; electron numbers use hbar^2/2m_e = 0.0380998 eV nm^2.
 # Keys recomputed in screens/tools/recompute-ch5.py.
 chapter: 5

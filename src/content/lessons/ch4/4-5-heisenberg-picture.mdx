@@ -1,0 +1,823 @@
+---
+id: '4.5'
+chapter: 4
+order: 5
+title: תמונת הייזנברג וגדלים נשמרים
+subtitle: אותה פיזיקה כשהאופרטורים זזים במקום המצב, משוואת תנועה לאופרטורים, חבילה שנופלת בכוח קבוע בלי לפתור את משוואת שרדינגר, ומה הקשר בין סימטריה לשימור
+minutes: 150
+objectives:
+  - id: OBJ-4.5-1
+    text: להבחין בין תמונת שרדינגר לתמונת הייזנברג ולהראות שהן נותנות אותם ערכי תצפית
+  - id: OBJ-4.5-2
+    text: לפתור את משוואת הייזנברג לחלקיק חופשי ולחלקיק בכוח קבוע
+  - id: OBJ-4.5-3
+    text: לזהות גודל נשמר לפי המחליף שלו עם ההמילטוניאן, ולקשור סימטריה לגודל נשמר
+prerequisites: ['3.3', '3.4', '4.2', '4.3', '4.4']
+videos: [v-4-5-mit-heisenberg, v-4-5-mit-conservation]
+figures: [fig-4-5a]
+---
+
+import PacketLab from '~/sims/PacketLab.astro';
+
+<Spread
+  fig="fig-4-5a"
+  n="4.5א"
+  caption="חבילת גלים גאוסית על קו: חלקיק חופשי, או חלקיק בכוח קבוע $F$, כלומר בפוטנציאל $V=-Fx$ (הקו הישר העבה). בחלון העליון $|\Psi(x,t)|^2$ כשטח מלא, יהלום במקום $\langle x\rangle$, עיגול ריק במקום של חלקיק קלאסי שמתחיל באותו מקום ובאותו תנע, וקו מקווקו בגובה ערך התצפית של האנרגיה, $\langle H\rangle$. בחלון התחתון, לפי הבחירה, $\langle x\rangle$, $\langle p\rangle$ או $\Delta x$ כפונקציה של הזמן, בקו מלא; לצד $\langle x\rangle$ ו-$\langle p\rangle$, בקו מנוקד, המקום והתנע של החלקיק הקלאסי, ולצד $\Delta x$ של חלקיק חופשי הנוסחה $\sigma\sqrt{1+(t/\tau)^2}$ של שיעור 4.3, עם $\tau=2m\sigma^2/\hbar$. היחידות: $\hbar=m=1$, אורכים ביחידות של אורך שרירותי $L_0$, זמן ביחידות $mL_0^2/\hbar$, תנע ביחידות $\hbar/L_0$, אנרגיה ביחידות $\hbar^2/mL_0^2$ וכוח ביחידות $\hbar^2/mL_0^3$. ההתפתחות בזמן מחושבת מספרית על רשת של 512 נקודות: היא עדות לתוצאות של השיעור, לא הוכחה שלהן. בשולי החלון הרשת בולעת את הגל, ולוח הקריאה של הנורמה יורד מ-$1$ רק כשהחבילה מגיעה לשם."
+  figure={PacketLab}
+  figureProps={{ mode: 'ehrenfest', modes: ['free', 'ehrenfest'], potential: 'force', potentials: ['force'], sigma: 0.6, x0: -4, p0: 0, F: 1, bottom: 'p', tasks: ['force-drift'] }}
+>
+
+<Hook title="אטום שנופל, ומשוואה שלא נפתור">
+
+במעבדות של אטומים קרים מודדים את תאוצת הכובד בדיוק של חלקים למיליארד: משחררים ענן של אטומים בוואקום ועוקבים אחריו כשהוא נופל. כדי לתכנן ניסוי כזה צריך לדעת איפה תהיה חבילת הגלים של אטום אחרי זמן נתון, וכמה רחבה היא תהיה.
+
+לכאורה זו משימה למשוואת שרדינגר עם הפוטנציאל $V=-Fx$ של כוח קבוע. אבל זו משוואה קשה: הפתרונות הסטציונריים שלה הם פונקציות מיוחדות (פונקציות איירי) שהקורס לא יפתח, ועוד צריך לפרק לפיהן את המצב ההתחלתי.
+
+בשיעור הזה נקבל את התשובה בכמה שורות, בלי לפתור את המשוואה. הרעיון: בכל ערך תצפית $\braket{\psi(t)|\hat A|\psi(t)}$ אפשר להעביר את כל התלות בזמן מהמצב אל האופרטור. אז המצב נשאר קבוע, והאופרטורים הם שמקיימים משוואות תנועה, ולמקום ולתנע הן נראות כמו המשוואות של ניוטון.
+
+</Hook>
+
+<Predict
+  id="pred-4-5"
+  prompt="חבילת גלים גאוסית ברוחב $\sigma$ מתחילה עם $\langle\hat p\rangle=0$. במקרה אחד היא חלקיק חופשי. במקרה האחר פועל עליה כוח קבוע $F$, למשל כוח הכובד, והיא נופלת. איך משתווה הרוחב $\Delta x(t)$ של החבילה הנופלת לרוחב של החבילה החופשית באותו זמן $t$?"
+  choices={[
+    'החבילה הנופלת רחבה יותר: היא נעה מהר יותר ויותר, וחבילה מהירה מתפשטת מהר יותר.',
+    'החבילה הנופלת צרה יותר: הכוח דוחף את כל חלקיה באותו כיוון ומאט את ההתפשטות.',
+    'החבילה הנופלת אינה מתפשטת כלל: כל חלקיה מקבלים אותה תאוצה, והיא נופלת כגוף שלם.',
+    'הרוחבים שווים בכל רגע, לכל ערך של $F$.',
+  ]}
+  answer={3}
+>
+
+נחזור לשאלה הזו אחרי שנפתור את משוואות התנועה, בפסקה "בחזרה לניבוי".
+
+</Predict>
+
+<Explore title="מה משתנה ומה לא">
+
+<Step fig="fig-4-5a" set={{ mode: 'free', potential: 'free', sigma: 0.6, x0: -4, p0: 0, t: 0, playing: false, bottom: 'dx' }} id="explore-free">
+
+באיור חבילה גאוסית חופשית ברוחב $\sigma=0.6$, במנוחה סביב $x=-4$. בחלון התחתון $\Delta x$ כפונקציה של הזמן. לחצו ▶ ועקבו אחרי לוח הקריאה: אילו מבין $\langle x\rangle$, $\langle p\rangle$, $\Delta x$ ו-$\Delta p$ משתנים, ואילו לא? עצרו ב-$t=3$ ורשמו את $\Delta x$.
+
+</Step>
+
+<Step fig="fig-4-5a" set={{ mode: 'ehrenfest', potential: 'force', sigma: 0.6, x0: -4, p0: 0, F: 1, t: 0, playing: false, bottom: 'p' }} id="explore-force">
+
+עכשיו אותה חבילה בכוח קבוע $F=1$: הפוטנציאל יורד ימינה, והחבילה "נופלת" ימינה. בחלון התחתון $\langle p\rangle(t)$, ולידו התנע של חלקיק קלאסי.
+
+**משימה:** שנו בעצמכם את $F$ במחוון לערך אחר (למשל $F=0.5$ או $F=-1$), הפעילו את האיור, ותנו לו לרוץ אחרי $t=2$. מה הצורה של העקומה $\langle p\rangle(t)$, ואיך היא תלויה ב-$F$? צעדי הטקסט מזיזים את האיור בעצמם, אבל המשימה נספרת רק כשאתם משנים את $F$.
+
+</Step>
+
+<Step fig="fig-4-5a" set={{ mode: 'ehrenfest', potential: 'force', sigma: 0.6, x0: -4, p0: 0, F: 1, t: 0, playing: false, bottom: 'dx' }} id="explore-width">
+
+אותה חבילה בכוח $F=1$, והפעם בחלון התחתון $\Delta x(t)$. הזיזו את המחוון של הזמן ל-$t=3$ והשוו את $\Delta x$ למספר שרשמתם בצעד הראשון. נסו גם $F=0.5$ ו-$F=1.5$. השוו לתשובה שבחרתם בניבוי.
+
+</Step>
+
+</Explore>
+
+<Explain title="שתי תמונות של אותה תורה" id="pictures-section">
+
+<Step fig="fig-4-5a" set={{ mode: 'free', potential: 'free', sigma: 0.6, x0: -4, p0: 1, t: 0, playing: true, bottom: 'x' }} id="pictures">
+
+<Note>
+**שני סוגים של תוצאות ממוספרות.** בשיעור הזה **טענה** היא טענה מתמטית, ואחריה **הוכחה**. **תוצאה** היא תוצאה פיסיקלית שנובעת מהנחות היסוד וממשוואת שרדינגר, ואחריה **גזירה**. בשני המקרים כל צעד מנומק.
+</Note>
+
+**אופרטור ההתפתחות על קו.** בשיעור 3.4 בנינו את <Term id="time-evolution-operator">אופרטור ההתפתחות בזמן</Term> $\hat U(t)=e^{-i\hat Ht/\hbar}$ מהפירוק הספקטרלי של $\hat H$, במרחב סופי-ממדי. בפרק 4 $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ פועל על פונקציות על הקו, ואין לו בסיס עצמי סופי. כמו בבסיס הרציף של שיעור 4.1, נעבוד ברמה של פיזיקאים: $\hat U(t)$ הוא האופרטור שמעביר כל מצב התחלתי $\ket{\psi(0)}$ לפתרון $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$ של משוואת שרדינגר (הנחה 3.4.1), ונשתמש בתכונות שהוכחנו בתוצאה 3.4.3 בממד סופי:
+
+- $\hat U(t)$ אוניטרי, ו-$\hat U(t)^\dagger=\hat U(-t)=\hat U(t)^{-1}$; לכן $\hat U\hat U^\dagger=\hat U^\dagger\hat U=\hat 1$.
+- $i\hbar\frac{d\hat U}{dt}=\hat H\hat U$: זו משוואת שרדינגר, כשמפעילים את שני האגפים על כל $\ket{\psi(0)}$.
+- $\hat U(t)$ הוא פונקציה של $\hat H$, ולכן מתחלף איתו (טענה 2.4.6 (ד)): $\hat H\hat U=\hat U\hat H$.
+
+לחלקיק חופשי אפשר לראות את שלושתן ישירות: לפי תוצאה 4.3.3, בבסיס התנע $\hat U(t)$ רק כופל כל רכיב במספר $e^{-i\omega(k)t}$ שערכו המוחלט $1$.
+
+מהתכונה השנייה, בצמוד (טענה 2.3.4 (ב), (ג); $\hat H^\dagger=\hat H$):
+
+$$
+\frac{d\hat U}{dt}=-\frac{i}{\hbar}\hat H\hat U,\qquad\frac{d\hat U^\dagger}{dt}=\frac{i}{\hbar}\hat U^\dagger\hat H .
+$$
+
+עד עכשיו חשבנו ערכי תצפית כך: המצב זז, $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$, והאופרטור של הגודל הנצפה, $\hat x$ או $\hat p$, קבוע. זו <Term id="schrodinger-picture">תמונת שרדינגר</Term>. אבל ערך תצפית הוא מספר אחד, $\braket{\psi(t)|\hat A|\psi(t)}$, ואפשר לקבץ את הגורמים שלו אחרת.
+
+**הגדרה 4.5.1 (<Term id="heisenberg-picture">תמונת הייזנברג</Term>).** לכל אופרטור $\hat A$ שאינו תלוי בזמן נגדיר את **האופרטור בתמונת הייזנברג**
+
+$$
+\begin{aligned}
+\hat A_H(t)&=\hat U^\dagger(t)\,\hat A\,\hat U(t)\\
+&=e^{i\hat Ht/\hbar}\,\hat A\,e^{-i\hat Ht/\hbar} .
+\end{aligned}
+$$
+
+בתמונת הייזנברג המצב קבוע, $\ket{\psi(0)}$, וכל התלות בזמן נמצאת באופרטורים $\hat A_H(t)$. ב-$t=0$, $\hat U(0)=\hat 1$, ולכן $\hat A_H(0)=\hat A$: בזמן אפס שתי התמונות זהות. את $\hat A$ עצמו נקרא מעכשיו "האופרטור בתמונת שרדינגר".
+
+**דוגמה ודוגמה נגדית.** אם $\hat A$ מתחלף עם $\hat H$, הוא מתחלף גם עם $\hat U$, ואז $\hat A_H(t)=\hat U^\dagger\hat U\hat A=\hat A$: האופרטור אינו זז. בפרט $\hat H_H(t)=\hat H$. לעומת זאת, לחלקיק חופשי $\hat x_H(t)\ne\hat x$: לפי תוצאה 4.3.4 מרכז החבילה זז, ובאיור, בצעד הזה, $\langle x\rangle$ גדל מהערך ההתחלתי $\langle x\rangle=-4$, עם $\langle p\rangle=1$. אילו $\hat x_H(t)$ היה $\hat x$, הערך $\braket{\psi(0)|\hat x_H(t)|\psi(0)}$ לא היה משתנה. את $\hat x_H(t)$ עצמו נמצא בתוצאה 4.5.4.
+
+**טענה 4.5.2 (שתי התמונות נותנות אותן תחזיות).** יהי $\hat A$ גודל נצפה עם הפירוק הספקטרלי $\hat A=\sum_aa\,\hat P_a$ (משפט 2.4.3), ויהי $\ket{\psi(0)}$ מצב מנורמל. לכל $t$:
+
+(א) $\braket{\psi(t)|\hat A|\psi(t)}=\braket{\psi(0)|\hat A_H(t)|\psi(0)}$.
+
+(ב) $\hat A_H(t)=\sum_aa\,\hat P_{a,H}(t)$, כאשר $\hat P_{a,H}(t)=\hat U^\dagger\hat P_a\hat U$ הם אופרטורי היטל עם $\hat P_{a,H}\hat P_{b,H}=\delta_{ab}\hat P_{a,H}$ ו-$\sum_a\hat P_{a,H}=\hat 1$. לכן ל-$\hat A_H(t)$ יש אותם ערכים עצמיים כמו ל-$\hat A$, עם הווקטורים העצמיים $\hat U^\dagger(t)\ket a$.
+
+(ג) ההסתברות שמדידה של $\hat A$ בזמן $t$ תיתן $a$ היא $\braket{\psi(t)|\hat P_a|\psi(t)}=\braket{\psi(0)|\hat P_{a,H}(t)|\psi(0)}$: אותו מספר בשתי התמונות.
+
+**הוכחה.** הרעיון: ב-(א) זה אותו מספר, בסוגריים אחרים. ב-(ב) צריך את האוניטריות: $\hat U\hat U^\dagger=\hat 1$ נותן ל-$\hat A_H$ את אותו מבנה ספקטרלי כמו ל-$\hat A$, ולכן גם $\hat A_H(t)$ הוא גודל נצפה כשר, עם אותן תוצאות אפשריות.
+
+**1. (א).** הברא של $\hat U\ket{\psi(0)}$ הוא $\bra{\psi(0)}\hat U^\dagger$ (הגדרה 2.3.3). מכפלת אופרטורים אסוציאטיבית, ולכן
+
+$$
+\begin{aligned}
+&\braket{\psi(t)|\hat A|\psi(t)}\\
+&=\bra{\psi(0)}\hat U^\dagger\,\hat A\,\hat U\ket{\psi(0)}\\
+&=\bra{\psi(0)}\big(\hat U^\dagger\hat A\hat U\big)\ket{\psi(0)}\\
+&=\braket{\psi(0)|\hat A_H(t)|\psi(0)} .
+\end{aligned}
+$$
+
+**2. (ב), הרמיטיות.** לפי טענה 2.3.4 (ב) ו-(ה), $(\hat U^\dagger\hat P_a\hat U)^\dagger=\hat U^\dagger\hat P_a^\dagger\hat U=\hat U^\dagger\hat P_a\hat U$.
+
+**3. (ב), מכפלות.** מכניסים $\hat U\hat U^\dagger=\hat 1$ באמצע, ולפי משפט 2.4.3 (ג):
+
+$$
+\begin{aligned}
+\hat P_{a,H}\hat P_{b,H}&=\hat U^\dagger\hat P_a\hat U\hat U^\dagger\hat P_b\hat U\\
+&=\hat U^\dagger\hat P_a\hat P_b\hat U=\delta_{ab}\hat P_{a,H} .
+\end{aligned}
+$$
+
+עם $a=b$ זה $\hat P_{a,H}^2=\hat P_{a,H}$, ועם שלב 2 זה אופרטור היטל (הגדרה 2.3.7 (ג)).
+
+**4. (ב), סכומים.** $\sum_a\hat P_{a,H}=\hat U^\dagger\big(\sum_a\hat P_a\big)\hat U=\hat U^\dagger\hat U=\hat 1$, ו-$\hat A_H=\hat U^\dagger\big(\sum_aa\hat P_a\big)\hat U=\sum_aa\hat P_{a,H}$. ואם $\hat A\ket a=a\ket a$, אז
+
+$$
+\begin{aligned}
+\hat A_H\,\hat U^\dagger\ket a&=\hat U^\dagger\hat A\,\hat U\hat U^\dagger\ket a\\
+&=\hat U^\dagger\hat A\ket a=a\,\hat U^\dagger\ket a .
+\end{aligned}
+$$
+
+**5. (ג).** לפי כלל בורן (הנחה 3.1.3) ההסתברות היא $\braket{\psi(t)|\hat P_a|\psi(t)}$, ולפי (א) עם $\hat P_a$ במקום $\hat A$ זה $\braket{\psi(0)|\hat P_{a,H}(t)|\psi(0)}$. $\blacksquare$
+
+**שתי תמונות, פיזיקה אחת.** אין ניסוי שמבדיל בין התמונות: כל תחזית של התורה היא הסתברות או ערך תצפית, ולפי טענה 4.5.2 הם זהים. ההבדל הוא רק במה שנוח לחשב. לגדלים בעלי ערכים רציפים, כמו המקום, ההסתברויות הן צפיפויות, והטענה נכונה באותה צורה ברמה של שיעור 4.1: הצפיפות $|\braket{x|\psi(t)}|^2$ שווה ל-$|\braket{\hat U^\dagger x|\psi(0)}|^2$, כאשר $\hat U^\dagger\ket x$ הוא הווקטור העצמי של $\hat x_H(t)$ בערך $x$.
+
+<Note kind="warn">
+**שתי טעויות בתמונת הייזנברג.**
+
+**להזיז גם את המצב וגם את האופרטור.** $\braket{\psi(t)|\hat A_H(t)|\psi(t)}=\braket{\psi(0)|\hat U^\dagger\hat U^\dagger\hat A\hat U\hat U|\psi(0)}$, ולפי תוצאה 3.4.3 (ג) $\hat U(t)\hat U(t)=\hat U(2t)$: זה ערך התצפית בזמן $2t$. ההתפתחות נספרה פעמיים.
+
+**להפוך את הסדר.** $e^{-i\hat Ht/\hbar}\hat A\,e^{i\hat Ht/\hbar}=\hat U\hat A\hat U^\dagger$, וזה $\hat A_H(-t)$, כי $\hat U(t)=\hat U(-t)^\dagger$: ערך התצפית בזמן $t'=-t$. כדי לזכור את הסדר: $\hat U$ צריך לפעול ראשון על $\ket{\psi(0)}$, ולכן הוא מימין ל-$\hat A$.
+</Note>
+
+</Step>
+
+<Step fig="fig-4-5a" set={{ mode: 'free', potential: 'free', sigma: 0.6, x0: -4, p0: 1, t: 2, playing: false, bottom: 'dx' }} id="heisenberg-operators">
+
+כדי לעבוד עם אופרטורים בתמונת הייזנברג צריך לדעת איך מכפילים אותם ומה המחליפים שלהם. התשובה: בדיוק כמו בתמונת שרדינגר.
+
+**טענה 4.5.2א (כפל ומחליפים בתמונת הייזנברג).** לכל אופרטורים $\hat A,\hat B$ ומספר $c$, בכל זמן $t$:
+
+(א) $(\hat A\hat B)_H=\hat A_H\hat B_H$, $(\hat A+c\hat B)_H=\hat A_H+c\hat B_H$ ו-$(\hat 1)_H=\hat 1$.
+
+(ב) אם $[\hat A,\hat B]=\hat C$, אז $[\hat A_H,\hat B_H]=\hat C_H$. בפרט $[\hat x_H(t),\hat p_H(t)]=i\hbar\hat 1$ בכל זמן.
+
+(ג) אם $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ ו-$V$ פולינום, אז $\hat H=\hat H_H(t)=\frac{\hat p_H(t)^2}{2m}+V\big(\hat x_H(t)\big)$.
+
+**הוכחה.** הרעיון: בכל מכפלה מכניסים $\hat 1=\hat U\hat U^\dagger$ בין הגורמים, וכל גורם הופך לגורם בתמונת הייזנברג.
+
+**1. (א).**
+
+$$
+\begin{aligned}
+\hat A_H\hat B_H&=\hat U^\dagger\hat A\hat U\hat U^\dagger\hat B\hat U\\
+&=\hat U^\dagger\hat A\hat B\hat U=(\hat A\hat B)_H .
+\end{aligned}
+$$
+
+הסכום לפי הלינאריות של המכפלה, ו-$\hat U^\dagger\hat 1\hat U=\hat U^\dagger\hat U=\hat 1$.
+
+**2. (ב).** לפי (א), $[\hat A_H,\hat B_H]=(\hat A\hat B)_H-(\hat B\hat A)_H=([\hat A,\hat B])_H=\hat C_H$. עם יחס החילוף הקנוני (משפט 4.2.4), $\hat C=i\hbar\hat 1$, ו-$(i\hbar\hat 1)_H=i\hbar\hat 1$ לפי (א).
+
+**3. (ג).** $\hat H$ מתחלף עם $\hat U$, ולכן $\hat H_H=\hat U^\dagger\hat U\hat H=\hat H$. לפי (א), $(\hat p^2)_H=\hat p_H^2$, ולכל $n$ באינדוקציה $(\hat x^n)_H=\hat x_H^{\,n}$; לכן לכל פולינום $V$, $V(\hat x)_H=V(\hat x_H)$, ו-$\hat H_H=\frac{\hat p_H^2}{2m}+V(\hat x_H)$. $\blacksquare$
+
+לפוטנציאל שאינו פולינום, (ג) נכונה כשמגדירים $V(\hat x_H)$ דרך הערכים העצמיים, כמו בהגדרה 2.4.5 (ההיטלים של $\hat x_H$ הם $\hat U^\dagger\hat P\hat U$ לפי טענה 4.5.2 (ב)); נשתמש בה ברמה הזו.
+
+**המשמעות.** אופרטורים בתמונת הייזנברג מקיימים את כל היחסים האלגבריים של האופרטורים שמהם באו, באותו זמן $t$. על אופרטורים **בזמנים שונים** אין הבטחה כזו: $\hat x_H(t)$ ו-$\hat x_H(0)=\hat x$ הם שני אופרטורים שונים, ואין סיבה שיתחלפו. ומשפט רוברטסון (משפט 3.3.2) חל על כל שני גדלים נצפים, גם על שניים בזמנים שונים: $\Delta x(t)\,\Delta x(0)\ge\frac12\left|\langle[\hat x_H(t),\hat x]\rangle\right|$, כשכל ערכי התצפית במצב $\ket{\psi(0)}$.
+
+</Step>
+
+</Explain>
+
+<Explain title="משוואת הייזנברג" id="equation-section">
+
+<Step fig="fig-4-5a" set={{ mode: 'ehrenfest', potential: 'force', sigma: 0.6, x0: -4, p0: 0, F: 1, t: 0, playing: true, bottom: 'p' }} id="heisenberg-equation">
+
+בתמונת שרדינגר המצב מקיים משוואה דיפרנציאלית, משוואת שרדינגר. בתמונת הייזנברג המצב קבוע, ולכן האופרטורים הם שצריכים משוואת תנועה.
+
+**תוצאה 4.5.3 (<Term id="heisenberg-equation">משוואת הייזנברג</Term>).** יהי $\hat H$ אינו תלוי בזמן, ו-$\hat A$ אופרטור שאינו תלוי בזמן במפורש. אז
+
+$$
+\frac{d\hat A_H}{dt}=\frac{i}{\hbar}\big[\hat H,\hat A_H(t)\big]=\frac{i}{\hbar}\big([\hat H,\hat A]\big)_H .
+$$
+
+**גזירה.** הרעיון: גוזרים את המכפלה $\hat U^\dagger\hat A\hat U$ לפי כלל המכפלה; את הנגזרות של $\hat U$ ושל $\hat U^\dagger$ נותנת משוואת שרדינגר, ו-$\hat A$ קבוע.
+
+**1. כלל המכפלה לאופרטורים.** כל איבר מטריצה של מכפלה הוא סכום (או אינטגרל) של מכפלות של איברי מטריצה, כמו בטענה 2.3.2, ולכן הנגזרת של מכפלה של אופרטורים תלויים בזמן מקיימת את כלל המכפלה, בתנאי ששומרים על הסדר של הגורמים:
+
+$$
+\frac{d}{dt}\big(\hat U^\dagger\hat A\hat U\big)=\frac{d\hat U^\dagger}{dt}\hat A\hat U+\hat U^\dagger\hat A\frac{d\hat U}{dt},
+$$
+
+ואין איבר של $\frac{d\hat A}{dt}$, כי $\hat A$ קבוע.
+
+**2. מציבים** את הנגזרות של $\hat U$ ושל $\hat U^\dagger$ מתחילת השיעור:
+
+$$
+\begin{aligned}
+\frac{d\hat A_H}{dt}&=\frac{i}{\hbar}\hat U^\dagger\hat H\hat A\hat U-\frac{i}{\hbar}\hat U^\dagger\hat A\hat H\hat U\\
+&=\frac{i}{\hbar}\hat U^\dagger[\hat H,\hat A]\hat U=\frac{i}{\hbar}\big([\hat H,\hat A]\big)_H .
+\end{aligned}
+$$
+
+זו הצורה השנייה.
+
+**3. הצורה הראשונה.** לפי טענה 4.5.2א (ב), $\big([\hat H,\hat A]\big)_H=[\hat H_H,\hat A_H]$, ולפי טענה 4.5.2א (ג) $\hat H_H=\hat H$. $\blacksquare$
+
+**בדיקה מול שיעור 4.4.** מכפילים את המשוואה ב-$\bra{\psi(0)}$ משמאל וב-$\ket{\psi(0)}$ מימין, שאינם תלויים בזמן. לפי טענה 4.5.2 (א), משמאל מתקבל $\frac{d}{dt}\langle\hat A\rangle$, ומימין $\frac{i}{\hbar}\braket{\psi(0)|([\hat H,\hat A])_H|\psi(0)}=\frac i\hbar\langle[\hat H,\hat A]\rangle$: זו תוצאה 4.4.1. כלומר תוצאה 4.4.1 היא ערך התצפית של משוואת הייזנברג. משוואת האופרטורים אומרת יותר: מהפתרון $\hat A_H(t)$ מקבלים בבת אחת את $\langle\hat A\rangle$, את $\langle\hat A^2\rangle=\langle\hat A_H^2\rangle$ ואת כל ההתפלגות, בכל מצב התחלתי.
+
+**בחזרה למצב סטציונרי.** אם $\hat H\ket{\psi(0)}=E\ket{\psi(0)}$, אז $\braket{\psi(0)|[\hat H,\hat A]|\psi(0)}=E\braket{\psi(0)|\hat A|\psi(0)}-E\braket{\psi(0)|\hat A|\psi(0)}=0$ (הברא של $\hat H\ket{\psi(0)}$ הוא $E\bra{\psi(0)}$, כי $E$ ממשי), ולכן כל ערך תצפית קבוע, כמו בטענה 3.4.5. אבל $\hat A_H(t)$ עצמו כן משתנה, אם $\hat A$ אינו מתחלף עם $\hat H$: מה שמתאפס הוא רק איבר המטריצה שלו במצב הזה.
+
+</Step>
+
+<Step fig="fig-4-5a" set={{ mode: 'ehrenfest', potential: 'force', sigma: 0.6, x0: -4, p0: 0, F: 1, t: 3, playing: false, bottom: 'dx' }} id="free-force">
+
+עכשיו נפתור את משוואת הייזנברג למקום ולתנע, בשני המקרים שבאיור.
+
+**תוצאה 4.5.4 (חלקיק חופשי וכוח קבוע).**
+
+(א) לחלקיק חופשי, $\hat H=\frac{\hat p^2}{2m}$:
+
+$$
+\hat x_H(t)=\hat x+\frac{\hat p\,t}{m},\qquad\hat p_H(t)=\hat p .
+$$
+
+(ב) לחלקיק בכוח קבוע $F$, $\hat H=\frac{\hat p^2}{2m}-F\hat x$:
+
+$$
+\begin{aligned}
+\hat x_H(t)&=\hat x+\frac{\hat p\,t}{m}+\frac{Ft^2}{2m}\hat 1,\\
+\hat p_H(t)&=\hat p+Ft\,\hat 1 .
+\end{aligned}
+$$
+
+(ג) בשני המקרים, בכל מצב התחלתי, $\Delta p(t)=\Delta p$ ו-
+
+$$
+\begin{aligned}
+(\Delta x)^2(t)&=(\Delta x)^2\\
+&\quad+\frac tm\Big(\langle\hat x\hat p+\hat p\hat x\rangle\\
+&\qquad\quad-2\langle\hat x\rangle\langle\hat p\rangle\Big)\\
+&\quad+\frac{t^2}{m^2}(\Delta p)^2,
+\end{aligned}
+$$
+
+כאשר כל ערכי התצפית באגף ימין הם במצב ההתחלתי.
+
+**גזירה.** הרעיון: את המחליפים של $\hat H$ עם $\hat x$ ועם $\hat p$ כבר חישבנו בשיעור 4.4; לפי הצורה השנייה של תוצאה 4.5.3 הם נותנים את הנגזרות של $\hat x_H$ ושל $\hat p_H$. המשוואות שמתקבלות הן משוואות ניוטון בין אופרטורים, ופותרים אותן כמו בתנועה קלאסית: קודם את התנע, אחר כך את המקום.
+
+**1. המחליפים.** לפי טענה 4.4.2, $[\hat x,\hat p^2]=2i\hbar\hat p$ ו-$[\hat p,V(\hat x)]=-i\hbar V'(\hat x)$. לכן, לפי טענה 2.3.6 (א) ($[\hat A,\hat B]=-[\hat B,\hat A]$) ו-$[\hat x,V(\hat x)]=0$:
+
+$$
+\begin{aligned}
+\frac i\hbar[\hat H,\hat x]&=\frac{i}{2m\hbar}[\hat p^2,\hat x]\\
+&=\frac{i}{2m\hbar}(-2i\hbar\hat p)=\frac{\hat p}{m},\\
+\frac i\hbar[\hat H,\hat p]&=\frac i\hbar[V(\hat x),\hat p]\\
+&=\frac i\hbar\cdot i\hbar V'(\hat x)=-V'(\hat x).
+\end{aligned}
+$$
+
+**2. משוואות ניוטון לאופרטורים.** לפי תוצאה 4.5.3 ולפי טענה 4.5.2א (א):
+
+$$
+\begin{aligned}
+\frac{d\hat x_H}{dt}&=\frac{\hat p_H(t)}{m},\\
+\frac{d\hat p_H}{dt}&=-V'\big(\hat x_H(t)\big).
+\end{aligned}
+$$
+
+אלה המשוואות של מכניקה קלאסית, $\dot x=\frac pm$ ו-$\dot p=-V'(x)$, כמשוואות בין אופרטורים. ערכי התצפית שלהן הם משפט אהרנפסט (משפט 4.4.3).
+
+**3. אופרטור שהנגזרת שלו אפס קבוע.** אם $\frac{d\hat B}{dt}=0$ לכל $t$, אז כל איבר מטריצה $\braket{\phi|\hat B(t)|\chi}$ הוא מספר שהנגזרת שלו אפס, ולכן קבוע (אינפי 1, על החלק הממשי ועל המדומה בנפרד). אופרטור נקבע לפי איברי המטריצה שלו, ולכן $\hat B(t)=\hat B(0)$.
+
+**4. (א).** $V=0$, ולכן $\frac{d\hat p_H}{dt}=0$, ולפי שלב 3 $\hat p_H(t)=\hat p_H(0)=\hat p$. אז $\frac{d}{dt}\Big(\hat x_H-\frac{\hat pt}{m}\Big)=\frac{\hat p}{m}-\frac{\hat p}{m}=0$, ולפי שלב 3 $\hat x_H(t)-\frac{\hat pt}{m}=\hat x_H(0)=\hat x$.
+
+**5. (ב).** $V(x)=-Fx$, ולכן $V'=-F$ ו-$\frac{d\hat p_H}{dt}=F\hat 1$. אז $\frac{d}{dt}\big(\hat p_H-Ft\hat 1\big)=0$, ו-$\hat p_H(t)=\hat p+Ft\hat 1$. עכשיו $\frac{d\hat x_H}{dt}=\frac{\hat p}{m}+\frac{Ft}{m}\hat 1$, ולכן
+
+$$
+\frac{d}{dt}\Big(\hat x_H-\frac{\hat pt}{m}-\frac{Ft^2}{2m}\hat 1\Big)=0,
+$$
+
+ושוב לפי שלב 3 הביטוי בסוגריים שווה לערכו ב-$t=0$, שהוא $\hat x$.
+
+**6. (ג).** נסמן $\langle\hat x\rangle$, $\langle\hat p\rangle$ את ערכי התצפית במצב ההתחלתי, ו-$\delta\hat x=\hat x-\langle\hat x\rangle\hat 1$, $\delta\hat p=\hat p-\langle\hat p\rangle\hat 1$. בשני המקרים, לפי (א) ו-(ב), $\langle\hat x_H(t)\rangle$ הוא $\langle\hat x\rangle+\frac{\langle\hat p\rangle t}{m}$ ועוד המספר $\frac{Ft^2}{2m}$ (או אפס), ולכן
+
+$$
+\hat x_H(t)-\langle\hat x_H(t)\rangle\hat 1=\delta\hat x+\frac tm\,\delta\hat p :
+$$
+
+האיבר של הכוח, מספר כפול $\hat 1$, התבטל. לפי טענה 4.5.2 (א), $(\Delta x)^2(t)$ הוא ערך התצפית של ריבוע האופרטור הזה במצב ההתחלתי. מעלים בריבוע **בלי להחליף סדר**, כי $\delta\hat x\delta\hat p\ne\delta\hat p\delta\hat x$:
+
+$$
+\begin{aligned}
+\Big(\delta\hat x+\frac tm\delta\hat p\Big)^2&=\delta\hat x^2\\
+&\quad+\frac tm\big(\delta\hat x\delta\hat p+\delta\hat p\delta\hat x\big)\\
+&\quad+\frac{t^2}{m^2}\delta\hat p^2 .
+\end{aligned}
+$$
+
+$\langle\delta\hat x^2\rangle=(\Delta x)^2$ ו-$\langle\delta\hat p^2\rangle=(\Delta p)^2$ (טענה 3.2.4). ובאיבר האמצעי, פותחים סוגריים:
+
+$$
+\begin{aligned}
+\delta\hat x\delta\hat p&=\hat x\hat p-\langle\hat x\rangle\hat p\\
+&\quad-\langle\hat p\rangle\hat x+\langle\hat x\rangle\langle\hat p\rangle\hat 1,
+\end{aligned}
+$$
+
+ולכן $\langle\delta\hat x\delta\hat p\rangle=\langle\hat x\hat p\rangle-\langle\hat x\rangle\langle\hat p\rangle$; עם הסדר ההפוך $\langle\delta\hat p\delta\hat x\rangle=\langle\hat p\hat x\rangle-\langle\hat x\rangle\langle\hat p\rangle$. הסכום הוא $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$. ובתנע: $\hat p_H(t)-\langle\hat p_H(t)\rangle\hat 1=\delta\hat p$ בשני המקרים, ולכן $\Delta p(t)=\Delta p$. $\blacksquare$
+
+**איבר האמצע.** המספר $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$ הוא <Term id="position-momentum-correlation">המתאם בין מקום לתנע</Term>. הוא ממשי, כי $\hat x\hat p+\hat p\hat x$ הרמיטי (טענה 2.3.4 (ב)). הוא חיובי כשהחלק של החבילה שמימין למרכז נע ימינה יותר מהחלק שמשמאל, כלומר כשהחבילה כבר בדרך להתרחב, ושלילי כשהיא מתכנסת; דוגמה 5 בונה חבילה כזו.
+
+**שחזור של תוצאה 4.3.5.** לגאוסיאן של תוצאה 4.2.8, $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/4\sigma^2+ip_0x/\hbar}$, ידוע ש-$\langle\hat x\rangle=0$, $\Delta x=\sigma$ ו-$\Delta p=\frac{\hbar}{2\sigma}$. נחשב את המתאם. $\psi'=\left(-\frac{x}{2\sigma^2}+\frac{ip_0}{\hbar}\right)\psi$, ולכן $\hat x\hat p\psi=-i\hbar x\psi'=\left(\frac{i\hbar x^2}{2\sigma^2}+p_0x\right)\psi$, ו-
+
+$$
+\langle\hat x\hat p\rangle=\frac{i\hbar}{2\sigma^2}\langle\hat x^2\rangle+p_0\langle\hat x\rangle=\frac{i\hbar}{2}.
+$$
+
+לפי יחס החילוף הקנוני $\hat p\hat x=\hat x\hat p-i\hbar\hat 1$, ולכן $\langle\hat p\hat x\rangle=-\frac{i\hbar}{2}$ והמתאם אפס. לפי (ג):
+
+$$
+\begin{aligned}
+(\Delta x)^2(t)&=\sigma^2+\frac{\hbar^2t^2}{4m^2\sigma^2}\\
+&=\sigma^2\left(1+\frac{t^2}{\tau^2}\right),
+\end{aligned}
+$$
+
+עם $\tau=\frac{2m\sigma^2}{\hbar}$. זו התוצאה של שיעור 4.3 (תוצאה 4.3.5), שם השלמנו לריבוע באינטגרל של פורייה. כאן היא יצאה מאלגברה של אופרטורים, ובבת אחת לכל $F$.
+
+**מספרים מהאיור.** בצעד הזה $\sigma=0.6$, ולכן $\tau=2\cdot0.36=0.72$ ביחידות האיור, ו-$\Delta x(3)=0.6\sqrt{1+(3/0.72)^2}=2.571$. ובאותו זמן $\langle p\rangle=Ft=3$ ו-$\langle x\rangle=-4+\frac{9}{2}=0.5$: בלוח הקריאה אותם מספרים, עד הספרה השלישית.
+
+<Note>
+**בחזרה לניבוי.** הרוחבים שווים בכל רגע: התשובה הרביעית. לפי (ב), הכוח מוסיף ל-$\hat x_H(t)$ רק את $\frac{Ft^2}{2m}\hat 1$, מספר כפול אופרטור היחידה. מספר כזה מזיז את כל ההתפלגות של המקום, ואינו משנה שום פיזור. זה מה שראיתם באיור: ב-$t=3$ אותו $\Delta x=2.571$ עם $F=1$, עם $F=0.5$, עם $F=1.5$ ובלי כוח. (עם $F<0$ החבילה נופלת שמאלה ומגיעה סביב $t=3$ לשולי החלון, שם הרשת בולעת אותה וגם הקריאה של $\Delta x$ יורדת; לכן השוו שם ב-$t=2$, שבו $\Delta x=1.771$ בכל המקרים.) התשובה הראשונה מניחה שמהירות החבילה גורמת להתפשטות; אבל ההתפשטות באה מ**פיזור** התנעים, $\Delta p$, והכוח מוסיף לכל התנעים אותו $Ft$ ואינו משנה את הפיזור. התשובה השנייה מייחסת לכוח השפעה על הצורה, שאין לו. והשלישית היא האינטואיציה של גוף קשיח שנופל: נכון שכל החלקים מקבלים אותה תאוצה, אבל גם בלי כוח החבילה מתפשטת, כי $\Delta p\ge\frac{\hbar}{2\Delta x}$ (מסקנה 4.2.5), והאיבר $\frac{\hat pt}{m}$ ב-$\hat x_H(t)$ קיים עם כוח ובלעדיו.
+</Note>
+
+**גודל נשמר שתלוי בזמן במפורש.** תוצאה 4.5.3 הניחה ש-$\hat A$ אינו תלוי ב-$t$. יש גדלים שהזמן מופיע בהגדרה שלהם כפרמטר (<Term id="explicit-time-dependence">תלות מפורשת בזמן</Term>, שיעור 4.4). אז $\hat A_H(t)=\hat U^\dagger\hat A(t)\hat U$, ובכלל המכפלה של שלב 1 מופיע איבר נוסף, $\hat U^\dagger\frac{\partial\hat A}{\partial t}\hat U$:
+
+$$
+\frac{d\hat A_H}{dt}=\frac{i}{\hbar}\big([\hat H,\hat A]\big)_H+\Big(\frac{\partial\hat A}{\partial t}\Big)_H .
+$$
+
+דוגמה: בכוח קבוע, $\hat K(t)=\hat p-Ft\hat 1$. לפי שלב 1, $\frac i\hbar[\hat H,\hat p]=F\hat 1$, ו-$\frac{\partial\hat K}{\partial t}=-F\hat 1$. הסכום אפס, ולכן $\hat K_H(t)=\hat K_H(0)=\hat p$: התנע ההתחלתי. גודל עם $t$ מפורש יכול להיות נשמר; מה שקובע הוא הסכום של שני האיברים.
+
+</Step>
+
+</Explain>
+
+<Explain title="גדלים נשמרים וסימטריה" id="conservation-section">
+
+<Step fig="fig-4-5a" set={{ mode: 'free', potential: 'free', sigma: 0.6, x0: -4, p0: 1, t: 0, playing: true, bottom: 'dx' }} id="conserved">
+
+**הגדרה (<Term id="conserved-quantity">גודל נשמר</Term>).** גודל נצפה $\hat A$ (שעשוי להיות תלוי בזמן במפורש, כמו בפסקה הקודמת) נקרא **נשמר** אם בכל מצב התחלתי ההתפלגות של התוצאות של מדידת $\hat A$ אינה תלויה בזמן שבו מודדים. לגודל שאינו תלוי בזמן במפורש, התנאי הוא $[\hat A,\hat H]=0$ (טענה 4.5.5); לגודל שתלוי בזמן במפורש, התנאי הוא $\frac i\hbar[\hat H,\hat A]+\frac{\partial\hat A}{\partial t}=0$.
+
+**דוגמה ודוגמה נגדית.** בחלקיק חופשי, התנע נשמר: לפי תוצאה 4.3.3 $|\tilde\phi(k)|^2$ קבוע בזמן, ובאיור, בצעד הזה, $\langle p\rangle=1$ ו-$\Delta p=0.833$ אינם זזים. המקום אינו נשמר: $\langle x\rangle$ נע ו-$\Delta x$ גדל. וגודל נשמר אינו גודל חד: לחבילה שבאיור $\Delta p=\frac{\hbar}{2\sigma}=0.833\ne0$ בכל זמן, ומדידות שונות של התנע נותנות תוצאות שונות. נשמרת ההתפלגות, על כל הפיזור שלה.
+
+**טענה 4.5.5 (גודל נשמר וסימטריה).**
+
+(א) אם $\hat A$ אינו תלוי בזמן במפורש ו-$[\hat A,\hat H]=0$, אז $\hat A_H(t)=\hat A$ לכל $t$, וההסתברות של כל תוצאה $a$ של מדידת $\hat A$ אינה תלויה בזמן, בכל מצב. בפרט $\langle\hat A\rangle$ ו-$\Delta A$ קבועים: $\hat A$ נשמר.
+
+(ב) יהי $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, ו-$\hat T(a)$ אופרטור ההזזה של הגדרה 4.2.1. התנאי $\hat T(a)^\dagger\hat H\,\hat T(a)=\hat H$ מתקיים לכל $a$ אם ורק אם $[\hat p,\hat H]=0$, ואם ורק אם $V$ קבוע. במקרה הזה התנע נשמר.
+
+**הוכחה.** הרעיון: ב-(א) משוואת הייזנברג אומרת שהאופרטור אינו זז, והסתברות היא ערך תצפית של היטל, שנקבע לפי האופרטור. ב-(ב) הזזה מזיזה את הפוטנציאל ואינה נוגעת באנרגיה הקינטית, ולכן $\hat H$ אינו משתנה רק אם הפוטנציאל אינו משתנה בהזזה; והמחליף עם $\hat p$ בודק אותו דבר דרך $V'$.
+
+**1. (א), האופרטור.** לפי הצורה השנייה של תוצאה 4.5.3, $\frac{d\hat A_H}{dt}=\frac i\hbar([\hat H,\hat A])_H=0$, כי $[\hat H,\hat A]=-[\hat A,\hat H]=0$ (טענה 2.3.6 (א)) ו-$(0)_H=0$. לפי שלב 3 בגזירה של תוצאה 4.5.4, $\hat A_H(t)=\hat A_H(0)=\hat A$.
+
+**2. (א), ההסתברויות.** לפי טענה 4.5.2 (ב), $\hat P_{a,H}(t)$ הוא אופרטור היטל שהטווח שלו הוא המרחב העצמי של $\hat A_H(t)$ בערך $a$. כאן $\hat A_H(t)=\hat A$, ולכן זה המרחב העצמי של $\hat A$ עצמו, וההיטל עליו יחיד (טענה 2.4.4 (ג)): $\hat P_{a,H}(t)=\hat P_a$. לפי טענה 4.5.2 (ג), ההסתברות בזמן $t$ היא $\braket{\psi(0)|\hat P_a|\psi(0)}$, ההסתברות בזמן $0$.
+
+**3. (ב), הזזה של $\hat x$.** לפי הגדרה 4.2.1, $(\hat T(a)\psi)(x)=\psi(x-a)$ ו-$\hat T(a)^\dagger=\hat T(-a)$. נפעיל את $\hat T(a)^\dagger\hat x\,\hat T(a)$ על $\psi$: $\hat T(a)\psi$ היא $\psi(x-a)$; $\hat x$ כופל ב-$x$ ונותן $g(x)=x\,\psi(x-a)$; ו-$\hat T(-a)$ נותן $g(x+a)=(x+a)\psi(x)$. לכן $\hat T(a)^\dagger\hat x\,\hat T(a)=\hat x+a\hat 1$.
+
+**4. (ב), הזזה של $\hat H$.** $\hat T(a)=e^{-ia\hat p/\hbar}$ (תוצאה 4.2.2) הוא פונקציה של $\hat p$ ומתחלף איתו, ולכן $\hat T(a)^\dagger\hat p\,\hat T(a)=\hat p$. כמו בטענה 4.5.2א, כשמכניסים $\hat T\hat T^\dagger=\hat 1$ בין גורמים:
+
+$$
+\hat T(a)^\dagger\hat H\,\hat T(a)=\frac{\hat p^2}{2m}+V(\hat x+a\hat 1).
+$$
+
+**5. (ב), השקילויות.** לכן $\hat T(a)^\dagger\hat H\,\hat T(a)=\hat H$ לכל $a$ אם ורק אם $V(x+a)=V(x)$ לכל $x$ ולכל $a$, כלומר $V$ קבוע. מצד שני, לפי טענה 4.4.2, $[\hat p,\hat H]=[\hat p,V(\hat x)]=-i\hbar V'(\hat x)$, וזה אפס אם ורק אם $V'\equiv0$, כלומר $V$ קבוע. ואז, לפי (א) עם $\hat A=\hat p$, התנע נשמר. $\blacksquare$
+
+**ההפך של (א)** נכון גם הוא: אם $\langle\hat A\rangle$ קבוע בזמן **בכל** מצב, אז $[\hat H,\hat A]=0$ (בעיה W-4.5-10 בחוברת התרגול). מצב אחד אינו מספיק: במצב סטציונרי כל ערכי התצפית קבועים, גם של גדלים שאינם נשמרים.
+
+</Step>
+
+<Step fig="fig-4-5a" set={{ mode: 'ehrenfest', potential: 'force', sigma: 0.6, x0: -4, p0: 0, F: 1, t: 0, playing: true, bottom: 'p' }} id="symmetry">
+
+**סימטריה.** אופרטור אוניטרי $\hat S$ עם $\hat S^\dagger\hat H\hat S=\hat H$ נקרא <Term id="hamiltonian-symmetry">סימטריה של ההמילטוניאן</Term>. כופלים ב-$\hat S$ משמאל ($\hat S\hat S^\dagger=\hat 1$): התנאי שקול ל-$\hat H\hat S=\hat S\hat H$, כלומר $[\hat S,\hat H]=0$. לפי טענה 4.5.5 (א), כל סימטריה היא גודל שאינו משתנה בתמונת הייזנברג, $\hat S_H(t)=\hat S$. וטענה 4.5.5 (ב) היא המקרה החשוב: **סימטריה תחת כל ההזזות שקולה לשימור התנע**.
+
+**למה דווקא $\hat p$.** הקשר עובר דרך היוצר של ההזזות. אם $\hat T(a)$ מתחלף עם $\hat H$ לכל $a$, אפשר לגזור לפי $a$ ב-$a=0$: לפי תוצאה 4.2.2, $\hat T(a)=\hat 1-\frac{ia}{\hbar}\hat p+O(a^2)$, ומ-$\hat H\hat T(a)=\hat T(a)\hat H$ נשאר בסדר הראשון ב-$a$ רק $[\hat p,\hat H]=0$. הנימוק הזה אינו תלוי בצורה $\frac{\hat p^2}{2m}+V$: כל משפחה רציפה של סימטריות נותנת את היוצר שלה כגודל נשמר.
+
+**דוגמה נגדית: כוח קבוע.** $V(x)=-Fx$, ולכן $V(x+a)=V(x)-Fa$ ו-$\hat T(a)^\dagger\hat H\,\hat T(a)=\hat H-Fa\hat 1\ne\hat H$. התנע **אינו** נשמר: $[\hat p,\hat H]=-i\hbar V'=i\hbar F\ne0$, ולפי תוצאה 4.5.4 $\hat p_H(t)=\hat p+Ft$. זה מה שמראה האיור בצעד הזה: $\langle p\rangle(t)$ קו ישר בשיפוע $F$, כמו במשימה. אבל האנרגיה **נשמרת**: $[\hat H,\hat H]=0$. החבילה מאיצה, האנרגיה הקינטית שלה גדלה, והפוטנציאלית קטנה באותה מידה.
+
+**דוגמה נגדית: הזזה אחת אינה מספיקה.** אם $V(x+b)=V(x)$ רק למחזור אחד $b$, כמו בגביש, אז $\hat T(b)$ מתחלף עם $\hat H$ ו-$\hat T(b)_H(t)=\hat T(b)$. אבל התנע אינו נשמר, כי $V$ אינו קבוע ו-$[\hat p,\hat H]=-i\hbar V'\ne0$. מהזזה אחת אי-אפשר לגזור לפי $a$.
+
+**סימטריה נוספת: שיקוף.** נגדיר את <Term id="parity-operator">אופרטור השיקוף</Term> $(\hat\Pi\psi)(x)=\psi(-x)$. בדוגמה 6 נוכיח שהוא הרמיטי ואוניטרי, ושבפוטנציאל זוגי, $V(-x)=V(x)$, הוא מתחלף עם $\hat H$; לכן הזוגיות של המצב נשמרת. גם לחלקיק חופשי הוא מתחלף עם $\hat H$, אבל לא עם $\hat p$: לפי שלב 4 בדוגמה 6, $\hat\Pi\hat p=-\hat p\hat\Pi$. שני גדלים נשמרים אינם חייבים להיות תואמים (הגדרה 3.3.1).
+
+</Step>
+
+</Explain>
+
+</Spread>
+
+<Page>
+
+<Example id="ex-4-5-1" title="נכון או לא נכון: מה זז באיזו תמונה">
+
+חלקיק חופשי במצב התחלתי $\ket{\psi(0)}$. קבעו אם כל טענה נכונה, ונמקו.
+
+(א) בתמונת הייזנברג המצב של החלקיק הוא $\ket{\psi(0)}$ בכל זמן, ולכן בתמונה הזו החבילה אינה מתפשטת.
+
+(ב) לאופרטור $\hat x_H(t)$ יש אותם ערכים עצמיים כמו ל-$\hat x$: כל המספרים הממשיים.
+
+(ג) כדי לחשב את $\langle\hat x\rangle$ בזמן $t$ בתמונת הייזנברג מחשבים $\braket{\psi(t)|\hat x_H(t)|\psi(t)}$.
+
+(ד) $(\hat p^2)_H(t)=\big(\hat p_H(t)\big)^2$.
+
+<Solution>
+
+**נתון:** $\hat H=\frac{\hat p^2}{2m}$; לפי תוצאה 4.5.4 (א), $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$ ו-$\hat p_H(t)=\hat p$.
+
+**מבוקש:** נכון או לא נכון, עם נימוק.
+
+**רעיון:** בתמונת הייזנברג "איפה החלקיק" הוא שאלה על האופרטור $\hat x_H(t)$, לא על הפונקציה $\psi(x,0)$. את (ב) ו-(ד) מכריעות טענות 4.5.2 ו-4.5.2א, ואת (ג) הסדר של האופרטורים.
+
+**פתרון:** (א) **לא נכון.** ההתפשטות היא תחזית על מדידת מקום בזמן $t$, ובתמונת הייזנברג היא מחושבת מ-$\hat x_H(t)$:
+
+$$
+\begin{aligned}
+&(\Delta x)^2(t)\\
+&=\braket{\psi(0)|\hat x_H(t)^2|\psi(0)}\\
+&\quad-\braket{\psi(0)|\hat x_H(t)|\psi(0)}^2,
+\end{aligned}
+$$
+
+ולפי תוצאה 4.5.4 (ג) הביטוי גדל עם $t$, כמו בתמונת שרדינגר. הפונקציה $\psi(x,0)=\braket{x|\psi(0)}$ היא האמפליטודה של הווקטורים העצמיים של $\hat x$; בזמן $t$ מדידת מקום מתוארת בווקטורים העצמיים $\hat U^\dagger(t)\ket x$ של $\hat x_H(t)$, וההתפלגות שלה $|\braket{\hat U^\dagger x|\psi(0)}|^2$ כן משתנה.
+
+(ב) **נכון.** לפי טענה 4.5.2 (ב), $\hat x_H(t)=\hat U^\dagger\hat x\hat U$ ו-$\hat x$ מקבלים אותם ערכים עצמיים, והווקטור העצמי של $\hat x_H(t)$ בערך $x$ הוא $\hat U^\dagger(t)\ket x$.
+
+(ג) **לא נכון.** לפי שלב 1 בהוכחה של טענה 4.5.2 ותוצאה 3.4.3 (ג),
+
+$$
+\begin{aligned}
+&\braket{\psi(t)|\hat x_H(t)|\psi(t)}\\
+&=\braket{\psi(0)|\hat U^\dagger\hat U^\dagger\hat x\hat U\hat U|\psi(0)}\\
+&=\braket{\psi(0)|\hat x_H(2t)|\psi(0)}\\
+&=\langle\hat x\rangle+\frac{2\langle\hat p\rangle t}{m},
+\end{aligned}
+$$
+
+ערך התצפית בזמן $2t$. בתמונת הייזנברג המצב הוא $\ket{\psi(0)}$, והחישוב הנכון $\braket{\psi(0)|\hat x_H(t)|\psi(0)}=\langle\hat x\rangle+\frac{\langle\hat p\rangle t}{m}$.
+
+(ד) **נכון.** זו טענה 4.5.2א (א) עם $\hat A=\hat B=\hat p$. כאן שני האגפים שווים ל-$\hat p^2$.
+
+**בדיקה:** ב-(ג), עם $\langle\hat p\rangle=0$ שני החישובים נותנים אותו $\langle\hat x\rangle$, והשגיאה נסתרת. לכן הבדיקה הטובה היא חבילה שנעה: באיור 4.5א, בצעד של הגדרה 4.5.1 ($x_0=-4$, $p_0=1$), ב-$t=2$ החבילה ב-$\langle x\rangle=-2$, לא ב-$0$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-5-2" title="אטום רובידיום נופל">
+
+אטום רובידיום-87 (מסה $m=1.443\times10^{-25}\ \mathrm{kg}$) משוחרר ב-$t=0$ בוואקום, במצב הגאוסי של תוצאה 4.2.8 עם $\sigma=1.00\ \mathrm{\mu m}$ ו-$\langle\hat p\rangle=0$. הציר $z$ פונה כלפי מעלה, $\hat H=\frac{\hat p^2}{2m}+mg\hat z$, עם $g=9.81\ \mathrm{m/s^2}$ ו-$\hbar=1.0546\times10^{-34}\ \mathrm{J\,s}$.
+
+(א) כמה יורד $\langle\hat z\rangle$ אחרי $t=10.0\ \mathrm{ms}$, ומה $\frac{\langle\hat p\rangle}{m}$ אז?
+
+(ב) מה $\Delta z$ בזמן הזה? מהו $\tau$ של האטום?
+
+(ג) אחרי כמה זמן הרוחב מוכפל? האם התשובה הייתה שונה בלי כובד?
+
+<Solution>
+
+**נתון:** $m=1.443\times10^{-25}\ \mathrm{kg}$, $\sigma=1.00\ \mathrm{\mu m}$, $\langle\hat p\rangle=0$, $g=9.81\ \mathrm{m/s^2}$, $t=10.0\ \mathrm{ms}$.
+
+**מבוקש:** $\langle\hat z\rangle(t)-\langle\hat z\rangle(0)$, $\frac{\langle\hat p\rangle}{m}$, $\Delta z(t)$, $\tau$, וזמן ההכפלה.
+
+**רעיון:** $mg\hat z=-F\hat z$ עם $F=-mg$: כוח קבוע כלפי מטה. תוצאה 4.5.4 (ב) נותנת את $\hat z_H(t)$ ואת $\hat p_H(t)$, ותוצאה 4.5.4 (ג) את הרוחב. לגאוסיאן של תוצאה 4.2.8 המתאם אפס (חישבנו אותו אחרי הגזירה של תוצאה 4.5.4).
+
+**פתרון:** (א) לפי תוצאה 4.5.4 (ב) עם $F=-mg$: $\hat z_H(t)=\hat z+\frac{\hat pt}{m}-\frac{gt^2}{2}\hat 1$ ו-$\hat p_H(t)=\hat p-mgt\hat 1$. ערך התצפית יורד ב-
+
+$$
+\begin{aligned}
+\frac{gt^2}{2}&=\frac{9.81\cdot(0.0100)^2}{2}\ \mathrm{m}\\
+&=0.491\ \mathrm{mm},
+\end{aligned}
+$$
+
+ו-$\frac{\langle\hat p\rangle}{m}=-gt=-0.0981\ \mathrm{m/s}$: כמו אבן.
+
+(ב) לפי תוצאה 4.5.4 (ג) עם מתאם אפס ו-$\Delta p=\frac{\hbar}{2\sigma}$, $\Delta z(t)=\sigma\sqrt{1+(t/\tau)^2}$ עם
+
+$$
+\begin{aligned}
+\tau&=\frac{2m\sigma^2}{\hbar}\\
+&=\frac{2\cdot1.443\times10^{-25}\cdot(10^{-6})^2}{1.0546\times10^{-34}}\ \mathrm{s}\\
+&=2.74\ \mathrm{ms}.
+\end{aligned}
+$$
+
+לכן $\frac t\tau=3.65$, ו-$\Delta z=1.00\ \mathrm{\mu m}\cdot\sqrt{1+3.65^2}=3.79\ \mathrm{\mu m}$.
+
+(ג) $\Delta z=2\sigma$ כש-$1+(t/\tau)^2=4$, כלומר $t=\sqrt3\,\tau=4.74\ \mathrm{ms}$. בלי כובד התשובה זהה: $g$ אינו מופיע ב-$\Delta z(t)$.
+
+**בדיקה:** יחידות: $\frac{\mathrm{kg\cdot m^2}}{\mathrm{J\,s}}=\mathrm{s}$. סדר גודל: פיזור המהירויות $\frac{\Delta p}{m}=\frac{\hbar}{2m\sigma}=0.365\ \mathrm{mm/s}$, ובזמן $10\ \mathrm{ms}$ הוא מוסיף כ-$3.65\ \mathrm{\mu m}$, בהתאם ל-(ב). ההשוואה לאלקטרון: עם אותו $\sigma$, $\tau=\frac{2m_e\sigma^2}{\hbar}=1.73\times10^{-8}\ \mathrm{s}$, קצר פי $1.6\times10^{5}$, כיחס המסות. האטום הכבד מתפשט לאט, והחבילה נופלת בלי להתפשט הרבה בזמן הנפילה.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-5-3" title="נכון או לא נכון: גדלים נשמרים">
+
+קבעו אם כל טענה נכונה, ונמקו.
+
+(א) לחלקיק חופשי, $\hat p^2$ נשמר, וגם $\hat x^2$.
+
+(ב) אם שני גדלים נצפים נשמרים, אפשר למדוד את שניהם יחד בדיוק כרצוננו.
+
+(ג) במצב סטציונרי כל ערכי התצפית קבועים בזמן, ולכן במצב כזה כל גודל נצפה הוא גודל נשמר.
+
+(ד) בכוח קבוע החלקיק מאיץ, ולכן האנרגיה שלו אינה נשמרת.
+
+<Solution>
+
+**נתון:** $\hat H=\frac{\hat p^2}{2m}$ ב-(א)–(ב), $\hat H=\frac{\hat p^2}{2m}-F\hat x$ ב-(ד); אופרטור השיקוף $(\hat\Pi\psi)(x)=\psi(-x)$.
+
+**מבוקש:** נכון או לא נכון, עם נימוק או דוגמה נגדית.
+
+**רעיון:** גודל נשמר הוא תכונה של **אופרטור**, ונבדק במחליף שלו עם $\hat H$ (טענה 4.5.5 (א)). מצב סטציונרי הוא תכונה של **מצב**. ושימור אינו אומר דבר על מחליף בין שני הגדלים הנשמרים.
+
+**פתרון:** (א) **לא נכון.** $[\hat p^2,\hat H]=\frac{1}{2m}[\hat p^2,\hat p^2]=0$, ולכן $\hat p^2$ נשמר. אבל לפי טענה 4.5.2א (א) ותוצאה 4.5.4 (א),
+
+$$
+(\hat x^2)_H(t)=\Big(\hat x+\frac{\hat pt}{m}\Big)^2,
+$$
+
+ובגאוסיאן של תוצאה 4.2.8 עם $p_0=0$, $\langle\hat x^2\rangle(t)=\sigma^2\left(1+\frac{t^2}{\tau^2}\right)$ גדל. $\hat x^2$ אינו נשמר.
+
+(ב) **לא נכון.** לחלקיק חופשי $\hat p$ נשמר, וגם $\hat\Pi$ (דוגמה 6 עם $V=0$, פוטנציאל זוגי). אבל לפי דוגמה 6, $\hat\Pi\hat p=-\hat p\hat\Pi$, ולכן $[\hat\Pi,\hat p]=2\hat\Pi\hat p\ne0$: הם אינם תואמים (הגדרה 3.3.1). ובפועל: לפי שלב 7 בדוגמה 6, במצב שיש לו זוגיות מוגדרת (וקטור עצמי של $\hat\Pi$) $\langle\hat p\rangle=0$, ולכן אין מצב שיש לו גם זוגיות מוגדרת וגם תנע חד $p_0\ne0$: מדידה מדויקת של $\hat\Pi$ אינה משאירה תנע חד כזה. שימור של כל אחד מהם הוא יחס עם $\hat H$, לא ביניהם.
+
+(ג) **לא נכון.** החלק הראשון נכון (טענה 3.4.5 (א)), אבל המסקנה מבלבלת מצב עם גודל. "נשמר" פירושו שההתפלגות קבועה **בכל** מצב. למשל $\hat x$: במצב סטציונרי $\langle\hat x\rangle$ קבוע, אבל בצירוף של שתי רמות $\ket1,\ket2$ עם $\braket{1|\hat x|2}\ne0$ הוא מתנודד (טענה 3.4.5 (ב)), ולחלקיק חופשי הוא נע (תוצאה 4.5.4 (א)). לכן $\hat x$ אינו נשמר.
+
+(ד) **לא נכון.** $[\hat H,\hat H]=0$, ולפי טענה 4.5.5 (א) האנרגיה נשמרת. מה שמשתנה הוא החלוקה שלה: לפי תוצאה 4.5.4 (ב),
+
+$$
+\begin{aligned}
+\Big\langle\frac{\hat p_H^2}{2m}\Big\rangle&=\frac{\langle\hat p^2\rangle}{2m}+\frac{Ft\langle\hat p\rangle}{m}\\
+&\quad+\frac{F^2t^2}{2m},\\
+\langle-F\hat x_H\rangle&=-F\langle\hat x\rangle-\frac{Ft\langle\hat p\rangle}{m}\\
+&\quad-\frac{F^2t^2}{2m},
+\end{aligned}
+$$
+
+והסכום $\frac{\langle\hat p^2\rangle}{2m}-F\langle\hat x\rangle$ אינו תלוי ב-$t$.
+
+**בדיקה:** ב-(ד) זו גם הבדיקה של תוצאה 4.5.4 (ב): אילו היה בה סימן שגוי של $F$ באחד האופרטורים, הסכום לא היה קבוע. ב-(א), $\hat p^2$ נשמר אף שהוא אינו "תנע": כל פונקציה של גודל נשמר נשמרת.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-5-4" title="הראו: מדידת מקום מאוחרת היא מדידת תנע">
+
+חלקיק חופשי במצב התחלתי כלשהו עם $\Delta p>0$.
+
+(א) הראו ש-$\frac{\langle\hat x\rangle(t)}{t}\to\frac{\langle\hat p\rangle}{m}$ ו-$\frac{\Delta x(t)}{t}\to\frac{\Delta p}{m}$ כש-$t\to\infty$ (ערכי התצפית באגף ימין הם ב-$t=0$).
+
+(ב) לגאוסיאן של תוצאה 4.2.8: מה היחס $\frac{\Delta x(t)}{(\Delta p)t/m}$ ב-$t=10\tau$?
+
+(ג) הראו ש-$\big[\frac mt\hat x_H(t),\hat p\big]=\frac{i\hbar m}{t}\hat 1$, והסבירו למה זה אינו סותר את יחס החילוף הקנוני.
+
+<Solution>
+
+**נתון:** $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$ (תוצאה 4.5.4 (א)); לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}$, $\tau=\frac{2m\sigma^2}{\hbar}$.
+
+**מבוקש:** שני גבולות, יחס אחד, ומחליף.
+
+**רעיון:** מחלקים את $\hat x_H(t)$ ב-$\frac tm$: $\frac mt\hat x_H(t)=\hat p+\frac mt\hat x$. לזמנים ארוכים האיבר השני קטן, והאופרטור "מקום מאוחר כפול $\frac mt$" מתקרב ל-$\hat p$. זה העיקרון של ניסויי "זמן מעוף": מודדים איפה החלקיקים נוחתים, ומסיקים את התנע שלהם.
+
+**הוכחה:** (א) לפי טענה 4.5.2 (א), $\langle\hat x\rangle(t)=\langle\hat x\rangle+\frac{\langle\hat p\rangle t}{m}$, ולכן $\frac{\langle\hat x\rangle(t)}{t}=\frac{\langle\hat x\rangle}{t}+\frac{\langle\hat p\rangle}{m}$, וזה שואף ל-$\frac{\langle\hat p\rangle}{m}$. לפי תוצאה 4.5.4 (ג), נסמן $c=\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$:
+
+$$
+\begin{aligned}
+\frac{(\Delta x)^2(t)}{t^2}&=\frac{(\Delta x)^2}{t^2}+\frac{c}{mt}\\
+&\quad+\frac{(\Delta p)^2}{m^2}\\
+&\to\frac{(\Delta p)^2}{m^2},
+\end{aligned}
+$$
+
+ושורש של פונקציה רציפה עובר לגבול: $\frac{\Delta x(t)}{t}\to\frac{\Delta p}{m}$.
+
+(ב) לגאוסיאן $\frac{\Delta p}{m}=\frac{\hbar}{2m\sigma}=\frac{\sigma}{\tau}$, ולכן $\frac{(\Delta p)t}{m}=\sigma\frac t\tau$ ו-
+
+$$
+\begin{aligned}
+\frac{\Delta x(t)}{(\Delta p)t/m}&=\frac{\sqrt{1+(t/\tau)^2}}{t/\tau}\\
+&=\frac{\sqrt{101}}{10}=1.005
+\end{aligned}
+$$
+
+ב-$t=10\tau$: הרוחב במקום הוא כבר פיזור התנע כפול $\frac tm$, עד חצי אחוז.
+
+(ג) לפי טענה 2.3.6 והלינאריות של המחליף, $\left[\frac mt\hat x+\hat p,\hat p\right]=\frac mt[\hat x,\hat p]+[\hat p,\hat p]=\frac{i\hbar m}{t}\hat 1$. אין סתירה: $\frac mt\hat x_H(t)$ ו-$\hat p$ הם שני אופרטורים בזמנים שונים, ויחס החילוף הקנוני (וטענה 4.5.2א (ב)) נוגע רק לזוג $\hat x_H(t),\hat p_H(t)$ באותו זמן. המחליף שואף לאפס כש-$t\to\infty$, ולכן החסם של רוברטסון (משפט 3.3.2) על $\Delta\big(\frac mtx_H\big)\cdot\Delta p$ שואף לאפס: מדידת מקום מאוחרת ומדידת תנע כמעט תואמות.
+
+**בדיקה:** יחידות: $\frac{\Delta p}{m}$ הוא מהירות, ו-$\frac{\Delta x}{t}$ גם. ב-(ב), ב-$t=\tau$ היחס $\sqrt2=1.41$: בזמן $\tau$ עדיין לא הגענו לגבול. ובחלקיק בכוח קבוע (א) משתנה: $\frac{|\langle\hat x\rangle(t)|}{t}\to\infty$, כי האיבר $\frac{Ft^2}{2m}$ שולט; אבל $\frac{\Delta x(t)}{t}\to\frac{\Delta p}{m}$ גם שם, כי לפי תוצאה 4.5.4 (ג) הרוחב אינו תלוי ב-$F$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-5-5" title="גזרו: חבילה שמתכנסת לפני שהיא מתפשטת">
+
+חלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל במצב
+
+$$
+\begin{aligned}
+\psi(x,0)&=(2\pi\sigma^2)^{-1/4}\,e^{-x^2/4\sigma^2}\\
+&\quad\times e^{-i\kappa x^2/2},\qquad\kappa>0 .
+\end{aligned}
+$$
+
+הגורם הראשון הוא הגאוסיאן של תוצאה 4.2.8 עם $p_0=0$, ולכן $|\psi|^2$ שלו: $\langle\hat x\rangle=0$, $\langle\hat x^2\rangle=\sigma^2$.
+
+(א) חשבו את $\langle\hat p\rangle$, $\langle\hat p^2\rangle$ ואת המתאם $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$.
+
+(ב) גזרו את $\Delta x(t)$. הראו שהחבילה קודם מתכווצת, מצאו את הזמן $t^*$ שבו היא הכי צרה ואת $\Delta x(t^*)$, והראו ש-$\Delta x(t^*)\,\Delta p=\frac\hbar2$.
+
+(ג) חשבו את $t^*$ ואת $\Delta x(t^*)$ כש-$\kappa\sigma^2=1$, ביחידות $\tau=\frac{2m\sigma^2}{\hbar}$ ו-$\sigma$. למה $F$ אינו מופיע?
+
+<Solution>
+
+**נתון:** $\psi(x,0)$ למעלה; $\langle\hat x\rangle=0$, $\langle\hat x^2\rangle=\sigma^2$; $\hat p=-i\hbar\frac{d}{dx}$.
+
+**מבוקש:** המומנטים ההתחלתיים, $\Delta x(t)$, $t^*$, הרוחב המינימלי.
+
+**רעיון:** הנגזרת של הפאזה $\varphi(x)=-\frac{\kappa x^2}{2}$ היא מספר הגל המקומי, $k(x)=\varphi'(x)=-\kappa x$: שלילי מימין למרכז וחיובי משמאל, ולכן כל חלק של החבילה נע **פנימה**, אל המרכז. לכן המתאם שלילי, והאיבר הליניארי ב-$t$ בתוצאה 4.5.4 (ג) מקטין את הרוחב בהתחלה. את המומנטים מחשבים כמו בגאוסיאן אחרי הגזירה של תוצאה 4.5.4, עם $\psi'$.
+
+**גזירה:** (א) $\psi'=\left(-\frac{x}{2\sigma^2}-i\kappa x\right)\psi$, ולכן
+
+$$
+\hat p\psi=-i\hbar\psi'=\Big(\frac{i\hbar}{2\sigma^2}-\hbar\kappa\Big)x\,\psi .
+$$
+
+$\langle\hat p\rangle=\Big(\frac{i\hbar}{2\sigma^2}-\hbar\kappa\Big)\langle\hat x\rangle=0$. לפי ההרמיטיות של $\hat p$ (טענה 4.2.3), $\langle\hat p^2\rangle=\braket{\hat p\psi|\hat p\psi}=\int|\hat p\psi|^2dx$, ו-$\left|\frac{i\hbar}{2\sigma^2}-\hbar\kappa\right|^2=\frac{\hbar^2}{4\sigma^4}+\hbar^2\kappa^2$, ולכן
+
+$$
+\begin{aligned}
+\langle\hat p^2\rangle&=\Big(\frac{\hbar^2}{4\sigma^4}+\hbar^2\kappa^2\Big)\sigma^2\\
+&=\frac{\hbar^2}{4\sigma^2}\big(1+4\kappa^2\sigma^4\big).
+\end{aligned}
+$$
+
+ובמתאם:
+
+$$
+\begin{aligned}
+\langle\hat x\hat p\rangle&=\Big(\frac{i\hbar}{2\sigma^2}-\hbar\kappa\Big)\langle\hat x^2\rangle\\
+&=\frac{i\hbar}{2}-\hbar\kappa\sigma^2,
+\end{aligned}
+$$
+
+ו-$\langle\hat p\hat x\rangle=\langle\hat x\hat p\rangle-i\hbar$ לפי יחס החילוף הקנוני. לכן $\langle\hat x\hat p+\hat p\hat x\rangle=2\langle\hat x\hat p\rangle-i\hbar=-2\hbar\kappa\sigma^2$, וזה המתאם, כי $\langle\hat x\rangle=\langle\hat p\rangle=0$.
+
+(ב) לפי תוצאה 4.5.4 (ג):
+
+$$
+\begin{aligned}
+(\Delta x)^2(t)&=\sigma^2-\frac{2\hbar\kappa\sigma^2}{m}\,t\\
+&\quad+\frac{\hbar^2(1+4\kappa^2\sigma^4)}{4m^2\sigma^2}\,t^2 .
+\end{aligned}
+$$
+
+זו פרבולה ב-$t$ עם שיפוע שלילי ב-$t=0$: הרוחב קטן בהתחלה. המינימום כשהנגזרת מתאפסת:
+
+$$
+t^*=\frac{4m\kappa\sigma^4}{\hbar(1+4\kappa^2\sigma^4)} .
+$$
+
+מציבים; הקדקוד של $At^2-Bt+C$ הוא $C-\frac{B^2}{4A}$:
+
+$$
+\begin{aligned}
+&(\Delta x)^2(t^*)\\
+&=\sigma^2-\frac{4\hbar^2\kappa^2\sigma^4/m^2}{\hbar^2(1+4\kappa^2\sigma^4)/(m^2\sigma^2)}\\
+&=\sigma^2-\frac{4\kappa^2\sigma^6}{1+4\kappa^2\sigma^4}\\
+&=\frac{\sigma^2}{1+4\kappa^2\sigma^4}.
+\end{aligned}
+$$
+
+לפי תוצאה 4.5.4 (ג), $\Delta p$ קבוע, $\Delta p=\frac{\hbar}{2\sigma}\sqrt{1+4\kappa^2\sigma^4}$. המכפלה:
+
+$$
+\begin{aligned}
+&\Delta x(t^*)\,\Delta p\\
+&=\frac{\sigma}{\sqrt{1+4\kappa^2\sigma^4}}\cdot\frac{\hbar\sqrt{1+4\kappa^2\sigma^4}}{2\sigma}\\
+&=\frac\hbar2 .
+\end{aligned}
+$$
+
+(ג) עם $\kappa\sigma^2=1$: $t^*=\frac45\cdot\frac{m\sigma^2}{\hbar}=\frac25\tau$, ו-$\Delta x(t^*)=\frac{\sigma}{\sqrt5}=0.447\sigma$. $F$ אינו מופיע מאותה סיבה כמו בניבוי: הכוח מזיז את $\hat x_H$ במספר בלבד, והמומנטים המרכזיים אינם רואים אותו. החבילה נופלת ובדרך מתמקדת, כמו קרן אור שעוברת דרך עדשה.
+
+**בדיקה:** עם $\kappa=0$: $t^*=0$ והרוחב המינימלי $\sigma$, הגאוסיאן הרגיל של תוצאה 4.3.5. בנקודת המוקד המכפלה $\frac\hbar2$, השוויון במסקנה 4.2.5, כמו בגאוסיאן בלי פאזה. זה לא מקרה: לפי כלל המכפלה ותוצאה 4.5.3, $\frac{d}{dt}\hat x_H^2=\frac{\hat x_H\hat p_H+\hat p_H\hat x_H}{m}$ ו-$\frac{d}{dt}\langle\hat x_H\rangle^2=\frac{2\langle\hat x_H\rangle\langle\hat p_H\rangle}{m}$, ולכן הנגזרת של $(\Delta x)^2(t)$ היא המתאם **בזמן** $t$ חלקי $m$. בקדקוד היא אפס: בנקודת המוקד המתאם מתאפס, כמו בגאוסיאן של תוצאה 4.2.8. והחבילה חוזרת לרוחב $\sigma$ ב-$t=2t^*=\frac45\tau$.
+
+</Solution>
+
+</Example>
+
+<Example id="ex-4-5-6" title="הוכיחו: בפוטנציאל זוגי הזוגיות נשמרת">
+
+יהי $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ עם $V(-x)=V(x)$, ואופרטור השיקוף $(\hat\Pi\psi)(x)=\psi(-x)$.
+
+(א) הוכיחו ש-$\hat\Pi$ הרמיטי, ש-$\hat\Pi^2=\hat 1$, ולכן שהוא אוניטרי ושהערכים העצמיים שלו $\pm1$.
+
+(ב) הוכיחו ש-$\hat\Pi\hat x\hat\Pi=-\hat x$ ו-$\hat\Pi\hat p\hat\Pi=-\hat p$, והסיקו ש-$[\hat\Pi,\hat H]=0$.
+
+(ג) חבילה מתחילה במצב זוגי, $\psi(-x,0)=\psi(x,0)$. הוכיחו שהיא זוגית בכל זמן, ושבמצב כזה $\langle\hat x\rangle(t)=\langle\hat p\rangle(t)=0$ לכל $t$.
+
+(ד) תנו דוגמה נגדית שמראה שבלי $V(-x)=V(x)$ מסקנת (ג) נכשלת.
+
+<Solution>
+
+**נתון:** $V$ זוגי; $\hat\Pi$ כנ"ל.
+
+**מבוקש:** תכונות של $\hat\Pi$, המחליף שלו עם $\hat H$, שימור הזוגיות ודוגמה נגדית.
+
+**רעיון:** $\hat\Pi$ הוא סימטריה של $\hat H$: הוא הופך את הסימן של $\hat x$ ושל $\hat p$, ו-$\hat H$ תלוי רק ב-$\hat p^2$ ובפוטנציאל זוגי. לפי טענה 4.5.5 (א) הוא נשמר, ומצב שהוא וקטור עצמי שלו נשאר וקטור עצמי.
+
+**הוכחה:** (א) **1.** בהצבה $y=-x$:
+
+$$
+\begin{aligned}
+\braket{\phi|\hat\Pi\psi}&=\int\phi^*(x)\psi(-x)\,dx\\
+&=\int\phi^*(-y)\psi(y)\,dy\\
+&=\braket{\hat\Pi\phi|\psi},
+\end{aligned}
+$$
+
+ולפי הגדרה 2.3.3 $\hat\Pi^\dagger=\hat\Pi$. **2.** $(\hat\Pi^2\psi)(x)=(\hat\Pi\psi)(-x)=\psi(x)$, כלומר $\hat\Pi^2=\hat 1$, ולכן $\hat\Pi^\dagger\hat\Pi=\hat\Pi^2=\hat 1$: אוניטרי. **3.** אם $\hat\Pi\psi=\lambda\psi$ עם $\psi\ne0$, אז $\psi=\hat\Pi^2\psi=\lambda^2\psi$, ולכן $\lambda=\pm1$: הפונקציות הזוגיות ($\lambda=1$) והאי-זוגיות ($\lambda=-1$).
+
+(ב) **4.** נפעיל על $\psi$ שלב אחרי שלב. $\hat\Pi\psi$ היא $g(x)=\psi(-x)$. $\hat xg=x\psi(-x)$, ו-$\hat\Pi$ עליה נותן $(-x)\psi(x)$: $\hat\Pi\hat x\hat\Pi=-\hat x$. בתנע, לפי כלל השרשרת $g'(x)=-\psi'(-x)$, ולכן $\hat pg=i\hbar\psi'(-x)$, ו-$\hat\Pi$ עליה נותן $i\hbar\psi'(x)=-\hat p\psi$: $\hat\Pi\hat p\hat\Pi=-\hat p$. מכפילים ב-$\hat\Pi$ מימין ($\hat\Pi^2=\hat 1$): $\hat\Pi\hat p=-\hat p\hat\Pi$. **5.** עם $\hat\Pi^2=\hat 1$ בין הגורמים, $\hat\Pi\hat p^2\hat\Pi=(\hat\Pi\hat p\hat\Pi)^2=\hat p^2$, ו-$(\hat\Pi V(\hat x)\hat\Pi\psi)(x)=V(-x)\psi(x)=V(x)\psi(x)$. לכן $\hat\Pi\hat H\hat\Pi=\hat H$, ומכפלה ב-$\hat\Pi$ משמאל נותנת $\hat H\hat\Pi=\hat\Pi\hat H$.
+
+(ג) **6.** לפי טענה 4.5.5 (א) עם $\hat A=\hat\Pi$, ההסתברות של התוצאה $+1$ במדידת $\hat\Pi$ קבועה בזמן. ב-$t=0$ היא $1$, כי $\psi(x,0)$ וקטור עצמי בערך $+1$. הסתברות $1$ לערך עצמי פירושה שהמצב נמצא במרחב העצמי שלו (הנחה 3.1.3: $\braket{\psi|\hat P_+|\psi}=1=\braket{\psi|\psi}$, ולכן הרכיב האורתוגונלי $\hat P_-\ket\psi$ באורך אפס). לכן $\psi(x,t)$ זוגית לכל $t$. **7.** אז $x|\psi(x,t)|^2$ אי-זוגית ו-$\langle\hat x\rangle(t)=0$. ו-$\psi'(x,t)$ אי-זוגית, ולכן $\psi^*\psi'$ אי-זוגית, ו-$\langle\hat p\rangle(t)=-i\hbar\int\psi^*\psi'\,dx=0$.
+
+(ד) **8.** בכוח קבוע $V=-Fx$ אינו זוגי. הגאוסיאן של תוצאה 4.2.8 עם $p_0=0$ זוגי ב-$t=0$, אבל לפי תוצאה 4.5.4 (ב) $\langle\hat p\rangle(t)=Ft\ne0$: לפי שלב 7 הוא אינו זוגי ב-$t>0$. $\blacksquare$
+
+**בדיקה:** עם $V=0$ (זוגי), שלב 5 נותן ש-$\hat\Pi$ נשמר לחלקיק חופשי, וזה מה שדוגמה 3 (ב) צריכה. ובשלב 7 אפשר לבדוק ישירות לחלקיק חופשי: לפי תוצאה 4.5.4 (א), $\langle\hat x\rangle(t)=\langle\hat x\rangle+\frac{\langle\hat p\rangle t}{m}=0$ כש-$\langle\hat x\rangle=\langle\hat p\rangle=0$ ב-$t=0$.
+
+</Solution>
+
+</Example>
+
+<Check
+  title="שאלות הבנה על השיעור"
+  ids={['Q-4.5-heisenberg-operator', 'Q-4.5-heisenberg-equation', 'Q-4.5-force-p', 'Q-4.5-conserved-criterion', 'Q-4.5-conserved-not-sharp']}
+/>
+
+<Watch id="v-4-5-mit-heisenberg" title="תמונת הייזנברג (רשות, באנגלית)">
+
+קטע מהרצאה 13 בקורס 8.05 של MIT (מרצה: פרופ' ברטון צוויבך), מהדקה ה-30, שבו הוא מגדיר את האופרטורים בתמונת הייזנברג, מראה שהם שומרים על מכפלות ומחליפים, וגוזר את משוואת הייזנברג ואת התנאי לגודל נשמר. השוו לטענה 4.5.2א ולתוצאה 4.5.3: איפה הוא משתמש בכך ש-$\hat H$ מתחלף עם $\hat U$?
+
+</Watch>
+
+<Watch id="v-4-5-mit-conservation" title="קצב השינוי של ערך תצפית ושימור (רשות, באנגלית)">
+
+קטע קצר מהקורס 8.04 של MIT (פרופ' ברטון צוויבך), "Time dependence of expectation values": הוא גוזר את קצב השינוי של ערך תצפית מהמחליף עם $\hat H$, ובסופו מסיק שגודל שמתחלף עם $\hat H$ נשמר, עם התנע של חלקיק חופשי כדוגמה. השוו לתוצאה 4.4.1 ולטענה 4.5.5 (א).
+
+</Watch>
+
+<Summary title="מה למדנו">
+
+- **הגדרה 4.5.1:** בתמונת הייזנברג המצב קבוע, $\ket{\psi(0)}$, והאופרטורים זזים: $\hat A_H(t)=\hat U^\dagger\hat A\hat U$, עם $\hat U=e^{-i\hat Ht/\hbar}$ מימין. בתמונת שרדינגר ההפך.
+- **טענה 4.5.2:** $\braket{\psi(t)|\hat A|\psi(t)}=\braket{\psi(0)|\hat A_H(t)|\psi(0)}$, ול-$\hat A_H(t)$ אותם ערכים עצמיים והסתברויות כמו ל-$\hat A$: אין ניסוי שמבדיל בין התמונות. לא מזיזים גם את המצב וגם את האופרטור.
+- **טענה 4.5.2א:** $(\hat A\hat B)_H=\hat A_H\hat B_H$, $[\hat x_H(t),\hat p_H(t)]=i\hbar$ באותו זמן, ו-$\hat H_H=\hat H$. בזמנים שונים אופרטורים אינם חייבים להתחלף.
+- **תוצאה 4.5.3:** $\frac{d\hat A_H}{dt}=\frac i\hbar[\hat H,\hat A_H]$, ועם תלות מפורשת בזמן גם $+\big(\partial_t\hat A\big)_H$. ערך התצפית שלה הוא תוצאה 4.4.1. למקום ולתנע: $\dot{\hat x}_H=\frac{\hat p_H}{m}$, $\dot{\hat p}_H=-V'(\hat x_H)$.
+- **תוצאה 4.5.4:** חופשי: $\hat x_H=\hat x+\frac{\hat pt}{m}$, $\hat p_H=\hat p$. כוח קבוע: מוסיפים $\frac{Ft^2}{2m}$ ו-$Ft$, מספרים. $\Delta p$ קבוע, ו-$(\Delta x)^2(t)$ נקבע מ-$(\Delta x)^2$, מהמתאם ומ-$(\Delta p)^2$, בלי תלות ב-$F$.
+- **טענה 4.5.5:** אם $[\hat A,\hat H]=0$, כל ההתפלגות של $\hat A$ נשמרת (לא חדה: נשמרת). סימטריה תחת כל ההזזות שקולה ל-$[\hat p,\hat H]=0$ ולשימור התנע; בכוח קבוע האנרגיה נשמרת והתנע לא; הזזה אחת אינה מספיקה.
+
+<Formula tex="\begin{aligned}\hat A_H(t)&=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar},\\ \frac{d\hat A_H}{dt}&=\frac{i}{\hbar}[\hat H,\hat A_H]\end{aligned}" label="הגדרה 4.5.1 ותוצאה 4.5.3: תמונת הייזנברג" />
+
+<Formula tex="\begin{aligned}\hat x_H(t)&=\hat x+\frac{\hat p\,t}{m}+\frac{Ft^2}{2m},\\ \hat p_H(t)&=\hat p+Ft\end{aligned}" label="תוצאה 4.5.4: כוח קבוע (F = 0 לחלקיק חופשי)" />
+
+<Formula tex="\begin{aligned}(\Delta x)^2(t)&=(\Delta x)^2\\&\quad+\frac{t}{m}\big(\langle\hat x\hat p+\hat p\hat x\rangle\\&\qquad\quad-2\langle\hat x\rangle\langle\hat p\rangle\big)\\&\quad+\frac{t^2}{m^2}(\Delta p)^2\end{aligned}" label="תוצאה 4.5.4 (ג): התפשטות בכל מצב" />
+
+<Formula tex="[\hat A,\hat H]=0\ \Rightarrow\ \hat A_H(t)=\hat A" label="טענה 4.5.5: גודל נשמר" />
+
+<Revisit id="pred-4-5" />
+
+</Summary>
+
+</Page>

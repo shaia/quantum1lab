@@ -8,7 +8,7 @@
     $\varepsilon\to0$: $\frac{\hbar^2}{2m}\left[\psi'(0^-)-\psi'(0^+)\right]=\alpha\psi(0)$, כלומר
     $\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$. בבור $\psi$ יוצרת חוד כלפי מעלה (כמו $e^{-\kappa|x|}$); עם
     הסימן ההפוך לא היה פתרון דועך.
-  remedy: { lesson: '5.4', label: 'תנאי הקפיצה בנגזרת' }
+  remedy: { lesson: '5.4', anchor: 'jump', label: 'תנאי הקפיצה בנגזרת' }
 
 - id: MC-c5-jump-missing-2
   title: מאבדים את הגורם 2 בתנאי הקפיצה של הנגזרת
@@ -18,7 +18,7 @@
     אחרי האינטגרציה כופלים את המשוואה ב-$\frac{2m}{\hbar^2}$, והגורם $2m$ נשאר:
     $\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$. עם $\psi=e^{-\kappa|x|}$ ההפרש הזה הוא $\psi'(0^+)-\psi'(0^-)=-2\kappa$,
     כי שני הצדדים תורמים, ולכן $\kappa=\frac{m\alpha}{\hbar^2}$ ו-$E=-\frac{m\alpha^2}{2\hbar^2}$.
-  remedy: { lesson: '5.4', label: 'תנאי הקפיצה בנגזרת' }
+  remedy: { lesson: '5.4', anchor: 'jump', label: 'תנאי הקפיצה בנגזרת' }
 
 - id: MC-c5-delta-many-states
   title: חושבים שלבור דלתא חזק יש כמה מצבים קשורים, כמו לבור סופי עמוק
@@ -28,7 +28,7 @@
     מחוץ לראשית $\psi$ היא אקספוננטים, ולמצב קשור $e^{-\kappa|x|}$ בלבד. מצב אי-זוגי דועך היה
     $B\,\mathrm{sgn}(x)\,e^{-\kappa|x|}$, שקופץ ב-$x=0$ אלא אם $B=0$; לזוגי תנאי הקפיצה קובע $\kappa=m\alpha/\hbar^2$ אחד.
     יש מצב קשור אחד לכל $\alpha>0$.
-  remedy: { lesson: '5.4', label: 'המצב הקשור של בור הדלתא' }
+  remedy: { lesson: '5.4', anchor: 'single-state', label: 'המצב הקשור של בור הדלתא' }
 
 - id: MC-c5-delta-too-narrow-to-bind
   title: חושבים שבור דלתא צר מכדי להחזיק מצב קשור
@@ -37,7 +37,7 @@
   truth: >-
     מה שקובע הוא $\int V\,dx=-\alpha$, לא הרוחב. בור סופי עם $2aV_0=\alpha$ ו-$a\to0$ שומר על מצב קשור אחד, ואנרגייתו
     שואפת ל-$E=-\frac{m\alpha^2}{2\hbar^2}$. רוב פונקציית הגל נמצא מחוץ לבור, באזור האסור קלאסית.
-  remedy: { lesson: '5.4', label: 'המצב הקשור של בור הדלתא' }
+  remedy: { lesson: '5.4', anchor: 'delta-limit', label: 'הדלתא כגבול של בור סופי' }
 
 - id: MC-c5-double-well-degenerate
   title: חושבים שבבור כפול כל רמה מנוונת פעמיים, רמה אחת לכל בור
@@ -46,7 +46,7 @@
   truth: >-
     מצב קשור במימד אחד אינו מנוון. שני הבורות מצומדים דרך הזנבות, והרמה מתפצלת למצב זוגי ולמצב אי-זוגי; הפיצול קטן
     אקספוננציאלית במרחק אבל אינו אפס. "חלקיק בבור השמאלי" הוא צירוף של השניים, והוא אינו סטציונרי.
-  remedy: { lesson: '5.4', label: 'בור כפול ופיצול רמות' }
+  remedy: { lesson: '5.4', anchor: 'tunnelling', label: 'חלקיק בבור אחד ומעבר בין הבורות' }
 
 - id: MC-c5-odd-below-even
   title: חושבים שבבור כפול המצב האי-זוגי נמוך מהזוגי
@@ -56,7 +56,7 @@
     המצב הזוגי ללא צמתים והאי-זוגי עם צומת אחד במרכז; לפי משפט הצמתים מצב היסוד הוא הזוגי. מהתנאים:
     $\kappa(1+\tanh\kappa d)=\frac{2m\alpha}{\hbar^2}$ לזוגי ו-$\kappa(1+\coth\kappa d)=\frac{2m\alpha}{\hbar^2}$ לאי-זוגי,
     ו-$\coth>\tanh$ נותן $\kappa_{\text{odd}}<\kappa_{\text{even}}$.
-  remedy: { lesson: '5.4', label: 'בור כפול ופיצול רמות' }
+  remedy: { lesson: '5.4', anchor: 'splitting', label: 'בור כפול ופיצול רמות' }
 
 - id: MC-c5-half-line-always-binds
   title: חושבים שקיר אינסופי ליד בור דלתא אינו משנה את המצב הקשור
@@ -67,7 +67,7 @@
     הקיר מכריח $\psi(0)=0$, ולכן הבעיה שקולה למצב האי-זוגי של בור דלתא כפול עם $d=b$. הוא קיים רק כש-$\frac{2m\alpha b}{\hbar^2}>1$:
     בור חלש או קרוב מדי לקיר אינו קושר. גם כשהמצב קיים, האנרגיה שלו גבוהה מזו של בור חופשי, ומתקרבת אליה רק
     כש-$b\to\infty$.
-  remedy: { lesson: '5.4', label: 'בור עם קיר' }
+  remedy: { lesson: '5.4', anchor: 'wall', label: 'בור עם קיר' }
 
 - id: MC-c5-wall-image-even
   title: חושבים שבעיית הקיר מתאימה למצב הזוגי של הבור הכפול
@@ -77,7 +77,7 @@
   truth: >-
     תנאי הקיר הוא $\psi(0)=0$. המצב הזוגי שווה $A\cosh0=A\ne0$ בראשית, ולכן אינו מקיים אותו; רק המצב האי-זוגי, עם
     $\sinh$ בפנים, מתאפס שם. לכן בעיית הקיר מקבלת את האנרגיה של המצב האי-זוגי, הגבוהה יותר, והוא קיים רק מעל סף.
-  remedy: { lesson: '5.4', label: 'בור עם קיר' }
+  remedy: { lesson: '5.4', anchor: 'wall', label: 'בור עם קיר' }
 
 - id: MC-c5-overlap-exponent
   title: לוקחים את הדעיכה של החפיפה בין שני בורות פעם אחת במקום פעמיים
@@ -86,7 +86,7 @@
   truth: >-
     הזנב של מצב בבור אחד מגיע לבור השני אחרי מרחק $2d$, ולכן הפיצול פרופורציוני ל-$e^{-2\kappa_0d}$:
     $\Delta E\approx\frac{2\hbar^2\kappa_0^2}{m}e^{-2\kappa_0d}$ עם $\kappa_0=m\alpha/\hbar^2$.
-  remedy: { lesson: '5.4', label: 'בור כפול ופיצול רמות' }
+  remedy: { lesson: '5.4', anchor: 'splitting', label: 'למה הפיצול אקספוננציאלי' }
 
 - id: MC-c5-energy-linear-in-strength
   title: חושבים שאנרגיית הקשירה של בור דלתא פרופורציונית לעוצמה שלו
@@ -95,4 +95,4 @@
   truth: >-
     $E=-\frac{m\alpha^2}{2\hbar^2}$ ריבועית ב-$\alpha$: הכפלת העוצמה מכפילה את $\kappa$, מקצרת את פונקציית הגל פי 2,
     ומכפילה את אנרגיית הקשירה פי 4.
-  remedy: { lesson: '5.4', label: 'המצב הקשור של בור הדלתא' }
+  remedy: { lesson: '5.4', anchor: 'single-state', label: 'המצב הקשור של בור הדלתא' }

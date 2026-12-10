@@ -27,3 +27,22 @@
     $1/\sqrt{\text{length}}$.
   reject: ['פונקצית גל', 'פונקציית הגלים']
   lesson: '4.1'
+- id: delta-normalisation
+  term: נרמול לדלתא
+  en: delta normalisation
+  symbol: '\braket{x|x''}=\delta(x-x'')'
+  definition: >-
+    הנרמול של בסיס רציף: במקום $\braket{n|m}=\delta_{nm}$ של בסיס בדיד, המכפלה הפנימית של שני וקטורי בסיס היא פונקציית
+    הדלתא של דיראק, $\braket{x|x'}=\delta(x-x')$. רק עם הנרמול הזה יחס השלמות $\int\ket{x}\bra{x}\,dx=\hat 1$ נותן
+    $\braket{x|\psi}=\psi(x)$. ממנו נובע ש-$\braket{x|x}$ אינסופי.
+  reject: []
+  lesson: '4.1'
+- id: generalised-eigenvector
+  term: וקטור עצמי מוכלל
+  en: generalised eigenvector
+  definition: >-
+    פתרון של משוואת ערכים עצמיים, כמו $\hat x\ket{x}=x\ket{x}$, שאינו ניתן לנרמול ולכן אינו שייך למרחב המצבים ואינו
+    מצב פיסיקלי. משתמשים בו ככלי חישוב: כווקטור בסיס בבסיס רציף, עם נרמול לדלתא. כל מצב פיסיקלי הוא צירוף רציף
+    (אינטגרל) של וקטורים כאלה.
+  reject: []
+  lesson: '4.1'

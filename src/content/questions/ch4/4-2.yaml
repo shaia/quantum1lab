@@ -160,26 +160,26 @@ questions:
     objectives: [OBJ-4.2-3]
     level: basic
     prompt: >-
-      חלקיק במצב $\psi(x)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}e^{ikx}$. חשבו את $\langle\hat p\rangle$. (בעזרת hbar, k ו-a)
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt a}\,e^{-|x|/a}\,e^{ikx}$. חשבו את $\langle\hat p\rangle$. (בעזרת hbar, k ו-a)
     answer: 'hbar*k'
     answerTex: '$\langle\hat p\rangle=\hbar k$'
     variables: [hbar, k, a]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $-i\hbar\psi'=\left(\hbar k+\frac{i\hbar x}{2a^2}\right)\psi$; האיבר השני אי-זוגי ונותן $0$ באינטגרל, ונשאר
-      $\hbar k\int|\psi|^2\,dx=\hbar k$. התשובה לא תלויה ב-$a$.
+      נכון. מחוץ ל-$x=0$, $\psi'=\left(ik-\frac{\mathrm{sgn}\,x}{a}\right)\psi$, ולכן $\hat p\psi=\left(\hbar k+\frac{i\hbar\,\mathrm{sgn}\,x}{a}\right)\psi$; האיבר
+      השני אי-זוגי ונותן $0$ באינטגרל, ונשאר $\hbar k\int|\psi|^2\,dx=\hbar k$. התשובה לא תלויה ב-$a$.
     wrongFeedback: >-
-      $\langle\hat p\rangle=\int\psi^*(-i\hbar\psi')\,dx$. גזרו את $\psi$ (גם את הגאוסיאן וגם את הפאזה) והשתמשו בזוגיות.
+      $\langle\hat p\rangle=\int\psi^*(-i\hbar\psi')\,dx$. גזרו את $\psi$ (גם את $e^{-|x|/a}$ וגם את הפאזה) והשתמשו בזוגיות.
     commonWrong:
       - expr: '-hbar*k'
         feedback: 'טעות סימן: $-i\hbar\cdot ik=+\hbar k$.'
         misconception: MC-c4-p-sign
       - expr: '0'
         feedback: >-
-          $0$ נכון לגאוסיאן הממשי. הפאזה $e^{ikx}$ אינה משנה את $|\psi|^2$, אבל היא כן משנה את המצב: היא מזיזה את
-          התפלגות התנע ב-$\hbar k$.
+          $0$ נכון בלי הפאזה, לפונקציה הממשית $\frac{1}{\sqrt a}e^{-|x|/a}$ (טענה 4.2.3 (ב)). הפאזה $e^{ikx}$ אינה משנה את
+          $|\psi|^2$, אבל היא כן משנה את המצב: היא מזיזה את התפלגות התנע ב-$\hbar k$.
         misconception: MC-c4-modulus-determines-state
-    hints: ['$\int x\,|\psi|^2\,dx=0$ כאן.']
+    hints: ['$|\psi|^2$ זוגית, ולכן $\mathrm{sgn}(x)\,|\psi|^2$ אי-זוגית.']
 
   - id: Q-4.2-derive-p
     type: rank
@@ -329,28 +329,33 @@ questions:
     objectives: [OBJ-4.2-3]
     level: mid
     prompt: >-
-      חלקיק במצב $\psi(x)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}$, כך ש-$\Delta x=a$. חשבו מפונקציית הגל בתנע $\varphi(p)$ את
-      $\Delta p$. (בעזרת hbar ו-a)
-    answer: 'hbar/(2*a)'
-    answerTex: '$\Delta p=\frac{\hbar}{2a}$'
-    variables: [hbar, a]
+      חלקיק במצב $\psi(x)=(\pi b^2)^{-1/4}e^{-x^2/(2b^2)}$, עם $b>0$. חשבו מפונקציית הגל בתנע $\varphi(p)$ את $\Delta p$.
+      (בעזרת hbar ו-b)
+    answer: 'hbar/(sqrt(2)*b)'
+    answerTex: '$\Delta p=\frac{\hbar}{\sqrt2\,b}$'
+    variables: [hbar, b]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. $\varphi(p)=\left(\frac{2a^2}{\pi\hbar^2}\right)^{1/4}e^{-a^2p^2/\hbar^2}$, ולכן $|\varphi|^2\propto e^{-2a^2p^2/\hbar^2}=e^{-p^2/(2(\Delta p)^2)}$
-      עם $\Delta p=\frac{\hbar}{2a}$. המכפלה $\Delta x\,\Delta p=\frac\hbar2$: הגאוסיאן משיג שוויון.
+      נכון. $\varphi(p)=\left(\frac{b^2}{\pi\hbar^2}\right)^{1/4}e^{-b^2p^2/(2\hbar^2)}$, ולכן $|\varphi|^2\propto e^{-b^2p^2/\hbar^2}=e^{-p^2/(2(\Delta p)^2)}$
+      עם $\Delta p=\frac{\hbar}{\sqrt2\,b}$. באותה דרך $|\psi|^2\propto e^{-x^2/b^2}$ נותן $\Delta x=\frac{b}{\sqrt2}$, והמכפלה $\frac\hbar2$: הגאוסיאן משיג שוויון.
     wrongFeedback: >-
-      חשבו את $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$ בהשלמה לריבוע, וקראו את הרוחב מ-$|\varphi|^2$.
+      חשבו את $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$ בהשלמה לריבוע, וקראו את הרוחב מ-$|\varphi|^2$, לא מ-$\varphi$.
     commonWrong:
-      - expr: 'hbar/a'
+      - expr: 'hbar/(2*b)'
         feedback: >-
-          $\frac\hbar a$ נותן $\Delta x\,\Delta p=\hbar$. השוויון של הגאוסיאן הוא עם $\frac\hbar2$.
-        misconception: MC-c4-uncertainty-bound-hbar
-      - expr: 'hbar/(sqrt(2)*a)'
-        feedback: >-
-          קראתם את הרוחב מ-$\varphi$ ולא מ-$|\varphi|^2$: $\varphi\propto e^{-a^2p^2/\hbar^2}=e^{-p^2/(2s^2)}$ עם
-          $s=\frac{\hbar}{\sqrt2a}$. פיזור מחושב מצפיפות ההסתברות $|\varphi|^2$, והריבוע מצר את הגאוסיאן פי $\sqrt2$.
+          זה $\frac{\hbar}{2\Delta x}$ עם $\Delta x=b$. אבל $b$ הוא הרוחב של $\psi$, לא של $|\psi|^2$: $|\psi|^2\propto e^{-x^2/b^2}$, ולכן
+          $\Delta x=\frac{b}{\sqrt2}$. פיזור נקרא מצפיפות ההסתברות.
         misconception: MC-c4-psi-is-probability
-    hints: ['$-\frac{x^2}{4a^2}-\frac{ipx}{\hbar}=-\frac{1}{4a^2}\left(x+\frac{2ia^2p}{\hbar}\right)^2-\frac{a^2p^2}{\hbar^2}$.']
+      - expr: 'hbar/b'
+        feedback: >-
+          קראתם את הרוחב מ-$\varphi$ ולא מ-$|\varphi|^2$: $\varphi\propto e^{-b^2p^2/(2\hbar^2)}=e^{-p^2/(2s^2)}$ עם $s=\frac\hbar b$. הריבוע מצר את
+          הגאוסיאן פי $\sqrt2$.
+        misconception: MC-c4-psi-is-probability
+      - expr: 'sqrt(2)*hbar/b'
+        feedback: >-
+          זה $\frac{\hbar}{\Delta x}$ עם $\Delta x=\frac{b}{\sqrt2}$, כלומר $\Delta x\,\Delta p=\hbar$. השוויון של הגאוסיאן הוא עם $\frac\hbar2$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['$-\frac{x^2}{2b^2}-\frac{ipx}{\hbar}=-\frac{1}{2b^2}\left(x+\frac{ib^2p}{\hbar}\right)^2-\frac{b^2p^2}{2\hbar^2}$.']
 
   - id: Q-4.2-phase-shift
     type: mc
@@ -555,3 +560,31 @@ questions:
           להפך: ככל ש-$\psi$ צרה יותר, $\varphi$ רחבה יותר. וכאן גם הצורה (קפיצה) מרחיבה את $\varphi$ עד ש-$\Delta p$ מתבדר.
         misconception: MC-c4-narrow-x-narrow-p
     hints: ['חשבו את $\varphi(p)$ ובדקו איך $p^2|\varphi(p)|^2$ מתנהגת כש-$p\to\infty$.']
+
+  - id: Q-4.2-stretch
+    type: mc
+    objectives: [OBJ-4.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לפונקציית גל $\psi(x)$ (בצורה כלשהי, לא בהכרח גאוסיאן) יש פיזור תנע $\Delta p$. מכינים מצב חדש,
+      $\chi(x)=\frac{1}{\sqrt3}\,\psi\!\left(\frac x3\right)$: אותה צורה, מתוחה פי 3 סביב הראשית. מהו פיזור התנע במצב $\chi$?
+    choices:
+      - text: '$\frac{\Delta p}{3}$, לכל צורה של $\psi$'
+        correct: true
+        feedback: >-
+          נכון. בהצבה $y=\frac x3$ בהתמרה, $\tilde\chi(p)=\sqrt3\,\varphi(3p)$: ההתפלגות בתנע מתכווצת פי 3, ו-$\Delta p$ קטן פי 3 בעוד
+          ש-$\Delta x$ גדל פי 3. המכפלה $\Delta x\,\Delta p$ אינה משתנה.
+      - text: '$\Delta p$: המתיחה משנה את התפלגות המקום, לא את התנע'
+        feedback: >-
+          שתי ההתפלגויות נקבעות מאותה $\psi$: $\varphi$ היא התמרת פורייה שלה. מתיחה במקום מכווצת את $\varphi$.
+        misconception: MC-c4-x-p-independent
+      - text: '$3\Delta p$: פונקציה רחבה יותר במקום רחבה יותר גם בתנע'
+        feedback: >-
+          הכיוון הפוך: לפי $\tilde\chi(p)=\sqrt3\,\varphi(3p)$ ההתפלגות בתנע צרה פי 3. זה יחס הרוחבים של פורייה.
+        misconception: MC-c4-narrow-x-narrow-p
+      - text: '$\frac{\Delta p}{3}$ רק אם $\psi$ גאוסיאן; לצורה אחרת היחס תלוי בצורה'
+        feedback: >-
+          ההצבה $y=\frac x3$ אינה משתמשת בצורה של $\psi$. מה שמיוחד לגאוסיאן הוא ערך המכפלה $\Delta x\,\Delta p=\frac\hbar2$, לא
+          ההתנהגות במתיחה.
+        misconception: MC-c4-every-state-minimal

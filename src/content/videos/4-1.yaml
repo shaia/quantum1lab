@@ -1,0 +1,35 @@
+# Videos of lesson 4.1 (the position basis and the wave function). Each id verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds (477 s and 1694 s); the caption
+# track list of each watch page has an English track. Found through the MIT OCW 8.04 Spring 2016 video lectures
+# (Prof. Barton Zwiebach): L5.5 "Interpretation of the wavefunction" and "Expectation values of operators"; the
+# content claims below are from the OCW transcripts (.vtt) of the two videos, read in this session. The second video
+# turns to momentum at 7:19 (the transcript's "We can do it with the momentum"), so it ends at 435 s. No Hebrew video
+# of the wave function's interpretation was found in this session.
+- id: v-4-1-mit-interpretation
+  youtubeId: R-5hjmV-bdY
+  title: Interpretation of the wavefunction
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    לפי התמליל של הקטע (הקורס 8.04 ב-MIT, אביב 2016, מרצה: פרופ' ברטון צוויבך): הפירוש של שרדינגר, שהחלקיק "מרוח"
+    בכל מקום שבו $\psi$ גדולה, מול הפירוש של בורן, שמדידה מוצאת תמיד חלקיק שלם ו-$|\psi|^2$ נותנת הסתברות; ולמה
+    ההסתברות לנקודה בודדת היא אפס, ולכן צריך צפיפות כפול נפח קטן, ואינטגרל שסכומו $1$. ההרצאה בשלושה ממדים, עם
+    $d^3x$ במקום $dx$.
+  verified: 2026-12-10
+- id: v-4-1-mit-expectation
+  youtubeId: XQKV-hpsurs
+  title: Expectation values of operators
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  end: 435
+  minutes: 7
+  why: >-
+    לפי התמליל של שבע הדקות הראשונות (אותו קורס): ממוצע של משתנה מקרי בדיד, סכום של ערכים כפול הסתברויות, ומשם
+    ערך התצפית של המקום כאינטגרל של $x$ כפול צפיפות ההסתברות, ופירושו הניסיוני: הרבה עותקים זהים של המערכת, מדידת
+    מקום בכל אחד, וממוצע של הטבלה. אחרי 7:15 ההרצאה עוברת לתנע, שהוא הנושא של שיעור 4.2.
+  verified: 2026-12-10

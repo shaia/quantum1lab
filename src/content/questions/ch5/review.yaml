@@ -282,7 +282,8 @@ questions:
     qualitative: true
     level: exam
     prompt: >-
-      נכון או לא נכון: בבור דלתא כפול רחב מכינים את החלקיק בבור השמאלי, $\psi_L=\frac{1}{\sqrt2}(\psi_{\text{even}}+\psi_{\text{odd}})$.
+      נכון או לא נכון: בבור דלתא כפול רחב בוחרים את הסימן של המצב האי-זוגי $\psi_{\text{odd}}$ כך שהוא חיובי בבור הימני
+      (כמו בשיעור 5.4), ומכינים את החלקיק בבור השמאלי, $\psi_L=\frac{1}{\sqrt2}(\psi_{\text{even}}-\psi_{\text{odd}})$.
       הוא יישאר שם, כי כל בור קושר אותו.
     choices:
       - text: לא נכון
@@ -295,7 +296,7 @@ questions:
           זה היה נכון אילו שתי הרמות היו מנוונות. הפיצול $\Delta E\ne0$ נותן פאזה יחסית שמסתובבת, כמו במולקולת האמוניה.
         misconception: MC-c5-double-well-degenerate
     reasons:
-      - text: 'שני הרכיבים צוברים פאזות שונות, $e^{-iE_{\text{even}}t/\hbar}$ ו-$e^{-iE_{\text{odd}}t/\hbar}$, ואחרי $\frac{\pi\hbar}{\Delta E}$ הסכום הופך להפרש, $\psi_R$'
+      - text: 'שני הרכיבים צוברים פאזות שונות, $e^{-iE_{\text{even}}t/\hbar}$ ו-$e^{-iE_{\text{odd}}t/\hbar}$, ואחרי $\frac{\pi\hbar}{\Delta E}$ ההפרש הופך לסכום, $\psi_R$'
         correct: true
         feedback: >-
           בדיוק. זה אותו מנגנון של מערכת שתי רמות: צימוד בין שני מצבים מנוונים מפצל אותם ומניע מעברים ביניהם.

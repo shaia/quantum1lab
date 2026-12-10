@@ -7,7 +7,7 @@
     בתמונת הייזנברג המצב קבוע, $\ket{\psi_H}=\ket{\psi(0)}$, וכל התלות בזמן עוברת לאופרטור:
     $\braket{\psi(0)|\hat A_H(t)|\psi(0)}=\braket{\psi(0)|\hat U^\dagger\hat A\hat U|\psi(0)}=\braket{\psi(t)|\hat A|\psi(t)}$.
     להזיז את שניהם סופר את ההתפתחות פעמיים.
-  remedy: { lesson: '4.5', label: 'תמונת שרדינגר ותמונת הייזנברג' }
+  remedy: { lesson: '4.5', anchor: 'pictures', label: 'תמונת שרדינגר ותמונת הייזנברג' }
 
 - id: MC-c4-heisenberg-order
   title: הופכים את הסדר של אופרטורי ההתפתחות באופרטור של תמונת הייזנברג
@@ -16,7 +16,7 @@
   truth: >-
     $\hat A_H(t)=\hat U^\dagger(t)\hat A\,\hat U(t)=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar}$, כך ש-$\braket{\psi(0)|\hat A_H|\psi(0)}=\braket{\psi(t)|\hat A|\psi(t)}$.
     בסדר ההפוך מתקבל ערך התצפית $\braket{\psi(-t)|\hat A|\psi(-t)}$, בזמן ההפוך בסימן: לחלקיק חופשי $\hat x-\frac{\hat p t}{m}$ במקום $\hat x+\frac{\hat p t}{m}$.
-  remedy: { lesson: '4.5', label: 'האופרטור בתמונת הייזנברג' }
+  remedy: { lesson: '4.5', anchor: 'pictures', label: 'האופרטור בתמונת הייזנברג' }
 
 - id: MC-c4-conserved-means-sharp
   title: גודל נשמר הוא גודל שיש לו ערך מוגדר
@@ -25,7 +25,7 @@
   truth: >-
     גודל נשמר הוא גודל שהתפלגות התוצאות שלו אינה משתנה בזמן: $\langle\hat A\rangle$, $\Delta A$ וכל ההסתברויות
     קבועים. הפיזור יכול להיות גדול; לחלקיק חופשי $\hat p$ נשמר בכל חבילה, גם עם $\Delta p\neq0$.
-  remedy: { lesson: '4.5', label: 'מהו גודל נשמר' }
+  remedy: { lesson: '4.5', anchor: 'conserved', label: 'מהו גודל נשמר' }
 
 - id: MC-c4-momentum-always-conserved
   title: התנע נשמר תמיד, או בכל פוטנציאל שיש לו סימטריה כלשהי של הזזה
@@ -35,7 +35,7 @@
     $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ו-$[\hat H,\hat p]=i\hbar V'(\hat x)$ מתאפס רק כש-$V$ קבוע:
     רק סימטריה תחת כל ההזזות $\hat T(a)=e^{-i\hat pa/\hbar}$ נותנת שימור של $\hat p$. סימטריה תחת הזזה אחת בלבד
     נותנת ש-$\hat T(b)$ מתחלף עם $\hat H$, לא $\hat p$.
-  remedy: { lesson: '4.5', label: 'סימטריה וגודל נשמר' }
+  remedy: { lesson: '4.5', anchor: 'symmetry', label: 'סימטריה וגודל נשמר' }
 
 - id: MC-c4-explicit-time-not-conserved
   title: גודל שתלוי בזמן במפורש אינו יכול להיות נשמר
@@ -45,7 +45,7 @@
     הקריטריון המלא הוא $\frac{d}{dt}\langle\hat A\rangle=\frac i\hbar\langle[\hat H,\hat A]\rangle+\langle\partial_t\hat A\rangle=0$.
     לחלקיק חופשי $\frac i\hbar[\hat H,\hat x-\frac{\hat pt}{m}]=\frac{\hat p}{m}$ ו-$\partial_t(\hat x-\frac{\hat pt}{m})=-\frac{\hat p}{m}$,
     והסכום אפס: $\langle\hat x\rangle-\frac{\langle\hat p\rangle t}{m}$ קבוע, וזה המקום ההתחלתי של המרכז.
-  remedy: { lesson: '4.5', label: 'גדלים נשמרים שתלויים בזמן' }
+  remedy: { lesson: '4.5', anchor: 'free-force', label: 'גדלים נשמרים שתלויים בזמן' }
 
 - id: MC-c4-conserved-vs-compatible
   title: מבלבלים בין גודל נשמר לבין גודל שמתחלף עם גודל נצפה כלשהו
@@ -56,4 +56,23 @@
     $[\hat A,\hat B]=0$ אומר ש-$\hat A$ ו-$\hat B$ תואמים: יש להם בסיס עצמי משותף (שיעור 3.3). זה אינו אומר דבר על
     הזמן. את ההתפתחות בזמן יוצר $\hat H$, ולכן התנאי לשימור (בלי תלות מפורשת בזמן) הוא $[\hat H,\hat A]=0$. לחלקיק
     חופשי $[\hat x,\hat x]=0$, ובכל זאת $\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}$ זז.
-  remedy: { lesson: '4.5', label: 'מהו גודל נשמר' }
+  remedy: { lesson: '4.5', anchor: 'conserved', label: 'מהו גודל נשמר' }
+
+- id: MC-c4-force-changes-spreading
+  title: כוח קבוע משנה את קצב ההתפשטות של חבילת גלים
+  belief: >-
+    חבילה שנופלת בכוח קבוע מתפשטת מהר יותר מחבילה חופשית, כי היא נעה מהר יותר; או לאט יותר, כי הכוח "מחזיק" אותה.
+  truth: >-
+    בכוח קבוע $\hat x_H(t)=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}\hat 1$, והאיבר של הכוח הוא מספר כפול אופרטור היחידה: הוא מזיז את
+    כל החבילה ואינו משנה שום פיזור. לכן $(\Delta x)^2(t)$ זהה לזה של חבילה חופשית עם אותו מצב התחלתי, לכל $F$.
+  remedy: { lesson: '4.5', anchor: 'free-force', label: 'חלקיק חופשי וכוח קבוע' }
+
+- id: MC-c4-falling-packet-rigid
+  title: חבילה שנופלת נעה כגוף שלם ואינה מתפשטת
+  belief: >-
+    בכוח קבוע כל חלקי החבילה מקבלים אותה תאוצה, ולכן החבילה נופלת כמו אבן ושומרת על הרוחב שלה.
+  truth: >-
+    התאוצה אכן שווה לכל החלקים, אבל ההתפשטות אינה באה מהכוח: היא באה מפיזור התנע ההתחלתי,
+    $\Delta p\ge\frac{\hbar}{2\Delta x}$, שקיים גם בלי כוח. האיבר $\frac{\hat pt}{m}$ ב-$\hat x_H(t)$ מוסיף לרוחב
+    $\frac{(\Delta p)^2t^2}{m^2}$, עם כוח ובלעדיו.
+  remedy: { lesson: '4.5', anchor: 'free-force', label: 'חלקיק חופשי וכוח קבוע' }

@@ -7,7 +7,7 @@
     בבסיס רציף $\braket{x|x'}=\delta(x-x')$, והסכום מוחלף באינטגרל: $\int\ket{x}\bra{x}\,dx=\hat 1$. הדלתא של
     קרונקר נותנת אפס בכל מקום כשמבצעים עליה אינטגרל; רק $\delta(x-x')$ נותנת $\braket{x|\psi}=\int\braket{x|x'}\psi(x')\,dx'=\psi(x)$.
     ממילא $\ket{x}$ אינו מנורמל: $\braket{x|x}=\delta(0)$ אינסופי.
-  remedy: { lesson: '4.1', label: 'מבסיס בדיד לבסיס רציף' }
+  remedy: { lesson: '4.1', anchor: 'position-states', label: 'מבסיס בדיד לבסיס רציף' }
 
 - id: MC-c4-position-eigenstate-physical
   title: אפשר להכין חלקיק במצב עצמי של המקום
@@ -16,7 +16,7 @@
   truth: >-
     $\ket{x_0}$ אינו מנורמל ($\braket{x_0|x_0}=\delta(0)$), ולכן אינו מצב פיסיקלי. הוא גבול של מצבים מנורמלים, למשל
     גאוסיאנים צרים יותר ויותר סביב $x_0$, ומשמש כווקטור בסיס: כל מצב פיסיקלי הוא צירוף רציף שלהם.
-  remedy: { lesson: '4.1', label: 'מצבי מקום כגבול של חבילות צרות' }
+  remedy: { lesson: '4.1', anchor: 'position-states', label: 'מצבי מקום כגבול של חבילות צרות' }
 
 - id: MC-c4-psi-is-probability
   title: קוראים הסתברות מפונקציית הגל עצמה ולא מהריבוע של הערך המוחלט שלה
@@ -27,7 +27,7 @@
     $\psi(x)$ היא אמפליטודה, ויכולה להיות שלילית או מרוכבת. צפיפות ההסתברות היא $|\psi(x)|^2$: איפה ש-$|\psi|$ גדולה
     פי $2$ הצפיפות גדולה פי $4$. באותו אופן ההסתברות למצוא את $\ket{\phi}$ היא $|\braket{\phi|\psi}|^2$, לא
     $\braket{\phi|\psi}$.
-  remedy: { lesson: '4.1', label: 'פונקציית הגל כאמפליטודה' }
+  remedy: { lesson: '4.1', anchor: 'born-continuous', label: 'פונקציית הגל כאמפליטודה' }
 
 - id: MC-c4-density-is-probability
   title: הערך של צפיפות ההסתברות בנקודה הוא הסתברות ולכן אינו עולה על אחד
@@ -36,7 +36,7 @@
   truth: >-
     $|\psi(x)|^2$ היא צפיפות, ביחידות של $1/\text{length}$: ההסתברות בקטע קטן היא $|\psi(x)|^2\,dx$. הצפיפות יכולה
     להיות גדולה מ-$1$ (גאוסיאן צר), וההסתברות למצוא את החלקיק בנקודה בודדת היא אפס.
-  remedy: { lesson: '4.1', label: 'צפיפות ההסתברות והסתברות בקטע' }
+  remedy: { lesson: '4.1', anchor: 'born-continuous', label: 'צפיפות ההסתברות והסתברות בקטע' }
 
 - id: MC-c4-normalise-psi-not-square
   title: מנרמלים את פונקציית הגל עצמה ולא את הריבוע של הערך המוחלט שלה
@@ -45,7 +45,7 @@
   truth: >-
     התנאי הוא $\braket{\psi|\psi}=\int|\psi(x)|^2\,dx=1$: מעלים בריבוע את כל הפונקציה, גם את המעריך. למשל
     $|Ae^{-x^2/(2a^2)}|^2=A^2e^{-x^2/a^2}$, ולכן $A=(\pi a^2)^{-1/4}$.
-  remedy: { lesson: '4.1', label: 'נרמול פונקציית גל' }
+  remedy: { lesson: '4.1', anchor: 'inner-product', label: 'נרמול פונקציית גל' }
 
 - id: MC-c4-modulus-determines-state
   title: שתי פונקציות גל עם אותו ערך מוחלט מתארות אותו מצב
@@ -56,7 +56,7 @@
     רק פאזה גלובלית, אחת לכל $x$, אינה משנה את המצב. פאזה שתלויה ב-$x$, כמו $e^{ikx}$, משאירה את התפלגות המקום
     ומשנה את המצב: $|\braket{\psi|e^{ik\hat x}\psi}|<1$, בעוד שבין מצבים שנבדלים בפאזה גלובלית הערך המוחלט של
     המכפלה הפנימית הוא $1$. ההבדל יתגלה במדידות אחרות (בשיעור 4.2: התפלגות התנע).
-  remedy: { lesson: '4.1', label: 'פאזה גלובלית מול פאזה תלוית מקום' }
+  remedy: { lesson: '4.1', anchor: 'phase', label: 'פאזה גלובלית מול פאזה תלוית מקום' }
 
 - id: MC-c4-expectation-is-likely
   title: ערך התצפית של המקום הוא המקום הסביר ביותר או מקום שבו החלקיק נמצא
@@ -66,7 +66,7 @@
     $\langle\hat x\rangle=\int x|\psi|^2\,dx$ הוא ממוצע על פני הרבה מדידות. במצב של שתי חבילות סביב $\pm d$ מתקיים
     $\langle\hat x\rangle=0$, בדיוק במקום שבו $|\psi|^2\approx0$. גם ב-$\sqrt{2/a}\,e^{-x/a}$ ($x>0$) הממוצע הוא
     $\frac a2$ והמקום הסביר ביותר הוא $0$.
-  remedy: { lesson: '4.1', label: 'ערך תצפית של המקום' }
+  remedy: { lesson: '4.1', anchor: 'expectation', label: 'ערך תצפית של המקום' }
 
 - id: MC-c4-f-of-mean
   title: ערך התצפית של פונקציה של המקום הוא הפונקציה של ערך התצפית
@@ -75,7 +75,7 @@
   truth: >-
     $\langle f(\hat x)\rangle=\int f(x)|\psi(x)|^2\,dx$, ובאופן כללי זה לא $f(\langle\hat x\rangle)$. ההפרש
     $\langle\hat x^2\rangle-\langle\hat x\rangle^2=(\Delta x)^2$ הוא בדיוק הפיזור, והוא אפס רק במצב עצמי.
-  remedy: { lesson: '4.1', label: 'ערכי תצפית של פונקציות של המקום' }
+  remedy: { lesson: '4.1', anchor: 'expectation', label: 'ערכי תצפית של פונקציות של המקום' }
 
 - id: MC-c4-spread-without-mean
   title: מבלבלים בין ערך התצפית של ריבוע המקום לבין ריבוע אי-הוודאות
@@ -85,7 +85,7 @@
   truth: >-
     $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$. השניים שווים רק כש-$\langle\hat x\rangle=0$; חבילה צרה
     רחוקה מהראשית היא בעלת $\langle\hat x^2\rangle$ גדול ו-$\Delta x$ קטן.
-  remedy: { lesson: '4.1', label: 'אי-ודאות במקום' }
+  remedy: { lesson: '4.1', anchor: 'spread', label: 'אי-ודאות במקום' }
 
 - id: MC-c4-wave-function-physical-wave
   title: פונקציית הגל היא גל פיסיקלי של חומר שבו המסה מרוחה במרחב
@@ -94,7 +94,7 @@
   truth: >-
     $|\psi(x)|^2\,dx$ היא ההסתברות שמדידת מקום תמצא את החלקיק כולו ב-$[x,x+dx]$. כל מדידה מוצאת חלקיק שלם בנקודה
     אחת; ההתפלגות מתגלה רק מהרבה מדידות על מצבים מוכנים זהים.
-  remedy: { lesson: '4.1', label: 'פירוש ההסתברות של פונקציית הגל' }
+  remedy: { lesson: '4.1', anchor: 'born-continuous', label: 'פירוש ההסתברות של פונקציית הגל' }
 
 - id: MC-c4-normalisable-finite-spread
   title: לכל פונקציית גל מנורמלת יש אי-ודאות סופית במקום
@@ -104,4 +104,15 @@
     נרמול דורש רק ש-$\int|\psi|^2\,dx$ יתכנס, וזנב כמו $|\psi|^2\sim\frac{1}{x^2}$ מספיק לכך; ל-$\langle\hat x^2\rangle$ סופי
     צריך גם ש-$\int x^2|\psi|^2\,dx$ יתכנס. ב-$\psi=\sqrt{a/\pi}\,(x^2+a^2)^{-1/2}$ הנרמול מתקיים, אבל
     $x^2|\psi|^2\to\frac a\pi$ באינסוף, ולכן $\langle\hat x^2\rangle=\infty$ ו-$\Delta x=\infty$.
-  remedy: { lesson: '4.1', label: 'ערכי תצפית של פונקציות של המקום' }
+  remedy: { lesson: '4.1', anchor: 'spread', label: 'מצב מנורמל עם אי-ודאות אינסופית' }
+
+- id: MC-c4-real-part-is-density
+  title: איפה שהחלק הממשי של פונקציית הגל מתאפס אי אפשר למצוא את החלקיק
+  belief: >-
+    הצפיפות נקראת מהגרף של $\mathrm{Re}\,\psi$: בנקודות שבהן $\mathrm{Re}\,\psi=0$ ההסתברות למצוא את החלקיק אפס, ולכן
+    פונקציית גל שהחלק הממשי שלה מתנודד נותנת התפלגות מקום מפוספסת.
+  truth: >-
+    הצפיפות היא $|\psi|^2=(\mathrm{Re}\,\psi)^2+(\mathrm{Im}\,\psi)^2$. ב-$\chi=e^{ik_0x}\psi$ עם $\psi$ ממשית החלק הממשי
+    $\psi\cos k_0x$ מתאפס כל חצי אורך גל, אבל שם הערך המוחלט של החלק המדומה $\psi\sin k_0x$ הוא $|\psi|$
+    כולו, ו-$|\chi|^2=|\psi|^2$ חלקה בלי שום אפס.
+  remedy: { lesson: '4.1', anchor: 'phase', label: 'פאזה גלובלית מול פאזה תלוית מקום' }

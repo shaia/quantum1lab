@@ -1,0 +1,32 @@
+# Videos of lesson 4.4 (Ehrenfest's theorem and the classical limit). Each id verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds (182 s and 385 s); each `why`
+# claims only what the title and the description say. Both have only an auto-generated English caption track.
+# v-4-4-dl-general: description "In this video, I show you how to derive the Generalized Ehrenfest Theorem".
+# v-4-4-pmp-ehrenfest: description quoted in `why`, chapters 00:00 Introduction, 00:30 Derivation, 01:23 Position
+# Operator, 02:18 Momentum Operator. The MIT 8.04 segment "Time dependence of expectation values" (AnzhigYawy8) fits
+# result 4.4.1 too, but lesson 4.5 already cites it. No Hebrew video of Ehrenfest's theorem was found in this session.
+- id: v-4-4-dl-general
+  youtubeId: PsV3884eUI0
+  title: The Generalized Ehrenfest Theorem | Quantum Mechanics
+  channel: Dietterich Labs
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 3
+  why: >-
+    לפי הכותרת והתיאור: גזירה קצרה של "משפט אהרנפסט המוכלל", הנוסחה לקצב השינוי של ערך תצפית של גודל נצפה כללי. השוו
+    לגזירה של תוצאה 4.4.1: איפה נכנסת משוואת שרדינגר, ואיפה המשוואה הצמודה לה. הכתוביות באנגלית נוצרו אוטומטית.
+  verified: 2026-12-10
+- id: v-4-4-pmp-ehrenfest
+  youtubeId: gc-5c9QIDDU
+  title: Ehrenfest's Theorem | Quantum Mechanics meets Classical Mechanics
+  channel: Pretty Much Physics
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    לפי התיאור של הסרטון: גזירה של משפט אהרנפסט, קודם לאופרטור המקום ואחר כך לאופרטור התנע, והטענה שערכי התצפית
+    נעים לפי המשוואות הקלאסיות כשהפוטנציאל הוא פולינום ממעלה שתיים לכל היותר. השוו לטענה 4.4.4. הכתוביות באנגלית
+    נוצרו אוטומטית.
+  verified: 2026-12-10

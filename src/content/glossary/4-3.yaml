@@ -1,4 +1,22 @@
 # Terms first defined in lesson 4.3 (the free particle and wave packets).
+- id: dispersion-relation
+  term: יחס נפיצה
+  en: dispersion relation
+  symbol: '\omega(k)'
+  definition: >-
+    הקשר בין התדירות הזוויתית $\omega$ של גל מישורי לבין מספר הגל $k$ שלו (מודול 12 בקורס הגלים). במיתר
+    $\omega=vk$, וכל הרכיבים נעים באותה מהירות; לחלקיק חופשי $\omega(k)=\frac{\hbar k^2}{2m}$, ורכיבים עם $k$ שונה
+    נעים במהירויות שונות.
+  reject: []
+  lesson: '4.3'
+- id: envelope
+  term: מעטפת
+  en: envelope
+  definition: >-
+    הצורה האיטית של חבילת גלים: הפונקציה $f$ בכתיבה $\Psi\approx e^{i(k_0x-\omega_0t)}f(x-v_gt)$, שבתוכה מתנודד הגל
+    הנושא $e^{i(k_0x-\omega_0t)}$. $|\Psi|^2=|f|^2$, ולכן המעטפת היא מה שמדידות מקום רואות.
+  reject: []
+  lesson: '4.3'
 - id: free-particle
   term: חלקיק חופשי
   en: free particle

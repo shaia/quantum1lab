@@ -1,4 +1,23 @@
 # Terms first defined in lesson 4.2 (the momentum operator and the canonical commutation relation).
+- id: translation-operator
+  term: אופרטור ההזזה
+  en: translation operator
+  symbol: '\hat T(a)'
+  definition: >-
+    האופרטור שמזיז כל מצב מקום ב-$a$: $\hat T(a)\ket{x}=\ket{x+a}$. על פונקציית גל הוא פועל כ-$(\hat T(a)\psi)(x)=\psi(x-a)$:
+    הגרף זז ב-$a$ ימינה. הוא אוניטרי, $\hat T(a)^\dagger=\hat T(-a)$, ו-$\hat T(a)=e^{-ia\hat p/\hbar}$.
+  reject: []
+  lesson: '4.2'
+- id: momentum-eigenstate
+  term: מצב עצמי של התנע
+  en: momentum eigenstate
+  symbol: '\ket{p}'
+  definition: >-
+    הקט $\ket{p}$ עם $\hat p\ket{p}=p\ket{p}$, $p$ ממשי. בהצגת המקום הוא הגל המישורי
+    $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, מנורמל לפונקציית דלתא, $\braket{p|p'}=\delta(p-p')$: כמו $\ket{x}$, הוא
+    אינו ניתן לנרמול ואינו מצב פיסיקלי, אבל המצבים האלה יוצרים בסיס, $\int\ket{p}\bra{p}\,dp=\hat 1$.
+  reject: []
+  lesson: '4.2'
 - id: momentum-operator
   term: אופרטור התנע
   en: momentum operator

@@ -291,18 +291,18 @@ questions:
     objectives: [OBJ-4.3-3]
     level: mid
     prompt: >-
-      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. אחרי כמה זמן $\Delta x$ גדל פי $\sqrt2$? תנו את התשובה ב-$\mathrm{fs}$ ($10^{-15}\ \mathrm{s}$). השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$,
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.2\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. אחרי כמה זמן $\Delta x$ גדל פי $\sqrt2$? תנו את התשובה ב-$\mathrm{fs}$ ($10^{-15}\ \mathrm{s}$). השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$,
       $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$ (שלוש ספרות משמעותיות).
-    answer: 0.172759854538
+    answer: 0.691039419386
     unit: fs
     tolerance: 0.005
     correctFeedback: >-
-      נכון. $\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$ מגיע ל-$\sqrt2\sigma$ ב-$t=\tau=\frac{2m\sigma^2}{\hbar}=\frac{2m_ec^2\sigma^2}{(\hbar c)\,c}\approx0.173\ \mathrm{fs}$.
-      אטום בגודל כזה "מתפרק" כחבילה חופשית מהר מאוד.
+      נכון. $\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$ מגיע ל-$\sqrt2\sigma$ ב-$t=\tau=\frac{2m\sigma^2}{\hbar}=\frac{2m_ec^2\sigma^2}{(\hbar c)\,c}\approx0.691\ \mathrm{fs}$.
+      אלקטרון שמרוכז בגודל של אטום מתפשט כחבילה חופשית מהר מאוד.
     wrongFeedback: >-
       $\tau=\frac{2m\sigma^2}{\hbar}$. כתבו $\frac{m}{\hbar}=\frac{mc^2}{(\hbar c)\,c}$ ושמרו על היחידות: $\mathrm{nm}$ ו-$\mathrm{nm/s}$.
     commonWrong:
-      - value: 0.086379927269
+      - value: 0.345519709693
         feedback: >-
           $\frac{m\sigma^2}{\hbar}$ יוצא מ-$\Delta p=\frac\hbar\sigma$. לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}$, ולכן $\tau=\frac{m\sigma}{\Delta p}=\frac{2m\sigma^2}{\hbar}$.
         misconception: MC-c4-uncertainty-bound-hbar
@@ -378,24 +378,24 @@ questions:
     objectives: [OBJ-4.3-3]
     level: exam
     prompt: >-
-      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. מהו $\Delta x$ אחרי
-      $1\ \mathrm{fs}$, ב-$\mathrm{nm}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.15\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. מהו $\Delta x$ אחרי
+      $0.5\ \mathrm{fs}$, ב-$\mathrm{nm}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$
       (שלוש ספרות משמעותיות).
-    answer: 0.587412665946
+    answer: 0.244393498486
     unit: nm
     tolerance: 0.005
     correctFeedback: >-
-      נכון. $\tau=\frac{2m\sigma^2}{\hbar}\approx0.173\ \mathrm{fs}$, ולכן $\Delta x=0.1\sqrt{1+(1/0.1728)^2}\approx0.587\ \mathrm{nm}$.
-      כבר אחרי $t\approx6\tau$ הרוחב גדל כמעט ליניארית, $\Delta x\approx\frac{\Delta p}{m}t$.
+      נכון. $\tau=\frac{2m\sigma^2}{\hbar}\approx0.389\ \mathrm{fs}$, ולכן $\Delta x=0.15\sqrt{1+(0.5/0.389)^2}\approx0.244\ \mathrm{nm}$.
+      כאן $t\approx1.3\tau$: הרוחב עדיין לא בתחום שבו הוא גדל כמעט ליניארית, $\Delta x\approx\frac{\Delta p}{m}t$.
     wrongFeedback: >-
       חשבו את $\tau=\frac{2m\sigma^2}{\hbar}$ והציבו ב-$\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$.
     commonWrong:
-      - value: 0.678838181286
+      - value: 0.342946060084
         feedback: >-
-          $\sigma+\frac{\Delta p}{m}t=0.1+0.579$: חיברתם רוחבים ליניארית. הם מתחברים בריבוע:
-          $\sqrt{0.1^2+0.579^2}\approx0.587$.
+          $\sigma+\frac{\Delta p}{m}t=0.15+0.193$: חיברתם רוחבים ליניארית. הם מתחברים בריבוע:
+          $\sqrt{0.15^2+0.193^2}\approx0.244$.
         misconception: MC-c4-spread-adds-linearly
-    hints: ['$\frac{\Delta p}{m}=\frac{\hbar c\cdot c}{2m_ec^2\sigma}\approx5.79\times10^{14}\ \mathrm{nm/s}$.']
+    hints: ['$\frac{\Delta p}{m}=\frac{\hbar c\cdot c}{2m_ec^2\sigma}\approx3.86\times10^{14}\ \mathrm{nm/s}$.']
 
   - id: Q-4.3-dust
     type: numeric

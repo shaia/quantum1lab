@@ -1,0 +1,461 @@
+---
+chapter: 4
+title: 'סיכום פרק 4: הצגת המקום והתנע'
+---
+
+## הרעיון הגדול
+
+בפרקים 2 ו-3 היו לכל גודל נצפה מעט תוצאות, ומצב היה עמודה של כמה אמפליטודות. פרק 4 עובר לחלקיק על קו, שבו המקום יכול להיות כל מספר ממשי. הסכום הופך לאינטגרל, והדלתא של קרונקר לדלתא של דיראק: $\braket{x|x'}=\delta(x-x')$ ו-$\int\ket x\bra x\,dx=\hat 1$ (הגדרה 4.1.1). פונקציית הגל $\psi(x)=\braket{x|\psi}$ היא האמפליטודה לכל נקודה, $|\psi(x)|^2$ היא צפיפות הסתברות (הנחה 4.1.4), ומצבי המקום עצמם אינם מצבים: הם וקטורי בסיס מוכללים, שאי אפשר לנרמל. ופאזה שתלויה במקום, כמו $e^{ik_0x}$, משנה את המצב אף שאינה משנה אף התפלגות של מקום (טענה 4.1.6).
+
+התנע נולד מהזזות. אופרטור ההזזה אוניטרי, היוצר שלו הרמיטי, ודה-ברויי מזהה אותו עם התנע: $\hat p=-i\hbar\frac{d}{dx}$ (תוצאה 4.2.2). מכלל המכפלה יוצא יחס החילוף הקנוני $[\hat x,\hat p]=i\hbar\hat 1$ (משפט 4.2.4), ומרוברטסון עקרון אי-הוודאות $\Delta x\,\Delta p\ge\frac\hbar2$, עם חסם שאינו תלוי במצב (מסקנה 4.2.5). מצבי התנע הם גלים מישוריים, $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, ופונקציית הגל בתנע היא התמרת פורייה של פונקציית הגל במקום. לכן התפלגויות המקום והתנע נקבעות מאותה $\psi$: מה שצר באחת רחב בשנייה.
+
+ומשם לתנועה. לחלקיק חופשי כל רכיב תנע רק צובר פאזה, ולכן התפלגות התנע קבועה, המעטפת נעה במהירות החבורה $\frac{p_0}{m}$, והחבילה מתפשטת בזמן אופייני $\tau=\frac{2m\sigma^2}{\hbar}$ (שיעור 4.3). משפט אהרנפסט אומר ש-$\langle\hat x\rangle$ ו-$\langle\hat p\rangle$ מקיימים את משוואות ניוטון, אבל עם **ממוצע הכוח** ולא עם הכוח בממוצע; המסלול הקלאסי מדויק רק כש-$V$ ממעלה שתיים לכל היותר (שיעור 4.4). בתמונת הייזנברג אותן משוואות הן משוואות בין אופרטורים, $\dot{\hat x}_H=\frac{\hat p_H}{m}$ ו-$\dot{\hat p}_H=-V'(\hat x_H)$, ופתרון אחד שלהן נותן את כל ערכי התצפית ואת כל הפיזורים; גודל שמתחלף עם $\hat H$ נשמר, וסימטריה תחת כל ההזזות היא שימור התנע (שיעור 4.5).
+
+החוט שעובר בכל הפרק: $|\psi|^2$ אינה כל המצב. הפאזה של $\psi$ קובעת את התנע, את הכיוון שבו החבילה נעה, ואת המתאם בין מקום לתנע שקובע אם היא מתפשטת או מתכנסת.
+
+| השיעור | השאלה | הכלי המרכזי |
+|---|---|---|
+| 4.1 בסיס המקום | איך נראה מצב כשיש רצף של תוצאות | נרמול לדלתא, פונקציית גל, כלל בורן לבסיס רציף, פאזה גלובלית מול פאזה תלוית מקום |
+| 4.2 התנע | מהו התנע, ומה הקשר שלו למקום | התנע כיוצר ההזזות, יחס החילוף הקנוני, עקרון אי-הוודאות, התמרת פורייה |
+| 4.3 חבילות גלים | איך נע חלקיק חופשי | גלים מישוריים, יחס הנפיצה, מהירות חבורה, התפשטות גאוסיאן |
+| 4.4 אהרנפסט | מתי ערכי התצפית נעים לפי ניוטון | קצב השינוי של ערך תצפית, משפט אהרנפסט, ממוצע הכוח, הגבול הקלאסי |
+| 4.5 תמונת הייזנברג | איך אופרטורים נעים, ומה נשמר | $\hat A_H(t)=\hat U^\dagger\hat A\hat U$, משוואת הייזנברג, גדלים נשמרים וסימטריה |
+
+## מה חייבים לזכור
+
+### בסיס המקום ופונקציית הגל (<LessonLink id="4.1">שיעור 4.1</LessonLink>)
+
+- **הגדרה 4.1.1 (מצבי מקום):** לכל מספר ממשי $x$ יש קט $\ket x$, שמקיים
+
+  $$
+  \begin{aligned}
+  \hat x\ket x&=x\ket x,\\
+  \braket{x|x'}&=\delta(x-x'),\\
+  \int_{-\infty}^{\infty}\ket x\bra x\,dx&=\hat 1 .
+  \end{aligned}
+  $$
+
+  השורה השנייה היא נרמול לדלתא, והשלישית יחס השלמות של בסיס רציף. באותו גבול $\hat x=\int x\ket x\bra x\,dx$, ולכל פונקציה $f(\hat x)=\int f(x)\ket x\bra x\,dx$. הכללים יוצאים מרשת של תאים ברוחב $\Delta$ עם $\ket{x_j}=\frac{1}{\sqrt\Delta}\ket j$, כש-$\Delta\to0$. נרמול לאחד אינו עובד: הוא היה נותן $\braket{x|\psi}=0$ לכל $\psi$. ו-$\ket x$ **אינו מצב**: $\braket{x|x}=\delta(0)$ אינסופי, ולאופרטור $\hat x$ אין אף וקטור עצמי מנורמל. הוא וקטור עצמי מוכלל, ביחידות $1/\sqrt{\text{length}}$ (<LessonLink id="4.1" anchor="position-states">הגדרה 4.1.1</LessonLink>, <LessonLink id="4.1" anchor="grid">מרשת לרצף</LessonLink>).
+- **הגדרה 4.1.2 (פונקציית גל):** פונקציית הגל של המצב $\ket\psi$ היא $\psi(x)=\braket{x|\psi}$, ולפי יחס השלמות $\ket\psi=\int\psi(x)\ket x\,dx$. זו ההצגה של $\ket\psi$ בבסיס המקום: פונקציה עם אינדקס רציף במקום עמודה של מספרים. היא אמפליטודה, יכולה להיות שלילית או מרוכבת, והיחידות שלה $1/\sqrt{\text{length}}$. הגאוסיאן של כל הפרק הוא $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-(x-x_0)^2/4\sigma^2}$. "פונקציית הגל" $\delta(x-x_0)$ של $\ket{x_0}$, וגם $e^{ikx}$, אינן מנורמלות (<LessonLink id="4.1" anchor="wave-function">הגדרה 4.1.2</LessonLink>).
+- **טענה 4.1.3 (מכפלה פנימית ונורמה):** לכל שני מצבים $\ket\phi,\ket\psi$ עם פונקציות הגל $\phi(x),\psi(x)$:
+
+  $$
+  \begin{aligned}
+  \braket{\phi|\psi}&=\int_{-\infty}^{\infty}\phi^*(x)\,\psi(x)\,dx,\\
+  \braket{\psi|\psi}&=\int_{-\infty}^{\infty}|\psi(x)|^2\,dx .
+  \end{aligned}
+  $$
+
+  בפרט מצב מקיים את תנאי הנרמול $\int|\psi(x)|^2dx=1$. הפונקציה שבצד הברא באה עם צמוד מרוכב. מעלים בריבוע את **כל** הפונקציה: ל-$Ae^{-(x-x_0)^2/4\sigma^2}$ יוצא $A=(2\pi\sigma^2)^{-1/4}$, ומי שמנרמל את $\psi$ עצמה מקבל נרמול של התפלגות. פונקציית גל יכולה להיות אינסופית בנקודה ועדיין מנורמלת, כמו $|x|^{-1/4}e^{-|x|}$ (<LessonLink id="4.1" anchor="inner-product">טענה 4.1.3</LessonLink>).
+- **הנחה 4.1.4 (כלל בורן לבסיס רציף):** אם החלקיק במצב מנורמל עם פונקציית הגל $\psi(x)$, ההסתברות שמדידת מקום תמצא אותו בקטע $a<x<b$ היא
+
+  $$
+  P(a<x<b)=\int_a^b|\psi(x)|^2\,dx .
+  $$
+
+  כלומר $|\psi(x)|^2$ היא צפיפות הסתברות, ו-$\psi(x)$ היא אמפליטודת ההסתברות שלה. ארבע מסקנות: כל מדידה מוצאת חלקיק שלם בנקודה אחת; ההסתברות לנקודה בודדת היא אפס; הצפיפות יכולה להיות גדולה מאחת, כי היא הסתברות ליחידת אורך; והצפיפות היא ריבוע, ולכן פאזה בנקודה אחת אינה נראית בה. בגאוסיאן, $68.3\%$ מהמדידות במרחק של עד $\sigma$ מהמרכז (<LessonLink id="4.1" anchor="born-continuous">הנחה 4.1.4</LessonLink>).
+- **הערה: לא רק המקום.** אותו כלל, באותה מוטיבציה מרשת, חל על כל גודל נצפה $\hat A$ עם ספקטרום רציף ובסיס של וקטורים עצמיים מוכללים $\ket a$, $\hat A\ket a=a\ket a$, המנורמלים לדלתא כמו בהגדרה 4.1.1: צפיפות ההסתברות של התוצאה $a$ היא $|\braket{a|\psi}|^2$, ו-$P(a_1<a<a_2)$ שווה ל-$\int_{a_1}^{a_2}|\braket{a|\psi}|^2da$. זה כלל בורן של הנחה 3.1.3, עם אינטגרל במקום סכום, וזו הנחה ולא משפט. הדוגמה הבאה היא התנע: $|\phi(p)|^2$ היא צפיפות ההסתברות שלו (<LessonLink id="4.1" anchor="born-continuous">לא רק המקום</LessonLink>).
+- **טענה 4.1.5 (ערכי תצפית של פונקציות של המקום):** יהי $\psi$ מצב מנורמל ו-$f$ פונקציה ממשית שעבורה $\int|f(x)|\,|\psi(x)|^2dx$ סופי. אז ערך התצפית של $f(\hat x)$ הוא
+
+  $$
+  \begin{aligned}
+  \langle f(\hat x)\rangle&=\braket{\psi|f(\hat x)|\psi}\\
+  &=\int_{-\infty}^{\infty}f(x)\,|\psi(x)|^2\,dx .
+  \end{aligned}
+  $$
+
+  בפרט $\langle\hat x\rangle=\int x|\psi|^2dx$, ואי-הוודאות במקום היא
+
+  $$
+  \begin{aligned}
+  (\Delta x)^2&=\int\big(x-\langle\hat x\rangle\big)^2|\psi|^2dx\\
+  &=\langle\hat x^2\rangle-\langle\hat x\rangle^2 .
+  \end{aligned}
+  $$
+
+  בגאוסיאן $\langle\hat x\rangle=x_0$ ו-$\Delta x=\sigma$. $\langle\hat x\rangle$ אינו המקום הסביר ביותר: בשתי פסגות סביב $\pm2$ הוא $0$, איפה שכמעט אין הסתברות. $\langle f(\hat x)\rangle\ne f(\langle\hat x\rangle)$ באופן כללי, ו-$\langle\hat x^2\rangle$ אינו $(\Delta x)^2$ כשהמרכז אינו באפס. ומצב מנורמל יכול להיות בעל $\Delta x=\infty$: ב-$\psi=\frac{a}{(|x|+a)^{3/2}}$ הנרמול ו-$\langle\hat x\rangle=0$ סופיים, אבל $\langle\hat x^2\rangle=\infty$ (<LessonLink id="4.1" anchor="expectation">טענה 4.1.5</LessonLink>, <LessonLink id="4.1" anchor="spread">אי-ודאות במקום</LessonLink>).
+- **טענה 4.1.6 (פאזות):** יהי $\psi$ מצב מנורמל. (א) לכל $\alpha$ ממשי, $\psi$ ו-$e^{i\alpha}\psi$ מתארות אותו מצב: לכל מצב $\phi$, $|\braket{\phi|e^{i\alpha}\psi}|=|\braket{\phi|\psi}|$, ולשתיהן אותה צפיפות ואותם ערכי תצפית $\langle f(\hat x)\rangle$. (ב) תהי $\psi$ גם רציפה, ו-$k_0\ne0$ ממשי. אז ל-$\chi(x)=e^{ik_0x}\psi(x)$ אותה צפיפות, $|\chi|^2=|\psi|^2$, אבל $|\braket{\psi|\chi}|<1$. לכן $\chi$ אינה $e^{i\alpha}\psi$ לאף $\alpha$: זה מצב אחר. בגאוסיאן $\braket{\psi|\chi}=e^{-k_0^2\sigma^2/2}$. מדידת מקום אינה מבחינה ביניהם; התפלגות התנע כן (טענה 4.2.7א). גם פאזה שקופצת, כמו $\mathrm{sgn}(x)$, היא פאזה יחסית, ויכולה לתת מצב אורתוגונלי עם אותה צפיפות (<LessonLink id="4.1" anchor="phase">טענה 4.1.6</LessonLink>, <LessonLink id="4.1" anchor="ex-4-1-6">דוגמה 6</LessonLink>).
+
+<Formula tex="\begin{aligned}\braket{x|x'}&=\delta(x-x'),\\ \int\ket{x}\bra{x}\,dx&=\hat 1\end{aligned}" label="הגדרה 4.1.1: בסיס המקום" />
+
+<Formula tex="\begin{aligned}\psi(x)&=\braket{x|\psi},\\ \braket{\phi|\psi}&=\int\phi^*(x)\,\psi(x)\,dx\end{aligned}" label="הגדרה 4.1.2 וטענה 4.1.3: פונקציית הגל ומכפלה פנימית" />
+
+<Formula tex="P(a<x<b)=\int_a^b|\psi(x)|^2\,dx" label="הנחה 4.1.4: כלל בורן לבסיס רציף" />
+
+<Formula tex="\begin{aligned}\langle f(\hat x)\rangle&=\int f(x)\,|\psi(x)|^2\,dx,\\ (\Delta x)^2&=\langle\hat x^2\rangle-\langle\hat x\rangle^2\end{aligned}" label="טענה 4.1.5: ערכי תצפית במקום" />
+
+### אופרטור התנע ויחס החילוף הקנוני (<LessonLink id="4.2">שיעור 4.2</LessonLink>)
+
+- **הגדרה 4.2.1 (אופרטור ההזזה):** לכל $a$ ממשי, $\hat T(a)$ הוא האופרטור הלינארי שמזיז כל מצב מקום ב-$a$: $\hat T(a)\ket x=\ket{x+a}$ לכל $x$. שתי תכונות: (א) $(\hat T(a)\psi)(x)=\psi(x-a)$, והגרף זז **ימינה**; (ב) $\hat T(a)$ אוניטרי, ו-$\hat T(a)^\dagger=\hat T(a)^{-1}=\hat T(-a)$. מתיחה $\psi(x/2)$, בלי חלוקה ב-$\sqrt2$, אינה אוניטרית (<LessonLink id="4.2" anchor="translation">הגדרה 4.2.1</LessonLink>).
+- **תוצאה 4.2.2 (התנע כיוצר ההזזות):** כותבים $\hat T(\varepsilon)=\hat 1-\frac{i\varepsilon}{\hbar}\hat G+O(\varepsilon^2)$, כלומר $\hat G=i\hbar\frac{d\hat T}{da}\big|_{a=0}$. (א) $\hat G$ הרמיטי. (ב) על כל פונקציית גל גזירה, $(\hat G\psi)(x)=-i\hbar\,\psi'(x)$. (ג) הגל $e^{ikx}$ הוא פונקציה עצמית של $\hat G$ עם הערך העצמי $\hbar k$, שהוא התנע $p=\frac h\lambda=\hbar k$ של דה-ברויי. לכן אופרטור התנע הוא
+
+  $$
+  \begin{aligned}
+  \hat p&=\hat G,\\
+  (\hat p\psi)(x)&=-i\hbar\,\frac{d\psi}{dx},\\
+  \hat T(a)&=e^{-ia\hat p/\hbar}.
+  \end{aligned}
+  $$
+
+  את ה-$i$ מחייבת האוניטריות: בלעדיו $\hat G$ היה אנטי-הרמיטי. את $\hbar$ ואת הסימן קובע דה-ברויי. הזיהוי עם התנע הוא צעד פיסיקלי, ושיעור 4.4 מאשר אותו (<LessonLink id="4.2" anchor="generator">תוצאה 4.2.2</LessonLink>).
+- **טענה 4.2.3 ($\hat p$ הרמיטי):** יהיו $\chi,\psi$ פונקציות רציפות על הישר, עם נגזרת רציפה בכל נקודה פרט אולי למספר סופי של נקודות, כך שהאינטגרלים $\int|\chi|^2$, $\int|\psi|^2$, $\int|\chi'|^2$, $\int|\psi'|^2$ סופיים ו-$\chi^*(x)\psi(x)\to0$ כש-$x\to\pm\infty$. אז (א) $\braket{\chi|\hat p\psi}=\braket{\hat p\chi|\psi}$; (ב) אם בנוסף $\psi$ ממשית ומנורמלת, $\langle\hat p\rangle=\braket{\psi|\hat p\psi}=0$. ההוכחה היא אינטגרציה בחלקים, ואיבר השפה $\big[\chi^*\psi\big]_{-\infty}^{\infty}$ חייב להתאפס: על קטע, עם פונקציות שאינן מתאפסות בקצוות, ההרמיטיות נכשלת. $\frac{d}{dx}$ לבדה אנטי-הרמיטית. ופונקציית גל ממשית אינה זזה: כדי ש-$\langle\hat p\rangle\ne0$ צריך פאזה שתלויה במקום (<LessonLink id="4.2" anchor="hermitian">טענה 4.2.3</LessonLink>).
+- **משפט 4.2.4 (יחס החילוף הקנוני):** לכל פונקציה גזירה $\psi$:
+
+  $$
+  \begin{gathered}
+  [\hat x,\hat p]\,\psi=i\hbar\,\psi,\\
+  \text{that is}\quad[\hat x,\hat p]=i\hbar\,\hat 1 .
+  \end{gathered}
+  $$
+
+  ההוכחה: $\hat p\hat x\psi=-i\hbar(\psi+x\psi')$ לפי כלל המכפלה. הסדר חשוב, $[\hat p,\hat x]=-i\hbar\hat 1$. ואין שתי מטריצות $n\times n$ עם $XP-PX=i\hbar\hat 1$: העקבה של אגף שמאל $0$ ושל אגף ימין $i\hbar n$. לכן המקום והתנע דורשים מרחב אינסופי-ממדי (<LessonLink id="4.2" anchor="ccr">משפט 4.2.4</LessonLink>).
+- **מסקנה 4.2.5 (עקרון אי-הוודאות של הייזנברג):** תהי $\psi$ פונקציית גל מנורמלת, גזירה פעמיים ברציפות, שדועכת באינסוף מהר מספיק כך שכל האינטגרלים סופיים ואיברי השפה באינסוף מתאפסים (למשל גאוסיאן). אז
+
+  $$
+  \Delta x\,\Delta p\ge\frac{\hbar}{2},
+  $$
+
+  כאשר $\Delta x$ הוא אי-הוודאות של המקום (טענה 4.1.5) ו-$\Delta p=\sqrt{\left\langle(\hat p-\langle\hat p\rangle)^2\right\rangle}$ (הגדרה 3.2.3). החסם $\frac\hbar2$ זהה לכל מצב, כי המחליף הוא כפולה של $\hat 1$. ההוכחה היא של רוברטסון, על פונקציות: $f=(x-a)\psi$, $g=(\hat p-b)\psi$, קושי-שוורץ ו-$\mathrm{Im}\,z=\frac\hbar2$. אחרי טענה 4.2.7 מספיק ש-$\psi$ רציפה עם נגזרת רציפה פרט למספר סופי של נקודות. זו תכונה של המצב, לא הפרעה של מכשיר; והחסם הוא $\frac\hbar2$, לא $\hbar$ (<LessonLink id="4.2" anchor="heisenberg">מסקנה 4.2.5</LessonLink>, <LessonLink id="4.2" anchor="momentum-wf">הרחבה של מסקנה 4.2.5</LessonLink>).
+- **תוצאה 4.2.6 (מצבי תנע):** לכל $p$ ממשי יש מצב $\ket p$ עם $\hat p\ket p=p\ket p$, ו-
+
+  $$
+  \begin{gathered}
+  \braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}},\\
+  \braket{p|p'}=\delta(p-p'),\\
+  \int\ket{p}\bra{p}\,dp=\hat 1 .
+  \end{gathered}
+  $$
+
+  רק $p$ ממשי נותן וקטור בסיס מוכלל, וגם הוא אינו מצב: $|\braket{x|p}|^2$ קבוע. הנרמול בא מ-$\int e^{iqx}dx=2\pi\delta(q)$ ומ-$\delta(q/\hbar)=\hbar\,\delta(q)$, והבחירה $C>0$ היא המוסכמה של הקורס (<LessonLink id="4.2" anchor="momentum-states">תוצאה 4.2.6</LessonLink>).
+- **טענה 4.2.7 (פונקציית הגל בתנע):** תהי $\psi$ מנורמלת, רציפה, עם נגזרת רציפה פרט אולי למספר סופי של נקודות, $\int|\psi'|^2dx$ סופי, ו-$\psi\to0$ באינסוף. נגדיר $\phi(p)=\braket{p|\psi}$. אז (א) $\phi$ היא התמרת פורייה של $\psi$, וההתמרה ההפוכה מחזירה את $\psi$:
+
+  $$
+  \begin{aligned}
+  \phi(p)&=\frac{1}{\sqrt{2\pi\hbar}}\\
+  &\quad\times\int e^{-ipx/\hbar}\,\psi(x)\,dx,\\
+  \psi(x)&=\frac{1}{\sqrt{2\pi\hbar}}\\
+  &\quad\times\int e^{ipx/\hbar}\,\phi(p)\,dp .
+  \end{aligned}
+  $$
+
+  (ב) לכל שתי פונקציות גל, $\braket{\chi|\psi}=\int\tilde\chi^*(p)\,\phi(p)\,dp$, כאשר $\tilde\chi(p)=\braket{p|\chi}$; בפרט $\int|\phi(p)|^2dp=\int|\psi(x)|^2dx=1$. (ג) ההתמרה של $\hat p\psi$ היא $p\,\phi(p)$, ולכן
+
+  $$
+  \begin{aligned}
+  \langle\hat p\rangle&=\int\psi^*\left(-i\hbar\psi'\right)dx\\
+  &=\int p\,|\phi(p)|^2dp,\\
+  \langle\hat p^2\rangle&=\int p^2|\phi(p)|^2dp\\
+  &=\hbar^2\int|\psi'(x)|^2dx .
+  \end{aligned}
+  $$
+
+  לפי "לא רק המקום", $|\phi(p)|^2$ היא צפיפות ההסתברות של התנע. הסימן במעריך של $\phi$ שלילי, כי ב-$\bra p$ מופיע הצמוד של $\braket{x|p}$, והמקדם $\frac{1}{\sqrt{2\pi\hbar}}$ הוא שמנרמל. בהתמרה במשתנה $k$ של שיעור 0.4, $\phi(p)=\frac{1}{\sqrt\hbar}\tilde\psi\!\left(\frac p\hbar\right)$. לתיבה, שקופצת, $p^2|\phi|^2$ אינה דועכת ו-$\Delta p=\infty$; פונקציית גל עם אנרגיה קינטית סופית חייבת להיות רציפה (<LessonLink id="4.2" anchor="momentum-wf">טענה 4.2.7</LessonLink>).
+- **טענה 4.2.7א (פאזה, הזזה וכיווץ):** תהי $\psi$ כמו בטענה 4.2.7, עם פונקציית גל בתנע $\phi$. (א) ל-$e^{ip_0x/\hbar}\psi(x)$, עם $p_0$ ממשי, פונקציית הגל בתנע היא $\phi(p-p_0)$: התפלגות התנע זזה ב-$p_0$, ו-$|\psi|^2$ אינה משתנה. (ב) ל-$\psi(x-a)=(\hat T(a)\psi)(x)$ פונקציית הגל בתנע היא $e^{-ipa/\hbar}\phi(p)$: התפלגות התנע אינה משתנה. (ג) לכל $s>0$, ל-$\psi_s(x)=\sqrt s\,\psi(sx)$ פונקציית הגל בתנע היא $\phi_s(p)=\frac{1}{\sqrt s}\,\phi\!\left(\frac ps\right)$. לכן $\Delta x_s=\frac{\Delta x}{s}$ ו-$\Delta p_s=s\,\Delta p$, והמכפלה $\Delta x\,\Delta p$ אינה משתנה. כיווץ במקום מרחיב בתנע, בכל צורה (<LessonLink id="4.2" anchor="shift-scale">טענה 4.2.7א</LessonLink>).
+- **תוצאה 4.2.8 (הגאוסיאן):** למצב $\psi(x)=(2\pi\sigma^2)^{-1/4}\,e^{-x^2/4\sigma^2+ip_0x/\hbar}$, עם $\sigma>0$ ו-$p_0$ ממשי:
+
+  $$
+  \begin{aligned}
+  \phi(p)&=\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}\\
+  &\quad\times e^{-\sigma^2(p-p_0)^2/\hbar^2},\\
+  \Delta x&=\sigma,\qquad\langle\hat p\rangle=p_0,\\
+  \Delta p&=\frac{\hbar}{2\sigma},
+  \end{aligned}
+  $$
+
+  ובמסקנה 4.2.5 מתקיים שוויון: $\Delta x\,\Delta p=\frac\hbar2$. השוויון מושג **רק** בגאוסיאנים כאלה, עם מרכז ופאזה לינארית כלשהם (<LessonLink id="4.2" anchor="gaussian">תוצאה 4.2.8</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-6">דוגמה 6</LessonLink>).
+
+<Formula tex="\begin{aligned}(\hat T(a)\psi)(x)&=\psi(x-a),\\ \hat T(a)&=e^{-ia\hat p/\hbar},\\ \hat p&=-i\hbar\frac{d}{dx}\end{aligned}" label="הגדרה 4.2.1 ותוצאה 4.2.2: הזזות ואופרטור התנע" />
+
+<Formula tex="\begin{aligned}[\hat x,\hat p]&=i\hbar\,\hat 1,\\ \Delta x\,\Delta p&\ge\frac{\hbar}{2}\end{aligned}" label="משפט 4.2.4 ומסקנה 4.2.5: יחס החילוף הקנוני ועקרון אי-הוודאות" />
+
+<Formula tex="\begin{aligned}\braket{x|p}&=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}},\\ \phi(p)&=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx,\\ \langle\hat p\rangle&=\int p\,|\phi(p)|^2dp\end{aligned}" label="תוצאה 4.2.6 וטענה 4.2.7: מצבי תנע ופונקציית הגל בתנע" />
+
+<Formula tex="\begin{aligned}\Delta x&=\sigma,\\ \Delta p&=\frac{\hbar}{2\sigma}\end{aligned}" label="תוצאה 4.2.8: הגאוסיאן משיג את החסם" />
+
+### החלקיק החופשי וחבילות גלים (<LessonLink id="4.3">שיעור 4.3</LessonLink>)
+
+- **חלקיק חופשי:** חלקיק במסה $m$ על הישר שלא פועל עליו שום כוח, $V(x)=0$, עם $\hat H=\frac{\hat p^2}{2m}$. משוואת שרדינגר שלו היא $i\hbar\,\partial_t\Psi=-\frac{\hbar^2}{2m}\,\partial_x^2\Psi$ (<LessonLink id="4.3" anchor="free-hamiltonian">חלקיק חופשי</LessonLink>).
+- **תוצאה 4.3.1 (גלים מישוריים):** לכל $k$ ממשי, הפונקציה $e^{ikx}$ מקיימת $\hat He^{ikx}=Ee^{ikx}$ עם $E=\frac{\hbar^2k^2}{2m}$, ולכן $e^{i(kx-\omega t)}$ פותרת את משוואת שרדינגר של חלקיק חופשי, עם יחס הנפיצה $\omega(k)=\frac E\hbar=\frac{\hbar k^2}{2m}$. היחס ריבועי, לא ליניארי כמו במיתר או לפוטון. $e^{ikx}$ הוא מצב עצמי של התנע עם $p=\hbar k=\frac h\lambda$, ו-$e^{\pm ikx}$ נותנים אותה אנרגיה: לכל $E>0$ שני מצבים בלתי תלויים. $e^{ikx}+e^{2ikx}$ אינה פונקציה עצמית (<LessonLink id="4.3" anchor="free-hamiltonian">תוצאה 4.3.1</LessonLink>).
+- **טענה 4.3.2 (גל מישורי אינו מצב):** לכל $k$ ממשי ולכל קבוע $A\ne0$, הפונקציה $\psi(x)=Ae^{ikx}$ מקיימת $|\psi(x)|^2=|A|^2$ לכל $x$, ו-$\int_{-\infty}^{\infty}|\psi(x)|^2dx=\infty$. לכן אין קבוע $A$ שמנרמל אותה, והיא אינה מצב פיסיקלי. היא וקטור בסיס מוכלל, מנורמל לדלתא, ומצבים בונים מצירופים רציפים שלה. הצפיפות האחידה אינה אומרת "בכל מקום באותה הסתברות": בלי נרמול אין התפלגות בכלל (<LessonLink id="4.3" anchor="plane-wave">טענה 4.3.2</LessonLink>).
+- **חבילת גלים ותוצאה 4.3.3 (התפתחות של חבילה חופשית):** חבילת גלים היא פונקציית גל מנורמלת של חלקיק חופשי, כתובה כצירוף רציף של גלים מישוריים. יהי $\Psi(x,0)$ מצב התחלתי, ותהי $\tilde\phi(k)=\frac{1}{\sqrt{2\pi}}\int\Psi(x,0)e^{-ikx}dx$ התמרת פורייה שלו. (א) הפתרון של משוואת שרדינגר עם המצב ההתחלתי הזה הוא
+
+  $$
+  \begin{aligned}
+  \Psi(x,t)&=\frac{1}{\sqrt{2\pi}}\int\tilde\phi(k)\\
+  &\quad\times e^{i(kx-\omega(k)t)}\,dk,\\
+  \omega(k)&=\frac{\hbar k^2}{2m}.
+  \end{aligned}
+  $$
+
+  (ב) התמרת פורייה של $\Psi(\cdot,t)$ היא $\tilde\phi(k,t)=\tilde\phi(k)\,e^{-i\omega(k)t}$, ולכן $|\tilde\phi(k,t)|^2=|\tilde\phi(k)|^2$ לכל $t$. בתנע, עם $\phi(p,t)=\braket{p|\Psi(t)}$:
+
+  $$
+  \phi(p,t)=\phi(p,0)\,e^{-ip^2t/(2m\hbar)} .
+  $$
+
+  לכן התפלגות התנע, $\langle\hat p\rangle$, $\Delta p$ ו-$\langle\hat H\rangle$ קבועים, והנורמה נשמרת. משתנות רק הפאזות, והן משנות את $|\Psi(x,t)|^2$: כשחבילה מתרחבת במקום, התפלגות התנע שלה לא זזה (<LessonLink id="4.3" anchor="packet">תוצאה 4.3.3</LessonLink>).
+- **מהירות פאזה ומהירות חבורה, ותוצאה 4.3.4 (מהירות חבורה):** מהירות הפאזה $v_{ph}(k)=\frac{\omega(k)}{k}$ היא המהירות של הפסגות של גל מישורי; מהירות החבורה, לחבילה ש-$\tilde\phi(k)$ שלה מרוכזת סביב $k_0$, היא $v_g=\omega'(k_0)$. נניח ש-$\tilde\phi(k)$ מרוכזת סביב $k_0$, בקטע ברוחב $\Delta k$, ונסמן $\omega_0=\omega(k_0)$ ו-$p_0=\hbar k_0$. אז, כל עוד $\frac{\hbar(\Delta k)^2}{2m}\,t\ll1$,
+
+  $$
+  \begin{aligned}
+  |\Psi(x,t)|^2&\approx|\Psi(x-v_gt,\,0)|^2,\\
+  v_g&=\omega'(k_0)=\frac{\hbar k_0}{m}\\
+  &=\frac{p_0}{m}:
+  \end{aligned}
+  $$
+
+  הצורה של $|\Psi|^2$ נעה בלי להשתנות במהירות של חלקיק קלאסי עם תנע $p_0$. הפסגות של הגל הנושא נעות במהירות $v_{ph}(k_0)=\frac{\omega_0}{k_0}=\frac{p_0}{2m}=\frac{v_g}{2}$, ובתוך המעטפת הן נעות אחורה. מהירות הפאזה אינה נמדדת: קבוע $V_0$ בפוטנציאל משנה אותה, ואינו משנה את $v_g$ ואת $|\Psi|^2$. המשפט על המרכז חזק יותר מהקירוב: $\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}$ בדיוק, לכל חבילה חופשית (שיעור 4.4) (<LessonLink id="4.3" anchor="group-velocity">תוצאה 4.3.4</LessonLink>).
+- **תוצאה 4.3.5 (התפשטות של חבילה גאוסית):** חלקיק חופשי מתחיל במצב (הגאוסיאן של תוצאה 4.2.8, מוזז ל-$x_0$)
+
+  $$
+  \begin{aligned}
+  \Psi(x,0)&=\left(2\pi\sigma^2\right)^{-1/4}\\
+  &\quad\times e^{-(x-x_0)^2/4\sigma^2}\,e^{ip_0x/\hbar}.
+  \end{aligned}
+  $$
+
+  נסמן $k_0=\frac{p_0}{\hbar}$, $\tau=\frac{2m\sigma^2}{\hbar}$ ו-$X=x-x_0-\frac{p_0t}{m}$. אז לכל $t$, $|\Psi(x,t)|^2$ היא התפלגות גאוסית:
+
+  $$
+  \begin{aligned}
+  |\Psi(x,t)|^2&=\frac{1}{\sqrt{2\pi}\,\sigma(t)}\\
+  &\quad\times\exp\left(-\frac{X^2}{2\sigma(t)^2}\right),
+  \end{aligned}
+  $$
+
+  עם $\sigma(t)=\sigma\sqrt{1+(t/\tau)^2}$. לכן
+
+  $$
+  \begin{aligned}
+  \langle\hat x\rangle(t)&=x_0+\frac{p_0t}{m},\\
+  \Delta p&=\frac{\hbar}{2\sigma}\ \text{(constant)},\\
+  \Delta x(t)&=\sigma\sqrt{1+\left(\frac t\tau\right)^2}.
+  \end{aligned}
+  $$
+
+  הריבועים מתחברים, $\Delta x(t)^2=\sigma^2+\left(\frac{\Delta p}{m}t\right)^2$: בזמנים קצרים כמעט אין שינוי, ובזמנים ארוכים $\Delta x\approx\frac{\Delta p}{m}t$. ההתפשטות אינה תלויה ב-$p_0$. $\tau\propto\sigma^2$, ולכן חבילה צרה פי 10 מתפשטת מהר פי 100. $\Delta x\,\Delta p=\frac\hbar2\sqrt{1+(t/\tau)^2}$: שוויון רק ב-$t=0$, כי בזמן הפאזה יוצרת מתאם בין מקום לתנע. לאלקטרון עם $\sigma=0.1\ \mathrm{nm}$, $\tau=0.173\ \mathrm{fs}$; לגרגר של $1\ \mu\mathrm{g}$ עם אותו $\sigma$, כיומיים (<LessonLink id="4.3" anchor="spreading">תוצאה 4.3.5</LessonLink>, <LessonLink id="4.3" anchor="spread-numbers">זמן ההתפשטות</LessonLink>).
+
+<Formula tex="\begin{aligned}\omega(k)&=\frac{\hbar k^2}{2m},\\ v_{ph}&=\frac{\omega}{k}=\frac{p}{2m},\\ v_g&=\frac{d\omega}{dk}=\frac{p}{m}\end{aligned}" label="תוצאות 4.3.1 ו-4.3.4: יחס הנפיצה ושתי המהירויות" />
+
+<Formula tex="\begin{aligned}\Psi(x,t)&=\frac{1}{\sqrt{2\pi}}\int\tilde\phi(k)\\&\quad\times e^{i(kx-\omega(k)t)}\,dk,\\ \phi(p,t)&=\phi(p,0)\,e^{-ip^2t/(2m\hbar)}\end{aligned}" label="תוצאה 4.3.3: חבילה חופשית בזמן" />
+
+<Formula tex="\begin{aligned}\Delta x(t)&=\sigma\sqrt{1+\left(\frac{t}{\tau}\right)^2},\\ \tau&=\frac{2m\sigma^2}{\hbar}\end{aligned}" label="תוצאה 4.3.5: התפשטות חבילה גאוסית" />
+
+### משפט אהרנפסט והגבול הקלאסי (<LessonLink id="4.4">שיעור 4.4</LessonLink>)
+
+- **תוצאה 4.4.1 (קצב השינוי של ערך תצפית):** יהי $\ket{\psi(t)}$ פתרון מנורמל של משוואת שרדינגר (הנחה 3.4.1) עם המילטוניאן הרמיטי $\hat H$, ויהי $\hat A$ גודל נצפה. אז
+
+  $$
+  \begin{aligned}
+  \frac{d}{dt}\langle\hat A\rangle&=\frac{i}{\hbar}\big\langle[\hat H,\hat A]\big\rangle\\
+  &\quad+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle ,
+  \end{aligned}
+  $$
+
+  ואם $\hat A$ אינו תלוי בזמן במפורש, האיבר האחרון אפס. התוצאה נכונה גם ל-$\hat H(t)$. ה-$i$ עושה את התשובה ממשית, וסדר המחליף, $\hat H$ ראשון, קובע את הסימן. ל-$\hat H$ שאינו תלוי בזמן $\langle\hat H\rangle$ נשמר; ב-$\hat H(t)=\frac{\hat p^2}{2m}-F(t)\hat x$, $\frac{d}{dt}\langle\hat H\rangle=-\dot F(t)\langle\hat x\rangle$. תלות מפורשת בזמן, כמו ב-$\hat x-\frac{\hat pt}{m}$, נכנסת דרך $\left\langle\frac{\partial\hat A}{\partial t}\right\rangle$ (<LessonLink id="4.4" anchor="rate">תוצאה 4.4.1</LessonLink>).
+- **מצב סטציונרי: שום ערך תצפית אינו זז.** אם $\hat H\ket E=E\ket E$, אז $\braket{E|[\hat H,\hat A]|E}=0$ לכל $\hat A$, ולכן $\frac{d}{dt}\langle\hat A\rangle=0$, גם כש-$[\hat H,\hat A]\ne0$. בפרט במצב סטציונרי $\langle\hat x\rangle$ קבוע, ואינו מתנודד בין שני קצוות כמו חלקיק קלאסי. בצירוף של שתי רמות הקצב הוא $2\omega_{21}\,\mathrm{Im}\,z$, כמו בגזירה של טענה 3.4.5 (ב) (<LessonLink id="4.4" anchor="stationary-expect">מצב סטציונרי</LessonLink>).
+- **טענה 4.4.2 (שני מחליפים):** (א) $[\hat x,\hat p^2]=2i\hbar\,\hat p$. (ב) אם $V$ פונקציה ממשית וגזירה, אז על כל פונקציית מבחן $[\hat p,V(\hat x)]\psi=-i\hbar\,V'\psi$, כלומר $[\hat p,V(\hat x)]=-i\hbar\,V'(\hat x)$, ובאופן שקול $[V(\hat x),\hat p]=i\hbar\,V'(\hat x)$. פונקציית מבחן היא פונקציה חלקה שהיא והנגזרות שלה שואפות לאפס ב-$\pm\infty$. ההמילטוניאן של חלקיק על קו הוא $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, ו-$V(\hat x)$ פועל ככפל ב-$V(x)$. $\hat x\hat p$ אינו הרמיטי, ו-$\mathrm{Im}\langle\hat x\hat p\rangle=\frac\hbar2$ בכל מצב; הגודל הנצפה הוא הצירוף הסימטרי $\frac12(\hat x\hat p+\hat p\hat x)$, ובחישוב מחליף אסור להעביר $\hat x$ אל מעבר ל-$\hat p$ (<LessonLink id="4.4" anchor="commutators">טענה 4.4.2</LessonLink>).
+- **משפט 4.4.3 (משפט אהרנפסט):** יהי $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ עם $V$ ממשית וגזירה, ויהי $\ket{\psi(t)}$ פתרון מנורמל של משוואת שרדינגר שפונקציית הגל שלו היא פונקציית מבחן בכל רגע. אז
+
+  $$
+  \begin{aligned}
+  \frac{d}{dt}\langle\hat x\rangle&=\frac{\langle\hat p\rangle}{m},\\
+  \frac{d}{dt}\langle\hat p\rangle&=-\big\langle V'(\hat x)\big\rangle ,
+  \end{aligned}
+  $$
+
+  ולכן $m\frac{d^2}{dt^2}\langle\hat x\rangle=\langle F(\hat x)\rangle$, כאשר $F(x)=-V'(x)$ הוא הכוח הקלאסי. המשפט מדויק, אבל בצד ימין עומד **ממוצע הכוח**, $\int V'(x)|\psi(x,t)|^2dx$, שתלוי בכל ההתפלגות; באופן כללי זו אינה מערכת סגורה עבור $\langle\hat x\rangle$ ו-$\langle\hat p\rangle$. לחלקיק חופשי $\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}$ בדיוק, לכל חבילה. בקיר אינסופי $V'$ אינו קיים, והמשפט בצורה הזו אינו חל (<LessonLink id="4.4" anchor="ehrenfest">משפט 4.4.3</LessonLink>).
+- **טענה 4.4.4 (מתי זה ניוטון):** (א) אם $V(x)=a+bx+cx^2$ ($a$, $b$, $c$ קבועים ממשיים), אז $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$ בכל מצב, ו-$\langle\hat x\rangle(t)$ הוא **בדיוק** המסלול הקלאסי $x_{\rm cl}(t)$: הפתרון של $m\ddot x=-V'(x)$ עם $x(0)=\langle\hat x\rangle(0)$ ו-$m\dot x(0)=\langle\hat p\rangle(0)$, בכל רוחב ובכל צורה. (ב) אם $V'''$ רציפה ו-$V$ אינה ממעלה שתיים לכל היותר, השוויון אינו נכון לכל מצב. נסמן $\bar x=\langle\hat x\rangle$ ו-$u=x-\bar x$. ל-$V=\lambda x^4$, בכל מצב
+
+  $$
+  \begin{aligned}
+  \big\langle V'(\hat x)\big\rangle&=4\lambda\Big(\bar x^3+3\bar x\,(\Delta x)^2\\
+  &\qquad\quad+\langle u^3\rangle\Big),
+  \end{aligned}
+  $$
+
+  ולכן בכל מצב שבו $|\psi|^2$ סימטרית סביב $\bar x\ne0$ ו-$\Delta x>0$ ההפרש $\langle V'(\hat x)\rangle-V'(\bar x)$ שווה ל-$12\lambda\bar x(\Delta x)^2\ne0$. ולפוטנציאל חלק כללי, כשההתפלגות צרה,
+
+  $$
+  \begin{aligned}
+  \big\langle V'(\hat x)\big\rangle&=V'(\bar x)\\
+  &\quad+\tfrac12V'''(\bar x)(\Delta x)^2\\
+  &\quad+\tfrac16V''''(\bar x)\langle u^3\rangle+\dots
+  \end{aligned}
+  $$
+
+  (<LessonLink id="4.4" anchor="when-newton">טענה 4.4.4</LessonLink>)
+- **הערה (הגבול הקלאסי):** משפט 4.4.3 נכון תמיד; $\langle\hat x\rangle$ מתאר חלקיק שנע לפי ניוטון כשמתקיימים שלושה דברים. (1) החבילה צרה ביחס לשינוי של הכוח: $\frac12|V'''(\bar x)|(\Delta x)^2\ll|V'(\bar x)|$. (2) היא נשארת צרה לאורך זמן התצפית, שקצר מ-$\tau=\frac{2m\sigma^2}{\hbar}$ בסדר גודל; לאלקטרון עם $\sigma=1\ \mu\mathrm{m}$, $\tau=1.73\times10^{-8}\ \mathrm{s}$. המסה הגדולה עוזרת **דרך** $\tau$. (3) חבילה אחת, לא צירוף של חבילות רחוקות: בבור כפול, חבילה שמתפצלת מראש המחסום שומרת על $\langle\hat x\rangle=0$, איפה שכמעט אין הסתברות. המשפט עוסק בממוצעים, לא במסלולים, ו-"$\hbar\to0$" לבדו אינו התנאי (<LessonLink id="4.4" anchor="classical-limit">הגבול הקלאסי</LessonLink>, <LessonLink id="4.4" anchor="ex-4-4-6">דוגמה 6</LessonLink>).
+
+<Formula tex="\begin{aligned}\frac{d}{dt}\langle\hat A\rangle&=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle\\&\quad+\left\langle\frac{\partial\hat A}{\partial t}\right\rangle\end{aligned}" label="תוצאה 4.4.1: קצב השינוי של ערך תצפית" />
+
+<Formula tex="\begin{aligned}[\hat x,\hat p^2]&=2i\hbar\,\hat p,\\ [\hat p,V(\hat x)]&=-i\hbar\,V'(\hat x)\end{aligned}" label="טענה 4.4.2: שני מחליפים" />
+
+<Formula tex="\begin{aligned}\frac{d}{dt}\langle\hat x\rangle&=\frac{\langle\hat p\rangle}{m},\\ \frac{d}{dt}\langle\hat p\rangle&=-\langle V'(\hat x)\rangle\end{aligned}" label="משפט 4.4.3: משפט אהרנפסט" />
+
+<Formula tex="\begin{aligned}\langle V'(\hat x)\rangle&=V'(\bar x)\\&\quad+\tfrac12V'''(\bar x)(\Delta x)^2+\dots\end{aligned}" label="טענה 4.4.4: ממוצע הכוח מול הכוח בממוצע" />
+
+### תמונת הייזנברג וגדלים נשמרים (<LessonLink id="4.5">שיעור 4.5</LessonLink>)
+
+- **הגדרה 4.5.1 (תמונת הייזנברג):** לכל אופרטור $\hat A$ שאינו תלוי בזמן, האופרטור בתמונת הייזנברג הוא
+
+  $$
+  \begin{aligned}
+  \hat A_H(t)&=\hat U^\dagger(t)\,\hat A\,\hat U(t)\\
+  &=e^{i\hat Ht/\hbar}\,\hat A\,e^{-i\hat Ht/\hbar} .
+  \end{aligned}
+  $$
+
+  בתמונת הייזנברג המצב קבוע, $\ket{\psi(0)}$, וכל התלות בזמן באופרטורים; ב-$t=0$, $\hat A_H(0)=\hat A$. בתמונת שרדינגר ההפך. $\hat U$ פועל ראשון על $\ket{\psi(0)}$, ולכן הוא מימין ל-$\hat A$; בסדר ההפוך מתקבל $\hat A_H(-t)$. ומזיזים את המצב **או** את האופרטור, לא את שניהם: אחרת ההתפתחות נספרת פעמיים, וזה ערך התצפית בזמן $2t$. אם $\hat A$ מתחלף עם $\hat H$, $\hat A_H(t)=\hat A$ (<LessonLink id="4.5" anchor="pictures">הגדרה 4.5.1</LessonLink>).
+- **טענה 4.5.2 (שתי התמונות נותנות אותן תחזיות):** יהי $\hat A$ גודל נצפה עם הפירוק הספקטרלי $\hat A=\sum_aa\,\hat P_a$, ויהי $\ket{\psi(0)}$ מצב מנורמל. לכל $t$: (א) $\braket{\psi(t)|\hat A|\psi(t)}$ שווה ל-$\braket{\psi(0)|\hat A_H(t)|\psi(0)}$. (ב) $\hat A_H(t)=\sum_aa\,\hat P_{a,H}(t)$, כאשר $\hat P_{a,H}(t)=\hat U^\dagger\hat P_a\hat U$ הם אופרטורי היטל עם $\hat P_{a,H}\hat P_{b,H}=\delta_{ab}\hat P_{a,H}$ ו-$\sum_a\hat P_{a,H}=\hat 1$. לכן ל-$\hat A_H(t)$ יש אותם ערכים עצמיים כמו ל-$\hat A$, עם הווקטורים העצמיים $\hat U^\dagger(t)\ket a$. (ג) ההסתברות שמדידה של $\hat A$ בזמן $t$ תיתן $a$ היא $\braket{\psi(t)|\hat P_a|\psi(t)}$, והיא שווה ל-$\braket{\psi(0)|\hat P_{a,H}(t)|\psi(0)}$: אותו מספר בשתי התמונות. אין ניסוי שמבדיל ביניהן (<LessonLink id="4.5" anchor="pictures">טענה 4.5.2</LessonLink>).
+- **טענה 4.5.2א (כפל ומחליפים בתמונת הייזנברג):** לכל אופרטורים $\hat A,\hat B$ ומספר $c$, בכל זמן $t$: (א) $(\hat A\hat B)_H=\hat A_H\hat B_H$, $(\hat A+c\hat B)_H=\hat A_H+c\hat B_H$ ו-$(\hat 1)_H=\hat 1$. (ב) אם $[\hat A,\hat B]=\hat C$, אז $[\hat A_H,\hat B_H]=\hat C_H$; בפרט $[\hat x_H(t),\hat p_H(t)]=i\hbar\hat 1$ בכל זמן. (ג) אם $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ ו-$V$ פולינום, אז $\hat H=\hat H_H(t)=\frac{\hat p_H(t)^2}{2m}+V\big(\hat x_H(t)\big)$. ההוכחה: מכניסים $\hat 1=\hat U\hat U^\dagger$ בין הגורמים. היחסים נשמרים באותו זמן; אופרטורים בזמנים שונים, כמו $\hat x_H(t)$ ו-$\hat x$, אינם חייבים להתחלף (<LessonLink id="4.5" anchor="heisenberg-operators">טענה 4.5.2א</LessonLink>).
+- **תוצאה 4.5.3 (משוואת הייזנברג):** יהי $\hat H$ אינו תלוי בזמן, ו-$\hat A$ אופרטור שאינו תלוי בזמן במפורש. אז
+
+  $$
+  \begin{aligned}
+  \frac{d\hat A_H}{dt}&=\frac{i}{\hbar}\big[\hat H,\hat A_H(t)\big]\\
+  &=\frac{i}{\hbar}\big([\hat H,\hat A]\big)_H .
+  \end{aligned}
+  $$
+
+  ערך התצפית שלה במצב $\ket{\psi(0)}$ הוא תוצאה 4.4.1, אבל המשוואה בין אופרטורים נותנת יותר: מהפתרון $\hat A_H(t)$ יוצאים $\langle\hat A\rangle$, $\langle\hat A^2\rangle$ וכל ההתפלגות, בכל מצב התחלתי. כש-$\hat A$ תלוי בזמן במפורש מתווסף $\left(\frac{\partial\hat A}{\partial t}\right)_H$. במצב סטציונרי כל ערך תצפית קבוע, אבל $\hat A_H(t)$ עצמו כן משתנה אם $[\hat H,\hat A]\ne0$ (<LessonLink id="4.5" anchor="heisenberg-equation">תוצאה 4.5.3</LessonLink>).
+- **תוצאה 4.5.4 (חלקיק חופשי וכוח קבוע):** (א) לחלקיק חופשי, $\hat H=\frac{\hat p^2}{2m}$: $\hat x_H(t)=\hat x+\frac{\hat p\,t}{m}$ ו-$\hat p_H(t)=\hat p$. (ב) לחלקיק בכוח קבוע $F$, $\hat H=\frac{\hat p^2}{2m}-F\hat x$:
+
+  $$
+  \begin{aligned}
+  \hat x_H(t)&=\hat x+\frac{\hat p\,t}{m}+\frac{Ft^2}{2m}\hat 1,\\
+  \hat p_H(t)&=\hat p+Ft\,\hat 1 .
+  \end{aligned}
+  $$
+
+  (ג) בשני המקרים, בכל מצב התחלתי, $\Delta p(t)=\Delta p$ ו-
+
+  $$
+  \begin{aligned}
+  (\Delta x)^2(t)&=(\Delta x)^2\\
+  &\quad+\frac tm\Big(\langle\hat x\hat p+\hat p\hat x\rangle\\
+  &\qquad\quad-2\langle\hat x\rangle\langle\hat p\rangle\Big)\\
+  &\quad+\frac{t^2}{m^2}(\Delta p)^2,
+  \end{aligned}
+  $$
+
+  כאשר כל ערכי התצפית באגף ימין הם במצב ההתחלתי. המשוואות $\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}$ ו-$\frac{d\hat p_H}{dt}=-V'(\hat x_H)$ הן משוואות ניוטון בין אופרטורים, וערכי התצפית שלהן הם משפט אהרנפסט. האיבר האמצעי הוא המתאם בין מקום לתנע: ממשי, חיובי כשהחבילה בדרך להתרחב ושלילי כשהיא מתכנסת; בגאוסיאן של תוצאה 4.2.8 הוא אפס, ומתקבלת שוב תוצאה 4.3.5. הכוח מוסיף רק מספר כפול $\hat 1$, ולכן אינו משנה שום פיזור (<LessonLink id="4.5" anchor="free-force">תוצאה 4.5.4</LessonLink>).
+- **גודל נשמר:** גודל נצפה $\hat A$ שאינו תלוי בזמן במפורש נקרא נשמר אם בכל מצב התחלתי ההתפלגות של התוצאות של מדידת $\hat A$ אינה תלויה בזמן שבו מודדים. נשמר אינו חד: לחבילה חופשית $\hat p$ נשמר עם $\Delta p\ne0$ (<LessonLink id="4.5" anchor="conserved">גודל נשמר</LessonLink>).
+- **טענה 4.5.5 (גודל נשמר וסימטריה):** (א) אם $\hat A$ אינו תלוי בזמן במפורש ו-$[\hat A,\hat H]=0$, אז $\hat A_H(t)=\hat A$ לכל $t$, וההסתברות של כל תוצאה $a$ של מדידת $\hat A$ אינה תלויה בזמן, בכל מצב. בפרט $\langle\hat A\rangle$ ו-$\Delta A$ קבועים: $\hat A$ נשמר. (ב) יהי $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, ו-$\hat T(a)$ אופרטור ההזזה של הגדרה 4.2.1. התנאי $\hat T(a)^\dagger\hat H\,\hat T(a)=\hat H$ מתקיים לכל $a$ אם ורק אם $[\hat p,\hat H]=0$, ואם ורק אם $V$ קבוע. במקרה הזה התנע נשמר. בהוכחה, $\hat T(a)^\dagger\hat x\,\hat T(a)=\hat x+a\hat 1$. גם ההפך של (א) נכון: אם $\langle\hat A\rangle$ קבוע **בכל** מצב, אז $[\hat H,\hat A]=0$; מצב אחד, למשל סטציונרי, אינו מספיק (<LessonLink id="4.5" anchor="conserved">טענה 4.5.5</LessonLink>).
+- **סימטריה:** אופרטור אוניטרי $\hat S$ עם $\hat S^\dagger\hat H\hat S=\hat H$, כלומר $[\hat S,\hat H]=0$, הוא סימטריה של ההמילטוניאן, ו-$\hat S_H(t)=\hat S$. כל משפחה רציפה של סימטריות נותנת את היוצר שלה כגודל נשמר: מהזזות, התנע. בכוח קבוע $\hat T(a)^\dagger\hat H\,\hat T(a)=\hat H-Fa\hat 1$: התנע אינו נשמר והאנרגיה כן. בגביש, $V(x+b)=V(x)$, רק $\hat T(b)$ מתחלף עם $\hat H$, והתנע אינו נשמר. בפוטנציאל זוגי השיקוף $(\hat\Pi\psi)(x)=\psi(-x)$ מתחלף עם $\hat H$ והזוגיות נשמרת; לחלקיק חופשי גם $\hat\Pi$ וגם $\hat p$ נשמרים, ו-$\hat\Pi\hat p=-\hat p\hat\Pi$: שני גדלים נשמרים אינם חייבים להיות תואמים (<LessonLink id="4.5" anchor="symmetry">סימטריה</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-6">דוגמה 6</LessonLink>).
+
+<Formula tex="\begin{aligned}\hat A_H(t)&=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar},\\ \frac{d\hat A_H}{dt}&=\frac{i}{\hbar}[\hat H,\hat A_H]\end{aligned}" label="הגדרה 4.5.1 ותוצאה 4.5.3: תמונת הייזנברג" />
+
+<Formula tex="\begin{aligned}\hat x_H(t)&=\hat x+\frac{\hat p\,t}{m}+\frac{Ft^2}{2m}\hat 1,\\ \hat p_H(t)&=\hat p+Ft\,\hat 1\end{aligned}" label="תוצאה 4.5.4: כוח קבוע, ועם F = 0 חלקיק חופשי" />
+
+<Formula tex="\begin{aligned}(\Delta x)^2(t)&=(\Delta x)^2\\&\quad+\frac{t}{m}\big(\langle\hat x\hat p+\hat p\hat x\rangle\\&\qquad\quad-2\langle\hat x\rangle\langle\hat p\rangle\big)\\&\quad+\frac{t^2}{m^2}(\Delta p)^2\end{aligned}" label="תוצאה 4.5.4 (ג): התפשטות בכל מצב" />
+
+<Formula tex="[\hat A,\hat H]=0\ \Rightarrow\ \hat A_H(t)=\hat A" label="טענה 4.5.5: גודל נשמר" />
+
+## טעויות נפוצות
+
+- **חושבים שאפשר להכין חלקיק במצב עצמי של המקום.** $\braket{x_0|x_0}=\delta(0)$ אינסופי, ולכן $\ket{x_0}$ אינו מצב: הוא וקטור בסיס מוכלל, וכל מצב הוא צירוף רציף של מצבי מקום. אפשר להכין חבילה צרה ככל שרוצים, אבל אף פעם לא עם $\Delta x=0$; וכך גם גל מישורי, שאינו ניתן לנרמול. התיקון: <LessonLink id="4.1" anchor="position-states">מצבי מקום כגבול של חבילות צרות</LessonLink>, <LessonLink id="4.3" anchor="plane-wave">למה גל מישורי אינו מצב פיסיקלי</LessonLink>.
+- **קוראים את הצפיפות בנקודה כהסתברות, ולכן מצפים שלא תעלה על אחד.** $|\psi(x)|^2$ היא הסתברות ליחידת אורך, ביחידות $1/\text{length}$; בגאוסיאן עם $\sigma=0.100\ \mathrm{nm}$ השיא $3.99\ \mathrm{nm}^{-1}$. ההסתברות לנקודה בודדת אפס, ורק $\int_a^b|\psi|^2dx$ היא הסתברות. התיקון: <LessonLink id="4.1" anchor="born-continuous">צפיפות ההסתברות והסתברות בקטע</LessonLink>.
+- **חושבים ששתי פונקציות גל עם אותו ערך מוחלט מתארות אותו מצב.** רק פאזה אחת, אותה בכל $x$, אינה משנה את המצב. $e^{ik_0x}\psi$ היא מצב אחר עם אותה צפיפות, $|\braket{\psi|e^{ik_0x}\psi}|<1$, והתפלגות התנע שלה מוזזת ב-$\hbar k_0$. התיקון: <LessonLink id="4.1" anchor="phase">פאזה גלובלית מול פאזה תלוית מקום</LessonLink>.
+- **חושבים ש-$\langle\hat x\rangle$ הוא המקום הסביר ביותר, או לפחות מקום שבו אפשר למצוא את החלקיק.** בשתי חבילות סביב $\pm d$, $\langle\hat x\rangle=0$ בדיוק איפה ש-$|\psi|^2\approx0$; גם $\langle\hat x\rangle$ של חבילה שהתפצלה בבור כפול יושב על המחסום. התיקון: <LessonLink id="4.1" anchor="expectation">ערך תצפית של המקום</LessonLink>.
+- **כותבים את החסם של עקרון אי-הוודאות כ-$\hbar$ או $h$.** מרוברטסון עם $[\hat x,\hat p]=i\hbar\hat 1$: $\Delta x\,\Delta p\ge\frac12|\langle[\hat x,\hat p]\rangle|=\frac\hbar2$, והחצי בא מ-$\mathrm{Im}\,z=\frac{z-z^*}{2i}$. השוויון מושג רק בגאוסיאן, ושם $\Delta p=\frac{\hbar}{2\Delta x}$. התיקון: <LessonLink id="4.2" anchor="heisenberg">עקרון אי-הוודאות של הייזנברג</LessonLink>.
+- **טועים בקבוע או בסימן של התמרת פורייה עם $\hbar$.** עם $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, $\phi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi\,dx$: המקדם $\frac{1}{\sqrt{2\pi\hbar}}$ בשני הכיוונים, והמינוס בהתמרה הישרה. עם $\frac{1}{2\pi\hbar}$ יוצא $\int|\phi|^2dp=\frac{1}{2\pi\hbar}$, ועם הסימן ההפוך $e^{ip_0x/\hbar}$ נותן התפלגות סביב $p=-p_0$. התיקון: <LessonLink id="4.2" anchor="momentum-states">נרמול ההתמרה</LessonLink>, <LessonLink id="4.2" anchor="momentum-wf">התמרת פורייה בין ההצגות</LessonLink>.
+- **חושבים שפונקציית גל צרה במקום צרה גם בתנע.** $\psi_s(x)=\sqrt s\,\psi(sx)$ נותנת $\Delta x_s=\frac{\Delta x}{s}$ ו-$\Delta p_s=s\,\Delta p$, בכל צורה: שתי ההתפלגויות הן זוג פורייה של אותה $\psi$. התיקון: <LessonLink id="4.2" anchor="shift-scale">כיווץ במקום מרחיב בתנע</LessonLink>.
+- **חושבים שהחלקיק נע במהירות הפאזה.** $\frac\omega k=\frac{p}{2m}$ היא מהירות הפסגות של $\mathrm{Re}\,\Psi$, שאינן נראות במדידת מקום, והיא תלויה באפס של האנרגיה. מרכז הצפיפות נע במהירות החבורה, $\frac{d\omega}{dk}=\frac pm$, המהירות הקלאסית. התיקון: <LessonLink id="4.3" anchor="group-velocity">מהירות פאזה ומהירות חבורה</LessonLink>.
+- **מחברים את הרוחבים ליניארית, ומצפים שחבילה צרה תתפשט לאט.** $\Delta x(t)^2=\sigma^2+\left(\frac{\Delta p}{m}t\right)^2$, לא $\sigma+\frac{\Delta p}{m}t$; ו-$\tau=\frac{2m\sigma^2}{\hbar}$ קטן כמו $\sigma^2$, ולכן חבילה צרה פי 10 מתפשטת מהר פי 100. התיקון: <LessonLink id="4.3" anchor="spreading">התפשטות חבילה גאוסית</LessonLink>, <LessonLink id="4.3" anchor="spread-numbers">זמן ההתפשטות</LessonLink>.
+- **חושבים שכשחבילה חופשית מתפשטת, גם פיזור התנע שלה משתנה.** $\phi(p,t)=\phi(p,0)\,e^{-ip^2t/(2m\hbar)}$: רק הפאזה משתנה, ו-$\Delta p$ קבוע. הרכיבים המהירים מתרחקים מהאיטיים, אבל הם היו שם מההתחלה; $\Delta x\,\Delta p$ הוא שגדל. התיקון: <LessonLink id="4.3" anchor="packet">התפלגות התנע של חבילה חופשית</LessonLink>.
+- **קוראים את משפט אהרנפסט כ-$\frac{d}{dt}\langle\hat p\rangle=-V'(\langle\hat x\rangle)$.** המשפט נותן את ממוצע הכוח, $-\langle V'(\hat x)\rangle$. השניים שווים בכל מצב רק כש-$V$ ממעלה שתיים לכל היותר, ואז המסלול הקלאסי מדויק בכל רוחב; ב-$\lambda x^4$ ההפרש $12\lambda\bar x(\Delta x)^2$. ובמצב עצמי של $\hat H$, $\langle\hat x\rangle$ אינו מתנודד כלל. התיקון: <LessonLink id="4.4" anchor="when-newton">מתי ערכי התצפית נעים לפי ניוטון</LessonLink>, <LessonLink id="4.4" anchor="stationary-expect">ערכי תצפית במצב סטציונרי</LessonLink>.
+- **בתמונת הייזנברג מזיזים גם את המצב וגם את האופרטור, או הופכים את הסדר.** המצב קבוע, ו-$\hat A_H(t)=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar}$; $\braket{\psi(t)|\hat A_H(t)|\psi(t)}$ הוא ערך התצפית בזמן $2t$, והסדר ההפוך נותן את $\hat A_H(-t)$, ערך התצפית בזמן $t'=-t$: לחלקיק חופשי $\hat x-\frac{\hat pt}{m}$ במקום $\hat x+\frac{\hat pt}{m}$. התיקון: <LessonLink id="4.5" anchor="pictures">האופרטור בתמונת הייזנברג</LessonLink>.
+
+## איך פותרים
+
+### נרמול והסתברות בקטע
+
+- **איך מזהים:** נתונה פונקציית גל עם קבוע לא ידוע, ושואלים "מצאו את $A$", "מה ההסתברות למצוא את החלקיק בקטע", או "מה צפיפות ההסתברות בנקודה".
+- **המתכון:** (1) מעלים בריבוע את **כל** הפונקציה, $|\psi|^2=\psi^*\psi$, כולל המעריך והפאזה (טענה 4.1.3). (2) $\int|\psi|^2dx=1$ קובע את $|A|$; מנצלים זוגיות, ולפונקציה שמוגדרת בחלקים מפצלים את האינטגרל. לגאוסיאן $\int e^{-u^2/2\sigma^2}du=\sigma\sqrt{2\pi}$. (3) $P(a<x<b)=\int_a^b|\psi|^2dx$ (הנחה 4.1.4). (4) בדיקות: $0\le P\le1$; יחידות של $|\psi|^2$ הן $1/\text{length}$; ההסתברות בקטע סימטרי ביחס לאורכו מראה איפה הצפיפות מרוכזת.
+- **המלכודת:** לנרמל את $\psi$ במקום את $|\psi|^2$; לשקלל ב-$\psi$ (במשולש של דוגמה 1 זה נותן $\frac34$ במקום $\frac78$); לקרוא צפיפות גדולה מאחת כטעות; לשכוח את $\mathrm{Im}\,\psi$ כשקוראים את הצפיפות מגרף.
+- **דוגמאות פתורות:** <LessonLink id="4.1" anchor="ex-4-1-1">שיעור 4.1, דוגמה 1</LessonLink>, <LessonLink id="4.1" anchor="ex-4-1-4">שיעור 4.1, דוגמה 4</LessonLink>, <LessonLink id="4.1" anchor="ex-4-1-6">שיעור 4.1, דוגמה 6</LessonLink>.
+
+### ערכי תצפית במקום ובתנע
+
+- **איך מזהים:** "חשבו את $\langle\hat x\rangle$, $\Delta x$, $\langle\hat p\rangle$, $\Delta p$", "בדקו את עקרון אי-הוודאות", או "מה התנע הממוצע של המצב".
+- **המתכון:** (1) מנרמלים. (2) מקום: $\langle f(\hat x)\rangle=\int f(x)|\psi|^2dx$, ו-$(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$. זוגיות של $|\psi|^2$ נותנת $\langle\hat x\rangle=0$ בלי חשבון. (3) תנע, בהצגת המקום: $\langle\hat p\rangle=\int\psi^*(-i\hbar\psi')dx$ ו-$\langle\hat p^2\rangle=\hbar^2\int|\psi'|^2dx$ (טענה 4.2.7 (ג)), ל-$\psi$ רציפה. קיצורים: $\psi$ ממשית נותנת $\langle\hat p\rangle=0$; ל-$\psi=Re^{i\theta}$, $\langle\hat p\rangle=\hbar\int\theta'R^2dx$; פאזה $e^{ip_0x/\hbar}$ מוסיפה $p_0$ ל-$\langle\hat p\rangle$ ואינה משנה את $\Delta p$. (4) בדיקות: $\Delta x\,\Delta p\ge\frac\hbar2$, שוויון רק בגאוסיאן; יחידות.
+- **המלכודת:** $\langle\hat x^2\rangle$ במקום $(\Delta x)^2$ כשהמרכז אינו באפס; $f(\langle\hat x\rangle)$ במקום $\langle f(\hat x)\rangle$; לפרש את $\langle\hat x\rangle$ כמקום סביר; להפעיל $\hat p\psi=-i\hbar\psi'$ רק בתוך תיבה שקופצת ולקבל $\Delta p=0$ (האמת: $\Delta p=\infty$).
+- **דוגמאות פתורות:** <LessonLink id="4.1" anchor="ex-4-1-4">שיעור 4.1, דוגמה 4</LessonLink>, <LessonLink id="4.1" anchor="ex-4-1-5">שיעור 4.1, דוגמה 5</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-4">שיעור 4.2, דוגמה 4</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-3">שיעור 4.2, דוגמה 3</LessonLink>.
+
+### מעבר לפונקציית הגל בתנע (פורייה)
+
+- **איך מזהים:** "מצאו את $\phi(p)$" (או $\varphi(p)$), "מה ההסתברות שמדידת תנע תיתן ערך בין $p_1$ ל-$p_2$", "מהם התנעים הסבירים ביותר".
+- **המתכון:** (1) במוסכמה של הקורס, $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, ולכן $\phi(p)=\braket{p|\psi}$ היא ההתמרה של טענה 4.2.7 (א), עם המעריך $e^{-ipx/\hbar}$ והמקדם $\frac{1}{\sqrt{2\pi\hbar}}$. (2) לגאוסיאן משלימים לריבוע במעריך, ואז $\int e^{-\alpha u^2+\beta u}du=\sqrt{\frac\pi\alpha}\,e^{\beta^2/4\alpha}$; לפונקציה על קטע מבצעים אינטגרל של אקספוננט. (3) מקצרים בעזרת טענה 4.2.7א: פאזה $e^{ip_0x/\hbar}$ מזיזה את $\phi$ ב-$p_0$, הזזה ב-$a$ כופלת ב-$e^{-ipa/\hbar}$, וכיווץ פי $s$ מרחיב פי $s$. (4) בודקים $\int|\phi|^2dp=1$, והסתברות היא $\int_{p_1}^{p_2}|\phi|^2dp$. (5) קצב הדעיכה של $|\phi|^2$ מראה את החלקות של $\psi$: קפיצה ב-$\psi$ נותנת $p^{-2}$ ו-$\Delta p=\infty$, קפיצה ב-$\psi'$ נותנת $p^{-4}$.
+- **המלכודת:** מקדם $\frac{1}{2\pi\hbar}$ או $\frac{1}{\sqrt{2\pi}}$ במקום $\frac{1}{\sqrt{2\pi\hbar}}$; סימן $+$ במעריך של ההתמרה הישרה; לבלבל בין $\tilde\psi(k)$ של שיעור 0.4 לבין $\phi(p)=\frac{1}{\sqrt\hbar}\tilde\psi\!\left(\frac p\hbar\right)$; לחשוב שהזזה במקום משנה את התפלגות התנע.
+- **דוגמאות פתורות:** <LessonLink id="4.2" anchor="ex-4-2-3">שיעור 4.2, דוגמה 3</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-5">שיעור 4.2, דוגמה 5</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-1">שיעור 4.2, דוגמה 1</LessonLink>.
+
+### מחליפים על פונקציית מבחן
+
+- **איך מזהים:** "חשבו את $[\hat x,\hat p^2]$", "$[\hat p,V(\hat x)]$", "$[\hat H,\hat x\hat p]$", או כל צעד בגזירה של אהרנפסט, של משפט הוויריאל או של משוואות הייזנברג.
+- **המתכון:** שתי דרכים. **בהצגה:** מפעילים את שני הסדרים על פונקציית מבחן $\psi$ עם $\hat x=x$ ו-$\hat p=-i\hbar\frac{d}{dx}$, גוזרים לפי כלל המכפלה, מחסירים, ומזהים את האופרטור שנשאר כפול $\psi$; כך $[\hat x,\hat p]=i\hbar\hat 1$ ו-$[\hat p,V(\hat x)]=-i\hbar V'(\hat x)$. **באלגברה:** $[\hat A,\hat B\hat C]=[\hat A,\hat B]\hat C+\hat B[\hat A,\hat C]$ ו-$[\hat B,\hat A]=-[\hat A,\hat B]$ (טענה 2.3.6), עם $[\hat x,\hat p]=i\hbar\hat 1$; למשל $[\hat x,\hat p^2]=2i\hbar\hat p$. בדיקה: מחליף של שני אופרטורים הרמיטיים הוא $i$ כפול אופרטור הרמיטי; עם $V(x)=x$ חוזרים ל-$[\hat x,\hat p]$.
+- **המלכודת:** לכתוב $\hat p\hat x\psi=x\hat p\psi$, כלומר לשכוח שהגזירה פועלת גם על $x$; להפוך את הסדר ולקבל $[\hat x,\hat p]=-i\hbar\hat 1$; להחליף $\hat x\hat p$ ב-$\hat p\hat x$ בתוך ביטוי ($\hat x\hat p$ אינו הרמיטי, ו-$\mathrm{Im}\langle\hat x\hat p\rangle=\frac\hbar2$); להפעיל את (ב) של טענה 4.4.2 על פוטנציאל לא גזיר, כמו מדרגה.
+- **דוגמאות פתורות:** <LessonLink id="4.4" anchor="ex-4-4-3">שיעור 4.4, דוגמה 3</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-2">שיעור 4.2, דוגמה 2</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-4">שיעור 4.5, דוגמה 4</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-6">שיעור 4.5, דוגמה 6</LessonLink>.
+
+### חבילה גאוסית והתפשטות
+
+- **איך מזהים:** "מה הרוחב אחרי זמן $t$", "מתי הרוחב מוכפל", "תוך כמה זמן אלקטרון מאבד את המיקום שלו", "איזו חבילה מתפשטת ראשונה", או "מה הרוחב על המסך".
+- **המתכון:** (1) קוראים מהמצב ההתחלתי $\sigma=\Delta x(0)$, $p_0$, ו-$\Delta p=\frac{\hbar}{2\sigma}$. (2) $\tau=\frac{2m\sigma^2}{\hbar}$; לחשבון באלקטרון-וולט, $\frac{m}{\hbar}=\frac{mc^2}{(\hbar c)\,c}$. (3) $\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$: הרוחב מוכפל ב-$t=\sqrt3\,\tau$, ובזמנים ארוכים $\Delta x\approx\frac{\Delta p}{m}t=\frac{\hbar t}{2m\sigma}$. (4) המרכז $x_0+\frac{p_0t}{m}$ בדיוק. (5) לחבילה שאינה גאוסית, או עם מתאם התחלתי, משתמשים בתוצאה 4.5.4 (ג). (6) בדיקות: $\frac t\tau$ חסר ממדים; ב-$t=0$ חוזרים ל-$\sigma$; $\Delta p$ קבוע.
+- **המלכודת:** לחבר רוחבים ליניארית; לחשוב שחבילה צרה מתפשטת לאט, או שחבילה מהירה מתפשטת מהר (ההתפשטות אינה תלויה ב-$p_0$); לחשוב ש-$\Delta p$ גדל עם הרוחב; לשכוח שחלקיק כבד מתפשט לאט רק דרך $\tau\propto m$.
+- **דוגמאות פתורות:** <LessonLink id="4.3" anchor="ex-4-3-1">שיעור 4.3, דוגמה 1</LessonLink>, <LessonLink id="4.3" anchor="ex-4-3-4">שיעור 4.3, דוגמה 4</LessonLink>, <LessonLink id="4.3" anchor="ex-4-3-6">שיעור 4.3, דוגמה 6</LessonLink>, <LessonLink id="4.3" anchor="ex-4-3-5">שיעור 4.3, דוגמה 5</LessonLink>.
+
+### מהירות חבורה ומהירות פאזה
+
+- **איך מזהים:** "באיזו מהירות נע החלקיק", "באיזו מהירות נעות הפסגות", "מה אורך הגל של דה-ברויי", פעימות של שני גלים, או יחס נפיצה שאינו של חלקיק חופשי.
+- **המתכון:** (1) כותבים את יחס הנפיצה; לחלקיק חופשי $\omega(k)=\frac{\hbar k^2}{2m}$, עם $k=\frac{2\pi}{\lambda}$ ו-$p=\hbar k$. (2) $v_{ph}=\frac{\omega}{k}$, $v_g=\frac{d\omega}{dk}$ ב-$k_0$; לחלקיק חופשי $v_{ph}=\frac{p_0}{2m}=\frac{v_g}{2}$ ו-$v_g=\frac{p_0}{m}$. (3) הקירוב של מעטפת שאינה משנה צורה תקף כש-$\frac{\hbar(\Delta k)^2t}{2m}\ll1$, וגל נושא עם פסגות בתוך המעטפת דורש $\Delta k\ll k_0$. (4) בפעימות של שני גלים התבנית נעה ב-$\frac{\Delta\omega}{\Delta k}$, שהיא בדיוק $\omega'(\bar k)$ כש-$\omega$ ריבועית.
+- **המלכודת:** לזהות את מהירות החלקיק עם מהירות הפאזה; $p=\frac\hbar\lambda$ במקום $\frac h\lambda$ (אנרגיה קטנה פי $39.5$); $E=pc$ לחלקיק איטי; לייחס משמעות למהירות הפאזה, שמשתנה כשמוסיפים קבוע לפוטנציאל.
+- **דוגמאות פתורות:** <LessonLink id="4.3" anchor="ex-4-3-1">שיעור 4.3, דוגמה 1</LessonLink>, <LessonLink id="4.3" anchor="ex-4-3-3">שיעור 4.3, דוגמה 3</LessonLink>, <LessonLink id="4.3" anchor="ex-4-3-2">שיעור 4.3, דוגמה 2</LessonLink>.
+
+### אהרנפסט: מתי $\langle\hat x\rangle$ נע לפי ניוטון
+
+- **איך מזהים:** "כתבו את $\langle\hat x\rangle(t)$ ואת $\langle\hat p\rangle(t)$", "האם התשובה תלויה ברוחב החבילה", "השוו לחלקיק קלאסי", או פוטנציאל לא ריבועי, מחזורי או בור כפול.
+- **המתכון:** (1) $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$. (2) אם $V$ ממעלה שתיים לכל היותר (חופשי, כוח קבוע, מתנד), $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$, ופותרים את משוואת ניוטון עם $x(0)=\langle\hat x\rangle(0)$ ו-$m\dot x(0)=\langle\hat p\rangle(0)$: התשובה מדויקת, ואינה תלויה ברוחב או בצורה. (3) אחרת מחשבים $\langle V'(\hat x)\rangle=\int V'(x)|\psi|^2dx$, או מפתחים סביב $\bar x$: ההפרש מ-$V'(\bar x)$ הוא בקירוב $\frac12V'''(\bar x)(\Delta x)^2$. (4) להשוואה עם הגבול הקלאסי בודקים: חבילה צרה ביחס לשינוי הכוח, זמן קצר מ-$\tau$, חבילה אחת. (5) סימטריה: בפוטנציאל זוגי ובמצב זוגי $\langle\hat x\rangle=\langle\hat p\rangle=0$ לכל $t$.
+- **המלכודת:** לכתוב את הכוח בממוצע, $F(\langle\hat x\rangle)$, במקום ממוצע הכוח, $\langle F(\hat x)\rangle$; לחשוב שרוחב גדול מקלקל תמיד, גם כש-$V'$ ליניארית; לקרוא את $\langle\hat x\rangle$ כמסלול של החלקיק; להפעיל את המשפט בקיר אינסופי; לשכוח את $\langle\partial_t\hat A\rangle$ כשהזמן מופיע במפורש.
+- **דוגמאות פתורות:** <LessonLink id="4.4" anchor="ex-4-4-2">שיעור 4.4, דוגמה 2</LessonLink>, <LessonLink id="4.4" anchor="ex-4-4-5">שיעור 4.4, דוגמה 5</LessonLink>, <LessonLink id="4.4" anchor="ex-4-4-4">שיעור 4.4, דוגמה 4</LessonLink>, <LessonLink id="4.4" anchor="ex-4-4-6">שיעור 4.4, דוגמה 6</LessonLink>.
+
+### פתרון משוואות הייזנברג (חלקיק חופשי, כוח קבוע)
+
+- **איך מזהים:** "מצאו את $\hat x_H(t)$ ואת $\hat p_H(t)$", "חשבו את $\Delta x(t)$ בכל מצב התחלתי", "האם הכוח משנה את קצב ההתפשטות", "מתי החבילה הכי צרה".
+- **המתכון:** (1) מחשבים $\frac i\hbar[\hat H,\hat x]=\frac{\hat p}{m}$ ו-$\frac i\hbar[\hat H,\hat p]=-V'(\hat x)$ (טענה 4.4.2). (2) לפי תוצאה 4.5.3: $\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}$, $\frac{d\hat p_H}{dt}=-V'(\hat x_H)$. (3) פותרים כמו בתנועה קלאסית, קודם התנע ואחר כך המקום, עם תנאי התחלה $\hat x_H(0)=\hat x$ ו-$\hat p_H(0)=\hat p$; קבועים באים עם $\hat 1$. לכוח קבוע: $\hat p_H=\hat p+Ft\hat 1$ ו-$\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}\hat 1$. (4) ערכי תצפית ופיזורים לוקחים במצב ההתחלתי: מעלים בריבוע את $\delta\hat x+\frac tm\delta\hat p$ **בלי להחליף סדר**, ומקבלים את תוצאה 4.5.4 (ג). (5) המתאם $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$ מחשבים בהצגת המקום; הוא אפס לגאוסיאן של תוצאה 4.2.8. אם הוא שלילי, הרוחב המינימלי ב-$t^*$ שבו $\frac{d}{dt}(\Delta x)^2=0$.
+- **המלכודת:** להזיז גם את המצב; $\hat U\hat A\hat U^\dagger$ במקום $\hat U^\dagger\hat A\hat U$; לפתוח $(\delta\hat x+\frac tm\delta\hat p)^2$ כאילו האופרטורים מתחלפים; לחשוב שהכוח משנה את הפיזור (הוא מוסיף רק מספר כפול $\hat 1$); לשכוח שבזמנים שונים $\hat x_H(t)$ ו-$\hat x$ אינם מתחלפים.
+- **דוגמאות פתורות:** <LessonLink id="4.5" anchor="ex-4-5-2">שיעור 4.5, דוגמה 2</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-5">שיעור 4.5, דוגמה 5</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-4">שיעור 4.5, דוגמה 4</LessonLink>.
+
+### גדלים נשמרים וסימטריה
+
+- **איך מזהים:** "האם $\hat A$ נשמר", "איזו סימטריה יש להמילטוניאן", "האם התנע נשמר בפוטנציאל הזה", "האם הזוגיות נשמרת", או רשימה של טענות על גדלים נשמרים.
+- **המתכון:** (1) בלי תלות מפורשת בזמן: $\hat A$ נשמר אם $[\hat A,\hat H]=0$, ואז כל ההתפלגות של $\hat A$ קבועה (טענה 4.5.5 (א)). עם תלות מפורשת: בודקים ש-$\frac i\hbar[\hat H,\hat A]+\frac{\partial\hat A}{\partial t}=0$, כמו ב-$\hat p-Ft\hat 1$ בכוח קבוע. (2) סימטריה: אופרטור אוניטרי $\hat S$ עם $\hat S^\dagger\hat H\hat S=\hat H$; לפי טענה 4.5.5 (ב), $\hat T(a)^\dagger\hat H\,\hat T(a)=\frac{\hat p^2}{2m}+V(\hat x+a\hat 1)$, ולכן התנע נשמר אם ורק אם $V$ קבוע. (3) לשיקוף, $\hat\Pi\hat x\hat\Pi=-\hat x$ ו-$\hat\Pi\hat p\hat\Pi=-\hat p$, ולכן $[\hat\Pi,\hat H]=0$ כש-$V$ זוגי. (4) אנרגיה: $\hat H$ שאינו תלוי בזמן תמיד נשמר.
+- **המלכודת:** לחשוב שנשמר פירושו חד; להסיק שימור ממצב אחד, למשל סטציונרי; לחשוב שסימטריה תחת הזזה אחת (גביש) מספיקה לשימור התנע; לבלבל בין תואם ($[\hat A,\hat B]=0$) לנשמר ($[\hat A,\hat H]=0$); לחשוב ששני גדלים נשמרים אפשר למדוד יחד, או שגודל עם $t$ מפורש אינו יכול להישמר.
+- **דוגמאות פתורות:** <LessonLink id="4.5" anchor="ex-4-5-3">שיעור 4.5, דוגמה 3</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-6">שיעור 4.5, דוגמה 6</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-1">שיעור 4.5, דוגמה 1</LessonLink>.
+
+### הוכיחו, הראו, נכון או לא נכון
+
+- **איך מזהים:** "הראו ש-$\hat x$ הרמיטי", "הוכיחו שרק גאוסיאן משיג את החסם", "הראו ש-$\hat T(a)$ אוניטרי", או רשימה של טענות על בסיסים רציפים, אופרטורים וערכי תצפית בזמן.
+- **המתכון:** חוזרים לכלים של הפרק: הכנסת יחס שלמות, $\int\ket x\bra x\,dx$ או $\int\ket p\bra p\,dp$; תכונת הסינון של הדלתא; אינטגרציה בחלקים, עם בדיקה שאיבר השפה מתאפס; החלפת משתנה; קושי-שוורץ וטענה 3.3.3 למצבי שוויון; תוצאה 4.4.1 ותוצאה 4.5.3 לשאלות על זמן. להפרכה מחפשים דוגמה נגדית בין הדוגמאות הקטנות של הפרק: גל מישורי, תיבה שקופצת, $\psi$ עם זנב $|x|^{-3}$ בצפיפות, שתי פסגות, פונקציה על קטע שאינה מתאפסת בקצוות, $\lambda x^4$, בור כפול.
+- **המלכודת:** להעביר תכונה של בסיס בדיד לבסיס רציף בלי לבדוק (נרמול לאחד, הסתברות לנקודה, וקטור עצמי מנורמל של $\hat x$); לשכוח את איבר השפה; להפעיל משפט מחוץ להנחות שלו (קפיצות, קיר אינסופי); לבלבל בין "הקט קבוע" ל"התחזיות קבועות".
+- **דוגמאות פתורות:** <LessonLink id="4.1" anchor="ex-4-1-2">שיעור 4.1, דוגמה 2</LessonLink>, <LessonLink id="4.1" anchor="ex-4-1-3">שיעור 4.1, דוגמה 3</LessonLink>, <LessonLink id="4.2" anchor="ex-4-2-6">שיעור 4.2, דוגמה 6</LessonLink>, <LessonLink id="4.4" anchor="ex-4-4-1">שיעור 4.4, דוגמה 1</LessonLink>, <LessonLink id="4.5" anchor="ex-4-5-1">שיעור 4.5, דוגמה 1</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+- [ ] אנחנו גוזרים את כללי בסיס המקום מרשת של תאים, ומסבירים למה הנרמול הוא לדלתא של דיראק ולמה $\ket x$ אינו מצב.
+- [ ] אנחנו מנסחים את הנחה 4.1.4 ואת ההערה "לא רק המקום", ומסבירים למה צפיפות יכולה להיות גדולה מאחת ולמה ההסתברות לנקודה היא אפס.
+- [ ] אנחנו מנרמלים פונקציית גל ומחשבים הסתברות בקטע, $\langle f(\hat x)\rangle$ ו-$\Delta x$, ומראים דוגמה למצב מנורמל עם $\Delta x=\infty$.
+- [ ] אנחנו מבחינים בין פאזה גלובלית לפאזה שתלויה במקום, ומוכיחים ש-$e^{ik_0x}\psi$ הוא מצב אחר.
+- [ ] אנחנו גוזרים את $\hat p=-i\hbar\frac{d}{dx}$ מההזזות, ומסבירים מאיפה ה-$i$, ה-$\hbar$ והסימן.
+- [ ] אנחנו מוכיחים שהתנע הרמיטי, ויודעים מתי איבר השפה הורס את זה.
+- [ ] אנחנו מוכיחים את $[\hat x,\hat p]=i\hbar\hat 1$, מסבירים למה אין זוג מטריצות כזה, ומוכיחים את $\Delta x\,\Delta p\ge\frac\hbar2$ צעד אחר צעד.
+- [ ] אנחנו כותבים את $\braket{x|p}$ ואת התמרת פורייה עם הקבוע והסימן הנכונים, ומחשבים $\phi(p)$, $\langle\hat p\rangle$ ו-$\Delta p$ בשתי דרכים.
+- [ ] אנחנו יודעים מה פאזה, הזזה וכיווץ עושים ל-$\phi$, ומוכיחים שהגאוסיאן, ורק הוא, משיג את החסם.
+- [ ] אנחנו מסבירים למה גל מישורי אינו מצב, ופותרים את התפתחות חבילה חופשית בבסיס התנע.
+- [ ] אנחנו מבחינים בין מהירות פאזה למהירות חבורה, ומראים איזו מהן נמדדת.
+- [ ] אנחנו גוזרים את $\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$ ומעריכים את $\tau$ לאלקטרון ולגוף מקרוסקופי.
+- [ ] אנחנו גוזרים את קצב השינוי של ערך תצפית ואת משפט אהרנפסט, ומסבירים למה במצב סטציונרי שום ערך תצפית אינו זז.
+- [ ] אנחנו מבחינים בין ממוצע הכוח לבין הכוח בממוצע, ויודעים מתי $\langle\hat x\rangle$ הוא המסלול הקלאסי בדיוק ומה התנאים לגבול הקלאסי.
+- [ ] אנחנו מגדירים את תמונת הייזנברג בסדר הנכון, ומוכיחים שהיא נותנת אותן תחזיות כמו תמונת שרדינגר.
+- [ ] אנחנו פותרים את משוואות הייזנברג לחלקיק חופשי ולכוח קבוע, ומחשבים מהן את $\Delta x(t)$ בכל מצב, כולל איבר המתאם.
+- [ ] אנחנו בודקים אם גודל נשמר, גם עם תלות מפורשת בזמן, ומקשרים בין סימטריה תחת כל ההזזות לשימור התנע.
+- [ ] פתרנו את שאלות החזרה ואת שאלות המבחן של הפרק, וחזרנו לכל שאלה שטעינו בה בביטחון.

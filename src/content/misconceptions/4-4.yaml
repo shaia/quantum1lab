@@ -8,7 +8,7 @@
     $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle+\langle\partial_t\hat A\rangle$. בדיקה:
     לחלקיק חופשי זה נותן $\frac{d}{dt}\langle\hat x\rangle=+\frac{\langle\hat p\rangle}{m}$. בלי ה-$i$ התוצאה לא הייתה ממשית,
     כי $[\hat H,\hat A]$ אנטי-הרמיטי.
-  remedy: { lesson: '4.4', label: 'קצב השינוי של ערך תצפית' }
+  remedy: { lesson: '4.4', anchor: 'rate', label: 'קצב השינוי של ערך תצפית' }
 
 - id: MC-c4-no-explicit-t-constant
   title: אופרטור שאינו תלוי בזמן נותן ערך תצפית קבוע
@@ -17,7 +17,7 @@
   truth: >-
     בתמונת שרדינגר המצב הוא שמשתנה, ולכן $\langle\hat A\rangle=\braket{\psi(t)|\hat A|\psi(t)}$ משתנה גם כש-$\hat A$
     קבוע. הקצב הוא $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$, ואפס רק אם המחליף אפס (או במצב סטציונרי).
-  remedy: { lesson: '4.4', label: 'קצב השינוי של ערך תצפית' }
+  remedy: { lesson: '4.4', anchor: 'rate', label: 'קצב השינוי של ערך תצפית' }
 
 - id: MC-c4-eigenstate-oscillates
   title: גם במצב עצמי של האנרגיה ערך התצפית של המקום נע כמו חלקיק קלאסי
@@ -27,7 +27,7 @@
   truth: >-
     במצב עצמי $\ket{E}$: $\braket{E|[\hat H,\hat A]|E}=E\braket{E|\hat A|E}-E\braket{E|\hat A|E}=0$, ולכן כל ערך
     תצפית קבוע. אהרנפסט מתקיים, בצורה טריוויאלית: $\langle\hat p\rangle=0$ ו-$\langle V'(\hat x)\rangle=0$.
-  remedy: { lesson: '4.4', label: 'ערכי תצפית במצב סטציונרי' }
+  remedy: { lesson: '4.4', anchor: 'stationary-expect', label: 'ערכי תצפית במצב סטציונרי' }
 
 - id: MC-c4-ehrenfest-classical-always
   title: משפט אהרנפסט אומר שמרכז החבילה נע תמיד לפי החוק השני של ניוטון
@@ -38,16 +38,17 @@
     המשפט נותן $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ממוצע של הכוח ולא הכוח בממוצע. השניים
     שווים לכל מצב רק כש-$V'$ ליניארי ($V$ קבוע, ליניארי או ריבועי). ב-$V=\lambda x^4$ ובחבילה גאוסית
     $\langle V'\rangle=V'(\langle x\rangle)\left(1+\frac{3\sigma^2}{\langle x\rangle^2}\right)$.
-  remedy: { lesson: '4.4', label: 'מתי ערכי התצפית נעים לפי ניוטון' }
+  remedy: { lesson: '4.4', anchor: 'when-newton', label: 'מתי ערכי התצפית נעים לפי ניוטון' }
 
 - id: MC-c4-classical-limit-hbar-only
   title: הגבול הקלאסי מושג תמיד כשהגוף כבד או כש-ħ קטן
   belief: >-
     מספיק שהמסה גדולה (או ש"$\hbar\to0$") כדי שהתנועה תהיה קלאסית, בלי קשר לצורת המצב.
   truth: >-
-    דרושים שני תנאים: החבילה צרה ביחס לאורך שעליו הכוח משתנה, כך ש-$\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)$,
-    והיא נשארת צרה בזמן התצפית (זמן התפשטות ארוך). גוף כבד במצב של שתי חבילות רחוקות אינו מתנהג קלאסית.
-  remedy: { lesson: '4.4', label: 'הגבול הקלאסי' }
+    דרושים שלושה תנאים: החבילה צרה ביחס לאורך שעליו הכוח משתנה, כך ש-$\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)$;
+    היא נשארת צרה בזמן התצפית (זמן התפשטות ארוך); והמצב הוא חבילה אחת. גוף כבד במצב של שתי חבילות רחוקות אינו מתנהג
+    קלאסית.
+  remedy: { lesson: '4.4', anchor: 'classical-limit', label: 'הגבול הקלאסי' }
 
 - id: MC-c4-ehrenfest-is-trajectory
   title: משפט אהרנפסט אומר שהחלקיק עצמו נע במסלול קלאסי
@@ -56,7 +57,7 @@
   truth: >-
     $\langle\hat x\rangle(t)$ הוא ממוצע של מדידות על עותקים זהים. כשהמצב מתפצל לשתי חבילות שנעות זו מזו, למשל,
     $\langle\hat x\rangle$ יכול להישאר במקום שבו החלקיק לעולם אינו נמצא. המשפט עוסק בממוצעים, לא במסלולים.
-  remedy: { lesson: '4.4', label: 'מה משפט אהרנפסט אומר ומה לא' }
+  remedy: { lesson: '4.4', anchor: 'classical-limit', label: 'מה משפט אהרנפסט אומר ומה לא' }
 
 - id: MC-c4-operators-commute-freely
   title: מחליפים את הסדר של מקום ותנע בתוך מכפלה
@@ -65,7 +66,7 @@
   truth: >-
     $\hat x\hat p-\hat p\hat x=i\hbar$. החישוב נותן $\frac{d}{dt}\langle\hat x^2\rangle=\frac1m\langle\hat x\hat p+\hat p\hat x\rangle$,
     ממשי; $\frac2m\langle\hat x\hat p\rangle=\frac1m\langle\hat x\hat p+\hat p\hat x\rangle+\frac{i\hbar}{m}$ אינו ממשי.
-  remedy: { lesson: '4.4', label: 'סדר האופרטורים בחישוב מחליפים' }
+  remedy: { lesson: '4.4', anchor: 'commutators', label: 'סדר האופרטורים בחישוב מחליפים' }
 
 - id: MC-c4-newton-needs-narrow-packet
   title: ערך התצפית של המקום נע לפי ניוטון רק בקירוב ורק לחבילה צרה
@@ -75,4 +76,4 @@
   truth: >-
     כש-$V'$ ליניארי ($V$ קבוע, ליניארי או ריבועי) $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$ לכל התפלגות, ו-$\langle\hat x\rangle$
     נע בדיוק במסלול הקלאסי, בלי קשר לרוחב או לצורה. רוחב קטן נדרש רק כש-$V'''\neq0$.
-  remedy: { lesson: '4.4', label: 'מתי ערכי התצפית נעים לפי ניוטון' }
+  remedy: { lesson: '4.4', anchor: 'when-newton', label: 'מתי ערכי התצפית נעים לפי ניוטון' }

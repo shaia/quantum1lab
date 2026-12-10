@@ -1,0 +1,30 @@
+# Videos of lesson 4.2 (the momentum operator and the canonical commutation relation). Each id verified by YouTube
+# oEmbed on 2026-12-10 (HTTP 200, title and channel as below). Found through the MIT OCW 8.04 Spring 2016 video list
+# (Part 1, L5.3 and L8.2, Prof. Barton Zwiebach); the OCW resource page of each embeds this id and offers an English
+# transcript (.vtt), whose last cue is at 17:56 and 15:49. The `why` lines follow those transcripts. No Hebrew video of
+# the momentum operator was found in this session.
+- id: v-4-2-mit-commutator
+  youtubeId: rwzg8iEOc8s
+  title: The general Schrödinger equation. x, p commutator
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 18
+  why: >-
+    לפי התמליל באתר הקורס 8.04 של MIT (אביב 2016, L5.3, מרצה: פרופ' ברטון צוויבך): בחלק הראשון משוואת שרדינגר עם
+    פוטנציאל, ובחלק השני ההגדרה של $\hat x$ ככפל ב-$x$, והחישוב של $\hat x\hat p-\hat p\hat x$ על פונקציה, שנותן $i\hbar$.
+    המרצה כותב $\hat p=\frac{\hbar}{i}\frac{\partial}{\partial x}$. השוו להוכחה של משפט 4.2.4.
+  verified: 2026-12-10
+- id: v-4-2-mit-parseval
+  youtubeId: i-bP2OkQxUI
+  title: Parseval identity
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 16
+  why: >-
+    לפי התמליל באתר של אותו קורס (L8.2): הוכחה של $\int|\psi|^2dx=\int|\phi|^2dk$ בעזרת ייצוג הדלתא כאינטגרל, ואחר כך
+    מעבר מ-$k$ ל-$p=\hbar k$, עם גורמי ה-$\hbar$ שבהתמרה בשפת התנע. השוו לטענה 4.2.7 (ב).
+  verified: 2026-12-10

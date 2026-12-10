@@ -1,0 +1,33 @@
+# Videos of lesson 4.5 (the Heisenberg picture and conserved quantities). Each id verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds (4881 s and 457 s);
+# each watch page lists a human English caption track. Start and end of the first from the OCW transcript (.srt) of
+# MIT 8.05 Fall 2013, Lecture 13: "OK, so Heisenberg picture of quantum mechanics" at 30:26; the harmonic oscillator
+# (chapter 7 of this course) starts at 1:05:09, where the excerpt ends. The second is the OCW 8.04 Spring 2016 segment
+# "Time dependence of expectation values"; its transcript ends with "conservation laws ... commute with the Hamiltonian"
+# and the free particle's momentum as the example. No Hebrew video on the Heisenberg picture was found in this session.
+- id: v-4-5-mit-heisenberg
+  youtubeId: zOZw3zCLzyE
+  title: 13. Quantum Dynamics (continued) | Heisenberg Picture
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 1826
+  end: 3909
+  minutes: 35
+  why: >-
+    לפי הכותרת, תיאור ההרצאה באתר MIT OCW ("discussed Heisenberg dynamics") והתמליל: מהדקה ה-30 פרופ' ברטון צוויבך
+    מגדיר את האופרטורים בתמונת הייזנברג, מראה שמכפלות ומחליפים נשמרים ושההמילטוניאן אינו משתנה, גוזר את משוואת
+    התנועה של אופרטור, ומסיים בתנאי לגודל נשמר. הקטע נעצר לפני האוסצילטור ההרמוני, שהקורס מגיע אליו בפרק 7.
+  verified: 2026-12-10
+- id: v-4-5-mit-conservation
+  youtubeId: AnzhigYawy8
+  title: Time dependence of expectation values
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    לפי הכותרת והתמליל (MIT OCW, 8.04 אביב 2016, פרופ' ברטון צוויבך): גזירה של קצב השינוי של ערך תצפית מהמחליף עם
+    ההמילטוניאן, ובסופה המסקנה שגודל שמתחלף עם ההמילטוניאן נשמר, עם התנע של חלקיק חופשי כדוגמה.
+  verified: 2026-12-10

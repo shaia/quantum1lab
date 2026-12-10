@@ -1,0 +1,474 @@
+# Workbook of lesson 4.1 — the position basis and the wave function.
+# Objectives (src/course.ts):
+#   OBJ-4.1-1  from a discrete to a continuous basis: delta-normalised position states, completeness with an integral
+#   OBJ-4.1-2  the wave function as an amplitude: normalise it, probability of finding the particle in an interval
+#   OBJ-4.1-3  expectation values of x and of functions of x from a given wave function
+# Every number and formula below was recomputed with sympy/scipy on 2026-12-10 (screens/tools/lesson-4-1.py): A of
+# x(L-x), its interval probabilities, <x^2> and dx; the box dx; the two-bump overlap and densities; the Gaussian electron
+# probabilities; the sech state's N, P and dx; both challenge keys.
+lesson: '4.1'
+practice:
+  - id: W-4.1-01
+    level: basic
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      חלקיק כלוא בקטע $[0,L]$, ופונקציית הגל שלו היא $\psi(x)=A\,x(L-x)$ בתוך הקטע ואפס מחוץ לו, עם $A>0$.
+
+      (א) מצאו את $A$.
+
+      (ב) מה ההסתברות למצוא את החלקיק ברבע השמאלי, $0<x<\frac L4$? ובחצי האמצעי, $\frac L4<x<\frac{3L}{4}$? תשובות מדויקות.
+
+      (ג) עבור $L=1.00\ \mathrm{nm}$, מה צפיפות ההסתברות במרכז, ב-$\mathrm{nm}^{-1}$?
+    answer: >-
+      (א) $A=\sqrt{30/L^5}$. (ב) $\frac{53}{512}=0.104$ ו-$\frac{203}{256}=0.793$. (ג) $\frac{15}{8L}=1.88\ \mathrm{nm}^{-1}$.
+    solution:
+      - kind: idea
+        text: >-
+          נרמול לפי טענה 4.1.3 והסתברות לפי הנחה 4.1.4: בשני המקרים מבצעים אינטגרציה של $|\psi|^2=A^2x^2(L-x)^2$, פולינום. נוח
+          להציב $x=Lu$.
+      - kind: computation
+        text: >-
+          (א) $\int_0^Lx^2(L-x)^2dx=L^5\int_0^1u^2(1-u)^2du=L^5\left(\frac13-\frac24+\frac15\right)=\frac{L^5}{30}$. לכן $A^2\frac{L^5}{30}=1$,
+          ו-$A=\sqrt{30/L^5}$.
+      - kind: computation
+        text: >-
+          (ב) $\int_0^{1/4}u^2(1-u)^2du=\left[\frac{u^3}{3}-\frac{u^4}{2}+\frac{u^5}{5}\right]_0^{1/4}=\frac{1}{192}-\frac{1}{512}+\frac{1}{5120}=\frac{53}{15360}$,
+          ולכן $P\left(0<x<\frac L4\right)=30\cdot\frac{53}{15360}=\frac{53}{512}=0.104$. לפי הסימטריה $|\psi(L-x)|^2=|\psi(x)|^2$ גם ברבע
+          הימני $\frac{53}{512}$, ובאמצע $1-2\cdot\frac{53}{512}=\frac{203}{256}=0.793$.
+      - kind: computation
+        text: '(ג) $|\psi(L/2)|^2=A^2\frac{L^4}{16}=\frac{30}{16L}=\frac{15}{8L}$, וב-$L=1.00\ \mathrm{nm}$ זה $1.88\ \mathrm{nm}^{-1}$.'
+      - kind: check
+        text: >-
+          $2\cdot0.104+0.793=1$. יחידות: $A^2$ ביחידות $1/\text{length}^5$, ו-$A^2x^2(L-x)^2$ ביחידות $1/\text{length}$, כמו צפיפות.
+          צפיפות גדולה מאחת אינה טעות: היא הסתברות ליחידת אורך.
+      - kind: result
+        text: '$A=\sqrt{30/L^5}$; $P=\frac{53}{512}$ ברבע השמאלי ו-$\frac{203}{256}$ באמצע; $1.88\ \mathrm{nm}^{-1}$ במרכז.'
+
+  - id: W-4.1-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      סטודנט מתאר חלקיק על רשת של תאים ברוחב $\Delta$, עם הבסיס האורתונורמלי $\ket j$ ($\braket{j|k}=\delta_{jk}$), וכותב
+      $\ket{\psi}=\sum_j\psi(x_j)\ket j$, כאשר $\psi(x)$ פונקציית גל מנורמלת ו-$x_j=j\Delta$.
+
+      (א) הראו שהנורמה בריבוע של הקט שלו היא בקירוב $\frac1\Delta$, ולכן היא מתבדרת כש-$\Delta\to0$.
+
+      (ב) באיזה מספר צריך לכפול כל מקדם כדי שהקט יהיה מנורמל לכל $\Delta$ קטן? ומה המשמעות של $|\psi(x_j)|^2$ אז?
+    answer: >-
+      (א) $\sum_j|\psi(x_j)|^2=\frac1\Delta\sum_j\Delta\,|\psi(x_j)|^2\approx\frac1\Delta$. (ב) ב-$\sqrt\Delta$: $c_j=\sqrt\Delta\,\psi(x_j)$, ואז
+      $|c_j|^2=\Delta|\psi(x_j)|^2$ היא ההסתברות של תא $j$, ו-$|\psi(x_j)|^2$ הצפיפות.
+    solution:
+      - kind: idea
+        text: >-
+          בבסיס אורתונורמלי הנורמה בריבוע היא סכום הריבועים של המקדמים (טענה 2.2.3). כדי לזהות אינטגרל צריך סכום רימן, עם
+          המקדם $\Delta$.
+      - kind: step
+        text: >-
+          (א) לפי טענה 2.2.3, $\lVert\psi\rVert^2=\sum_j|\psi(x_j)|^2$. נכפול ונחלק ב-$\Delta$: $\frac1\Delta\sum_j\Delta\,|\psi(x_j)|^2$. הסכום
+          $\sum_j\Delta|\psi(x_j)|^2$ הוא סכום רימן של $\int|\psi|^2dx=1$, ולכן $\lVert\psi\rVert^2\approx\frac1\Delta\to\infty$.
+      - kind: step
+        text: >-
+          (ב) עם $c_j=\sqrt\Delta\,\psi(x_j)$, $\sum_j|c_j|^2=\sum_j\Delta|\psi(x_j)|^2\to1$. לפי כלל בורן $|c_j|^2$ היא ההסתברות שהגלאי יראה את
+          תא $j$, ו-$|\psi(x_j)|^2=\frac{|c_j|^2}{\Delta}$ היא הסתברות ליחידת אורך: הצפיפות. זה בדיוק הקשר $\psi(x_j)=\frac{c_j}{\sqrt\Delta}$
+          של השיעור.
+      - kind: check
+        text: >-
+          יחידות: $c_j$ חסר יחידות, $\psi$ ביחידות $1/\sqrt{\text{length}}$, ו-$\sqrt\Delta$ ביחידות $\sqrt{\text{length}}$: הכפל חסר יחידות, כמו שצריך.
+          בקט של הסטודנט המקדמים בעלי יחידות, וגם זה סימן לטעות.
+      - kind: result
+        text: 'הנורמה בריבוע $\approx\frac1\Delta$; המקדמים הנכונים $c_j=\sqrt\Delta\,\psi(x_j)$, ו-$|\psi(x_j)|^2$ היא הצפיפות.'
+
+  - id: W-4.1-03
+    level: basic
+    objectives: [OBJ-4.1-3]
+    prompt: >-
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt w}$ עבור $|x-x_0|<\frac w2$ ואפס מחוץ לקטע ("תיבה"), עם $w>0$.
+
+      (א) בדקו שהמצב מנורמל, וחשבו את $\langle\hat x\rangle$ ואת $\Delta x$.
+
+      (ב) מה ההסתברות שמדידת מקום תיתן ערך במרחק של עד $\Delta x$ מ-$\langle\hat x\rangle$? השוו לגאוסיאן, שבו ההסתברות הזו
+      $0.683$.
+    answer: '(א) $\langle\hat x\rangle=x_0$, $\Delta x=\frac{w}{\sqrt{12}}=0.289w$. (ב) $\frac{2\Delta x}{w}=\frac{1}{\sqrt3}=0.577$, פחות מ-$0.683$.'
+    solution:
+      - kind: idea
+        text: 'טענה 4.1.5 עם הצפיפות הקבועה $\frac1w$; מציבים $u=x-x_0$.'
+      - kind: computation
+        text: >-
+          (א) $\int|\psi|^2dx=\frac1w\cdot w=1$. $\langle\hat x\rangle=x_0+\frac1w\int_{-w/2}^{w/2}u\,du=x_0$, כי האינטגרנד אי-זוגי.
+          $(\Delta x)^2=\frac1w\int_{-w/2}^{w/2}u^2du=\frac1w\cdot\frac{2}{3}\left(\frac w2\right)^3=\frac{w^2}{12}$, ולכן $\Delta x=\frac{w}{\sqrt{12}}$.
+      - kind: computation
+        text: >-
+          (ב) הקטע $|x-x_0|<\Delta x$ כולו בתוך התיבה, כי $\frac{w}{\sqrt{12}}<\frac w2$, ולכן ההסתברות היא האורך כפול הצפיפות:
+          $2\Delta x\cdot\frac1w=\frac{2}{\sqrt{12}}=\frac{1}{\sqrt3}=0.577$.
+      - kind: check
+        text: >-
+          $\Delta x<\frac w2$: הפיזור קטן מחצי הרוחב, כי רוב ההסתברות קרובה מהקצוות למרכז. והגאוסיאן מרוכז יותר סביב המרכז
+          מתיבה עם אותו $\Delta x$, ולכן ההסתברות שלו גדולה יותר.
+      - kind: result
+        text: '$\langle\hat x\rangle=x_0$, $\Delta x=\frac{w}{\sqrt{12}}$; $P(|x-x_0|<\Delta x)=\frac{1}{\sqrt3}=0.577$.'
+
+  - id: W-4.1-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      נתונים שני מצבים של שתי פסגות, עם $g_\pm(x)=e^{-(x\mp d)^2/4\sigma^2}$ ו-$d=3\sigma$:
+      $\psi_A=N_A(g_-+g_+)$ ו-$\psi_B=N_B(g_--g_+)$, עם $N_A,N_B>0$ קבועי נרמול.
+
+      (א) בלי לחשב: היכן הצפיפויות של שני המצבים כמעט שוות, והיכן הן נבדלות? מה הצפיפות של $\psi_B$ ב-$x=0$?
+
+      (ב) הראו ש-$\braket{\psi_A|\psi_B}=0$.
+
+      (ג) "שתי הצפיפויות כמעט זהות, ולכן אלה כמעט אותו מצב." נכון או לא נכון?
+    answer: >-
+      (א) ליד $\pm d$ כמעט שוות (היחס $1.02$ ב-$x=d$, של $\psi_B$ ל-$\psi_A$); ליד $0$ שונות: $|\psi_B(0)|^2=0$. (ב) האינטגרנד הוא $N_AN_B(g_-^2-g_+^2)$,
+      ושני האינטגרלים שווים. (ג) לא נכון: הם אורתוגונליים.
+    solution:
+      - kind: idea
+        text: >-
+          הצפיפויות הן $N^2(g_-^2+g_+^2\pm2g_-g_+)$: הן נבדלות רק באיבר ההצלבה, שקטן מאוד כשהפסגות רחוקות. המכפלה הפנימית,
+          לעומת זאת, רגישה לסימן היחסי שבין שתי הפסגות.
+      - kind: step
+        text: >-
+          (א) ליד $x=\pm d$ אחת הפסגות שולטת, ואיבר ההצלבה $2g_-g_+=2\varepsilon e^{-x^2/2\sigma^2}$, עם $\varepsilon=e^{-d^2/2\sigma^2}=e^{-4.5}=0.011$, זניח.
+          ב-$x=0$, $g_-(0)=g_+(0)$, ולכן $\psi_B(0)=0$: ל-$\psi_B$ יש צומת במרכז. ל-$\psi_A$ שם צפיפות קטנה אך חיובית.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 4.1.3, עם פונקציות ממשיות: $\braket{\psi_A|\psi_B}=N_AN_B\int(g_-+g_+)(g_--g_+)\,dx=N_AN_B\left(\int g_-^2dx-\int g_+^2dx\right)$.
+          בהצבה $u=x\pm d$ שני האינטגרלים שווים ל-$\sigma\sqrt{2\pi}$, וההפרש אפס.
+      - kind: step
+        text: >-
+          (ג) לא נכון. מצבים אורתוגונליים הם השונים ביותר שיש: לפי הנחה 3.1.3, מדידה של $\ket{\psi_A}\bra{\psi_A}$ עונה "כן" ב-$\psi_A$ תמיד
+          וב-$\psi_B$ אף פעם. מה שמבדיל ביניהם הוא הסימן היחסי בין הפסגות, פאזה יחסית $e^{i\pi}$, שכמעט אינו נראה בצפיפות.
+      - kind: check
+        text: >-
+          בחישוב מספרי היחס בין הצפיפות של $\psi_B$ לזו של $\psi_A$ ב-$x=d$ הוא $1.022$, וב-$x=0$ הצפיפות של $\psi_A$ היא $0.0088$ ביחידות $1/\sigma$ ושל $\psi_B$ אפס:
+          ההבדל בהתפלגות המקום זעיר, וההבדל במצב מרבי.
+      - kind: result
+        text: 'הצפיפויות כמעט שוות פרט לסביבת $x=0$; $\braket{\psi_A|\psi_B}=0$; הטענה של (ג) אינה נכונה.'
+
+  - id: W-4.1-05
+    level: mid
+    objectives: [OBJ-4.1-3]
+    prompt: >-
+      (א) הראו שלכל מצב מנורמל ולכל מספר ממשי $c$: $\left\langle(\hat x-c)^2\right\rangle=(\Delta x)^2+\left(\langle\hat x\rangle-c\right)^2$.
+
+      (ב) הסיקו שהמספר $c$ שבו $\left\langle(\hat x-c)^2\right\rangle$ מינימלי הוא $c=\langle\hat x\rangle$, ומה הערך המינימלי.
+
+      (ג) במצב המשולש של דוגמה 1 בשיעור, $\psi=\sqrt{\frac{3}{2a}}\left(1-\frac{|x|}{a}\right)$ עבור $|x|\le a$, נתון $\langle\hat x^2\rangle=\frac{a^2}{10}$. חשבו את
+      $\left\langle\left(\hat x-\frac a2\right)^2\right\rangle$.
+    answer: '(ב) $c=\langle\hat x\rangle$, והמינימום $(\Delta x)^2$. (ג) $\frac{7a^2}{20}$.'
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $x-c=\left(x-\langle\hat x\rangle\right)+\left(\langle\hat x\rangle-c\right)$ ומעלים בריבוע. איבר ההצלבה מתאפס בממוצע, כי הממוצע
+          של הסטייה מהממוצע הוא אפס.
+      - kind: step
+        text: >-
+          (א) לפי טענה 4.1.5, עם $m=\langle\hat x\rangle$:
+          $\left\langle(\hat x-c)^2\right\rangle=\int(x-m)^2|\psi|^2dx+2(m-c)\int(x-m)|\psi|^2dx+(m-c)^2\int|\psi|^2dx$. האינטגרל הראשון
+          $(\Delta x)^2$; השני $m-m=0$; השלישי $1$.
+      - kind: step
+        text: >-
+          (ב) $(\Delta x)^2$ אינו תלוי ב-$c$, ו-$(m-c)^2\ge0$ מתאפס רק ב-$c=m$. לכן המינימום ב-$c=\langle\hat x\rangle$, וערכו $(\Delta x)^2$.
+      - kind: computation
+        text: >-
+          (ג) המצב זוגי, ולכן $\langle\hat x\rangle=0$ ו-$(\Delta x)^2=\langle\hat x^2\rangle=\frac{a^2}{10}$. לפי (א) עם $c=\frac a2$:
+          $\frac{a^2}{10}+\frac{a^2}{4}=\frac{7a^2}{20}$.
+      - kind: check
+        text: >-
+          ישירות: $\left\langle\left(\hat x-\frac a2\right)^2\right\rangle=\langle\hat x^2\rangle-a\langle\hat x\rangle+\frac{a^2}{4}=\frac{a^2}{10}+\frac{a^2}{4}$, אותו מספר.
+          ו-$\frac{7a^2}{20}>\frac{a^2}{10}$, כמו ש-(ב) דורש.
+      - kind: result
+        text: 'הזהות של (א); המינימום $(\Delta x)^2$ ב-$c=\langle\hat x\rangle$; $\left\langle\left(\hat x-\frac a2\right)^2\right\rangle=\frac{7a^2}{20}$.'
+
+  - id: W-4.1-06
+    level: mid
+    objectives: [OBJ-4.1-1, OBJ-4.1-2]
+    prompt: >-
+      לקטע $I=(a,b)$ מגדירים $\hat P_I=\int_a^b\ket x\bra x\,dx$.
+
+      (א) הראו, בעזרת $\braket{x|x'}=\delta(x-x')$, ש-$\hat P_I^2=\hat P_I$.
+
+      (ב) הראו ש-$\hat P_I^\dagger=\hat P_I$, ושלכל מצב מנורמל $\braket{\psi|\hat P_I|\psi}=\int_a^b|\psi|^2dx$.
+
+      (ג) הראו ש-$\hat P_{(-\infty,0)}+\hat P_{(0,\infty)}=\hat 1$, והסבירו מה המשמעות לגבי ההסתברויות למצוא את החלקיק בשני חצאי הקו.
+    answer: >-
+      (א) האינטגרל הפנימי $\int_a^b\delta(x-x')\bra{x'}dx'$ מחזיר $\bra x$ לכל $x\in I$. (ב) $(\ket x\bra x)^\dagger=\ket x\bra x$; ומכניסים את ההגדרה. (ג)
+      הסכום הוא יחס השלמות; $P(x<0)+P(x>0)=1$.
+    solution:
+      - kind: idea
+        text: >-
+          $\hat P_I$ הוא המקבילה הרציפה של $\sum_{j\in I}\ket j\bra j$, היטל על הקטים של תאי הקטע. מכפלה של שני אינטגרלים כאלה מכילה
+          $\braket{x|x'}$, והדלתא מצמצמת את שני האינטגרלים לאחד.
+      - kind: computation
+        text: >-
+          (א) $\hat P_I^2=\int_a^b\!\int_a^b\ket x\braket{x|x'}\bra{x'}\,dx'\,dx=\int_a^b\ket x\left(\int_a^b\delta(x-x')\bra{x'}dx'\right)dx$. לכל $x$
+          בתוך $(a,b)$, לפי תכונת הסינון, האינטגרל הפנימי הוא $\bra x$. לכן $\hat P_I^2=\int_a^b\ket x\bra x\,dx=\hat P_I$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 2.3.4 (ד), $(\ket x\bra x)^\dagger=\ket x\bra x$, והצמוד של אינטגרל (סכום) הוא האינטגרל של הצמודים, עם $dx$ ממשי. ו-
+          $\braket{\psi|\hat P_I|\psi}=\int_a^b\braket{\psi|x}\braket{x|\psi}\,dx=\int_a^b\psi^*\psi\,dx$.
+      - kind: step
+        text: >-
+          (ג) $\hat P_{(-\infty,0)}+\hat P_{(0,\infty)}=\int_{-\infty}^{\infty}\ket x\bra x\,dx=\hat 1$ (הנקודה $x=0$ לבדה אינה משנה אינטגרל). בממוצע
+          במצב $\psi$: $P(x<0)+P(x>0)=\braket{\psi|\psi}=1$. שני החצאים הם שתי תוצאות של מדידה, וההסתברויות שלהן מסתכמות לאחד,
+          כמו בטענה 3.1.5.
+      - kind: check
+        text: >-
+          ההיטלים של שני החצאים אורתוגונליים: $\hat P_{(-\infty,0)}\hat P_{(0,\infty)}=0$, כי באותו חשבון של (א) $x$ ו-$x'$ בקטעים זרים,
+          והדלתא $\delta(x-x')$ אינה "נוגעת" אף פעם. זה התנאי $\hat P_a\hat P_b=\delta_{ab}\hat P_a$ של משפט 2.4.3.
+      - kind: result
+        text: '$\hat P_I$ הוא היטל הרמיטי, $\braket{\psi|\hat P_I|\psi}=\int_I|\psi|^2dx$, והיטלי שני החצאים מסתכמים ל-$\hat 1$.'
+
+  - id: W-4.1-07
+    level: mid
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      אלקטרון במצב $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-(x-x_0)^2/4\sigma^2}$ עם $\sigma=0.20\ \mathrm{nm}$ ו-$x_0=0.50\ \mathrm{nm}$. נתונים
+      $\mathrm{erf}\left(\frac{1}{\sqrt2}\right)=0.6827$ ו-$\mathrm{erf}\left(\frac{2.5}{\sqrt2}\right)=0.98758$, כאשר $\mathrm{erf}(z)=\frac{2}{\sqrt\pi}\int_0^ze^{-t^2}dt$.
+
+      (א) מה צפיפות ההסתברות בשיא, ב-$\mathrm{nm}^{-1}$?
+
+      (ב) מה ההסתברות למצוא את האלקטרון ב-$0.30\ \mathrm{nm}<x<0.70\ \mathrm{nm}$?
+
+      (ג) מה ההסתברות למצוא אותו ב-$x<0$? שלוש ספרות משמעותיות.
+    answer: '(א) $1.99\ \mathrm{nm}^{-1}$. (ב) $0.683$. (ג) $0.00621$.'
+    solution:
+      - kind: idea
+        text: >-
+          $|\psi|^2=\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-x_0)^2/2\sigma^2}$, התפלגות נורמלית עם ממוצע $x_0$ וסטיית תקן $\sigma$. בהצבה
+          $t=\frac{x-x_0}{\sigma\sqrt2}$ כל הסתברות נכתבת בעזרת $\mathrm{erf}$.
+      - kind: computation
+        text: '(א) $|\psi(x_0)|^2=\frac{1}{\sigma\sqrt{2\pi}}=\frac{1}{0.20\cdot2.5066}\ \mathrm{nm}^{-1}=1.99\ \mathrm{nm}^{-1}$.'
+      - kind: computation
+        text: >-
+          (ב) הקטע הוא $|x-x_0|<\sigma$, כלומר $|t|<\frac{1}{\sqrt2}$, וההסתברות $\frac{1}{\sqrt\pi}\int_{-1/\sqrt2}^{1/\sqrt2}e^{-t^2}dt=\mathrm{erf}\left(\frac{1}{\sqrt2}\right)=0.683$.
+      - kind: computation
+        text: >-
+          (ג) $x<0$ הוא $t<-\frac{x_0}{\sigma\sqrt2}=-\frac{2.5}{\sqrt2}$. לפי הסימטריה,
+          $P(x<0)=\frac12\left(1-\mathrm{erf}\left(\frac{2.5}{\sqrt2}\right)\right)=\frac12\cdot0.01242=0.00621$.
+      - kind: check
+        text: >-
+          $x=0$ רחוק $2.5\sigma$ מהמרכז, ולכן ההסתברות מעבר לו קטנה, פחות מאחוז. והצפיפות $1.99\ \mathrm{nm}^{-1}>1$ אינה סותרת דבר:
+          כפול קטע של $0.01\ \mathrm{nm}$ היא נותנת הסתברות $0.02$.
+      - kind: result
+        text: '$1.99\ \mathrm{nm}^{-1}$; $P=0.683$; $P(x<0)=0.00621$.'
+
+  - id: W-4.1-08
+    level: exam
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      חלקיק במצב $\psi(x)=N\,\mathrm{sech}\frac xa$, כאשר $\mathrm{sech}\,u=\frac{1}{\cosh u}$, $a>0$ ו-$N>0$. נתונים
+      $\frac{d}{du}\tanh u=\mathrm{sech}^2u$ ו-$\int_{-\infty}^{\infty}u^2\,\mathrm{sech}^2u\,du=\frac{\pi^2}{6}$.
+
+      (א) מצאו את $N$.
+
+      (ב) מה ההסתברות למצוא את החלקיק ב-$|x|<a$?
+
+      (ג) חשבו את $\Delta x$ ביחידות $a$.
+
+      (ד) מה ההסתברות למצוא אותו במרחק של עד $\Delta x$ מהמרכז? השוו לגאוסיאן ($0.683$).
+    answer: '(א) $N=\frac{1}{\sqrt{2a}}$. (ב) $\tanh1=0.762$. (ג) $\Delta x=\frac{\pi a}{\sqrt{12}}=0.907a$. (ד) $\tanh\frac{\pi}{\sqrt{12}}=0.720$.'
+    solution:
+      - kind: idea
+        text: >-
+          $|\psi|^2=N^2\mathrm{sech}^2\frac xa$, והפונקציה הקדומה של $\mathrm{sech}^2$ היא $\tanh$. ההסתברויות יוצאות בצורה סגורה; ל-$\langle\hat x^2\rangle$
+          משתמשים באינטגרל הנתון אחרי הצבה $u=\frac xa$.
+      - kind: computation
+        text: >-
+          (א) $\int|\psi|^2dx=N^2a\int\mathrm{sech}^2u\,du=N^2a\big[\tanh u\big]_{-\infty}^{\infty}=2N^2a=1$, ולכן $N=\frac{1}{\sqrt{2a}}$.
+      - kind: computation
+        text: '(ב) $P(|x|<a)=\frac{1}{2a}\cdot a\big[\tanh u\big]_{-1}^{1}=\frac12\cdot2\tanh1=\tanh1=0.762$.'
+      - kind: computation
+        text: >-
+          (ג) הצפיפות זוגית, ולכן $\langle\hat x\rangle=0$ ו-$(\Delta x)^2=\langle\hat x^2\rangle=\frac{1}{2a}\int x^2\mathrm{sech}^2\frac xa\,dx=\frac{a^2}{2}\cdot\frac{\pi^2}{6}=\frac{\pi^2a^2}{12}$.
+          לכן $\Delta x=\frac{\pi a}{\sqrt{12}}=0.907a$.
+      - kind: computation
+        text: '(ד) כמו ב-(ב), $P(|x|<\Delta x)=\tanh\frac{\Delta x}{a}=\tanh0.907=0.720$.'
+      - kind: check
+        text: >-
+          $0.720>0.683$: יותר הסתברות קרוב למרכז מאשר בגאוסיאן עם אותו $\Delta x$, כי ל-$\mathrm{sech}^2$ זנבות אקספוננציאליים, ארוכים
+          יותר, שמגדילים את $\Delta x$. ו-$\Delta x<a$ אף ש-$P(|x|<a)$ רק $0.76$: אין כלל ש-$\Delta x$ הוא "חצי הרוחב".
+      - kind: result
+        text: '$N=\frac{1}{\sqrt{2a}}$; $P(|x|<a)=0.762$; $\Delta x=0.907a$; $P(|x|<\Delta x)=0.720$.'
+
+  - id: W-4.1-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.1-2]
+    prompt: >-
+      תהי $\psi$ פונקציית גל מנורמלת, רציפה וחיובית בכל נקודה (למשל גאוסיאן), ותהי $\theta(x)$ פונקציה ממשית רציפה.
+      מגדירים $\chi(x)=e^{i\theta(x)}\psi(x)$.
+
+      (א) הראו ש-$\chi$ מנורמלת, ושלכל $f$ מתקיים $\langle f(\hat x)\rangle_\chi=\langle f(\hat x)\rangle_\psi$.
+
+      (ב) הוכיחו: $|\braket{\psi|\chi}|=1$ אם ורק אם $\theta$ קבועה.
+
+      (ג) מה פירוש (ב) לגבי השאלה מתי $\chi$ ו-$\psi$ הם אותו מצב?
+    answer: >-
+      (א) $|\chi|^2=|\psi|^2$. (ב) $1-|\braket{\psi|\chi}|=\int(1-\cos(\theta-\beta))\psi^2dx$, אפס רק אם $\theta\in\beta+2\pi\mathbb Z$ בכל נקודה, ולפי
+      הרציפות $\theta$ קבועה. (ג) אותו מצב בדיוק כשהפאזה גלובלית.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בהוכחה של טענה 4.1.6 (ב), עם $\theta(x)$ במקום $k_0x$. הכיוון החדש הוא "אם $|\braket{\psi|\chi}|=1$ אז $\theta$ קבועה", ושם
+          צריך את משפט ערך הביניים.
+      - kind: step
+        text: >-
+          (א) $|\chi|^2=|e^{i\theta}|^2\psi^2=\psi^2$, ולכן $\int|\chi|^2dx=1$, ולפי טענה 4.1.5 כל $\langle f(\hat x)\rangle$ זהה.
+      - kind: step
+        text: >-
+          (ב) אם $\theta\equiv\theta_0$, אז $\braket{\psi|\chi}=e^{i\theta_0}$ ו-$|\braket{\psi|\chi}|=1$. בכיוון השני, נכתוב $\braket{\psi|\chi}=|\braket{\psi|\chi}|e^{i\beta}$; אז
+          $|\braket{\psi|\chi}|=\int\cos(\theta(x)-\beta)\psi^2dx$, ולכן $1-|\braket{\psi|\chi}|=\int\big(1-\cos(\theta(x)-\beta)\big)\psi^2dx$.
+      - kind: step
+        text: >-
+          אם זה אפס, האינטגרנד הרציף והאי-שלילי מתאפס בכל נקודה (אינפי 1), ו-$\psi^2>0$, ולכן $\cos(\theta(x)-\beta)=1$ בכל $x$, כלומר
+          $\theta(x)\in\beta+2\pi\mathbb Z$. פונקציה רציפה שמקבלת רק ערכים מקבוצה כזו קבועה: אילו קיבלה שני ערכים שונים, לפי משפט ערך
+          הביניים הייתה מקבלת גם כל ערך שביניהם, וחלק מהם אינם בקבוצה.
+      - kind: step
+        text: >-
+          (ג) לפי הנחה 3.1.1 שני וקטורים מתארים אותו מצב אם הם נבדלים בפאזה גלובלית. (ב) אומר שבתוך המשפחה $e^{i\theta(x)}\psi$
+          זה קורה רק כש-$\theta$ קבועה. כל פאזה שתלויה ב-$x$, גם כזו שמשאירה את כל התפלגויות המקום, נותנת מצב אחר.
+      - kind: check
+        text: >-
+          מקרה פרטי: $\theta=k_0x$ עם $k_0\ne0$ אינה קבועה, ולכן $|\braket{\psi|\chi}|<1$, כמו בטענה 4.1.6 (ב); בגאוסיאן הערך
+          $e^{-k_0^2\sigma^2/2}$. והתנאי $\psi>0$ בכל מקום חשוב: אם $\psi$ מתאפסת בקטע, $\theta$ יכולה להשתנות שם בלי להשפיע על דבר.
+      - kind: result
+        text: '$|\braket{\psi|\chi}|=1$ אם ורק אם $\theta$ קבועה: רק פאזה גלובלית משאירה את המצב.'
+
+  - id: W-4.1-10
+    level: exam
+    objectives: [OBJ-4.1-1]
+    prompt: >-
+      במחשב נוח לעבוד במשתנה חסר ממד $u=\frac x\ell$, כאשר $\ell>0$ אורך קבוע (באיור 4.1א, $\ell=L_0$). נגדיר
+      $\ket{u}=\sqrt\ell\,\ket{x=\ell u}$, כאשר $\ket{x=\ell u}$ הוא מצב המקום בנקודה $x=\ell u$.
+
+      (א) גזרו: $\braket{u|u'}=\delta(u-u')$. היעזרו ב-$\delta(cy)=\frac{\delta(y)}{|c|}$ (שיעור 0.3).
+
+      (ב) הראו ש-$\int\ket u\bra u\,du=\hat 1$.
+
+      (ג) הראו שפונקציית הגל במשתנה $u$ היא $\tilde\psi(u)=\braket{u|\psi}=\sqrt\ell\,\psi(\ell u)$, ושהיא מנורמלת: $\int|\tilde\psi(u)|^2du=1$. מה היחידות שלה?
+    answer: >-
+      (א) $\braket{u|u'}=\ell\,\delta(\ell(u-u'))=\delta(u-u')$. (ב) הצבה $x=\ell u$ ביחס השלמות. (ג) $\int\ell|\psi(\ell u)|^2du=\int|\psi(x)|^2dx=1$;
+      $\tilde\psi$ חסרת יחידות.
+    solution:
+      - kind: idea
+        text: >-
+          שינוי משתנה בבסיס רציף משנה את הנרמול לדלתא: הדלתא היא "אחד חלקי אורך", ולכן הקטים צריכים כופל של שורש האורך כדי
+          להישאר מנורמלים לדלתא במשתנה החדש.
+      - kind: computation
+        text: >-
+          (א) $\braket{u|u'}=\ell\braket{x=\ell u|x=\ell u'}=\ell\,\delta(\ell u-\ell u')=\ell\cdot\frac{\delta(u-u')}{\ell}=\delta(u-u')$, לפי הכלל הנתון עם
+          $c=\ell>0$.
+      - kind: computation
+        text: >-
+          (ב) ביחס השלמות של הגדרה 4.1.1 נציב $x=\ell u$, $dx=\ell\,du$:
+          $\hat 1=\int\ket x\bra x\,dx=\int\ket{x=\ell u}\bra{x=\ell u}\,\ell\,du=\int\ket u\bra u\,du$.
+      - kind: computation
+        text: >-
+          (ג) $\tilde\psi(u)=\braket{u|\psi}=\sqrt\ell\braket{x=\ell u|\psi}=\sqrt\ell\,\psi(\ell u)$, כי $\sqrt\ell$ ממשי. ו-
+          $\int|\tilde\psi|^2du=\int\ell|\psi(\ell u)|^2du=\int|\psi(x)|^2dx=1$. היחידות: $\sqrt{\text{length}}\cdot\frac{1}{\sqrt{\text{length}}}$, כלומר
+          $\tilde\psi$ חסרת יחידות, כמו ש-$\int|\tilde\psi|^2du=1$ עם $u$ חסר יחידות דורש.
+      - kind: check
+        text: >-
+          גאוסיאן: $\psi=(2\pi\sigma^2)^{-1/4}e^{-x^2/4\sigma^2}$ נותנת $\tilde\psi(u)=(2\pi s^2)^{-1/4}e^{-u^2/4s^2}$ עם $s=\frac\sigma\ell$: אותה צורה, עם
+          הרוחב ביחידות $\ell$. זה מה שהאיור עושה כשהוא מציג $\psi$ ביחידות $L_0^{-1/2}$.
+      - kind: result
+        text: >-
+          $\braket{u|u'}=\delta(u-u')$, $\int\ket u\bra u\,du=\hat 1$, ו-$\tilde\psi(u)=\sqrt\ell\,\psi(\ell u)$ מנורמלת וחסרת יחידות.
+
+challenge:
+  - id: W-4.1-c1
+    stars: 1
+    objectives: [OBJ-4.1-1, OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      לכל אחת מהפונקציות הבאות שרטטו את $\mathrm{Re}\,\psi$ ואת $|\psi|^2$, וקבעו אם היא פונקציית גל של מצב (ניתנת לנרמול):
+      $\psi_1=\delta(x-1)$; $\psi_3=e^{ix}$; $\psi_5=\delta(x-1)+\delta(x-2)$; $\psi_7=N$ עבור $|x|\le\frac a2$ ואפס מחוץ לקטע;
+      $\psi_8=Ne^{-(x-x_0)^2/a^2}e^{ik_0x}$, עם $a>0$ ו-$x_0,k_0$ ממשיים.
+
+      (א) לכל אחת: האם היא מצב? אם לא, למה, ואיזה מצב היא מתארת "בקירוב"?
+
+      (ב) נרמלו את $\psi_7$ ואת $\psi_8$ ($N>0$).
+
+      (ג) חשבו את $\langle\hat x\rangle$ ואת $\Delta x$ בשתיהן. מה התפקיד של $k_0$?
+    answer: >-
+      (א) $\psi_1,\psi_5$: צירופים של מצבי מקום, לא מנורמלים; $\psi_3$: צפיפות קבועה, לא מנורמלת; $\psi_7,\psi_8$: מצבים. (ב)
+      $N_7=\frac{1}{\sqrt a}$, $N_8=\left(\frac{2}{\pi a^2}\right)^{1/4}$. (ג) $\psi_7$: $0$ ו-$\frac{a}{2\sqrt3}$; $\psi_8$: $x_0$ ו-$\frac a2$, בלי תלות ב-$k_0$.
+    solution:
+      - kind: idea
+        text: >-
+          מצב צריך $\int|\psi|^2dx$ סופי (טענה 4.1.3). דלתאות וגל מישורי הם כלי חישוב, לא מצבים. בשאר משתמשים בטענה 4.1.5; $k_0$
+          נכנס רק כפאזה, ולכן לא משפיע על דבר שנקבע מ-$|\psi|^2$ (טענה 4.1.6).
+      - kind: step
+        text: >-
+          (א) $\psi_1=\braket{x|x=1}$, פונקציית הגל של מצב המקום $\ket{x=1}$: $|\psi_1|^2=\delta(x-1)^2$ אינו אינטגרבילי. גבול של חבילות צרות סביב
+          $x=1$. $\psi_5$ צירוף של שני מצבי מקום: גבול של שתי חבילות צרות. $\psi_3$: $\mathrm{Re}\,\psi_3=\cos x$ ו-$|\psi_3|^2=1$ בכל מקום,
+          $\int1\,dx=\infty$: לא מנורמלת (שיעור 4.3). $\psi_7$ ו-$\psi_8$ מנורמלות.
+      - kind: computation
+        text: >-
+          (ב) $\int|\psi_7|^2=N^2a=1$, $N_7=\frac{1}{\sqrt a}$. $|\psi_8|^2=N^2e^{-2(x-x_0)^2/a^2}$, ולפי האינטגרל הגאוסי
+          $\int e^{-2u^2/a^2}du=a\sqrt{\frac\pi2}$, ולכן $N_8=\left(\frac{2}{\pi a^2}\right)^{1/4}$.
+      - kind: computation
+        text: >-
+          (ג) $\psi_7$: הצפיפות זוגית, $\langle\hat x\rangle=0$, ו-$(\Delta x)^2=\frac1a\int_{-a/2}^{a/2}x^2dx=\frac{a^2}{12}$, $\Delta x=\frac{a}{2\sqrt3}$.
+          $\psi_8$: $|\psi_8|^2$ גאוסיאן סביב $x_0$, ולכן $\langle\hat x\rangle=x_0$; בהשוואה ל-$e^{-u^2/2\sigma^2}$, $\sigma^2=\frac{a^2}{4}$, ו-$\Delta x=\frac a2$.
+          $k_0$ אינו מופיע: הוא משנה את $\mathrm{Re}\,\psi_8$ ואת $\mathrm{Im}\,\psi_8$, לא את הצפיפות.
+      - kind: check
+        text: >-
+          $\Delta x$ של התיבה, $0.289a$, קטן מ-$\frac a2$, חצי הרוחב שלה. ול-$\psi_8$ עם $k_0\ne0$ ו-$k_0=0$ אותה צפיפות אבל, לפי טענה 4.1.6 (ב),
+          שני מצבים שונים.
+      - kind: result
+        text: '$\psi_7,\psi_8$ מצבים; $N_7=a^{-1/2}$, $N_8=(2/\pi a^2)^{1/4}$; $\Delta x_7=\frac{a}{2\sqrt3}$, $\langle\hat x\rangle_8=x_0$, $\Delta x_8=\frac a2$.'
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2013, Prof. Allan Adams), Problem Set 2 Solutions'
+      year: 2013
+      problem: 'Problem 6 (Qualitative Structure of Wavefunctions), parts (a), (e) and the position part of (f), with Problem 7(a); the momentum parts are left to lesson 4.2'
+      url: 'https://www.ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/b5df068bbb4f0747ecc5e079da574e40_MIT8_04S13_ps2_sol.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-4.1-c2
+    stars: 2
+    objectives: [OBJ-4.1-2, OBJ-4.1-3]
+    prompt: >-
+      חלקיק מתואר בפונקציית הגל $\Psi(x,t)=Ae^{-\lambda|x|}e^{-i\omega t}$, עם $A,\lambda,\omega>0$.
+
+      (א) נרמלו את $\Psi$. האם התשובה תלויה ב-$t$?
+
+      (ב) חשבו את $\langle\hat x\rangle$ ואת $\langle\hat x^2\rangle$.
+
+      (ג) מצאו את $\Delta x$, שרטטו את $|\Psi|^2$ וסמנו את $\langle x\rangle\pm\Delta x$. מה ההסתברות למצוא את החלקיק בקטע הזה? השוו
+      לגאוסיאן ($0.683$).
+    answer: >-
+      (א) $A=\sqrt\lambda$, בלי תלות ב-$t$. (ב) $\langle\hat x\rangle=0$, $\langle\hat x^2\rangle=\frac{1}{2\lambda^2}$. (ג) $\Delta x=\frac{1}{\sqrt2\lambda}$, ו-$P=1-e^{-\sqrt2}=0.757$.
+    solution:
+      - kind: idea
+        text: >-
+          $e^{-i\omega t}$ היא פאזה גלובלית בכל רגע (טענה 4.1.6 (א)), ולכן אינה משפיעה על שום דבר שנשאל כאן. $|\Psi|^2=A^2e^{-2\lambda|x|}$
+          זוגית, וכל האינטגרלים הם פעמיים אינטגרל על $x>0$.
+      - kind: computation
+        text: >-
+          (א) $\int|\Psi|^2dx=2A^2\int_0^\infty e^{-2\lambda x}dx=\frac{A^2}{\lambda}=1$, ולכן $A=\sqrt\lambda$. $|e^{-i\omega t}|=1$, ולכן אין תלות ב-$t$.
+      - kind: computation
+        text: >-
+          (ב) $x|\Psi|^2$ אי-זוגית, ולכן $\langle\hat x\rangle=0$. לפי $\int_0^\infty x^2e^{-cx}dx=\frac{2}{c^3}$ עם $c=2\lambda$:
+          $\langle\hat x^2\rangle=2\lambda\cdot\frac{2}{8\lambda^3}=\frac{1}{2\lambda^2}$.
+      - kind: computation
+        text: >-
+          (ג) $\Delta x=\sqrt{\langle\hat x^2\rangle}=\frac{1}{\sqrt2\lambda}$. $|\Psi|^2$ היא "אוהל" אקספוננציאלי עם שפיץ ב-$0$, גובה $\lambda$. ההסתברות:
+          $P(|x|<\Delta x)=2\lambda\int_0^{\Delta x}e^{-2\lambda x}dx=1-e^{-2\lambda\Delta x}=1-e^{-\sqrt2}=0.757$.
+      - kind: check
+        text: >-
+          $0.757>0.683$: הצפיפות מחודדת יותר במרכז מגאוסיאן, ויש לה זנבות ארוכים יותר שמגדילים את $\Delta x$. יחידות: $\lambda$ היא אחד
+          חלקי אורך, ולכן $A^2=\lambda$ ביחידות צפיפות, ו-$\Delta x$ אורך.
+      - kind: result
+        text: '$A=\sqrt\lambda$; $\langle\hat x\rangle=0$, $\langle\hat x^2\rangle=\frac{1}{2\lambda^2}$; $\Delta x=\frac{1}{\sqrt2\lambda}$, $P(|x|<\Delta x)=1-e^{-\sqrt2}=0.757$.'
+    source:
+      name: 'University of Notre Dame, Department of Physics and Astronomy, Quantum Mechanics Preliminary Exam, January 2025 Test Question Bank'
+      year: 2025
+      problem: 'Problem 5 (normalize A e^{-lambda|x|} e^{-i omega t}, <x>, <x^2>, sigma, probability in <x> +- sigma)'
+      url: 'https://physics.nd.edu/assets/590214/part_c_testbank_jan2025.pdf'
+      verified: '2026-12-10'
+      adapted: true

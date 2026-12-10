@@ -1,0 +1,536 @@
+# Workbook of lesson 4.4 — Ehrenfest's theorem and the classical limit.
+# Objectives (src/course.ts):
+#   OBJ-4.4-1  the rate of change of an expectation value from the commutator with the Hamiltonian
+#   OBJ-4.4-2  prove Ehrenfest's theorem for <x> and <p>
+#   OBJ-4.4-3  when expectation values obey Newton's second law and when not; the classical limit
+# Every commutator, number and formula below was recomputed in screens/tools/lesson-4-4.py on 2026-12-10 (sympy on test
+# functions for the commutators; closed forms for the Gaussian averages; a split-operator run for W-08's short-time
+# gap; a finite-difference ground energy of p^2/2 + x^4 for W-10's check). Constants from src/physics/constants.ts.
+# Potentials appear only as forces on expectation values: no bound-state spectra (chapter 5), no oscillator
+# eigenstates (chapter 7).
+lesson: '4.4'
+practice:
+  - id: W-4.4-01
+    level: basic
+    objectives: [OBJ-4.4-1]
+    prompt: >-
+      (א) הראו שאם $\hat H$ אינו תלוי בזמן, אז לכל מצב ולכל $n=1,2,3,\dots$ ערך התצפית $\langle\hat H^n\rangle$ קבוע בזמן,
+      והסיקו ש-$\Delta E$ קבוע.
+
+      (ב) מלכודת שהקשיחות שלה משתנה בזמן: $\hat H(t)=\frac{\hat p^2}{2m}+\frac12k(t)\hat x^2$. חשבו את
+      $\frac{d}{dt}\langle\hat H\rangle$. מתי האנרגיה הממוצעת גדלה?
+    answer: >-
+      (א) $[\hat H,\hat H^n]=0$, ולכן $\frac{d}{dt}\langle\hat H^n\rangle=0$, ו-$\Delta E=\sqrt{\langle\hat H^2\rangle-\langle\hat H\rangle^2}$ קבוע.
+      (ב) $\frac{d}{dt}\langle\hat H\rangle=\frac12\dot k(t)\langle\hat x^2\rangle$: גדלה כשמקשיחים את המלכודת ($\dot k>0$).
+    solution:
+      - kind: idea
+        text: >-
+          תוצאה 4.4.1 עם $\hat A=\hat H^n$ או $\hat A=\hat H(t)$. המחליף של אופרטור עם חזקה שלו אפס; מה שנשאר הוא האיבר של
+          התלות המפורשת בזמן.
+      - kind: step
+        text: >-
+          (א) $\hat H^n=\hat H\cdots\hat H$, ולכן $\hat H\hat H^n=\hat H^{n+1}=\hat H^n\hat H$, כלומר $[\hat H,\hat H^n]=0$. $\hat H^n$ אינו תלוי בזמן
+          במפורש, ולפי תוצאה 4.4.1 $\frac{d}{dt}\langle\hat H^n\rangle=0$. עם $n=1,2$: $(\Delta E)^2=\langle\hat H^2\rangle-\langle\hat H\rangle^2$ (טענה 3.2.4)
+          קבוע.
+      - kind: step
+        text: >-
+          (ב) שוב $[\hat H(t),\hat H(t)]=0$, אבל $\frac{\partial\hat H}{\partial t}=\frac12\dot k(t)\hat x^2$. לפי תוצאה 4.4.1 (שנכונה גם להמילטוניאן
+          שתלוי בזמן) $\frac{d}{dt}\langle\hat H\rangle=\frac12\dot k(t)\langle\hat x^2\rangle$.
+      - kind: check
+        text: >-
+          (א) מתיישב עם תוצאה 3.4.4 (ב): ההתפלגות של האנרגיה כולה קבועה. ב-(ב) $\langle\hat x^2\rangle>0$ בכל מצב, ולכן הסימן של
+          הקצב הוא הסימן של $\dot k$: מי שמקשיח את הקפיץ עושה עבודה על החלקיק, כמו במכניקה הקלאסית, שבה
+          $\frac{dE}{dt}=\frac{\partial H}{\partial t}=\frac12\dot kx^2$.
+      - kind: result
+        text: >-
+          $\langle\hat H^n\rangle$ ו-$\Delta E$ קבועים כש-$\hat H$ אינו תלוי בזמן; $\frac{d}{dt}\langle\hat H\rangle=\frac12\dot k\langle\hat x^2\rangle$ במלכודת
+          משתנה.
+
+  - id: W-4.4-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-4.4-1, OBJ-4.4-2]
+    prompt: >-
+      (א) לחלקיק חופשי, $\hat H=\frac{\hat p^2}{2m}$: אילו מהגדלים $\langle\hat x\rangle$, $\langle\hat p\rangle$, $\Delta p$, $\langle\hat p^3\rangle$,
+      $\langle\hat H\rangle$ קבועים בזמן בכל מצב? נמקו לפי המחליפים עם $\hat H$.
+
+      (ב) לחלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$: אילו מאותם גדלים קבועים? הראו בפרט ש-$\Delta p$ קבוע אף
+      ש-$\langle\hat p\rangle$ אינו קבוע. (רמז: חשבו את $[\hat H,\hat p^2]$.)
+    answer: >-
+      (א) כולם חוץ מ-$\langle\hat x\rangle$ (שקבוע רק אם $\langle\hat p\rangle=0$). (ב) $\langle\hat H\rangle$ ו-$\Delta p$ קבועים;
+      $\langle\hat p\rangle=\langle\hat p\rangle(0)+Ft$, ו-$\langle\hat x\rangle$ ו-$\langle\hat p^3\rangle$ משתנים.
+    solution:
+      - kind: idea
+        text: >-
+          לפי תוצאה 4.4.1, ערך תצפית של אופרטור שמתחלף עם $\hat H$ (ואינו תלוי בזמן במפורש) קבוע בכל מצב. כל פונקציה של
+          $\hat p$ מתחלפת עם $\hat p^2$.
+      - kind: step
+        text: >-
+          (א) $\hat p$, $\hat p^2$, $\hat p^3$ ו-$\hat H$ הם פונקציות של $\hat p$, ומתחלפים עם $\hat H=\frac{\hat p^2}{2m}$. לכן $\langle\hat p\rangle$,
+          $\langle\hat p^2\rangle$, $\langle\hat p^3\rangle$, $\langle\hat H\rangle$ קבועים, וגם $(\Delta p)^2=\langle\hat p^2\rangle-\langle\hat p\rangle^2$. לעומת זאת
+          $[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p$, ו-$\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$, אפס רק כש-$\langle\hat p\rangle=0$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 4.4.2 (ב) עם $V=-Fx$, $[\hat H,\hat p]=[-F\hat x,\hat p]=-i\hbar F$, ולכן $\frac{d}{dt}\langle\hat p\rangle=\frac{i}{\hbar}(-i\hbar F)=F$.
+          לפי טענה 2.3.6 (ב), $[\hat H,\hat p^2]=[\hat H,\hat p]\hat p+\hat p[\hat H,\hat p]=-2i\hbar F\hat p$, ולכן $\frac{d}{dt}\langle\hat p^2\rangle=2F\langle\hat p\rangle$.
+      - kind: computation
+        text: >-
+          $\frac{d}{dt}(\Delta p)^2=\frac{d}{dt}\langle\hat p^2\rangle-2\langle\hat p\rangle\frac{d}{dt}\langle\hat p\rangle=2F\langle\hat p\rangle-2F\langle\hat p\rangle=0$.
+          $\langle\hat H\rangle$ קבוע כי $\hat H$ מתחלף עם עצמו. $\langle\hat p^3\rangle$ אינו קבוע: באותו מהלך $\frac{d}{dt}\langle\hat p^3\rangle=3F\langle\hat p^2\rangle>0$
+          כש-$F>0$.
+      - kind: check
+        text: >-
+          כוח קבוע מזיז את כל התפלגות התנע באותה מידה, $Ft$, בלי לשנות את צורתה: לכן $\langle\hat p\rangle$ זז ו-$\Delta p$ לא. בחלקיק
+          קלאסי עם תנע $p$, $\dot p=F$ לכל $p$, אותה תמונה.
+      - kind: result
+        text: >-
+          חופשי: הכל קבוע חוץ מ-$\langle\hat x\rangle$. כוח קבוע: $\langle\hat H\rangle$ ו-$\Delta p$ קבועים; $\langle\hat p\rangle$, $\langle\hat p^3\rangle$ ו-$\langle\hat x\rangle$
+          משתנים.
+
+  - id: W-4.4-03
+    level: basic
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    prompt: >-
+      יון כלוא במלכודת שבה הכוח עליו הוא כוח קפיץ, $V(x)=\frac12m\omega^2x^2$, עם $\omega=2\pi\times1.00\ \mathrm{MHz}$. ב-$t=0$ מזיזים את
+      מרכז החבילה ל-$\langle\hat x\rangle(0)=100\ \mathrm{nm}$, עם $\langle\hat p\rangle(0)=0$. תשובות מספריות בשלוש ספרות משמעותיות.
+
+      (א) מהו $\langle\hat x\rangle$ ב-$t=0.125\ \mu\mathrm{s}$, בננומטרים?
+
+      (ב) מהו הערך הגדול ביותר של $\frac{\langle\hat p\rangle}{m}$ במהלך התנועה, ב-$\mathrm{m/s}$?
+
+      (ג) האם התשובות תלויות במסה של היון או ברוחב החבילה?
+    answer: >-
+      (א) $70.7\ \mathrm{nm}$. (ב) $0.628\ \mathrm{m/s}$. (ג) לא: רק ב-$\omega$ ובתנאי ההתחלה.
+    solution:
+      - kind: idea
+        text: >-
+          $V'(x)=m\omega^2x$ לינארי, ולכן לפי טענה 4.4.4 (א) $\langle\hat x\rangle(t)$ הוא בדיוק המסלול הקלאסי של מתנד, בכל מצב.
+      - kind: theorem
+        text: >-
+          לפי משפט 4.4.3, $\frac{d^2}{dt^2}\langle\hat x\rangle=-\omega^2\langle\hat x\rangle$, עם $\langle\hat x\rangle(0)=x_0$ ו-$\frac{d}{dt}\langle\hat x\rangle(0)=0$. הפתרון
+          היחיד: $\langle\hat x\rangle(t)=x_0\cos\omega t$, ו-$\frac{\langle\hat p\rangle}{m}=\frac{d}{dt}\langle\hat x\rangle=-\omega x_0\sin\omega t$.
+      - kind: computation
+        text: >-
+          (א) $\omega t=2\pi\times10^6\cdot0.125\times10^{-6}=\frac\pi4$, ולכן $\langle\hat x\rangle=100\cos\frac\pi4\ \mathrm{nm}=70.7\ \mathrm{nm}$.
+          (ב) $\omega x_0=2\pi\times10^6\cdot10^{-7}\ \mathrm{m/s}=0.628\ \mathrm{m/s}$.
+      - kind: step
+        text: >-
+          (ג) המסה נכנסת רק דרך $\omega$, שנתון; רוחב החבילה וצורתה אינם נכנסים, כי $\langle m\omega^2\hat x\rangle=m\omega^2\langle\hat x\rangle$ לכל
+          התפלגות.
+      - kind: check
+        text: >-
+          זמן המחזור $\frac{2\pi}{\omega}=1.00\ \mu\mathrm{s}$, ו-$0.125\ \mu\mathrm{s}$ הוא שמינית מחזור: $\cos45^\circ=0.707$. יחידות: $\omega x_0$ הוא
+          אחד חלקי זמן כפול אורך, מהירות.
+      - kind: result
+        text: '$\langle\hat x\rangle=70.7\ \mathrm{nm}$; $\max\frac{|\langle\hat p\rangle|}{m}=0.628\ \mathrm{m/s}$; אין תלות במסה (מעבר ל-$\omega$) או ברוחב.'
+
+  - id: W-4.4-04
+    level: mid
+    objectives: [OBJ-4.4-2]
+    prompt: >-
+      גזרו את המשוואה $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$ ישירות בהצגת המקום, בלי מחליפים: התחילו מ-$\langle\hat p\rangle=\int\psi^*\left(-i\hbar\frac{\partial\psi}{\partial x}\right)dx$
+      ומהמשוואה $i\hbar\frac{\partial\psi}{\partial t}=\hat H\psi$ עם $(\hat H\psi)(x)=-\frac{\hbar^2}{2m}\psi''+V\psi$, $V$ ממשית וגזירה, ו-$\psi$ פונקציית
+      מבחן בכל רגע. היכן השתמשתם בכך ש-$\psi$ דועכת באינסוף?
+    answer: >-
+      $\frac{d}{dt}\langle\hat p\rangle=\int\left[(\hat H\psi)^*\psi'-\psi^*(\hat H\psi)'\right]dx$; איברי $V$ מתבטלים חוץ מ-$-V'|\psi|^2$, והחלק
+      הקינטי הוא אינטגרל של נגזרת מלאה, שמתאפס כי $\psi$ ונגזרותיה מתאפסות ב-$\pm\infty$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים בתוך האינטגרל, ומחליפים כל נגזרת לפי $t$ בעזרת משוואת שרדינגר והצמודה שלה. החלק הפוטנציאלי נותן את
+          $V'$ מכלל המכפלה; החלק הקינטי מתברר כנגזרת מלאה לפי $x$.
+      - kind: step
+        text: >-
+          כלל המכפלה: $\frac{d}{dt}\langle\hat p\rangle=\int\left[(-i\hbar\partial_t\psi^*)\psi'+\psi^*\,\partial_x(-i\hbar\partial_t\psi)\right]dx$.
+          מהמשוואה $i\hbar\partial_t\psi=\hat H\psi$, ובצמוד המרוכב, כי $V$ ממשית, $-i\hbar\partial_t\psi^*=(\hat H\psi)^*$. לכן
+          $$\frac{d}{dt}\langle\hat p\rangle=\int\left[(\hat H\psi)^*\psi'-\psi^*(\hat H\psi)'\right]dx .$$
+      - kind: computation
+        text: >-
+          החלק הפוטנציאלי: $(V\psi)^*\psi'-\psi^*(V\psi)'=V\psi^*\psi'-\psi^*V'\psi-V\psi^*\psi'=-V'|\psi|^2$.
+      - kind: computation
+        text: >-
+          החלק הקינטי, כפול $\frac{\hbar^2}{2m}$: $-\psi^{*\prime\prime}\psi'+\psi^*\psi'''$. לפי כלל המכפלה זו נגזרת מלאה:
+          $$\frac{d}{dx}\left(\psi^*\psi''-\psi^{*\prime}\psi'\right)=\psi^*\psi'''-\psi^{*\prime\prime}\psi' ,$$
+          כי האיברים $\psi^{*\prime}\psi''$ מתבטלים. האינטגרל שלה הוא $\big[\psi^*\psi''-\psi^{*\prime}\psi'\big]_{-\infty}^{\infty}=0$: כאן נכנסת הדעיכה.
+      - kind: check
+        text: >-
+          זו אותה תוצאה כמו במשפט 4.4.3, והאיבר השפתי שנעלם הוא בדיוק מה שהיה הופך את $\hat p$ ללא הרמיטי (טענה 4.2.3). בפוטנציאל עם קיר
+          אינסופי $\psi'$ אינה מתאפסת בקיר, ואיבר השפה לא היה נעלם.
+      - kind: result
+        text: '$\frac{d}{dt}\langle\hat p\rangle=-\int V''(x)|\psi|^2dx=-\langle V''(\hat x)\rangle$; איבר השפה הקינטי מתאפס בגלל הדעיכה.'
+
+  - id: W-4.4-05
+    level: mid
+    objectives: [OBJ-4.4-1]
+    prompt: >-
+      $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$. הראו ש-
+
+      (א) $\frac{d}{dt}\langle\hat p^2\rangle=-\big\langle\hat pV'(\hat x)+V'(\hat x)\hat p\big\rangle$;
+
+      (ב) $\frac{d}{dt}\langle V(\hat x)\rangle=\frac{1}{2m}\big\langle\hat pV'(\hat x)+V'(\hat x)\hat p\big\rangle$;
+
+      (ג) והסיקו מ-(א) ו-(ב) שוב ש-$\langle\hat H\rangle$ נשמר. מה המקבילה הקלאסית של (ב)?
+    answer: >-
+      (א) $[\hat H,\hat p^2]=i\hbar(\hat pV'+V'\hat p)$. (ב) $[\hat H,V]=-\frac{i\hbar}{2m}(\hat pV'+V'\hat p)$. (ג) הסכום של $\frac{1}{2m}$(א) ו-(ב) אפס;
+      קלאסית $\frac{dV}{dt}=V'\dot x=\frac{pV'}{m}$.
+    solution:
+      - kind: idea
+        text: >-
+          תוצאה 4.4.1, עם כלל המכפלה של מחליפים (טענה 2.3.6 (ב)) וטענה 4.4.2. כשמכפלה של $\hat p$ ו-$V'(\hat x)$ מופיעה, שומרים על
+          הסדר: יוצא הצירוף הסימטרי.
+      - kind: computation
+        text: >-
+          (א) $[\hat p^2,\hat p^2]=0$, ולפי טענה 2.3.6 (ב) וטענה 4.4.2 (ב): $[V,\hat p^2]=[V,\hat p]\hat p+\hat p[V,\hat p]=i\hbar(V'\hat p+\hat pV')$. לכן
+          $\frac{d}{dt}\langle\hat p^2\rangle=\frac{i}{\hbar}\cdot i\hbar\langle V'\hat p+\hat pV'\rangle=-\langle\hat pV'+V'\hat p\rangle$.
+      - kind: computation
+        text: >-
+          (ב) $[V,V]=0$, ו-$[\hat p^2,V]=\hat p[\hat p,V]+[\hat p,V]\hat p=-i\hbar(\hat pV'+V'\hat p)$. לכן
+          $\frac{d}{dt}\langle V\rangle=\frac{i}{\hbar}\cdot\frac{1}{2m}\cdot(-i\hbar)\langle\hat pV'+V'\hat p\rangle=\frac{1}{2m}\langle\hat pV'+V'\hat p\rangle$.
+      - kind: step
+        text: >-
+          (ג) $\frac{d}{dt}\langle\hat H\rangle=\frac{1}{2m}\frac{d}{dt}\langle\hat p^2\rangle+\frac{d}{dt}\langle V\rangle=-\frac{1}{2m}\langle\hat pV'+V'\hat p\rangle+\frac{1}{2m}\langle\hat pV'+V'\hat p\rangle=0$.
+          קלאסית $\frac{d}{dt}V(x(t))=V'(x)\dot x=\frac{pV'(x)}{m}$; הגרסה הקוונטית מחליפה את $pV'$ ב-$\frac12(\hat pV'+V'\hat p)$, הרמיטי.
+      - kind: check
+        text: >-
+          $\hat pV'+V'\hat p$ הרמיטי (טענה 2.3.4: $(\hat pV')^\dagger=V'\hat p$), ולכן שני הקצבים ממשיים, כמו שצריך. בכוח קבוע $V'=-F$, ו-(א) נותן
+          $\frac{d}{dt}\langle\hat p^2\rangle=2F\langle\hat p\rangle$.
+      - kind: result
+        text: >-
+          $\frac{d}{dt}\langle\hat p^2\rangle=-\langle\hat pV'+V'\hat p\rangle$, $\frac{d}{dt}\langle V\rangle=\frac{1}{2m}\langle\hat pV'+V'\hat p\rangle$, והסכום המתאים נותן
+          $\frac{d}{dt}\langle\hat H\rangle=0$.
+
+  - id: W-4.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.4-3]
+    prompt: >-
+      חלקיק ליד קיר "רך": $V(x)=V_0e^{x/a}$ עם $V_0>0$, $a>0$. ברגע מסוים $|\psi|^2$ גאוסית סביב $\bar x$ ברוחב $s$.
+
+      (א) הראו ש-$\langle V'(\hat x)\rangle=e^{s^2/2a^2}\,V'(\bar x)$. נתון $\int_{-\infty}^{\infty}e^{u/a}\frac{e^{-u^2/2s^2}}{\sqrt{2\pi s^2}}du=e^{s^2/2a^2}$.
+
+      (ב) האם הקיר דוחף את מרכז החבילה חזק יותר או חלש יותר מאשר חלקיק קלאסי ב-$\bar x$? האם זה תלוי ב-$\bar x$? הסבירו
+      בעזרת הסימן של $V'''$.
+
+      (ג) חשבו את הגורם ל-$\frac sa=0.1$ ול-$\frac sa=0.5$.
+    answer: >-
+      (א) $V'(\bar x+u)=V'(\bar x)e^{u/a}$. (ב) חזק יותר, בכל $\bar x$, בגורם $e^{s^2/2a^2}>1$; $V'''>0$. (ג) $1.005$ ו-$1.133$.
+    solution:
+      - kind: idea
+        text: >-
+          לאקספוננט יש תכונה נוחה: $V'(\bar x+u)=V'(\bar x)\,e^{u/a}$, ולכן ממוצע הכוח הוא הכוח במרכז כפול הממוצע של $e^{u/a}$.
+      - kind: computation
+        text: >-
+          (א) $V'(x)=\frac{V_0}{a}e^{x/a}$, ו-$V'(\bar x+u)=\frac{V_0}{a}e^{\bar x/a}e^{u/a}=V'(\bar x)e^{u/a}$. לפי טענה 4.1.5 והאינטגרל הנתון,
+          $\langle V'(\hat x)\rangle=V'(\bar x)\langle e^{u/a}\rangle=e^{s^2/2a^2}V'(\bar x)$.
+      - kind: step
+        text: >-
+          (ב) $e^{s^2/2a^2}>1$ לכל $s>0$, ולכן ממוצע הכוח, $-\langle V'\rangle$, גדול בגודלו מהכוח הקלאסי במרכז, באותו יחס בכל $\bar x$.
+          הסיבה: $V'''=\frac{V_0}{a^3}e^{x/a}>0$, כלומר הכוח גדל בקצב עולה ככל שמתקרבים לקיר. החצי של החבילה שקרוב לקיר דוחף
+          יותר ממה שהחצי הרחוק מפסיד. זה האיבר $\frac12V'''(\bar x)s^2>0$ של טענה 4.4.4 (ב).
+      - kind: computation
+        text: '(ג) $e^{0.01/2}=1.005$ ו-$e^{0.25/2}=e^{0.125}=1.133$.'
+      - kind: check
+        text: >-
+          הפיתוח של טענה 4.4.4 (ב): $V'(\bar x)+\frac12V'''(\bar x)s^2=V'(\bar x)\left(1+\frac{s^2}{2a^2}\right)$, שני האיברים הראשונים של
+          $e^{s^2/2a^2}V'(\bar x)$. ב-$s\to0$ חוזרים לכוח הקלאסי.
+      - kind: result
+        text: >-
+          $\langle V'\rangle=e^{s^2/2a^2}V'(\bar x)$: הקיר דוחף את המרכז חזק יותר מחלקיק קלאסי, בכל מקום, ב-$0.5\%$ ($\frac sa=0.1$) או
+          ב-$13.3\%$ ($\frac sa=0.5$).
+
+  - id: W-4.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    prompt: >-
+      חלקיק במסה $m$ בכוח חיצוני מחזורי: $\hat H(t)=\frac{\hat p^2}{2m}-F_0\cos(\Omega t)\,\hat x$. ב-$t=0$, $\langle\hat x\rangle=0$ ו-$\langle\hat p\rangle=0$.
+
+      (א) הראו שמשוואות אהרנפסט נשארות בתוקף כשההמילטוניאן תלוי בזמן בצורה הזו, ומצאו את $\langle\hat p\rangle(t)$ ואת $\langle\hat x\rangle(t)$.
+
+      (ב) האם $\langle\hat x\rangle(t)$ הוא בדיוק המסלול הקלאסי? האם התשובה תלויה בצורת החבילה? מה הממוצע של $\langle\hat x\rangle$ על פני
+      מחזור?
+    answer: >-
+      (א) $\langle\hat p\rangle=\frac{F_0}{\Omega}\sin\Omega t$, $\langle\hat x\rangle=\frac{F_0}{m\Omega^2}(1-\cos\Omega t)$. (ב) כן, בדיוק ובכל מצב, כי
+      $V'$ אינו תלוי ב-$x$; הממוצע על מחזור $\frac{F_0}{m\Omega^2}$.
+    solution:
+      - kind: idea
+        text: >-
+          תוצאה 4.4.1 נכונה גם להמילטוניאן שתלוי בזמן, ו-$\hat x$, $\hat p$ אינם תלויים בזמן במפורש; לכן מספיק לחשב מחליפים
+          ברגע $t$ קבוע.
+      - kind: step
+        text: >-
+          (א) ברגע $t$, $F(t)=F_0\cos\Omega t$ הוא מספר. $[\hat H(t),\hat x]=\frac{1}{2m}[\hat p^2,\hat x]=-\frac{i\hbar}{m}\hat p$, ולפי טענה 4.4.2 (ב)
+          עם $V=-F(t)x$, $[\hat H(t),\hat p]=[-F(t)\hat x,\hat p]=-i\hbar F(t)$. לפי תוצאה 4.4.1: $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\frac{d}{dt}\langle\hat p\rangle=F(t)$.
+      - kind: computation
+        text: >-
+          $\langle\hat p\rangle(t)=\int_0^tF_0\cos\Omega t'\,dt'=\frac{F_0}{\Omega}\sin\Omega t$, ו-$\langle\hat x\rangle(t)=\frac1m\int_0^t\frac{F_0}{\Omega}\sin\Omega t'\,dt'=\frac{F_0}{m\Omega^2}(1-\cos\Omega t)$.
+      - kind: step
+        text: >-
+          (ב) $V'(x,t)=-F(t)$ אינו תלוי ב-$x$, ולכן $\langle V'\rangle=V'(\langle\hat x\rangle,t)$ לכל התפלגות, ו-$\langle\hat x\rangle$ פותר את משוואת ניוטון
+          $m\ddot x=F(t)$ עם אותם תנאי התחלה: המסלול הקלאסי בדיוק, בלי קשר לצורת החבילה. הממוצע של $1-\cos\Omega t$ על מחזור הוא $1$,
+          ולכן המרכז מתנודד סביב $\frac{F_0}{m\Omega^2}$, לא סביב $0$.
+      - kind: check
+        text: >-
+          יחידות: $\frac{F_0}{m\Omega^2}$ הוא כוח חלקי מסה כפול זמן בריבוע, אורך. וב-$t\ll\frac1\Omega$, $\langle\hat x\rangle\approx\frac{F_0t^2}{2m}$, כמו בכוח קבוע $F_0$.
+      - kind: result
+        text: >-
+          $\langle\hat p\rangle=\frac{F_0}{\Omega}\sin\Omega t$, $\langle\hat x\rangle=\frac{F_0}{m\Omega^2}(1-\cos\Omega t)$, בדיוק ובכל מצב; התנודה סביב $\frac{F_0}{m\Omega^2}$.
+
+  - id: W-4.4-08
+    level: exam
+    objectives: [OBJ-4.4-3]
+    prompt: >-
+      חבילה ש-$|\psi|^2$ שלה סימטרית סביב $x_0$, עם $\Delta x=s$ ו-$\langle\hat p\rangle=0$, משוחררת ב-$t=0$ בפוטנציאל חלק $V$. חלקיק
+      קלאסי משוחרר במנוחה מ-$x_0$.
+
+      (א) גזרו לסדר מוביל בזמן: $\langle\hat x\rangle(t)-x_{\rm cl}(t)\approx-\frac{V'''(x_0)\,s^2}{4m}\,t^2$, בהנחה ש-$s$ קטן מספיק כדי שהפיתוח של
+      טענה 4.4.4 (ב) יהיה טוב עד האיבר עם $s^2$.
+
+      (ב) ב-$V=\lambda x^4$, ביחידות שבהן $\hbar=m=1$ (כמו באיור 4.4א), עם $\lambda=0.05$ ו-$x_0=3$: אחרי כמה זמן הפער מגיע ל-$0.01$, ל-$s=0.5$
+      ול-$s=1$?
+
+      (ג) מה הסימן של הפער, ומה הוא אומר על התנועה של המרכז לעומת החלקיק הקלאסי?
+    answer: >-
+      (א) $\frac{d^2}{dt^2}(\langle\hat x\rangle-x_{\rm cl})\big|_{t=0}=-\frac{1}{2m}V'''(x_0)s^2$, ושתי המהירויות ההתחלתיות אפס. (ב) $V'''(x_0)=3.6$:
+      $t\approx0.211$ ל-$s=0.5$, $t\approx0.105$ ל-$s=1$. (ג) שלילי: המרכז מואץ לעבר הראשית מהר יותר מהחלקיק הקלאסי.
+    solution:
+      - kind: idea
+        text: >-
+          לזמנים קצרים כל אחת מהעקומות היא פרבולה: מקום התחלתי, מהירות התחלתית, ותאוצה התחלתית. מקום ומהירות זהים;
+          התאוצות נבדלות בהפרש בין ממוצע הכוח לבין הכוח במרכז.
+      - kind: step
+        text: >-
+          (א) ב-$t=0$, $\langle\hat x\rangle=x_{\rm cl}=x_0$, ולפי משפט 4.4.3 $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}=0=\dot x_{\rm cl}$. התאוצות:
+          $\frac{d^2}{dt^2}\langle\hat x\rangle=-\frac{\langle V'(\hat x)\rangle}{m}$ ו-$\ddot x_{\rm cl}=-\frac{V'(x_0)}{m}$.
+      - kind: theorem
+        text: >-
+          לפי טענה 4.4.4 (ב), עם $\langle u^3\rangle=0$ בגלל הסימטריה: $\langle V'(\hat x)\rangle-V'(x_0)\approx\frac12V'''(x_0)s^2$.
+      - kind: computation
+        text: >-
+          לפי טיילור בזמן, $\langle\hat x\rangle(t)-x_{\rm cl}(t)=\frac12\left(-\frac{\langle V'\rangle-V'(x_0)}{m}\right)t^2+O(t^3)\approx-\frac{V'''(x_0)s^2}{4m}t^2$.
+      - kind: computation
+        text: >-
+          (ב) $V'''(x)=24\lambda x$, ו-$V'''(3)=24\cdot0.05\cdot3=3.6$. ל-$s=0.5$: הפער $\approx\frac{3.6\cdot0.25}{4}t^2=0.225\,t^2$, ו-$0.225\,t^2=0.01$ ב-$t=0.211$.
+          ל-$s=1$: $0.9\,t^2=0.01$ ב-$t=0.105$. חבילה רחבה פי 2 נפרדת מהמסלול מהר פי 2.
+      - kind: step
+        text: >-
+          (ג) $V'''(x_0)>0$, ולכן הפער שלילי: $\langle\hat x\rangle<x_{\rm cl}$. הכוח כאן דוחף לעבר הראשית, והחלק של החבילה שרחוק
+          מהראשית מרגיש כוח חזק בהרבה; המרכז מואץ לעבר הראשית חזק יותר מהחלקיק הקלאסי.
+      - kind: check
+        text: >-
+          חישוב מספרי של משוואת שרדינגר באותם פרמטרים נותן ב-$s=0.5$, $t=0.2$ פער של $\langle\hat x\rangle-x_{\rm cl}=-0.0087$, לעומת
+          הערך שהנוסחה נותנת, $0.225\cdot0.2^2=0.0090$ בגודלו: ההבדל הוא
+          האיברים מסדר גבוה יותר ב-$t$. בפוטנציאל ריבועי $V'''=0$ והפער אפס, בהתאם לטענה 4.4.4 (א).
+      - kind: result
+        text: >-
+          $\langle\hat x\rangle-x_{\rm cl}\approx-\frac{V'''(x_0)s^2t^2}{4m}$; ב-$\lambda x^4$ עם $x_0=3$: $0.01$ אחרי $t\approx0.211$ ($s=0.5$) או $0.105$ ($s=1$);
+          המרכז מקדים את החלקיק הקלאסי לעבר הראשית.
+
+  - id: W-4.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-4.4-3]
+    prompt: >-
+      חבילה עם תנע מוגדר היטב סביב $p_0>0$ ($\Delta p\ll p_0$) פוגעת במחסום שנמצא באזור סופי סביב $x=0$; מחוץ לאזור הזה $V=0$.
+      האנרגיה הממוצעת של החבילה נמוכה מגובה המחסום. זמן רב אחרי הפגיעה המצב הוא שתי חבילות: אחת מימין למחסום שנעה
+      ימינה עם תנע סביב $p_0$, ובה ההסתברות $T$, ואחת משמאלו שנעה שמאלה עם תנע סביב $p=-p_0$, ובה ההסתברות $1-T$.
+
+      (א) מהו $\langle\hat p\rangle$ אחרי הפגיעה? באיזו מהירות נע $\langle\hat x\rangle$?
+
+      (ב) מה היה עושה חלקיק קלאסי עם אותה אנרגיה? מה ההבדל לגבי $\langle\hat x\rangle$, בפרט כש-$T=\frac12$?
+
+      (ג) הראו שהשינוי ב-$\langle\hat p\rangle$ מתיישב עם משפט אהרנפסט, וכתבו אותו כאינטגרל של ממוצע הכוח על פני זמן הפגיעה.
+    answer: >-
+      (א) $\langle\hat p\rangle=p_0T-p_0(1-T)=(2T-1)p_0$, ו-$\frac{d}{dt}\langle\hat x\rangle=\frac{(2T-1)p_0}{m}$. (ב) חלקיק קלאסי מוחזר: $-p_0$.
+      ב-$T=\frac12$, $\langle\hat x\rangle$ עוצר, אף שהחלקיק נמצא רחוק משמאל או מימין. (ג) $-\int\langle V'(\hat x)\rangle dt=-2(1-T)p_0$.
+    solution:
+      - kind: idea
+        text: >-
+          ערך התצפית של התנע הוא ממוצע משוקלל על פני שתי החבילות. משפט אהרנפסט קובע את קצב השינוי שלו, אבל אינו
+          אומר שהחלקיק עושה את מה שעושה חלקיק קלאסי.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 4.2.7, $\langle\hat p\rangle=\int p|\phi(p)|^2dp$ הוא ממוצע על התפלגות התנע: משקל $T$ סביב $p_0$ ומשקל $1-T$ סביב $p=-p_0$,
+          ולכן $\langle\hat p\rangle=Tp_0-(1-T)p_0=(2T-1)p_0$. לפי משפט 4.4.3, $\frac{d}{dt}\langle\hat x\rangle=\frac{(2T-1)p_0}{m}$.
+      - kind: step
+        text: >-
+          (ב) חלקיק קלאסי שהאנרגיה שלו נמוכה מגובה המחסום מוחזר תמיד: אחרי הפגיעה התנע שלו $p=-p_0$. $\langle\hat x\rangle$ נע
+          במהירות $\frac{(2T-1)p_0}{m}$, שאינה המהירות של אף חלקיק בניסוי: מדידת מקום תמצא את החלקיק באחת משתי החבילות, שנעות
+          במהירויות $\pm\frac{p_0}{m}$. ב-$T=\frac12$ $\langle\hat x\rangle$ נעצר ליד המחסום, ושם ההסתברות למצוא את החלקיק כמעט אפס.
+      - kind: step
+        text: >-
+          (ג) לפי משפט 4.4.3, $\langle\hat p\rangle_{\text{after}}-p_0=-\int\langle V'(\hat x)\rangle\,dt$, כאשר האינטגרל על פני הזמן שבו החבילה
+          חופפת למחסום (מחוץ לו $V'=0$). זה $(2T-1)p_0-p_0=-2(1-T)p_0$: המחסום הפעיל על "החלקיק הממוצע" מתקף שמחזיר רק את
+          החלק $1-T$.
+      - kind: check
+        text: >-
+          ב-$T=0$: $\langle\hat p\rangle=-p_0$, כמו בהחזרה הקלאסית. ב-$T=1$: $p_0$, כאילו אין מחסום. כאן נכשל התנאי השלישי של הגבול הקלאסי
+          (חבילה אחת): אחרי הפגיעה $\Delta x$ גדל עם הזמן כמו המרחק בין שתי החבילות.
+      - kind: result
+        text: >-
+          $\langle\hat p\rangle=(2T-1)p_0$ ו-$\langle\hat x\rangle$ נע ב-$\frac{(2T-1)p_0}{m}$, מהירות שאף חלקיק אינו נע בה; המתקף הממוצע
+          $\Delta\langle\hat p\rangle=-2(1-T)p_0$, בהתאם לאהרנפסט.
+
+  - id: W-4.4-10
+    level: exam
+    objectives: [OBJ-4.4-1, OBJ-4.4-2]
+    prompt: >-
+      נניח שיש מצב סטציונרי מנורמל של $\hat H=\frac{\hat p^2}{2m}+\lambda\hat x^4$ ($\lambda>0$), באנרגיה $E$, שפונקציית הגל שלו היא פונקציית
+      מבחן. נתון משפט הוויריאל (דוגמה 3 בשיעור): במצב כזה $\langle\hat T\rangle=2\langle V\rangle$, ולכן $E=3\langle V\rangle=\frac32\langle\hat T\rangle$.
+
+      (א) הראו ש-$E\ge3\lambda(\Delta x)^4$ וש-$E\ge\frac{3\hbar^2}{16m(\Delta x)^2}$.
+
+      (ב) הסיקו ש-$E\ge\frac{3}{16^{2/3}}\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}\approx0.472\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}$, בלי לפתור שום משוואה.
+
+      (ג) מה המשמעות הפיסיקלית? האם יכול להיות מצב סטציונרי עם $E=0$?
+    answer: >-
+      (א) $\langle\hat x^4\rangle\ge\langle\hat x^2\rangle^2\ge(\Delta x)^4$ ו-$\langle\hat p^2\rangle\ge(\Delta p)^2\ge\frac{\hbar^2}{4(\Delta x)^2}$. (ב) אחד החסמים עולה עם $\Delta x$
+      והשני יורד, ולכן $E$ גדול מהערך בנקודת החיתוך. (ג) אין מצב סטציונרי עם $E=0$: האנרגיה הנמוכה ביותר חיובית.
+    solution:
+      - kind: idea
+        text: >-
+          משפט הוויריאל כותב את $E$ פעם דרך האנרגיה הפוטנציאלית ופעם דרך הקינטית. את הראשונה חוסמים בעזרת הרוחב במקום,
+          ואת השנייה בעזרת עקרון אי-הוודאות; שני החסמים פועלים בכיוונים הפוכים ב-$\Delta x$.
+      - kind: step
+        text: >-
+          (א) לכל גודל נצפה $\hat B$, $\langle\hat B^2\rangle-\langle\hat B\rangle^2=(\Delta B)^2\ge0$ (טענה 3.2.4). עם $\hat B=\hat x^2$: $\langle\hat x^4\rangle\ge\langle\hat x^2\rangle^2$;
+          עם $\hat B=\hat x$: $\langle\hat x^2\rangle\ge(\Delta x)^2$. לכן $E=3\lambda\langle\hat x^4\rangle\ge3\lambda(\Delta x)^4$.
+      - kind: step
+        text: >-
+          באותו אופן $\langle\hat p^2\rangle\ge(\Delta p)^2$, ולפי מסקנה 4.2.5 $\Delta p\ge\frac{\hbar}{2\Delta x}$. לכן
+          $E=\frac32\langle\hat T\rangle=\frac{3}{4m}\langle\hat p^2\rangle\ge\frac{3\hbar^2}{16m(\Delta x)^2}$.
+      - kind: computation
+        text: >-
+          (ב) נסמן $s=\Delta x$. $f(s)=3\lambda s^4$ עולה ו-$g(s)=\frac{3\hbar^2}{16ms^2}$ יורדת, ו-$E\ge\max(f(s),g(s))$. הן נחתכות ב-$s_*^6=\frac{\hbar^2}{16m\lambda}$.
+          אם $s\ge s_*$ אז $E\ge f(s)\ge f(s_*)$, ואם $s\le s_*$ אז $E\ge g(s)\ge g(s_*)=f(s_*)$. בכל מקרה
+          $$E\ge3\lambda s_*^4=3\lambda\left(\frac{\hbar^2}{16m\lambda}\right)^{2/3}=\frac{3}{16^{2/3}}\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3},$$
+          ו-$\frac{3}{16^{2/3}}=0.472$.
+      - kind: step
+        text: >-
+          (ג) החלקיק אינו יכול לשבת בתחתית הפוטנציאל: רוחב קטן מחייב אנרגיה קינטית גדולה, ורוחב גדול מחייב אנרגיה פוטנציאלית
+          גדולה. בפרט אין מצב סטציונרי עם $E=0$, אף שהמינימום של $V$ הוא $0$.
+      - kind: check
+        text: >-
+          יחידות: $\lambda x^4$ היא אנרגיה, ולכן $\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}$ ביחידות של אנרגיה. פתרון מספרי של המשוואה הסטציונרית
+          ל-$\hbar=m=\lambda=1$ נותן לאנרגיה הנמוכה ביותר $0.668$, מעל החסם $0.472$, כמו שצריך: החסם נכון, אבל אינו הדוק.
+      - kind: result
+        text: '$E\ge\frac{3}{16^{2/3}}\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}\approx0.472\left(\frac{\hbar^4\lambda}{m^2}\right)^{1/3}>0$.'
+
+challenge:
+  - id: W-4.4-c1
+    stars: 1
+    objectives: [OBJ-4.4-1, OBJ-4.4-3]
+    prompt: >-
+      חלקיק במסה $m$ בפוטנציאל של קפיץ, $V(x)=\frac12kx^2$, ונסמן $\omega_0=\sqrt{k/m}$. המצב שרירותי (לא בהכרח גאוסי).
+
+      (א) חשבו במפורש את $\frac{d}{dt}\langle\hat x\rangle$ ואת $\frac{d}{dt}\langle\hat p\rangle$.
+
+      (ב) הראו ש-$\langle\hat x\rangle(t)=A\cos(\omega_0t+\varphi)$, ומצאו את $A$ ואת $\varphi$ מתוך $\langle\hat x\rangle(0)=x_0$ ו-$\langle\hat p\rangle(0)=p_0$. השוו לתוצאה
+      הקלאסית.
+
+      (ג) נסמן $X=\langle\hat x^2\rangle$, $C=\langle\hat x\hat p+\hat p\hat x\rangle$, $P=\langle\hat p^2\rangle$. הראו ש-$\dot X=\frac Cm$, $\dot C=\frac{2P}{m}-2kX$,
+      $\dot P=-kC$, וש-$\frac{P}{2m}+\frac{kX}{2}=\langle\hat H\rangle$ קבוע.
+
+      (ד) הסיקו ש-$X(t)$ מתנודד בתדירות $2\omega_0$ סביב $\frac{\langle\hat H\rangle}{k}$, ושגם $(\Delta x)^2$ רק מתנודד בתדירות $2\omega_0$ (או קבוע): בפוטנציאל
+      הזה חבילה אינה מתפשטת בלי גבול, שלא כמו חבילה חופשית.
+    answer: >-
+      (א) $\frac{\langle\hat p\rangle}{m}$ ו-$-k\langle\hat x\rangle$. (ב) $A=\sqrt{x_0^2+\frac{p_0^2}{m^2\omega_0^2}}$, $\tan\varphi=-\frac{p_0}{m\omega_0x_0}$: בדיוק המסלול הקלאסי.
+      (ג) מחליפים עם $\hat H$. (ד) $\ddot X=\frac{4\langle\hat H\rangle}{m}-4\omega_0^2X$, ו-$\langle\hat x\rangle^2=\frac{A^2}{2}\left(1+\cos(2\omega_0t+2\varphi)\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          (א)–(ב) הם משפט אהרנפסט עם $V'$ לינארי (טענה 4.4.4 (א)). ב-(ג) מפעילים את תוצאה 4.4.1 על שלושה גדלים ריבועיים; מתקבלת
+          מערכת לינארית סגורה, כי המחליף של $\hat H$ הריבועי עם גודל ריבועי הוא שוב ריבועי.
+      - kind: step
+        text: >-
+          (א) לפי משפט 4.4.3 עם $V'=kx$: $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$, $\frac{d}{dt}\langle\hat p\rangle=-k\langle\hat x\rangle$.
+      - kind: step
+        text: >-
+          (ב) גוזרים את הראשונה ומציבים את השנייה: $\frac{d^2}{dt^2}\langle\hat x\rangle=-\omega_0^2\langle\hat x\rangle$. הפתרון הכללי $A\cos(\omega_0t+\varphi)$. מ-$t=0$:
+          $A\cos\varphi=x_0$, ו-$-A\omega_0\sin\varphi=\frac{p_0}{m}$; לכן $A^2=x_0^2+\frac{p_0^2}{m^2\omega_0^2}$ ו-$\tan\varphi=-\frac{p_0}{m\omega_0x_0}$. זה המסלול של מתנד קלאסי עם
+          אותם תנאי התחלה, בכל מצב.
+      - kind: computation
+        text: >-
+          (ג) כמו בדוגמה 3 בשיעור עם $V'=kx$: $\frac{i}{\hbar}[\hat H,\hat x^2]=\frac{\hat x\hat p+\hat p\hat x}{m}$, $\frac{i}{\hbar}[\hat H,\hat x\hat p+\hat p\hat x]=\frac{2\hat p^2}{m}-2k\hat x^2$,
+          ו-$\frac{i}{\hbar}[\hat H,\hat p^2]=\frac{i}{\hbar}\cdot\frac k2[\hat x^2,\hat p^2]$, כאשר $[\hat x^2,\hat p^2]=\hat x[\hat x,\hat p^2]+[\hat x,\hat p^2]\hat x=2i\hbar(\hat x\hat p+\hat p\hat x)$,
+          ולכן $\dot P=-kC$. ו-$\frac{d}{dt}\left(\frac{P}{2m}+\frac{kX}{2}\right)=-\frac{kC}{2m}+\frac{kC}{2m}=0$.
+      - kind: computation
+        text: >-
+          (ד) $\ddot X=\frac{\dot C}{m}=\frac{2P}{m^2}-\frac{2kX}{m}$, ועם $P=2m\langle\hat H\rangle-mkX$: $\ddot X=\frac{4\langle\hat H\rangle}{m}-4\omega_0^2X$. הפתרון:
+          $X(t)=\frac{\langle\hat H\rangle}{k}+B\cos(2\omega_0t+\chi)$. ומ-(ב), $\langle\hat x\rangle^2=\frac{A^2}{2}\left(1+\cos(2\omega_0t+2\varphi)\right)$. לכן
+          $(\Delta x)^2=X-\langle\hat x\rangle^2$ הוא קבוע ועוד צירוף של $\cos2\omega_0t$ ו-$\sin2\omega_0t$: הוא מתנודד ("נושם") בתדירות $2\omega_0$, או קבוע.
+      - kind: check
+        text: >-
+          הערכים העצמיים של המערכת הלינארית של (ג) הם $0$ ו-$\pm2i\omega_0$: מצב קבוע ותנודה בתדירות $2\omega_0$, אותה מסקנה. באיור 4.4א,
+          בפוטנציאל הריבועי, $\Delta x$ חוזר לערכו ההתחלתי כל חצי מחזור.
+      - kind: result
+        text: >-
+          $\langle\hat x\rangle=A\cos(\omega_0t+\varphi)$ בדיוק, בכל מצב; $\langle\hat x^2\rangle$ ו-$(\Delta x)^2$ מתנודדים בתדירות $2\omega_0$, והחבילה אינה
+          מתפשטת בלי גבול.
+    source:
+      name: 'MIT 8.04 Quantum Physics I (Spring 1997, Prof. Tomas A. Arias), Problem Set 7'
+      year: 1997
+      problem: 'Problem 1 (Ehrenfest''s Theorem), part 1.1 (Simple Harmonic Oscillator)'
+      url: 'https://muchomas.lassp.cornell.edu/8.04/1997/ps7/node4.html'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-4.4-c2
+    stars: 2
+    objectives: [OBJ-4.4-1, OBJ-4.4-2, OBJ-4.4-3]
+    prompt: >-
+      חלקיק במסה $m$ ב-$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, $V$ ממשית וגזירה.
+
+      (א) בחרו גודל נצפה מתאים בתוצאה 4.4.1 והוכיחו את שימור האנרגיה: $\frac{d}{dt}\langle\hat H\rangle=0$.
+
+      (ב) הוכיחו ש-$\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle$.
+
+      (ג) הוכיחו את החוק השני של ניוטון לממוצעים: $\frac{d}{dt}\langle\hat p\rangle=\langle F(\hat x)\rangle$ עם $F=-V'$.
+
+      (ד) נגדיר את "האנרגיה הקלאסית של המרכז": $E_c(t)=\frac{\langle\hat p\rangle^2}{2m}+V(\langle\hat x\rangle)$. הראו ש-$\frac{dE_c}{dt}=\frac{\langle\hat p\rangle}{m}\left(V'(\langle\hat x\rangle)-\langle V'(\hat x)\rangle\right)$.
+      לאילו פוטנציאלים $E_c$ נשמר בכל מצב?
+
+      (ה) ב-$V=\lambda x^4$, ברגע שבו $|\psi|^2$ סימטרית סביב $\bar x$ עם $\Delta x>0$ ו-$\langle\hat p\rangle\ne0$: מהו $\frac{dE_c}{dt}$? לאן הולכת האנרגיה, אם
+      $\langle\hat H\rangle$ נשמר?
+    answer: >-
+      (א) $\hat A=\hat H$. (ב)–(ג) $[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p$, $[\hat H,\hat p]=i\hbar V'(\hat x)$. (ד) $E_c$ נשמר בכל מצב כש-$V$ ממעלה שתיים לכל
+      היותר. (ה) $\frac{dE_c}{dt}=-\frac{12\lambda\bar x(\Delta x)^2\langle\hat p\rangle}{m}$: אנרגיה עוברת בין תנועת המרכז לבין הפיזור סביבו.
+    solution:
+      - kind: idea
+        text: >-
+          (א)–(ג) הם תוצאה 4.4.1 עם $\hat H$, $\hat x$ ו-$\hat p$. ב-(ד) גוזרים לפי כלל השרשרת ומציבים את (ב) ו-(ג): ההבדל בין ממוצע הכוח
+          לכוח במרכז הוא שמפר את השימור של $E_c$.
+      - kind: step
+        text: >-
+          (א) $[\hat H,\hat H]=0$ ו-$\hat H$ אינו תלוי בזמן במפורש, ולכן לפי תוצאה 4.4.1 $\frac{d}{dt}\langle\hat H\rangle=0$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 4.4.2 (א) וטענה 2.3.6 (א), $[\hat H,\hat x]=\frac{1}{2m}[\hat p^2,\hat x]=-\frac{i\hbar}{m}\hat p$ ($[V(\hat x),\hat x]=0$), ולכן
+          $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$. (ג) לפי טענה 4.4.2 (ב), $[\hat H,\hat p]=[V(\hat x),\hat p]=i\hbar V'(\hat x)$, ולכן
+          $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle=\langle F(\hat x)\rangle$.
+      - kind: computation
+        text: >-
+          (ד) לפי כלל השרשרת:
+          $$\frac{dE_c}{dt}=\frac{\langle\hat p\rangle}{m}\frac{d\langle\hat p\rangle}{dt}+V'(\langle\hat x\rangle)\frac{d\langle\hat x\rangle}{dt}=\frac{\langle\hat p\rangle}{m}\left(V'(\langle\hat x\rangle)-\langle V'(\hat x)\rangle\right).$$
+          לפי טענה 4.4.4 (א), כש-$V=a+bx+cx^2$ הסוגריים אפס בכל מצב, ו-$E_c$ נשמר. לפי טענה 4.4.4 (ב), אחרת יש מצבים שבהם הסוגריים
+          אינם אפס, ואז $E_c$ אינו נשמר ברגע שבו גם $\langle\hat p\rangle\ne0$.
+      - kind: computation
+        text: >-
+          (ה) לפי טענה 4.4.4 (ב), $\langle V'(\hat x)\rangle-V'(\bar x)=12\lambda\bar x(\Delta x)^2$, ולכן $\frac{dE_c}{dt}=-\frac{12\lambda\bar x(\Delta x)^2\langle\hat p\rangle}{m}$.
+          $\langle\hat H\rangle=E_c+\left(\frac{(\Delta p)^2}{2m}+\langle V\rangle-V(\langle\hat x\rangle)\right)$, כי $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2$; הסכום קבוע, ולכן מה
+          ש-$E_c$ מאבד עובר לסוגריים: לאנרגיה של הפיזור סביב המרכז, קינטית ופוטנציאלית.
+      - kind: check
+        text: >-
+          בפוטנציאל ריבועי $V=\frac12kx^2$ הסוגריים של (ה) הם $\frac{(\Delta p)^2}{2m}+\frac k2(\Delta x)^2$, ושני החלקים של $\langle\hat H\rangle$ נשמרים בנפרד.
+          סימן: ב-(ה), כשהמרכז נע הרחק מהראשית ($\bar x\langle\hat p\rangle>0$), $E_c$ יורד: ממוצע הכוח המחזיר גדול מהכוח במרכז.
+      - kind: result
+        text: >-
+          $\frac{d}{dt}\langle\hat H\rangle=0$, $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle$, $\frac{d}{dt}\langle\hat p\rangle=\langle F\rangle$;
+          $\frac{dE_c}{dt}=\frac{\langle\hat p\rangle}{m}(V'(\langle\hat x\rangle)-\langle V'\rangle)$, אפס לכל מצב רק לפוטנציאל ממעלה שתיים לכל היותר.
+    source:
+      name: 'University of Notre Dame, Department of Physics and Astronomy, Quantum Mechanics Preliminary Exam, Test Question Bank'
+      year: 2025
+      problem: 'Problem 3 (January 2025 bank)'
+      url: 'https://physics.nd.edu/assets/590214/part_c_testbank_jan2025.pdf'
+      verified: '2026-12-10'
+      adapted: true

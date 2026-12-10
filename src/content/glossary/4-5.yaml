@@ -33,3 +33,29 @@
     $[\hat H,\hat A]=0$. סימטריה של $\hat H$ תחת כל ההזזות נותנת שימור של התנע.
   reject: []
   lesson: '4.5'
+- id: position-momentum-correlation
+  term: המתאם בין מקום לתנע
+  en: position–momentum correlation
+  symbol: '\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle'
+  definition: >-
+    המספר הממשי $\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle$. הוא חיובי כשהחלק של החבילה שמימין
+    למרכז נע ימינה יותר מהחלק שמשמאל לו (החבילה מתרחבת), ושלילי כשהחבילה מתכנסת. בגאוסיאן של תוצאה 4.2.8 הוא אפס.
+  reject: []
+  lesson: '4.5'
+- id: parity-operator
+  term: אופרטור השיקוף
+  en: parity operator
+  symbol: '(\hat\Pi\psi)(x)=\psi(-x)'
+  definition: >-
+    האופרטור ששולח פונקציית גל לתמונת הראי שלה ביחס לראשית, $(\hat\Pi\psi)(x)=\psi(-x)$. הוא הרמיטי ואוניטרי, ו-$\hat\Pi^2=\hat 1$,
+    ולכן הערכים העצמיים שלו $\pm1$: פונקציות זוגיות ואי-זוגיות.
+  reject: []
+  lesson: '4.5'
+- id: hamiltonian-symmetry
+  term: סימטריה של ההמילטוניאן
+  en: symmetry of the Hamiltonian
+  definition: >-
+    אופרטור אוניטרי $\hat S$ שמקיים $\hat S^\dagger\hat H\hat S=\hat H$, כלומר $[\hat S,\hat H]=0$: הוא שולח כל פתרון של משוואת
+    שרדינגר לפתרון. דוגמאות: הזזות לחלקיק חופשי, שיקוף בפוטנציאל זוגי.
+  reject: []
+  lesson: '4.5'
