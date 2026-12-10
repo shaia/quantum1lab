@@ -101,7 +101,9 @@ export function compileExpr(input: string, variables: string[], allowConstantC =
     ok: true,
     f: (scope) => {
       try {
-        const v = code.evaluate({ ...scope, C: 0, c: 0 });
+        // C and c are the integration constant only when the question allows one and does not declare them as
+        // variables (the speed of light c in E = mc²): the declared value in `scope` wins
+        const v = code.evaluate(allowConstantC ? { C: 0, c: 0, ...scope } : scope);
         return typeof v === 'number' ? v : NaN;
       } catch {
         return NaN;

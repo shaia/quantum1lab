@@ -109,11 +109,19 @@ export function grade(q: Question, a: Answer): Verdict {
       const text = (a as Extract<Answer, { type: 'expr' }>).text;
       const spec = { variables: q.variables, domain: q.domain, upToConstant: q.upToConstant, seed: q.id };
       const reveal = `התשובה: ${q.answerTex}`;
-      if (sameFunction(text, q.answer, spec)) return { correct: true, feedback: [q.correctFeedback, reveal], misconception: null };
-      const known = q.commonWrong.find((w) => sameFunction(text, w.expr, spec));
+      // a commonWrong that is not finite anywhere on the box makes sameFunction throw: never let it break grading
+      const same = (s: string, k: string) => {
+        try {
+          return sameFunction(s, k, spec);
+        } catch {
+          return false;
+        }
+      };
+      if (same(text, q.answer)) return { correct: true, feedback: [q.correctFeedback, reveal], misconception: null };
+      const known = q.commonWrong.find((w) => same(text, w.expr));
       if (known) return { correct: false, feedback: [known.feedback, q.wrongFeedback], misconception: known.misconception ?? null };
       // an antiderivative off by a constant factor, or a derivative with a wrong sign, is worth naming
-      if (sameFunction(`-(${text})`, q.answer, spec)) return { correct: false, feedback: ['הסימן הפוך: התשובה שלכם היא מינוס התשובה הנכונה.', q.wrongFeedback], misconception: null };
+      if (same(`-(${text})`, q.answer)) return { correct: false, feedback: ['הסימן הפוך: התשובה שלכם היא מינוס התשובה הנכונה.', q.wrongFeedback], misconception: null };
       return { correct: false, feedback: [q.wrongFeedback], misconception: null };
     }
     case 'vector': {

@@ -24,7 +24,7 @@ import { join, relative } from 'node:path';
 import { parse } from 'yaml';
 import { allObjectives, chapters, lessonOrder } from '../src/course.ts';
 import { parseNumber } from '../src/assessment/check.ts';
-import { compileExpr, sameFunction } from '../src/assessment/expr.ts';
+import { compileExpr, sameFunction, samplePoints } from '../src/assessment/expr.ts';
 import { tex } from '../src/lib/tex.ts';
 import { bankSchema, glossarySchema, misconceptionSchema, videoSchema, workbookSchema } from '../src/lib/schemas.ts';
 
@@ -333,7 +333,9 @@ for (const { q, file, part, parent } of units) {
     try {
       if (!sameFunction(String(q.answer), String(q.answer), spec)) fail(w, `the key ${q.answer} is not finite on the box [${spec.domain}]`);
       for (const cw of q.commonWrong ?? []) {
-        if (!compileExpr(cw.expr ?? '', spec.variables, true).ok) fail(w, `commonWrong ${cw.expr} does not parse`);
+        const cwc = compileExpr(cw.expr ?? '', spec.variables, spec.upToConstant);
+        if (!cwc.ok) fail(w, `commonWrong ${cw.expr} does not parse`);
+        else if (samplePoints(cwc.f, spec).length === 0) fail(w, `commonWrong ${cw.expr} is not finite anywhere on the box [${spec.domain}]: it could never be recognised`);
         else if (sameFunction(cw.expr ?? '', String(q.answer), spec)) fail(w, `commonWrong ${cw.expr} is the same function as the key`);
       }
     } catch (e) {

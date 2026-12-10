@@ -72,6 +72,13 @@ describe('sameFunction: equivalent forms are accepted', () => {
     expect(sameFunction('n^2 π^2 ħ^2/(m L^2)', key, well)).toBe(false);
   });
 
+  it('a declared variable c is the speed of light, not the integration constant', () => {
+    const rest = spec({ variables: ['m', 'c'], domain: [0.5, 2] });
+    expect(sameFunction('m c^2', 'm*c^2', rest)).toBe(true);
+    expect(sameFunction('m', 'm*c^2', rest)).toBe(false);
+    expect(sameFunction('m c^2 + C', 'm*c^2', { ...rest, upToConstant: true })).toBe(true);
+  });
+
   it('pads Greek symbols so a glued product stays a product: 3ħω/2', () => {
     const osc = spec({ variables: ['hbar', 'omega'], domain: [0.5, 2] });
     expect(normalizeExpr('3ħω/2')).toBe('3 hbar omega /2');
@@ -140,6 +147,12 @@ describe('grade: expr questions', () => {
     wrongFeedback: 'no',
     commonWrong: [{ expr: 'x*exp(x)', feedback: 'forgot the second term', misconception: 'MC-parts' }],
   } as unknown as Question;
+  it('a commonWrong that is never finite on the box does not break grading', () => {
+    const bad = { ...q, upToConstant: false, answer: 'x', answerTex: '$x$', domain: [0.1, 0.9], commonWrong: [{ expr: 'sqrt(x^2-1)', feedback: 'never finite here' }] } as unknown as Question;
+    expect(grade(bad, { type: 'expr', text: 'x' }).correct).toBe(true);
+    expect(grade(bad, { type: 'expr', text: 'x^2' }).correct).toBe(false);
+  });
+
   it('accepts the key up to a constant and shows the answer', () => {
     // a space before "(" is a product: e^x·(x−1), not e^(x(x−1))
     const v = grade(q, { type: 'expr', text: 'e^x (x-1) + C' });
