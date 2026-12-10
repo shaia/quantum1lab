@@ -1,0 +1,64 @@
+---
+/**
+ * Test-only page: mounts the figure PhasorClock in its main configurations outside any lesson, so the e2e specs and the
+ * visual check can drive it before lesson 3.4 exists. It is linked from nowhere. The text steps are wired only with ?steps.
+ * Figure ids: fig-dev-pc-<key>, key one of two, two-diag, three, single, shift.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PhasorClock from '~/sims/PhasorClock.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  { key: 'two', title: 'שתי רמות, גודל עם איברים מחוץ לאלכסון', props: { levels: 2, E: [1, 3], c: [[1, 0], [1, 0]], observable: 'offdiag', tasks: ['stationary', 'beat-period', 'shift-invariant'] }, step: { globalShift: 2, t: 1.5 } },
+  { key: 'two-diag', title: 'שתי רמות, גודל אלכסוני', props: { levels: 2, E: [1, 3], c: [[1, 0], [1, 0]], observable: 'diag' }, step: { playing: true } },
+  { key: 'three', title: 'שלוש רמות', props: { levels: 3, E: [0.5, 2, 4], c: [[1, 0], [0.8, 0.6], [0.5, -0.5]], observable: 'offdiag-y' }, step: { levels: 2 } },
+  { key: 'single', title: 'מצב ברמה אחת', props: { levels: 2, E: [1, 3], c: [[1, 0], [0, 0]], observable: 'offdiag', tasks: ['stationary'] }, step: { c: [[0, 0], [1, 0]] } },
+  { key: 'shift', title: 'הזזה כללית של האנרגיות', props: { levels: 3, E: [1, 2, 3], c: [[1, 0], [1, 0], [1, 0]], observable: 'offdiag', globalShift: 0, t: 1, tasks: ['shift-invariant'] }, step: { globalShift: 3 } },
+];
+---
+
+<BaseLayout title="שעון הפאזורים (בדיקה)" description="דף בדיקה של איור שעון הפאזורים">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>שעון הפאזורים: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור שעון הפאזורים של שיעור 3.4 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-pc-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="התפתחות בזמן בבסיס האנרגיה: כל מקדם מסתובב בקצב האנרגיה שלו, עם כיוון השעון כשהאנרגיה חיובית. הסתברויות המקדמים קבועות, והתוחלת ⟨A⟩(t) של גודל עם איברים מחוץ לאלכסון מתנדנדת במחזור 2πħ/(E₂−E₁). האנרגיות ביחידות ε והזמן ביחידות ħ/ε."
+          figure={PhasorClock}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-pc-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // the steps drive the figures only on request (?steps): scrolling past them would otherwise reset a figure under test
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) document.querySelectorAll<HTMLElement>('.spread').forEach((el) => { if (!el.querySelector(`#fig-dev-pc-${only}`)) el.style.display = 'none'; });
+</script>

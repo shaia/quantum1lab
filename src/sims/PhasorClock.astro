@@ -1,0 +1,7 @@
+---
+/** Lesson 3.4 figure: <Spread figure={PhasorClock} figureProps={{…}}>. The API is in the header of PhasorClock.tsx. */
+import PhasorClock, { type PhasorClockProps } from './PhasorClock';
+type Props = PhasorClockProps;
+---
+
+<PhasorClock client:visible {...Astro.props} />
