@@ -1,0 +1,19 @@
+# Terms first defined in lesson 4.4 (Ehrenfest's theorem and the classical limit).
+- id: ehrenfest-theorem
+  term: משפט אהרנפסט
+  en: Ehrenfest's theorem
+  symbol: '\frac{d\langle\hat x\rangle}{dt}=\frac{\langle\hat p\rangle}{m},\ \frac{d\langle\hat p\rangle}{dt}=-\langle V''(\hat x)\rangle'
+  definition: >-
+    ל-$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$: $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$.
+    נובע מ-$\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$. זה חוק ניוטון לממוצעים, עם הממוצע של
+    הכוח ולא הכוח בממוצע.
+  reject: ['משפט ארנפסט', 'משפט אהרנפאסט']
+  lesson: '4.4'
+- id: classical-limit
+  term: הגבול הקלאסי
+  en: classical limit
+  definition: >-
+    המצב שבו ערכי התצפית של המקום והתנע נעים לפי מכניקה קלאסית: החבילה צרה ביחס לאורך שעליו הכוח משתנה, כך
+    ש-$\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)$, ונשארת צרה לאורך זמן התצפית.
+  reject: []
+  lesson: '4.4'

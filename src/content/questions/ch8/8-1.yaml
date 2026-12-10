@@ -1,0 +1,420 @@
+# Lesson 8.1 — the tensor product of state spaces.
+# Objectives (src/course.ts):
+#   OBJ-8.1-1  build the tensor-product space of two spaces, its basis and its dimension
+#   OBJ-8.1-2  compute tensor products of states and of matrices, and inner products in the product space
+#   OBJ-8.1-3  apply an operator acting on one subsystem only; operators on different subsystems commute
+# Two qubits: |ij> = |i> (x) |j>, basis order |00>, |01>, |10>, |11>; matrices are Kronecker products.
+# Keys recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8.1-dimension
+    type: numeric
+    objectives: [OBJ-8.1-1]
+    level: basic
+    prompt: >-
+      מערכת מורכבת בנויה מקיוביט (מרחב מצבים דו-ממדי) וממערכת של שלוש רמות (מרחב מצבים תלת-ממדי). מהו הממד של מרחב
+      המצבים של המערכת המורכבת? תשובה מדויקת.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2\cdot3=6$. הבסיס הוא כל הזוגות $\ket{i}\otimes\ket{k}$ עם $i\in\{0,1\}$ ו-$k\in\{1,2,3\}$: שש
+      אפשרויות.
+    wrongFeedback: >-
+      כתבו בסיס: וקטור בסיס של המכפלה הטנסורית הוא זוג (וקטור בסיס של הקיוביט, וקטור בסיס של המערכת השנייה). כמה
+      זוגות כאלה יש?
+    commonWrong:
+      - value: 5
+        feedback: >-
+          $2+3=5$ הוא ממד של סכום ישר: מערכת אחת שנמצאת או ברמות של הקיוביט או ברמות של המערכת השנייה. כאן שתי
+          המערכות קיימות יחד, וכל צירוף של מצב של זו ומצב של זו הוא מצב בסיס: $2\cdot3$.
+        misconception: MC-c8-dimension-adds
+    hints: ['כמה זוגות $(i,k)$ יש?']
+
+  - id: Q-8.1-basis
+    type: mc
+    objectives: [OBJ-8.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ל-$\mathcal H_A$ ול-$\mathcal H_B$ (כל אחד מרחב של קיוביט) יש בסיס $\ket{0},\ket{1}$. איזו קבוצה היא בסיס של
+      $\mathcal H_A\otimes\mathcal H_B$? (סימון: $\ket{ij}=\ket{i}\otimes\ket{j}$.)
+    choices:
+      - text: '$\ket{00},\ \ket{01},\ \ket{10},\ \ket{11}$'
+        correct: true
+        feedback: >-
+          נכון. כל זוג של וקטור בסיס של A ווקטור בסיס של B. הם אורתונורמליים, כי
+          $\braket{ij|kl}=\braket{i|k}\braket{j|l}=\delta_{ik}\delta_{jl}$, ויש $2\cdot2=4$ מהם.
+      - text: '$\ket{0}_A,\ \ket{1}_A,\ \ket{0}_B,\ \ket{1}_B$'
+        feedback: >-
+          אלה וקטורים של שני מרחבים שונים, לא וקטורים של מרחב המכפלה. מצב של המערכת המורכבת צריך לומר משהו על שתי
+          התת-מערכות בבת אחת, ולכן כל וקטור בסיס הוא זוג.
+        misconception: MC-c8-dimension-adds
+      - text: '$\ket{00},\ \ket{01},\ \ket{11}$, כי $\ket{10}=\ket{01}$'
+        feedback: >-
+          $\ket{10}$ פירושו A ב-$\ket1$ ו-B ב-$\ket0$, ו-$\ket{01}$ ההפך. אלה מצבים אורתוגונליים:
+          $\braket{01|10}=\braket{0|1}\braket{1|0}=0$. הסדר במכפלה טנסורית קובע איזה גורם שייך לאיזו תת-מערכת.
+        misconception: MC-c8-kron-order
+    hints: ['וקטור בסיס של המכפלה הוא זוג.']
+
+  - id: Q-8.1-n-qubits
+    type: expr
+    objectives: [OBJ-8.1-1]
+    level: basic
+    prompt: 'מהו הממד של מרחב המצבים של $n$ קיוביטים? (בעזרת n)'
+    answer: '2^n'
+    answerTex: '$\dim\left(\mathbb C^2\otimes\cdots\otimes\mathbb C^2\right)=2^n$'
+    variables: [n]
+    domain: [0.5, 4]
+    correctFeedback: >-
+      נכון. כל קיוביט נוסף מכפיל את הממד ב-$2$: וקטור בסיס הוא רשימה של $n$ ספרות $0$ או $1$, ויש $2^n$ רשימות כאלה.
+      ל-$50$ קיוביטים זה כבר יותר מ-$10^{15}$ מקדמים.
+    wrongFeedback: 'וקטור בסיס של $n$ קיוביטים הוא $\ket{i_1i_2\cdots i_n}$ עם כל $i_k\in\{0,1\}$. כמה כאלה יש?'
+    commonWrong:
+      - expr: '2*n'
+        feedback: >-
+          $2n$ הוא סכום הממדים. ב-$n=3$ יש $8$ וקטורי בסיס ($\ket{000},\ldots,\ket{111}$), לא $6$: הממדים כופלים.
+        misconception: MC-c8-dimension-adds
+    hints: ['כמה רשימות של $n$ ספרות בינאריות יש?']
+
+  - id: Q-8.1-kron-state
+    type: numeric
+    objectives: [OBJ-8.1-2]
+    level: basic
+    prompt: >-
+      $\ket{\psi}=\frac15(3\ket0+4\ket1)$ הוא מצב של קיוביט A ו-$\ket{\phi}=\frac{1}{\sqrt2}(\ket0-\ket1)$ מצב של קיוביט B.
+      מהו המקדם של $\ket{10}$ במצב $\ket{\psi}\otimes\ket{\phi}$? תשובה מדויקת.
+    answer: 0.565685424949
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{4}{5\sqrt2}=\frac{2\sqrt2}{5}$. המכפלה לינארית בכל גורם, ולכן המקדם של $\ket{ij}$ הוא
+      $\psi_i\,\phi_j$: כאן $\psi_1\phi_0=\frac45\cdot\frac{1}{\sqrt2}$.
+    wrongFeedback: >-
+      פתחו: $\ket\psi\otimes\ket\phi=\sum_{ij}\psi_i\phi_j\ket{ij}$. ב-$\ket{10}$ הקיוביט הראשון (A) ב-$\ket1$ והשני
+      (B) ב-$\ket0$.
+    commonWrong:
+      - value: -0.424264068712
+        feedback: >-
+          $-\frac{3}{5\sqrt2}$ הוא המקדם של $\ket{01}$, או של $\ket{10}$ ב-$\ket\phi\otimes\ket\psi$. הגורם הראשון
+          ב-$\ket{10}$ שייך ל-A, ולכן לוקחים את $\psi_1=\frac45$ ואת $\phi_0=\frac{1}{\sqrt2}$.
+        misconception: MC-c8-kron-order
+      - value: 1.507106781187
+        feedback: >-
+          $\frac45+\frac{1}{\sqrt2}$: חיברתם את שני המקדמים. המכפלה הטנסורית לינארית בכל גורם, והמקדם הוא המכפלה
+          $\psi_1\phi_0$.
+        misconception: MC-c8-inner-product-adds
+    hints: ['המקדם של $\ket{ij}$ הוא $\psi_i\phi_j$.']
+
+  - id: Q-8.1-inner-product
+    type: numeric
+    objectives: [OBJ-8.1-2]
+    level: basic
+    prompt: >-
+      $\ket{\Psi_1}=\ket{0}\otimes\frac{1}{\sqrt2}(\ket0+\ket1)$ ו-$\ket{\Psi_2}=\frac{1}{\sqrt2}(\ket0+i\ket1)\otimes\ket0$. חשבו
+      את $\braket{\Psi_1|\Psi_2}$. תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. גורם A עם גורם A: $\bra0\cdot\frac{1}{\sqrt2}(\ket0+i\ket1)=\frac{1}{\sqrt2}$. גורם B עם גורם B:
+      $\frac{1}{\sqrt2}(\bra0+\bra1)\ket0=\frac{1}{\sqrt2}$. המכפלה $\frac12$.
+    wrongFeedback: >-
+      על מכפלות, $\braket{a_1b_1|a_2b_2}=\braket{a_1|a_2}\braket{b_1|b_2}$. חשבו כל גורם לחוד.
+    commonWrong:
+      - value: 1.414213562373
+        feedback: >-
+          $\sqrt2=\frac{1}{\sqrt2}+\frac{1}{\sqrt2}$: חיברתם את שתי המכפלות הפנימיות. ההגדרה היא מכפלה; עם סכום, שני
+          מצבי מכפלה מנורמלים היו מקבלים נורמה בריבוע $2$.
+        misconception: MC-c8-inner-product-adds
+    hints: ['$\braket{a_1b_1|a_2b_2}=\braket{a_1|a_2}\braket{b_1|b_2}$.']
+
+  - id: Q-8.1-sum-eigenvalues
+    type: mc
+    objectives: [OBJ-8.1-3]
+    level: basic
+    prompt: >-
+      מהם הערכים העצמיים, עם ריבוי, של האופרטור $\sigma_z\otimes\hat 1+\hat 1\otimes\sigma_z$ על שני קיוביטים?
+    choices:
+      - text: '$2,\ 0,\ 0,\ -2$'
+        correct: true
+        feedback: >-
+          נכון. על $\ket{ij}$ האיבר הראשון נותן את הערך העצמי $\pm1$ של הקיוביט הראשון והשני את זה של השני, והם
+          מתחברים: $\ket{00}\mapsto2$, $\ket{01},\ket{10}\mapsto0$, $\ket{11}\mapsto-2$.
+      - text: '$1,\ 1,\ -1,\ -1$'
+        feedback: >-
+          אלה הערכים העצמיים של $\sigma_z\otimes\sigma_z$, המכפלה ($\ket{01}\mapsto(+1)(-1)=-1$). בסכום, כל איבר
+          פועל על קיוביט אחר, והערכים העצמיים מתחברים: $\ket{01}\mapsto1+(-1)=0$.
+        misconception: MC-c8-sum-vs-kron
+      - text: '$1,\ -1$'
+        feedback: >-
+          זו מטריצה $4\times4$, ולכן יש לה ארבעה ערכים עצמיים. $\sigma_z\otimes\hat 1$ אינו $\sigma_z$ עצמו: הוא פועל
+          על הגורם הראשון ומשאיר את השני.
+        misconception: MC-c8-wrong-subsystem
+      - text: '$2,\ -2$'
+        feedback: >-
+          חסרים $\ket{01}$ ו-$\ket{10}$, ששניהם וקטורים עצמיים עם $1+(-1)=0$. במרחב ארבעה-ממדי יש ארבעה ערכים
+          עצמיים עם ריבוי.
+        misconception: MC-c8-dimension-adds
+    hints: ['הפעילו את האופרטור על כל אחד מ-$\ket{00},\ket{01},\ket{10},\ket{11}$.']
+
+  - id: Q-8.1-two-times-two
+    type: twotier
+    objectives: [OBJ-8.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מרחב המצבים של שני ספינים חצי הוא ארבעה-ממדי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. הבסיס $\ket{{+}{+}},\ket{{+}{-}},\ket{{-}{+}},\ket{{-}{-}}$. השאלה היא למה.'
+      - text: לא נכון
+        feedback: >-
+          כתבו את הבסיס: $\ket{{+}{+}},\ket{{+}{-}},\ket{{-}{+}},\ket{{-}{-}}$. ארבעה וקטורים אורתונורמליים שפורשים את
+          המרחב.
+        misconception: MC-c8-dimension-adds
+    reasons:
+      - text: 'הממד של מכפלה טנסורית הוא מכפלת הממדים, $2\cdot2=4$'
+        correct: true
+        feedback: >-
+          בדיוק. לשלושה ספינים זה נותן $2\cdot2\cdot2=8$, ולספין עם מערכת של שלוש רמות $6$.
+      - text: 'הממד הוא סכום הממדים, $2+2=4$'
+        feedback: >-
+          כאן הסכום והמכפלה נותנים במקרה אותו מספר. לשלושה ספינים הסכום נותן $6$, אבל יש $8$ וקטורי בסיס
+          ($\ket{{+}{+}{+}},\ldots,\ket{{-}{-}{-}}$).
+        misconception: MC-c8-dimension-adds
+      - text: 'לכל ספין שני ערכים עצמיים, ולשני הספינים יחד ארבעה ערכים עצמיים שונים של הספין הכולל'
+        feedback: >-
+          לספין הכולל $\hat S_z$ יש רק שלושה ערכים עצמיים שונים, $\hbar,0,-\hbar$ (ה-$0$ פעמיים). הממד נקבע מספירת
+          וקטורי בסיס, לא מספירת ערכים עצמיים שונים.
+        misconception: MC-c8-sum-vs-kron
+
+  - id: Q-8.1-not-all-products
+    type: twotier
+    objectives: [OBJ-8.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כל וקטור ב-$\mathcal H_A\otimes\mathcal H_B$ אפשר לכתוב בצורה $\ket{a}\otimes\ket{b}$ עם
+      $\ket a\in\mathcal H_A$ ו-$\ket b\in\mathcal H_B$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{\sqrt2}(\ket{00}+\ket{11})$ אינו מכפלה: אם $(a_0\ket0+a_1\ket1)\otimes(b_0\ket0+b_1\ket1)$ היה שווה
+          לו, אז $a_0b_1=0$ ו-$a_1b_0=0$, אבל $a_0b_0\neq0$ ו-$a_1b_1\neq0$, סתירה.
+      - text: נכון
+        feedback: >-
+          בדקו את $\frac{1}{\sqrt2}(\ket{00}+\ket{11})$: כדי שלא יופיע $\ket{01}$ צריך $a_0=0$ או $b_1=0$, ואז נעלם גם
+          $\ket{00}$ או גם $\ket{11}$.
+        misconception: MC-c8-every-state-product
+    reasons:
+      - text: 'המכפלות פורשות את המרחב, אבל סכום של מכפלות אינו בהכרח מכפלה; לשני קיוביטים, מכפלה פירושה מטריצת מקדמים מדרגה $1$'
+        correct: true
+        feedback: >-
+          בדיוק. $\ket{a}\otimes\ket{b}$ נותן מקדמים $c_{ij}=a_ib_j$, מטריצה שכל שורותיה פרופורציוניות. ל-$\frac{1}{\sqrt2}(\ket{00}+\ket{11})$
+          המטריצה $\frac{1}{\sqrt2}\hat 1$ מדרגה $2$.
+      - text: 'הבסיס של המכפלה מורכב ממכפלות, וכל וקטור הוא צירוף של וקטורי בסיס, ולכן גם הוא מכפלה'
+        feedback: >-
+          צירוף של מכפלות אינו מכפלה: $\ket{00}$ ו-$\ket{11}$ הם מכפלות, אבל הסכום שלהם לא. המכפלה הטנסורית לינארית
+          בכל גורם בנפרד, לא בשני הגורמים יחד.
+        misconception: MC-c8-every-state-product
+      - text: 'ממד המכפלה הוא סכום הממדים, ולכן יש בדיוק מספיק זוגות $\ket a,\ket b$ כדי לכסות אותו'
+        feedback: >-
+          הממד הוא מכפלה ($4$ לשני קיוביטים). מצב מכפלה נקבע על ידי $2+2$ מקדמים, ולמעשה $3$, כי גורם משותף אפשר להעביר
+          מגורם לגורם; וקטור כללי צריך $4$. לכן מצבי המכפלה אינם ממלאים את המרחב.
+        misconception: MC-c8-dimension-adds
+
+  - id: Q-8.1-kron-matrix
+    type: numeric
+    objectives: [OBJ-8.1-2]
+    level: mid
+    prompt: >-
+      בבסיס הסדור $\ket{00},\ket{01},\ket{10},\ket{11}$, מהו איבר המטריצה $\braket{01|\sigma_x\otimes\sigma_z|11}$ (שורה
+      $2$, עמודה $4$)? תשובה מדויקת.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\braket{01|\sigma_x\otimes\sigma_z|11}=\braket{0|\sigma_x|1}\braket{1|\sigma_z|1}=1\cdot(-1)=-1$. במטריצת
+      קרונקר זה הבלוק הימני העליון $(\sigma_x)_{01}\,\sigma_z=\sigma_z$, באיבר הימני התחתון שלו (שורה $2$, עמודה $2$ של
+      הבלוק).
+    wrongFeedback: >-
+      איבר מטריצה של מכפלה מתפרק: $\braket{ij|\hat A\otimes\hat B|kl}=\braket{i|\hat A|k}\braket{j|\hat B|l}$. כאן
+      $i=0,k=1$ לגורם הראשון ו-$j=1,l=1$ לשני.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0=\braket{0|\sigma_z|1}\braket{1|\sigma_x|1}$: זה האיבר של $\sigma_z\otimes\sigma_x$. הגורם הראשון ($\sigma_x$)
+          פועל על הקיוביט הראשון, ו-$\sigma_x\otimes\sigma_z\neq\sigma_z\otimes\sigma_x$.
+        misconception: MC-c8-kron-order
+    hints: ['$\braket{ij|\hat A\otimes\hat B|kl}=A_{ik}B_{jl}$.']
+
+  - id: Q-8.1-norm
+    type: expr
+    objectives: [OBJ-8.1-2]
+    level: mid
+    prompt: >-
+      $a,b$ ממשיים. חשבו את $\lVert\Psi\rVert^2$ עבור $\ket\Psi=(\ket0+a\ket1)\otimes(\ket0+b\ket1)$. (בעזרת a, b)
+    answer: '(1+a^2)*(1+b^2)'
+    answerTex: '$\lVert\Psi\rVert^2=(1+a^2)(1+b^2)$'
+    variables: [a, b]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\braket{\Psi|\Psi}=\braket{a|a}\braket{b|b}=(1+a^2)(1+b^2)$. בדיקה בפיתוח: המקדמים $1,b,a,ab$, וסכום
+      הריבועים $1+b^2+a^2+a^2b^2$.
+    wrongFeedback: 'השתמשו ב-$\braket{a_1b_1|a_2b_2}=\braket{a_1|a_2}\braket{b_1|b_2}$, או פתחו ל-$\ket{00},\ket{01},\ket{10},\ket{11}$.'
+    commonWrong:
+      - expr: '2+a^2+b^2'
+        feedback: >-
+          חיברתם את הנורמות בריבוע של הגורמים. בפיתוח יש גם המקדם $ab$ של $\ket{11}$, ומכאן $a^2b^2$: הנורמה של מכפלה
+          היא מכפלת הנורמות.
+        misconception: MC-c8-inner-product-adds
+      - expr: '1+a^2+b^2'
+        feedback: 'חסר האיבר $a^2b^2$ של $\ket{11}$. המקדם שלו הוא $ab$: המכפלה של המקדמים של $\ket1$ בשני הגורמים.'
+        misconception: MC-c8-inner-product-adds
+    hints: ['המקדמים של $\ket{00},\ket{01},\ket{10},\ket{11}$ הם $1,b,a,ab$.']
+
+  - id: Q-8.1-local-commute
+    type: twotier
+    objectives: [OBJ-8.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $[\sigma_x\otimes\hat 1,\ \hat 1\otimes\sigma_z]=0$, למרות ש-$[\sigma_x,\sigma_z]\neq0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. המחליף מתאפס לכל זוג אופרטורים שפועלים על תת-מערכות שונות.'
+      - text: לא נכון
+        feedback: >-
+          $(\sigma_x\otimes\hat 1)(\hat 1\otimes\sigma_z)=\sigma_x\otimes\sigma_z=(\hat 1\otimes\sigma_z)(\sigma_x\otimes\hat 1)$.
+          $[\sigma_x,\sigma_z]=-2i\sigma_y$ הוא מחליף של שני אופרטורים על אותו קיוביט.
+        misconception: MC-c8-local-ops-dont-commute
+    reasons:
+      - text: '$(\hat A\otimes\hat B)(\hat C\otimes\hat D)=\hat A\hat C\otimes\hat B\hat D$, ובשני הסדרים מתקבל $\sigma_x\otimes\sigma_z$'
+        correct: true
+        feedback: >-
+          בדיוק. בכל גורם אחד משני האופרטורים הוא $\hat 1$, שמתחלף עם הכול. לכן גדלים נצפים של תת-מערכות שונות ניתנים
+          תמיד למדידה משותפת.
+      - text: 'המחליף מתאפס כי $\sigma_x$ ו-$\sigma_z$ אנטי-מתחלפים'
+        feedback: >-
+          $\{\sigma_x,\sigma_z\}=0$ נכון, אבל לא רלוונטי: גם $[\sigma_x\otimes\hat 1,\hat 1\otimes\sigma_x]=0$, אף שבמקרה הזה
+          $\sigma_x$ אינו אנטי-מתחלף עם עצמו. מה שקובע הוא שהם פועלים על גורמים שונים.
+        misconception: MC-c8-local-ops-dont-commute
+      - text: 'אופרטורים על תת-מערכות שונות מתחלפים רק כשהמטריצות שלהם מתחלפות כמטריצות $2\times2$'
+        feedback: >-
+          כאן המטריצות $\sigma_x$ ו-$\sigma_z$ אינן מתחלפות, והמחליף בכל זאת אפס. המכפלה $\sigma_x\sigma_z$ אף פעם לא
+          מופיעה, כי $\sigma_x$ פוגש רק את $\hat 1$ בגורם הראשון ו-$\sigma_z$ רק את $\hat 1$ בשני.
+        misconception: MC-c8-local-ops-dont-commute
+
+  - id: Q-8.1-local-action
+    type: numeric
+    objectives: [OBJ-8.1-3]
+    level: mid
+    prompt: >-
+      $\ket\Psi=\frac13\left(\ket{00}+2\ket{01}+2\ket{11}\right)$. חשבו את ערך התצפית
+      $\braket{\Psi|\sigma_x\otimes\hat 1|\Psi}$, של $\sigma_x$ של הקיוביט הראשון. תשובה מדויקת.
+    answer: 0.888888888889
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac89$. $\sigma_x\otimes\hat 1$ מחליף $0\leftrightarrow1$ בקיוביט הראשון בלבד:
+      $(\sigma_x\otimes\hat 1)\ket\Psi=\frac13\left(\ket{10}+2\ket{11}+2\ket{01}\right)$, והמכפלה הפנימית עם $\ket\Psi$ היא
+      $\frac19(2\cdot2+2\cdot2)=\frac89$.
+    wrongFeedback: >-
+      הפעילו את $\sigma_x$ על הספרה הראשונה בכל קט ($\ket{0j}\leftrightarrow\ket{1j}$), והשאירו את השנייה. אחר כך
+      חשבו מכפלה פנימית עם $\ket\Psi$.
+    commonWrong:
+      - value: 0.444444444444
+        feedback: >-
+          $\frac49$ הוא $\braket{\hat 1\otimes\sigma_x}$: הפכתם את הקיוביט השני. $\sigma_x\otimes\hat 1$ פועל על הגורם
+          הראשון, $\ket{0j}\leftrightarrow\ket{1j}$.
+        misconception: MC-c8-wrong-subsystem
+    hints: ['$(\sigma_x\otimes\hat 1)\ket{ij}=\ket{(1-i)\,j}$.']
+
+  - id: Q-8.1-commute-proof
+    type: rank
+    objectives: [OBJ-8.1-3]
+    level: mid
+    prompt: >-
+      הוכחה: לכל אופרטור $\hat A$ על $\mathcal H_A$ ו-$\hat B$ על $\mathcal H_B$ מתקיים
+      $[\hat A\otimes\hat 1,\ \hat 1\otimes\hat B]=0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: basis
+        label: 'מספיק לבדוק על וקטורי הבסיס $\ket{a_i}\otimes\ket{b_j}$, כי שני האגפים לינאריים.'
+      - id: first
+        label: '$(\hat A\otimes\hat 1)(\hat 1\otimes\hat B)\ket{a_i}\ket{b_j}=(\hat A\otimes\hat 1)\,\ket{a_i}\,\hat B\ket{b_j}=\hat A\ket{a_i}\,\hat B\ket{b_j}$.'
+      - id: second
+        label: '$(\hat 1\otimes\hat B)(\hat A\otimes\hat 1)\ket{a_i}\ket{b_j}=(\hat 1\otimes\hat B)\,\hat A\ket{a_i}\,\ket{b_j}=\hat A\ket{a_i}\,\hat B\ket{b_j}$.'
+      - id: equal
+        label: 'שתי התוצאות שוות על כל וקטור בסיס, ולכן שני האופרטורים שווים והמחליף אפס.'
+    order: [basis, first, second, equal]
+    correctFeedback: >-
+      נכון. ההוכחה לא השתמשה בשום תכונה של $\hat A$ ושל $\hat B$: כל אחד פועל על הגורם שלו, ואין שלב שבו הם נפגשים.
+    wrongFeedback: >-
+      מצמצמים לבסיס של מכפלות (לינאריות), מחשבים את שני הסדרים על וקטור בסיס, ורק אז משווים.
+
+  - id: Q-8.1-product-expectation
+    type: expr
+    objectives: [OBJ-8.1-2, OBJ-8.1-3]
+    level: exam
+    prompt: >-
+      שני קיוביטים במצב המכפלה $\ket\Psi=(\cos a\ket0+\sin a\ket1)\otimes(\cos b\ket0+\sin b\ket1)$, עם $a,b$
+      ממשיים. חשבו את $\braket{\Psi|\sigma_z\otimes\sigma_x|\Psi}$. (בעזרת a, b)
+    answer: 'cos(2*a)*sin(2*b)'
+    answerTex: '$\braket{\sigma_z\otimes\sigma_x}=\cos2a\,\sin2b$'
+    variables: [a, b]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. במצב מכפלה ערך התצפית מתפרק:
+      $\braket{\Psi|\sigma_z\otimes\sigma_x|\Psi}=\braket{\sigma_z}_A\braket{\sigma_x}_B=(\cos^2a-\sin^2a)(2\sin b\cos b)=\cos2a\,\sin2b$.
+    wrongFeedback: >-
+      עבור מכפלה, $\braket{a\,b|\hat A\otimes\hat B|a\,b}=\braket{a|\hat A|a}\braket{b|\hat B|b}$. חשבו את
+      $\braket{\sigma_z}$ של הקיוביט הראשון ואת $\braket{\sigma_x}$ של השני.
+    commonWrong:
+      - expr: 'sin(2*a)*cos(2*b)'
+        feedback: >-
+          זה $\braket{\sigma_x\otimes\sigma_z}$: הפעלתם את $\sigma_x$ על הקיוביט הראשון. הגורם הראשון ($\sigma_z$) שייך
+          לקיוביט הראשון.
+        misconception: MC-c8-kron-order
+      - expr: 'cos(2*a)+sin(2*b)'
+        feedback: >-
+          זה $\braket{\sigma_z\otimes\hat 1+\hat 1\otimes\sigma_x}$, ערך התצפית של הסכום. ל-$\sigma_z\otimes\sigma_x$, במצב
+          מכפלה, ערכי התצפית מוכפלים.
+        misconception: MC-c8-sum-vs-kron
+    hints: ['במצב מכפלה $\braket{\hat A\otimes\hat B}=\braket{\hat A}\braket{\hat B}$.']
+
+  - id: Q-8.1-hermitian-kron
+    type: twotier
+    objectives: [OBJ-8.1-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $\hat A$ ו-$\hat B$ הרמיטיים, אז $\hat A\otimes\hat B$ הרמיטי, והערכים העצמיים שלו הם המכפלות
+      $\lambda_i\mu_j$ של הערכים העצמיים של $\hat A$ ושל $\hat B$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל ל-$\sigma_x\otimes\sigma_x$ הערכים העצמיים $1,1,-1,-1$, כל המכפלות $(\pm1)(\pm1)$, והמטריצה ממשית
+          וסימטרית.
+      - text: לא נכון
+        feedback: >-
+          בדקו את $\sigma_x\otimes\sigma_x$: המטריצה ממשית וסימטרית (הרמיטית), והערכים העצמיים $\pm1$, כל אחד פעמיים,
+          בדיוק המכפלות של $\pm1$ ב-$\pm1$. הסכומים $\lambda_i+\mu_j$ היו נותנים $2,0,0,-2$: אלה הערכים העצמיים של
+          $\sigma_x\otimes\hat 1+\hat 1\otimes\sigma_x$, לא של $\sigma_x\otimes\sigma_x$.
+        misconception: MC-c8-sum-vs-kron
+    reasons:
+      - text: '$(\hat A\otimes\hat B)^\dagger=\hat A^\dagger\otimes\hat B^\dagger$, ו-$(\hat A\otimes\hat B)\ket{a_i}\ket{b_j}=\lambda_i\mu_j\ket{a_i}\ket{b_j}$ על בסיס של מכפלות של וקטורים עצמיים'
+        correct: true
+        feedback: >-
+          בדיוק. המכפלות $\ket{a_i}\ket{b_j}$ של בסיסים אורתונורמליים של וקטורים עצמיים הן בסיס אורתונורמלי של המכפלה,
+          ולכן אלה כל הערכים העצמיים, עם ריבוי.
+      - text: '$\hat A\otimes\hat B=\hat B\otimes\hat A$, ולכן הוא שווה לצמוד שלו'
+        feedback: >-
+          $\hat A\otimes\hat B\neq\hat B\otimes\hat A$ בדרך כלל: $\sigma_x\otimes\sigma_z\neq\sigma_z\otimes\sigma_x$ (האיבר
+          $\braket{01|\cdot|11}$ הוא $-1$ באחד ו-$0$ בשני). הרמיטיות באה מ-$(\hat A\otimes\hat B)^\dagger=\hat A^\dagger\otimes\hat B^\dagger$.
+        misconception: MC-c8-kron-order
+      - text: 'הערכים העצמיים הם הסכומים $\lambda_i+\mu_j$, כמו בהמילטוניאן של שתי מערכות'
+        feedback: >-
+          סכומים שייכים ל-$\hat A\otimes\hat 1+\hat 1\otimes\hat B$. ל-$\hat A\otimes\hat B$ כל גורם מוציא את הערך העצמי
+          שלו כמכפיל, והם מוכפלים.
+        misconception: MC-c8-sum-vs-kron

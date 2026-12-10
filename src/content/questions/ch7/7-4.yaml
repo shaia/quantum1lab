@@ -1,0 +1,420 @@
+# Lesson 7.4 — coherent states.
+# Objectives (src/course.ts):
+#   OBJ-7.4-1  define a coherent state as an eigenstate of a and expand it in the number basis
+#   OBJ-7.4-2  Poisson distribution of the number of quanta; its mean and spread
+#   OBJ-7.4-3  minimum position-momentum uncertainty, kept in time
+# |alpha> = e^{-|alpha|^2/2} sum alpha^n/sqrt(n!) |n>; <x> = sqrt(2 hbar/m omega) Re alpha, <p> = sqrt(2 m hbar omega) Im alpha.
+# Keys recomputed in screens/tools/recompute-ch7.py (sympy sums, exact operator algebra, a truncated-vector check).
+chapter: 7
+questions:
+  - id: Q-7.4-definition
+    type: mc
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: basic
+    prompt: 'מצב קוהרנטי $\ket{\alpha}$ של האוסצילטור הוא מצב עצמי של איזה אופרטור?'
+    choices:
+      - text: 'של אופרטור ההשמדה: $\hat a\ket{\alpha}=\alpha\ket{\alpha}$, עם $\alpha$ מרוכב כלשהו'
+        correct: true
+        feedback: >-
+          נכון. $\hat a$ אינו הרמיטי, ולכן הערך העצמי $\alpha$ יכול להיות כל מספר מרוכב: החלק הממשי שלו קובע את
+          $\langle\hat x\rangle$ והמדומה את $\langle\hat p\rangle$.
+      - text: 'של ההמילטוניאן, עם ערך עצמי $\hbar\omega\left(|\alpha|^2+\tfrac12\right)$'
+        feedback: >-
+          $\hbar\omega\left(|\alpha|^2+\tfrac12\right)$ הוא ערך התצפית של האנרגיה, לא ערך עצמי. $\ket{\alpha}$ הוא צירוף של כל
+          מצבי המספר, ולכן אינו מצב עצמי של $\hat H$ (חוץ מ-$\alpha=0$).
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: 'של אופרטור היצירה $\hat a^\dagger$'
+        feedback: >-
+          ל-$\hat a^\dagger$ אין מצבים עצמיים מנורמלים: הוא מעלה כל רכיב, ולכן הרכיב הנמוך ביותר של $\hat a^\dagger\psi$
+          חסר.
+        misconception: MC-c7-creation-eigenstate
+    hints: ['איזה אופרטור מאפס את $\ket{0}$, ומה $\ket{0}$ ביחס אליו?']
+
+  - id: Q-7.4-c0
+    type: expr
+    objectives: [OBJ-7.4-1]
+    level: basic
+    prompt: >-
+      למצב קוהרנטי עם $\alpha$ ממשי וחיובי, $\ket{\alpha}=c_0\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\ket{n}$. מצאו את $c_0>0$
+      (בעזרת alpha).
+    answer: 'exp(-alpha^2/2)'
+    answerTex: '$c_0=e^{-\alpha^2/2}$'
+    variables: [alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\braket{\alpha|\alpha}=c_0^2\sum_n\frac{\alpha^{2n}}{n!}=c_0^2e^{\alpha^2}=1$.
+    wrongFeedback: 'דרשו $\sum_n|c_n|^2=1$ וזהו את הטור של $e^{\alpha^2}$.'
+    commonWrong:
+      - expr: 'exp(-alpha^2)'
+        feedback: 'זה $c_0^2$. התנאי הוא $c_0^2e^{\alpha^2}=1$, ולכן $c_0=e^{-\alpha^2/2}$.'
+        misconception: MC-c7-norm-not-squared
+    hints: ['$\sum_n\frac{x^n}{n!}=e^x$.']
+
+  - id: Q-7.4-mean-n
+    type: expr
+    objectives: [OBJ-7.4-2]
+    level: basic
+    prompt: 'מהו $\langle\hat N\rangle$ במצב קוהרנטי עם $\alpha$ ממשי וחיובי? (בעזרת alpha)'
+    answer: 'alpha^2'
+    answerTex: '$\langle\hat N\rangle=|\alpha|^2$'
+    variables: [alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\braket{\alpha|\hat a^\dagger\hat a|\alpha}=\alpha^*\alpha\braket{\alpha|\alpha}=|\alpha|^2$: $\hat a$ פועל ימינה
+      ו-$\hat a^\dagger$ שמאלה.
+    wrongFeedback: 'השתמשו ב-$\hat a\ket{\alpha}=\alpha\ket{\alpha}$ וב-$\bra{\alpha}\hat a^\dagger=\alpha^*\bra{\alpha}$.'
+    commonWrong:
+      - expr: 'alpha'
+        feedback: >-
+          $\alpha$ הוא הערך העצמי של $\hat a$, ו-$\hat N=\hat a^\dagger\hat a$ מכיל שני גורמים: $\alpha^*\alpha$. $|\alpha|$ הוא
+          הפיזור $\Delta n$, לא הממוצע.
+        misconception: MC-c7-poisson-std-equals-mean
+    hints: ['$\hat N=\hat a^\dagger\hat a$.']
+
+  - id: Q-7.4-poisson-p2
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: basic
+    prompt: >-
+      במצב קוהרנטי עם $|\alpha|^2=2$ מודדים את מספר הקוונטים. מהי ההסתברות לקבל $n=2$? תשובה מדויקת (למשל בכתיב
+      e^(-1), 3e^(-2)/2 או 4/e^3).
+    answer: 0.270670566473
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2e^{-2}$. $P(n)=e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}$: $e^{-2}\frac{2^2}{2!}=2e^{-2}\approx0.271$.
+    wrongFeedback: '$P(n)=|c_n|^2=e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}$, פואסון עם ממוצע $|\alpha|^2=2$.'
+    commonWrong:
+      - value: 0.135335283237
+        feedback: >-
+          $e^{-2}\frac{2}{2!}$: העליתם את $|\alpha|^2=2$ בחזקה $n/2$. בריבוע של $c_n=e^{-|\alpha|^2/2}\frac{\alpha^n}{\sqrt{n!}}$
+          מופיע $|\alpha|^{2n}=2^n$.
+        misconception: MC-c7-poisson-power
+      - value: 0.520260095023
+        feedback: >-
+          זה $|c_2|=\sqrt{2e^{-2}}$, האמפליטודה. ההסתברות היא הריבוע שלה.
+        misconception: MC-c7-amplitude-as-probability
+    hints: ['$|c_n|^2=e^{-|\alpha|^2}|\alpha|^{2n}/n!$.']
+
+  - id: Q-7.4-dx
+    type: expr
+    objectives: [OBJ-7.4-3]
+    level: basic
+    prompt: >-
+      מהי אי-הוודאות במקום $\Delta x$ במצב קוהרנטי עם $\alpha$ ממשי וחיובי? (בעזרת hbar, m, omega, ו-alpha אם צריך)
+    answer: 'sqrt(hbar/(2*m*omega))'
+    answerTex: '$\Delta x=\sqrt{\dfrac{\hbar}{2m\omega}}$, בלי תלות ב-$\alpha$'
+    variables: [hbar, m, omega, alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x^2\rangle-\langle\hat x\rangle^2=\frac{\hbar}{2m\omega}\left((2\alpha)^2+1\right)-\frac{\hbar}{2m\omega}(2\alpha)^2=\frac{\hbar}{2m\omega}$:
+      אותו רוחב כמו במצב היסוד. המצב הקוהרנטי הוא מצב היסוד מוזז.
+    wrongFeedback: >-
+      חשבו $\langle\hat x^2\rangle$ עם $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$ והחסירו $\langle\hat x\rangle^2$.
+    commonWrong:
+      - expr: 'sqrt(hbar/(2*m*omega)*(4*alpha^2 + 1))'
+        feedback: >-
+          זה $\sqrt{\langle\hat x^2\rangle}$. אי-הוודאות היא $\sqrt{\langle\hat x^2\rangle-\langle\hat x\rangle^2}$, והחלק
+          שתלוי ב-$\alpha$ הוא בדיוק $\langle\hat x\rangle^2$.
+        misconception: MC-c7-rms-as-uncertainty
+      - expr: 'sqrt(hbar/(2*m*omega)*(2*alpha^2 + 1))'
+        feedback: >-
+          זה $\Delta x$ של מצב המספר $\ket{n}$ עם $n=\alpha^2$. מצב קוהרנטי אינו מצב מספר: הוא מצב היסוד מוזז, עם
+          הרוחב של מצב היסוד.
+        misconception: MC-c7-coherent-energy-eigenstate
+    hints: ['$\braket{\alpha|\hat a\hat a^\dagger|\alpha}=|\alpha|^2+1$.']
+
+  - id: Q-7.4-product
+    type: mc
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: basic
+    prompt: 'מהי המכפלה $\Delta x\,\Delta p$ במצב קוהרנטי $\ket{\alpha}$?'
+    choices:
+      - text: '$\hbar/2$ לכל $\alpha$'
+        correct: true
+        feedback: >-
+          נכון. $(\Delta x)^2=\frac{\hbar}{2m\omega}$ ו-$(\Delta p)^2=\frac{m\hbar\omega}{2}$, כמו במצב היסוד: שוויון באי-שוויון
+          של הייזנברג.
+      - text: '$\hbar\left(|\alpha|^2+\tfrac12\right)$'
+        feedback: >-
+          זה $\Delta x\Delta p$ של מצב מספר עם $n=|\alpha|^2$. במצב קוהרנטי $\alpha$ מזיז את המרכז ואינו מרחיב את החבילה.
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: '$\hbar/2$ ב-$t=0$, וגדל אחר כך כשהחבילה מתפשטת'
+        feedback: >-
+          המצב נשאר קוהרנטי בכל זמן, $\ket{\alpha e^{-i\omega t}}$, ולכן המכפלה נשארת $\hbar/2$.
+        misconception: MC-c7-coherent-spreads
+    hints: ['מה $\Delta x$ ו-$\Delta p$ במצב היסוד?']
+
+  - id: Q-7.4-coefficients-derivation
+    type: rank
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      גזירה: הפיתוח $\ket{\alpha}=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\ket{n}$ מתוך $\hat a\ket{\alpha}=\alpha\ket{\alpha}$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: expand
+        label: 'כותבים $\ket{\alpha}=\sum_nc_n\ket{n}$ ומפעילים $\hat a$: $\hat a\ket{\alpha}=\sum_nc_{n+1}\sqrt{n+1}\ket{n}$.'
+      - id: compare
+        label: 'משווים מקדמים עם $\alpha\sum_nc_n\ket{n}$: $\sqrt{n+1}\,c_{n+1}=\alpha c_n$.'
+      - id: iterate
+        label: 'פותרים את הנסיגה: $c_n=\frac{\alpha^n}{\sqrt{n!}}c_0$.'
+      - id: normalise
+        label: 'מנרמלים: $|c_0|^2\sum_n\frac{|\alpha|^{2n}}{n!}=|c_0|^2e^{|\alpha|^2}=1$, ולכן $c_0=e^{-|\alpha|^2/2}$.'
+    order: [expand, compare, iterate, normalise]
+    correctFeedback: >-
+      נכון. הנסיגה מתכנסת לכל $\alpha$ מרוכב, ולכן לכל $\alpha$ יש מצב קוהרנטי: הספקטרום של $\hat a$ הוא כל המישור המרוכב.
+    wrongFeedback: >-
+      מפתחים לפי בסיס המספר, מפעילים את $\hat a$ על כל רכיב, משווים מקדמים, ורק בסוף מנרמלים.
+
+  - id: Q-7.4-no-creation-eigenstate
+    type: twotier
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כמו ל-$\hat a$, גם ל-$\hat a^\dagger$ יש מצבים עצמיים מנורמלים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. ל-$\hat a^\dagger$ אין אף וקטור עצמי שונה מאפס.'
+      - text: נכון
+        feedback: >-
+          נסו $\psi=\sum c_n\ket{n}$: הרכיב של $\hat a^\dagger\psi$ לאורך $\ket{0}$ הוא $0$, ולכן $\lambda c_0=0$. הרכיב לאורך
+          $\ket{n+1}$ נותן $\sqrt{n+1}\,c_n=\lambda c_{n+1}$; עם $\lambda\ne0$ ו-$c_0=0$ כל המקדמים מתאפסים.
+        misconception: MC-c7-creation-eigenstate
+    reasons:
+      - text: >-
+          $\hat a^\dagger$ מעלה כל רכיב, ולכן ל-$\hat a^\dagger\psi$ חסר הרכיב הנמוך ביותר של $\psi$; זה מכריח $\lambda=0$, ואז
+          $\hat a^\dagger\psi=0$, שאין לו פתרון
+        correct: true
+        feedback: >-
+          בדיוק. ו-$\hat a^\dagger\psi=0$ אינו אפשרי כי $\lVert\hat a^\dagger\psi\rVert^2=\langle\hat N\rangle+1\ge1$ למצב מנורמל.
+      - text: '$\hat a^\dagger=\hat a$, ולכן יש להם אותם מצבים עצמיים'
+        feedback: >-
+          $\hat a$ אינו הרמיטי: $\hat a^\dagger-\hat a=-\frac{2i}{m\omega}\sqrt{\frac{m\omega}{2\hbar}}\,\hat p\ne0$.
+        misconception: MC-c7-ladder-hermitian
+      - text: 'לכל אופרטור לינארי יש לפחות וקטור עצמי אחד'
+        feedback: >-
+          זה נכון במרחב מרוכב סופי-ממדי (לפולינום האופייני יש שורש), לא במרחב אינסופי-ממדי. $\hat a^\dagger$ הוא דוגמה נגדית.
+        misconception: MC-c7-creation-eigenstate
+
+  - id: Q-7.4-vacuum-prob
+    type: numeric
+    objectives: [OBJ-7.4-1]
+    level: mid
+    prompt: >-
+      המצב הוא $\ket{\alpha}$ עם $|\alpha|=1$. מודדים את האנרגיה. מהי ההסתברות לקבל $E_0=\tfrac12\hbar\omega$? תשובה מדויקת
+      (למשל בכתיב 1/2, e^(-2) או 2/e).
+    answer: 0.367879441171
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e^{-1}$. $|\braket{0|\alpha}|^2=|c_0|^2=e^{-|\alpha|^2}$.
+    wrongFeedback: 'ההסתברות היא $|c_0|^2$, עם $c_0=e^{-|\alpha|^2/2}$.'
+    commonWrong:
+      - value: 0.606530659713
+        feedback: 'זה $c_0=e^{-1/2}$, האמפליטודה. ההסתברות היא $|c_0|^2=e^{-1}$.'
+        misconception: MC-c7-amplitude-as-probability
+      - value: 0
+        feedback: >-
+          $\ket{\alpha}$ אינו מצב מספר: הוא מכיל את כל $\ket{n}$, גם את $\ket{0}$. עם $|\alpha|=1$ דווקא $n=0$ ו-$n=1$ הם
+          הסבירים ביותר.
+        misconception: MC-c7-coherent-energy-eigenstate
+    hints: ['$c_0=e^{-|\alpha|^2/2}$.']
+
+  - id: Q-7.4-dn
+    type: expr
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: 'מהו הפיזור $\Delta n$ של מספר הקוונטים במצב קוהרנטי עם $\alpha$ ממשי וחיובי? (בעזרת alpha)'
+    answer: 'alpha'
+    answerTex: '$\Delta n=|\alpha|$'
+    variables: [alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat N^2\rangle=\braket{\alpha|\hat a^\dagger\hat a\hat a^\dagger\hat a|\alpha}=|\alpha|^2\braket{\alpha|\hat a\hat a^\dagger|\alpha}=|\alpha|^2(|\alpha|^2+1)$,
+      ולכן $(\Delta n)^2=|\alpha|^2$: בפואסון השונות שווה לממוצע.
+    wrongFeedback: 'חשבו $\langle\hat N^2\rangle$ בעזרת $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$, והחסירו $\langle\hat N\rangle^2=|\alpha|^4$.'
+    commonWrong:
+      - expr: 'alpha^2'
+        feedback: '$|\alpha|^2$ היא השונות $(\Delta n)^2$, ושווה לממוצע. הפיזור הוא השורש: $|\alpha|$.'
+        misconception: MC-c7-poisson-std-equals-mean
+    hints: ['$(\Delta n)^2=\langle\hat N^2\rangle-\langle\hat N\rangle^2$.']
+
+  - id: Q-7.4-relative-spread
+    type: twotier
+    objectives: [OBJ-7.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: ככל ש-$|\alpha|$ גדל, מספר הקוונטים במצב קוהרנטי מוגדר טוב יותר ביחס לממוצע שלו.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. $\Delta n/\langle n\rangle=1/|\alpha|\to0$, אף ש-$\Delta n$ עצמו גדל.'
+      - text: לא נכון
+        feedback: >-
+          $\Delta n=|\alpha|$ אכן גדל, אבל לאט מהממוצע $|\alpha|^2$. ב-$|\alpha|^2=100$: $\Delta n=10$, עשרה אחוזים;
+          ב-$|\alpha|^2=10^4$: אחוז אחד.
+        misconception: MC-c7-poisson-std-equals-mean
+    reasons:
+      - text: '$\Delta n=|\alpha|$ ו-$\langle n\rangle=|\alpha|^2$, ולכן היחס $1/|\alpha|$'
+        correct: true
+        feedback: 'בדיוק. זה אחד הסימנים לגבול הקלאסי: אנרגיה של אוסצילטור מקרוסקופי נראית מוגדרת היטב.'
+      - text: 'ב-$|\alpha|$ גדול המצב הקוהרנטי נעשה מצב מספר $\ket{n}$ עם $n=|\alpha|^2$'
+        feedback: >-
+          לכל $\alpha$ ההתפלגות פואסונית עם פיזור $|\alpha|$, לא מצב מספר יחיד. רק הפיזור היחסי קטן.
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: '$\Delta n=|\alpha|^2$ קבוע ביחס לממוצע, ולכן היחס אינו משתנה'
+        feedback: '$|\alpha|^2$ היא השונות, לא הפיזור. הפיזור $|\alpha|$, והיחס לממוצע $1/|\alpha|$.'
+        misconception: MC-c7-poisson-std-equals-mean
+
+  - id: Q-7.4-mean-energy
+    type: expr
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: 'מהו $\langle\hat H\rangle$ במצב קוהרנטי עם $\alpha$ ממשי וחיובי? (בעזרת hbar, omega, alpha)'
+    answer: 'hbar*omega*(alpha^2 + 1/2)'
+    answerTex: '$\langle\hat H\rangle=\hbar\omega\left(|\alpha|^2+\tfrac12\right)$'
+    variables: [hbar, omega, alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat H=\hbar\omega\left(\hat N+\tfrac12\right)$ ו-$\langle\hat N\rangle=|\alpha|^2$. הפיזור באנרגיה הוא
+      $\Delta E=\hbar\omega\,\Delta n=\hbar\omega|\alpha|$.
+    wrongFeedback: 'הציבו $\langle\hat N\rangle=|\alpha|^2$ ב-$\hat H=\hbar\omega\left(\hat N+\tfrac12\right)$.'
+    commonWrong:
+      - expr: 'hbar*omega*alpha^2'
+        feedback: 'שכחתם את אנרגיית נקודת האפס: גם ב-$\alpha=0$, כלומר ב-$\ket{0}$, האנרגיה $\tfrac12\hbar\omega$.'
+        misconception: MC-c7-zero-ground-energy
+    hints: ['$\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$.']
+
+  - id: Q-7.4-x-mean
+    type: expr
+    objectives: [OBJ-7.4-3]
+    level: mid
+    prompt: 'מהו $\langle\hat x\rangle$ במצב קוהרנטי עם $\alpha$ ממשי וחיובי? (בעזרת hbar, m, omega, alpha)'
+    answer: 'sqrt(2*hbar/(m*omega))*alpha'
+    answerTex: '$\langle\hat x\rangle=\sqrt{\dfrac{2\hbar}{m\omega}}\,\mathrm{Re}\,\alpha$'
+    variables: [hbar, m, omega, alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}\braket{\alpha|\hat a+\hat a^\dagger|\alpha}=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*)$.
+      באותה דרך $\langle\hat p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha$, כאן $0$.
+    wrongFeedback: '$\hat a$ פועל על הקט ונותן $\alpha$; $\hat a^\dagger$ פועל על הברא ונותן $\alpha^*$.'
+    commonWrong:
+      - expr: 'sqrt(hbar/(2*m*omega))*alpha'
+        feedback: >-
+          שכחתם את $\braket{\alpha|\hat a^\dagger|\alpha}=\alpha^*$. ל-$\alpha$ ממשי שני האיברים שווים, והסכום $2\alpha$.
+        misconception: MC-c7-forget-conjugate-term
+      - expr: 'sqrt(hbar/(m*omega))*alpha'
+        feedback: 'המקדם של $\hat x$ הוא $\sqrt{\hbar/(2m\omega)}$, וכפול $2\alpha$ זה $\sqrt{2\hbar/(m\omega)}\,\alpha$.'
+        misconception: MC-c7-x-prefactor
+    hints: ['$\bra{\alpha}\hat a^\dagger=\alpha^*\bra{\alpha}$.']
+
+  - id: Q-7.4-uncertainty-derivation
+    type: rank
+    objectives: [OBJ-7.4-3]
+    level: mid
+    prompt: 'גזירה: במצב קוהרנטי $(\Delta x)^2=\frac{\hbar}{2m\omega}$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: mean
+        label: '$\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*)$, כי $\hat a\ket{\alpha}=\alpha\ket{\alpha}$ ו-$\bra{\alpha}\hat a^\dagger=\alpha^*\bra{\alpha}$.'
+      - id: square
+        label: '$\hat x^2=\frac{\hbar}{2m\omega}\left(\hat a^2+(\hat a^\dagger)^2+2\hat a^\dagger\hat a+1\right)$, בעזרת $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$.'
+      - id: meansq
+        label: 'כל האופרטורים בסדר נורמלי ($\hat a^\dagger$ משמאל): $\langle\hat x^2\rangle=\frac{\hbar}{2m\omega}\left((\alpha+\alpha^*)^2+1\right)$.'
+      - id: subtract
+        label: 'מחסירים: $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2=\frac{\hbar}{2m\omega}$.'
+    order: [mean, square, meansq, subtract]
+    correctFeedback: >-
+      נכון. ה-$1$ היחיד שנשאר בא מהמחליף, והוא הרוחב של מצב היסוד. באותה דרך $(\Delta p)^2=\frac{m\hbar\omega}{2}$, והמכפלה $\hbar/2$.
+    wrongFeedback: >-
+      מחשבים ממוצע, כותבים את $\hat x^2$ בסדר נורמלי, מחשבים את ממוצע הריבוע, ורק אז מחסירים.
+
+  - id: Q-7.4-stays-coherent
+    type: twotier
+    objectives: [OBJ-7.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אוסצילטור שמתחיל במצב קוהרנטי נשאר במצב של אי-ודאות מינימלית, $\Delta x\,\Delta p=\hbar/2$, בכל זמן.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. בניגוד לחבילה גאוסית חופשית (שיעור 4.3), החבילה הקוהרנטית אינה מתפשטת.'
+      - text: לא נכון
+        feedback: >-
+          חשבו: $e^{-i\hat Ht/\hbar}\ket{\alpha}=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}e^{-i\omega(n+1/2)t}\ket{n}$, וזה
+          $e^{-i\omega t/2}\ket{\alpha e^{-i\omega t}}$: שוב מצב קוהרנטי.
+        misconception: MC-c7-coherent-spreads
+    reasons:
+      - text: '$e^{-i\hat Ht/\hbar}\ket{\alpha}=e^{-i\omega t/2}\ket{\alpha e^{-i\omega t}}$, מצב קוהרנטי עם ערך עצמי מסתובב'
+        correct: true
+        feedback: >-
+          בדיוק. $\alpha^ne^{-in\omega t}=(\alpha e^{-i\omega t})^n$, והפאזה $e^{-i\omega t/2}$ גלובלית. לכל מצב קוהרנטי
+          $\Delta x\Delta p=\hbar/2$.
+      - text: 'מצב קוהרנטי הוא מצב עצמי של $\hat H$, ולכן שום דבר בו אינו משתנה בזמן'
+        feedback: >-
+          $\langle\hat x\rangle$ מתנודד, ולכן המצב אינו סטציונרי. אי-הוודאות קבועה מסיבה אחרת: המצב נשאר קוהרנטי.
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: 'החבילה מתפשטת כמו חבילה חופשית, אבל לאט, כי היא כבדה'
+        feedback: >-
+          אין התפשטות בכלל: הכוח ההרמוני מחזיר כל רכיב של החבילה באותו זמן מחזור, ו-$\Delta x$ קבוע בדיוק.
+        misconception: MC-c7-coherent-spreads
+
+  - id: Q-7.4-which-coherent
+    type: multi
+    objectives: [OBJ-7.4-1]
+    qualitative: true
+    level: exam
+    prompt: 'אילו מהמצבים הבאים הם מצבים עצמיים של $\hat a$? סמנו את כולם.'
+    choices:
+      - text: '$\ket{0}$'
+        correct: true
+        feedback: 'נכון: $\hat a\ket{0}=0=0\cdot\ket{0}$. זה המצב הקוהרנטי עם $\alpha=0$.'
+      - text: '$\ket{1}$'
+        feedback: '$\hat a\ket{1}=\ket{0}$, שאינו פרופורציוני ל-$\ket{1}$. מצב מספר עם $n\ge1$ אינו קוהרנטי.'
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: '$e^{-1}\sum_n\frac{(1+i)^n}{\sqrt{n!}}\ket{n}$'
+        correct: true
+        feedback: 'נכון: $|\alpha|^2=2$, ולכן $e^{-|\alpha|^2/2}=e^{-1}$. זה $\ket{\alpha}$ עם $\alpha=1+i$.'
+      - text: '$N\sum_n\frac{\alpha^n}{n!}\ket{n}$ עם $\alpha\ne0$ ו-$N$ קבוע נרמול'
+        feedback: >-
+          עם $n!$ במקום $\sqrt{n!}$: $\hat a$ נותן $\sum_n\frac{\alpha^{n+1}\sqrt{n+1}}{(n+1)!}\ket{n}=\alpha\sum_n\frac{\alpha^n}{n!\sqrt{n+1}}\ket{n}$,
+          שאינו פרופורציוני למצב. הנסיגה דורשת $\sqrt{n+1}\,c_{n+1}=\alpha c_n$.
+        misconception: MC-c7-ladder-coefficients
+      - text: '$e^{-i\omega t/2}\ket{\alpha e^{-i\omega t}}$, עם $t$ קבוע'
+        correct: true
+        feedback: 'נכון: פאזה גלובלית אינה משנה את היותו וקטור עצמי, עם הערך העצמי $\alpha e^{-i\omega t}$.'
+    hints: ['בדקו את הנסיגה $\sqrt{n+1}\,c_{n+1}=\alpha c_n$.']
+
+  - id: Q-7.4-ground-from-mean-x
+    type: numeric
+    objectives: [OBJ-7.4-1, OBJ-7.4-2, OBJ-7.4-3]
+    level: exam
+    prompt: >-
+      אוסצילטור במצב קוהרנטי עם $\langle\hat x\rangle=2\sqrt{\hbar/(m\omega)}$ ו-$\langle\hat p\rangle=0$. מודדים את האנרגיה.
+      מהי ההסתברות לקבל $\tfrac12\hbar\omega$? תשובה מדויקת (למשל בכתיב e^(-3), 1/2 או e^(-1/2)).
+    answer: 0.135335283237
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e^{-2}$. $\langle\hat x\rangle=\sqrt{\frac{2\hbar}{m\omega}}\,\mathrm{Re}\,\alpha$ נותן $\mathrm{Re}\,\alpha=\sqrt2$,
+      ו-$\langle\hat p\rangle=0$ נותן $\mathrm{Im}\,\alpha=0$. לכן $|\alpha|^2=2$ ו-$|\braket{0|\alpha}|^2=e^{-2}$.
+    wrongFeedback: >-
+      מצאו קודם את $\alpha$ מ-$\langle\hat x\rangle$ ומ-$\langle\hat p\rangle$, ואז $P(0)=e^{-|\alpha|^2}$.
+    commonWrong:
+      - value: 0.000335462627903
+        feedback: >-
+          $e^{-8}$ יוצא מ-$\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}\,\alpha$, בלי $\alpha^*$: זה נותן $\alpha=2\sqrt2$.
+          הנכון: $\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*)$.
+        misconception: MC-c7-forget-conjugate-term
+      - value: 0.367879441171
+        feedback: >-
+          שתי טעויות שונות נותנות $e^{-1}$, ובדקו איזו מהן עשיתם. (1) עם $|\alpha|^2=2$ הנכון, $e^{-1}=|c_0|=e^{-|\alpha|^2/2}$
+          היא האמפליטודה, וההסתברות היא $|c_0|^2=e^{-2}$. (2) עם המקדם $\sqrt{\hbar/(m\omega)}$ במקום $\sqrt{\hbar/(2m\omega)}$
+          ב-$\hat x$ מקבלים $\langle\hat x\rangle=2\sqrt{\hbar/(m\omega)}\,\mathrm{Re}\,\alpha$, כלומר $\alpha=1$ ו-$e^{-|\alpha|^2}=e^{-1}$;
+          הנכון הוא $\langle\hat x\rangle=\sqrt{2\hbar/(m\omega)}\,\mathrm{Re}\,\alpha$, ו-$\mathrm{Re}\,\alpha=\sqrt2$.
+        misconception: MC-c7-amplitude-as-probability
+    hints: ['$\langle\hat x\rangle=\sqrt{2\hbar/(m\omega)}\,\mathrm{Re}\,\alpha$.']

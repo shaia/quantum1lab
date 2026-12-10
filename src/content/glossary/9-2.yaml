@@ -1,0 +1,29 @@
+# Terms first defined in lesson 9.2 (turning points and the quantisation condition).
+- id: turning-point
+  term: נקודת מפנה
+  en: turning point
+  definition: >-
+    נקודה שבה $V(x)=E$: חלקיק קלאסי באנרגיה $E$ נעצר בה ומשנה כיוון. היא מפרידה בין האזור המותר קלאסית
+    ($E>V$) לאזור האסור ($E<V$). בה $p(x)=0$, ולכן קירוב WKB נשבר בסביבתה.
+  reject: []
+  lesson: '9.2'
+- id: connection-formulas
+  term: נוסחאות החיבור
+  en: connection formulas
+  symbol: '\frac{2}{\sqrt{p}}\cos\left(\frac1\hbar\int_x^bp\,dx''-\frac\pi4\right)\leftrightarrow\frac{1}{\sqrt{|p|}}e^{-\frac1\hbar\int_b^x|p|\,dx''}'
+  definition: >-
+    הכללים שמחברים את פתרון WKB באזור המותר לפתרון באזור האסור דרך נקודת מפנה $b$ (האזור המותר משמאל), בעזרת
+    הפתרון המדויק של פוטנציאל לינארי (פונקציית איירי) בסביבתה:
+    $\frac{2}{\sqrt{p}}\cos\left(\frac1\hbar\int_x^bp\,dx'-\frac\pi4\right)\leftrightarrow\frac{1}{\sqrt{|p|}}e^{-\frac1\hbar\int_b^x|p|\,dx'}$.
+  reject: []
+  lesson: '9.2'
+- id: bohr-sommerfeld-quantisation
+  term: תנאי הקוונטיזציה של בוהר-זומרפלד
+  en: Bohr–Sommerfeld quantisation
+  symbol: '\oint p\,dx=2\pi\hbar\left(n+\tfrac12\right)'
+  definition: >-
+    תנאי לרמות האנרגיה של מצב קשור בין שתי נקודות מפנה רכות $a<b$:
+    $\int_a^bp(x)\,dx=\left(n+\frac12\right)\pi\hbar$, $n=0,1,2,\dots$, כלומר השטח של המסלול במרחב הפאזה הוא
+    $\left(n+\frac12\right)h$. החצי בא מנוסחאות החיבור; בקיר קשיח התיקון שונה.
+  reject: ['בוהר-זומרפילד']
+  lesson: '9.2'

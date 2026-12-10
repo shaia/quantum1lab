@@ -1,0 +1,81 @@
+# Misconceptions first detected in lesson 0.4 (the Fourier transform).
+# Convention of chapter 0: F(k) = (2 pi)^(-1/2) * integral of f(x) e^{-ikx} dx.
+- id: MC-c0-fourier-prefactor
+  title: שוכחים את הגורם אחד חלקי שורש שניים פאי בהתמרת פורייה
+  belief: >-
+    $\tilde f(k)=\int f(x)\,e^{-ikx}\,dx$, גם כשהקונבנציה הסימטרית נקבעה.
+  truth: >-
+    בקונבנציה הסימטרית $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)\,e^{-ikx}\,dx$ וגם ההתמרה ההפוכה נושאת
+    $\frac{1}{\sqrt{2\pi}}$. רק כך משפט פרסבל הוא $\int|f|^2dx=\int|\tilde f|^2dk$ בלי גורם.
+  remedy: { lesson: '0.4', label: 'הגדרת התמרת פורייה' }
+
+- id: MC-c0-fourier-width-same
+  title: חושבים שפונקציה צרה נותנת התמרה צרה
+  belief: >-
+    אם מצמצמים את $f$ פי שניים, גם $\tilde f$ מצטמצמת פי שניים.
+  truth: >-
+    ההתמרה של $f(cx)$ היא $\frac{1}{|c|}\tilde f\left(\frac kc\right)$: צמצום פי $c$ ב-$x$ מרחיב פי $c$ ב-$k$.
+    לגאוסיאן ברוחב $b$ ההתמרה ברוחב $\frac1b$, והמכפלה של הרוחבים קבועה.
+  remedy: { lesson: '0.4', label: 'יחס הרוחבים' }
+
+- id: MC-c0-fourier-pointwise
+  title: חושבים שהערך של ההתמרה באפס הוא הערך של הפונקציה באפס
+  belief: >-
+    $\tilde f(0)=f(0)$.
+  truth: >-
+    $\tilde f(0)=\frac{1}{\sqrt{2\pi}}\int f(x)\,dx$: השטח מתחת ל-$f$, ולא ערכה בנקודה. ההתמרה בכל $k$ תלויה
+    בכל ערכי $f$.
+  remedy: { lesson: '0.4', label: 'הגדרת התמרת פורייה' }
+
+- id: MC-c0-fourier-real-to-real
+  title: חושבים שההתמרה של פונקציה ממשית ממשית תמיד
+  belief: >-
+    אם $f$ ממשית, גם $\tilde f$ ממשית.
+  truth: >-
+    $\tilde f$ ממשית כש-$f$ ממשית וזוגית. ל-$f=e^{-x}$ עבור $x>0$ ואפס אחרת:
+    $\tilde f(k)=\frac{1}{\sqrt{2\pi}(1+ik)}$, מרוכבת. לפונקציה ממשית מתקיים רק $\tilde f(-k)=\tilde f(k)^*$.
+  remedy: { lesson: '0.4', label: 'סימטריות של ההתמרה' }
+
+- id: MC-c0-fourier-sign
+  title: טועים בסימן של מיקום הדלתא בהתמרה של גל מישורי
+  belief: >-
+    ההתמרה של $e^{ik_0x}$ היא $\sqrt{2\pi}\,\delta(k+k_0)$.
+  truth: >-
+    $\frac{1}{\sqrt{2\pi}}\int e^{ik_0x}e^{-ikx}dx=\frac{1}{\sqrt{2\pi}}\int e^{-i(k-k_0)x}dx=\sqrt{2\pi}\,\delta(k-k_0)$:
+    הקוץ ב-$k=k_0$, מספר הגל של הגל.
+  remedy: { lesson: '0.4', label: 'ההתמרה של גל מישורי' }
+
+- id: MC-c0-plane-wave-normalisable
+  title: חושבים שגל מישורי הוא פונקציה שאפשר לנרמל
+  belief: >-
+    $\int|e^{ik_0x}|^2dx$ סופי, כמו לכל פונקציה חסומה.
+  truth: >-
+    $|e^{ik_0x}|=1$ בכל מקום, ולכן $\int_{-\infty}^\infty|e^{ik_0x}|^2dx=\infty$. ההתמרה שלו היא דלתא, וגם
+    $\int\delta^2$ אינו סופי, כפי שמשפט פרסבל מחייב.
+  remedy: { lesson: '0.4', label: 'גל מישורי' }
+
+- id: MC-c0-parseval-2pi
+  title: מוסיפים גורם שניים פאי למשפט פרסבל בקונבנציה הסימטרית
+  belief: >-
+    $\int|f|^2dx=2\pi\int|\tilde f|^2dk$.
+  truth: >-
+    הגורם $2\pi$ מופיע רק בקונבנציה שבה כל ה-$\frac{1}{2\pi}$ בהתמרה ההפוכה. בקונבנציה הסימטרית
+    $\int|f|^2dx=\int|\tilde f|^2dk$.
+  remedy: { lesson: '0.4', label: 'משפט פרסבל' }
+
+- id: MC-c0-parseval-no-square
+  title: חושבים שמשפט פרסבל משווה את האינטגרלים של הפונקציות עצמן
+  belief: >-
+    $\int f\,dx=\int\tilde f\,dk$.
+  truth: >-
+    $\int f\,dx=\sqrt{2\pi}\,\tilde f(0)$, ו-$\int\tilde f\,dk=\sqrt{2\pi}\,f(0)$: שני מספרים שונים בדרך כלל.
+    פרסבל משווה את $\int|f|^2$ ל-$\int|\tilde f|^2$.
+  remedy: { lesson: '0.4', label: 'משפט פרסבל' }
+
+- id: MC-c0-cos-single-exponential
+  title: מתמירים קוסינוס כאילו הוא אקספוננט מרוכב יחיד
+  belief: >-
+    להתמרה של $\cos(k_0x)$ יש קוץ אחד, ב-$k=k_0$.
+  truth: >-
+    $\cos(k_0x)=\frac{e^{ik_0x}+e^{-ik_0x}}{2}$, ולכן להתמרה שני קוצים, ב-$k=k_0$ וב-$k=-k_0$, כל אחד במשקל חצי.
+  remedy: { lesson: '0.4', label: 'ההתמרה של גל מישורי' }

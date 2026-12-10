@@ -1,0 +1,64 @@
+# Terms first defined in lesson 0.1 (complex numbers and phases).
+- id: complex-conjugate
+  term: צמוד מרוכב
+  en: complex conjugate
+  symbol: 'z^*'
+  definition: >-
+    הצמוד המרוכב של $z=a+ib$ ($a,b$ ממשיים) הוא $z^*=a-ib$; בצורה קוטבית $\left(re^{i\theta}\right)^*=re^{-i\theta}$.
+    מתקיים $(z_1z_2)^*=z_1^*z_2^*$ ו-$zz^*=|z|^2$.
+  reject: ['צמוד קומפלקסי']
+  lesson: '0.1'
+- id: modulus
+  term: ערך מוחלט (של מספר מרוכב)
+  en: modulus (absolute value)
+  symbol: '|z|'
+  definition: >-
+    $|z|=\sqrt{zz^*}=\sqrt{a^2+b^2}$ עבור $z=a+ib$: המרחק של $z$ מהראשית במישור המרוכב. מתקיים
+    $|z_1z_2|=|z_1||z_2|$ ו-$|z_1+z_2|\le|z_1|+|z_2|$.
+  reject: []
+  lesson: '0.1'
+- id: phase
+  term: פאזה
+  en: phase (argument)
+  symbol: '\arg z'
+  definition: >-
+    הזווית $\theta$ בצורה הקוטבית $z=|z|e^{i\theta}$, הזווית בין $z$ לציר הממשי החיובי, מוגדרת עד כדי כפולה
+    שלמה של $2\pi$. במכפלה של מספרים מרוכבים הפאזות מתחברות.
+  reject: []
+  lesson: '0.1'
+- id: euler-formula
+  term: נוסחת אוילר
+  en: Euler's formula
+  symbol: 'e^{i\theta}=\cos\theta+i\sin\theta'
+  definition: >-
+    $e^{i\theta}=\cos\theta+i\sin\theta$ לכל $\theta$ ממשי. ממנה $|e^{i\theta}|=1$,
+    $\cos\theta=\frac{e^{i\theta}+e^{-i\theta}}{2}$, $\sin\theta=\frac{e^{i\theta}-e^{-i\theta}}{2i}$, ו-$e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$.
+  reject: ['נוסחת אויילר']
+  lesson: '0.1'
+- id: global-phase
+  term: פאזה גלובלית
+  en: global phase
+  symbol: 'e^{i\alpha}'
+  definition: >-
+    גורם $e^{i\alpha}$, עם $\alpha$ קבוע, שמכפיל ביטוי שלם (כל המחוברים, בכל נקודה). הוא אינו משנה שום ערך
+    מוחלט: $|e^{i\alpha}f|=|f|$.
+  reject: []
+  lesson: '0.1'
+- id: relative-phase
+  term: פאזה יחסית
+  en: relative phase
+  definition: >-
+    ההפרש $\delta=\theta_2-\theta_1$ בין הפאזות של שני מחוברים $z_1=r_1e^{i\theta_1}$ ו-$z_2=r_2e^{i\theta_2}$.
+    הוא קובע את הערך המוחלט של הסכום: $|z_1+z_2|^2=r_1^2+r_2^2+2r_1r_2\cos\delta$.
+  reject: []
+  lesson: '0.1'
+- id: plane-wave
+  term: גל מישורי
+  en: plane wave
+  symbol: 'e^{i(kx-\omega t)}'
+  definition: >-
+    גל במספר גל $k$ ובתדירות זוויתית $\omega$ אחדים, שנכתב כאקספוננט מרוכב $Ae^{i(kx-\omega t)}$; הגל הממשי
+    $A\cos(kx-\omega t)$ הוא החלק הממשי שלו (עבור $A$ ממשי). הערך המוחלט שלו קבוע בכל המרחב, ולכן אי אפשר לנרמל
+    אותו על כל הישר.
+  reject: []
+  lesson: '0.1'

@@ -1,0 +1,35 @@
+# Terms first defined in lesson 4.5 (the Heisenberg picture and conserved quantities).
+- id: schrodinger-picture
+  term: תמונת שרדינגר
+  en: Schrödinger picture
+  definition: >-
+    תיאור הדינמיקה שבו המצב משתנה, $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$ עם $\hat U(t)=e^{-i\hat Ht/\hbar}$, והאופרטורים
+    של הגדלים הנצפים קבועים (אלא אם הם תלויים בזמן במפורש).
+  reject: []
+  lesson: '4.5'
+- id: heisenberg-picture
+  term: תמונת הייזנברג
+  en: Heisenberg picture
+  symbol: '\hat A_H(t)=e^{i\hat Ht/\hbar}\hat A\,e^{-i\hat Ht/\hbar}'
+  definition: >-
+    תיאור הדינמיקה שבו המצב קבוע, $\ket{\psi(0)}$, והאופרטורים משתנים: $\hat A_H(t)=\hat U^\dagger(t)\hat A\,\hat U(t)$.
+    ערכי התצפית זהים לאלה של תמונת שרדינגר: $\braket{\psi(0)|\hat A_H(t)|\psi(0)}=\braket{\psi(t)|\hat A|\psi(t)}$.
+  reject: []
+  lesson: '4.5'
+- id: heisenberg-equation
+  term: משוואת הייזנברג
+  en: Heisenberg equation
+  symbol: '\frac{d\hat A_H}{dt}=\frac{i}{\hbar}[\hat H,\hat A_H]'
+  definition: >-
+    משוואת התנועה של אופרטור בתמונת הייזנברג: $\frac{d\hat A_H}{dt}=\frac{i}{\hbar}[\hat H,\hat A_H]+\left(\partial_t\hat A\right)_H$.
+    לחלקיק חופשי הפתרון הוא $\hat p_H(t)=\hat p$, $\hat x_H(t)=\hat x+\frac{\hat p\,t}{m}$.
+  reject: []
+  lesson: '4.5'
+- id: conserved-quantity
+  term: גודל נשמר
+  en: conserved quantity
+  definition: >-
+    גודל נצפה שהתפלגות התוצאות שלו אינה משתנה בזמן בשום מצב. לאופרטור שאינו תלוי בזמן במפורש התנאי הוא
+    $[\hat H,\hat A]=0$. סימטריה של $\hat H$ תחת כל ההזזות נותנת שימור של התנע.
+  reject: []
+  lesson: '4.5'

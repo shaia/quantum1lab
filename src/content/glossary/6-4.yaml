@@ -1,0 +1,27 @@
+# Terms first defined in lesson 6.4 (scattering from a well and a delta; resonances; transfer matrices).
+- id: transmission-resonance
+  term: תהודה
+  en: (transmission) resonance
+  definition: >-
+    אנרגיה שבה מקדם המעבר מגיע ל-$1$ כי הגלים המוחזרים משני קצות הפוטנציאל מתאבכים הורסנית. בבור מלבני בעומק $V_0$
+    על $[-a,a]$: $2qa=n\pi$ עם $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$; במחסום מלבני מעל ראשו: $qa=n\pi$.
+  reject: []
+  lesson: '6.4'
+- id: ramsauer-effect
+  term: אפקט רמזאואר
+  en: Ramsauer(–Townsend) effect
+  definition: >-
+    השקיפות כמעט המלאה של אטומי גז אציל (ארגון, קריפטון, קסנון) לאלקטרונים באנרגיה נמוכה מסוימת, בסדר גודל של
+    אלקטרון-וולט: הפוטנציאל המושך של האטום מתנהג כבור שבו האלקטרון נמצא בתהודת מעבר.
+  reject: []
+  lesson: '6.4'
+- id: transfer-matrix
+  term: מטריצת העברה
+  en: transfer matrix
+  symbol: '\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}'
+  definition: >-
+    מטריצה $2\times2$ שמעבירה את מקדמי פונקציית הגל משמאל לרכיב של פוטנציאל ($\psi=Ae^{ikx}+Be^{-ikx}$) למקדמים
+    מימינו ($Ce^{ikx}+De^{-ikx}$). לרכיבים זה אחר זה מכפילים מימין לשמאל, $M=M_2M_1$. כש-$V=0$ משני הצדדים
+    $\det M=1$ ו-$T=\frac{1}{|M_{22}|^2}$.
+  reject: []
+  lesson: '6.4'

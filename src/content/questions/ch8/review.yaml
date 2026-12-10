@@ -1,0 +1,364 @@
+# Chapter 8 — review questions over the core lessons 8.1–8.3, easy to hard, several reaching back to chapters 1,
+# 2, 3, 5 and 7. Never an objective of the enrichment lesson 8.4 (no density matrix, no conditional state after a
+# measurement on a subsystem). Each names the lesson to go back to.
+# Keys recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8-review-01
+    type: numeric
+    objectives: [OBJ-8.1-1]
+    level: basic
+    prompt: >-
+      מערכת מורכבת משני ספינים חצי ומחלקיק שיכול להיות רק באחת משלוש רמות. מהו הממד של מרחב המצבים שלה? תשובה מדויקת.
+    answer: 12
+    tolerance: 0.001
+    correctFeedback: 'נכון, $2\cdot2\cdot3=12$: וקטור בסיס הוא שלשה (מצב של ספין 1, מצב של ספין 2, רמה).'
+    wrongFeedback: 'וקטור בסיס של מכפלה טנסורית הוא בחירה של וקטור בסיס מכל גורם. כמה בחירות יש?'
+    commonWrong:
+      - value: 7
+        feedback: >-
+          $2+2+3=7$ הוא סכום הממדים. כל צירוף של מצבי הגורמים הוא וקטור בסיס נפרד, ולכן הממדים כופלים.
+        misconception: MC-c8-dimension-adds
+    hints: ['חזרו לשיעור 8.1: הבסיס והממד של מרחב המכפלה.']
+
+  - id: Q-8-review-02
+    type: numeric
+    objectives: [OBJ-8.1-2, OBJ-3.2-2]
+    level: basic
+    prompt: >-
+      שני ספינים חצי מוכנים במצב $\ket{{+}x}\otimes\ket{{+}y}$, כאשר $\ket{{+}x}=\frac{1}{\sqrt2}(\ket{+}+\ket{-})$ ו-
+      $\ket{{+}y}=\frac{1}{\sqrt2}(\ket{+}+i\ket{-})$. מודדים $\hat S_z$ של שניהם. מהי ההסתברות ששניהם ייתנו
+      $+\frac\hbar2$? תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\braket{{+}{+}|{+}x\,{+}y}=\braket{+|{+}x}\braket{+|{+}y}=\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}$, ובריבוע $\frac14$:
+      במצב מכפלה ההסתברויות של שני הספינים מוכפלות.
+    wrongFeedback: 'במצב מכפלה $\braket{a_1b_1|a_2b_2}=\braket{a_1|a_2}\braket{b_1|b_2}$. חשבו כל גורם, הכפילו והעלו בריבוע.'
+    commonWrong:
+      - value: 0.5
+        feedback: '$\frac12$ היא האמפליטודה. ההסתברות היא $\left|\frac12\right|^2$.'
+        misconception: MC-c8-amplitude-as-probability
+      - value: 1
+        feedback: >-
+          $\frac12+\frac12$: חיברתם את ההסתברויות של שני הספינים. הדרישה היא "גם וגם", ובמצב מכפלה זו מכפלה.
+        misconception: MC-c8-inner-product-adds
+    hints: ['חזרו לשיעור 8.1 (מכפלה פנימית במרחב המכפלה) ולשיעור 3.2 (מצבי ספין בכיוון כלשהו).']
+
+  - id: Q-8-review-03
+    type: expr
+    objectives: [OBJ-8.2-2, OBJ-5.2-1]
+    level: basic
+    prompt: >-
+      חלקיק במסה $m$ בבור אינסופי ריבועי $0<x,y<L$. מהי האנרגיה של הרמה המעוררת הראשונה? (בעזרת hbar, m, L)
+    answer: '5*pi^2*hbar^2/(2*m*L^2)'
+    answerTex: '$E_{12}=E_{21}=\frac{5\pi^2\hbar^2}{2mL^2}$'
+    variables: [hbar, m, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $E_{n_xn_y}=\frac{\pi^2\hbar^2}{2mL^2}(n_x^2+n_y^2)$ עם $n_x,n_y\ge1$: היסוד $(1,1)$ עם $2$, והרמה הבאה $(1,2)$
+      ו-$(2,1)$ עם $5$, מנוונת פעמיים.
+    wrongFeedback: 'בכל כיוון $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$ עם $n\ge1$. מצאו את הערך השני בגודלו של $n_x^2+n_y^2$.'
+    commonWrong:
+      - expr: 'pi^2*hbar^2/(m*L^2)'
+        feedback: >-
+          זה $E_{11}$, מצב היסוד: אולי לקחתם $(1,0)$ כמצב היסוד. בבור אינסופי $n=0$ נותן פונקציה שמתאפסת זהותית.
+        misconception: MC-c8-zero-quantum-number-in-well
+      - expr: '2*pi^2*hbar^2/(m*L^2)'
+        feedback: >-
+          $4\cdot\frac{\pi^2\hbar^2}{2mL^2}$ הוא $(2,0)$ או $(0,2)$, שאינם מצבים: בכל כיוון $n\ge1$.
+        misconception: MC-c8-zero-quantum-number-in-well
+    hints: ['חזרו לשיעור 8.2 (הפרדת משתנים) ולשיעור 5.2 (רמות הבור האינסופי).']
+
+  - id: Q-8-review-04
+    type: mc
+    objectives: [OBJ-8.3-1]
+    qualitative: true
+    level: basic
+    prompt: 'איזה מהמצבים הבאים של שני ספינים חצי שזור?'
+    choices:
+      - text: '$\frac{1}{\sqrt2}\left(\ket{{+}{-}}-\ket{{-}{+}}\right)$'
+        correct: true
+        feedback: >-
+          נכון, זה הסינגלט. $C=\frac{1}{\sqrt2}\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, $\det C=\frac12\neq0$.
+      - text: '$\frac{1}{\sqrt2}\left(\ket{{+}{+}}+\ket{{+}{-}}\right)$'
+        feedback: 'מכפלה: $\ket{+}\otimes\ket{{+}x}$. $\det C=\frac12(1\cdot0-1\cdot0)=0$.'
+        misconception: MC-c8-product-test-by-terms
+      - text: '$\frac12\left(\ket{{+}{+}}+\ket{{+}{-}}+\ket{{-}{+}}+\ket{{-}{-}}\right)$'
+        feedback: 'מכפלה: $\ket{{+}x}\otimes\ket{{+}x}$, אף שיש ארבעה איברים. $\det C=\frac14(1-1)=0$.'
+        misconception: MC-c8-product-test-by-terms
+      - text: '$\ket{{+}{-}}$'
+        feedback: >-
+          מכפלה, אף שהספין הכולל בכיוון $z$ מתאפס בו כמו בסינגלט. מתאם בכיוון אחד אינו שזירה.
+        misconception: MC-c8-sz-zero-is-singlet
+    hints: ['חזרו לשיעור 8.3: מבחן הדטרמיננטה.']
+
+  - id: Q-8-review-05
+    type: numeric
+    objectives: [OBJ-8.2-3, OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      לאוסצילטור הרמוני איזוטרופי בשלושה ממדים, כמה מצבים יש ברמה $E=\frac72\hbar\omega$? תשובה מדויקת.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $E=\hbar\omega\left(n_x+n_y+n_z+\frac32\right)$, ולכן $n_x+n_y+n_z=2$: שלוש שלשות מהצורה $(2,0,0)$ ושלוש
+      מהצורה $(1,1,0)$.
+    wrongFeedback: >-
+      כל כיוון הוא אוסצילטור עם $\hbar\omega\left(n+\frac12\right)$. מצאו את $N=n_x+n_y+n_z$ וספרו שלשות סדורות.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3=N+1$ הוא הניוון בשני ממדים, או רק השלשות $(2,0,0)$. גם $(1,1,0)$, $(1,0,1)$, $(0,1,1)$ ברמה הזו.
+        misconception: MC-c8-degeneracy-miscount
+      - value: 10
+        feedback: >-
+          $10$ שלשות מקיימות $N=3$: לקחתם רק $\frac12\hbar\omega$ של אנרגיית יסוד במקום $\frac32\hbar\omega$, אחת לכל כיוון.
+        misconception: MC-c8-one-direction-only
+    hints: ['חזרו לשיעור 8.2 (ניוון) ולשיעור 7.2 (רמות האוסצילטור).']
+
+  - id: Q-8-review-06
+    type: numeric
+    objectives: [OBJ-8.3-3, OBJ-3.1-2]
+    level: mid
+    prompt: >-
+      שני ספינים חצי במצב $\ket\Psi=\frac12\left(\ket{{+}{+}}+i\ket{{+}{-}}+(1+i)\ket{{-}{-}}\right)$. מודדים $\hat S_z$ של
+      שניהם. מהי ההסתברות שהספין השני ייתן $-\frac\hbar2$? תשובה מדויקת.
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $P(+,-)+P(-,-)=\left|\frac i2\right|^2+\left|\frac{1+i}{2}\right|^2=\frac14+\frac24=\frac34$.
+    wrongFeedback: >-
+      ההסתברות לתוצאה משותפת היא $|c|^2$, עם הצמוד המרוכב: $|1+i|^2=2$. סכמו על כל התוצאות שבהן הספין השני $-$.
+    commonWrong:
+      - value: 0.5
+        feedback: '$\frac12=P(-,-)$ בלבד. גם $\ket{{+}{-}}$ נותן $-$ בספין השני, בהסתברות $\frac14$.'
+        misconception: MC-c8-amplitude-as-probability
+      - value: 1.25
+        feedback: >-
+          $\frac{|i+(1+i)|^2}{4}=\frac54>1$: חיברתם אמפליטודות של שתי תוצאות שונות. $\ket{{+}{-}}$ ו-$\ket{{-}{-}}$
+          אורתוגונליים, וההסתברויות שלהם מתחברות.
+        misconception: MC-c8-amplitude-as-probability
+    hints: ['חזרו לשיעור 8.3 (הסתברויות של מדידה משותפת) ולשיעור 3.1 (כלל בורן).']
+
+  - id: Q-8-review-07
+    type: twotier
+    objectives: [OBJ-8.1-3, OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אפשר למדוד בו זמנית את $\hat S_x$ של הספין הראשון ואת $\hat S_z$ של הספין השני, ולקבל ערכים
+      מוגדרים לשניהם.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל $\ket{{+}x}\otimes\ket{+}$ הוא מצב עצמי משותף של $\hat S_x\otimes\hat 1$ ושל $\hat 1\otimes\hat S_z$.
+      - text: לא נכון
+        feedback: >-
+          $\hat S_x$ ו-$\hat S_z$ של אותו ספין אינם ניתנים למדידה משותפת, אבל כאן הם של ספינים שונים:
+          $\hat S_x\otimes\hat 1$ ו-$\hat 1\otimes\hat S_z$ מתחלפים, ויש להם בסיס עצמי משותף.
+        misconception: MC-c8-local-ops-dont-commute
+    reasons:
+      - text: '$[\hat S_x\otimes\hat 1,\ \hat 1\otimes\hat S_z]=0$, ולאופרטורים הרמיטיים מתחלפים יש בסיס משותף של וקטורים עצמיים'
+        correct: true
+        feedback: >-
+          בדיוק: הבסיס $\ket{{\pm}x}\otimes\ket{\pm}$. אי-שוויון רוברטסון נותן כאן $\Delta A\,\Delta B\ge0$, בלי מגבלה.
+      - text: 'הם אינם מתחלפים, כי $[\hat S_x,\hat S_z]=-i\hbar\hat S_y\neq0$'
+        feedback: >-
+          המחליף הזה הוא של שני רכיבים של אותו ספין. $\hat S_x$ של ספין 1 ו-$\hat S_z$ של ספין 2 לא נפגשים אף פעם באותו
+          גורם, והמחליף שלהם אפס.
+        misconception: MC-c8-local-ops-dont-commute
+    hints: ['חזרו לשיעור 8.1 (אופרטורים על תת-מערכות שונות) ולשיעור 3.3 (מדידה משותפת).']
+
+  - id: Q-8-review-08
+    type: expr
+    objectives: [OBJ-8.3-3, OBJ-8.1-2]
+    level: mid
+    prompt: >-
+      $\ket\Psi=\cos a\ket{00}+\sin a\ket{11}$ עם $a$ ממשי. חשבו את $\braket{\sigma_x\otimes\sigma_x}$. (בעזרת a)
+    answer: 'sin(2*a)'
+    answerTex: '$\braket{\sigma_x\otimes\sigma_x}=2\sin a\cos a=\sin2a$'
+    variables: [a]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\sigma_x\otimes\sigma_x$ הופך את שני הקיוביטים: $\ket{00}\leftrightarrow\ket{11}$. לכן
+      $(\sigma_x\otimes\sigma_x)\ket\Psi=\cos a\ket{11}+\sin a\ket{00}$, והמכפלה הפנימית עם $\ket\Psi$ היא $2\sin a\cos a$.
+      לעומת זאת $\braket{\sigma_x\otimes\hat 1}=\braket{\hat 1\otimes\sigma_x}=0$.
+    wrongFeedback: '$\sigma_x\otimes\sigma_x\ket{ij}=\ket{(1-i)(1-j)}$. הפעילו על $\ket\Psi$ וחשבו מכפלה פנימית.'
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $\braket{\sigma_x\otimes\hat 1}\braket{\hat 1\otimes\sigma_x}=0\cdot0$, אבל המצב שזור (ל-$\sin2a\neq0$), וערך התצפית של
+          המכפלה אינו מכפלת ערכי התצפית.
+        misconception: MC-c8-correlation-factorizes
+    hints: ['חזרו לשיעור 8.3 (מתאמים) ולשיעור 8.1 (מכפלה טנסורית של מטריצות).']
+
+  - id: Q-8-review-09
+    type: numeric
+    objectives: [OBJ-8.2-2, OBJ-1.2-3]
+    level: mid
+    prompt: >-
+      אלקטרון בבור אינסופי ריבועי בצלע $L=0.5\ \mathrm{nm}$ עובר מהרמה המעוררת הראשונה למצב היסוד ופולט פוטון. מהו
+      אורך הגל של הפוטון? (ב-nm, שלוש ספרות משמעותיות; $\hbar c=197.327\ \mathrm{eV\,nm}$, $hc=1239.84\ \mathrm{eV\,nm}$,
+      $m_ec^2=0.510999\ \mathrm{MeV}$)
+    answer: 274.765164923
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $275\ \mathrm{nm}$. $E_0=\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}=1.504\ \mathrm{eV}$, $\Delta E=E_{12}-E_{11}=(5-2)E_0=4.51\ \mathrm{eV}$,
+      ו-$\lambda=\frac{hc}{\Delta E}$.
+    wrongFeedback: >-
+      $E_{n_xn_y}=E_0(n_x^2+n_y^2)$ עם $E_0=\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}$. הרמה המעוררת הראשונה $(1,2)$, היסוד $(1,1)$.
+    commonWrong:
+      - value: 164.859098954
+        feedback: >-
+          $165\ \mathrm{nm}$ מתאים ל-$E_{12}=5E_0$ כולו. אנרגיית הפוטון היא ההפרש בין הרמות, $3E_0$.
+      - value: 824.295494769
+        feedback: >-
+          $\Delta E=E_0$ פירושו שהרמות במרווחים שווים, $E\propto n$. בבור אינסופי $E\propto n^2$, ובכיוון $y$ המעבר
+          $2\to1$ הוא $4-1=3$ יחידות של $E_0$.
+        misconception: MC-c5-levels-linear-in-n
+    hints: ['חזרו לשיעור 8.2 (רמות הבור הריבועי) ולשיעור 1.2 (אנרגיה ואורך גל של פוטון).']
+
+  - id: Q-8-review-10
+    type: rank
+    objectives: [OBJ-8.3-2, OBJ-8.1-3]
+    level: mid
+    prompt: >-
+      הוכחה: בסינגלט $\ket S=\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$ מדידה של $\hat S_x$ של שני הספינים נותנת תמיד
+      תוצאות הפוכות.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: flip
+        label: '$\sigma_x$ הופך כל ספין: $(\sigma_x\otimes\sigma_x)\ket{{+}{-}}=\ket{{-}{+}}$ ו-$(\sigma_x\otimes\sigma_x)\ket{{-}{+}}=\ket{{+}{-}}$.'
+      - id: eigen
+        label: 'לכן $(\sigma_x\otimes\sigma_x)\ket S=\frac{1}{\sqrt2}(\ket{{-}{+}}-\ket{{+}{-}})=-\ket S$.'
+      - id: outcomes
+        label: 'הערכים העצמיים של $\sigma_x\otimes\sigma_x$ על $\ket{{\pm}x}\otimes\ket{{\pm}x}$ הם מכפלות התוצאות $(\pm1)(\pm1)$.'
+      - id: conclude
+        label: '$\ket S$ במרחב העצמי של $-1$, ולכן כל תוצאה משותפת היא $(+1,-1)$ או $(-1,+1)$: הפוכות תמיד.'
+    order: [flip, eigen, outcomes, conclude]
+    correctFeedback: >-
+      נכון. אותו טיעון עם $\sigma_y\otimes\sigma_y$ ועם $\sigma_z\otimes\sigma_z$ נותן $-1$, ולכן בסינגלט
+      $\braket{\sigma_i\otimes\sigma_i}=-1$ לכל $i$.
+    wrongFeedback: >-
+      מחשבים קודם את פעולת $\sigma_x\otimes\sigma_x$ על מצבי הבסיס, מסיקים ש-$\ket S$ וקטור עצמי, ורק אז מתרגמים ערך עצמי
+      לתוצאות המדידה.
+    hints: ['חזרו לשיעור 8.3 (הסינגלט) ולשיעור 8.1 (מכפלה טנסורית של מטריצות).']
+
+  - id: Q-8-review-11
+    type: numeric
+    objectives: [OBJ-8.2-3, OBJ-8.2-2]
+    level: exam
+    prompt: >-
+      בבור אינסופי מלבני $0<x<L$, $0<y<2L$, האנרגיות הן $E=\frac{\pi^2\hbar^2}{2mL^2}\left(n_x^2+\frac{n_y^2}{4}\right)$. מהי
+      האנרגיה של הרמה המנוונת הנמוכה ביותר, ביחידות של $\frac{\pi^2\hbar^2}{2mL^2}$? תשובה מדויקת.
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הרמות: $\frac54,\ 2,\ \frac{13}{4},\ \frac{17}{4},\ 5,\ldots$; ב-$5$ נפגשים $(1,4)$ ו-$(2,2)$. ניוון בלי סימטריה
+      $x\leftrightarrow y$, כי יחס הצלעות רציונלי.
+    wrongFeedback: >-
+      רשמו את $n_x^2+\frac{n_y^2}{4}$ לזוגות הקטנים לפי הסדר, וחפשו את הערך הראשון שמופיע פעמיים.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $(1,2)\mapsto1+1=2$, אבל $(2,1)\mapsto4+\frac14$: במלבן ההחלפה $n_x\leftrightarrow n_y$ אינה שומרת אנרגיה.
+        misconception: MC-c8-degeneracy-survives-asymmetry
+    hints: ['חזרו לשיעור 8.2: ניוון וסימטריה.']
+
+  - id: Q-8-review-12
+    type: expr
+    objectives: [OBJ-8.3-3, OBJ-3.2-2]
+    level: exam
+    prompt: >-
+      שני ספינים חצי בסינגלט. A מודד את $\hat S_z$ של הספין הראשון, ו-B את רכיב הספין השני בכיוון
+      $\hat n=(\sin\alpha,0,\cos\alpha)$. מהי ההסתברות ששתי התוצאות יהיו באותו סימן ($++$ או $--$)? (בעזרת alpha)
+    answer: 'sin(alpha/2)^2'
+    answerTex: '$P(\text{same})=\sin^2\frac\alpha2=\frac{1-\cos\alpha}{2}$'
+    variables: [alpha]
+    domain: [0, 3]
+    correctFeedback: >-
+      נכון. $P(+,+)=\left|\frac{1}{\sqrt2}\sin\frac\alpha2\right|^2$ ו-$P(-,-)$ שווה לו, וביחד $\sin^2\frac\alpha2$. בדיקה:
+      ב-$\alpha=0$ אפס (אנטי-מתאם מלא), ב-$\alpha=\frac\pi2$ חצי (אין מתאם).
+    wrongFeedback: >-
+      חשבו $P(+,+)=\left|\left(\bra{+}\otimes\bra{{+}\hat n}\right)\ket S\right|^2$ עם $\ket{{+}\hat n}=\cos\frac\alpha2\ket{+}+\sin\frac\alpha2\ket{-}$,
+      ואת $P(-,-)$ באותו אופן.
+    commonWrong:
+      - expr: 'cos(alpha/2)^2'
+        feedback: >-
+          זו ההסתברות לסימנים הפוכים. בסינגלט ב-$\alpha=0$ התוצאות תמיד הפוכות, ולכן ההסתברות לאותו סימן שם $0$.
+        misconception: MC-c8-singlet-correlated
+      - expr: 'sin(alpha)^2'
+        feedback: >-
+          במצב ספין חצי בכיוון $\hat n$ מופיעה חצי הזווית. עם $\sin^2\alpha$, ב-$\alpha=\pi$ (B מודד ב-$-z$) ההסתברות הייתה
+          $0$, אבל שם התוצאות תמיד באותו סימן.
+        misconception: MC-c3-spin-full-angle
+    hints: ['חזרו לשיעור 8.3 (מדידות משותפות) ולשיעור 3.2 (ספין בכיוון כלשהו).']
+
+  - id: Q-8-review-13
+    type: twotier
+    objectives: [OBJ-8.3-1, OBJ-2.5-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: יש מטריצות אוניטריות $U,V$ בגודל $2\times2$ כך ש-$(\hat U\otimes\hat V)\ket\Psi=\ket{00}$, כאשר
+      $\ket\Psi=\frac12\left(\ket{00}+\ket{01}+\ket{10}-\ket{11}\right)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\ket\Psi$ שזור ($\det C=-\frac12$), ו-$\ket{00}$ מכפלה. החלפת בסיס מקומית לא הופכת מצב שזור למכפלה.
+      - text: נכון
+        feedback: >-
+          $\hat U\otimes\hat V$ מעביר את מטריצת המקדמים ל-$UCV^T$, ו-$|\det(UCV^T)|=|\det C|=\frac12$. ל-$\ket{00}$
+          $\det C=0$. אין $U,V$ כאלה.
+        misconception: MC-c8-entanglement-basis-dependent
+    reasons:
+      - text: '$|\det C|$ נשמר תחת $\hat U\otimes\hat V$, כי $|\det U|=|\det V|=1$; כאן $|\det C|=\frac12$ ול-$\ket{00}$ הוא $0$'
+        correct: true
+        feedback: >-
+          בדיוק. אוניטרי שאינו מקומי כן יכול: האופרטור שמכפיל את $\ket{11}$ ב-$-1$ ומשאיר את שאר וקטורי הבסיס מעביר את
+          $\ket\Psi$ ל-$\frac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})=\ket{{+}x}\otimes\ket{{+}x}$. הוא פועל על שני הקיוביטים
+          יחד, ואי אפשר לכתוב אותו כ-$\hat U\otimes\hat V$.
+      - text: 'כל מצב מנורמל אפשר להעביר לכל מצב אחר באוניטרי, ולכן גם ב-$\hat U\otimes\hat V$'
+        feedback: >-
+          הטענה הראשונה נכונה לאוניטרי כללי על המרחב הארבעה-ממדי, אבל $\hat U\otimes\hat V$ הוא משפחה קטנה בהרבה, שלא
+          משנה את מידת השזירה.
+        misconception: MC-c8-any-unitary-preserves-product
+      - text: 'במעבר לבסיס $\ket{\pm x}$ בשני הקיוביטים המצב הופך למכפלה'
+        feedback: >-
+          חשבו: במעבר לבסיס $\ket{\pm x}$ בשני הקיוביטים $\ket\Psi$ נשאר בדיוק אותו וקטור מקדמים,
+          $\frac12(1,1,1,-1)$, ועדיין שזור.
+        misconception: MC-c8-entanglement-basis-dependent
+    hints: ['חזרו לשיעור 8.3 (שזירה אינה תלויה בבסיס מקומי) ולשיעור 2.5 (מעבר בין בסיסים).']
+
+  - id: Q-8-review-14
+    type: expr
+    objectives: [OBJ-8.1-3, OBJ-3.5-1]
+    level: exam
+    prompt: >-
+      שני ספינים חצי בשדה מגנטי אחיד, בלי צימוד ביניהם: $\hat H=\omega\left(\hat S_z\otimes\hat 1+\hat 1\otimes\hat S_z\right)$.
+      ב-$t=0$ המצב $\ket{{+}x}\otimes\ket{{+}x}$. מהי ההסתברות למצוא את שניהם ב-$\ket{{+}x}$ בזמן $t$? (בעזרת omega, t)
+    answer: 'cos(omega*t/2)^4'
+    answerTex: '$P(t)=\cos^4\frac{\omega t}{2}$'
+    variables: [omega, t]
+    domain: [0.2, 2]
+    correctFeedback: >-
+      נכון. שני האיברים של $\hat H$ פועלים על ספינים שונים ומתחלפים, ולכן
+      $e^{-i\hat Ht/\hbar}=e^{-i\omega t\hat S_z/\hbar}\otimes e^{-i\omega t\hat S_z/\hbar}$: המצב נשאר מכפלה, וכל ספין נוקף לבד.
+      לכל אחד $|\braket{{+}x|\psi(t)}|^2=\cos^2\frac{\omega t}{2}$, והמשותפת היא המכפלה.
+    wrongFeedback: >-
+      פרקו את אופרטור ההתפתחות למכפלה טנסורית של אופרטורי התפתחות של כל ספין. חשבו את ההסתברות של ספין אחד
+      ($\ket{{+}x}\to\frac{1}{\sqrt2}(e^{-i\omega t/2}\ket{+}+e^{i\omega t/2}\ket{-})$) והכפילו.
+    commonWrong:
+      - expr: 'cos(omega*t/2)^2'
+        feedback: >-
+          זו ההסתברות של ספין אחד. השאלה על שני הספינים יחד, ובמצב מכפלה ההסתברויות מוכפלות.
+      - expr: 'cos(omega*t/4)^4'
+        feedback: >-
+          הספין נוקף בתדירות $\omega$: הפאזה היחסית בין $\ket+$ ל-$\ket-$ היא $e^{i\omega t}$, ולכן
+          $|\braket{{+}x|\psi(t)}|^2=\cos^2\frac{\omega t}{2}$, לא $\cos^2\frac{\omega t}{4}$.
+        misconception: MC-c3-precession-half-frequency
+    hints: ['חזרו לשיעור 8.1 (אופרטורים על תת-מערכות מתחלפים) ולשיעור 3.5 (נקיפת ספין).']

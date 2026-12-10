@@ -1,0 +1,331 @@
+# Chapter 1 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Historical-physics problems: photon counting and the photoelectric effect, the Compton shift, a hydrogen-like ion
+# in the Bohr model with de Broglie wavelengths. 25 points each, at least one open part with a model solution.
+# Every number recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1-exam-1
+    type: exam
+    title: פוטונים מלייזר ירוק
+    prompt: >-
+      לייזר ירוק בהספק $P=5.00\ \mathrm{mW}$ ובאורך גל $\lambda=532\ \mathrm{nm}$ מאיר קתודה של צזיום, שפונקציית העבודה
+      שלה $W=2.14\ \mathrm{eV}$. נתונים: $hc=1239.84\ \mathrm{eV\,nm}$ ו-$1\ \mathrm{eV}=1.602176634\times10^{-19}\ \mathrm{J}$.
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-1.2-3]
+        prompt: >-
+          כמה פוטונים בשנייה פולט הלייזר? תשובה בשנייה בחזקת מינוס אחת, שלוש ספרות משמעותיות (אפשר לכתוב בכתיב 1.23e10).
+        answer: 1.33907715012e+16
+        unit: 1/s
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $h\nu=\frac{1239.84}{532}=2.3305\ \mathrm{eV}=3.734\times10^{-19}\ \mathrm{J}$, ו-$\frac{P}{h\nu}=\frac{5\times10^{-3}}{3.734\times10^{-19}}\approx1.34\times10^{16}\ \mathrm{s^{-1}}$.
+        wrongFeedback: 'חלקו את ההספק באנרגיה של פוטון אחד, אחרי שהמרתם אותה לג׳אול.'
+        commonWrong:
+          - value: 8.4136555758e+16
+            feedback: 'השתמשתם ב-$\hbar c$, ולכן אנרגיית הפוטון קטנה פי $2\pi$ ומספר הפוטונים גדול פי $2\pi$.'
+            misconception: MC-c1-hbar-for-h
+          - value: 0.00214543812105
+            feedback: 'חילקתם וואטים באלקטרון-וולטים. המירו את אנרגיית הפוטון לג׳אול: $1\ \mathrm{eV}=1.602\times10^{-19}\ \mathrm{J}$.'
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-1.2-1]
+        prompt: 'מהו מתח העצירה של האלקטרונים הנפלטים? תשובה בוולט, שלוש ספרות משמעותיות.'
+        answer: 0.190526315789
+        unit: V
+        tolerance: 0.005
+        correctFeedback: 'נכון. $eV_0=h\nu-W=2.3305-2.14=0.1905\ \mathrm{eV}$, ולכן $V_0\approx0.191\ \mathrm{V}$.'
+        wrongFeedback: '$eV_0=K_{\max}=h\nu-W$.'
+        commonWrong:
+          - value: 2.33052631579
+            feedback: 'זו אנרגיית הפוטון. מתח העצירה מודד את האנרגיה הקינטית המרבית, $h\nu-W$.'
+            misconception: MC-c1-forget-work-function
+          - value: 4.47052631579
+            feedback: 'הוספתם את פונקציית העבודה. האלקטרון מאבד אותה ביציאה מהמתכת.'
+            misconception: MC-c1-forget-work-function
+
+      - label: ג
+        points: 9
+        type: open
+        objectives: [OBJ-1.2-1]
+        prompt: >-
+          מחלישים את הקרן להספק $1.00\ \mathrm{nW}$ ומפזרים אותה באחידות על $1.00\ \mathrm{cm^2}$ של הקתודה. בתמונה הגלית
+          הקלאסית אלקטרון אוסף אנרגיה רק מהשטח של אטום אחד, $(0.100\ \mathrm{nm})^2$. הראו שלפי התמונה הזו צריכים לעבור
+          שבועות עד שאלקטרון כלשהו ייפלט, והסבירו בעזרת פוטונים מדוע בניסוי הפליטה מתחילה מיד.
+        solution:
+          - kind: given
+            text: >-
+              $P=1.00\times10^{-9}\ \mathrm{W}$ על $A=1.00\times10^{-4}\ \mathrm{m^2}$; שטח האיסוף של אלקטרון
+              $a=10^{-20}\ \mathrm{m^2}$; $W=2.14\ \mathrm{eV}=3.43\times10^{-19}\ \mathrm{J}$; $h\nu=2.33\ \mathrm{eV}$.
+          - kind: goal
+            text: 'זמן ההשהיה הקלאסי עד שאלקטרון צובר את $W$, והסבר להיעדר ההשהיה.'
+          - kind: idea
+            text: >-
+              בתמונה הגלית האנרגיה זורמת ברציפות, בקצב $Ia$ לכל אלקטרון. האלקטרון יכול לצאת רק אחרי שצבר לפחות $W$.
+          - kind: computation
+            text: >-
+              עוצמה $I=\frac{P}{A}=\frac{10^{-9}}{10^{-4}}=10^{-5}\ \mathrm{W/m^2}$, והספק לאלקטרון $Ia=10^{-5}\cdot10^{-20}=10^{-25}\ \mathrm{W}$.
+          - kind: computation
+            text: >-
+              $t=\frac{W}{Ia}=\frac{3.43\times10^{-19}\ \mathrm{J}}{10^{-25}\ \mathrm{W}}=3.43\times10^{6}\ \mathrm{s}$, כ-$40$ ימים.
+          - kind: step
+            text: >-
+              בתמונת הפוטונים הקרן היא זרם של $\frac{P}{h\nu}=\frac{10^{-9}}{3.73\times10^{-19}}\approx2.7\times10^{9}$ פוטונים
+              בשנייה. כל פוטון נבלע כולו באלקטרון אחד ומוסר לו בבת אחת $2.33\ \mathrm{eV}>W$, ולכן הפליטה הראשונה קורה עם
+              הפוטון הנבלע הראשון. העוצמה הנמוכה מקטינה רק את קצב הפליטות.
+          - kind: check
+            text: >-
+              יחידות: $\frac{\mathrm{J}}{\mathrm{W}}=\mathrm{s}$. לורנס וביימס (1928) מדדו שהפליטה מתחילה פחות מ-$3\times10^{-9}\ \mathrm{s}$
+              אחרי תחילת ההארה, בניגוד מוחלט לעשרות ימים.
+          - kind: result
+            text: >-
+              קלאסית $t\approx3.4\times10^{6}\ \mathrm{s}\approx40$ ימים; בפועל הפליטה מיידית, כי האנרגיה מגיעה במנות $h\nu$
+              ולא מצטברת בהדרגה.
+        rubric:
+          - text: מחשבים את העוצמה ואת ההספק שאלקטרון אחד אוסף בתמונה הקלאסית
+            weight: 2
+          - text: ממירים את פונקציית העבודה לג׳אול ומקבלים זמן של כ-3.4 מיליון שניות (שבועות)
+            weight: 3
+          - text: מסבירים שפוטון נבלע כולו באלקטרון אחד ומוסר את כל האנרגיה בבת אחת
+            weight: 3
+          - text: מציינים שהעוצמה הנמוכה משפיעה רק על קצב הפליטה ולא על זמן ההתחלה
+            weight: 1
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-1.2-1]
+        prompt: 'מכפילים את הספק הלייזר, באותו אורך גל. נכון או לא נכון: מתח העצירה גדל.'
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: 'נכון. $V_0=\frac{h\nu-W}{e}$ נשאר $0.191\ \mathrm{V}$; הזרם מוכפל.'
+          - text: נכון
+            feedback: 'מתח העצירה תלוי בתדירות ובפונקציית העבודה בלבד. הכפלת ההספק מכפילה את מספר הפוטונים.'
+            misconception: MC-c1-intensity-raises-energy
+        reasons:
+          - text: 'הכפלת ההספק מכפילה את מספר הפוטונים בשנייה, אבל לא את האנרגיה של כל פוטון'
+            correct: true
+            feedback: 'בדיוק. כל אלקטרון עדיין בולע פוטון אחד של $2.33\ \mathrm{eV}$.'
+          - text: 'שדה חשמלי חזק יותר מאיץ את האלקטרונים יותר'
+            feedback: 'זה הניבוי הקלאסי, שהמדידה הפריכה.'
+            misconception: MC-c1-intensity-raises-energy
+
+  - id: Q-1-exam-2
+    type: exam
+    title: הסחת קומפטון
+    prompt: >-
+      קרני רנטגן באורך גל $\lambda=0.0710\ \mathrm{nm}$ פוגעות בגרפיט ומתפזרות מאלקטרונים שאפשר להתייחס אליהם כחופשיים
+      ונחים. נתונים: $hc=1239.84\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-1.2-2]
+        prompt: >-
+          גזרו משימור אנרגיה ותנע את אורך הגל $\lambda'$ של פוטון שהתפזר בזווית $\theta$:
+          $\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$.
+        solution:
+          - kind: given
+            text: >-
+              לפני: פוטון עם תנע $p=\frac{h}{\lambda}$ ואנרגיה $pc$, אלקטרון נח עם אנרגיה $m_ec^2$. אחרי: פוטון עם תנע
+              $p'=\frac{h}{\lambda'}$ בזווית $\theta$, ואלקטרון עם תנע $\vec p_e$ ואנרגיה $E_e=\sqrt{(p_ec)^2+(m_ec^2)^2}$.
+          - kind: goal
+            text: '$\lambda''-\lambda=\frac{h}{m_ec}(1-\cos\theta)$.'
+          - kind: idea
+            text: >-
+              זו התנגשות אלסטית של שני חלקיקים: הפוטון עם $E=pc$ והאלקטרון היחסותי. מבטלים את המשתנים של האלקטרון,
+              $p_e$ בעזרת שימור התנע ו-$E_e$ בהעלאה בריבוע של שימור האנרגיה.
+          - kind: step
+            text: >-
+              שימור תנע: $\vec p_e=\vec p-\vec p\,'$. מכפלה סקלרית של הווקטור בעצמו (משפט הקוסינוסים):
+              $p_e^2=p^2+{p'}^2-2pp'\cos\theta$.
+          - kind: step
+            text: >-
+              שימור אנרגיה: $pc+m_ec^2=p'c+E_e$, כלומר $E_e=(p-p')c+m_ec^2$. מעלים בריבוע:
+              $(p-p')^2c^2+2(p-p')m_ec^3+(m_ec^2)^2=(p_ec)^2+(m_ec^2)^2$.
+          - kind: computation
+            text: >-
+              מציבים את $p_e^2$: $(p^2+{p'}^2-2pp')c^2+2(p-p')m_ec^3=(p^2+{p'}^2-2pp'\cos\theta)c^2$, ומצמצמים:
+              $m_ec\,(p-p')=pp'(1-\cos\theta)$.
+          - kind: computation
+            text: >-
+              מחלקים ב-$m_ec\,pp'$: $\frac{1}{p'}-\frac1p=\frac{1-\cos\theta}{m_ec}$. עם $\frac1p=\frac{\lambda}{h}$ ו-$\frac{1}{p'}=\frac{\lambda'}{h}$
+              מקבלים $\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$.
+          - kind: check
+            text: >-
+              ב-$\theta=0$ ההסחה אפס (אין פיזור); המרבית ב-$\theta=\pi$, $2\frac{h}{m_ec}$. בערכים:
+              $\frac{h}{m_ec}=\frac{hc}{m_ec^2}=\frac{1239.84}{510999}\ \mathrm{nm}=2.42631\times10^{-3}\ \mathrm{nm}$, ואינו תלוי ב-$\lambda$.
+          - kind: result
+            text: '$\lambda''-\lambda=\frac{h}{m_ec}(1-\cos\theta)$, עם $\frac{h}{m_ec}=2.43\ \mathrm{pm}$.'
+        rubric:
+          - text: כותבים שימור אנרגיה עם האנרגיה היחסותית של האלקטרון ועם E = pc לפוטון
+            weight: 2
+          - text: כותבים שימור תנע כווקטורים ומקבלים את p_e בריבוע ממשפט הקוסינוסים
+            weight: 2
+          - text: מבטלים את משתני האלקטרון ומגיעים ל-m_e c (p − p') = p p' (1 − cos θ)
+            weight: 4
+          - text: עוברים לאורכי גל ובודקים את המקרים θ = 0 ו-θ = π
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-1.2-2]
+        prompt: 'מהי ההסחה באורך הגל של פוטון שהתפזר בזווית $120^\circ$? תשובה ב-pm, שלוש ספרות משמעותיות.'
+        answer: 3.63945917702
+        unit: pm
+        tolerance: 0.005
+        correctFeedback: 'נכון. $1-\cos120^\circ=1.5$, ו-$1.5\cdot2.42631\ \mathrm{pm}\approx3.64\ \mathrm{pm}$.'
+        wrongFeedback: '$\Delta\lambda=\frac{h}{m_ec}(1-\cos\theta)$, עם $\cos120^\circ=-\frac12$.'
+        commonWrong:
+          - value: 1.21315305901
+            feedback: 'השתמשתם ב-$1+\cos\theta=0.5$. הגורם הוא $1-\cos\theta=1.5$.'
+            misconception: MC-c1-compton-sign
+
+      - label: ג
+        points: 6
+        type: numeric
+        objectives: [OBJ-1.2-2, OBJ-1.2-3]
+        prompt: >-
+          מהי האנרגיה הקינטית של האלקטרון במקרה שהפוטון התפזר בזווית $120^\circ$? תשובה ב-eV, שלוש ספרות משמעותיות.
+        answer: 851.482375804
+        unit: eV
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\lambda'=0.0746395\ \mathrm{nm}$, $\frac{hc}{\lambda}=17462.5\ \mathrm{eV}$, $\frac{hc}{\lambda'}=16611.1\ \mathrm{eV}$, ו-$K_e=851\ \mathrm{eV}$.
+        wrongFeedback: 'שימור אנרגיה: $K_e=\frac{hc}{\lambda}-\frac{hc}{\lambda''}$. אל תעגלו את $\lambda''$ לפני החיסור.'
+        commonWrong:
+          - value: 293.363841796
+            feedback: 'זה עם $1+\cos\theta$ בנוסחת ההסחה. הגורם הנכון הוא $1-\cos\theta$.'
+            misconception: MC-c1-compton-sign
+          - value: 577.033739803
+            feedback: 'זה בזווית $90^\circ$ ($\Delta\lambda=\lambda_C$). ב-$120^\circ$ ההסחה $1.5\lambda_C$.'
+
+      - label: ד
+        points: 4
+        type: mc
+        objectives: [OBJ-1.2-2]
+        prompt: 'אילו הפיזור היה מפרוטונים חופשיים ונחים במקום מאלקטרונים, מה הייתה ההסחה המרבית באורך הגל?'
+        choices:
+          - text: 'קטנה פי $\frac{m_p}{m_e}\approx1836$, כ-$2.6\ \mathrm{fm}$'
+            correct: true
+            feedback: 'נכון. $2\frac{h}{m_pc}=2\cdot1.32\ \mathrm{fm}$: ההסחה הפוכה למסה של החלקיק שנרתע, ולכן אינה מורגשת.'
+          - text: 'אותה הסחה, $4.85\ \mathrm{pm}$, כי היא תלויה רק בזווית'
+            feedback: 'ההסחה היא $\frac{h}{mc}(1-\cos\theta)$, עם המסה של החלקיק המפזר.'
+          - text: 'גדולה פי $1836$, כי לפרוטון תנע גדול יותר'
+            feedback: 'חלקיק כבד יותר נרתע פחות ולוקח פחות אנרגיה: ההסחה קטנה, לא גדלה.'
+          - text: 'קטנה פי $\sqrt{1836}\approx43$'
+            feedback: 'ההסחה הפוכה למסה עצמה, לא לשורש שלה: $\frac{h}{m_pc}$.'
+
+  - id: Q-1-exam-3
+    type: exam
+    title: יון דמוי-מימן וגלי דה-ברויי
+    prompt: >-
+      אלקטרון במסה $m$ נע במסלול מעגלי סביב גרעין נקודתי כבד מאוד עם מטען $Ze$. נסמן $k=\frac{e^2}{4\pi\varepsilon_0}$, כך
+      שהכוח הוא $\frac{Zk}{r^2}$, ונניח כמו בוהר שהתנע הזוויתי הוא $mvr=n\hbar$. נתונים: $a_0=\frac{\hbar^2}{mk}=0.0529177\ \mathrm{nm}$,
+      $\frac{mk^2}{2\hbar^2}=13.6057\ \mathrm{eV}$, $hc=1239.84\ \mathrm{eV\,nm}$, ו-$\alpha=\frac{k}{\hbar c}\approx\frac{1}{137}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-1.3-2]
+        prompt: 'גזרו את הרדיוס $r_n$ ואת האנרגיה $E_n$ של המסלול ה-$n$-י, והביעו אותם בעזרת $a_0$ ו-$13.6057\ \mathrm{eV}$.'
+        solution:
+          - kind: given
+            text: 'כוח מרכזי $\frac{Zk}{r^2}$, אנרגיה פוטנציאלית $-\frac{Zk}{r}$, ותנאי בוהר $mvr=n\hbar$.'
+          - kind: goal
+            text: '$r_n$ ו-$E_n$ כפונקציה של $n$ ו-$Z$.'
+          - kind: idea
+            text: >-
+              משוואת התנועה המעגלית ותנאי הקוונטיזציה הן שתי משוואות בשני הנעלמים $v$ ו-$r$. אחרי שמוצאים את $r_n$, האנרגיה
+              יוצאת מהקשר בין הקינטית לפוטנציאלית במסלול מעגלי.
+          - kind: step
+            text: 'משוואת התנועה: $\frac{mv^2}{r}=\frac{Zk}{r^2}$, כלומר $mv^2r=Zk$.'
+          - kind: computation
+            text: >-
+              מתנאי בוהר $v=\frac{n\hbar}{mr}$. הצבה: $\frac{n^2\hbar^2}{mr}=Zk$, ולכן $r_n=\frac{n^2\hbar^2}{Zmk}=\frac{n^2}{Z}a_0$.
+          - kind: computation
+            text: >-
+              ממשוואת התנועה $\frac12mv^2=\frac{Zk}{2r}$, ולכן $E=\frac12mv^2-\frac{Zk}{r}=-\frac{Zk}{2r_n}=-\frac{Z^2mk^2}{2\hbar^2n^2}=-\frac{Z^2\cdot13.6057\ \mathrm{eV}}{n^2}$.
+          - kind: check
+            text: >-
+              ב-$Z=1$ חוזרים למימן. ל-$\mathrm{He}^+$: $E_1=-54.4\ \mathrm{eV}$ ו-$r_1=\frac{a_0}{2}=0.0265\ \mathrm{nm}$. גורם $Z$ אחד
+              באנרגיה בא מהמטען, ועוד אחד מהרדיוס הקטן פי $Z$.
+          - kind: result
+            text: '$r_n=\frac{n^2}{Z}a_0$, $E_n=-\frac{Z^2}{n^2}\cdot13.6057\ \mathrm{eV}$.'
+        rubric:
+          - text: כותבים את משוואת התנועה המעגלית עם הכוח Zk/r² ואת תנאי בוהר
+            weight: 2
+          - text: מבטלים את v ומקבלים r_n = n² a₀ / Z
+            weight: 3
+          - text: מחשבים את האנרגיה הכוללת, קינטית ועוד פוטנציאלית, ומקבלים −Zk/(2r_n)
+            weight: 3
+          - text: מגיעים ל-E_n = −Z²·13.6 eV/n² ובודקים את המקרה Z = 1
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: expr
+        objectives: [OBJ-1.3-2]
+        prompt: 'כתבו את היחס $\frac{v_n}{c}$ בין מהירות האלקטרון במסלול ה-$n$-י למהירות האור (בעזרת Z, alpha, n).'
+        answer: 'Z*alpha/n'
+        answerTex: '$\frac{v_n}{c}=\frac{Z\alpha}{n}$'
+        variables: [Z, alpha, n]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $v_n=\frac{n\hbar}{mr_n}=\frac{n\hbar Z}{mn^2a_0}=\frac{Zk}{n\hbar}$, ולכן $\frac{v_n}{c}=\frac{Zk}{n\hbar c}=\frac{Z\alpha}{n}$.
+          ב-$Z$ גדול המהירות מתקרבת ל-$c$, והמודל הלא-יחסותי נשבר.
+        wrongFeedback: 'הציבו את $r_n$ בתנאי בוהר: $v_n=\frac{n\hbar}{mr_n}$, והשתמשו ב-$a_0=\frac{\hbar^2}{mk}$.'
+        commonWrong:
+          - expr: 'alpha/n'
+            feedback: 'זו המהירות במימן. ביון עם מטען $Ze$ הרדיוס קטן פי $Z$, והמהירות גדלה פי $Z$.'
+            misconception: MC-c1-hydrogen-like-forget-z
+          - expr: 'Z^2*alpha/n'
+            feedback: '$Z^2$ מופיע באנרגיה, $\frac12mv^2=\frac{Zk}{2r_n}$. המהירות היא שורש שלה: גורם $Z$ אחד.'
+
+      - label: ג
+        points: 6
+        type: numeric
+        objectives: [OBJ-1.4-3, OBJ-1.3-2]
+        prompt: >-
+          לפי התמונה של דה-ברויי, מהו אורך הגל של האלקטרון במסלול $n=3$ של היון $\mathrm{He}^+$ ($Z=2$)? תשובה ב-nm, שלוש
+          ספרות משמעותיות.
+        answer: 0.498737572695
+        unit: nm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $r_3=\frac92a_0$, ועל ההיקף נכנסים שלושה אורכי גל: $\lambda=\frac{2\pi r_3}{3}=3\pi a_0\approx0.499\ \mathrm{nm}$.
+          בדיקה: $\frac{h}{mv_3}$ עם $v_3=\frac{2\alpha c}{3}$ נותן אותו מספר.
+        wrongFeedback: 'מצאו את $r_3$ מסעיף א, ואז $2\pi r_n=n\lambda$.'
+        commonWrong:
+          - value: 0.997475145389
+            feedback: 'השתמשתם ב-$r_3=9a_0$, הרדיוס של המימן. ביון עם $Z=2$ הרדיוס קטן פי $2$.'
+            misconception: MC-c1-hydrogen-like-forget-z
+          - value: 1.49621271808
+            feedback: 'זה כל ההיקף של המסלול. במסלול $n=3$ נכנסים בו שלושה אורכי גל.'
+            misconception: MC-c1-one-wavelength-per-orbit
+
+      - label: ד
+        points: 4
+        type: numeric
+        objectives: [OBJ-1.3-1, OBJ-1.3-2]
+        prompt: 'מהו אורך הגל של הקו שהיון $\mathrm{He}^+$ פולט במעבר $n=3\to n=2$? תשובה ב-nm, שלוש ספרות משמעותיות.'
+        answer: 164.027723675
+        unit: nm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $h\nu=4\cdot13.6057\left(\frac14-\frac19\right)=7.5587\ \mathrm{eV}$, ו-$\lambda=\frac{1239.84}{7.5587}\approx164\ \mathrm{nm}$:
+          פי $Z^2=4$ קצר מ-$H_\alpha$.
+        wrongFeedback: '$h\nu=E_3-E_2$ עם $E_n=-\frac{Z^2\cdot13.6057\ \mathrm{eV}}{n^2}$.'
+        commonWrong:
+          - value: 656.110894699
+            feedback: 'זה הקו $H_\alpha$ של המימן. ב-$\mathrm{He}^+$ הרמות עמוקות פי $Z^2=4$.'
+            misconception: MC-c1-hydrogen-like-forget-z
+          - value: 328.055447349
+            feedback: 'הכפלתם ב-$Z$ ולא ב-$Z^2$: גם הרדיוס קטן פי $Z$.'
+            misconception: MC-c1-z-not-squared

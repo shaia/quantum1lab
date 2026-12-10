@@ -1,0 +1,44 @@
+# Terms first defined in lesson 1.1 (black-body radiation and Planck's hypothesis).
+- id: black-body
+  term: גוף שחור
+  en: black body
+  definition: >-
+    גוף שבולע את כל הקרינה שפוגעת בו, בכל אורך גל. בשיווי משקל תרמי הספקטרום של הקרינה שהוא פולט תלוי רק בטמפרטורה
+    שלו, ולא בחומר. מודל מעשי: חלל סגור עם חור קטן.
+  reject: []
+  lesson: '1.1'
+- id: planck-constant
+  term: קבוע פלאנק
+  en: Planck's constant
+  symbol: 'h'
+  definition: >-
+    הקבוע שקושר אנרגיה לתדירות: מתנד בתדירות $\nu$ מחליף אנרגיה במנות $h\nu$. $h=6.62607015\times10^{-34}\ \mathrm{J\,s}=4.135667696\times10^{-15}\ \mathrm{eV\,s}$,
+    ו-$hc=1239.84\ \mathrm{eV\,nm}$. הקבוע המצומצם הוא $\hbar=\frac{h}{2\pi}$, עם $\hbar c=197.327\ \mathrm{eV\,nm}$.
+  reject: ['קבוע פלנק']
+  lesson: '1.1'
+- id: ultraviolet-catastrophe
+  term: הקטסטרופה האולטרה-סגולית
+  en: ultraviolet catastrophe
+  definition: >-
+    הניבוי של ריילי-ג׳ינס, $u(\nu)=\frac{8\pi\nu^2}{c^3}k_BT$, שגדל בלי חסם בתדירויות גבוהות, כך שהאנרגיה הכוללת בחלל
+    אינסופית. היא נובעת מחלוקה שווה, $k_BT$ לכל אופן, יחד עם מספר אופנים שגדל כמו $\nu^2$.
+  reject: []
+  lesson: '1.1'
+- id: wien-displacement-law
+  term: חוק ההעתקה של וין
+  en: Wien's displacement law
+  symbol: '\lambda_{\max}T=b'
+  definition: >-
+    אורך הגל שבו הספקטרום של גוף שחור לפי אורך גל מגיע לשיא הפוך לטמפרטורה המוחלטת: $\lambda_{\max}T=b$, עם
+    $b=2.897771955\times10^{-3}\ \mathrm{m\,K}$.
+  reject: []
+  lesson: '1.1'
+- id: stefan-boltzmann-law
+  term: חוק סטפן-בולצמן
+  en: Stefan–Boltzmann law
+  symbol: 'j=\sigma T^4'
+  definition: >-
+    ההספק שגוף שחור קורן ליחידת שטח: $j=\sigma T^4$, עם $\sigma=5.670374419\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$ ו-$T$
+    בקלווין.
+  reject: []
+  lesson: '1.1'

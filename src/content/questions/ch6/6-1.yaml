@@ -1,0 +1,398 @@
+# Lesson 6.1 — the probability current and the continuity equation.
+# Objectives (src/course.ts):
+#   OBJ-6.1-1  derive the continuity equation and define the probability current
+#   OBJ-6.1-2  compute the current of a plane wave, a standing wave and a real wave function
+#   OBJ-6.1-3  define R and T as ratios of currents and explain why R + T = 1
+# Convention: j = (hbar/m) Im(psi* psi'), rho = |psi|^2. Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6.1-current-forms
+    type: multi
+    objectives: [OBJ-6.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      סמנו את כל הביטויים השווים לזרם ההסתברות $j(x,t)$ של פונקציית גל $\psi(x,t)$ של חלקיק במסה $m$ (הגרש מסמן
+      נגזרת לפי $x$).
+    choices:
+      - text: '$\frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\psi''\right)$'
+        correct: true
+        feedback: 'נכון. זו ההגדרה של הקורס.'
+      - text: '$\frac{\hbar}{2mi}\left(\psi^*\psi''-\psi\,\psi^{*\prime}\right)$'
+        correct: true
+        feedback: >-
+          נכון. $\psi\,\psi^{*\prime}$ הוא הצמוד של $\psi^*\psi'$, וההפרש $z-z^*=2i\,\mathrm{Im}\,z$. זו הצורה שיוצאת
+          ישירות מהגזירה של משוואת הרציפות.
+      - text: '$\frac{1}{m}\,\mathrm{Re}\left(\psi^*\hat p\,\psi\right)$ עם $\hat p=-i\hbar\,\partial_x$'
+        correct: true
+        feedback: >-
+          נכון. $\mathrm{Re}\left(-i\hbar\,\psi^*\psi'\right)=\hbar\,\mathrm{Im}\left(\psi^*\psi'\right)$. כך רואים שהזרם הוא
+          "צפיפות התנע חלקי המסה".
+      - text: '$\frac{\hbar}{m}\,\mathrm{Re}\left(\psi^*\psi''\right)$'
+        feedback: >-
+          $\mathrm{Re}(\psi^*\psi')=\frac12\partial_x|\psi|^2$: זו נגזרת של הצפיפות, לא זרם. לגל מישורי $e^{ikx}$ היא
+          אפס, אף שהוא נושא זרם $\frac{\hbar k}{m}$.
+        misconception: MC-c6-density-means-current
+      - text: '$\frac{\hbar}{m}\,\mathrm{Im}\left(\psi\,\psi^{*\prime}\right)$'
+        feedback: >-
+          זה מינוס הזרם: $\psi\,\psi^{*\prime}=\left(\psi^*\psi'\right)^*$. לגל $e^{ikx}$ הוא נותן $-\frac{\hbar k}{m}$, זרם
+          שמאלה לגל שנע ימינה.
+        misconception: MC-c6-continuity-sign
+    hints: ['התחילו מ-$\mathrm{Re}(-iz)=\mathrm{Im}\,z$ ומ-$z-z^*=2i\,\mathrm{Im}\,z$.']
+
+  - id: Q-6.1-rate-in-interval
+    type: numeric
+    objectives: [OBJ-6.1-1]
+    level: basic
+    prompt: >-
+      ברגע מסוים זרם ההסתברות של חלקיק הוא $j(0)=5\times10^{3}\ \mathrm{s^{-1}}$ בנקודה $x=0$ ו-$j(L)=2\times10^{3}\ \mathrm{s^{-1}}$
+      בנקודה $x=L$. מהו באותו רגע קצב השינוי $\frac{dP}{dt}$ של ההסתברות למצוא את החלקיק בקטע $[0,L]$? (ב-$\mathrm{s^{-1}}$,
+      תשובה מדויקת)
+    answer: 3000
+    unit: 's⁻¹'
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מאינטגרציה של $\partial_t\rho+\partial_xj=0$ על $[0,L]$: $\frac{dP}{dt}=j(0)-j(L)=3\times10^3\ \mathrm{s^{-1}}$.
+      נכנס משמאל יותר ממה שיוצא מימין, וההסתברות בקטע גדלה.
+    wrongFeedback: >-
+      בצעו אינטגרציה של משוואת הרציפות על הקטע: $\frac{d}{dt}\int_0^L\rho\,dx=-\int_0^L\partial_xj\,dx$.
+    commonWrong:
+      - value: -3000
+        feedback: >-
+          $j(L)-j(0)$: סימן הפוך. $\partial_t\rho=-\partial_xj$, וזרם חיובי בקצה הימני מוציא הסתברות מהקטע.
+        misconception: MC-c6-continuity-sign
+      - value: 7000
+        feedback: >-
+          חיברתם את הזרמים. בקצה $x=0$ הזרם החיובי מכניס הסתברות, ובקצה $x=L$ הוא מוציא: מחסרים.
+        misconception: MC-c6-continuity-sign
+    hints: ['$\int_0^L\partial_xj\,dx=j(L)-j(0)$.']
+
+  - id: Q-6.1-plane-wave
+    type: expr
+    objectives: [OBJ-6.1-2]
+    level: basic
+    prompt: >-
+      חשבו את זרם ההסתברות של הגל המישורי $\psi(x)=Ae^{ikx}$ עם $A>0$ ממשי (בעזרת hbar, k, m, A).
+    answer: 'hbar*k*A^2/m'
+    answerTex: '$j=\frac{\hbar k}{m}A^2$'
+    variables: [hbar, k, m, A]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi^*\psi'=A e^{-ikx}\cdot ikAe^{ikx}=ikA^2$, ו-$\frac{\hbar}{m}\mathrm{Im}(ikA^2)=\frac{\hbar k}{m}A^2$: הצפיפות
+      $A^2$ כפול המהירות $\frac{\hbar k}{m}=\frac{p}{m}$.
+    wrongFeedback: 'חשבו $\psi^*\psi''$ והוציאו את החלק המדומה.'
+    commonWrong:
+      - expr: 'hbar*k*A^2/(2*m)'
+        feedback: >-
+          זו הצפיפות כפול מהירות הפאזה $\frac{\omega}{k}=\frac{\hbar k}{2m}$. הזרם נע במהירות $\frac{\hbar k}{m}$,
+          מהירות החבורה.
+        misconception: MC-c6-current-phase-velocity
+      - expr: 'hbar*k*A/m'
+        feedback: 'הזרם ריבועי במשרעת, כמו הצפיפות: $\psi^*\psi''$ מכיל את $A$ פעמיים.'
+    hints: ['$\psi''=ik\psi$.']
+
+  - id: Q-6.1-standing-wave
+    type: twotier
+    objectives: [OBJ-6.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק במצב $\psi(x,t)=A\cos(kx)\,e^{-iEt/\hbar}$. נכון או לא נכון: זרם ההסתברות הוא $\frac{\hbar k}{m}|A|^2\cos^2(kx)$,
+      כי זה גל של חלקיק בעל תנע $\hbar k$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. הזרם אפס בכל נקודה ובכל זמן.'
+      - text: נכון
+        feedback: >-
+          $\psi^*\psi'=-|A|^2k\cos kx\sin kx$ ממשי (הפאזה בזמן מתבטלת), ולכן $j=0$. צפיפות שאינה אפס אינה מבטיחה
+          זרם.
+        misconception: MC-c6-density-means-current
+    reasons:
+      - text: '$\psi^*\psi''$ ממשי, כי $\psi$ היא פונקציה ממשית כפול פאזה גלובלית; ובאותה מידה $\cos kx=\frac{e^{ikx}+e^{-ikx}}{2}$ הוא שני גלים נגדיים שווים שזרמיהם מתקזזים'
+        correct: true
+        feedback: >-
+          בדיוק. שתי הדרכים נותנות $j=\frac{\hbar k}{m}\cdot\frac{|A|^2}{4}(1-1)=0$. גל עומד אינו מעביר הסתברות.
+      - text: 'הצפיפות $|A|^2\cos^2kx$ נעה במהירות $\frac{\hbar k}{m}$'
+        feedback: >-
+          הצפיפות $|A|^2\cos^2kx$ אינה תלויה בזמן ואינה נעה. הזרם נקבע מהפאזה של $\psi$, ולפונקציה ממשית אין שיפוע
+          פאזה.
+        misconception: MC-c6-density-means-current
+      - text: 'יש זרם, אבל הוא מתנודד במקום כמו $\sin 2kx$ בגלל ההתאבכות של שני הגלים'
+        feedback: >-
+          איברי ההתאבכות מתבטלים בחלק המדומה: ל-$Ae^{ikx}+Be^{-ikx}$ מקבלים $\frac{\hbar k}{m}(|A|^2-|B|^2)$, בלי
+          תלות ב-$x$.
+        misconception: MC-c6-counterpropagating-currents
+
+  - id: Q-6.1-RT-definition
+    type: mc
+    objectives: [OBJ-6.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בבעיית פיזור במימד אחד חלקיקים פוגעים משמאל בפוטנציאל. איך מוגדרים מקדם ההחזרה $R$ ומקדם המעבר $T$?
+    choices:
+      - text: 'כיחס בין הזרם המוחזר לזרם הנכנס, וכיחס בין הזרם העובר לזרם הנכנס'
+        correct: true
+        feedback: >-
+          נכון. $R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{inc}}}$ ו-$T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}$: אלה ההסתברויות
+          שחלקיק יוחזר או יעבור, ולכן $R+T=1$.
+      - text: 'כ-$|r|^2$ וכ-$|t|^2$, ריבועי המשרעות של הגל המוחזר ושל הגל העובר'
+        feedback: >-
+          ל-$R$ זה נכון, כי לגל המוחזר אותו מספר גל כמו לנכנס. ל-$T$ חסר יחס המהירויות: $T=\frac{q}{k}|t|^2$, וכש-$q<k$
+          $|t|^2$ יכול לעלות על $1$.
+        misconception: MC-c6-amplitude-ratio-is-T
+      - text: 'כ-$|r|$ וכ-$|t|$, יחסי המשרעות'
+        feedback: >-
+          הסתברות היא ריבועית במשרעת, וגם אז ל-$T$ צריך את יחס המהירויות. כש-$q=\frac k2$ יכול להתקבל $|t|=\frac43>1$.
+        misconception: MC-c6-amplitude-ratio-is-T
+      - text: 'כיחס בין הצפיפויות $|\psi|^2$ רחוק מימין ורחוק משמאל'
+        feedback: >-
+          צפיפות אינה זרם: גל עובר איטי יותר "נערם" לצפיפות גבוהה יותר בלי להעביר יותר חלקיקים, ומשמאל הצפיפות כוללת
+          התאבכות של הנכנס והמוחזר.
+        misconception: MC-c6-density-means-current
+
+  - id: Q-6.1-continuity-derive
+    type: rank
+    objectives: [OBJ-6.1-1]
+    level: mid
+    prompt: >-
+      גזירת משוואת הרציפות $\partial_t\rho+\partial_xj=0$ ממשוואת שרדינגר $i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$,
+      כש-$V(x)$ ממשי ו-$\rho=|\psi|^2$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: product
+        label: 'גוזרים את $\rho=\psi^*\psi$ לפי הזמן: $\partial_t\rho=\psi^*\,\partial_t\psi+\psi\,\partial_t\psi^*$.'
+      - id: substitute
+        label: 'מציבים את $\partial_t\psi$ ממשוואת שרדינגר ואת $\partial_t\psi^*$ מהמשוואה הצמודה, $-i\hbar\,\partial_t\psi^*=-\frac{\hbar^2}{2m}\psi^{*\prime\prime}+V\psi^*$.'
+      - id: cancel
+        label: 'האיברים עם $V$ מתבטלים כי $V$ ממשי, ונשאר $\partial_t\rho=\frac{i\hbar}{2m}\left(\psi^*\psi''''-\psi\,\psi^{*\prime\prime}\right)$.'
+      - id: total
+        label: 'מזהים נגזרת שלמה: $\psi^*\psi''''-\psi\,\psi^{*\prime\prime}=\partial_x\left(\psi^*\psi''-\psi\,\psi^{*\prime}\right)$, כי האיברים $\psi^{*\prime}\psi''$ מתבטלים.'
+      - id: define
+        label: 'מגדירים $j=\frac{\hbar}{2mi}\left(\psi^*\psi''-\psi\,\psi^{*\prime}\right)=\frac{\hbar}{m}\mathrm{Im}\left(\psi^*\psi''\right)$ ומקבלים $\partial_t\rho=-\partial_xj$.'
+    order: [product, substitute, cancel, total, define]
+    correctFeedback: >-
+      נכון. שימו לב היכן נכנסת הממשיות של $V$: בלעדיה נשאר באגף ימין איבר מקור $\frac{2}{\hbar}\mathrm{Im}(V)\,\rho$,
+      וההסתברות אינה נשמרת.
+    wrongFeedback: >-
+      מתחילים מכלל המכפלה, מציבים את המשוואה ואת הצמודה לה, מבטלים את הפוטנציאל, ורק אז מזהים נגזרת שלמה ומגדירים
+      את הזרם.
+
+  - id: Q-6.1-two-waves
+    type: expr
+    objectives: [OBJ-6.1-2]
+    level: mid
+    prompt: >-
+      חשבו את זרם ההסתברות של $\psi(x)=Ae^{ikx}+Be^{-ikx}$, כאשר $A,B>0$ ממשיים (בעזרת hbar, k, m, A, B).
+    answer: 'hbar*k*(A^2-B^2)/m'
+    answerTex: '$j=\frac{\hbar k}{m}\left(A^2-B^2\right)$'
+    variables: [hbar, k, m, A, B]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi^*\psi'=ik\left(A^2-B^2\right)+ikAB\left(e^{2ikx}-e^{-2ikx}\right)=ik\left(A^2-B^2\right)-2kAB\sin 2kx$.
+      האיבר המעורב ממשי ולכן לא תורם לחלק המדומה: הזרם הוא הפרש הזרמים של שני הגלים.
+    wrongFeedback: >-
+      כתבו את $\psi^*\psi'$ במפורש, ארבעה איברים, ובדקו אילו מהם מדומים.
+    commonWrong:
+      - expr: 'hbar*k*(A^2+B^2)/m'
+        feedback: >-
+          הגל $Be^{-ikx}$ נע שמאלה וזרמו $-\frac{\hbar k}{m}B^2$. זרמים של גלים נגדיים מתחסרים.
+        misconception: MC-c6-counterpropagating-currents
+      - expr: 'hbar*k*(A-B)^2/m'
+        feedback: >-
+          אין איבר $-2AB$: האיברים המעורבים של $\psi^*\psi'$ מצטרפים ל-$-2kAB\sin2kx$, שהוא ממשי.
+        misconception: MC-c6-counterpropagating-currents
+      - expr: '0'
+        feedback: >-
+          הזרם אפס רק כש-$A=B$ (גל עומד). כש-$A\neq B$ זורמת הסתברות נטו, ובבעיות פיזור זה המצב משמאל לפוטנציאל.
+        misconception: MC-c6-stationary-means-no-current
+    hints: ['$e^{2ikx}-e^{-2ikx}=2i\sin 2kx$.']
+
+  - id: Q-6.1-electron-current
+    type: numeric
+    objectives: [OBJ-6.1-2]
+    level: mid
+    prompt: >-
+      אלומת אלקטרונים באנרגיה קינטית $2.00$ eV מתוארת בגל מישורי $\psi=Ae^{ikx}$ עם $|A|^2=1.00\ \mathrm{nm^{-1}}$ (בממוצע
+      אלקטרון אחד לננומטר). חשבו את זרם ההסתברות ביחידות של $10^{14}\ \mathrm{s^{-1}}$ (שלוש ספרות משמעותיות). השתמשו
+      ב-$m_ec^2=0.510999$ MeV וב-$c=2.998\times10^{8}$ m/s.
+    answer: 8.38786822610
+    unit: '10¹⁴ s⁻¹'
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $v=\frac{\hbar k}{m}=c\sqrt{\frac{2E}{m_ec^2}}=c\sqrt{\frac{4.00}{510999}}\approx8.39\times10^5$ m/s, ו-$j=v|A|^2=8.39\times10^5\ \mathrm{m/s}\times10^{9}\ \mathrm{m^{-1}}\approx8.39\times10^{14}\ \mathrm{s^{-1}}$:
+      כל כך הרבה אלקטרונים עוברים בשנייה דרך נקודה.
+    wrongFeedback: >-
+      $j=\frac{\hbar k}{m}|A|^2=v|A|^2$. חשבו את המהירות מ-$E=\frac12mv^2$ והמירו את $|A|^2$ ל-$\mathrm{m^{-1}}$.
+    commonWrong:
+      - value: 4.19393411305
+        feedback: >-
+          זה חצי מהתשובה: השתמשתם במהירות הפאזה $\frac{\hbar k}{2m}$. החלקיקים, והזרם, נעים במהירות $\frac{\hbar k}{m}$.
+        misconception: MC-c6-current-phase-velocity
+      - value: 5.93111850237
+        feedback: 'חסר $\sqrt2$: $E=\frac12mv^2$, ולכן $v=c\sqrt{2E/(m_ec^2)}$.'
+    hints: ['$v=c\sqrt{2E/(m_ec^2)}$, ו-$1\ \mathrm{nm^{-1}}=10^9\ \mathrm{m^{-1}}$.']
+
+  - id: Q-6.1-real-psi
+    type: twotier
+    objectives: [OBJ-6.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $\psi(x,t)=\phi(x)e^{-iEt/\hbar}$ עם $\phi(x)$ ממשית, אז זרם ההסתברות אפס בכל נקודה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\psi^*\psi'=\phi\,\phi'$, ממשי, ולכן $j=0$. כך למשל בכל המצבים העצמיים של הבור האינסופי והבור הסופי.
+      - text: לא נכון
+        feedback: >-
+          חשבו: הפאזה $e^{-iEt/\hbar}$ מוכפלת בצמוד שלה ונעלמת מ-$\psi^*\psi'$, ונשאר $\phi\,\phi'$ ממשי.
+        misconception: MC-c6-density-means-current
+    reasons:
+      - text: 'הפאזה בזמן היא פאזה גלובלית שמתבטלת ב-$\psi^*\psi''$, ונשאר $\phi\,\phi''$, שהוא ממשי'
+        correct: true
+        feedback: >-
+          בדיוק. לזרם צריך שיפוע של פאזה במקום, כמו ב-$e^{ikx}$; לפונקציה ממשית אין כזה.
+      - text: 'כל מצב סטציונרי הוא בלי זרם, כי הצפיפות שלו קבועה בזמן'
+        feedback: >-
+          הנימוק שגוי, אף שהמסקנה כאן נכונה. מ-$\partial_t\rho=0$ נובע רק $\partial_xj=0$: הזרם קבוע במקום. הגל המישורי
+          $e^{i(kx-\omega t)}$ סטציונרי ונושא זרם $\frac{\hbar k}{m}$.
+        misconception: MC-c6-stationary-means-no-current
+
+  - id: Q-6.1-RT-amplitudes
+    type: numeric
+    objectives: [OBJ-6.1-3]
+    level: mid
+    prompt: >-
+      מצב פיזור סטציונרי הוא $\psi=e^{ikx}+\frac13e^{-ikx}$ ל-$x<0$ ו-$\psi=\frac43e^{iqx}$ ל-$x>0$, עם $q=\frac{k}{2}$. חשבו
+      את מקדם המעבר $T$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.888888888889
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $T=\frac89$. $T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}=\frac{\hbar q|t|^2/m}{\hbar k/m}=\frac12\cdot\frac{16}{9}$. בדיקה:
+      $R=\left(\frac13\right)^2=\frac19$, ו-$R+T=1$.
+    wrongFeedback: >-
+      $T$ הוא יחס זרמים. הזרם של $te^{iqx}$ הוא $\frac{\hbar q}{m}|t|^2$, והזרם הנכנס $\frac{\hbar k}{m}$.
+    commonWrong:
+      - value: 1.77777777778
+        feedback: >-
+          $|t|^2=\frac{16}{9}>1$: חסר יחס המהירויות $\frac{q}{k}=\frac12$. מקדם מעבר גדול מ-$1$ היה אומר שעוברים יותר
+          חלקיקים ממה שנכנסו.
+        misconception: MC-c6-amplitude-ratio-is-T
+      - value: 1.33333333333
+        feedback: 'זה $|t|$, יחס המשרעות. הזרם ריבועי במשרעת וכולל את המהירות.'
+        misconception: MC-c6-amplitude-ratio-is-T
+    hints: ['$T=\frac{q}{k}|t|^2$.']
+
+  - id: Q-6.1-sum-not-amplitudes
+    type: twotier
+    objectives: [OBJ-6.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בכל בעיית פיזור סטציונרית, אם $\psi=e^{ikx}+re^{-ikx}$ משמאל ו-$\psi=te^{iqx}$ מימין, אז
+      $|r|^2+|t|^2=1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. למשל במצב $\psi=e^{ikx}+\frac13e^{-ikx}$ משמאל ו-$\frac43e^{iqx}$ מימין עם $q=\frac k2$: $|r|^2+|t|^2=\frac{17}{9}$. מה שתמיד שווה
+          $1$ הוא $|r|^2+\frac{q}{k}|t|^2$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $q=\frac k2$, $r=\frac13$, $t=\frac43$ נותנים $|r|^2+|t|^2=\frac{17}{9}$, אף ש-$R+T=1$.
+        misconception: MC-c6-amplitude-ratio-is-T
+    reasons:
+      - text: 'מה שנשמר הוא הזרם, והזרם של $te^{iqx}$ כולל את המהירות $\frac{\hbar q}{m}$; השוויון $|r|^2+|t|^2=1$ מתקיים רק כש-$q=k$'
+        correct: true
+        feedback: >-
+          בדיוק. כשהפוטנציאל שווה משני הצדדים (למשל בור או דלתא) $q=k$ ו-$T=|t|^2$; כשהוא שונה, $q\neq k$.
+      - text: 'שימור ההסתברות אומר שריבועי המשרעות מסתכמים ל-$1$'
+        feedback: >-
+          ריבוע משרעת הוא צפיפות, לא קצב. מספר החלקיקים שעוברים בשנייה הוא צפיפות כפול מהירות.
+        misconception: MC-c6-amplitude-ratio-is-T
+
+  - id: Q-6.1-absorbing-potential
+    type: twotier
+    objectives: [OBJ-6.1-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מוסיפים לפוטנציאל חלק מדומה קבוע: $V(x)\to V(x)-i\Gamma$ עם $\Gamma>0$. נכון או לא נכון: משוואת הרציפות
+      $\partial_t\rho+\partial_xj=0$ עדיין מתקיימת, וההסתברות הכוללת נשמרת.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\partial_t\rho+\partial_xj=-\frac{2\Gamma}{\hbar}\rho$, ולכן $\frac{d}{dt}\int\rho\,dx=-\frac{2\Gamma}{\hbar}\int\rho\,dx$:
+          ההסתברות דועכת כמו $e^{-2\Gamma t/\hbar}$. כך מתארים בליעה או התפרקות.
+      - text: נכון
+        feedback: >-
+          בגזירה האיברים עם הפוטנציאל מתבטלים רק כשהוא ממשי. עם $-i\Gamma$ נשאר $-\frac{2\Gamma}{\hbar}\rho$.
+        misconception: MC-c6-norm-conserved-any-potential
+    reasons:
+      - text: 'האיברים $V\psi^*\psi$ מהמשוואה ומהצמודה לה מתבטלים רק כש-$V^*=V$; ההמילטוניאן כבר אינו הרמיטי'
+        correct: true
+        feedback: >-
+          בדיוק. שימור הנורמה (שיעור 3.4) דורש המילטוניאן הרמיטי, ומשוואת הרציפות היא הגרסה המקומית שלו.
+      - text: 'הפוטנציאל אינו מופיע בהגדרת $j$, ולכן אינו יכול לשנות את משוואת הרציפות'
+        feedback: >-
+          $V$ אינו ב-$j$, אבל הוא ב-$\partial_t\rho$: $\partial_t\rho$ מקבל את האיבר $\frac{1}{i\hbar}(V-V^*)\rho=-\frac{2\Gamma}{\hbar}\rho$.
+        misconception: MC-c6-norm-conserved-any-potential
+      - text: 'משוואת שרדינגר משמרת נורמה תמיד, בלי קשר לפוטנציאל'
+        feedback: >-
+          היא משמרת נורמה כשההמילטוניאן הרמיטי. עם $V-i\Gamma$ הוא לא, והנורמה דועכת.
+        misconception: MC-c6-norm-conserved-any-potential
+
+  - id: Q-6.1-evanescent-current
+    type: expr
+    objectives: [OBJ-6.1-2]
+    level: exam
+    prompt: >-
+      באזור שבו $V>E$ פונקציית הגל היא $\psi(x)=e^{-\kappa x}+i\,b\,e^{\kappa x}$, עם $b>0$ ממשי. חשבו את זרם
+      ההסתברות (בעזרת hbar, kappa, m, b).
+    answer: '2*hbar*kappa*b/m'
+    answerTex: '$j=\frac{2\hbar\kappa}{m}\,b$'
+    variables: [hbar, kappa, m, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. ל-$\psi=Ce^{-\kappa x}+De^{\kappa x}$: $\mathrm{Im}(\psi^*\psi')=\kappa\,\mathrm{Im}\left(C^*D-D^*C\right)=2\kappa\,\mathrm{Im}(C^*D)$,
+      ועם $C=1$, $D=ib$ מתקבל $j=\frac{2\hbar\kappa b}{m}$, קבוע ב-$x$. כך עובר זרם דרך מחסום.
+    wrongFeedback: >-
+      כתבו את $\psi^*\psi'$ במפורש. האיברים $e^{\mp2\kappa x}$ ממשיים; תרומה מדומה באה רק מהאיברים המעורבים.
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          כל אקספוננט ממשי לבדו אינו נושא זרם, אבל הצירוף עם פאזה יחסית ($i$) נושא: האיברים המעורבים $\kappa(C^*D-D^*C)$
+          מדומים.
+        misconception: MC-c6-evanescent-no-current
+      - expr: 'hbar*kappa*b/m'
+        feedback: 'שני האיברים המעורבים תורמים כל אחד $\kappa b$ לחלק המדומה: $\mathrm{Im}(C^*D-D^*C)=2\,\mathrm{Im}(C^*D)$.'
+    hints: ['$C=1$, $D=ib$; חשבו $\psi^*\psi''$ וקחו חלק מדומה.']
+
+  - id: Q-6.1-RT-derive
+    type: rank
+    objectives: [OBJ-6.1-3]
+    level: exam
+    prompt: >-
+      הוכחה ש-$R+T=1$ במצב פיזור סטציונרי: $\psi=e^{ikx}+re^{-ikx}$ משמאל לפוטנציאל ממשי ו-$\psi=te^{iqx}$ מימינו.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: stationary
+        label: 'במצב סטציונרי $\rho=|\psi(x)|^2$ אינה תלויה בזמן, כלומר $\partial_t\rho=0$.'
+      - id: constant
+        label: 'ממשוואת הרציפות $\partial_xj=0$: הזרם שווה בכל נקודה, בפרט משמאל לפוטנציאל ומימינו.'
+      - id: left
+        label: 'משמאל $j_L=\frac{\hbar k}{m}\left(1-|r|^2\right)$, כי האיברים המעורבים בין $e^{ikx}$ ל-$e^{-ikx}$ אינם תורמים לחלק המדומה.'
+      - id: right
+        label: 'מימין $j_R=\frac{\hbar q}{m}|t|^2$.'
+      - id: divide
+        label: 'משווים $j_L=j_R$ ומחלקים בזרם הנכנס $\frac{\hbar k}{m}$: $1-|r|^2=\frac{q}{k}|t|^2$, כלומר $1-R=T$.'
+    order: [stationary, constant, [left, right], divide]
+    correctFeedback: >-
+      נכון. ההוכחה משתמשת בשלושה דברים: מצב סטציונרי, משוואת הרציפות (פוטנציאל ממשי), וההגדרה של $R$ ו-$T$ כיחסי
+      זרמים. היא אינה תלויה בצורת הפוטנציאל.
+    wrongFeedback: >-
+      מתחילים מהסטציונריות, מסיקים מהרציפות שהזרם קבוע, מחשבים אותו משני הצדדים, ורק אז משווים.

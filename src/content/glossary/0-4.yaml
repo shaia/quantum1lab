@@ -1,0 +1,20 @@
+# Terms first defined in lesson 0.4 (the Fourier transform).
+- id: fourier-transform
+  term: התמרת פורייה
+  en: Fourier transform
+  symbol: '\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx'
+  definition: >-
+    $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)\,e^{-ikx}\,dx$, וההתמרה ההפוכה
+    $f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\tilde f(k)\,e^{ikx}\,dk$ (הקונבנציה הסימטרית). היא מפרקת את
+    $f$ לגלים מישוריים $e^{ikx}$ במשקלים $\tilde f(k)$. בפרק 4 היא תופיע עם $p=\hbar k$.
+  reject: ['התמרת פוריה']
+  lesson: '0.4'
+- id: parseval-theorem
+  term: משפט פרסבל
+  en: Parseval's theorem
+  symbol: '\int|f|^2dx=\int|\tilde f|^2dk'
+  definition: >-
+    בקונבנציה הסימטרית $\int_{-\infty}^{\infty}|f(x)|^2\,dx=\int_{-\infty}^{\infty}|\tilde f(k)|^2\,dk$: ההתמרה
+    שומרת על האינטגרל של הערך המוחלט בריבוע. לכן אם $|f|^2$ צפיפות מנורמלת, גם $|\tilde f|^2$ מנורמלת.
+  reject: ['משפט פרסוול']
+  lesson: '0.4'

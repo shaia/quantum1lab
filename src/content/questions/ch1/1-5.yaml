@@ -1,0 +1,379 @@
+# Lesson 1.5 — the double slit and probability amplitudes; Stern-Gerlach.
+# Objectives (src/course.ts):
+#   OBJ-1.5-1  the double slit with single particles; why the distribution is not the sum of the single-slit ones
+#   OBJ-1.5-2  add complex amplitudes, not probabilities; which-path information erases the interference
+#   OBJ-1.5-3  Stern-Gerlach and chains of such devices; measurement changes the state
+# No kets, no operators: amplitudes are complex numbers (lesson 0.1), Stern-Gerlach results are outcome
+# probabilities. The tilted-device rule cos^2(theta/2) is stated as an experimental fact.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.5-single-electrons
+    type: mc
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בניסוי שני סדקים שולחים אלקטרונים בקצב נמוך כל כך שבכל רגע יש במערכת אלקטרון אחד לכל היותר. מה רואים על המסך?
+    choices:
+      - text: 'כל אלקטרון נרשם כנקודה אחת במקום אקראי, ואחרי אלפי אלקטרונים הנקודות מצטברות לפסי התאבכות'
+        correct: true
+        feedback: >-
+          נכון. כל פגיעה היא של חלקיק שלם, במקום שאי אפשר לחזות; ההתפלגות של מקומות הפגיעה היא תבנית ההתאבכות.
+      - text: 'כל אלקטרון משאיר על כל המסך עותק חלש של תבנית ההתאבכות'
+        feedback: >-
+          גלאי תמיד רושם אלקטרון שלם בנקודה אחת, אף פעם לא חלקים שלו. מה שמתפרש על פני המסך הוא ההסתברות, לא האלקטרון.
+        misconception: MC-c1-particle-splits
+      - text: 'שני פסים מאחורי הסדקים, בלי התאבכות, כי אלקטרון בודד אינו יכול להתאבך עם אלקטרונים אחרים'
+        feedback: >-
+          הפסים מופיעים גם כשהאלקטרונים עוברים אחד-אחד. ההתאבכות אינה בין אלקטרונים שונים: ההסתברות של כל פגיעה בודדת
+          כבר כוללת את שני הסדקים.
+        misconception: MC-c1-interference-needs-many-particles
+      - text: 'כל האלקטרונים פוגעים באותה נקודה, במרכז המסך'
+        feedback: 'אלקטרונים זהים שנשלחים באותו אופן פוגעים במקומות שונים: החוק הוא חוק של הסתברויות.'
+
+  - id: Q-1.5-not-a-sum
+    type: twotier
+    objectives: [OBJ-1.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: בכל נקודה על המסך, מספר הפגיעות כששני הסדקים פתוחים שווה לסכום מספר הפגיעות עם סדק 1 בלבד ועם
+      סדק 2 בלבד (באותו זמן מדידה).
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בפס אפל יש פגיעות כשרק סדק אחד פתוח, ואפס פגיעות כששניהם פתוחים: פתיחת סדק נוסף הורידה את המספר.
+      - text: נכון
+        feedback: >-
+          זה מה שהיה קורה לכדורים. בפס אפל של תבנית ההתאבכות פתיחת הסדק השני מורידה את מספר הפגיעות לאפס, ושום סכום של
+          מספרים חיוביים אינו אפס.
+        misconception: MC-c1-probabilities-add
+    reasons:
+      - text: 'מה שמתחבר הוא האמפליטודות, $P=|\psi_1+\psi_2|^2$, והאיבר המעורב יכול להיות שלילי'
+        correct: true
+        feedback: >-
+          בדיוק. $|\psi_1+\psi_2|^2=|\psi_1|^2+|\psi_2|^2+2\,\mathrm{Re}(\psi_1^*\psi_2)$; האיבר האחרון הוא ההתאבכות.
+      - text: 'האלקטרונים מסדק 1 מתנגשים באלקטרונים מסדק 2 ומסיטים אותם'
+        feedback: 'גם כשהאלקטרונים עוברים אחד-אחד מתקבלת אותה תבנית. אין כאן אינטראקציה בין אלקטרונים.'
+        misconception: MC-c1-interference-needs-many-particles
+      - text: 'כל אלקטרון עובר בשני הסדקים כחצי אלקטרון, והחצאים מתנגשים'
+        feedback: 'אף גלאי לא מצא חצי אלקטרון. מה שעובר בשתי הדרכים הוא האמפליטודה.'
+        misconception: MC-c1-particle-splits
+
+  - id: Q-1.5-amplitude-sum
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: basic
+    prompt: >-
+      האמפליטודות להגיע לאזור קטן על המסך דרך סדק 1 ודרך סדק 2 הן $\psi_1=\frac12$ ו-$\psi_2=\frac12e^{i\pi/3}$, ואין רישום
+      של הסדק. מהי ההסתברות לפגיעה באזור? תשובה מדויקת (למשל בכתיב 2/3 או 0.2).
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $|\psi_1+\psi_2|^2=\frac14\left|1+e^{i\pi/3}\right|^2=\frac14\left(2+2\cos\frac\pi3\right)=\frac34$.
+    wrongFeedback: 'חברו את המספרים המרוכבים, ורק אז קחו ערך מוחלט בריבוע: $|z|^2=z^*z$.'
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac14+\frac14$: חיברתם הסתברויות. כשהדרכים אינן מובחנות מחברים אמפליטודות, ואז האיבר המעורב
+          $2\cdot\frac14\cos\frac\pi3=\frac14$ נוסף.
+        misconception: MC-c1-probabilities-add
+      - value: 1
+        feedback: '$\left(\frac12+\frac12\right)^2$: התעלמתם מהפאזה של $\psi_2$. $\left|1+e^{i\pi/3}\right|^2=2+2\cos\frac\pi3=3$, לא $4$.'
+
+  - id: Q-1.5-stern-gerlach-classical
+    type: mc
+    objectives: [OBJ-1.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בניסוי שטרן-גרלך קרן אטומי כסף, שהמומנטים המגנטיים שלהם מכוונים באקראי, עוברת בשדה מגנטי לא אחיד בכיוון z ופוגעת
+      בלוח. מה צפתה הפיסיקה הקלאסית, ומה נמדד?
+    choices:
+      - text: 'קלאסית: פס רציף, כי $\mu_z$ מקבל כל ערך בין $-\mu$ ל-$\mu$. נמדדו שני כתמים בלבד'
+        correct: true
+        feedback: >-
+          נכון. הכוח בכיוון z יחסי ל-$\mu_z$, וכיוון אקראי נותן כל ערך ביניים. שני כתמים פירושם שלרכיב בכיוון השדה יש שני
+          ערכים בלבד.
+      - text: 'גם קלאסית וגם בניסוי: שני כתמים, למעלה ולמטה'
+        feedback: >-
+          קלאסית מגנט קטן שמכוון באלכסון מוסט רק במעט: הקרן הייתה נמרחת לפס. שני הכתמים הם התוצאה הלא-קלאסית.
+        misconception: MC-c1-sg-classical-two-spots
+      - text: 'קלאסית: כתם אחד במרכז, כי הכוח הממוצע על הקרן אפס. נמדדו שני כתמים'
+        feedback: >-
+          הממוצע על הקרן אפס, אבל כל אטום מוסט לפי ה-$\mu_z$ שלו, ולכן קלאסית הקרן נמרחת לפס, לא נשארת כתם אחד.
+      - text: 'קלאסית: שני כתמים. נמדד פס רציף'
+        feedback: 'הפוך: הצפי הקלאסי הוא פס, והמדידה נתנה שני כתמים.'
+        misconception: MC-c1-sg-classical-two-spots
+
+  - id: Q-1.5-stern-gerlach-chain
+    type: numeric
+    objectives: [OBJ-1.5-3]
+    level: basic
+    prompt: >-
+      אטומים שיצאו בערוץ $+$ של מכשיר שטרן-גרלך בכיוון z נכנסים למכשיר בכיוון x, ורק הערוץ $+$ שלו ממשיך למכשיר שלישי,
+      שוב בכיוון z. איזה חלק מהאטומים שיצאו מהמכשיר הראשון יוצא בערוץ $-$ של המכשיר השלישי? תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. במכשיר x מחצית יוצאים ב-$+$, ובמכשיר z השלישי מחצית מהם יוצאים ב-$-$: $\frac12\cdot\frac12=\frac14$. ערך ה-z
+      שנמדד במכשיר הראשון לא נשמר.
+    wrongFeedback: 'כפלו את ההסתברויות לאורך השרשרת: כמה עוברים את x ב-$+$, וכמה מהם יוצאים ב-$-$ במכשיר z.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה היה נכון אילו האטום "זוכר" את התוצאה $+$ של המכשיר הראשון. הניסוי מראה אחרת: אחרי מכשיר x, מחצית יוצאים ב-$-$.
+        misconception: MC-c1-measurement-reveals-preexisting
+      - value: 0.5
+        feedback: 'זה החלק מתוך האטומים שעברו את מכשיר x. השאלה על החלק מכל מי שיצא מהמכשיר הראשון: עוד גורם $\frac12$.'
+
+  - id: Q-1.5-intensity-formula
+    type: expr
+    objectives: [OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      האמפליטודות לנקודה על המסך הן $\psi_1=a$ ו-$\psi_2=a\,e^{i\delta}$, עם $a>0$ ממשי. כתבו את $|\psi_1+\psi_2|^2$ (בעזרת a
+      ו-d, כאשר d הוא הפרש הפאזה $\delta$).
+    answer: '2*a^2*(1 + cos(d))'
+    answerTex: '$|\psi_1+\psi_2|^2=2a^2(1+\cos\delta)=4a^2\cos^2\frac{\delta}{2}$'
+    variables: [a, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $|a+ae^{i\delta}|^2=a^2(1+e^{i\delta})(1+e^{-i\delta})=a^2(2+2\cos\delta)$. הערכים נעים בין $0$ (פס אפל) ל-$4a^2$
+      (פס בהיר), סביב הממוצע $2a^2$.
+    wrongFeedback: 'השתמשו ב-$|z|^2=z\,z^*$ עם $z=a(1+e^{i\delta})$, ובנוסחת אוילר $e^{i\delta}+e^{-i\delta}=2\cos\delta$.'
+    commonWrong:
+      - expr: '2*a^2'
+        feedback: 'זה $|\psi_1|^2+|\psi_2|^2$, סכום ההסתברויות. חסר האיבר המעורב $2a^2\cos\delta$, שהוא ההתאבכות.'
+        misconception: MC-c1-probabilities-add
+      - expr: '2*a^2*(1 - cos(d))'
+        feedback: 'סימן: ב-$\delta=0$ שתי האמפליטודות שוות ומתחברות, $|2a|^2=4a^2$.'
+      - expr: '4*a^2'
+        feedback: '$|a+a|^2$: התעלמתם מהפאזה. הערך המוחלט של סכום תלוי בהפרש הפאזות.'
+
+  - id: Q-1.5-what-keeps-fringes
+    type: multi
+    objectives: [OBJ-1.5-1, OBJ-1.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי שני סדקים עם אלקטרונים מתקבלים פסי התאבכות. אחרי אילו מהשינויים הבאים עדיין יתקבלו פסי התאבכות? סמנו את
+      כולם.
+    choices:
+      - text: 'מורידים את הקצב כך שבכל רגע יש במערכת אלקטרון אחד לכל היותר'
+        correct: true
+        feedback: 'נכון. כל אלקטרון "מתאבך עם עצמו"; התבנית רק מצטברת לאט יותר.'
+      - text: 'מגדילים מעט את אנרגיית האלקטרונים'
+        correct: true
+        feedback: 'נכון. $\lambda=\frac{h}{p}$ קטן, והפסים מתקרבים זה לזה, אבל נשארים.'
+      - text: 'מציבים ליד הסדקים גלאי שרושם באיזה סדק עבר כל אלקטרון'
+        feedback: >-
+          מידע על המסלול הופך את שתי הדרכים לנבדלות, ואז מחברים הסתברויות: הפסים נעלמים. המדידה אינה רק "מסתכלת".
+        misconception: MC-c1-measurement-reveals-preexisting
+      - text: 'סוגרים את אחד הסדקים'
+        feedback: 'עם סדק אחד יש דרך אחת, ואין שתי אמפליטודות להתאבך. נשארת עקיפה של סדק בודד, בלי פסי שני הסדקים.'
+
+  - id: Q-1.5-which-path
+    type: twotier
+    objectives: [OBJ-1.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מציבים ליד הסדקים גלאי שרושם בוודאות באיזה סדק עבר כל אלקטרון. נכון או לא נכון: על המסך מתקבל סכום של שתי
+      התפלגויות הסדק הבודד, בלי פסי התאבכות.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. כשיש מידע על המסלול, $P=|\psi_1|^2+|\psi_2|^2$: ההתאבכות נמחקת.
+      - text: לא נכון
+        feedback: >-
+          ההתאבכות דורשת ששתי הדרכים יהיו בלתי מובחנות. רישום של הסדק מבחין ביניהן, ואז האיבר המעורב נעלם.
+        misconception: MC-c1-measurement-reveals-preexisting
+    reasons:
+      - text: 'כשהדרכים נבדלות ברישום, מחברים את ההסתברויות של שתי האפשרויות ולא את האמפליטודות'
+        correct: true
+        feedback: >-
+          בדיוק. הכלל: מחברים אמפליטודות של אפשרויות שאי אפשר להבחין ביניהן, והסתברויות של אפשרויות שאפשר.
+      - text: 'האלקטרון מתפצל בסדקים, והגלאי תופס חצי אחד ומונע מהחצאים להיפגש'
+        feedback: 'הגלאי תמיד מוצא אלקטרון שלם בסדק אחד. האלקטרון לא מתפצל; האמפליטודה מתחלקת.'
+        misconception: MC-c1-particle-splits
+      - text: 'ההתאבכות היא בין אלקטרונים שונים, והגלאי מפריד בין האלקטרונים של סדק 1 לאלה של סדק 2'
+        feedback: 'גם אלקטרון בודד במערכת יוצר את התבנית. ההתאבכות היא בין שתי האמפליטודות של אותו אלקטרון.'
+        misconception: MC-c1-interference-needs-many-particles
+
+  - id: Q-1.5-max-min-ratio
+    type: numeric
+    objectives: [OBJ-1.5-2]
+    level: mid
+    prompt: >-
+      לאורך המסך האמפליטודות משני הסדקים הן $\psi_1=0.6$ ו-$\psi_2=0.8\,e^{i\delta}$, כאשר הפרש הפאזה $\delta$ משתנה מנקודה
+      לנקודה. מה היחס בין ההסתברות בפס בהיר להסתברות בפס אפל? תשובה מדויקת.
+    answer: 49
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. בפס בהיר $|0.6+0.8|^2=1.96$, בפס אפל $|0.6-0.8|^2=0.04$, והיחס $49$. כשהאמפליטודות אינן שוות הפס האפל אינו
+      אפס.
+    wrongFeedback: 'בפס בהיר $\delta=0$ והאמפליטודות מתחברות; בפס אפל $\delta=\pi$ והן מתחסרות. העלו כל אחד בריבוע.'
+    commonWrong:
+      - value: 7
+        feedback: '$\frac{1.4}{0.2}$ הוא היחס בין האמפליטודות. הסתברות היא ריבוע הערך המוחלט: $7^2=49$.'
+        misconception: MC-c1-probability-not-squared
+      - value: 1
+        feedback: >-
+          $0.36+0.64=1$ בכל נקודה אם מחברים הסתברויות, ואז אין פסים. האמפליטודות מתחברות, והתוצאה תלויה ב-$\delta$.
+        misconception: MC-c1-probabilities-add
+
+  - id: Q-1.5-fringe-spacing
+    type: numeric
+    objectives: [OBJ-1.5-1]
+    level: mid
+    prompt: >-
+      אלקטרונים באנרגיה קינטית $100\ \mathrm{eV}$ עוברים בשני סדקים שהמרחק ביניהם $d=1.00\ \mu\mathrm{m}$, ומסך נמצא
+      במרחק $L=1.00\ \mathrm{m}$. מהו המרחק בין פסים בהירים סמוכים על המסך (בקירוב זוויות קטנות)? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$
+      וב-$m_ec^2=0.510999\ \mathrm{MeV}$. תשובה ב-µm, שלוש ספרות משמעותיות.
+    answer: 122.642394329
+    unit: µm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\lambda=0.1226\ \mathrm{nm}$ (שיעור 1.4), ו-$\Delta y=\frac{\lambda L}{d}=0.1226\times10^{-9}\cdot10^{6}\ \mathrm{m}\approx123\ \mu\mathrm{m}$.
+      זו אותה נוסחה כמו באופטיקה, עם אורך גל דה-ברויי.
+    wrongFeedback: 'חשבו את $\lambda=\frac{hc}{\sqrt{2m_ec^2K}}$, ואז $\Delta y=\frac{\lambda L}{d}$ מהפרש דרכים $d\sin\theta=\lambda$.'
+    commonWrong:
+      - value: 12398.4
+        feedback: 'השתמשתם ב-$\lambda=\frac{hc}{K}$ של פוטון. לאלקטרון $\lambda=\frac{h}{\sqrt{2mK}}$.'
+        misconception: MC-c1-photon-formula-for-matter
+
+  - id: Q-1.5-probability-steps
+    type: rank
+    objectives: [OBJ-1.5-2]
+    level: mid
+    prompt: 'חישוב ההסתברות לפגיעה בנקודה $y$ על המסך בניסוי שני הסדקים, בלי גלאי מסלול.'
+    help: 'סדרו את שלבי החישוב לפי הסדר הנכון.'
+    items:
+      - id: amps
+        label: 'לכל דרך, מסדק אל הנקודה, משייכים אמפליטודה מרוכבת: $\psi_1(y)$ ו-$\psi_2(y)$.'
+      - id: add
+        label: 'אין רישום של הסדק, ולכן מחברים את האמפליטודות: $\psi(y)=\psi_1(y)+\psi_2(y)$.'
+      - id: square
+        label: 'ההסתברות היא הערך המוחלט בריבוע: $P(y)=|\psi_1(y)+\psi_2(y)|^2$.'
+      - id: expand
+        label: 'פותחים: $P=|\psi_1|^2+|\psi_2|^2+2\,\mathrm{Re}(\psi_1^*\psi_2)$; האיבר האחרון הוא ההתאבכות.'
+      - id: equal
+        label: 'עם $|\psi_1|=|\psi_2|=a$ והפרש פאזה $\delta(y)$: $P=2a^2(1+\cos\delta)$, בין $0$ ל-$4a^2$.'
+    order: [amps, add, square, expand, equal]
+    correctFeedback: >-
+      נכון. הסדר הוא העיקר: קודם מחברים, אחר כך מעלים בריבוע. בסדר ההפוך ($|\psi_1|^2+|\psi_2|^2$) האיבר המעורב נעלם,
+      וזה בדיוק מה שקורה כשיש מידע על המסלול.
+    wrongFeedback: 'אמפליטודה לכל דרך, סכום, ערך מוחלט בריבוע, פתיחה, ומקרה פרטי.'
+
+  - id: Q-1.5-tilted-chain
+    type: numeric
+    objectives: [OBJ-1.5-3]
+    level: mid
+    prompt: >-
+      בניסוי, אטום שיצא בערוץ $+$ של מכשיר שטרן-גרלך ונכנס למכשיר שמוטה בזווית $\theta$ ביחס אליו יוצא בערוץ $+$ שלו
+      בהסתברות $\cos^2\frac\theta2$. אטומים יוצאים בערוץ $+$ של מכשיר z, עוברים מכשיר המוטה ב-$60^\circ$ (ממשיכים רק מערוץ
+      $+$), ונכנסים שוב למכשיר z. איזה חלק מהם יוצא בסוף בערוץ $+$ של מכשיר z האחרון? תשובה מדויקת.
+    answer: 0.5625
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\cos^2 30^\circ=\frac34$ בכל שלב (המכשיר האחרון מוטה ב-$60^\circ$ ביחס לאמצעי), ולכן $\frac34\cdot\frac34=\frac{9}{16}$.
+    wrongFeedback: 'יש שני מעברים, כל אחד בין מכשירים שמוטים ב-$60^\circ$ זה ביחס לזה. כפלו את ההסתברויות.'
+    commonWrong:
+      - value: 0.75
+        feedback: >-
+          זה רק המעבר הראשון. גם המעבר מהמכשיר המוטה חזרה ל-z הוא מדידה חדשה עם הסתברות $\frac34$: האטום אינו "זוכר" שיצא
+          $+$ ב-z.
+        misconception: MC-c1-measurement-reveals-preexisting
+      - value: 0.0625
+        feedback: 'השתמשתם ב-$\cos^2 60^\circ$. הכלל הוא עם חצי הזווית: $\cos^2\frac{\theta}{2}$.'
+        misconception: MC-c1-sg-full-angle
+      - value: 0.25
+        feedback: 'השתמשתם ב-$\cos^2 60^\circ$ פעם אחת. הכלל הוא עם חצי הזווית, ובשני מעברים.'
+        misconception: MC-c1-sg-full-angle
+
+  - id: Q-1.5-stern-gerlach-memory
+    type: twotier
+    objectives: [OBJ-1.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אטומים יוצאים בערוץ $+$ של מכשיר z, עוברים במכשיר x, ומהערוץ $+$ שלו נכנסים למכשיר z שני. נכון או לא נכון: כולם
+      יוצאים בערוץ $+$ של מכשיר z השני.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. בניסוי מחצית יוצאים ב-$-$. המדידה במכשיר x מחקה את התוצאה של z.'
+      - text: נכון
+        feedback: >-
+          זה מה שהיה קורה אילו לאטום היו ערכי z ו-x מוגדרים בו-זמנית. הניסוי נותן מחצית ב-$-$.
+        misconception: MC-c1-measurement-reveals-preexisting
+    reasons:
+      - text: 'המדידה ב-x משנה את המצב של האטום: התוצאה של z שנמדדה קודם אינה נשמרת'
+        correct: true
+        feedback: 'בדיוק. בלי מכשיר x באמצע, כל האטומים יוצאים $+$ במכשיר z השני; עם מכשיר x, רק מחציתם.'
+      - text: 'לאטום יש ערך z וערך x בו-זמנית, והמכשירים רק קוראים אותם'
+        feedback: 'אילו כך, האטומים היו יוצאים כולם $+$ במכשיר z השני. הניסוי שולל את התמונה הזו.'
+        misconception: MC-c1-measurement-reveals-preexisting
+      - text: 'מכשיר x מסנן מחצית מהאטומים, ולכן נשארת רק מחצית'
+        feedback: >-
+          הסינון מסביר למה פחות אטומים מגיעים, לא למה מתוך אלה שהגיעו מחצית יוצאים $-$. השאלה על ההתפלגות במכשיר האחרון.
+
+  - id: Q-1.5-dark-fringe-filter
+    type: numeric
+    objectives: [OBJ-1.5-1, OBJ-1.5-2]
+    level: exam
+    prompt: >-
+      בנקודה $P$ על המסך נמדדות $100$ פגיעות בדקה כשרק סדק 1 פתוח, $100$ פגיעות בדקה כשרק סדק 2 פתוח, ו-$0$ כששניהם
+      פתוחים. מכסים את סדק 2 במסנן שמעביר רבע מהאלקטרונים, בלי לשנות את הפאזה (עם סדק 2 בלבד נמדדות עכשיו $25$ פגיעות
+      בדקה). כמה פגיעות בדקה יימדדו ב-$P$ כששני הסדקים פתוחים? תשובה מדויקת.
+    answer: 25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. ב-$P$ האמפליטודות מנוגדות: $\psi_1\propto10$, $\psi_2\propto-10$. המסנן מעביר רבע מההסתברות, כלומר חצי מהאמפליטודה:
+      $\psi_2\propto-5$, ו-$|10-5|^2=25$. החלשת סדק אחד הגדילה את מספר הפגיעות בפס האפל.
+    wrongFeedback: >-
+      תרגמו הסתברויות לאמפליטודות ($\sqrt{100}$, $\sqrt{25}$), קבעו את הפאזה היחסית מכך שב-$P$ יש אפס, ורק אז חברו והעלו
+      בריבוע.
+    commonWrong:
+      - value: 125
+        feedback: '$100+25$: חיברתם הסתברויות. ב-$P$ האמפליטודות מנוגדות, ולכן מחסירים אותן.'
+        misconception: MC-c1-probabilities-add
+      - value: 75
+        feedback: >-
+          $100-25$: החסרתם הסתברויות. מחסירים אמפליטודות: $|\sqrt{100}-\sqrt{25}|^2=25$.
+        misconception: MC-c1-probability-not-squared
+      - value: 0
+        feedback: 'הפס אפל רק כששתי האמפליטודות שוות בגודלן. אחרי המסנן הן $10$ ו-$5$, וההפרש שלהן אינו אפס.'
+
+  - id: Q-1.5-inserted-device
+    type: numeric
+    objectives: [OBJ-1.5-3]
+    level: exam
+    prompt: >-
+      אטומים יוצאים בערוץ $+$ של מכשיר z ונכנסים ישר למכשיר z שני; אף אחד לא יוצא בערוץ $-$ שלו. עכשיו מכניסים ביניהם
+      מכשיר המוטה ב-$45^\circ$, וממשיכים רק מערוץ $+$ שלו. איזה חלק מהאטומים שיצאו מהמכשיר הראשון יוצא עכשיו בערוץ $-$
+      של המכשיר האחרון? השתמשו בכלל הניסיוני: ההסתברות לצאת $+$ במכשיר המוטה ב-$\theta$ ביחס לקודם היא $\cos^2\frac\theta2$.
+      תשובה מדויקת.
+    answer: 0.125
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. המכשיר האחרון מוטה ב-$45^\circ$ ביחס לאמצעי, ולכן אטום שיצא $+$ באמצעי יוצא בו $+$ בהסתברות $\cos^2 22.5^\circ$ ו-$-$
+      בהסתברות $1-\cos^2 22.5^\circ=\sin^2 22.5^\circ$. יחד: $\cos^2 22.5^\circ\cdot\sin^2 22.5^\circ=\frac14\sin^2 45^\circ=\frac18$.
+      מכשיר נוסף, שחוסם אטומים, הגדיל את מספר האטומים בערוץ $-$ מאפס.
+    wrongFeedback: >-
+      שני שלבים: מ-z למכשיר המוטה ($\theta=45^\circ$, ערוץ $+$), וממנו לערוץ $-$ של z, שהסתברותו $1-\cos^2\frac\theta2$ עם
+      אותה זווית $45^\circ$. כפלו.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          זה היה נכון אילו האטומים זוכרים שיצאו $+$ במכשיר הראשון. המכשיר האמצעי משנה את המצב, ולכן חלק יוצאים $-$.
+        misconception: MC-c1-measurement-reveals-preexisting
+      - value: 0.25
+        feedback: '$\cos^2 45^\circ\cdot\sin^2 45^\circ$: השתמשתם בזווית המלאה. הכלל הוא עם חצי הזווית.'
+        misconception: MC-c1-sg-full-angle
+      - value: 0.146446609407
+        feedback: 'זה רק השלב השני. כפלו גם בהסתברות $\cos^2 22.5^\circ$ לעבור את המכשיר האמצעי בערוץ $+$.'

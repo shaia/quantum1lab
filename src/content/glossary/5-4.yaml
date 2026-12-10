@@ -1,0 +1,39 @@
+# Terms first defined in lesson 5.4 (the delta well and piecewise potentials).
+- id: delta-potential
+  term: פוטנציאל דלתא
+  en: delta-function potential
+  symbol: 'V(x)=-\alpha\,\delta(x)'
+  definition: >-
+    הפוטנציאל $V(x)=-\alpha\,\delta(x)$; עם $\alpha>0$ הוא בור דלתא, אידאליזציה של בור צר ועמוק מאוד שהמכפלה של העומק
+    ברוחב שלו קבועה. לבור דלתא יש מצב קשור אחד בדיוק, $\psi=\sqrt\kappa\,e^{-\kappa|x|}$ עם $\kappa=m\alpha/\hbar^2$,
+    באנרגיה $E=-\frac{m\alpha^2}{2\hbar^2}$.
+  reject: []
+  lesson: '5.4'
+- id: derivative-jump-condition
+  term: תנאי הקפיצה בנגזרת
+  en: derivative jump condition
+  symbol: '\psi''(0^+)-\psi''(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)'
+  definition: >-
+    בפוטנציאל $V=-\alpha\,\delta(x)$ פונקציית הגל רציפה ב-$x=0$, אבל הנגזרת שלה קופצת:
+    $\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$. מקבלים את התנאי מאינטגרציה של משוואת שרדינגר הבלתי תלויה
+    בזמן על קטע $[-\varepsilon,\varepsilon]$ ושאיפה $\varepsilon\to0$.
+  reject: []
+  lesson: '5.4'
+- id: double-well
+  term: בור כפול
+  en: double well
+  definition: >-
+    פוטנציאל עם שני בורות זהים שמופרדים במחסום, למשל $V=-\alpha[\delta(x-d)+\delta(x+d)]$. כשהבורות רחוקים מספיק, כל
+    רמה של בור בודד הופכת לזוג רמות: מצב זוגי נמוך יותר ומצב אי-זוגי גבוה יותר. כשהם קרובים, המצב האי-זוגי עלול לא
+    להיות קשור (בבור הדלתא הכפול הוא קיים רק כש-$\frac{2m\alpha d}{\hbar^2}>1$).
+  reject: []
+  lesson: '5.4'
+- id: level-splitting
+  term: פיצול רמות
+  en: level splitting
+  definition: >-
+    ההפרש בין שתי הרמות שנוצרות מרמה אחת של בור בודד כששני בורות זהים מתקרבים. בבור כפול רחב הוא קטן אקספוננציאלית
+    במרחק, כי הוא נקבע מהחפיפה של הזנבות הדועכים: בבור דלתא כפול
+    $\Delta E\approx\frac{2m\alpha^2}{\hbar^2}e^{-2m\alpha d/\hbar^2}$.
+  reject: []
+  lesson: '5.4'

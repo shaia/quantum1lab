@@ -1,0 +1,103 @@
+# Misconceptions first detected in lesson 7.2 (ladder operators and the number basis).
+- id: MC-c7-ladder-hermitian
+  title: חושבים שאופרטור ההשמדה הרמיטי, ולכן גודל נצפה
+  belief: >-
+    $\hat a$ בנוי מ-$\hat x$ ומ-$\hat p$, שניהם הרמיטיים, ולכן $\hat a^\dagger=\hat a$.
+  truth: >-
+    הצמוד ההרמיטי הופך את $i$ ל-$-i$: $\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{i}{m\omega}\hat p\right)\ne\hat a$.
+    לכן $\hat a$ אינו גודל נצפה, והערכים העצמיים שלו מרוכבים בדרך כלל. הצירופים ההרמיטיים הם $\hat a+\hat a^\dagger$
+    (פרופורציוני ל-$\hat x$) ו-$i(\hat a^\dagger-\hat a)$ (פרופורציוני ל-$\hat p$).
+  remedy: { lesson: '7.2', label: 'הגדרת אופרטורי הסולם' }
+
+- id: MC-c7-commutator-hbar
+  title: חושבים שהמחליף של אופרטורי הסולם הוא iħ כמו של מקום ותנע
+  belief: >-
+    $[\hat a,\hat a^\dagger]=i\hbar$ או $\hbar$, כמו $[\hat x,\hat p]=i\hbar$.
+  truth: >-
+    הגורם $\sqrt{m\omega/2\hbar}$ בהגדרה של $\hat a$ הופך את $\hat a$ לחסר ממד: $[\hat a,\hat a^\dagger]=\frac{m\omega}{2\hbar}\cdot\left(-\frac{2i}{m\omega}\right)[\hat x,\hat p]=1$.
+  remedy: { lesson: '7.2', label: 'המחליף של אופרטורי הסולם' }
+
+- id: MC-c7-operator-order
+  title: מחליפים את סדר אופרטורי הסולם כאילו היו מספרים
+  belief: >-
+    $\hat a\hat a^\dagger=\hat a^\dagger\hat a$, ולכן גם $\hbar\omega\left(\hat a\hat a^\dagger+\tfrac12\right)$ הוא ההמילטוניאן,
+    ו-$\langle n|(\hat a+\hat a^\dagger)^2|n\rangle=2n$.
+  truth: >-
+    $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$. הסדר משנה כל חישוב: $\hbar\omega\left(\hat a\hat a^\dagger+\tfrac12\right)=\hat H+\hbar\omega$,
+    ו-$\langle n|(\hat a+\hat a^\dagger)^2|n\rangle=\langle n|\hat a\hat a^\dagger+\hat a^\dagger\hat a|n\rangle=2n+1$.
+  remedy: { lesson: '7.2', label: 'מחליפים וסדר של אופרטורים' }
+
+- id: MC-c7-ladder-coefficients
+  title: טועים במקדמים של אופרטורי הסולם
+  belief: >-
+    $\hat a\ket{n}=\ket{n-1}$ ו-$\hat a^\dagger\ket{n}=\ket{n+1}$, או $\hat a\ket{n}=\sqrt{n+1}\ket{n-1}$.
+  truth: >-
+    $\hat a\ket{n}=\sqrt n\ket{n-1}$ ו-$\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$. המקדמים באים מהנורמה:
+    $\lVert\hat a\ket{n}\rVert^2=\braket{n|\hat a^\dagger\hat a|n}=n$ ו-$\lVert\hat a^\dagger\ket{n}\rVert^2=\braket{n|\hat a\hat a^\dagger|n}=n+1$.
+    כלל זיכרון: בשורש מופיע המספר הגדול מבין שני המצבים.
+  remedy: { lesson: '7.2', label: 'פעולת אופרטורי הסולם על מצבי מספר' }
+
+- id: MC-c7-ladder-never-stops
+  title: חושבים שאופרטור ההשמדה ממשיך לרדת מתחת למצב היסוד
+  belief: >-
+    $\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $-\tfrac12\hbar\omega$, וכן הלאה: הסולם אינסופי בשני הכיוונים.
+  truth: >-
+    $\lVert\hat a\ket{E}\rVert^2=\frac{E}{\hbar\omega}-\frac12\ge0$, ולכן הירידה חייבת להיעצר במצב שבו $\hat a\ket{0}=0$,
+    וקטור האפס, שאינו מצב. מכאן $E_0=\tfrac12\hbar\omega$.
+  remedy: { lesson: '7.2', label: 'למה הסולם נעצר' }
+
+- id: MC-c7-norm-not-squared
+  title: מנרמלים מצב בנורמה בריבוע במקום בנורמה
+  belief: >-
+    $\lVert(\hat a^\dagger)^n\ket{0}\rVert^2=n!$, ולכן $\ket{n}=\frac{1}{n!}(\hat a^\dagger)^n\ket{0}$.
+  truth: >-
+    מחלקים בנורמה, השורש של $\braket{v|v}$: $\ket{n}=\frac{1}{\sqrt{n!}}(\hat a^\dagger)^n\ket{0}$.
+  remedy: { lesson: '7.2', label: 'בניית מצבי המספר' }
+
+- id: MC-c7-x-prefactor
+  title: טועים במקדם שבכתיבת המקום והתנע בעזרת אופרטורי הסולם
+  belief: >-
+    $\hat x=\sqrt{\frac{\hbar}{m\omega}}\left(\hat a+\hat a^\dagger\right)$, בלי ה-2 במכנה.
+  truth: >-
+    מהפיכת ההגדרה: $\hat a+\hat a^\dagger=2\sqrt{\frac{m\omega}{2\hbar}}\hat x$, ולכן $\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dagger\right)$
+    ו-$\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$. בדיקה: $\braket{0|\hat x^2|0}=\frac{\hbar}{2m\omega}$.
+  remedy: { lesson: '7.2', label: 'המקום והתנע בעזרת אופרטורי הסולם' }
+
+- id: MC-c7-p-ladder-sign
+  title: טועים בסימן בכתיבת התנע בעזרת אופרטורי הסולם
+  belief: >-
+    $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a-\hat a^\dagger\right)$.
+  truth: >-
+    $\hat a-\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\cdot\frac{2i}{m\omega}\hat p$, ולכן
+    $\hat p=-i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a-\hat a^\dagger\right)=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$.
+    טעות בסימן הופכת את הסימן של $\langle\hat p\rangle$.
+  remedy: { lesson: '7.2', label: 'המקום והתנע בעזרת אופרטורי הסולם' }
+
+- id: MC-c7-number-state-displaced
+  title: חושבים שבמצב מספר החלקיק מוזז מהמרכז או מתנודד
+  belief: >-
+    ב-$\ket{n}$ עם $n\ge1$ ערך התצפית $\langle\hat x\rangle$ שונה מאפס, או מתנודד בזמן כמו חלקיק קלאסי באמפליטודה
+    של נקודות המפנה.
+  truth: >-
+    $\braket{n|\hat x|n}=\sqrt{\frac{\hbar}{2m\omega}}\braket{n|\hat a+\hat a^\dagger|n}=0$, כי $\hat a$ ו-$\hat a^\dagger$
+    משנים את $n$ באחד. $\ket{n}$ סטציונרי, ולכן זה נכון בכל זמן. התנודה הקלאסית מופיעה רק בצירוף של רמות סמוכות.
+  remedy: { lesson: '7.2', label: 'ערכי תצפית במצבי מספר' }
+
+- id: MC-c7-x2-from-mean
+  title: מסיקים מערך תצפית אפס של המקום שהאנרגיה הפוטנציאלית אפס
+  belief: >-
+    ב-$\ket{n}$ מתקיים $\langle\hat x\rangle=0$, ולכן $\langle\hat V\rangle=\frac12m\omega^2\langle\hat x\rangle^2=0$ וכל
+    האנרגיה קינטית (או להפך, מ-$\langle\hat p\rangle=0$).
+  truth: >-
+    $\langle\hat V\rangle=\frac12m\omega^2\langle\hat x^2\rangle$, ו-$\langle\hat x^2\rangle=\langle\hat x\rangle^2+(\Delta x)^2$.
+    ב-$\ket{n}$: $\langle\hat V\rangle=\langle\hat T\rangle=\tfrac12E_n$.
+  remedy: { lesson: '7.2', label: 'ערכי תצפית במצבי מספר' }
+
+- id: MC-c7-eigenstates-minimum-uncertainty
+  title: חושבים שכל מצב עצמי של האוסצילטור משיג את המינימום של אי-הוודאות
+  belief: >-
+    מצבים עצמיים של האנרגיה הם "הכי מוגדרים", ולכן בכל $\ket{n}$ מתקיים $\Delta x\,\Delta p=\hbar/2$.
+  truth: >-
+    $\Delta x\,\Delta p=\hbar\left(n+\tfrac12\right)$ ב-$\ket{n}$: השוויון רק ב-$n=0$. ההגדרה החדה היא של האנרגיה,
+    לא של המקום ולא של התנע.
+  remedy: { lesson: '7.2', label: 'אי-ודאות במצבי מספר' }

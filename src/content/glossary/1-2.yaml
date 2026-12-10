@@ -1,0 +1,62 @@
+# Terms first defined in lesson 1.2 (the photoelectric effect and the Compton effect).
+- id: photon
+  term: פוטון
+  en: photon
+  definition: >-
+    מנה של קרינה אלקטרומגנטית בתדירות $\nu$, עם אנרגיה $E=h\nu=\frac{hc}{\lambda}$ ותנע $p=\frac{E}{c}=\frac{h}{\lambda}$. ההשערה
+    של איינשטיין (1905) שהאור נבלע ונפלט במנות כאלה.
+  reject: []
+  lesson: '1.2'
+- id: electron-volt
+  term: אלקטרון-וולט
+  en: electron-volt
+  symbol: '\mathrm{eV}'
+  unit: eV
+  definition: >-
+    האנרגיה שאלקטרון צובר כשהוא עובר הפרש פוטנציאל של וולט אחד: $1\ \mathrm{eV}=1.602176634\times10^{-19}\ \mathrm{J}$.
+    יחידת האנרגיה הטבעית של האטום; עם $hc=1239.84\ \mathrm{eV\,nm}$ אנרגיית פוטון היא $E\,[\mathrm{eV}]=\frac{1239.84}{\lambda\,[\mathrm{nm}]}$.
+  reject: ['אלקטרון וולט']
+  lesson: '1.2'
+- id: photoelectric-effect
+  term: האפקט הפוטואלקטרי
+  en: photoelectric effect
+  definition: >-
+    פליטת אלקטרונים ממתכת שמוארת באור. האנרגיה הקינטית המרבית $K_{\max}=h\nu-W$ תלויה בתדירות ולא בעוצמה, יש תדירות סף,
+    והפליטה מתחילה מיד גם באור חלש: תוצאות שהתמונה הגלית הקלאסית לא מסבירה.
+  reject: []
+  lesson: '1.2'
+- id: work-function
+  term: פונקציית עבודה
+  en: work function
+  symbol: 'W'
+  definition: >-
+    האנרגיה המזערית שדרושה כדי להוציא אלקטרון ממתכת, תכונה של המתכת ושל פני השטח שלה (כמה eV). תדירות הסף של האפקט
+    הפוטואלקטרי היא $\nu_0=\frac{W}{h}$.
+  reject: ['פונקצית עבודה']
+  lesson: '1.2'
+- id: stopping-voltage
+  term: מתח עצירה
+  en: stopping voltage
+  symbol: 'V_0'
+  definition: >-
+    המתח המעכב המזערי שעוצר את כל האלקטרונים הנפלטים באפקט הפוטואלקטרי, כך שהזרם מתאפס: $eV_0=K_{\max}=h\nu-W$.
+  reject: []
+  lesson: '1.2'
+- id: compton-effect
+  term: אפקט קומפטון
+  en: Compton effect (shift)
+  symbol: '\Delta\lambda=\frac{h}{m_ec}(1-\cos\theta)'
+  definition: >-
+    הגדלת אורך הגל של פוטון שמתפזר מאלקטרון חופשי בזווית $\theta$: $\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$. נגזרת
+    משימור אנרגיה ותנע של פוטון ואלקטרון כמו בהתנגשות של שני חלקיקים.
+  reject: []
+  lesson: '1.2'
+- id: compton-wavelength
+  term: אורך גל קומפטון
+  en: Compton wavelength
+  symbol: '\lambda_C=\frac{h}{m_ec}'
+  definition: >-
+    $\lambda_C=\frac{h}{m_ec}=\frac{hc}{m_ec^2}=2.42631\times10^{-3}\ \mathrm{nm}$ לאלקטרון: הסחת קומפטון בפיזור בזווית ישרה,
+    וחצי מההסחה המרבית.
+  reject: []
+  lesson: '1.2'

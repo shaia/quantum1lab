@@ -1,0 +1,517 @@
+# Lesson 9.3 — tunnelling in the WKB approximation, the Gamow model of alpha decay.
+# Objectives (src/course.ts):
+#   OBJ-9.3-1  derive the WKB tunnelling coefficient through a general barrier
+#   OBJ-9.3-2  use Gamow's model to explain the Geiger–Nuttall law of alpha decay
+#   OBJ-9.3-3  estimate tunnelling lifetimes and compare with the exact rectangular-barrier result
+# Constants: hbar c = 197.327 eV nm = 197.327 MeV fm, m_e c^2 = 0.510999 MeV, e^2/(4 pi eps0) = 1.439964 MeV fm,
+# m_alpha c^2 = 3727.38 MeV, K1 = pi e^2/(4 pi eps0) sqrt(2 m_alpha)/hbar = 1.97939 MeV^(1/2).
+# Every key recomputed in screens/tools/recompute-ch9.py.
+chapter: 9
+questions:
+  - id: Q-9.3-T-formula
+    type: mc
+    objectives: [OBJ-9.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק באנרגיה $E$ פוגע במחסום חלק $V(x)$, עם נקודות מפנה $a<b$ ($V>E$ ביניהן), ו-$\kappa(x)=\frac{\sqrt{2m(V(x)-E)}}{\hbar}$.
+      מהו מקדם המעבר בקירוב WKB, למחסום עבה?
+    choices:
+      - text: '$T\approx\exp\left(-2\int_a^b\kappa(x)\,dx\right)$'
+        correct: true
+        feedback: >-
+          נכון. המשרעת דועכת כמו $e^{-\int_a^b\kappa\,dx}$ לאורך המחסום, ו-$T$, יחס זרמים, הוא ריבוע היחס הזה. במחסום
+          מלבני זה $e^{-2\kappa a}$ של שיעור 6.3.
+      - text: '$T\approx\exp\left(-\int_a^b\kappa(x)\,dx\right)$'
+        feedback: >-
+          זו הדעיכה של המשרעת. מקדם המעבר ריבועי במשרעת, ולכן במעריך מופיע $2\int\kappa\,dx$.
+        misconception: MC-c9-tunnel-exponent-no-2
+      - text: '$T\approx\exp\left(-\frac{2}{\hbar}\int_a^b\big(V(x)-E\big)\,dx\right)$'
+        feedback: >-
+          המעריך אינו השטח שמתחת למחסום: בודקים יחידות, ו-$\frac1\hbar\int(V-E)\,dx$ אינו חסר ממד. נכנס השורש,
+          $\sqrt{2m(V-E)}$, התנע המדומה.
+        misconception: MC-c9-exponent-not-sqrt
+      - text: '$T\approx\exp\big(-2\kappa_{\max}(b-a)\big)$, עם $\kappa$ בשיא המחסום'
+        feedback: >-
+          זה מחליף את המחסום במלבן בגובה השיא, ומגזים בדעיכה: $\kappa(x)$ קטן ליד נקודות המפנה. בקירוב WKB
+          מסכמים את $\kappa$ לאורך המחסום.
+        misconception: MC-c9-integral-as-product
+
+  - id: Q-9.3-geiger-nuttall
+    type: mc
+    objectives: [OBJ-9.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לפי המודל של גאמוב, איזה גרף של פולטי אלפא עם גרעין בת במטען $Z$ צפוי להיות קרוב לקו ישר? ($\tau$ זמן החיים,
+      $E$ האנרגיה של חלקיק האלפא.)
+    choices:
+      - text: '$\ln\tau$ כפונקציה של $\frac{Z}{\sqrt E}$'
+        correct: true
+        feedback: >-
+          נכון. $\tau\approx\frac{2R}{v}e^{2\gamma}$ ו-$\gamma\approx K_1\frac{Z}{\sqrt E}-K_2\sqrt{ZR}$; האיבר
+          הראשון שולט, ולכן $\ln\tau\approx\mathrm{const}+2K_1\frac Z{\sqrt E}$: זה חוק גייגר-נאטל.
+      - text: '$\tau$ כפונקציה של $\frac1E$'
+        feedback: >-
+          התלות אקספוננציאלית, לא חזקה. בין $E=4\ \mathrm{MeV}$ ל-$E=9\ \mathrm{MeV}$ זמני החיים משתנים ביותר מ-20
+          סדרי גודל.
+        misconception: MC-c9-gamow-energy-weak
+      - text: '$\ln\tau$ כפונקציה של $E$'
+        feedback: >-
+          המעריך בא מאינטגרל על מחסום קולון, $\int\sqrt{\frac qr-E}\,dr$, שנותן $\frac{1}{\sqrt E}$ ולא $E$.
+        misconception: MC-c9-exponent-not-sqrt
+      - text: '$\tau$ כפונקציה של $Z$, בלי תלות ב-$E$'
+        feedback: >-
+          $E$ קובע את רוחב המחסום (נקודת המפנה החיצונית $b=\frac{2Zke^2}{E}$), ולכן גם את זמן החיים.
+        misconception: MC-c9-gamow-energy-weak
+
+  - id: Q-9.3-alpha-energy
+    type: mc
+    objectives: [OBJ-9.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק אלפא באנרגיה $E=8.78\ \mathrm{MeV}$ מנהר מגרעין שבשפתו מחסום הקולון בגובה כ-$33\ \mathrm{MeV}$. באיזו
+      אנרגיה קינטית הוא נמדד רחוק מהגרעין? (הזניחו את רתע הגרעין.)
+    choices:
+      - text: '$8.78\ \mathrm{MeV}$'
+        correct: true
+        feedback: >-
+          נכון. המנהור הוא מצב באנרגיה קבועה. החלקיק מופיע בנקודת המפנה החיצונית $b$ באנרגיה קינטית אפס, ודחיית
+          הקולון מאיצה אותו עד $E$ באינסוף.
+      - text: 'פחות מ-$8.78\ \mathrm{MeV}$, כי חלק מהאנרגיה הלך על המעבר במחסום'
+        feedback: >-
+          אין איבוד אנרגיה במנהור: הפתרון סטציונרי באנרגיה $E$, באזור האסור וגם אחריו.
+        misconception: MC-c9-alpha-loses-energy
+      - text: 'כ-$33\ \mathrm{MeV}$, כי כדי לצאת הוא עובר את שיא המחסום'
+        feedback: >-
+          החלקיק אינו עובר מעל המחסום: הוא מנהר דרכו באנרגיה $E$. אילו היה צריך $33\ \mathrm{MeV}$, לא הייתה דעיכה כלל.
+        misconception: MC-c9-alpha-loses-energy
+      - text: 'אפס, כי הוא יוצא בנקודת המפנה החיצונית, שבה מהירותו אפס'
+        feedback: >-
+          בנקודת המפנה האנרגיה הקינטית אכן אפס, אבל משם החלקיק בתחום המותר קלאסית, ודחיית הקולון מאיצה אותו
+          עד $E$.
+        misconception: MC-c9-alpha-loses-energy
+
+  - id: Q-9.3-coulomb-b
+    type: numeric
+    objectives: [OBJ-9.3-2]
+    level: basic
+    prompt: >-
+      חלקיק אלפא (מטען $2e$) באנרגיה $E=6\ \mathrm{MeV}$ יוצא מגרעין בת במטען $Ze$ עם $Z=82$. מהי נקודת המפנה
+      החיצונית $b$ של מחסום הקולון $V(r)=\frac{2Zke^2}{r}$, עם $ke^2=1.439964\ \mathrm{MeV\,fm}$? (ב-fm, שלוש ספרות
+      משמעותיות)
+    answer: 39.359016
+    unit: fm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $b=\frac{2Zke^2}{E}=\frac{2\cdot82\cdot1.44}{6}\ \mathrm{fm}\approx39.4\ \mathrm{fm}$, פי חמישה ויותר מרדיוס
+      הגרעין: מחסום עבה מאוד.
+    wrongFeedback: 'בנקודת המפנה $V(b)=E$, ולכן $b=\frac{2Zke^2}{E}$.'
+    commonWrong:
+      - value: 19.679508
+        feedback: 'חסר הגורם $2$: מטען האלפא $2e$.'
+    hints: ['$V(b)=E$.']
+
+  - id: Q-9.3-lifetime-formula
+    type: expr
+    objectives: [OBJ-9.3-3]
+    level: basic
+    prompt: >-
+      חלקיק כלוא בין קיר אינסופי לבין מחסום, ברוחב $L$, ונע שם במהירות $v$. מקדם המעבר של המחסום בכל פגיעה הוא
+      $T\ll1$. כתבו את זמן החיים $\tau$ שלו בבור (בעזרת L, v, T).
+    answer: '2*L/(v*T)'
+    answerTex: '$\tau=\frac{2L}{vT}$'
+    variables: [L, v, T]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. החלקיק פוגע במחסום פעם בהלוך-חזור, כל $\frac{2L}{v}$, ובכל פגיעה עובר בהסתברות $T$: קצב הדעיכה
+      $\frac{vT}{2L}$.
+    wrongFeedback: 'קצב הדעיכה הוא קצב הפגיעות במחסום כפול ההסתברות לעבור בכל פגיעה.'
+    commonWrong:
+      - expr: '1/T'
+        feedback: >-
+          $T$ חסר ממד, ולכן $\frac1T$ אינו זמן. $\frac1T$ הוא מספר הפגיעות הממוצע עד המעבר; צריך להכפיל בזמן בין פגיעות.
+        misconception: MC-c9-lifetime-is-1-over-T
+      - expr: 'L/(v*T)'
+        feedback: >-
+          בין שתי פגיעות באותו מחסום החלקיק עובר את הבור הלוך וחזור: $\frac{2L}{v}$, לא $\frac Lv$.
+        misconception: MC-c9-lifetime-is-1-over-T
+
+  - id: Q-9.3-rect-wkb
+    type: numeric
+    objectives: [OBJ-9.3-1, OBJ-9.3-3]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=4\ \mathrm{eV}$ פוגע במחסום מלבני בגובה $V_0=10\ \mathrm{eV}$ וברוחב $a=0.5\ \mathrm{nm}$.
+      חשבו את מקדם המעבר לפי WKB. היעזרו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+      (שלוש ספרות משמעותיות, בכתיב כמו 2.5e-3; שמרו ארבע ספרות במעריך, כי שגיאה של $0.01$ במעריך היא שגיאה של
+      אחוז ב-$T$)
+    answer: 3.547934600551e-06
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}\approx12.55\ \mathrm{nm^{-1}}$, $2\kappa a\approx12.55$, ו-$T\approx e^{-12.55}\approx3.55\times10^{-6}$.
+    wrongFeedback: '$T\approx e^{-2\int\kappa\,dx}=e^{-2\kappa a}$, עם $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$.'
+    commonWrong:
+      - value: 0.00188359618829
+        feedback: '$e^{-\kappa a}$ היא הדעיכה של המשרעת. מקדם המעבר הוא ריבועה, $e^{-2\kappa a}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+      - value: 3.54873619593e-05
+        feedback: >-
+          חישבתם את $\kappa$ מ-$E$. באזור האסור מה שקובע את הדעיכה הוא החסר באנרגיה, $V_0-E=6\ \mathrm{eV}$.
+        misconception: MC-c6-kappa-uses-E
+      - value: 9.20552923678e-08
+        feedback: >-
+          חישבתם את $\kappa$ מגובה המחסום $V_0$. הדעיכה נקבעת מ-$V_0-E=6\ \mathrm{eV}$, לא מ-$10\ \mathrm{eV}$.
+        misconception: MC-c6-kappa-uses-E
+    hints: ['$\kappa c\hbar=\sqrt{2m_ec^2(V_0-E)}$.']
+
+  - id: Q-9.3-T-rank
+    type: rank
+    objectives: [OBJ-9.3-1]
+    level: mid
+    prompt: 'גזירה: מקדם המעבר בקירוב WKB דרך מחסום חלק עם נקודות מפנה $a<b$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: regions
+        label: >-
+          משמאל ל-$a$ יש גל נכנס ($A$) וגל מוחזר, ומימין ל-$b$ רק גל עובר $\frac{F}{\sqrt p}e^{\frac i\hbar\int_b^xp\,dx'}$.
+      - id: inside
+        label: >-
+          בתוך המחסום פתרון WKB הוא צירוף של $\frac{1}{\sqrt{|p|}}e^{\int_x^b\kappa\,dx'}$ ושל
+          $\frac{1}{\sqrt{|p|}}e^{-\int_x^b\kappa\,dx'}$.
+      - id: connectb
+        label: >-
+          נוסחאות החיבור ב-$b$ קובעות את מקדמי שני הפתרונות שבתוך המחסום לפי $F$; האיבר שגדל לעבר $a$ מקדמו
+          מסדר $F$.
+      - id: connecta
+        label: >-
+          ב-$a$ האיבר הזה גדול פי $e^{\gamma}$, עם $\gamma=\int_a^b\kappa\,dx\gg1$, ונוסחאות החיבור ב-$a$ נותנות
+          $|A|\approx e^{\gamma}|F|$.
+      - id: ratio
+        label: >-
+          הזרם של גל WKB הוא $\frac{|C|^2}{m}$ לכל משרעת $\frac{C}{\sqrt p}$, ולכן $T=\frac{|F|^2}{|A|^2}\approx e^{-2\gamma}$.
+    order: [regions, inside, connectb, connecta, ratio]
+    correctFeedback: >-
+      נכון. הגזירה הולכת מימין לשמאל: מתחילים מהגל העובר, שאותו קובעים, וחוזרים דרך המחסום אל הגל הנכנס. הגורמים
+      $p^{-1/2}$ דואגים שהזרם יהיה $\frac{|C|^2}{m}$, ולכן אין צורך ביחס מהירויות נפרד.
+    wrongFeedback: >-
+      קובעים קודם את התנאי מימין (רק גל עובר), מעבירים אותו דרך המחסום בנוסחאות החיבור ב-$b$ וב-$a$, ורק בסוף
+      משווים זרמים.
+
+  - id: Q-9.3-rect-ratio
+    type: numeric
+    objectives: [OBJ-9.3-3]
+    level: mid
+    prompt: >-
+      לאותו מחסום ($E=4\ \mathrm{eV}$, $V_0=10\ \mathrm{eV}$, $a=0.5\ \mathrm{nm}$, אלקטרון), התוצאה המדויקת של שיעור 6.3
+      היא $T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$. חשבו את היחס $T_{\mathrm{exact}}/T_{\mathrm{WKB}}$,
+      עם $T_{\mathrm{WKB}}=e^{-2\kappa a}$. (שלוש ספרות משמעותיות)
+    answer: 3.83997493183
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$3.84$. במחסום עבה $\sinh^2(\kappa a)\approx\frac{e^{2\kappa a}}4$, ולכן
+      $T_{\mathrm{exact}}\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}$, וכאן הגורם הוא $\frac{16\cdot4\cdot6}{100}=3.84$. WKB
+      נותן את המעריך ומחמיץ את הגורם שלפניו.
+    wrongFeedback: >-
+      חשבו את $T_{\mathrm{exact}}\approx1.36\times10^{-5}$ וחלקו ב-$T_{\mathrm{WKB}}\approx3.55\times10^{-6}$; או השתמשו
+      בגבול המחסום העבה.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          המעריך זהה, אבל לא הגורם: $\frac{16E(V_0-E)}{V_0^2}=3.84$ כאן. בשפות החדות של המלבן WKB אינו תקף.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+    hints: ['$\sinh^2y\approx\frac{e^{2y}}4$ כש-$y\gg1$.']
+
+  - id: Q-9.3-rect-tf
+    type: twotier
+    objectives: [OBJ-9.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: במחסום מלבני עבה $\kappa$ קבוע, ולכן נוסחת WKB $T=e^{-2\kappa a}$ היא הגבול המדויק של מקדם המעבר
+      כש-$\kappa a\to\infty$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הגבול המדויק הוא $T\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}$: אותו מעריך, וגורם שאינו $1$
+          (למשל $4$ כש-$E=\frac{V_0}2$).
+      - text: נכון
+        feedback: >-
+          ב-$E=4\ \mathrm{eV}$, $V_0=10\ \mathrm{eV}$, $a=0.5\ \mathrm{nm}$: $T_{\mathrm{exact}}=1.36\times10^{-5}$ מול
+          $e^{-2\kappa a}=3.55\times10^{-6}$, פי $3.84$.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+    reasons:
+      - text: 'בשפות החדות $V''$ אינסופי ותנאי התקפות נשבר, ולכן נוסחאות החיבור אינן חלות שם'
+        correct: true
+        feedback: >-
+          בדיוק. הגורם שלפני המעריך נקבע בתנאי ההתאמה בשפות (שיעור 6.3), ו-WKB, שמניח מעבר הדרגתי, אינו רואה אותם.
+      - text: 'WKB מדויק כש-$\kappa$ קבוע, כי אז $\int\kappa\,dx=\kappa a$'
+        feedback: >-
+          האינטגרל אכן $\kappa a$, ולכן המעריך נכון. אבל התנאי של WKB הוא שאורך הגל משתנה לאט, וכאן הוא קופץ בשפות.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+      - text: 'WKB שוכח את הגורם $2$ במעריך, ולכן הוא מוטה'
+        feedback: >-
+          המעריך של WKB, $2\kappa a$, זהה למעריך המדויק. ההבדל הוא רק בגורם שלפניו.
+        misconception: MC-c9-tunnel-exponent-no-2
+
+  - id: Q-9.3-field-emission
+    type: expr
+    objectives: [OBJ-9.3-1]
+    level: mid
+    prompt: >-
+      בפליטת שדה, אלקטרון במתכת רואה מחסום משולש: $V-E=W-Fx$ ב-$0<x<\frac WF$, כאשר $W$ פונקציית העבודה ו-$F$ הכוח
+      של השדה. חשבו את מקדם המעבר לפי WKB (בעזרת m, W, F, hbar).
+    answer: 'exp(-4*sqrt(2*m)*W^(3/2)/(3*hbar*F))'
+    answerTex: '$T\approx\exp\left(-\frac{4\sqrt{2m}\,W^{3/2}}{3\hbar F}\right)$'
+    variables: [m, W, F, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $2\int_0^{W/F}\frac{\sqrt{2m(W-Fx)}}{\hbar}dx=\frac{2\sqrt{2m}}{\hbar F}\cdot\frac23W^{3/2}$. זה המעריך של
+      פאולר-נורדהיים (שיעור 6.3): $\ln T\propto-\frac1F$, ולכן הזרם רגיש מאוד לשדה.
+    wrongFeedback: 'הציבו $u=W-Fx$: $\int_0^{W/F}\sqrt{W-Fx}\,dx=\frac{2}{3F}W^{3/2}$, וזכרו את הגורם $2$ במעריך.'
+    commonWrong:
+      - expr: 'exp(-2*sqrt(2*m)*W^(3/2)/(3*hbar*F))'
+        feedback: 'חסר הגורם $2$: $T\approx e^{-2\int\kappa\,dx}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+      - expr: 'exp(-2*sqrt(2*m*W)*W/(hbar*F))'
+        feedback: >-
+          החלפתם את המשולש במלבן בגובה $W$ וברוחב $\frac WF$. $\kappa$ יורד לאפס לקראת $x=\frac WF$, והאינטגרל קטן
+          פי $\frac23$.
+        misconception: MC-c9-integral-as-product
+    hints: ['$\int_0^{W/F}\sqrt{W-Fx}\,dx=\frac{2W^{3/2}}{3F}$.']
+
+  - id: Q-9.3-parabolic
+    type: expr
+    objectives: [OBJ-9.3-1]
+    level: mid
+    prompt: >-
+      מחסום פרבולי הפוך $V(x)=V-\frac12m\omega^2x^2$ (שיאו $V$), וחלקיק באנרגיה $E<V$. חשבו את מקדם המעבר לפי WKB
+      (בעזרת V, E, hbar, omega).
+    answer: 'exp(-2*pi*(V-E)/(hbar*omega))'
+    answerTex: '$T\approx\exp\left(-\frac{2\pi(V-E)}{\hbar\omega}\right)$'
+    variables: [V, E, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int\kappa\,dx$ בין נקודות המפנה הוא שטח של חצי אליפסה, $\frac{\pi(V-E)}{\hbar\omega}$ (אותו חישוב כמו
+      $\int p\,dx=\frac{\pi E}{\omega}$ באוסצילטור). הפתרון המדויק הוא $T=\left[1+e^{2\pi(V-E)/\hbar\omega}\right]^{-1}$:
+      כש-$\frac{2\pi(V-E)}{\hbar\omega}=3$, WKB נותן $0.0498$ והמדויק $0.0474$.
+    wrongFeedback: >-
+      עם $\Delta=V-E$: $\kappa=\frac1\hbar\sqrt{2m\Delta-m^2\omega^2x^2}$, ו-$\int\sqrt{A^2-x^2}\,dx=\frac{\pi A^2}{2}$ על
+      $[-A,A]$.
+    commonWrong:
+      - expr: 'exp(-pi*(V-E)/(hbar*omega))'
+        feedback: 'זה $e^{-\int\kappa\,dx}$, הדעיכה של המשרעת. המקדם הוא $e^{-2\int\kappa\,dx}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+    hints: ['השוו לחישוב $\int_{-A}^Ap\,dx=\frac{\pi E}{\omega}$ של שיעור 9.2.']
+
+  - id: Q-9.3-mass
+    type: numeric
+    objectives: [OBJ-9.3-1]
+    level: mid
+    prompt: >-
+      לאלקטרון שעובר מחסום מסוים בקירוב WKB, $T=10^{-3}$. מהו $\log_{10}T$ לפרוטון באותה אנרגיה דרך אותו מחסום?
+      ($m_p/m_e=1836.15$; שלוש ספרות משמעותיות)
+    answer: -128.551056122
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\log_{10}T_p\approx-129$. $\ln T=-\frac2\hbar\int\sqrt{2m(V-E)}\,dx\propto\sqrt m$, ולכן
+      $\log_{10}T_p=\sqrt{1836.15}\cdot(-3)\approx-128.6$. מנהור של חלקיקים כבדים זניח, אלא אם המחסום דק מאוד.
+    wrongFeedback: 'המעריך פרופורציוני ל-$\sqrt m$: הכפילו את $\log_{10}T_e$ ב-$\sqrt{m_p/m_e}$.'
+    commonWrong:
+      - value: -5508.45801
+        feedback: >-
+          הכפלתם ב-$\frac{m_p}{m_e}$. המסה נכנסת דרך $\kappa\propto\sqrt m$, ולכן הגורם הוא $\sqrt{1836}\approx42.9$.
+        misconception: MC-c9-exponent-not-sqrt
+      - value: -3
+        feedback: 'מקדם המנהור תלוי במסה: $\kappa=\frac{\sqrt{2m(V-E)}}\hbar$.'
+        misconception: MC-c6-mass-dependence
+    hints: ['$\ln T\propto\sqrt m$.']
+
+  - id: Q-9.3-thick-tf
+    type: twotier
+    objectives: [OBJ-9.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: הנוסחה $T\approx e^{-2\gamma}$, עם $\gamma=\int_a^b\kappa\,dx$, אמינה רק כש-$\gamma\gg1$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. בגזירה הזנחנו את האיבר הדועך לעומת הגדל, שזה מותר רק כש-$e^{-2\gamma}\ll1$. כשהאנרגיה מתקרבת לשיא
+          המחסום, $\gamma\to0$ ו-WKB נותן $T\to1$.
+      - text: לא נכון
+        feedback: >-
+          בשיא של מחסום פרבולי WKB נותן $T=e^0=1$, והתוצאה המדויקת $\left[1+e^{0}\right]^{-1}=\frac12$. הנוסחה
+          נשברת כש-$\gamma$ אינו גדול.
+        misconception: MC-c9-wkb-valid-at-turning-point
+    reasons:
+      - text: 'כש-$\gamma\gg1$ האיבר שגדל לעבר $a$ שולט, ונקודות המפנה רחוקות זו מזו ביחס לאורך הדעיכה'
+        correct: true
+        feedback: >-
+          בדיוק. ליד שיא המחסום שתי נקודות המפנה מתקרבות זו לזו, ונוסחאות החיבור, שכל אחת מהן דורשת סביבה משלה, אינן
+          חלות.
+      - text: 'WKB תקף גם בשיא המחסום, כי שם $\kappa=0$ והקירוב פשוט יותר'
+        feedback: >-
+          $\kappa=0$ פירושו נקודת מפנה, בדיוק המקום שבו WKB נשבר. בשיא המחסום שתי נקודות מפנה מתלכדות.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'רק המעריך חשוב, ולכן הנוסחה טובה בכל אנרגיה מתחת לשיא'
+        feedback: >-
+          ליד השיא גם המעריך קטן, והגורמים שלפניו, שאינם בנוסחה, נעשים מכריעים.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+
+  - id: Q-9.3-gamow-exponent
+    type: expr
+    objectives: [OBJ-9.3-2]
+    level: mid
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E$ מנהר דרך מחסום קולון $V(r)=\frac qr$ מ-$r=0$ (הזניחו את רדיוס הגרעין) עד נקודת
+      המפנה $b=\frac qE$. חשבו את המעריך $2\gamma=\frac2\hbar\int_0^b\sqrt{2m\left(\frac qr-E\right)}\,dr$ (בעזרת q, m,
+      E, hbar).
+    answer: 'pi*q*sqrt(2*m/E)/hbar'
+    answerTex: '$2\gamma=\frac{\pi q}{\hbar}\sqrt{\frac{2m}{E}}$'
+    variables: [q, m, E, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. עם $r=b\sin^2\theta$: $\int_0^b\sqrt{\frac br-1}\,dr=\frac{\pi b}{2}$, ולכן
+      $2\gamma=\frac{2\sqrt{2mE}}{\hbar}\cdot\frac{\pi b}2=\frac{\pi q}{\hbar}\sqrt{\frac{2m}E}$. התלות ב-$\frac1{\sqrt E}$
+      היא המקור לחוק גייגר-נאטל.
+    wrongFeedback: >-
+      כתבו $\sqrt{2m\left(\frac qr-E\right)}=\sqrt{2mE}\sqrt{\frac br-1}$ והציבו $r=b\sin^2\theta$.
+    commonWrong:
+      - expr: 'pi*q*sqrt(2*m/E)/(2*hbar)'
+        feedback: 'זה $\gamma$, הדעיכה של המשרעת. מקדם המעבר הוא $e^{-2\gamma}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+      - expr: 'pi*q*sqrt(2*m*E)/hbar'
+        feedback: >-
+          $b=\frac qE$ מכניס $\frac1E$: $\sqrt{2mE}\cdot\frac qE=q\sqrt{\frac{2m}{E}}$. המעריך גדל כשהאנרגיה יורדת, לא
+          קטן.
+        misconception: MC-c9-gamow-energy-weak
+    hints: ['$\int_0^b\sqrt{\frac br-1}\,dr=\frac{\pi b}2$.']
+
+  - id: Q-9.3-lifetime-ratio
+    type: numeric
+    objectives: [OBJ-9.3-2]
+    level: mid
+    prompt: >-
+      שני פולטי אלפא עם אותו גרעין בת ($Z=82$) ואותו רדיוס, ואנרגיות אלפא $5\ \mathrm{MeV}$ ו-$6\ \mathrm{MeV}$. לפי
+      המודל של גאמוב, $\gamma\approx K_1\frac{Z}{\sqrt E}-K_2\sqrt{ZR}$ עם $K_1=1.9794\ \mathrm{MeV^{1/2}}$. הזניחו את
+      השינוי בתדירות הפגיעות ומצאו את $\log_{10}\frac{\tau(5\ \mathrm{MeV})}{\tau(6\ \mathrm{MeV})}$. (שלוש ספרות משמעותיות)
+    answer: 5.49336007653
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$5.49$: הבדל של $1\ \mathrm{MeV}$ משנה את זמן החיים פי $3\times10^5$.
+      $\ln\frac{\tau_5}{\tau_6}=2K_1Z\left(\frac1{\sqrt5}-\frac1{\sqrt6}\right)\approx12.65$, וחלוקה ב-$\ln10$.
+    wrongFeedback: >-
+      $\tau\propto e^{2\gamma}$, והאיבר $K_2\sqrt{ZR}$ מתבטל ביחס. חשבו $2K_1Z\left(\frac1{\sqrt5}-\frac1{\sqrt6}\right)$ וחלקו
+      ב-$\ln10$.
+    commonWrong:
+      - value: 2.74668003827
+        feedback: '$\tau\propto e^{2\gamma}$, לא $e^{\gamma}$: חסר הגורם $2$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+      - value: 0.0791812460476
+        feedback: >-
+          $\log_{10}\frac65$ מניח $\tau\propto\frac1E$. התלות אקספוננציאלית ב-$\frac1{\sqrt E}$.
+        misconception: MC-c9-gamow-energy-weak
+    hints: ['$\log_{10}x=\frac{\ln x}{\ln10}$.']
+
+  - id: Q-9.3-gamow-scales
+    type: multi
+    objectives: [OBJ-9.3-2]
+    qualitative: true
+    level: mid
+    prompt: 'לפי המודל של גאמוב, אילו מהשינויים הבאים מאריכים את זמן החיים של פולט אלפא? סמנו את כולם.'
+    choices:
+      - text: 'אנרגיית אלפא נמוכה יותר'
+        correct: true
+        feedback: 'כן. $\gamma\approx K_1\frac Z{\sqrt E}$ גדל, והמחסום רחב יותר: $b=\frac{2Zke^2}{E}$.'
+      - text: 'מטען גדול יותר של גרעין הבת, באותה אנרגיה'
+        correct: true
+        feedback: 'כן. המחסום גבוה ורחב יותר, ו-$K_1\frac Z{\sqrt E}$ גדל.'
+      - text: 'רדיוס גרעין גדול יותר, באותה אנרגיה ובאותו מטען'
+        feedback: >-
+          לא. המחסום מתחיל רחוק יותר וחלקו הגבוה נחתך: האיבר $K_2\sqrt{ZR}$ שמחוסר מ-$\gamma$ גדל, וזמן החיים
+          מתקצר.
+      - text: 'חלקיק נפלט כבד יותר, באותו מטען ובאותה אנרגיה'
+        correct: true
+        feedback: 'כן. $\kappa\propto\sqrt m$, ולכן $\gamma\propto\sqrt m$.'
+      - text: 'תדירות פגיעות גדולה יותר בשפת הגרעין'
+        feedback: >-
+          לא. $\tau=\frac{1}{fT}$ עם $f=\frac{v}{2R}$: יותר פגיעות פירושן יותר הזדמנויות לעבור, וזמן חיים קצר יותר.
+        misconception: MC-c9-lifetime-is-1-over-T
+
+  - id: Q-9.3-lifetime-number
+    type: numeric
+    objectives: [OBJ-9.3-3]
+    level: exam
+    prompt: >-
+      אלקטרון כלוא בין קיר אינסופי למחסום מלבני: הבור ברוחב $L=1\ \mathrm{nm}$, והאלקטרון נע בו באנרגיה קינטית
+      $E=1\ \mathrm{eV}$; המחסום בגובה $V_0=3\ \mathrm{eV}$ (מעל תחתית הבור) וברוחב $a=1\ \mathrm{nm}$, ומעבר לו
+      הפוטנציאל שוב אפס. העריכו את זמן החיים עם $T_{\mathrm{WKB}}=e^{-2\kappa a}$. היעזרו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$, $c=2.998\times10^8\ \mathrm{m/s}$. (ב-ns, שלוש
+      ספרות משמעותיות)
+    answer: 6.62293392347
+    unit: ns
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$6.62\ \mathrm{ns}$. $v=c\sqrt{2E/m_ec^2}\approx5.93\times10^5\ \mathrm{m/s}$, ולכן
+      $\frac{2L}{v}\approx3.37\times10^{-15}\ \mathrm{s}$; $\kappa\approx7.245\ \mathrm{nm^{-1}}$ ו-$T\approx5.09\times10^{-7}$.
+      יחד $\tau=\frac{2L}{vT}$: כ-$2\times10^6$ פגיעות עד שהאלקטרון יוצא.
+    wrongFeedback: >-
+      $\tau=\frac{2L}{vT}$, עם $v=c\sqrt{\frac{2E}{m_ec^2}}$ ו-$T=e^{-2\kappa a}$, $\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}$.
+    commonWrong:
+      - value: 3.31146696174
+        feedback: 'בין פגיעות במחסום החלקיק עובר את הבור הלוך וחזור: $\frac{2L}v$, לא $\frac Lv$.'
+        misconception: MC-c9-lifetime-is-1-over-T
+      - value: 0.00472582212359
+        feedback: '$e^{-\kappa a}$ היא הדעיכה של המשרעת; מקדם המעבר הוא $e^{-2\kappa a}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+    hints: ['$\frac{2L}{v}\approx3.37\times10^{-15}\ \mathrm{s}$.']
+
+  - id: Q-9.3-lifetime-compare
+    type: numeric
+    objectives: [OBJ-9.3-3]
+    level: exam
+    prompt: >-
+      חזרו לאלקטרון של השאלה הקודמת ($L=a=1\ \mathrm{nm}$, $E=1\ \mathrm{eV}$, $V_0=3\ \mathrm{eV}$), והפעם חשבו את
+      זמן החיים עם מקדם המעבר המדויק של מחסום מלבני,
+      $T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$. (ב-ns, שלוש ספרות משמעותיות)
+    answer: 1.86270164128
+    unit: ns
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$1.86\ \mathrm{ns}$. $T_{\mathrm{exact}}\approx1.81\times10^{-6}$, גדול פי
+      $\frac{16E(V_0-E)}{V_0^2}=\frac{32}9\approx3.56$ מ-$T_{\mathrm{WKB}}$. WKB נותן את סדר הגודל ואת התלות האקספוננציאלית
+      ב-$a$, אבל במחסום עם שפות חדות הגורם שלפני המעריך חסר לו.
+    wrongFeedback: >-
+      חשבו $\kappa a\approx7.245$, הציבו בנוסחה המדויקת, ו-$\tau=\frac{2L}{vT}$ עם $\frac{2L}v\approx3.37\times10^{-15}\ \mathrm{s}$.
+    commonWrong:
+      - value: 6.62293392347
+        feedback: >-
+          זה זמן החיים לפי $T_{\mathrm{WKB}}$. התוצאה המדויקת גדולה פי $\frac{32}{9}$, ולכן זמן החיים קצר פי $\frac{32}9$.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+    hints: ['במחסום עבה $T\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}$.']
+
+  - id: Q-9.3-geiger-nuttall-slope
+    type: numeric
+    objectives: [OBJ-9.3-2]
+    level: exam
+    prompt: >-
+      במודל של גאמוב $\tau=\frac{2R}{v}e^{2\gamma}$ ו-$\gamma\approx K_1\frac{Z}{\sqrt E}-K_2\sqrt{ZR}$, עם
+      $K_1=1.97939\ \mathrm{MeV^{1/2}}$. אם מתייחסים לגורם $\frac{2R}{v}$ ולאיבר $K_2\sqrt{ZR}$ כקבועים בקירוב, מהו השיפוע
+      של $\log_{10}\tau$ כפונקציה של $\frac{Z}{\sqrt E}$, כש-$E$ ב-MeV? (שלוש ספרות משמעותיות)
+    answer: 1.71927811147
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\frac{2K_1}{\ln10}\approx1.72$. כל עלייה של $1$ ב-$\frac Z{\sqrt E}$ מאריכה את זמן החיים פי כ-$52$. זה
+      חוק גייגר-נאטל, שנמצא אמפירית לפני שהוסבר במנהור.
+    wrongFeedback: '$\log_{10}\tau=\frac{\ln\tau}{\ln10}$, ו-$\ln\tau\approx\mathrm{const}+2K_1\frac Z{\sqrt E}$.'
+    commonWrong:
+      - value: 0.859639055735
+        feedback: '$\frac{K_1}{\ln10}$: חסר הגורם $2$ של $e^{2\gamma}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+      - value: 3.95878415018
+        feedback: 'זה השיפוע של $\ln\tau$. השאלה שואלת על $\log_{10}\tau$: חלקו ב-$\ln10$.'
+    hints: ['$\ln\tau\approx\mathrm{const}+2K_1\frac Z{\sqrt E}$.']

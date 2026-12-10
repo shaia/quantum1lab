@@ -1,0 +1,413 @@
+# Lesson 8.3 — two spins and entanglement.
+# Objectives (src/course.ts):
+#   OBJ-8.3-1  distinguish a product state from an entangled state; test whether a two-qubit state is a product state
+#   OBJ-8.3-2  build the Bell states and the singlet and triplet states of two spins one half
+#   OBJ-8.3-3  compute probabilities of joint measurements on two spins and the correlations between them
+# Two qubits |ij> = |i>|j>; two spins |+->= |+>(x)|->, written \ket{{+}{-}}. Coefficient matrix C = (c_ij).
+# Keys recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8.3-product-test
+    type: multi
+    objectives: [OBJ-8.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אילו מהמצבים הבאים של שני קיוביטים הם מצבי מכפלה? סמנו את כולם.
+    choices:
+      - text: '$\frac12\left(\ket{00}+\ket{01}+\ket{10}+\ket{11}\right)$'
+        correct: true
+        feedback: >-
+          מכפלה: $\frac{1}{\sqrt2}(\ket0+\ket1)\otimes\frac{1}{\sqrt2}(\ket0+\ket1)$. מטריצת המקדמים
+          $\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$, והדטרמיננטה $0$. ארבעה איברים, ובכל זאת מכפלה.
+      - text: '$\frac{1}{\sqrt2}\left(\ket{00}+\ket{01}\right)$'
+        correct: true
+        feedback: 'מכפלה: $\ket0\otimes\frac{1}{\sqrt2}(\ket0+\ket1)$. $\det C=\frac12(1\cdot0-1\cdot0)=0$.'
+      - text: '$\frac12\left(\ket{00}-\ket{01}-\ket{10}+\ket{11}\right)$'
+        correct: true
+        feedback: 'מכפלה: $\frac{1}{\sqrt2}(\ket0-\ket1)\otimes\frac{1}{\sqrt2}(\ket0-\ket1)$. $\det C=\frac14(1\cdot1-(-1)(-1))=0$.'
+      - text: '$\frac{1}{\sqrt2}\left(\ket{00}+\ket{11}\right)$'
+        feedback: >-
+          שזור: $\det C=\frac12(1\cdot1-0\cdot0)=\frac12\neq0$. שני איברים בלבד, ובכל זאת אינו מכפלה.
+        misconception: MC-c8-product-test-by-terms
+      - text: '$\frac12\left(\ket{00}+\ket{01}+\ket{10}-\ket{11}\right)$'
+        feedback: >-
+          שזור: $\det C=\frac14\left(1\cdot(-1)-1\cdot1\right)=-\frac12\neq0$. סימן אחד שונה מהמצב הראשון מספיק כדי
+          שהשורות של $C$ לא יהיו פרופורציוניות.
+        misconception: MC-c8-product-test-by-terms
+    hints: ['מצב הוא מכפלה אם ורק אם $c_{00}c_{11}-c_{01}c_{10}=0$.']
+
+  - id: Q-8.3-singlet-pick
+    type: mc
+    objectives: [OBJ-8.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      הריבוע של הספין הכולל של שני ספינים חצי הוא
+      $\hat{\vec S}^2=\sum_{i=x,y,z}\left(\hat S_i\otimes\hat 1+\hat 1\otimes\hat S_i\right)^2$, עם
+      $\hat S_i=\frac\hbar2\sigma_i$. איזה מהמצבים הבאים הוא הסינגלט, המצב שבו $\hat{\vec S}^2\ket\psi=0$?
+    choices:
+      - text: '$\frac{1}{\sqrt2}\left(\ket{{+}{-}}-\ket{{-}{+}}\right)$'
+        correct: true
+        feedback: >-
+          נכון. הוא אנטי-סימטרי בהחלפת הספינים, ו-$\hat{\vec S}^2$ מאפס אותו. שלושת המצבים הסימטריים
+          $\ket{{+}{+}}$, $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$, $\ket{{-}{-}}$ הם הטריפלט, עם $\hat{\vec S}^2=2\hbar^2$.
+      - text: '$\frac{1}{\sqrt2}\left(\ket{{+}{-}}+\ket{{-}{+}}\right)$'
+        feedback: >-
+          זה מצב הטריפלט עם $S_z=0$: סימטרי בהחלפה, ו-$\hat{\vec S}^2=2\hbar^2$. גם לו $S_z=0$, אבל זה לא מה
+          שמגדיר את הסינגלט.
+        misconception: MC-c8-sz-zero-is-singlet
+      - text: '$\ket{{+}{-}}$'
+        feedback: >-
+          $\hat S_z\ket{{+}{-}}=0$, אבל $\ket{{+}{-}}=\frac{1}{\sqrt2}(\ket{T_0}+\ket{S})$ הוא צירוף של טריפלט וסינגלט, ולכן
+          אינו מצב עצמי של $\hat{\vec S}^2$.
+        misconception: MC-c8-sz-zero-is-singlet
+    hints: ['הסינגלט אנטי-סימטרי בהחלפת שני הספינים.']
+
+  - id: Q-8.3-joint-prob
+    type: numeric
+    objectives: [OBJ-8.3-3]
+    level: basic
+    prompt: >-
+      $\ket\Psi=\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$. מודדים את שני הקיוביטים בבסיס
+      $\ket0,\ket1$. מהי ההסתברות שהקיוביט השני ייתן $1$? תשובה מדויקת.
+    answer: 0.833333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac56$. שתי תוצאות משותפות נותנות $1$ בקיוביט השני: $P(01)+P(11)=\frac16+\frac46$.
+    wrongFeedback: >-
+      ההסתברות לתוצאה משותפת $\ket{ij}$ היא $|c_{ij}|^2$. סכמו על כל התוצאות שבהן הספרה השנייה $1$.
+    commonWrong:
+      - value: 0.666666666667
+        feedback: >-
+          $\frac46$ היא $P(11)$ בלבד. גם $\ket{01}$ נותן $1$ בקיוביט השני, עם הסתברות $\frac16$.
+        misconception: MC-c8-amplitude-as-probability
+      - value: 1.5
+        feedback: >-
+          $\frac{|1+2|^2}{6}=\frac32>1$: חיברתם אמפליטודות של $\ket{01}$ ושל $\ket{11}$ לפני ההעלאה בריבוע. אלה תוצאות
+          שונות (הקיוביט הראשון שונה), ולכן ההסתברויות מתחברות.
+        misconception: MC-c8-amplitude-as-probability
+    hints: ['$P(B=1)=|c_{01}|^2+|c_{11}|^2$.']
+
+  - id: Q-8.3-det-condition
+    type: numeric
+    objectives: [OBJ-8.3-1]
+    level: basic
+    prompt: >-
+      לאיזה ערך ממשי של $d$ המצב (הלא מנורמל) $\ket{00}+2\ket{01}+3\ket{10}+d\ket{11}$ הוא מצב מכפלה? תשובה מדויקת.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $c_{00}c_{11}=c_{01}c_{10}$ נותן $d=2\cdot3=6$, ואז המצב הוא $(\ket0+3\ket1)\otimes(\ket0+2\ket1)$. בדקו בפיתוח.
+    wrongFeedback: >-
+      מצב מכפלה: $c_{ij}=a_ib_j$, ולכן השורות של מטריצת המקדמים פרופורציוניות: $c_{00}c_{11}-c_{01}c_{10}=0$.
+    commonWrong:
+      - value: 0.666666666667
+        feedback: >-
+          $d=\frac23$ בא מ-$c_{00}c_{01}=c_{10}c_{11}$. התנאי הוא שהדטרמיננטה של
+          $\begin{pmatrix}c_{00}&c_{01}\\c_{10}&c_{11}\end{pmatrix}$ מתאפסת, אלכסון מול אלכסון: $1\cdot d=2\cdot3$.
+        misconception: MC-c8-product-test-by-terms
+    hints: ['$c_{00}c_{11}=c_{01}c_{10}$.']
+
+  - id: Q-8.3-classical-mixture
+    type: twotier
+    objectives: [OBJ-8.3-1, OBJ-8.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: המצב $\ket{\Phi^+}=\frac{1}{\sqrt2}(\ket{00}+\ket{11})$ וערבוב סטטיסטי שבו בחצי מהפעמים הקיוביטים
+      ב-$\ket{00}$ ובחצי ב-$\ket{11}$ נותנים אותן הסתברויות לכל מדידה משותפת.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מודדים את שניהם בבסיס $\ket{\pm x}=\frac{1}{\sqrt2}(\ket0\pm\ket1)$: ב-$\ket{\Phi^+}$
+          $P(+x,+x)=\frac12$ ו-$\braket{\sigma_x\otimes\sigma_x}=1$, ובערבוב $P(+x,+x)=\frac14$ ו-$\braket{\sigma_x\otimes\sigma_x}=0$.
+      - text: נכון
+        feedback: >-
+          בבסיס $z$ ההסתברויות זהות, אבל בבסיס $x$ לא: ב-$\ket{\Phi^+}$ התוצאות ב-$x$ מתואמות לגמרי
+          ($\braket{\sigma_x\otimes\sigma_x}=1$), ובערבוב אין ביניהן מתאם ($0$).
+        misconception: MC-c8-entangled-is-classical-correlation
+    reasons:
+      - text: 'בצירוף יש פאזה יחסית בין $\ket{00}$ ל-$\ket{11}$, והיא נותנת התאבכות במדידה בבסיס $x$; בערבוב אין התאבכות'
+        correct: true
+        feedback: >-
+          בדיוק. $\braket{{+}x{+}x|\Phi^+}=\frac12\cdot\frac{1}{\sqrt2}(1+1)$: שתי אמפליטודות מתחברות. בערבוב מחברים
+          הסתברויות, $\frac12\cdot\frac14+\frac12\cdot\frac14$.
+      - text: 'בשני המקרים התוצאות בבסיס $z$ הן $00$ או $11$ בהסתברות חצי, וזה כל המידע על המצב'
+        feedback: >-
+          ההסתברויות בבסיס אחד אינן קובעות את המצב. מצב שזור מתואם בכמה בסיסים בבת אחת, וזה מה שמבדיל אותו מערבוב
+          קלאסי.
+        misconception: MC-c8-entangled-is-classical-correlation
+      - text: 'הפאזה היחסית בין $\ket{00}$ ל-$\ket{11}$ אינה משפיעה על שום הסתברות'
+        feedback: >-
+          פאזה יחסית משפיעה: $\ket{\Phi^-}=\frac{1}{\sqrt2}(\ket{00}-\ket{11})$ נותן $\braket{\sigma_x\otimes\sigma_x}=-1$,
+          ו-$\ket{\Phi^+}$ נותן $+1$. רק פאזה גלובלית אינה משפיעה.
+        misconception: MC-c3-relative-phase-irrelevant
+
+  - id: Q-8.3-basis-independent
+    type: twotier
+    objectives: [OBJ-8.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם כותבים את שני הקיוביטים של $\ket{\Phi^+}=\frac{1}{\sqrt2}(\ket{00}+\ket{11})$ בבסיס
+      $\ket{\pm x}$, אפשר לקבל מצב מכפלה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בבסיס החדש $\ket{\Phi^+}=\frac{1}{\sqrt2}\left(\ket{{+}x\,{+}x}+\ket{{-}x\,{-}x}\right)$, ומטריצת המקדמים
+          עדיין $\frac{1}{\sqrt2}\hat 1$, מדרגה $2$.
+      - text: נכון
+        feedback: >-
+          חשבו: $\ket{00}+\ket{11}=\ket{{+}x\,{+}x}+\ket{{-}x\,{-}x}$. אותה צורה בדיוק, ושוב שזור. החלפת בסיס מקומית אינה
+          מבטלת שזירה.
+        misconception: MC-c8-entanglement-basis-dependent
+    reasons:
+      - text: 'החלפת בסיס בכל קיוביט משנה את מטריצת המקדמים ל-$UCV^{T}$ עם $U,V$ אוניטריות, וזה לא משנה את הדרגה שלה'
+        correct: true
+        feedback: >-
+          בדיוק. $\det(UCV^T)=\det U\det C\det V$, ו-$\det U,\det V\neq0$: הדטרמיננטה מתאפסת בבסיס אחד אם ורק אם היא
+          מתאפסת בכל בסיס. השזירה היא תכונה של המצב, לא של הכתיבה.
+      - text: 'שזירה מוגדרת ביחס לבסיס מסוים, ובבסיס אחר אותו מצב יכול להיות מכפלה'
+        feedback: >-
+          ההגדרה "אין $\ket a,\ket b$ כך ש-$\ket\Psi=\ket a\otimes\ket b$" אינה מזכירה בסיס. אם המצב היה מכפלה בבסיס $x$,
+          אותם $\ket a,\ket b$ היו עובדים גם בבסיס $z$.
+        misconception: MC-c8-entanglement-basis-dependent
+      - text: 'בבסיס $x$ מתקבל $\ket{{+}x}\otimes\ket{{+}x}$, כי $\ket{00}+\ket{11}$ סימטרי'
+        feedback: >-
+          $\ket{{+}x\,{+}x}=\frac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$, שיש בו $\ket{01}$ ו-$\ket{10}$; ב-$\ket{\Phi^+}$
+          אין. סימטריה בהחלפה אינה מכפלה.
+        misconception: MC-c8-entanglement-basis-dependent
+
+  - id: Q-8.3-not-product-proof
+    type: rank
+    objectives: [OBJ-8.3-1]
+    level: mid
+    prompt: >-
+      הוכחה ש-$\ket{\Phi^+}=\frac{1}{\sqrt2}(\ket{00}+\ket{11})$ שזור.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: assume
+        label: 'נניח בשלילה ש-$\ket{\Phi^+}=(a_0\ket0+a_1\ket1)\otimes(b_0\ket0+b_1\ket1)$.'
+      - id: expand
+        label: 'פותחים: $a_0b_0\ket{00}+a_0b_1\ket{01}+a_1b_0\ket{10}+a_1b_1\ket{11}$.'
+      - id: compare
+        label: 'משווים מקדמים בבסיס $\ket{ij}$: $a_0b_0=a_1b_1=\frac{1}{\sqrt2}$ ו-$a_0b_1=a_1b_0=0$.'
+      - id: contradiction
+        label: 'מ-$a_0b_1=0$: $a_0=0$, ואז $a_0b_0=0$, או $b_1=0$, ואז $a_1b_1=0$. שתי האפשרויות סותרות את השוויון ל-$\frac{1}{\sqrt2}$.'
+      - id: conclude
+        label: 'לכן אין פירוק כזה, ו-$\ket{\Phi^+}$ שזור.'
+    order: [assume, expand, compare, contradiction, conclude]
+    correctFeedback: >-
+      נכון. זו גם ההוכחה הכללית של מבחן הדטרמיננטה: במכפלה $c_{00}c_{11}-c_{01}c_{10}=a_0b_0a_1b_1-a_0b_1a_1b_0=0$, וכאן
+      $\det C=\frac12$.
+    wrongFeedback: >-
+      הנחה בשלילה, פיתוח, השוואת מקדמים (הבסיס $\ket{ij}$ בלתי תלוי לינארית), ורק אז הסתירה.
+
+  - id: Q-8.3-s2-plusminus
+    type: numeric
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      לשני ספינים חצי, $\hat S_i^{(1)}=\hat S_i\otimes\hat 1$ ו-$\hat S_i^{(2)}=\hat 1\otimes\hat S_i$ ($i=x,y,z$, עם
+      $\hat S_i=\frac\hbar2\sigma_i$), והריבוע של הספין הכולל הוא
+      $\hat{\vec S}^2=\sum_{i=x,y,z}\left(\hat S_i^{(1)}+\hat S_i^{(2)}\right)^2$. חשבו את $\braket{\hat{\vec S}^2}$ במצב
+      $\ket{{+}{-}}$, ביחידות של $\hbar^2$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\ket{{+}{-}}=\frac{1}{\sqrt2}\left(\ket{T_0}+\ket{S}\right)$ עם $\ket{T_0}=\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$
+      ($\hat{\vec S}^2=2\hbar^2$) ו-$\ket S$ הסינגלט ($0$): $\braket{\hat{\vec S}^2}=\frac12\cdot2\hbar^2+\frac12\cdot0=\hbar^2$.
+      אפשר גם ישירות: $\left(\hat S_i^{(1)}\right)^2=\left(\hat S_i^{(2)}\right)^2=\frac{\hbar^2}{4}$, ולכן
+      $\hat{\vec S}^2=\frac32\hbar^2+2\sum_i\hat S_i\otimes\hat S_i$. ב-$\ket{{+}{-}}$ האיברים $x$ ו-$y$ הופכים את שני הספינים
+      ונותנים מצב אורתוגונלי, ונשאר $\braket{\hat S_z\otimes\hat S_z}=-\frac{\hbar^2}{4}$: $\frac32\hbar^2-\frac12\hbar^2=\hbar^2$.
+    wrongFeedback: >-
+      פרקו את $\ket{{+}{-}}$ לטריפלט $\ket{T_0}$ ולסינגלט $\ket S$, שבהם $\hat{\vec S}^2$ הוא $2\hbar^2$ ו-$0$, וחשבו ערך
+      תצפית.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $S_z=0$ ב-$\ket{{+}{-}}$ אינו אומר ש-$\hat{\vec S}^2=0$. רק הצירוף האנטי-סימטרי הוא הסינגלט; $\ket{{+}{-}}$ הוא חצי
+          סינגלט וחצי טריפלט.
+        misconception: MC-c8-sz-zero-is-singlet
+      - value: 2
+        feedback: >-
+          $2\hbar^2$ הוא הערך של $\ket{T_0}$, הצירוף הסימטרי. $\ket{{+}{-}}$ אינו $\ket{T_0}$: יש בו גם רכיב סינגלט
+          במשקל $\frac12$.
+        misconception: MC-c8-sz-zero-is-singlet
+    hints: ['$\ket{{+}{-}}=\frac{1}{\sqrt2}(\ket{T_0}+\ket{S})$.']
+
+  - id: Q-8.3-bell-overlap
+    type: numeric
+    objectives: [OBJ-8.3-2]
+    level: mid
+    prompt: >-
+      שני קיוביטים במצב המכפלה $\ket0\otimes\frac{1}{\sqrt2}(\ket0+\ket1)$. מודדים במצבי בל. מהי ההסתברות לתוצאה
+      $\ket{\Phi^+}=\frac{1}{\sqrt2}(\ket{00}+\ket{11})$? תשובה מדויקת.
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. המצב $\frac{1}{\sqrt2}(\ket{00}+\ket{01})$, ו-$\braket{\Phi^+|\cdot}=\frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\cdot1=\frac12$
+      (רק $\ket{00}$ משותף), ולכן $P=\frac14$. באותו אופן $\ket{\Phi^-}$, $\ket{\Psi^+}$, $\ket{\Psi^-}$ נותנים $\frac14$ כל אחד.
+    wrongFeedback: 'מצבי בל הם בסיס אורתונורמלי, ולכן לפי כלל בורן $P=|\braket{\Phi^+|\Psi}|^2$. פתחו את שני המצבים בבסיס $\ket{ij}$.'
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ היא האמפליטודה $\braket{\Phi^+|\Psi}$. ההסתברות היא הריבוע של הערך המוחלט שלה.
+        misconception: MC-c8-amplitude-as-probability
+    hints: ['$\ket\Psi=\frac{1}{\sqrt2}(\ket{00}+\ket{01})$.']
+
+  - id: Q-8.3-szsz-singlet
+    type: expr
+    objectives: [OBJ-8.3-3]
+    level: mid
+    prompt: >-
+      שני ספינים חצי בסינגלט $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$. חשבו את
+      $\braket{\hat S_z^{(1)}\hat S_z^{(2)}}=\braket{\hat S_z\otimes\hat S_z}$. (בעזרת hbar)
+    answer: '-hbar^2/4'
+    answerTex: '$\braket{\hat S_z\otimes\hat S_z}=-\frac{\hbar^2}{4}$'
+    variables: [hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket{{+}{-}}$ ו-$\ket{{-}{+}}$ הם מצבים עצמיים של $\hat S_z\otimes\hat S_z$ עם
+      $\frac\hbar2\cdot\left(-\frac\hbar2\right)=-\frac{\hbar^2}{4}$, ולכן גם הסינגלט. ובכל זאת
+      $\braket{\hat S_z^{(1)}}=\braket{\hat S_z^{(2)}}=0$: התוצאות לבד אקראיות, ויחד הפוכות תמיד.
+    wrongFeedback: 'הפעילו את $\hat S_z\otimes\hat S_z$ על $\ket{{+}{-}}$ ועל $\ket{{-}{+}}$: כל ספין מוציא $\pm\frac\hbar2$.'
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $\braket{\hat S_z^{(1)}}\braket{\hat S_z^{(2)}}=0\cdot0$, אבל הסינגלט אינו מצב מכפלה, וערך התצפית של המכפלה אינו
+          מכפלת ערכי התצפית. ההפרש, $-\frac{\hbar^2}{4}$, הוא המתאם.
+        misconception: MC-c8-correlation-factorizes
+      - expr: '-hbar^2'
+        feedback: 'זה $\hbar^2\braket{\sigma_z\otimes\sigma_z}$: חסר הגורם $\frac\hbar2$ של כל ספין, $\hat S_z=\frac\hbar2\sigma_z$.'
+        misconception: MC-c3-spin-missing-hbar-half
+    hints: ['$\hat S_z\otimes\hat S_z\ket{{+}{-}}=-\frac{\hbar^2}{4}\ket{{+}{-}}$.']
+
+  - id: Q-8.3-szsz-correlation
+    type: numeric
+    objectives: [OBJ-8.3-3]
+    level: mid
+    prompt: >-
+      $\ket\Psi=\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$. חשבו את $\braket{\sigma_z\otimes\sigma_z}$. תשובה
+      מדויקת.
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac23$. כל $\ket{ij}$ הוא מצב עצמי של $\sigma_z\otimes\sigma_z$ עם $(\pm1)(\pm1)$:
+      $\frac16(+1)+\frac16(-1)+\frac46(+1)=\frac23$. לעומת זאת $\braket{\sigma_z\otimes\hat 1}=-\frac13$ ו-$\braket{\hat 1\otimes\sigma_z}=-\frac23$,
+      ומכפלתם $\frac29$: ההפרש $\frac49$ הוא המתאם.
+    wrongFeedback: >-
+      $\sigma_z\otimes\sigma_z\ket{ij}=(-1)^{i+j}\ket{ij}$. שקללו את הסימנים בהסתברויות $|c_{ij}|^2$.
+    commonWrong:
+      - value: 0.222222222222
+        feedback: >-
+          $\frac29=\left(-\frac13\right)\left(-\frac23\right)=\braket{\sigma_z\otimes\hat 1}\braket{\hat 1\otimes\sigma_z}$. זה היה נכון
+          במצב מכפלה; כאן $\det C=\frac{1}{6}(1\cdot2-1\cdot0)\neq0$, המצב שזור, ויש מתאם.
+        misconception: MC-c8-correlation-factorizes
+    hints: ['$\sigma_z\otimes\sigma_z\ket{ij}=(-1)^{i+j}\ket{ij}$.']
+
+  - id: Q-8.3-singlet-angle
+    type: expr
+    objectives: [OBJ-8.3-3]
+    level: exam
+    prompt: >-
+      שני ספינים חצי בסינגלט. A מודד את $\hat S_z$ של הספין הראשון, ו-B מודד את רכיב הספין השני בכיוון
+      $\hat n=(\sin\alpha,0,\cos\alpha)$. מהי ההסתברות ששניהם יקבלו $+\frac\hbar2$? (בעזרת alpha)
+    answer: 'sin(alpha/2)^2/2'
+    answerTex: '$P(+,+)=\frac12\sin^2\frac\alpha2$'
+    variables: [alpha]
+    domain: [0, 3]
+    correctFeedback: >-
+      נכון. $\ket{{+}\hat n}=\cos\frac\alpha2\ket{+}+\sin\frac\alpha2\ket{-}$, ו-$\braket{{+}\,{+}\hat n|S}=\frac{1}{\sqrt2}\sin\frac\alpha2$
+      (רק $\ket{{+}{-}}$ תורם). בדיקה: ב-$\alpha=0$ ההסתברות $0$ (אנטי-מתאם מלא), וב-$\alpha=\pi$ היא $\frac12$.
+    wrongFeedback: >-
+      חשבו את האמפליטודה $\left(\bra{+}\otimes\bra{{+}\hat n}\right)\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$, עם
+      $\ket{{+}\hat n}=\cos\frac\alpha2\ket{+}+\sin\frac\alpha2\ket{-}$, והעלו בריבוע.
+    commonWrong:
+      - expr: 'sin(alpha/2)^2'
+        feedback: >-
+          $\sin^2\frac\alpha2$ היא ההסתברות ש-B יקבל $+$ בהינתן ש-A קיבל $+$. ההסתברות המשותפת כוללת גם את
+          $P(A=+)=\frac12$.
+        misconception: MC-c8-joint-vs-conditional
+      - expr: 'sin(alpha)^2/2'
+        feedback: >-
+          במצב ספין חצי בכיוון $\hat n$ מופיעה חצי הזווית: $\cos\frac\alpha2$, $\sin\frac\alpha2$. עם הזווית המלאה, ב-$\alpha=\pi$
+          (B מודד ב-$-z$) הייתם מקבלים $0$ במקום $\frac12$.
+        misconception: MC-c3-spin-full-angle
+      - expr: 'cos(alpha/2)^2/2'
+        feedback: >-
+          זו $P(+,-)$, או התשובה למצב שבו הספינים מתואמים. בסינגלט ב-$\alpha=0$ אי אפשר ששניהם יקבלו $+$, ו-$\cos^2 0=1$.
+        misconception: MC-c8-singlet-correlated
+    hints: ['$\braket{{+}\hat n|-}=\sin\frac\alpha2$.']
+
+  - id: Q-8.3-singlet-all-axes
+    type: twotier
+    objectives: [OBJ-8.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: בסינגלט, אם A ו-B מודדים את הספין לאורך אותו כיוון $\hat n$, כל כיוון שהוא, התוצאות הפוכות
+      תמיד.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל בכיוון $x$: $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})=-\frac{1}{\sqrt2}\left(\ket{{+}x\,{-}x}-\ket{{-}x\,{+}x}\right)$,
+          ו-$\braket{{+}x\,{+}x|S}=0$.
+      - text: לא נכון
+        feedback: >-
+          כתבו את הסינגלט בבסיס $x$: מתקבלת אותה צורה, $-\frac{1}{\sqrt2}\left(\ket{{+}x\,{-}x}-\ket{{-}x\,{+}x}\right)$, ואין בו
+          $\ket{{+}x\,{+}x}$ או $\ket{{-}x\,{-}x}$.
+        misconception: MC-c8-singlet-only-z
+    reasons:
+      - text: 'החלפת בסיס זהה בשני הספינים, $\hat U\otimes\hat U$, משאירה את הסינגלט עד פאזה $\det U$, ולכן הוא אותו מצב בכל כיוון'
+        correct: true
+        feedback: >-
+          בדיוק. במטריצת המקדמים $C=\frac{1}{\sqrt2}\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ מתקיים $UCU^T=(\det U)\,C$ לכל
+          מטריצה $2\times2$. זו הסיבה ש-$\hat{\vec S}^2=0$: אין לו כיוון מועדף.
+      - text: 'הספין הכולל בכיוון $z$ אפס, ולכן הספינים הפוכים'
+        feedback: >-
+          גם ל-$\ket{{+}{-}}$ $S_z=0$, ובכל זאת במדידה בכיוון $x$ שני הספינים שלו נותנים $+x$ בהסתברות $\frac14$. מה שקובע
+          הוא $\hat{\vec S}^2=0$, כלומר כל רכיב של הספין הכולל אפס.
+        misconception: MC-c8-sz-zero-is-singlet
+      - text: 'האנטי-מתאם הוא תכונה של הכתיבה בבסיס $z$, וכל בסיס אחר מראה אותו מחדש'
+        feedback: >-
+          זו בדיוק הנקודה: הצורה של הסינגלט לא תלויה בבסיס, ולכן האנטי-מתאם אינו "של בסיס $z$". במצב $\ket{\Phi^+}$, לעומת
+          זאת, המתאם בכיוון $y$ הוא $\braket{\sigma_y\otimes\sigma_y}=-1$ ולא $+1$: לא כל מצב שזור נראה אותו דבר בכל כיוון.
+        misconception: MC-c8-singlet-only-z
+
+  - id: Q-8.3-no-signal
+    type: twotier
+    objectives: [OBJ-8.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: שני ספינים בסינגלט, רחוקים זה מזה. אם A בוחר למדוד את הספין שלו בכיוון $x$ במקום בכיוון $z$,
+      ההסתברות ש-B יקבל $+\frac\hbar2$ במדידה בכיוון $z$ משתנה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בשני המקרים $P(B=+)=\frac12$. אם A מודד ב-$z$: $P(+,+)+P(-,+)=0+\frac12$. אם ב-$x$:
+          $\frac14+\frac14$. B לבדו לא יכול לדעת מה A בחר.
+      - text: נכון
+        feedback: >-
+          חשבו את השולית: עם A בכיוון $x$, $P({+}x,+)=P({-}x,+)=\frac14$, וסכומן $\frac12$, כמו כש-A מודד בכיוון $z$.
+        misconception: MC-c8-measurement-signals
+    reasons:
+      - text: 'ההסתברות של B לבד היא סכום ההסתברויות המשותפות על כל תוצאות A, ובסינגלט היא $\frac12$ לכל בחירה של A'
+        correct: true
+        feedback: >-
+          בדיוק. המתאמים אמיתיים, אבל רואים אותם רק כשמשווים את שתי רשימות התוצאות, ולשם כך צריך להעביר מידע בדרך רגילה.
+      - text: 'המדידה של A קובעת את המצב של B, ולכן משנה את ההסתברויות שלו'
+        feedback: >-
+          ההסתברויות המשותפות תלויות בבחירה של A, אבל הסכום שלהן על תוצאות A לא: B תמיד רואה $\pm$ בחצי-חצי.
+        misconception: MC-c8-measurement-signals
+      - text: 'בסינגלט אין קשר בין מדידות בכיוונים שונים, ולכן אין גם מתאם בכלל'
+        feedback: >-
+          יש מתאם: $\braket{\sigma_{\hat a}\otimes\sigma_{\hat b}}=-\hat a\cdot\hat b$, ועבור $x$ מול $z$ הוא אפס, אבל עבור
+          כיוונים קרובים הוא כמעט $-1$. מה שלא קיים הוא שינוי בהסתברות של B לבד.
+        misconception: MC-c8-entangled-is-classical-correlation

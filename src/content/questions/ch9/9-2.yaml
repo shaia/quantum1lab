@@ -1,0 +1,546 @@
+# Lesson 9.2 — turning points and the Bohr–Sommerfeld quantisation condition.
+# Objectives (src/course.ts):
+#   OBJ-9.2-1  explain why the approximation breaks at a turning point and use the connection formulas
+#   OBJ-9.2-2  derive the Bohr–Sommerfeld condition with the one-half correction
+#   OBJ-9.2-3  compute WKB levels for the oscillator, the infinite well and a linear potential, and compare with exact
+# Exact levels of the linear potentials come from the zeros of Ai and Ai' (scipy.special.ai_zeros).
+# Every key recomputed in screens/tools/recompute-ch9.py.
+chapter: 9
+questions:
+  - id: Q-9.2-why-breaks
+    type: mc
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: basic
+    prompt: 'מדוע קירוב WKB נשבר בנקודת מפנה, שבה $V(x)=E$?'
+    choices:
+      - text: 'שם $p(x)=0$: אורך הגל המקומי אינסופי, המשרעת $p^{-1/2}$ מתבדרת ותנאי התקפות נשבר'
+        correct: true
+        feedback: >-
+          נכון. $\left|\frac{d}{dx}\frac\hbar p\right|=\frac{m\hbar|V'|}{p^3}\to\infty$ כש-$p\to0$. פונקציית הגל
+          המדויקת סופית שם; את פתרונות WKB משני הצדדים מחברים דרך הפתרון המדויק של פוטנציאל לינארי.
+      - text: 'שם פונקציית הגל חייבת להתאפס, ופתרון WKB אינו מתאפס'
+        feedback: >-
+          פונקציית הגל אינה מתאפסת בנקודת מפנה רכה: היא חודרת לאזור האסור קלאסית ודועכת בו בהדרגה.
+        misconception: MC-c9-turning-point-node
+      - text: 'שם פונקציית הגל המדויקת מתבדרת, ו-WKB רק משקף זאת'
+        feedback: >-
+          פונקציית הגל המדויקת סופית ורציפה בכל מקום שבו הפוטנציאל סופי. ההתבדרות של $p^{-1/2}$ היא כשל של הקירוב.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'שם הפוטנציאל אינו רציף'
+        feedback: >-
+          בנקודת מפנה רכה הפוטנציאל חלק, למשל $V=Fx$. מה שקורה שם הוא שהאנרגיה הקינטית מתאפסת, לא שהפוטנציאל קופץ.
+
+  - id: Q-9.2-half-origin
+    type: mc
+    objectives: [OBJ-9.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בתנאי $\int_a^bp\,dx=\left(n+\frac12\right)\pi\hbar$ לשתי נקודות מפנה רכות, מאין בא ה-$\frac12$?
+    choices:
+      - text: 'מכל נקודת מפנה רכה יש הסחת פאזה $\frac\pi4$ בנוסחאות החיבור, ושתיהן יחד נותנות $\frac\pi2$'
+        correct: true
+        feedback: >-
+          נכון. התנאי הוא $\frac1\hbar\int_a^bp\,dx-\frac\pi4-\frac\pi4=n\pi$. הפאזה $\frac\pi4$ מבטאת את החדירה
+          לאזור האסור.
+      - text: 'זו אנרגיית האפס של האוסצילטור, $\frac12\hbar\omega$, שמוסיפים לכל פוטנציאל'
+        feedback: >-
+          ה-$\frac12$ מופיע בתנאי על $\int p\,dx$, לכל פוטנציאל עם שתי נקודות מפנה רכות. בפוטנציאל $F|x|$, למשל,
+          הוא לא נותן "חצי קוונט" אלא $(n+\frac12)^{2/3}$.
+        misconception: MC-c9-half-always
+      - text: 'פונקציית הגל מתאפסת בשתי נקודות המפנה, ולכן נכנס בין שתיהן מספר שלם של חצאי גל ועוד חצי'
+        feedback: >-
+          אילו $\psi$ התאפסה בשתי נקודות המפנה, כמו בקירות, היה יוצא $\int p\,dx=n\pi\hbar$ בלי חצי (כמו בבור
+          האינסופי). החצי בא דווקא מכך שהיא אינה מתאפסת.
+        misconception: MC-c9-turning-point-node
+      - text: 'הוא תיקון מסדר $\hbar^2$ שמוסיפים אחרי $S_0$ ו-$S_1$'
+        feedback: >-
+          ה-$\frac12$ מכפיל את $\pi\hbar$, כלומר הוא מאותו סדר כמו הרווח בין הרמות. הוא בא מנוסחאות החיבור, לא
+          מ-$S_2$.
+
+  - id: Q-9.2-connection-phase
+    type: numeric
+    objectives: [OBJ-9.2-1]
+    level: basic
+    prompt: >-
+      ליד נקודת מפנה $b$, עם האזור המותר משמאל, הפתרון הדועך $\frac{C}{\sqrt{|p|}}e^{-\frac1\hbar\int_b^x|p|\,dx'}$
+      שב-$x>b$ מתחבר לפתרון $\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx'-\varphi\right)$ שב-$x<b$. מהו
+      $\varphi$ (ברדיאנים)? תשובה מדויקת (למשל בכתיב pi/3 או 1/2).
+    answer: 0.785398163397
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\varphi=\frac\pi4$. זה מה שנותנת האסימפטוטיקה של פונקציית איירי, הפתרון המדויק ליד נקודת מפנה לינארית:
+      $\mathrm{Ai}(-z)\approx\frac{1}{\sqrt\pi z^{1/4}}\cos\left(\frac23z^{3/2}-\frac\pi4\right)$.
+    wrongFeedback: >-
+      הסחת הפאזה בנקודת מפנה רכה קטנה מזו של קיר קשיח ($\frac\pi2$): פונקציית הגל חודרת מעט לאזור האסור.
+    commonWrong:
+      - value: 1.570796326795
+        feedback: >-
+          $\frac\pi2$ שייך לקיר קשיח: אז $\cos\left(\theta-\frac\pi2\right)=\sin\theta$ מתאפס ב-$x=b$. בנקודת מפנה רכה
+          $\psi(b)\neq0$, והסחת הפאזה היא $\frac\pi4$.
+        misconception: MC-c9-turning-point-node
+    hints: ['הסחת הפאזה בקיר קשיח היא $\frac\pi2$; בנקודת מפנה רכה היא חצי מזה.']
+
+  - id: Q-9.2-bs-formula
+    type: expr
+    objectives: [OBJ-9.2-2]
+    level: basic
+    prompt: >-
+      כתבו את תנאי הקוונטיזציה של בוהר-זומרפלד למצב קשור בין שתי נקודות מפנה רכות $a<b$:
+      $\int_a^bp(x)\,dx=\ ?$ (בעזרת n, hbar, pi, כאשר $n=0,1,2,\dots$).
+    answer: '(n+1/2)*pi*hbar'
+    answerTex: '$\int_a^bp\,dx=\left(n+\frac12\right)\pi\hbar$'
+    variables: [n, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. בצורה של מסלול סגור: $\oint p\,dx=2\int_a^bp\,dx=\left(n+\frac12\right)h$.
+    wrongFeedback: >-
+      כל נקודת מפנה רכה תורמת $\frac\pi4$ לפאזה, והפאזה הכוללת $\frac1\hbar\int_a^bp\,dx-\frac\pi2$ חייבת להיות כפולה
+      שלמה של $\pi$.
+    commonWrong:
+      - expr: 'n*pi*hbar'
+        feedback: >-
+          חסר תיקון החצי. עם $n\pi\hbar$ לאוסצילטור יוצא $E_n=n\hbar\omega$ ומצב יסוד באנרגיה אפס, בסתירה לשיעור 7.1.
+        misconception: MC-c9-bs-no-half
+      - expr: '(2*n+1)*pi*hbar'
+        feedback: >-
+          זה $\left(n+\frac12\right)2\pi\hbar=\left(n+\frac12\right)h$, התנאי על $\oint p\,dx$, שעובר את הקטע פעמיים.
+          על $\int_a^b$ התנאי הוא חצי מזה.
+        misconception: MC-c9-orbit-integral-factor
+      - expr: '(n+1)*pi*hbar'
+        feedback: >-
+          זה התנאי לשני קירות קשיחים, שבהם $\psi=0$. בנקודות מפנה רכות $\psi\neq0$ והפאזה היא $\frac\pi4$ מכל צד.
+        misconception: MC-c9-turning-point-node
+
+  - id: Q-9.2-phase-space-area
+    type: numeric
+    objectives: [OBJ-9.2-2]
+    level: basic
+    prompt: >-
+      לפי תנאי בוהר-זומרפלד, מהו השטח שכולא המסלול הקלאסי במרחב הפאזה ($x$, $p$) של הרמה $n=3$, ביחידות של
+      $h=2\pi\hbar$? (שתי נקודות מפנה רכות.) תשובה מדויקת (למשל בכתיב 5/2 או 4).
+    answer: 3.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\oint p\,dx=\left(3+\frac12\right)h$. כל רמה תופסת "תא" בשטח $h$ במרחב הפאזה, והרמה ה-$n$ כולאת
+      $n+\frac12$ תאים.
+    wrongFeedback: >-
+      השטח הוא $\oint p\,dx=2\int_a^bp\,dx=2\left(n+\frac12\right)\pi\hbar$. חלקו ב-$2\pi\hbar$.
+    commonWrong:
+      - value: 3
+        feedback: 'חסר תיקון החצי: $\oint p\,dx=\left(n+\frac12\right)h$.'
+        misconception: MC-c9-bs-no-half
+      - value: 7
+        feedback: >-
+          $7=\frac{\oint p\,dx}{\pi\hbar}$: חילקתם ב-$\pi\hbar$ ולא ב-$h=2\pi\hbar$.
+        misconception: MC-c9-orbit-integral-factor
+      - value: 1.75
+        feedback: >-
+          $1.75$ הוא $\frac{1}{h}\int_a^bp\,dx$, חצי מסלול. השטח במרחב הפאזה הוא האינטגרל על המסלול כולו, הלוך וחזור.
+        misconception: MC-c9-orbit-integral-factor
+
+  - id: Q-9.2-osc-integral
+    type: expr
+    objectives: [OBJ-9.2-3]
+    level: basic
+    prompt: >-
+      לאוסצילטור $V=\frac12m\omega^2x^2$, באנרגיה $E$, חשבו $\int_{-A}^{A}p(x)\,dx$ בין נקודות המפנה $\pm A$
+      (בעזרת E, omega, m; לא כל הסימנים נחוצים).
+    answer: 'pi*E/omega'
+    answerTex: '$\int_{-A}^{A}p\,dx=\frac{\pi E}{\omega}$'
+    variables: [E, omega, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $p=m\omega\sqrt{A^2-x^2}$ עם $A^2=\frac{2E}{m\omega^2}$, ו-$\int_{-A}^A\sqrt{A^2-x^2}\,dx=\frac{\pi A^2}{2}$
+      (חצי עיגול): $m\omega\cdot\frac{\pi}{2}\cdot\frac{2E}{m\omega^2}=\frac{\pi E}{\omega}$.
+    wrongFeedback: >-
+      כתבו $p=m\omega\sqrt{A^2-x^2}$; האינטגרל של $\sqrt{A^2-x^2}$ על $[-A,A]$ הוא שטח של חצי עיגול.
+    commonWrong:
+      - expr: '2*pi*E/omega'
+        feedback: >-
+          זה $\oint p\,dx$, שטח האליפסה במרחב הפאזה (עם צירים $A$ ו-$m\omega A$). האינטגרל בין נקודות המפנה הוא
+          חצי ממנו.
+        misconception: MC-c9-orbit-integral-factor
+      - expr: 'pi*E/(2*omega)'
+        feedback: 'זה $\int_0^Ap\,dx$, רבע מהמסלול. הקטע הוא $[-A,A]$.'
+    hints: ['$\int_{-A}^A\sqrt{A^2-x^2}\,dx=\frac{\pi A^2}2$.']
+
+  - id: Q-9.2-osc-levels
+    type: expr
+    objectives: [OBJ-9.2-3]
+    level: basic
+    prompt: >-
+      בעזרת $\int_{-A}^{A}p\,dx=\frac{\pi E}{\omega}$ ותנאי בוהר-זומרפלד, מצאו את רמות האנרגיה $E_n$ של האוסצילטור
+      בקירוב WKB (בעזרת n, hbar, omega).
+    answer: '(n+1/2)*hbar*omega'
+    answerTex: '$E_n=\left(n+\frac12\right)\hbar\omega$'
+    variables: [n, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{\pi E}{\omega}=\left(n+\frac12\right)\pi\hbar$. התוצאה זהה לפתרון המדויק (שיעורים 7.1 ו-7.2), כולל
+      אנרגיית האפס $\frac12\hbar\omega$, אף ש-WKB הוא קירוב.
+    wrongFeedback: 'השוו $\frac{\pi E}{\omega}=\left(n+\frac12\right)\pi\hbar$ ובודדו את $E$.'
+    commonWrong:
+      - expr: 'n*hbar*omega'
+        feedback: 'בלי תיקון החצי יוצאת אנרגיית יסוד אפס, בסתירה לשיעור 7.1 ולעקרון אי-הוודאות.'
+        misconception: MC-c9-bs-no-half
+      - expr: '(2*n+1)*hbar*omega'
+        feedback: >-
+          השוויתם את $\int_{-A}^Ap\,dx$ ל-$\left(n+\frac12\right)h$, התנאי על המסלול הסגור. הרמות יצאו כפולות.
+        misconception: MC-c9-orbit-integral-factor
+      - expr: '(n+1)*hbar*omega'
+        feedback: 'זה התנאי של שני קירות קשיחים, $n\pi\hbar$ עם $n\ge1$. נקודות המפנה של האוסצילטור רכות.'
+        misconception: MC-c9-turning-point-node
+
+  - id: Q-9.2-turning-node-tf
+    type: twotier
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בנקודת מפנה רכה פונקציית הגל של מצב קשור מתאפסת, כמו בקיר של בור אינסופי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. פונקציית הגל חודרת לאזור האסור ודועכת שם בהדרגה (כמו בבור הסופי, שיעור 5.3). בנקודת המפנה עצמה
+          היא שונה מאפס.
+      - text: נכון
+        feedback: >-
+          אילו $\psi$ התאפסה בנקודות המפנה, הייתה יוצאת קוונטיזציה של קירות, $\int p\,dx=n\pi\hbar$, ולאוסצילטור
+          $E_n=(n+1)\hbar\omega$, בסתירה לפתרון המדויק.
+        misconception: MC-c9-turning-point-node
+    reasons:
+      - text: 'ליד נקודת מפנה לינארית הפתרון המדויק הוא פונקציית איירי, ו-$\mathrm{Ai}(0)\approx0.355\neq0$'
+        correct: true
+        feedback: >-
+          בדיוק. בנוסחאות החיבור זה מתבטא בהסחת פאזה $\frac\pi4$, ולא $\frac\pi2$ כמו בקיר.
+      - text: 'החלקיק הקלאסי נעצר שם ומשנה כיוון, ולכן ההסתברות למצוא אותו שם אפס'
+        feedback: >-
+          קלאסית זה הפוך: החלקיק איטי ליד נקודת המפנה, ולכן ההסתברות הקלאסית למצוא אותו שם גדולה, לא אפס.
+        misconception: MC-c9-turning-point-node
+      - text: 'משרעת WKB $p^{-1/2}$ מתבדרת שם, ולכן פונקציית הגל אינסופית ולא אפס'
+        feedback: >-
+          ההתבדרות היא של הקירוב, שאינו תקף שם. הפתרון המדויק סופי.
+        misconception: MC-c9-wkb-valid-at-turning-point
+
+  - id: Q-9.2-connection-which
+    type: mc
+    objectives: [OBJ-9.2-1]
+    level: mid
+    prompt: >-
+      מימין לנקודת מפנה $b$ (באזור האסור) פונקציית הגל היא $\frac{C}{\sqrt{|p|}}e^{-\frac1\hbar\int_b^x|p|\,dx'}$, ללא
+      איבר גדל. איזו פונקציה היא ההמשך שלה משמאל ל-$b$, הרחק מנקודת המפנה?
+    choices:
+      - text: '$\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx''-\frac\pi4\right)$'
+        correct: true
+        feedback: >-
+          נכון. זו נוסחת החיבור: גל עומד ממשי, עם משרעת כפולה והסחת פאזה $\frac\pi4$, שנגזרת מהפתרון המדויק
+          של פוטנציאל לינארי בסביבת $b$.
+      - text: '$\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx''-\frac\pi2\right)$'
+        feedback: >-
+          זה $\frac{2C}{\sqrt p}\sin\left(\frac1\hbar\int_x^bp\,dx'\right)$, שמתאפס ב-$b$ כמו ליד קיר קשיח.
+          ליד נקודת מפנה רכה הסחת הפאזה היא $\frac\pi4$.
+        misconception: MC-c9-turning-point-node
+      - text: '$\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx''\right)$'
+        feedback: >-
+          זה ממשיך את התנודה כאילו WKB תקף עד $b$, עם מקסימום בנקודת המפנה. הסחת הפאזה $\frac\pi4$ באה בדיוק מהאזור
+          שבו WKB נשבר.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: '$\frac{C}{\sqrt p}e^{\frac i\hbar\int^xp\,dx''}$'
+        feedback: >-
+          גל נע נושא זרם $\frac{|C|^2}{m}\neq0$, אבל באזור האסור הפתרון הדועך ממשי וזרמו אפס. במצב סטציונרי הזרם
+          קבוע בכל $x$, ולכן משמאל יש גל עומד.
+    hints: ['מה זרם ההסתברות של הפתרון הדועך?']
+
+  - id: Q-9.2-bs-rank
+    type: rank
+    objectives: [OBJ-9.2-2, OBJ-9.2-1]
+    level: mid
+    prompt: 'גזירה: תנאי הקוונטיזציה של בוהר-זומרפלד לבור עם שתי נקודות מפנה רכות $a<b$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: right
+        label: >-
+          מנוסחת החיבור ב-$b$, עם פתרון דועך מימין:
+          $\psi\approx\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx'-\frac\pi4\right)$ בין נקודות המפנה.
+      - id: left
+        label: >-
+          מנוסחת החיבור ב-$a$, עם פתרון דועך משמאל:
+          $\psi\approx\frac{2C'}{\sqrt p}\cos\left(\frac1\hbar\int_a^xp\,dx'-\frac\pi4\right)$ בין נקודות המפנה.
+      - id: split
+        label: >-
+          כותבים $\int_x^b=\int_a^b-\int_a^x$: הארגומנט של הקוסינוס הראשון הוא $\Theta-\theta(x)$, כאשר
+          $\theta(x)=\frac1\hbar\int_a^xp\,dx'-\frac\pi4$ ו-$\Theta=\frac1\hbar\int_a^bp\,dx-\frac\pi2$.
+      - id: match
+        label: >-
+          $\cos(\Theta-\theta)$ פרופורציוני ל-$\cos\theta$ לכל $x$ רק אם $\Theta=n\pi$, ואז $C'=(-1)^nC$.
+      - id: result
+        label: '$\int_a^bp\,dx=\left(n+\frac12\right)\pi\hbar$, $n=0,1,2,\dots$'
+    order: [right, left, split, match, result]
+    correctFeedback: >-
+      נכון. שתי דרישות הדעיכה, מימין ומשמאל, נותנות שני גלים עומדים; הם אותה פונקציה רק כשהפאזה הכוללת היא כפולה
+      שלמה של $\pi$. זה המקור לקוונטיזציה, כמו בבור הסופי של שיעור 5.3.
+    wrongFeedback: >-
+      מתחילים משתי נוסחאות החיבור (אחת בכל נקודת מפנה), מבטאים את שתיהן באותו משתנה, ודורשים שיהיו אותה פונקציה.
+
+  - id: Q-9.2-well-half-tf
+    type: twotier
+    objectives: [OBJ-9.2-2, OBJ-9.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בבור האינסופי על $[0,L]$ תנאי בוהר-זומרפלד נותן $pL=\left(n+\frac12\right)\pi\hbar$, ולכן
+      $E_n^{\mathrm{WKB}}=\frac{\left(n+\frac12\right)^2\pi^2\hbar^2}{2mL^2}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הקירות קשיחים: $\psi(0)=\psi(L)=0$, ולכן $pL=n\pi\hbar$ עם $n=1,2,\dots$, ו-$E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$,
+          בדיוק כמו בשיעור 5.2.
+      - text: נכון
+        feedback: >-
+          ה-$\frac12$ בא מנקודות מפנה רכות. בבור האינסופי אין נקודות מפנה רכות, ומצב היסוד המדויק הוא
+          $\frac{\pi^2\hbar^2}{2mL^2}$, לא $\frac{\pi^2\hbar^2}{8mL^2}$.
+        misconception: MC-c9-half-always
+    reasons:
+      - text: 'בקיר קשיח $\psi=0$, והסחת הפאזה בו $\frac\pi2$ ולא $\frac\pi4$; שני קירות נותנים כפולה שלמה של $\pi$'
+        correct: true
+        feedback: >-
+          בדיוק. $\psi\propto\sin\left(\frac{px}\hbar\right)$ מתאפסת ב-$0$, ותנאי ההתאפסות ב-$L$ הוא $\frac{pL}\hbar=n\pi$.
+      - text: 'תנאי בוהר-זומרפלד תקף לכל פוטנציאל, ו-WKB הוא רק קירוב, ולכן הסטייה מהתוצאה המדויקת צפויה'
+        feedback: >-
+          בבור האינסופי $p$ קבוע ו-WKB מדויק בתוך הבור. הסטייה לא באה מהקירוב, אלא משימוש בתיקון של נקודות מפנה
+          רכות במקום של קירות.
+        misconception: MC-c9-half-always
+      - text: 'בקירות פונקציית הגל אינה מתאפסת, כמו בנקודות מפנה רכות'
+        feedback: >-
+          בקיר אינסופי פונקציית הגל מתאפסת (שיעור 5.2): אין לה לאן לחדור.
+        misconception: MC-c9-turning-point-node
+
+  - id: Q-9.2-well-levels
+    type: expr
+    objectives: [OBJ-9.2-3]
+    level: mid
+    prompt: >-
+      מצאו את רמות האנרגיה $E_n$, $n=1,2,\dots$, של הבור האינסופי על $[0,L]$ בקירוב WKB, עם התנאי המתאים לשני
+      קירות קשיחים (בעזרת n, hbar, m, L).
+    answer: 'n^2*pi^2*hbar^2/(2*m*L^2)'
+    answerTex: '$E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$'
+    variables: [n, hbar, m, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int_0^Lp\,dx=pL=n\pi\hbar$, ו-$E=\frac{p^2}{2m}$. כאן WKB מדויק, כי $p$ קבוע בתוך הבור.
+    wrongFeedback: 'שני קירות קשיחים: $\int_0^Lp\,dx=n\pi\hbar$, עם $p=\sqrt{2mE}$ קבוע.'
+    commonWrong:
+      - expr: '(n+1/2)^2*pi^2*hbar^2/(2*m*L^2)'
+        feedback: 'השתמשתם בתיקון החצי של נקודות מפנה רכות. בקירות קשיחים התנאי הוא $pL=n\pi\hbar$.'
+        misconception: MC-c9-half-always
+      - expr: 'n^2*pi^2*hbar^2/(8*m*L^2)'
+        feedback: >-
+          השוויתם את המסלול הסגור, $\oint p\,dx=2pL$, ל-$n\pi\hbar$. התנאי הוא $\oint p\,dx=nh$, כלומר $pL=n\pi\hbar$.
+        misconception: MC-c9-orbit-integral-factor
+
+  - id: Q-9.2-linear-levels
+    type: expr
+    objectives: [OBJ-9.2-3]
+    level: mid
+    prompt: >-
+      בפוטנציאל $V(x)=F|x|$ ($F>0$) מצאו את רמות האנרגיה $E_n$, $n=0,1,2,\dots$, בקירוב WKB (בעזרת n, hbar, F, m).
+    answer: '(3*pi*(n+1/2)/4)^(2/3)*(hbar^2*F^2/(2*m))^(1/3)'
+    answerTex: '$E_n=\left[\frac{3\pi}{4}\left(n+\frac12\right)\right]^{2/3}\left(\frac{\hbar^2F^2}{2m}\right)^{1/3}$'
+    variables: [n, hbar, F, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. נקודות המפנה $\pm\frac EF$, ו-$\int_{-E/F}^{E/F}\sqrt{2m(E-F|x|)}\,dx=\frac{4\sqrt{2m}}{3F}E^{3/2}$. השוואה
+      ל-$\left(n+\frac12\right)\pi\hbar$ ובידוד של $E$ נותנים את התוצאה. הרמות גדלות כמו $\left(n+\frac12\right)^{2/3}$.
+    wrongFeedback: >-
+      חשבו $2\int_0^{E/F}\sqrt{2m(E-Fx)}\,dx$, השוו ל-$\left(n+\frac12\right)\pi\hbar$ (שתי נקודות מפנה רכות), ובודדו
+      את $E^{3/2}$.
+    commonWrong:
+      - expr: '(3*pi*n/4)^(2/3)*(hbar^2*F^2/(2*m))^(1/3)'
+        feedback: 'חסר תיקון החצי, ומצב היסוד יוצא באנרגיה אפס.'
+        misconception: MC-c9-bs-no-half
+      - expr: '(3*pi*(n+1/2)/2)^(2/3)*(hbar^2*F^2/(2*m))^(1/3)'
+        feedback: >-
+          השוויתם את $\int_0^{E/F}$ בלבד ל-$\left(n+\frac12\right)\pi\hbar$. האינטגרל הוא בין שתי נקודות המפנה,
+          על כל הקטע $\left[-\frac EF,\frac EF\right]$.
+        misconception: MC-c9-orbit-integral-factor
+    hints: ['$\int_0^{b}\sqrt{b-x}\,dx=\frac23b^{3/2}$.']
+
+  - id: Q-9.2-linear-ground-ratio
+    type: numeric
+    objectives: [OBJ-9.2-3]
+    level: mid
+    prompt: >-
+      ביחידות $\varepsilon_0=\left(\frac{\hbar^2F^2}{2m}\right)^{1/3}$, הרמות המדויקות של $V=F|x|$ נקבעות מאפסים של
+      פונקציית איירי: מצב היסוד (זוגי) הוא $E_0=1.01879\,\varepsilon_0$, האפס הראשון של $\mathrm{Ai}'$. מהו היחס
+      $E_0^{\mathrm{WKB}}/E_0$? (שלוש ספרות משמעותיות)
+    answer: 1.09488411117
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_0^{\mathrm{WKB}}=\left(\frac{3\pi}{8}\right)^{2/3}\varepsilon_0\approx1.1155\,\varepsilon_0$: שגיאה של כ-9.5%
+      במצב היסוד. ב-$n=1$ ($2.3203$ מול האפס הראשון של $\mathrm{Ai}$, $2.33811$) היא כבר 0.76%.
+    wrongFeedback: 'הציבו $n=0$ ב-$E_n=\left[\frac{3\pi}{4}\left(n+\frac12\right)\right]^{2/3}\varepsilon_0$ וחלקו ב-$1.01879$.'
+    commonWrong:
+      - value: 0
+        feedback: 'בלי תיקון החצי $E_0^{\mathrm{WKB}}=0$, ומצב היסוד נעלם.'
+        misconception: MC-c9-bs-no-half
+      - value: 1.73802018985
+        feedback: >-
+          זה מתקבל מ-$\int_0^{E/F}p\,dx=\frac12\pi\hbar$, כלומר מחצי הבור בלבד. האינטגרל הוא על כל הקטע $[-E/F,E/F]$.
+        misconception: MC-c9-orbit-integral-factor
+    hints: ['$\left(\frac{3\pi}{8}\right)^{2/3}\approx1.1155$.']
+
+  - id: Q-9.2-error-trend
+    type: mc
+    objectives: [OBJ-9.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ברמות של $V=F|x|$, ביחידות $\varepsilon_0=\left(\frac{\hbar^2F^2}{2m}\right)^{1/3}$, WKB נותן
+      $1.1155,\ 2.3203,\ 3.2616,\ 4.0818$ עבור $n=0,1,2,3$, והפתרון המדויק $1.0188,\ 2.3381,\ 3.2482,\ 4.0879$. מה
+      נכון?
+    choices:
+      - text: 'השגיאה היחסית קטנה כש-$n$ גדל: כ-9.5%, 0.76%, 0.41%, 0.15%'
+        correct: true
+        feedback: >-
+          נכון. ב-$n$ גדול יש הרבה אורכי גל בין נקודות המפנה, והאזורים שבהם WKB נשבר הם חלק קטן מהקטע. ב-$n=5$
+          השגיאה כבר 0.06%.
+      - text: 'השגיאה גדלה עם $n$, כי שגיאות הקירוב מצטברות ברמות הגבוהות'
+        feedback: >-
+          המספרים מראים את ההפך. WKB הוא קירוב קלאסי-למחצה, והוא משתפר בגבול הקלאסי, כלומר ב-$n$ גדול.
+        misconception: MC-c9-wkb-worse-at-high-n
+      - text: 'השגיאה היחסית קבועה, כי כל הרמות מוכפלות באותו $\varepsilon_0$'
+        feedback: >-
+          $\varepsilon_0$ משותף ל-WKB ולפתרון המדויק, ולכן מתבטל ביחס. היחסים עצמם, $1.095$, $0.992$, $1.004$,
+          $0.998$, שואפים ל-$1$.
+      - text: 'WKB מדויק במצבים האי-זוגיים, כי בהם $\psi(0)=0$'
+        feedback: >-
+          ב-$n=1$ השגיאה 0.76% וב-$n=3$ היא 0.15%: קטנה, אבל לא אפס. במצבים האי-זוגיים בעיית חצי הבור היא קיר ועוד
+          נקודת מפנה רכה, וגם שם WKB רק מקרב.
+
+  - id: Q-9.2-quartic-ratio
+    type: numeric
+    objectives: [OBJ-9.2-3]
+    level: mid
+    prompt: >-
+      בפוטנציאל $V=\lambda x^4$ ($\lambda>0$), עם הרמות $E_n$, $n=0,1,2,\dots$ ($E_0$ מצב היסוד), חשבו לפי WKB את היחס
+      $E_2/E_1$. רמז: עם $x=\left(\frac E\lambda\right)^{1/4}u$
+      רואים ש-$\int p\,dx\propto E^{3/4}$. (שלוש ספרות משמעותיות)
+    answer: 1.97605183583
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\left(\frac{5/2}{3/2}\right)^{4/3}=\left(\frac53\right)^{4/3}\approx1.976$: מ-$E^{3/4}\propto n+\frac12$ יוצא
+      $E_n\propto\left(n+\frac12\right)^{4/3}$. פתרון מספרי של משוואת שרדינגר (הפרשים סופיים) נותן $1.962$: שגיאה
+      של פחות מאחוז.
+    wrongFeedback: >-
+      $\int_{-x_0}^{x_0}\sqrt{2m(E-\lambda x^4)}\,dx=E^{3/4}\cdot\mathrm{const}$, ולכן $E_n\propto\left(n+\frac12\right)^{4/3}$.
+      הציבו $n=2$ ו-$n=1$.
+    commonWrong:
+      - value: 2.51984209979
+        feedback: '$2^{4/3}$: חסר תיקון החצי. היחס הוא $\left(\frac{2+1/2}{1+1/2}\right)^{4/3}$.'
+        misconception: MC-c9-bs-no-half
+      - value: 2.77777777778
+        feedback: >-
+          $\left(\frac53\right)^2$ היא החזקה של בור אינסופי ($E\propto n^2$). ב-$x^4$ החזקה היא $\frac43$: הבור "רך"
+          יותר מקירות.
+      - value: 1.666666666667
+        feedback: >-
+          $\frac53$ היא החזקה של האוסצילטור ($E\propto n+\frac12$). ב-$x^4$ הרמות מתרחקות זו מזו כש-$n$ עולה.
+    hints: ['$p=\sqrt{2mE}\sqrt{1-u^4}$ ו-$dx\propto E^{1/4}du$.']
+
+  - id: Q-9.2-half-oscillator
+    type: numeric
+    objectives: [OBJ-9.2-2, OBJ-9.2-3]
+    level: exam
+    prompt: >-
+      חצי אוסצילטור: $V=\frac12m\omega^2x^2$ ב-$x>0$ וקיר אינסופי ב-$x\le0$. בעזרת תנאי קוונטיזציה מתאים לקיר אחד
+      ולנקודת מפנה רכה אחת, מצאו את אנרגיית מצב היסוד ביחידות של $\hbar\omega$. תשובה מדויקת (למשל בכתיב 5/4 או 2).
+    answer: 1.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac32\hbar\omega$. קיר ($\frac\pi2$) ונקודת מפנה רכה ($\frac\pi4$): $\int_0^Ap\,dx=\left(n+\frac34\right)\pi\hbar$,
+      $n=0,1,2,\dots$, ו-$\int_0^Ap\,dx=\frac{\pi E}{2\omega}$, ולכן $E_n=\left(2n+\frac32\right)\hbar\omega$. זה מדויק: אלה המצבים
+      האי-זוגיים של האוסצילטור המלא, שמתאפסים ב-$x=0$.
+    wrongFeedback: >-
+      $\int_0^Ap\,dx$ הוא חצי מהאינטגרל של האוסצילטור המלא, $\frac{\pi E}{2\omega}$. הסחת הפאזה הכוללת היא
+      $\frac\pi2+\frac\pi4$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          השתמשתם ב-$\left(n+\frac12\right)\pi\hbar$, התנאי של שתי נקודות מפנה רכות. ליד הקיר הסחת הפאזה $\frac\pi2$, ולכן
+          המקדם הוא $n+\frac34$.
+        misconception: MC-c9-half-always
+      - value: 2
+        feedback: >-
+          השתמשתם ב-$(n+1)\pi\hbar$, כאילו גם נקודת המפנה ב-$x=A$ היא קיר. שם $\psi\neq0$ והסחת הפאזה $\frac\pi4$.
+        misconception: MC-c9-turning-point-node
+      - value: 0.5
+        feedback: >-
+          זה מצב היסוד של האוסצילטור המלא, שאינו מתאפס ב-$x=0$ ולכן אסור כאן. הקיר משאיר רק את המצבים האי-זוגיים.
+    hints: ['$\frac{\pi E}{2\omega}=\left(n+\frac34\right)\pi\hbar$.']
+
+  - id: Q-9.2-bouncing-neutron
+    type: numeric
+    objectives: [OBJ-9.2-3]
+    level: exam
+    prompt: >-
+      נייטרון קופץ מעל מראה אופקית בשדה הכובד: $V=mgz$ ב-$z>0$ וקיר אינסופי ב-$z\le0$. נתון
+      $\hbar=1.054572\times10^{-34}\ \mathrm{J\,s}$, $m=1.674927\times10^{-27}\ \mathrm{kg}$, $g=9.81\ \mathrm{m/s^2}$.
+      מצאו לפי WKB את הגובה הקלאסי המרבי $z_1=E_1/(mg)$ של הרמה הנמוכה ביותר. (במיקרומטר, שלוש ספרות משמעותיות)
+    answer: 13.6151373702
+    unit: μm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $z_1\approx13.6\ \mathrm{\mu m}$. קיר ונקודת מפנה רכה: $\int_0^{z_1}\sqrt{2m^2g(z_1-z)}\,dz=\frac23\sqrt{2m^2g}\,z_1^{3/2}=\frac34\pi\hbar$,
+      ולכן $z_1=\left(\frac{9\pi}{8}\right)^{2/3}\ell$, עם $\ell=\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}\approx5.868\ \mathrm{\mu m}$.
+      הפתרון המדויק (האפס הראשון של $\mathrm{Ai}$, $2.33811$) נותן $13.72\ \mathrm{\mu m}$: שגיאה של 0.76%.
+    wrongFeedback: >-
+      התנאי לקיר ולנקודת מפנה רכה הוא $\int_0^{z_n}p\,dz=\left(n-\frac14\right)\pi\hbar$, $n=1,2,\dots$, עם
+      $p=\sqrt{2m^2g(z_n-z)}$.
+    commonWrong:
+      - value: 10.3902944413
+        feedback: >-
+          השתמשתם ב-$\left(n+\frac12\right)\pi\hbar$ עם $n=0$, התנאי של שתי נקודות מפנה רכות. ליד המראה $\psi=0$ והסחת
+          הפאזה $\frac\pi2$, ולכן ברמה הנמוכה המקדם הוא $\frac34$ ולא $\frac12$.
+        misconception: MC-c9-half-always
+      - value: 16.4935643265
+        feedback: >-
+          השתמשתם ב-$n\pi\hbar$, התנאי של שני קירות. בגובה המרבי אין קיר אלא נקודת מפנה רכה, עם הסחת פאזה $\frac\pi4$.
+        misconception: MC-c9-turning-point-node
+    hints: ['$\ell=\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}$, ו-$z_1=\left[\frac{3\pi}{2}\left(1-\frac14\right)\right]^{2/3}\ell$.']
+
+  - id: Q-9.2-close-turning-points
+    type: twotier
+    objectives: [OBJ-9.2-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: נוסחאות החיבור נגזרות מהפתרון המדויק של פוטנציאל לינארי (פונקציית איירי), ולכן תנאי
+      בוהר-זומרפלד מדויק לכל פוטנציאל חלק, בכל רמה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$V=F|x|$, שהוא לינארי בכל צד, WKB טועה ב-9.5% במצב היסוד. נוסחאות החיבור משתמשות בפונקציית איירי
+          רק בסביבת נקודת המפנה, ומניחות שבמרחק כמה אורכי גל ממנה כבר יש אזור שבו WKB תקף.
+      - text: נכון
+        feedback: >-
+          המספרים של $V=F|x|$ מפריכים זאת: $1.1155\,\varepsilon_0$ מול $1.0188\,\varepsilon_0$ במצב היסוד.
+        misconception: MC-c9-wkb-valid-at-turning-point
+    reasons:
+      - text: 'כשנקודות המפנה קרובות (פחות מכמה אורכי גל), אין ביניהן אזור שבו WKB תקף, ואזורי החיבור חופפים'
+        correct: true
+        feedback: >-
+          בדיוק. זה המצב ברמות הנמוכות. ברמות גבוהות יש הרבה אורכי גל בין נקודות המפנה, והתנאי משתפר.
+      - text: 'החיבור מדויק, ולכן כל השגיאה באה מהאיבר $\hbar^2S_2$ שהושמט'
+        feedback: >-
+          גם הקירוב הלינארי ליד נקודת המפנה וגם ההנחה שיש אזור חפיפה שבו WKB תקף הם קירובים. במצב היסוד של
+          $F|x|$ שניהם נכשלים.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'WKB טוב רק ברמות הנמוכות, ולכן השגיאה מגיעה מהרמות הגבוהות'
+        feedback: >-
+          ההפך: השגיאה היחסית ב-$F|x|$ היא 9.5% ב-$n=0$ ו-0.06% ב-$n=5$.
+        misconception: MC-c9-wkb-worse-at-high-n

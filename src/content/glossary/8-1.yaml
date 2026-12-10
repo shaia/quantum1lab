@@ -1,0 +1,40 @@
+# Terms first defined in lesson 8.1 (the tensor product of state spaces).
+- id: composite-system
+  term: מערכת מורכבת
+  en: composite system
+  definition: >-
+    מערכת שבנויה משתי תת-מערכות או יותר, למשל שני ספינים, או ספין ומיקום של אותו חלקיק. מרחב המצבים שלה הוא המכפלה
+    הטנסורית של מרחבי המצבים של החלקים.
+  reject: []
+  lesson: '8.1'
+- id: tensor-product
+  term: מכפלה טנסורית
+  en: tensor product
+  symbol: '\mathcal H_A\otimes\mathcal H_B'
+  definition: >-
+    המרחב $\mathcal H_A\otimes\mathcal H_B$ שהבסיס שלו הוא כל הזוגות $\ket{a_i}\otimes\ket{b_j}$ של וקטורי בסיס של שני
+    המרחבים, ולכן $\dim(\mathcal H_A\otimes\mathcal H_B)=\dim\mathcal H_A\cdot\dim\mathcal H_B$. המכפלה לינארית בכל גורם,
+    המכפלה הפנימית היא $\braket{a_1b_1|a_2b_2}=\braket{a_1|a_2}\braket{b_1|b_2}$, ולאופרטורים
+    $(\hat A\otimes\hat B)\ket{a}\otimes\ket{b}=\hat A\ket{a}\otimes\hat B\ket{b}$. בבסיס הסדור $\ket{00},\ket{01},\ket{10},\ket{11}$
+    המטריצה של $\hat A\otimes\hat B$ היא מכפלת קרונקר: כל איבר $A_{ik}$ מוחלף בבלוק $A_{ik}B$.
+  reject: ['מכפלה טנזורית']
+  lesson: '8.1'
+- id: product-state
+  term: מצב מכפלה
+  en: product state
+  symbol: '\ket{a}\otimes\ket{b}'
+  definition: >-
+    מצב של מערכת מורכבת שאפשר לכתוב כמכפלה טנסורית $\ket{a}\otimes\ket{b}$ של מצב של כל תת-מערכת. לשני קיוביטים,
+    $\sum_{ij}c_{ij}\ket{ij}$ הוא מצב מכפלה אם ורק אם מטריצת המקדמים $(c_{ij})$ מדרגה $1$, כלומר
+    $c_{00}c_{11}-c_{01}c_{10}=0$.
+  reject: []
+  lesson: '8.1'
+- id: qubit
+  term: קיוביט
+  en: qubit
+  symbol: '\alpha\ket{0}+\beta\ket{1}'
+  definition: >-
+    מערכת קוונטית שמרחב המצבים שלה דו-ממדי, עם בסיס אורתונורמלי שמסמנים $\ket{0},\ket{1}$; למשל ספין חצי עם
+    $\ket{0}=\ket{+}$, $\ket{1}=\ket{-}$. מצב של שני קיוביטים כותבים $\ket{ij}=\ket{i}\otimes\ket{j}$.
+  reject: ['קוביט']
+  lesson: '8.1'

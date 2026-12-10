@@ -1,0 +1,583 @@
+# Lesson 5.2 — the infinite well, V = 0 on [0, L] and infinite outside.
+# Objectives (src/course.ts):
+#   OBJ-5.2-1  solve the infinite well: energy levels and normalised eigenstates
+#   OBJ-5.2-2  expand an initial state in the eigenstates, evolve it in time, energy probabilities
+#   OBJ-5.2-3  relate the number of nodes to the level; expectation values and uncertainties in the eigenstates
+# psi_n = sqrt(2/L) sin(n pi x/L), E_n = n^2 pi^2 hbar^2/(2 m L^2). Electron numbers use hbar^2/2m_e = 0.0380998 eV nm^2,
+# hc = 1239.84 eV nm. Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.2-levels-formula
+    type: expr
+    objectives: [OBJ-5.2-1]
+    level: basic
+    prompt: >-
+      כתבו את רמת האנרגיה $E_n$ של חלקיק במסה $m$ בבור אינסופי ברוחב $L$ (בעזרת n, hbar, m, L, pi).
+    answer: 'n^2*pi^2*hbar^2/(2*m*L^2)'
+    answerTex: '$E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$'
+    variables: [n, hbar, m, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi(0)=\psi(L)=0$ נותן $k_n=\frac{n\pi}{L}$, ו-$E_n=\frac{\hbar^2k_n^2}{2m}$. בכתיב עם $h$: $E_n=\frac{n^2h^2}{8mL^2}$.
+    wrongFeedback: >-
+      בפנים $V=0$ ו-$E=\frac{\hbar^2k^2}{2m}$. תנאי השפה $\sin kL=0$ קובעים את $k$.
+    commonWrong:
+      - expr: 'n*pi^2*hbar^2/(2*m*L^2)'
+        feedback: >-
+          האנרגיה ריבועית ב-$k$, ו-$k_n\propto n$, ולכן $E_n\propto n^2$. המרווחים גדלים: $E_2-E_1=3E_1$, $E_3-E_2=5E_1$.
+        misconception: MC-c5-levels-linear-in-n
+      - expr: '2*n^2*pi^2*hbar^2/(m*L^2)'
+        feedback: >-
+          פי 4 מהנכון: הנחתם $L=n\lambda$. $\sin kx$ מתאפסת כל חצי אורך גל, ולכן $L=n\frac\lambda2$ ו-$k_n=\frac{n\pi}{L}$.
+        misconception: MC-c5-full-wavelengths
+    hints: ['$\sin kL=0$.']
+
+  - id: Q-5.2-ground-ev
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: basic
+    prompt: >-
+      אלקטרון כלוא בבור אינסופי ברוחב $L=1.00\ \mathrm{nm}$. מהי אנרגיית מצב היסוד ב-eV? שלוש ספרות משמעותיות
+      ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$).
+    answer: 0.376030200295
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_1=\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}=\pi^2\cdot0.0381\ \mathrm{eV}=0.376\ \mathrm{eV}$. סדר גודל של
+      עשיריות eV, כמו באנרגיות של אלקטרונים במולקולות צבע.
+    wrongFeedback: 'הכפילו מונה ומכנה ב-$c^2$: $E_1=\frac{\pi^2(\hbar c)^2}{2(m_ec^2)L^2}$.'
+    commonWrong:
+      - value: 14.8450772791
+        feedback: 'גדול פי $4\pi^2$: הצבתם $hc=1239.84$ במקום $\hbar c=197.327$ בנוסחה עם $\hbar$.'
+        misconception: MC-c5-h-for-hbar
+      - value: 1.50412080118
+        feedback: 'גדול פי 4: לקחתם $L=\lambda$ במקום $L=\frac\lambda2$ במצב היסוד.'
+        misconception: MC-c5-full-wavelengths
+    hints: ['$\frac{\hbar^2}{2m_e}=\frac{(\hbar c)^2}{2m_ec^2}=0.0381\ \mathrm{eV\,nm^2}$.']
+
+  - id: Q-5.2-norm-constant
+    type: expr
+    objectives: [OBJ-5.2-1]
+    level: basic
+    prompt: >-
+      מצאו את הקבוע $A>0$ שמנרמל את $\psi_n(x)=A\sin\frac{n\pi x}{L}$ בבור $[0,L]$ (בעזרת L).
+    answer: 'sqrt(2/L)'
+    answerTex: '$A=\sqrt{\frac{2}{L}}$'
+    variables: [L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int_0^L\sin^2\frac{n\pi x}{L}dx=\frac L2$, כי הממוצע של $\sin^2$ על מספר שלם של חצאי מחזורים הוא $\frac12$.
+      לכן $A^2\frac L2=1$. הקבוע אינו תלוי ב-$n$.
+    wrongFeedback: 'דרשו $\int_0^L|\psi_n|^2dx=1$ והשתמשו ב-$\sin^2u=\frac{1-\cos2u}{2}$.'
+    commonWrong:
+      - expr: 'sqrt(1/L)'
+        feedback: 'זה היה נכון אילו $\sin^2=1$ בכל הבור. הממוצע שלו $\frac12$, ולכן $A^2=\frac2L$.'
+        misconception: MC-c5-norm-missing-factor-2
+      - expr: '2/L'
+        feedback: 'זה $A^2$. התנאי הוא על $|\psi|^2$, ולכן מוציאים שורש: $A=\sqrt{2/L}$.'
+        misconception: MC-c5-prob-from-amplitude
+    hints: ['$\int_0^L\sin^2\frac{n\pi x}{L}dx=\frac L2$.']
+
+  - id: Q-5.2-n-zero
+    type: twotier
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: בבור האינסופי $n=0$ נותן מצב יסוד באנרגיה $E_0=0$, שבו החלקיק נח.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מצב היסוד הוא $n=1$, באנרגיה $E_1=\frac{\pi^2\hbar^2}{2mL^2}>0$. אין מצב באנרגיה אפס.
+      - text: נכון
+        feedback: >-
+          חלקיק קלאסי יכול לנוח, אבל $\psi_0=A\sin0=0$ בכל הבור, וזה אינו מצב. גם אי-הוודאות אוסרת זאת: $\Delta x\le L$
+          מחייב $\Delta p>0$ ולכן אנרגיה קינטית חיובית.
+        misconception: MC-c5-ground-at-bottom
+    reasons:
+      - text: 'עם $n=0$ פונקציית הגל היא אפס זהותית, ואי אפשר לנרמל אותה'
+        correct: true
+        feedback: >-
+          בדיוק. $k=0$ נותן $\psi=A\sin0=0$ (ובכל $E\le0$ אין פתרון שאינו אפס ומתאפס בשני הקירות).
+      - text: '$n$ חייב להיות חיובי, כי $n$ שלילי נותן מצבים נוספים שיש לספור בנפרד, ו-$0$ נמצא ביניהם'
+        feedback: >-
+          $n$ שלילי אינו נותן מצב חדש: $\sin\frac{-n\pi x}{L}=-\sin\frac{n\pi x}{L}$, אותו מצב עם פאזה גלובלית. הסיבה
+          ש-$n=0$ נפסל היא ש-$\psi_0\equiv0$.
+        misconception: MC-c5-negative-n-distinct
+      - text: 'אנרגיה אפס אפשרית בעיקרון, אבל מוסכם להתחיל מ-$n=1$'
+        feedback: >-
+          זו אינה מוסכמה: אין פתרון שאינו אפס באנרגיה אפס. האנרגיה הנמוכה ביותר חיובית ממש.
+        misconception: MC-c5-ground-at-bottom
+
+  - id: Q-5.2-level-ratio
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: basic
+    prompt: 'מהו היחס $E_3/E_1$ בבור אינסופי? תשובה מדויקת.'
+    answer: 9
+    tolerance: 0.001
+    correctFeedback: 'נכון. $E_n=n^2E_1$, ולכן $E_3=9E_1$.'
+    wrongFeedback: 'הציבו $n=3$ ו-$n=1$ ב-$E_n\propto n^2$.'
+    commonWrong:
+      - value: 3
+        feedback: 'הרמות אינן במרווחים שווים: $E_n\propto n^2$, לא $n$.'
+        misconception: MC-c5-levels-linear-in-n
+    hints: ['$E_n\propto n^2$.']
+
+  - id: Q-5.2-energy-prob
+    type: numeric
+    objectives: [OBJ-5.2-2]
+    level: basic
+    prompt: >-
+      בבור אינסופי $\Psi(x,0)=A\left(\psi_1(x)+2i\,\psi_3(x)\right)$, כאשר $\psi_n$ המצבים העצמיים המנורמלים ו-$A>0$
+      מנרמל את $\Psi$. מהי ההסתברות שמדידת אנרגיה תיתן $E_3$? תשובה מדויקת.
+    answer: 0.8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac45$. $\psi_1,\psi_3$ אורתונורמליות, ולכן $A^2(1+|2i|^2)=1$, $A=\frac{1}{\sqrt5}$, ו-$P(E_3)=\left|\frac{2i}{\sqrt5}\right|^2=\frac45$.
+    wrongFeedback: 'נרמלו קודם ($A^2\sum|c_n|^2=1$), ואחר כך $P(E_n)=|c_n|^2$. שימו לב: $|2i|^2=4$.'
+    commonWrong:
+      - value: 0.666666666667
+        feedback: '$\frac23$ הוא היחס בין המקדמים בלי ריבוע. ההסתברות היא $|c_3|^2$.'
+        misconception: MC-c5-prob-from-amplitude
+      - value: 0.894427191
+        feedback: '$\frac{2}{\sqrt5}=|c_3|$: זו האמפליטודה. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c5-prob-from-amplitude
+      - value: 4
+        feedback: '$|2i|^2=4$ לפני נרמול. אחרי נרמול מחלקים ב-$1+4$.'
+        misconception: MC-c5-prob-from-amplitude
+    hints: ['$|c_1|^2+|c_3|^2=1$ אחרי נרמול.']
+
+  - id: Q-5.2-mean-outcome
+    type: mc
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק בבור אינסופי במצב $\frac{1}{\sqrt2}(\psi_1+\psi_2)$. מודדים את האנרגיה פעם אחת. מה יכול לצאת?
+    choices:
+      - text: '$E_1$ או $E_2$, כל אחת בהסתברות $\frac12$'
+        correct: true
+        feedback: >-
+          נכון. תוצאת מדידה היא תמיד ערך עצמי, וההסתברות $|c_n|^2=\frac12$. הממוצע על הרבה מדידות הוא
+          $\frac{E_1+E_2}{2}=\frac52E_1$, ערך שאף מדידה בודדת אינה נותנת.
+      - text: 'תמיד $\frac{E_1+E_2}{2}=\frac52E_1$'
+        feedback: >-
+          זה ערך התצפית, הממוצע על הרבה עותקים. $\frac52E_1$ אינו רמה של הבור ($E_n=n^2E_1$), ולכן אינו יכול לצאת.
+        misconception: MC-c5-mean-is-outcome
+      - text: 'כל ערך בין $E_1$ ל-$E_2$, לפי מתי מודדים'
+        feedback: >-
+          ההמילטוניאן של הבור הוא בעל ספקטרום בדיד, ומדידה נותנת רק את ערכיו העצמיים.
+        misconception: MC-c5-mean-is-outcome
+      - text: '$E_1$ או $E_2$, אבל ההסתברויות משתנות בזמן כי הצפיפות זזה'
+        feedback: >-
+          $|c_ne^{-iE_nt/\hbar}|^2=|c_n|^2$: ההסתברויות של האנרגיה קבועות. מה שזז הוא $|\Psi(x,t)|^2$, בגלל הפאזה היחסית.
+        misconception: MC-c5-energy-probs-change
+    hints: ['אילו ערכים יכולה לתת מדידה של גודל נצפה?']
+
+  - id: Q-5.2-nodes
+    type: mc
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: basic
+    prompt: 'כמה צמתים יש ל-$\psi_4$ של הבור האינסופי בתוך הקטע הפתוח $(0,L)$?'
+    choices:
+      - text: '3'
+        correct: true
+        feedback: >-
+          נכון. $\sin\frac{4\pi x}{L}=0$ בפנים ב-$x=\frac L4,\frac L2,\frac{3L}{4}$. למצב ה-$n$ יש $n-1$ צמתים, וכל רמה
+          מוסיפה צומת אחד.
+      - text: '4'
+        feedback: >-
+          $\sin\frac{4\pi x}{L}$ מתאפסת בפנים ב-$\frac L4,\frac L2,\frac{3L}{4}$ בלבד: $n-1=3$. מצב היסוד ($n=1$) בלי צמתים.
+        misconception: MC-c5-node-count
+      - text: '5'
+        feedback: >-
+          ספרתם גם את הקירות. בקירות $\psi$ אפס כי היא אפס מעבר להם, אבל היא אינה מחליפה סימן, ואלה אינם צמתים.
+        misconception: MC-c5-node-count
+    hints: ['באילו $x$ בין $0$ ל-$L$ מתקיים $\sin\frac{4\pi x}{L}=0$?']
+
+  - id: Q-5.2-mean-x
+    type: twotier
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: בכל מצב עצמי $\psi_n$ של הבור האינסופי $\langle\hat x\rangle=\frac L2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $|\psi_n(L-x)|^2=|\psi_n(x)|^2$, ולכן ההתפלגות סימטרית סביב מרכז הבור והממוצע שלה $\frac L2$.
+      - text: לא נכון
+        feedback: >-
+          $\sin^2\frac{n\pi(L-x)}{L}=\sin^2\left(n\pi-\frac{n\pi x}{L}\right)=\sin^2\frac{n\pi x}{L}$: הצפיפות סימטרית סביב
+          $\frac L2$ לכל $n$. גם ל-$n$ זוגי, שבו $\psi_n$ עצמה אנטי-סימטרית סביב המרכז, הסימן נעלם בריבוע.
+        misconception: MC-c5-antisymmetric-density-lopsided
+    reasons:
+      - text: '$|\psi_n|^2$ סימטרית סביב $x=\frac L2$'
+        correct: true
+        feedback: >-
+          בדיוק. סימטריה של ההתפלגות סביב נקודה מספיקה; הצפיפות עצמה אינה אחידה (היא מתאפסת בצמתים).
+      - text: 'הצפיפות אחידה, $\frac1L$, כמו של חלקיק קלאסי שנע הלוך ושוב'
+        feedback: >-
+          המסקנה נכונה, אבל הצפיפות היא $\frac2L\sin^2\frac{n\pi x}{L}$, לא אחידה. במצב היסוד היא מרוכזת במרכז.
+        misconception: MC-c5-density-uniform
+      - text: '$\langle\hat p\rangle=0$, ולכן החלקיק נח במרכז הבור'
+        feedback: >-
+          $\langle\hat p\rangle=0$ אינו אומר שהתנע אפס: $\Delta p=\frac{n\pi\hbar}{L}>0$. החלקיק אינו "נח" בשום מקום.
+        misconception: MC-c5-well-state-definite-momentum
+
+  - id: Q-5.2-derive-levels
+    type: rank
+    objectives: [OBJ-5.2-1]
+    level: mid
+    prompt: 'גזירת הרמות והמצבים העצמיים של הבור האינסופי על $[0,L]$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: inside
+        label: 'בפנים $V=0$: $\psi''''=-k^2\psi$ עם $k=\sqrt{2mE}/\hbar$, $E>0$ (ב-$E\le0$ אין פתרון שמתאפס בשני הקירות חוץ מאפס).'
+      - id: general
+        label: 'הפתרון הכללי: $\psi=A\sin kx+B\cos kx$.'
+      - id: left
+        label: 'רציפות $\psi$ בקיר השמאלי, $\psi(0)=0$, נותנת $B=0$.'
+      - id: right
+        label: '$\psi(L)=0$ עם $A\ne0$: $\sin kL=0$, כלומר $k=\frac{n\pi}{L}$.'
+      - id: select
+        label: '$n=0$ נותן $\psi\equiv0$, ו-$n<0$ נותן $\psi_n=-\psi_{|n|}$ (אותו מצב), ולכן $n=1,2,3,\dots$'
+      - id: result
+        label: '$E_n=\frac{\hbar^2k_n^2}{2m}=\frac{n^2\pi^2\hbar^2}{2mL^2}$ ו-$\psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}{L}$.'
+    order: [inside, general, left, right, select, result]
+    correctFeedback: >-
+      נכון. שימו לב שאין תנאי על $\psi'$ בקירות: שם הפוטנציאל אינסופי, ו-$\psi'(0)=\sqrt{2/L}\,\frac{n\pi}{L}\ne0$.
+      הקוונטיזציה נובעת משני תנאי השפה יחד.
+    wrongFeedback: >-
+      מתחילים במשוואה בפנים ובפתרון הכללי, מפעילים את תנאי השפה משמאל ואחר כך מימין, מסננים את $n$, ורק אז כותבים
+      את האנרגיה ומנרמלים.
+
+  - id: Q-5.2-transition-wavelength
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      אלקטרון בבור אינסופי ברוחב $L=1.00\ \mathrm{nm}$ עובר מ-$n=2$ ל-$n=1$ ופולט פוטון. מהו אורך הגל של הפוטון ב-nm?
+      שלוש ספרות משמעותיות ($hc=1239.84\ \mathrm{eV\,nm}$, $E_1=0.376\ \mathrm{eV}$).
+    answer: 1099.06065969
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta E=E_2-E_1=3E_1=1.128\ \mathrm{eV}$, ו-$\lambda=\frac{hc}{\Delta E}=1.10\times10^3\ \mathrm{nm}$, באינפרא-אדום
+      הקרוב.
+    wrongFeedback: '$E_n=n^2E_1$, ו-$\lambda=hc/(E_2-E_1)$.'
+    commonWrong:
+      - value: 3297.18197908
+        feedback: 'זה $\lambda$ עבור $\Delta E=E_1$, כאילו $E_n\propto n$. עם $E_n=n^2E_1$: $E_2-E_1=3E_1$.'
+        misconception: MC-c5-levels-linear-in-n
+      - value: 174.921348
+        feedback: 'קטן פי $2\pi$: הצבתם $\hbar c=197.327\ \mathrm{eV\,nm}$ במקום $hc$. לפוטון $\lambda=\frac{hc}{\Delta E}$.'
+        misconception: MC-c5-h-for-hbar
+    hints: ['$E_2-E_1=3E_1$.']
+
+  - id: Q-5.2-mean-energy
+    type: expr
+    objectives: [OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      חלקיק בבור אינסופי במצב $\frac{1}{\sqrt2}(\psi_1+\psi_2)$. כתבו את $\langle\hat H\rangle$ (בעזרת hbar, m, L, pi).
+    answer: '5*pi^2*hbar^2/(4*m*L^2)'
+    answerTex: '$\langle\hat H\rangle=\frac{E_1+E_2}{2}=\frac{5\pi^2\hbar^2}{4mL^2}$'
+    variables: [hbar, m, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat H\rangle=\sum|c_n|^2E_n=\frac12E_1+\frac12\cdot4E_1=\frac52\cdot\frac{\pi^2\hbar^2}{2mL^2}$. ערך
+      התצפית אינו רמה של הבור.
+    wrongFeedback: '$\langle\hat H\rangle=\sum_n|c_n|^2E_n$ עם $|c_1|^2=|c_2|^2=\frac12$.'
+    commonWrong:
+      - expr: '5*pi^2*hbar^2/(2*sqrt(2)*m*L^2)'
+        feedback: 'שקללתם באמפליטודות $\frac{1}{\sqrt2}$. המשקלות הן ההסתברויות $|c_n|^2=\frac12$.'
+        misconception: MC-c5-prob-from-amplitude
+      - expr: '2*pi^2*hbar^2/(m*L^2)'
+        feedback: 'זה $E_2$ בלבד. ערך התצפית ממוצע משוקלל של $E_1$ ו-$E_2$.'
+        misconception: MC-c5-mean-is-outcome
+    hints: ['$E_2=4E_1$.']
+
+  - id: Q-5.2-probs-constant
+    type: twotier
+    objectives: [OBJ-5.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: במצב $\Psi(x,0)=\frac{1}{\sqrt2}(\psi_1+\psi_2)$ של הבור, ההסתברות למדוד $E_1$ בזמן $t$ משתנה
+      עם $t$, כי $|\Psi(x,t)|^2$ משתנה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ההסתברות $\frac12$ בכל זמן. הצפיפות במקום כן משתנה, אבל זה גודל אחר.
+      - text: נכון
+        feedback: >-
+          תנועת הצפיפות באה מהפאזה היחסית בין שני המקדמים, לא מהגודל שלהם. $|c_1(t)|^2=|c_1|^2=\frac12$.
+        misconception: MC-c5-energy-probs-change
+    reasons:
+      - text: '$c_n(t)=c_n\,e^{-iE_nt/\hbar}$, ולכן $|c_n(t)|^2=|c_n|^2$'
+        correct: true
+        feedback: >-
+          בדיוק. ההמילטוניאן אינו תלוי בזמן, וכל רכיב רק מסתובב בפאזה. ההסתברויות של האנרגיה קבועות.
+      - text: 'הצפיפות עוברת מצד לצד, ולכן המשקל של $\psi_1$ ושל $\psi_2$ מתחלף'
+        feedback: >-
+          המשקלות $|c_n|^2$ אינם משתנים; משתנה רק $\arg(c_2/c_1)$, ואיבר ההתאבכות $\psi_1\psi_2\cos\frac{(E_2-E_1)t}{\hbar}$
+          מזיז את הצפיפות.
+        misconception: MC-c5-energy-probs-change
+      - text: 'המצב הוא מצב סטציונרי, ולכן שום דבר בו אינו משתנה'
+        feedback: >-
+          הצירוף אינו מצב סטציונרי: $\hat H$ אינו מעביר אותו לכפולה שלו. הצפיפות שלו כן משתנה; רק הסתברויות האנרגיה
+          קבועות.
+        misconception: MC-c5-superposition-solves-tise
+
+  - id: Q-5.2-density-period
+    type: expr
+    objectives: [OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      במצב $\Psi(x,0)=\frac{1}{\sqrt2}(\psi_1+\psi_2)$ של בור אינסופי צפיפות ההסתברות מתנודדת בזמן. כתבו את זמן המחזור
+      שלה (בעזרת m, L, hbar, pi).
+    answer: '4*m*L^2/(3*pi*hbar)'
+    answerTex: '$T=\frac{2\pi\hbar}{E_2-E_1}=\frac{4mL^2}{3\pi\hbar}$'
+    variables: [m, L, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $|\Psi|^2=\frac12\psi_1^2+\frac12\psi_2^2+\psi_1\psi_2\cos\frac{(E_2-E_1)t}{\hbar}$, ו-$E_2-E_1=\frac{3\pi^2\hbar^2}{2mL^2}$.
+    wrongFeedback: 'כתבו $|\Psi(x,t)|^2$ ומצאו את האיבר התלוי בזמן: רק הפרש האנרגיות מופיע בו.'
+    commonWrong:
+      - expr: '4*m*L^2/(pi*hbar)'
+        feedback: 'זה $2\pi\hbar/E_1$. פאזה של רמה בודדת אינה נראית בצפיפות; רק ההפרש $E_2-E_1$.'
+        misconception: MC-c5-absolute-energy-observable
+      - expr: 'm*L^2/(pi*hbar)'
+        feedback: 'זה $2\pi\hbar/E_2$. הצפיפות תלויה רק בפאזה היחסית, בתדירות $(E_2-E_1)/\hbar$.'
+        misconception: MC-c5-absolute-energy-observable
+      - expr: '4*m*L^2/(5*pi*hbar)'
+        feedback: 'זה $2\pi\hbar/(E_1+E_2)$. בכפל $\Psi^*\Psi$ הפאזות מתחסרות, לא מתחברות.'
+        misconception: MC-c5-absolute-energy-observable
+    hints: ['$E_2-E_1=3E_1$.']
+
+  - id: Q-5.2-quarter-prob
+    type: numeric
+    objectives: [OBJ-5.2-1, OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      חלקיק במצב היסוד של בור אינסופי. מהי ההסתברות למצוא אותו ברבע השמאלי, $0<x<\frac L4$? תשובה מדויקת (למשל
+      בכתיב 1/3-1/pi).
+    answer: 0.0908450569081
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac14-\frac{1}{2\pi}=\frac{\pi-2}{4\pi}$. $\frac2L\int_0^{L/4}\sin^2\frac{\pi x}{L}dx=\frac2L\left[\frac x2-\frac{L}{4\pi}\sin\frac{2\pi x}{L}\right]_0^{L/4}$.
+      פחות מרבע, כי ליד הקיר הצפיפות קטנה.
+    wrongFeedback: 'חשבו $\int_0^{L/4}\frac2L\sin^2\frac{\pi x}{L}dx$ בעזרת $\sin^2u=\frac{1-\cos2u}{2}$.'
+    commonWrong:
+      - value: 0.25
+        feedback: '$\frac14$ מתאים לצפיפות אחידה. $|\psi_1|^2$ קטנה ליד הקירות וגדולה במרכז.'
+        misconception: MC-c5-density-uniform
+      - value: 0.0454225284541
+        feedback: 'חצי מהנכון: נרמלתם עם $\frac1L$ במקום $\frac2L$.'
+        misconception: MC-c5-norm-missing-factor-2
+    hints: ['$\int\sin^2u\,du=\frac u2-\frac{\sin2u}{4}$.']
+
+  - id: Q-5.2-x2
+    type: expr
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      כתבו את $\langle\hat x^2\rangle$ במצב $\psi_n$ של בור אינסופי (בעזרת L, n, pi).
+    answer: 'L^2*(1/3 - 1/(2*n^2*pi^2))'
+    answerTex: '$\langle\hat x^2\rangle=L^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)$'
+    variables: [L, n]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac2L\int_0^Lx^2\sin^2\frac{n\pi x}{L}dx=\frac{L^2}{3}-\frac{L^2}{2n^2\pi^2}$ (שתי אינטגרציות בחלקים באיבר
+      עם $\cos\frac{2n\pi x}{L}$). כש-$n\to\infty$ זה שואף ל-$\frac{L^2}{3}$, הערך הקלאסי.
+    wrongFeedback: >-
+      כתבו $\sin^2=\frac{1-\cos(2n\pi x/L)}{2}$: האיבר הראשון נותן $\frac{L^2}{3}$, והשני דורש אינטגרציה בחלקים פעמיים.
+    commonWrong:
+      - expr: 'L^2/3'
+        feedback: >-
+          זה הממוצע של $x^2$ בהתפלגות אחידה. $|\psi_n|^2$ אינה אחידה, והתיקון $\frac{L^2}{2n^2\pi^2}$ שמחסרים
+          מ-$\frac{L^2}{3}$ נעלם רק ב-$n\to\infty$.
+        misconception: MC-c5-density-uniform
+    hints: ['$\int_0^Lx^2\cos\frac{2n\pi x}{L}dx=\frac{L^3}{2n^2\pi^2}$.']
+
+  - id: Q-5.2-delta-x
+    type: numeric
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\Delta x/L$ במצב היסוד של בור אינסופי, שלוש ספרות משמעותיות.
+    answer: 0.180756027596
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta x^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2=L^2\left(\frac13-\frac{1}{2\pi^2}\right)-\frac{L^2}{4}=L^2\left(\frac{1}{12}-\frac{1}{2\pi^2}\right)$,
+      ו-$\Delta x=0.181L$, קטן מ-$\frac{L}{\sqrt{12}}=0.289L$ של התפלגות אחידה: מצב היסוד מרוכז במרכז.
+    wrongFeedback: '$\Delta x=\sqrt{\langle\hat x^2\rangle-\langle\hat x\rangle^2}$ עם $\langle\hat x\rangle=\frac L2$ ו-$\langle\hat x^2\rangle=L^2\left(\frac13-\frac{1}{2\pi^2}\right)$.'
+    commonWrong:
+      - value: 0.288675134595
+        feedback: '$\frac{1}{\sqrt{12}}$ היא סטיית התקן של התפלגות אחידה. $|\psi_1|^2$ מרוכזת במרכז, ולכן $\Delta x$ קטן יותר.'
+        misconception: MC-c5-density-uniform
+    hints: ['$\langle\hat x^2\rangle_1=L^2\left(\frac13-\frac{1}{2\pi^2}\right)$.']
+
+  - id: Q-5.2-delta-p
+    type: expr
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      כתבו את $\Delta p$ במצב $\psi_n$ של בור אינסופי (בעזרת n, hbar, L, pi).
+    answer: 'n*pi*hbar/L'
+    answerTex: '$\Delta p=\frac{n\pi\hbar}{L}$'
+    variables: [n, hbar, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat p\rangle=-i\hbar\int\psi_n\psi_n'dx=0$ ($\psi_n$ ממשית ומתאפסת בקירות), ו-$\langle\hat p^2\rangle=2mE_n=\left(\frac{n\pi\hbar}{L}\right)^2$,
+      כי בפנים $V=0$.
+    wrongFeedback: >-
+      $\langle\hat p\rangle=0$. את $\langle\hat p^2\rangle$ מקבלים מ-$\hat H=\frac{\hat p^2}{2m}$ בתוך הבור: $\langle\hat p^2\rangle=2mE_n$.
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $\langle\hat p\rangle=0$, אבל זה ממוצע של ערכים חיוביים ושליליים. $\Delta p^2=\langle\hat p^2\rangle=2mE_n>0$.
+        misconception: MC-c5-well-state-definite-momentum
+      - expr: '2*n*pi*hbar/L'
+        feedback: 'פי 2: $k_n=\frac{n\pi}{L}$, כי $L=n\frac\lambda2$, לא $L=n\lambda$.'
+        misconception: MC-c5-full-wavelengths
+    hints: ['$\langle\hat p^2\rangle=2m\langle\hat H\rangle$ בתוך הבור.']
+
+  - id: Q-5.2-definite-momentum
+    type: twotier
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: במצב $\psi_n$ של בור אינסופי מדידת תנע תיתן רק $p=+\frac{n\pi\hbar}{L}$ או $p=-\frac{n\pi\hbar}{L}$,
+      כל אחד בהסתברות $\frac12$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. התפלגות התנע רציפה ורחבה, עם שיאים ליד $\pm\frac{n\pi\hbar}{L}$. מה שמדויק הוא $\langle\hat p^2\rangle=\left(\frac{n\pi\hbar}{L}\right)^2$.
+      - text: נכון
+        feedback: >-
+          זה היה נכון לגל $\sin kx$ על כל הקו. $\psi_n$ היא סינוס קטוע: אפס מחוץ ל-$[0,L]$, וההתמרה שלה לתנע אינה שתי
+          דלתאות.
+        misconception: MC-c5-well-state-definite-momentum
+    reasons:
+      - text: '$\psi_n$ מתאפסת מחוץ ל-$[0,L]$, ולכן פונקציית הגל בתנע שלה רחבה ואינה מרוכזת בשני ערכים'
+        correct: true
+        feedback: >-
+          בדיוק. חיתוך לקטע ברוחב $L$ מרחיב כל קו ספקטרלי לרוחב בסדר גודל $\hbar/L$, כמו ביחס הרוחבים של התמרת פורייה.
+      - text: '$\sin kx=\frac{e^{ikx}-e^{-ikx}}{2i}$, צירוף של שני מצבים עצמיים של התנע'
+        feedback: >-
+          הזהות נכונה רק על כל הקו. בבור $\psi_n=\sqrt{2/L}\sin(k_nx)$ בפנים ואפס בחוץ, וזה אינו צירוף של שני גלים
+          מישוריים.
+        misconception: MC-c5-well-state-definite-momentum
+      - text: '$\langle\hat p\rangle=0$, ולכן התנע אפס בוודאות'
+        feedback: >-
+          ממוצע אפס אינו ערך ודאי: $\Delta p=\frac{n\pi\hbar}{L}>0$.
+        misconception: MC-c5-well-state-definite-momentum
+
+  - id: Q-5.2-mean-x-t
+    type: expr
+    objectives: [OBJ-5.2-2]
+    level: exam
+    prompt: >-
+      בזמן $t=0$ חלקיק בבור אינסופי במצב $\frac{1}{\sqrt2}(\psi_1+\psi_2)$. נתון $\int_0^Lx\,\psi_1\psi_2\,dx=-\frac{16L}{9\pi^2}$.
+      כתבו את $\langle\hat x\rangle(t)$ (בעזרת L, t, hbar, m, pi).
+    answer: 'L/2 - 16*L/(9*pi^2)*cos(3*pi^2*hbar*t/(2*m*L^2))'
+    answerTex: '$\langle\hat x\rangle(t)=\frac L2-\frac{16L}{9\pi^2}\cos\frac{3\pi^2\hbar t}{2mL^2}$'
+    variables: [L, t, hbar, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\Psi(x,t)=\frac{1}{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right)$, ולכן
+      $\langle\hat x\rangle=\frac12\cdot\frac L2+\frac12\cdot\frac L2+\cos\frac{(E_2-E_1)t}{\hbar}\int_0^Lx\psi_1\psi_2\,dx$.
+      בזמן $t=0$ $\langle\hat x\rangle=0.32L$: החלקיק בצד שמאל, ואחרי חצי מחזור בצד ימין.
+    wrongFeedback: >-
+      כתבו את $\Psi(x,t)$, חשבו $\int x|\Psi|^2dx$, ושימו לב לאיבר ההצלבה: $2\,\mathrm{Re}\left(c_1^*c_2e^{-i(E_2-E_1)t/\hbar}\right)\int x\psi_1\psi_2\,dx$.
+    commonWrong:
+      - expr: 'L/2'
+        feedback: >-
+          חיברתם את ממוצעי שני המצבים בלי איבר ההתאבכות, כאילו החלקיק במצב אחד או בשני. בצירוף הצפיפות נעה מצד לצד.
+        misconception: MC-c5-superposition-as-mixture
+      - expr: 'L/2 - 16*L/(9*pi^2)*cos(pi^2*hbar*t/(2*m*L^2))'
+        feedback: 'התדירות היא $\frac{E_2-E_1}{\hbar}$, לא $\frac{E_1}{\hbar}$: רק הפאזה היחסית נראית.'
+        misconception: MC-c5-absolute-energy-observable
+      - expr: 'L/2 - 16*L/(9*pi^2)*cos(5*pi^2*hbar*t/(2*m*L^2))'
+        feedback: 'התדירות היא $\frac{E_2-E_1}{\hbar}$, לא $\frac{E_1+E_2}{\hbar}$: ב-$\Psi^*\Psi$ הפאזות מתחסרות.'
+        misconception: MC-c5-absolute-energy-observable
+    hints: ['$E_2-E_1=\frac{3\pi^2\hbar^2}{2mL^2}$.']
+
+  - id: Q-5.2-uniform-start
+    type: numeric
+    objectives: [OBJ-5.2-2]
+    level: exam
+    prompt: >-
+      חלקיק בבור אינסופי מוכן במצב $\Psi(x,0)=\frac{1}{\sqrt L}$ לכל $0<x<L$ (אחיד). מהי ההסתברות שמדידת אנרגיה תיתן
+      $E_1$? תשובה מדויקת (למשל בכתיב 6/pi^2).
+    answer: 0.810569469139
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{8}{\pi^2}$. $c_n=\int_0^L\sqrt{\frac2L}\sin\frac{n\pi x}{L}\cdot\frac{1}{\sqrt L}dx=\frac{\sqrt2}{n\pi}\left(1-\cos n\pi\right)$,
+      ו-$c_1=\frac{2\sqrt2}{\pi}$. ל-$n$ זוגי $c_n=0$. בדיקה: $\sum_{n\ \mathrm{odd}}\frac{8}{n^2\pi^2}=1$. שימו לב:
+      המצב הזה אינו מתאפס בקירות, ולכן ערך התצפית של האנרגיה שלו אינסופי. כל רמה אי-זוגית תורמת ל-$\sum|c_n|^2E_n$
+      אותו סכום, $\frac{8}{n^2\pi^2}\cdot n^2E_1=\frac{8}{\pi^2}E_1$, והטור מתבדר. ההסתברויות עצמן מוגדרות היטב, כי
+      $\Psi$ מנורמל. מצב שמכינים במעבדה מעוגל מעט ליד הקירות; זה מוריד את המקדמים של הרמות הגבוהות ומשאיר את $P(E_1)$
+      כמעט ללא שינוי.
+    wrongFeedback: '$P(E_1)=|c_1|^2$ עם $c_1=\int_0^L\psi_1(x)\Psi(x,0)\,dx$ ו-$\psi_1=\sqrt{2/L}\sin\frac{\pi x}{L}$.'
+    commonWrong:
+      - value: 0.900316316157
+        feedback: '$\frac{2\sqrt2}{\pi}=c_1$, האמפליטודה. ההסתברות היא $|c_1|^2$.'
+        misconception: MC-c5-prob-from-amplitude
+      - value: 0.405284734569
+        feedback: 'חצי מהנכון: לקחתם $\psi_1=\frac{1}{\sqrt L}\sin\frac{\pi x}{L}$, בלי $\sqrt2$.'
+        misconception: MC-c5-norm-missing-factor-2
+    hints: ['$\int_0^L\sin\frac{\pi x}{L}dx=\frac{2L}{\pi}$.']
+
+  - id: Q-5.2-uncertainty-product
+    type: numeric
+    objectives: [OBJ-5.2-3]
+    level: exam
+    prompt: >-
+      חשבו את $\Delta x\,\Delta p/\hbar$ במצב היסוד של בור אינסופי, שלוש ספרות משמעותיות, ובדקו אותו מול עקרון אי-הוודאות
+      של הייזנברג.
+    answer: 0.567861808387
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta x=L\sqrt{\frac{1}{12}-\frac{1}{2\pi^2}}$ ו-$\Delta p=\frac{\pi\hbar}{L}$, ולכן
+      $\Delta x\Delta p=\hbar\pi\sqrt{\frac{1}{12}-\frac{1}{2\pi^2}}=0.568\hbar>\frac\hbar2$. $L$ מתבטל: התוצאה אינה
+      תלויה ברוחב.
+    wrongFeedback: 'הכפילו $\Delta x=0.181L$ (מצב היסוד) ב-$\Delta p=\pi\hbar/L$.'
+    commonWrong:
+      - value: 0.906899682117
+        feedback: 'לקחתם $\Delta x=\frac{L}{\sqrt{12}}$ של התפלגות אחידה. במצב היסוד $\Delta x=0.181L$.'
+        misconception: MC-c5-density-uniform
+    hints: ['$\Delta p=\frac{\pi\hbar}{L}$ במצב היסוד.']
+
+  - id: Q-5.2-large-n
+    type: mc
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מה קורה לצפיפות ההסתברות $|\psi_n|^2$ של הבור האינסופי ול-$\langle\hat x^2\rangle$ כש-$n\to\infty$?
+    choices:
+      - text: 'הצפיפות מתנודדת מהר יותר ויותר בין $0$ ל-$\frac2L$; הממוצע שלה על כל קטע קבוע שואף ל-$\frac1L$, ו-$\langle\hat x^2\rangle\to\frac{L^2}{3}$'
+        correct: true
+        feedback: >-
+          נכון. כך נראה עקרון ההתאמה: נקודתית $|\psi_n|^2$ אינה מתכנסת, אבל כל מכשיר ברזולוציה סופית רואה את ההתפלגות
+          האחידה של חלקיק קלאסי.
+      - text: '$|\psi_n|^2$ שואפת ל-$\frac1L$ בכל נקודה'
+        feedback: >-
+          בצמתים $|\psi_n|^2=0$ ובין הצמתים היא מגיעה ל-$\frac2L$, לכל $n$. רק הממוצע על קטע קבוע שואף ל-$\frac1L$.
+        misconception: MC-c5-density-uniform
+      - text: '$\langle\hat x^2\rangle=\frac{L^2}{3}$ כבר במצב היסוד, ו-$n$ אינו משנה אותו'
+        feedback: >-
+          $\langle\hat x^2\rangle_n=L^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)$: במצב היסוד $0.283L^2$, וכש-$n$ גדל זה
+          מתקרב ל-$\frac{L^2}{3}$.
+        misconception: MC-c5-density-uniform
+    hints: ['$\sin^2u=\frac{1-\cos2u}{2}$, ומה קורה לממוצע של $\cos\frac{2n\pi x}{L}$ על קטע קבוע?']

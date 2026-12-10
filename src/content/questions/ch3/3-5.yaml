@@ -1,0 +1,429 @@
+# Lesson 3.5 — two-level dynamics.
+# Objectives (src/course.ts):
+#   OBJ-3.5-1  compute the time evolution of a two-level system, including spin precession in a magnetic field
+#   OBJ-3.5-2  compute a transition probability as a function of time and identify the oscillation frequency
+#   OBJ-3.5-3  explain how a coupling between two degenerate states splits them (the ammonia molecule)
+# Precession: H = omega S_z, omega > 0 (the Larmor frequency); ammonia: H = [[E0, -A], [-A, E0]] in |L>, |R>;
+# Rabi: H = [[a, V], [V, -a]]. hbar = 6.582119569e-16 eV s, h = 4.135667696e-15 eV s (CODATA 2018).
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.5-precession-sx
+    type: expr
+    objectives: [OBJ-3.5-1]
+    level: basic
+    prompt: >-
+      ספין חצי בשדה מגנטי לאורך z, עם $\hat H=\omega\hat S_z$, $\omega>0$. ב-$t=0$ המצב $\ket{+_x}=\frac{\ket++\ket-}{\sqrt2}$. כתבו את
+      $\langle\hat S_x\rangle(t)$ (בעזרת omega, t, hbar).
+    answer: 'hbar/2*cos(omega*t)'
+    answerTex: '$\langle\hat S_x\rangle(t)=\frac\hbar2\cos\omega t$'
+    variables: [omega, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket{\psi(t)}=\frac{1}{\sqrt2}\left(e^{-i\omega t/2}\ket++e^{i\omega t/2}\ket-\right)$, ו-$\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)=\cos\omega t$.
+      הספין מסתובב במישור xy בתדירות $\omega$: נקיפה.
+    wrongFeedback: >-
+      הרמות $\pm\frac{\hbar\omega}{2}$, ולכן $c_\pm(t)=c_\pm(0)e^{\mp i\omega t/2}$. חשבו את $\frac\hbar2\cdot2\,\mathrm{Re}(c_+^*c_-)$.
+    commonWrong:
+      - expr: 'hbar/2*cos(omega*t/2)'
+        feedback: >-
+          כל רכיב צובר $\frac{\omega t}{2}$, אבל ערך התצפית תלוי בפאזה היחסית $e^{i\omega t}$, שהיא סכום שתי הפאזות.
+        misconception: MC-c3-precession-half-frequency
+      - expr: 'hbar/2'
+        feedback: >-
+          $\ket{+_x}$ אינו מצב עצמי של $\hat H=\omega\hat S_z$, ולכן אינו סטציונרי: הפאזה היחסית בין $\ket+$ ל-$\ket-$ מסתובבת.
+        misconception: MC-c3-superposition-stationary
+      - expr: 'hbar*cos(omega*t)'
+        feedback: 'חסר החצי: $\hat S_x=\frac\hbar2\sigma_x$.'
+        misconception: MC-c3-spin-missing-hbar-half
+    hints: ['$\hat H\ket\pm=\pm\frac{\hbar\omega}{2}\ket\pm$.']
+
+  - id: Q-3.5-parallel-component
+    type: twotier
+    objectives: [OBJ-3.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: ספין חצי במצב כלשהו, בשדה לאורך z ($\hat H=\omega\hat S_z$). במהלך הנקיפה גם $\langle\hat S_z\rangle$ מתנודד בזמן.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $P(\pm)=|c_\pm e^{\mp i\omega t/2}|^2=|c_\pm|^2$ קבועות, ולכן $\langle\hat S_z\rangle$ קבוע. הווקטור $\langle\hat{\vec S}\rangle$
+          מסתובב על חרוט סביב ציר z.
+      - text: נכון
+        feedback: >-
+          $\hat S_z$ מתחלף עם $\hat H=\omega\hat S_z$, וההסתברויות של $\pm\frac\hbar2$ הן $|c_\pm|^2$ בכל רגע. רק $\langle\hat S_x\rangle$
+          ו-$\langle\hat S_y\rangle$ מסתובבים.
+        misconception: MC-c3-parallel-component-precesses
+    reasons:
+      - text: '$\ket\pm$ מצבים עצמיים של $\hat H$; כל רכיב צובר רק פאזה, ולכן ההתפלגות של $\hat S_z$ אינה משתנה'
+        correct: true
+        feedback: >-
+          בדיוק. זה מקרה פרטי של כלל כללי: ההתפלגות של גודל נצפה שמתחלף עם $\hat H$ קבועה בזמן.
+      - text: 'כל רכיבי הספין מסתובבים יחד, כמו וקטור שמסתובב בכל הכיוונים'
+        feedback: >-
+          הסיבוב הוא סביב כיוון השדה. הרכיב לאורך ציר הסיבוב אינו משתנה, כמו בסיבוב של וקטור קלאסי סביב ציר.
+        misconception: MC-c3-parallel-component-precesses
+      - text: 'כל מצב שאינו מצב עצמי של $\hat H$ משנה את כל ערכי התצפית שלו'
+        feedback: >-
+          ערכי התצפית של גדלים שמתחלפים עם $\hat H$, כמו $\hat H$ עצמו ו-$\hat S_z$ כאן, קבועים בכל מצב.
+        misconception: MC-c3-energy-distribution-changes
+
+  - id: Q-3.5-ammonia-levels
+    type: mc
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מודל של מולקולת האמוניה: $\ket L$ ו-$\ket R$ הם שני המצבים שבהם אטום החנקן בצד אחד של מישור המימנים או בצד השני,
+      ו-$\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ בבסיס הזה, $A>0$. מהן רמות האנרגיה והמצבים העצמיים?
+    choices:
+      - text: '$E_0-A$ עם $\frac{\ket L+\ket R}{\sqrt2}$, ו-$E_0+A$ עם $\frac{\ket L-\ket R}{\sqrt2}$'
+        correct: true
+        feedback: >-
+          נכון. $\hat H\frac{\ket L\pm\ket R}{\sqrt2}=(E_0\mp A)\frac{\ket L\pm\ket R}{\sqrt2}$. הצימוד מפצל את הרמה המנוונת $E_0$ לשתיים,
+          בפיצול $2A$, ומצב היסוד הוא הצירוף הסימטרי.
+      - text: '$E_0$ ו-$E_0$, עם $\ket L$ ו-$\ket R$'
+        feedback: >-
+          זה היה נכון בלי צימוד ($A=0$). עם $A\ne0$: $\hat H\ket L=E_0\ket L-A\ket R$, ו-$\ket L$ אינו מצב עצמי.
+        misconception: MC-c3-localised-state-stationary
+      - text: '$E_0-A$ ו-$E_0-A$: הצימוד מוריד את שתי הרמות יחד'
+        feedback: >-
+          העקבה נשמרת: סכום הערכים העצמיים $2E_0$. אם אחת יורדת ב-$A$, השנייה עולה ב-$A$.
+        misconception: MC-c3-coupling-shifts-not-splits
+      - text: '$E_0+A$ עם $\frac{\ket L+\ket R}{\sqrt2}$, ו-$E_0-A$ עם $\frac{\ket L-\ket R}{\sqrt2}$'
+        feedback: >-
+          הפוך: הצבה ישירה נותנת $\hat H(\ket L+\ket R)=(E_0-A)(\ket L+\ket R)$, כי האיבר שמחוץ לאלכסון הוא $-A$.
+    hints: ['נסו את $\ket L\pm\ket R$.']
+
+  - id: Q-3.5-resonance
+    type: mc
+    objectives: [OBJ-3.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מערכת שתי רמות עם $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$, $V\ne0$, מתחילה ב-$\ket1$. מתי הסתברות המעבר ל-$\ket2$ מגיעה
+      ל-$1$ ברגע כלשהו?
+    choices:
+      - text: 'רק כש-$a=0$'
+        correct: true
+        feedback: >-
+          נכון. $P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$, והמקסימום $\frac{V^2}{a^2+V^2}=1$ רק כש-$a=0$: תהודה, שתי
+          הרמות באותה אנרגיה לפני הצימוד.
+      - text: 'תמיד, אם מחכים מספיק זמן'
+        feedback: >-
+          ההסתברות מתנודדת ואינה מצטברת. המקסימום שלה $\frac{V^2}{a^2+V^2}$; למשל עם $a=V$ הוא $\tfrac12$.
+        misconception: MC-c3-rabi-always-complete
+      - text: 'כש-$|V|>|a|$'
+        feedback: >-
+          גם אז המקסימום $\frac{V^2}{a^2+V^2}<1$; ב-$V=2a$ הוא $\tfrac45$. מעבר מלא דורש $a=0$ בדיוק.
+        misconception: MC-c3-rabi-always-complete
+      - text: 'אף פעם: הצימוד רק מזיז את הרמות'
+        feedback: >-
+          הצימוד משנה את המצבים העצמיים, ולכן $\ket1$ אינו סטציונרי ומתנודד. ב-$a=0$ המעבר מלא.
+        misconception: MC-c3-coupling-shifts-not-splits
+    hints: ['$P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$.']
+
+  - id: Q-3.5-precession-sy
+    type: expr
+    objectives: [OBJ-3.5-1]
+    level: mid
+    prompt: >-
+      עם $\hat H=\omega\hat S_z$, $\omega>0$, והמצב ההתחלתי $\ket{+_x}$, כתבו את $\langle\hat S_y\rangle(t)$ (בעזרת omega, t, hbar).
+    answer: 'hbar/2*sin(omega*t)'
+    answerTex: '$\langle\hat S_y\rangle(t)=\frac\hbar2\sin\omega t$'
+    variables: [omega, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\sigma_y\rangle=2\,\mathrm{Im}(c_+^*c_-)=\mathrm{Im}\,e^{i\omega t}=\sin\omega t$. יחד עם $\langle\hat S_x\rangle=\frac\hbar2\cos\omega t$: הספין
+      מסתובב נגד כיוון השעון סביב $+z$ (מ-x ל-y).
+    wrongFeedback: >-
+      $c_+^*c_-=\tfrac12e^{i\omega t/2}e^{i\omega t/2}=\tfrac12e^{i\omega t}$, ו-$\langle\sigma_y\rangle=-i(c_+^*c_--c_-^*c_+)=2\,\mathrm{Im}(c_+^*c_-)$.
+    commonWrong:
+      - expr: '-hbar/2*sin(omega*t)'
+        feedback: >-
+          כיוון הסיבוב הפוך: זה מה שנותנת הפאזה $e^{+i\hat Ht/\hbar}$. עם $e^{-i\hat Ht/\hbar}$ הרכיב $\ket-$ (אנרגיה $-\frac{\hbar\omega}{2}$)
+          צובר $e^{+i\omega t/2}$.
+        misconception: MC-c3-evolution-sign
+      - expr: 'hbar/2*sin(omega*t/2)'
+        feedback: 'הפאזה היחסית היא $e^{i\omega t}$, לא $e^{i\omega t/2}$: התדירות היא הפרש האנרגיות חלקי $\hbar$.'
+        misconception: MC-c3-precession-half-frequency
+    hints: ['$\sigma_y\ket\pm=\pm i\ket\mp$.']
+
+  - id: Q-3.5-larmor-period
+    type: numeric
+    objectives: [OBJ-3.5-1]
+    level: mid
+    prompt: >-
+      ספין של אלקטרון בשדה מגנטי, $\hat H=\omega\hat S_z$. הפיצול בין שתי הרמות הוא $\Delta E=\hbar\omega=1.00\times10^{-4}\ \mathrm{eV}$. מהו
+      זמן המחזור של הנקיפה של $\langle\hat{\vec S}\rangle$? (ב-ps, שלוש ספרות משמעותיות)
+    answer: 41.3566769600
+    unit: ps
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $T=\frac{2\pi}{\omega}=\frac{2\pi\hbar}{\Delta E}=\frac{4.13567\times10^{-15}\ \mathrm{eV\,s}}{1.00\times10^{-4}\ \mathrm{eV}}\approx41.4\ \mathrm{ps}$.
+    wrongFeedback: >-
+      תדירות הנקיפה היא $\omega=\frac{\Delta E}{\hbar}$, והמחזור $\frac{2\pi}{\omega}=\frac{2\pi\hbar}{\Delta E}$.
+    commonWrong:
+      - value: 82.71335392
+        feedback: >-
+          $\frac{4\pi}{\omega}$ הוא הזמן שבו כל אחד מהמקדמים $e^{\mp i\omega t/2}$ חוזר ל-$1$. אבל כבר אחרי $\frac{2\pi}{\omega}$ המצב
+          חוזר עד כדי פאזה גלובלית $-1$, ו-$\langle\hat{\vec S}\rangle$ השלים סיבוב.
+        misconception: MC-c3-precession-half-frequency
+      - value: 6.582119569
+        feedback: '$\frac{\hbar}{\Delta E}=\frac1\omega$: חסר $2\pi$ בין תדירות זוויתית למחזור.'
+    hints: ['$2\pi\hbar=4.135667696\times10^{-15}\ \mathrm{eV\,s}$.']
+
+  - id: Q-3.5-ammonia-transfer
+    type: expr
+    objectives: [OBJ-3.5-2, OBJ-3.5-3]
+    level: mid
+    prompt: >-
+      במודל האמוניה $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$, $A>0$, המולקולה מתחילה במצב $\ket L$. כתבו את ההסתברות למצוא
+      אותה ב-$\ket R$ ברגע $t$ (בעזרת A, t, hbar).
+    answer: 'sin(A*t/hbar)^2'
+    answerTex: '$P_R(t)=\sin^2\frac{At}{\hbar}$'
+    variables: [A, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket L=\frac{1}{\sqrt2}\left(\ket S+\ket{AS}\right)$ עם $\ket S,\ket{AS}=\frac{\ket L\pm\ket R}{\sqrt2}$ והאנרגיות $E_0\mp A$. אחרי
+      הוצאת פאזה גלובלית $\ket{\psi(t)}\propto\cos\frac{At}{\hbar}\ket L+i\sin\frac{At}{\hbar}\ket R$. ההסתברות מתנודדת בתדירות זוויתית
+      $\frac{2A}{\hbar}$, הפיצול חלקי $\hbar$.
+    wrongFeedback: >-
+      פרקו את $\ket L$ לפי $\frac{\ket L\pm\ket R}{\sqrt2}$, התפתחו כל רכיב בפאזה שלו, וחשבו $|\braket{R|\psi(t)}|^2$.
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $\ket L$ היה סטציונרי רק בלי צימוד. עם $A\ne0$ הוא צירוף של שני מצבים עצמיים באנרגיות שונות, ולכן מתנודד.
+        misconception: MC-c3-localised-state-stationary
+      - expr: 'sin(2*A*t/hbar)^2'
+        feedback: >-
+          הארגומנט כפול. $2A$ הוא הפיצול, והוא תדירות התנודה של $\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$, לא הארגומנט של
+          הסינוס בריבוע.
+        misconception: MC-c3-sin-squared-frequency
+    hints: ['הפאזה היחסית בין הרכיב הסימטרי לאנטי-סימטרי היא $e^{-2iAt/\hbar}$.']
+
+  - id: Q-3.5-ammonia-frequency
+    type: numeric
+    objectives: [OBJ-3.5-3]
+    level: mid
+    prompt: >-
+      במולקולת האמוניה הפיצול בין שתי הרמות הוא $2A=9.87\times10^{-5}\ \mathrm{eV}$. המולקולה מתחילה ב-$\ket L$. מהי התדירות $\nu$ (מחזורים
+      בשנייה) שבה ההסתברות $P_R(t)$ מתנודדת? (ב-GHz, שלוש ספרות משמעותיות)
+    answer: 23.865553825
+    unit: GHz
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\nu=\frac{2A}{2\pi\hbar}=\frac{9.87\times10^{-5}}{4.13567\times10^{-15}}\ \mathrm{Hz}\approx23.9\ \mathrm{GHz}$. זו גם התדירות של הפוטון שמעביר
+      בין שתי הרמות: על המעבר הזה נבנה מייזר האמוניה.
+    wrongFeedback: >-
+      $P_R=\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$: התדירות הזוויתית $\frac{2A}{\hbar}$, והתדירות $\nu=\frac{2A}{2\pi\hbar}$.
+    commonWrong:
+      - value: 11.932776912
+        feedback: >-
+          $\frac{A}{2\pi\hbar}$: קראתם את התדירות מהארגומנט של $\sin^2$. $\sin^2$ מכפיל את התדירות: $\sin^2u=\frac{1-\cos2u}{2}$.
+        misconception: MC-c3-sin-squared-frequency
+      - value: 149.951697117
+        feedback: >-
+          $\frac{2A}{\hbar}\approx1.50\times10^{11}\ \mathrm{s^{-1}}$ היא התדירות הזוויתית. מחזורים בשנייה: חלקו ב-$2\pi$.
+    hints: ['$\nu=\Delta E/(2\pi\hbar)$.']
+
+  - id: Q-3.5-tilted-field
+    type: expr
+    objectives: [OBJ-3.5-1, OBJ-3.5-2]
+    level: mid
+    prompt: >-
+      ספין חצי בשדה בכיוון $\hat n=(\sin\alpha,0,\cos\alpha)$: $\hat H=\omega\left(\cos\alpha\,\hat S_z+\sin\alpha\,\hat S_x\right)$, $\omega>0$.
+      ב-$t=0$ המצב $\ket+$. כתבו את ההסתברות למדוד $\hat S_z=-\frac\hbar2$ ברגע $t$ (בעזרת omega, t, alpha).
+    answer: 'sin(alpha)^2*sin(omega*t/2)^2'
+    answerTex: '$P_-(t)=\sin^2\alpha\,\sin^2\frac{\omega t}{2}$'
+    variables: [omega, t, alpha]
+    domain: [0.3, 1.4]
+    correctFeedback: >-
+      נכון. $(\hat n\cdot\vec\sigma)^2=\mathbb 1$, ולכן $\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$\braket{-|\hat U|+}=-i\sin\frac{\omega t}{2}\sin\alpha$.
+      בתמונת הנקיפה: הספין נוקף על חרוט סביב $\hat n$ ומגיע לכל היותר לזווית $2\alpha$ מציר z.
+    wrongFeedback: >-
+      כתבו $\hat H=\frac{\hbar\omega}{2}\hat n\cdot\vec\sigma$ והשתמשו ב-$e^{-i\phi\,\hat n\cdot\vec\sigma}=\cos\phi\,\mathbb 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
+    commonWrong:
+      - expr: 'sin(omega*t/2)^2'
+        feedback: >-
+          זה נכון רק ב-$\alpha=\frac\pi2$ (שדה ניצב). בשדה נטוי הספין נוקף על חרוט סביב $\hat n$ ואינו מגיע ל-$-z$: המקסימום $\sin^2\alpha$.
+        misconception: MC-c3-rabi-always-complete
+      - expr: 'sin(alpha)^2*sin(omega*t)^2'
+        feedback: >-
+          הארגומנט הוא $\frac{\omega t}{2}$: הערכים העצמיים של $\hat H$ הם $\pm\frac{\hbar\omega}{2}$, וההסתברות מתנודדת בתדירות
+          $\omega$, הפיצול חלקי $\hbar$.
+        misconception: MC-c3-sin-squared-frequency
+    hints: ['$\braket{-|\hat n\cdot\vec\sigma|+}=\sin\alpha$.']
+
+  - id: Q-3.5-rabi-max
+    type: numeric
+    objectives: [OBJ-3.5-2]
+    level: mid
+    prompt: >-
+      $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ עם $a=4\ \mu\mathrm{eV}$ ו-$V=3\ \mu\mathrm{eV}$, והמערכת מתחילה ב-$\ket1$. מהי ההסתברות המרבית
+      למצוא אותה ב-$\ket2$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.36
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{V^2}{a^2+V^2}=\frac{9}{25}$. מחוץ לתהודה ($a\ne0$) המעבר חלקי.
+    wrongFeedback: >-
+      הערכים העצמיים $\pm\sqrt{a^2+V^2}=\pm5\ \mu\mathrm{eV}$; $P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          מעבר מלא קורה רק בתהודה, $a=0$. כאן $\ket1$ ו-$\ket2$ באנרגיות שונות לפני הצימוד, והמקסימום $\frac{9}{25}$.
+        misconception: MC-c3-rabi-always-complete
+      - value: 0.6
+        feedback: '$\frac35=\frac{V}{\sqrt{a^2+V^2}}$ הוא המקסימום של האמפליטודה. ההסתברות היא הריבוע.'
+        misconception: MC-c3-prob-is-amplitude
+      - value: 0.5625
+        feedback: '$\frac{V^2}{a^2}$: המכנה הוא $a^2+V^2$, כך שהתשובה תמיד קטנה מ-$1$.'
+    hints: ['$a^2+V^2=25\ \mu\mathrm{eV}^2$.']
+
+  - id: Q-3.5-coupling-splits
+    type: twotier
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כשמוסיפים צימוד $-A$ בין שני מצבים מנוונים באנרגיה $E_0$, רמות האנרגיה נשארות $E_0$, והצימוד רק גורם
+      למערכת לקפוץ בין שני המצבים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הרמות הן $E_0\mp A$: הצימוד מפצל את הרמה. הקפיצות בין $\ket L$ ל-$\ket R$ הן ביטוי של הפיצול: מצב ממוקם הוא צירוף של
+          שני מצבים עצמיים, והוא מתנודד בתדירות $\frac{2A}{2\pi\hbar}$.
+      - text: נכון
+        feedback: >-
+          לכסנו: $\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ נותנת $E_0\mp A$. ניסוי ספקטרוסקופי רואה שתי רמות, ובליעה בתדירות $\frac{2A}{2\pi\hbar}$.
+        misconception: MC-c3-coupling-shifts-not-splits
+    reasons:
+      - text: 'המצבים העצמיים החדשים הם $\frac{\ket L\pm\ket R}{\sqrt2}$ עם $E_0\mp A$, ותדירות הקפיצות שווה לפיצול חלקי $2\pi\hbar$'
+        correct: true
+        feedback: >-
+          בדיוק. אותה תדירות מופיעה פעמיים: בתנודה של מצב ממוקם ובאנרגיה של הפוטון שמעביר בין הרמות.
+      - text: 'הצימוד מזיז את שתי הרמות באותו כיוון, והן נשארות מנוונות'
+        feedback: >-
+          העקבה $2E_0$ נשמרת, ולכן אם רמה אחת יורדת השנייה עולה. אילו נשארו מנוונות, כל צירוף היה סטציונרי, ולא היו קפיצות.
+        misconception: MC-c3-coupling-shifts-not-splits
+      - text: '$\ket L$ ו-$\ket R$ נשארים המצבים העצמיים, והקפיצות הן התנועה בתוכם'
+        feedback: >-
+          מצב עצמי של $\hat H$ הוא סטציונרי, ושום הסתברות בו אינה משתנה. הקפיצות מוכיחות ש-$\ket L$ אינו מצב עצמי.
+        misconception: MC-c3-localised-state-stationary
+
+  - id: Q-3.5-precession-derive
+    type: rank
+    objectives: [OBJ-3.5-1]
+    level: exam
+    prompt: >-
+      גזירה: בשדה לאורך z, $\hat H=\omega\hat S_z$, ספין שמצביע בכיוון $(\theta,\varphi_0)$ ב-$t=0$ מצביע בכיוון $(\theta,\varphi_0+\omega t)$
+      ברגע $t$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: initial
+        label: 'כותבים $\ket{\psi(0)}=\cos\frac\theta2\ket++e^{i\varphi_0}\sin\frac\theta2\ket-$, ומזהים ש-$\ket\pm$ מצבים עצמיים של $\hat H$ עם $\pm\frac{\hbar\omega}{2}$.'
+      - id: evolve
+        label: 'מכפילים כל רכיב ב-$e^{-iE_\pm t/\hbar}$: $\ket{\psi(t)}=e^{-i\omega t/2}\cos\frac\theta2\ket++e^{i\varphi_0}e^{i\omega t/2}\sin\frac\theta2\ket-$.'
+      - id: global
+        label: 'מוציאים את $e^{-i\omega t/2}$ כפאזה גלובלית: $\ket{\psi(t)}\simeq\cos\frac\theta2\ket++e^{i(\varphi_0+\omega t)}\sin\frac\theta2\ket-$.'
+      - id: read
+        label: 'משווים לצורה של $\ket{+_{\hat n}}$: הזווית $\theta$ קבועה, והזווית $\varphi$ גדלה בקצב $\omega$; הספין נוקף סביב z בתדירות $\omega$.'
+    order: [initial, evolve, global, read]
+    correctFeedback: >-
+      נכון. שימו לב לשלב השלישי: בלי הוצאת הפאזה הגלובלית לא רואים שהמצב הוא שוב מצב ספין בכיוון מוגדר. תדירות הנקיפה $\omega$
+      היא הפרש הרמות חלקי $\hbar$, ולא $\frac\omega2$.
+    wrongFeedback: >-
+      התחילו מהמצב בבסיס העצמי של $\hat H$, התפתחו כל רכיב, הוציאו פאזה גלובלית, ורק אז קראו את הכיוון החדש.
+
+  - id: Q-3.5-rabi-formula
+    type: expr
+    objectives: [OBJ-3.5-2]
+    level: exam
+    prompt: >-
+      $\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ עם $a,V>0$, והמערכת מתחילה ב-$\ket1$. גזרו את ההסתברות $P_{1\to2}(t)$ למצוא אותה ב-$\ket2$
+      (בעזרת a, V, t, hbar).
+    answer: 'V^2/(a^2+V^2)*sin(sqrt(a^2+V^2)*t/hbar)^2'
+    answerTex: '$P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$'
+    variables: [a, V, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat H=\Omega\,\hat m\cdot\vec\sigma$ עם $\Omega=\sqrt{a^2+V^2}$ ו-$\hat m=\frac{(V,0,a)}{\Omega}$; $(\hat m\cdot\vec\sigma)^2=\mathbb 1$, ולכן
+      $\hat U=\cos\frac{\Omega t}{\hbar}\,\mathbb 1-i\sin\frac{\Omega t}{\hbar}\,\hat m\cdot\vec\sigma$ ו-$\braket{2|\hat U|1}=-i\frac{V}{\Omega}\sin\frac{\Omega t}{\hbar}$.
+      בדיקות: ב-$a=0$ חוזרים ל-$\sin^2\frac{Vt}{\hbar}$, וב-$V\to0$ ההסתברות $0$.
+    wrongFeedback: >-
+      כתבו $\hat H=a\sigma_z+V\sigma_x=\Omega\,\hat m\cdot\vec\sigma$ עם וקטור יחידה $\hat m$, והשתמשו ב-$e^{-i\phi\,\hat m\cdot\vec\sigma}=\cos\phi\,\mathbb 1-i\sin\phi\,\hat m\cdot\vec\sigma$.
+    commonWrong:
+      - expr: 'sin(V*t/hbar)^2'
+        feedback: >-
+          זו התשובה בתהודה, $a=0$. ההפרש $2a$ בין הרמות מקטין את המקסימום ל-$\frac{V^2}{a^2+V^2}$ ומגדיל את התדירות.
+        misconception: MC-c3-rabi-always-complete
+      - expr: 'V^2/(a^2+V^2)*sin(sqrt(a^2+V^2)*t/(2*hbar))^2'
+        feedback: >-
+          הערכים העצמיים הם $\pm\sqrt{a^2+V^2}$, והפיצול $2\sqrt{a^2+V^2}$; הארגומנט של $\sin^2$ הוא חצי מהפיצול כפול $\frac{t}{\hbar}$.
+        misconception: MC-c3-sin-squared-frequency
+      - expr: 'V/sqrt(a^2+V^2)*sin(sqrt(a^2+V^2)*t/hbar)^2'
+        feedback: 'המקדם $\frac{V}{\sqrt{a^2+V^2}}$ שייך לאמפליטודה, ובהסתברות הוא בריבוע.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$\hat H=a\sigma_z+V\sigma_x$.']
+
+  - id: Q-3.5-rabi-time
+    type: numeric
+    objectives: [OBJ-3.5-2]
+    level: exam
+    prompt: >-
+      עם $a=4\ \mu\mathrm{eV}$ ו-$V=3\ \mu\mathrm{eV}$ ב-$\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ והמצב ההתחלתי $\ket1$, מהו הרגע הראשון
+      $t>0$ שבו ההסתברות להיות ב-$\ket2$ מרבית? (ב-ps, שלוש ספרות משמעותיות)
+    answer: 206.783384830
+    unit: ps
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{\sqrt{a^2+V^2}\,t}{\hbar}=\frac\pi2$, ולכן $t=\frac{\pi\hbar}{2\cdot5\ \mu\mathrm{eV}}=\frac{\pi\cdot6.58212\times10^{-16}\ \mathrm{eV\,s}}{1.0\times10^{-5}\ \mathrm{eV}}\approx207\ \mathrm{ps}$.
+    wrongFeedback: >-
+      $P_{1\to2}(t)\propto\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$ מרבית לראשונה כשהארגומנט $\frac\pi2$.
+    commonWrong:
+      - value: 344.638974717
+        feedback: >-
+          $\frac{\pi\hbar}{2V}$: התעלמתם מ-$a$. מחוץ לתהודה התדירות היא $\sqrt{a^2+V^2}$, לא $V$.
+        misconception: MC-c3-rabi-always-complete
+      - value: 413.56676966
+        feedback: >-
+          $\frac{\pi\hbar}{\sqrt{a^2+V^2}}$ הוא הרגע שבו $\sin^2$ חוזר ל-$0$. המקסימום הראשון באמצע הדרך.
+        misconception: MC-c3-sin-squared-frequency
+    hints: ['$\hbar=6.582119569\times10^{-16}\ \mathrm{eV\,s}$.']
+
+  - id: Q-3.5-ammonia-ground
+    type: twotier
+    objectives: [OBJ-3.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: מולקולת אמוניה קרה במצב היסוד שלה, $\frac{\ket L+\ket R}{\sqrt2}$; אטום החנקן בה קופץ הלוך ושוב בין שני הצדדים
+      בתדירות של כ-$24\ \mathrm{GHz}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מצב היסוד הוא מצב עצמי של $\hat H$, ולכן סטציונרי: $P(L)=P(R)=\tfrac12$ בכל רגע. התנודה ב-$24\ \mathrm{GHz}$ שייכת
+          למצב ממוקם כמו $\ket L$, שהוא צירוף של שתי הרמות.
+      - text: נכון
+        feedback: >-
+          במצב עצמי של $\hat H$ שום הסתברות אינה משתנה. החנקן אינו "בצד אחד בכל רגע"; מצב היסוד הוא צירוף של שני הצדדים עם
+          הסתברויות קבועות.
+        misconception: MC-c3-localised-state-stationary
+    reasons:
+      - text: 'מצב היסוד מתפתח רק בפאזה גלובלית $e^{-i(E_0-A)t/\hbar}$, ולכן $P(L)$ ו-$P(R)$ קבועות'
+        correct: true
+        feedback: >-
+          בדיוק. $24\ \mathrm{GHz}$ הוא $\frac{2A}{2\pi\hbar}$, ההפרש בין שתי הרמות, והוא נראה רק כשהמצב משלב את שתיהן.
+      - text: 'החנקן נמצא בכל רגע בצד אחד, ואנחנו לא יודעים באיזה'
+        feedback: >-
+          זה ערבוב, לא צירוף. בערבוב חצי-חצי של $\ket L$ ו-$\ket R$ מדידה של $\ket S\bra S$ הייתה נותנת $\tfrac12$; במצב היסוד היא נותנת
+          $1$.
+        misconception: MC-c3-superposition-is-mixture
+      - text: 'מדידת האנרגיה במצב היסוד נותנת לסירוגין $E_0-A$ ו-$E_0+A$, לפי הרגע'
+        feedback: >-
+          במצב עצמי של $\hat H$ מדידת האנרגיה נותנת $E_0-A$ בוודאות בכל רגע; ההתפלגות של האנרגיה אינה משתנה בזמן באף מצב.
+        misconception: MC-c3-energy-distribution-changes

@@ -1,0 +1,381 @@
+# Chapter 9 — review questions over lessons 9.1–9.3, easy to hard, reaching back to every earlier chapter where WKB
+# meets it (de Broglie and Bohr in ch1, continuous probability in ch0, momentum and group velocity in ch4, wells and
+# barriers in ch5–6, the oscillator in ch7). Never an objective of the enrichment lesson 8.4. Each names the lesson to
+# go back to. Keys recomputed in screens/tools/recompute-ch9.py.
+chapter: 9
+questions:
+  - id: Q-9-review-01
+    type: numeric
+    objectives: [OBJ-9.1-2, OBJ-1.4-1]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=100\ \mathrm{eV}$ נע באזור שבו $V=0$. מהו אורך הגל המקומי שלו? היעזרו
+      ב-$hc=1239.84\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (ב-nm, שלוש ספרות משמעותיות)
+    answer: 0.122642394329
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$0.123\ \mathrm{nm}$. בפוטנציאל קבוע אורך הגל המקומי הוא אורך הגל של דה-ברויי, $\frac{hc}{\sqrt{2m_ec^2E}}$,
+      ו-WKB מדויק: $p$ קבוע ו-$p^{-1/2}$ קבוע.
+    wrongFeedback: '$\lambda=\frac{h}{p}=\frac{hc}{\sqrt{2m_ec^2(E-V)}}$.'
+    commonWrong:
+      - value: 0.0195191764629
+        feedback: 'זה $\frac{\hbar}{p}$: השתמשתם ב-$\hbar c$ במקום ב-$hc$. אורך הגל גדול פי $2\pi$.'
+        misconception: MC-c1-hbar-for-h
+    hints: ['חזרו לשיעור 9.1 (אורך הגל המקומי) ולשיעור 1.4 (אורך הגל של דה-ברויי).']
+
+  - id: Q-9-review-02
+    type: mc
+    objectives: [OBJ-9.2-1, OBJ-5.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      באזור האסור קלאסית פתרון WKB הדועך הוא $\frac{C}{\sqrt{|p|}}e^{-\int^x\kappa\,dx'}$. מה הוא נותן באזור שבו
+      $V=V_0>E$ קבוע, כמו מחוץ לבור הסופי?
+    choices:
+      - text: '$\psi\propto e^{-\kappa x}$ עם $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$ קבוע: בדיוק הדעיכה של שיעור 5.3'
+        correct: true
+        feedback: >-
+          נכון. כש-$V$ קבוע, $|p|$ קבוע ו-$\int\kappa\,dx=\kappa x$. WKB מכליל את אורך הדעיכה $\frac1\kappa$ לאורך דעיכה
+          מקומי $\frac{1}{\kappa(x)}$.
+      - text: '$\psi=0$, כי מעבר לנקודת המפנה החלקיק אינו יכול להיות'
+        feedback: >-
+          פונקציית הגל חודרת לאזור האסור ודועכת בו (שיעור 5.3); היא אינה מתאפסת בנקודת המפנה ואינה אפס מעבר לה.
+        misconception: MC-c9-turning-point-node
+      - text: '$\psi\propto e^{-2\kappa x}$'
+        feedback: >-
+          $e^{-2\kappa x}$ היא הדעיכה של $|\psi|^2$. פונקציית הגל עצמה דועכת כמו $e^{-\kappa x}$; הגורם $2$ מופיע
+          כשעוברים להסתברות, למשל במקדם המעבר.
+        misconception: MC-c9-tunnel-exponent-no-2
+      - text: 'גל מתנודד $\cos\left(\kappa x\right)$ עם משרעת $|p|^{-1/2}$'
+        feedback: >-
+          באזור האסור $p$ מדומה, והמעריך $\frac i\hbar\int p\,dx$ נעשה ממשי: דעיכה או גדילה, לא תנודה.
+    hints: ['חזרו לשיעור 9.2 (הפתרון באזור האסור) ולשיעור 5.3 (אורך הדעיכה בבור הסופי).']
+
+  - id: Q-9-review-03
+    type: numeric
+    objectives: [OBJ-9.3-1, OBJ-6.3-3]
+    level: basic
+    prompt: >-
+      במיקרוסקופ מנהור סורק פונקציית העבודה היא $4.5\ \mathrm{eV}$, ומרחיקים את המחט מהדגם ב-$0.1\ \mathrm{nm}$. פי
+      כמה קטן זרם המנהור? חשבו את היחס $I_{\mathrm{new}}/I_{\mathrm{old}}$ לפי $T\approx e^{-2\kappa d}$. היעזרו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (שלוש ספרות משמעותיות)
+    answer: 0.113770085557
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$0.114$. $\kappa=\frac{\sqrt{2\cdot510999\cdot4.5}}{197.327}\ \mathrm{nm^{-1}}\approx10.87\ \mathrm{nm^{-1}}$, ו-$e^{-2\kappa\cdot0.1\ \mathrm{nm}}\approx0.114$:
+      שינוי של עשירית ננומטר מוריד את הזרם פי $9$. זו הרגישות שנותנת למיקרוסקופ הפרדה אטומית.
+    wrongFeedback: 'היחס הוא $e^{-2\kappa\,\Delta d}$, עם $\kappa=\frac{\sqrt{2m_ec^2\cdot4.5\ \mathrm{eV}}}{\hbar c}$.'
+    commonWrong:
+      - value: 0.337298214577
+        feedback: '$e^{-\kappa\Delta d}$ היא הדעיכה של המשרעת. הזרם פרופורציוני ל-$T=e^{-2\kappa d}$.'
+        misconception: MC-c9-tunnel-exponent-no-2
+    hints: ['חזרו לשיעור 9.3 (מקדם המנהור) ולשיעור 6.3 (מיקרוסקופ המנהור הסורק).']
+
+  - id: Q-9-review-04
+    type: multi
+    objectives: [OBJ-9.2-3, OBJ-7.1-3, OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: 'באילו מהמערכות הבאות רמות WKB (עם תנאי הקוונטיזציה המתאים) שוות בדיוק לרמות המדויקות? סמנו את כולן.'
+    choices:
+      - text: 'האוסצילטור ההרמוני'
+        correct: true
+        feedback: 'כן. $\left(n+\frac12\right)\hbar\omega$ משני הצדדים (שיעור 7.1).'
+      - text: 'הבור האינסופי, עם תנאי של שני קירות קשיחים'
+        correct: true
+        feedback: 'כן. $pL=n\pi\hbar$ נותן $\frac{n^2\pi^2\hbar^2}{2mL^2}$, כמו בשיעור 5.2: $p$ קבוע בתוך הבור.'
+      - text: 'הפוטנציאל $F|x|$'
+        feedback: >-
+          לא. מצב היסוד: $1.1155\,\varepsilon_0$ לפי WKB מול $1.0188\,\varepsilon_0$ מדויק. העובדה שפונקציית איירי מדויקת
+          ליד כל נקודת מפנה אינה הופכת את WKB למדויק.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'חצי אוסצילטור (קיר ב-$x=0$), עם תנאי של קיר ונקודת מפנה רכה'
+        correct: true
+        feedback: >-
+          כן. $\left(2n+\frac32\right)\hbar\omega$, בדיוק המצבים האי-זוגיים של האוסצילטור המלא.
+      - text: 'הפוטנציאל $\lambda x^4$'
+        feedback: >-
+          לא. היחס $E_2/E_1$ הוא $1.976$ לפי WKB ו-$1.962$ בפתרון מספרי. ההתאמה משתפרת ב-$n$ גדול אבל אינה מדויקת.
+    hints: ['חזרו לשיעור 9.2 (השוואה לפתרון המדויק), לשיעור 7.1 (רמות האוסצילטור) ולשיעור 5.2 (הבור האינסופי).']
+
+  - id: Q-9-review-05
+    type: expr
+    objectives: [OBJ-9.1-3, OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      ב-$x$ קבוע, חשבו את $\frac{\partial p}{\partial E}$, כאשר $p=\sqrt{2m(E-V)}$ (בעזרת m, p, E; לא כל הסימנים
+      נחוצים). מה המשמעות של $\frac{\partial}{\partial E}\int_a^bp\,dx$?
+    answer: 'm/p'
+    answerTex: '$\frac{\partial p}{\partial E}=\frac mp=\frac1v$'
+    variables: [m, p, E]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון, $\frac mp=\frac1{v(x)}$, ולכן $\frac{\partial}{\partial E}\int_a^bp\,dx=\int_a^b\frac{dx}{v}$: הזמן שהחלקיק
+      הקלאסי עובר מ-$a$ ל-$b$. זה אותו קשר כמו מהירות החבורה $\frac{dE}{dp}=\frac pm$ של שיעור 4.3: פאזת WKB "יודעת"
+      על התנועה הקלאסית.
+    wrongFeedback: '$\frac{\partial}{\partial E}\sqrt{2m(E-V)}=\frac{m}{\sqrt{2m(E-V)}}$.'
+    commonWrong:
+      - expr: 'p/m'
+        feedback: >-
+          זה $\frac{\partial E}{\partial p}=v$, מהירות החבורה. השאלה הפוכה: $\frac{\partial p}{\partial E}=\frac1v$.
+      - expr: 'm/(2*p)'
+        feedback: '$\frac{d}{dE}\sqrt{2m(E-V)}=\frac{2m}{2\sqrt{2m(E-V)}}=\frac mp$: הגורם $2$ מהנגזרת הפנימית מתבטל.'
+    hints: ['חזרו לשיעור 9.1 (המשרעת וזמן השהייה) ולשיעור 4.3 (מהירות החבורה).']
+
+  - id: Q-9-review-06
+    type: twotier
+    objectives: [OBJ-9.1-1, OBJ-6.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בין שתי נקודות המפנה של מצב קשור, פונקציית WKB
+      $\frac{2A}{\sqrt p}\cos\left(\frac1\hbar\int_x^bp\,dx'-\frac\pi4\right)$ ($A$ ממשי) נושאת זרם הסתברות $\frac{A^2}{m}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הפונקציה ממשית, ולכן $j=\frac\hbar m\mathrm{Im}(\psi^*\psi')=0$ (שיעור 6.1). היא סכום של שני גלים
+          נעים בכיוונים מנוגדים, שכל אחד נושא $\frac{A^2}{m}$, והזרמים מתבטלים.
+      - text: נכון
+        feedback: >-
+          $\frac{A^2}{m}$ הוא הזרם של גל נע אחד, $\frac{A}{\sqrt p}e^{\frac i\hbar\int p\,dx}$. הקוסינוס הוא גל עומד: זרם
+          אפס.
+        misconception: MC-c9-wkb-amplitude-constant
+    reasons:
+      - text: 'פונקציית גל ממשית נושאת זרם אפס, ובמצב קשור במימד אחד הזרם חייב להיות אפס בכל מקום'
+        correct: true
+        feedback: >-
+          בדיוק. במצב סטציונרי הזרם קבוע, ומאחר שבאזור האסור הוא אפס, הוא אפס גם בין נקודות המפנה.
+      - text: 'המשרעת $p^{-1/2}$ מבטלת את המהירות, ולכן כל פונקציית WKB נושאת את אותו זרם'
+        feedback: >-
+          זה נכון לגל נע יחיד. בגל עומד שני הגלים הנעים נושאים זרמים שווים בגודל והפוכים בכיוון.
+        misconception: MC-c9-wkb-amplitude-constant
+      - text: 'הזרם גדול ליד נקודות המפנה, שם המשרעת גדולה'
+        feedback: >-
+          הזרם של גל נע אינו תלוי במקום, ובגל עומד הוא אפס. המשרעת הגדולה ליד נקודות המפנה מתאימה לצפיפות גדולה,
+          כי החלקיק איטי שם.
+        misconception: MC-c9-density-largest-where-fast
+    hints: ['חזרו לשיעור 9.1 (הזרם של גל WKB) ולשיעור 6.1 (הזרם של גל עומד ושל פונקציה ממשית).']
+
+  - id: Q-9-review-07
+    type: twotier
+    objectives: [OBJ-9.2-2, OBJ-1.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם מפעילים את תנאי בוהר-זומרפלד עם תיקון החצי על הזווית במסלול מעגלי, $\oint p_\varphi\,d\varphi=2\pi L$,
+      מקבלים $L=\left(n+\frac12\right)\hbar$, ולכן מודל בוהר ($L=n\hbar$) שגוי בחצי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בתנועה מעגלית אין נקודות מפנה, ולכן אין הסחות פאזה של $\frac\pi4$. התנאי בא מכך שפונקציית הגל חד-ערכית
+          בזווית: $e^{iL\varphi/\hbar}$ חוזר לעצמו אחרי $2\pi$ רק אם $L=n\hbar$.
+      - text: נכון
+        feedback: >-
+          החצי אינו "חלק מהנוסחה" אלא תוצאה של שתי נקודות מפנה רכות. בזווית אין כאלה: $2\pi L=nh$, כמו אצל בוהר.
+        misconception: MC-c9-half-always
+    reasons:
+      - text: 'החצי בא מנוסחאות החיבור בנקודות מפנה; בקואורדינטה מחזורית התנאי הוא חד-ערכיות, ונותן כפולה שלמה'
+        correct: true
+        feedback: >-
+          בדיוק. זה גם תנאי הגל העומד של דה-ברויי על המעגל (שיעור 1.4): מספר שלם של אורכי גל בהיקף.
+      - text: 'תיקון החצי חל תמיד, והוא מקור אנרגיית האפס'
+        feedback: >-
+          תיקון החצי תלוי בתנאי השפה: $\frac34$ לקיר ונקודת מפנה, $1$ לשני קירות, ואפס לקואורדינטה מחזורית.
+        misconception: MC-c9-half-always
+      - text: 'במסלול מעגלי פונקציית הגל מתאפסת בשתי "נקודות מפנה" בקצוות הקוטר'
+        feedback: >-
+          בתנועה מעגלית אחידה $|p_\varphi|=L$ קבוע ואין נקודות מפנה כלל.
+        misconception: MC-c9-turning-point-node
+    hints: ['חזרו לשיעור 9.2 (מקור תיקון החצי) ולשיעור 1.3 (קוונטיזציית התנע הזוויתי במודל בוהר).']
+
+  - id: Q-9-review-08
+    type: expr
+    objectives: [OBJ-9.2-2, OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      גזרו מתנאי בוהר-זומרפלד, $\oint p\,dx=2\pi\hbar\left(n+\frac12\right)$, את המרווח $E_{n+1}-E_n$ בין רמות שכנות
+      ב-$n$ גדול, בעזרת זמן המחזור הקלאסי $T$ של התנועה באנרגיה $E_n$ (בעזרת hbar, T). רמז: $\frac{\partial}{\partial E}\oint p\,dx=\oint\frac{dx}{v}$.
+    answer: '2*pi*hbar/T'
+    answerTex: '$E_{n+1}-E_n\approx\frac{2\pi\hbar}{T}=\hbar\omega_{\mathrm{cl}}$'
+    variables: [hbar, T]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\oint\frac{dx}{v}=T$, ולכן $T\cdot\Delta E\approx2\pi\hbar\cdot\Delta n$ עם $\Delta n=1$. באוסצילטור
+      $T=\frac{2\pi}\omega$ ו-$\Delta E=\hbar\omega$; בבור האינסופי $T=\frac{2L}{v}$ ו-$\frac{2\pi\hbar}{T}=\frac{n\pi^2\hbar^2}{mL^2}=\frac{dE_n}{dn}$
+      של שיעור 5.2.
+    wrongFeedback: >-
+      גזרו את שני האגפים לפי $n$: $\frac{\partial}{\partial E}\left(\oint p\,dx\right)\frac{dE}{dn}=2\pi\hbar$.
+    commonWrong:
+      - expr: 'pi*hbar/T'
+        feedback: >-
+          השתמשתם ב-$\int_a^bp\,dx$, חצי מסלול, עם זמן המחזור המלא. $\frac{\partial}{\partial E}\int_a^bp\,dx=\frac T2$.
+        misconception: MC-c9-orbit-integral-factor
+      - expr: 'hbar/T'
+        feedback: 'בתנאי מופיע $2\pi\hbar=h$: $\Delta E=\frac hT$, כלומר $\hbar$ כפול התדירות הזוויתית $\frac{2\pi}T$.'
+        misconception: MC-c1-hbar-for-h
+    hints: ['חזרו לשיעור 9.2 (תנאי בוהר-זומרפלד) ולשיעור 5.2 (רמות הבור האינסופי).']
+
+  - id: Q-9-review-09
+    type: expr
+    objectives: [OBJ-9.1-3, OBJ-0.2-1]
+    level: mid
+    prompt: >-
+      בפוטנציאל $V=F|x|$, עם נקודות מפנה $\pm b$, צפיפות ההסתברות הממוצעת לפי WKB פרופורציונית ל-$\frac{1}{v(x)}$.
+      כתבו את הצפיפות המנורמלת $P(x)$ בקטע $-b<x<b$ (בעזרת x, b; אפשר להשתמש ב-abs).
+    answer: '1/(4*sqrt(b*(b-abs(x))))'
+    answerTex: '$P(x)=\frac{1}{4\sqrt{b\,(b-|x|)}}$'
+    variables: [x, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $v\propto\sqrt{b-|x|}$, ו-$\int_{-b}^b\frac{dx}{\sqrt{b-|x|}}=4\sqrt b$, ולכן $P=\frac{1}{4\sqrt b\sqrt{b-|x|}}$. הצפיפות
+      מתבדרת בנקודות המפנה, אבל האינטגרל סופי (שיעור 0.2).
+    wrongFeedback: >-
+      כתבו $P(x)=\frac{N}{\sqrt{b-|x|}}$ וקבעו את $N$ מ-$\int_{-b}^bP\,dx=1$; האינטגרל על חצי הקטע הוא $2\sqrt b$.
+    commonWrong:
+      - expr: '1/(2*sqrt(b*(b-abs(x))))'
+        feedback: 'זה מנורמל על $[0,b]$ בלבד. על כל הקטע $[-b,b]$ האינטגרל של $\frac1{\sqrt{b-|x|}}$ הוא $4\sqrt b$.'
+      - expr: '1/(2*b)'
+        feedback: 'צפיפות אחידה מתעלמת מכך שהחלקיק איטי ליד $\pm b$. $|\psi|^2\propto\frac1v$, לא קבוע.'
+        misconception: MC-c9-wkb-amplitude-constant
+    hints: ['חזרו לשיעור 9.1 (המשרעת וזמן השהייה) ולשיעור 0.2 (נרמול של צפיפות).']
+
+  - id: Q-9-review-10
+    type: mc
+    objectives: [OBJ-9.1-1, OBJ-4.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מפעילים את $\hat p=-i\hbar\,\partial_x$ על גל WKB $\psi=\frac{A}{\sqrt{p(x)}}e^{\frac i\hbar\int^xp\,dx'}$. מה מתקבל?
+    choices:
+      - text: '$\left(p(x)+\frac{i\hbar p''}{2p}\right)\psi$: מצב עצמי מקומי של התנע, עד תיקון יחסי $\frac{\hbar|p''|}{2p^2}$'
+        correct: true
+        feedback: >-
+          נכון. הגזירה של הפאזה נותנת $p(x)\psi$, והגזירה של המשרעת $p^{-1/2}$ נותנת את התיקון. התיקון היחסי הוא
+          חצי מפרמטר התקפות $\frac{\hbar|p'|}{p^2}$: כש-WKB תקף, הגל הוא "כמעט גל מישורי" עם תנע $p(x)$.
+      - text: 'בדיוק $p(x)\psi$, כי גל WKB הוא מצב עצמי של התנע'
+        feedback: >-
+          זה היה נכון רק עם משרעת קבועה. המשרעת $p^{-1/2}$ משתנה, ולכן נוסף איבר $\frac{i\hbar p'}{2p}\psi$.
+        misconception: MC-c9-wkb-amplitude-constant
+      - text: '$\sqrt{2mE}\,\psi$'
+        feedback: >-
+          התנע המקומי הוא $\sqrt{2m(E-V(x))}$, לא $\sqrt{2mE}$: הפאזה $\frac1\hbar\int p\,dx$ נגזרת ל-$\frac{p(x)}\hbar$.
+        misconception: MC-c9-local-wavelength-total-energy
+      - text: 'אפס, כי זה מצב סטציונרי'
+        feedback: >-
+          מצב סטציונרי הוא מצב עצמי של ההמילטוניאן, לא של התנע, וגם אינו "חלקיק במנוחה". הגל נע, ו-$\hat p\psi\approx p(x)\psi$.
+    hints: ['חזרו לשיעור 9.1 (פונקציית WKB) ולשיעור 4.2 (אופרטור התנע בהצגת המקום).']
+
+  - id: Q-9-review-11
+    type: numeric
+    objectives: [OBJ-9.3-1, OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      אורך הדעיכה של אלקטרון באזור אסור שבו $V-E=4\ \mathrm{eV}$ הוא $\frac1\kappa\approx0.0976\ \mathrm{nm}$. מהו מקדם
+      המעבר לפי WKB דרך מחסום מלבני ברוחב $0.3\ \mathrm{nm}$ שבו $V-E=4\ \mathrm{eV}$? (שלוש ספרות משמעותיות, בכתיב כמו
+      2.5e-3)
+    answer: 0.00213817983639
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{a}{1/\kappa}\approx3.07$ אורכי דעיכה, ו-$T\approx e^{-2\cdot3.07}\approx2.14\times10^{-3}$: המשרעת
+      דועכת לאורך המחסום כמו בשפת הבור הסופי (שיעור 5.3), והמקדם הוא ריבוע הדעיכה הזו.
+    wrongFeedback: '$T\approx e^{-2\kappa a}$ עם $\kappa a=\frac{0.3}{0.0976}$.'
+    commonWrong:
+      - value: 0.0462404567061
+        feedback: '$e^{-\kappa a}$ היא הדעיכה של המשרעת. מקדם המעבר הוא ריבועה.'
+        misconception: MC-c9-tunnel-exponent-no-2
+    hints: ['חזרו לשיעור 9.3 (מקדם המנהור) ולשיעור 5.3 (אורך הדעיכה).']
+
+  - id: Q-9-review-12
+    type: twotier
+    objectives: [OBJ-9.2-3, OBJ-5.1-3, OBJ-7.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: לחצי אוסצילטור ($V=\frac12m\omega^2x^2$ ב-$x>0$, קיר ב-$x\le0$) WKB נותן
+      $E_n=\left(2n+\frac32\right)\hbar\omega$, $n=0,1,2,\dots$, וזו התוצאה המדויקת.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. האוסצילטור המלא זוגי, ולכן מצביו זוגיים או אי-זוגיים (שיעור 5.1). המצבים האי-זוגיים מתאפסים ב-$x=0$
+          ולכן פותרים גם את חצי האוסצילטור; האנרגיות שלהם $\left(2k+1+\frac12\right)\hbar\omega$ (שיעור 7.1).
+      - text: לא נכון
+        feedback: >-
+          המצבים האי-זוגיים של האוסצילטור המלא, $n=1,3,5,\dots$, מקיימים את תנאי הקיר ואת המשוואה ב-$x>0$, והאנרגיות
+          שלהם $\frac32\hbar\omega,\ \frac72\hbar\omega,\dots$, בדיוק התוצאה של WKB.
+        misconception: MC-c9-half-always
+    reasons:
+      - text: 'המצבים האי-זוגיים של האוסצילטור המלא מתאפסים בקיר, ו-WKB עם $n+\frac34$ נותן בדיוק את האנרגיות שלהם'
+        correct: true
+        feedback: >-
+          בדיוק. $\int_0^Ap\,dx=\frac{\pi E}{2\omega}=\left(n+\frac34\right)\pi\hbar$, ולכן $E=\left(2n+\frac32\right)\hbar\omega$.
+      - text: 'WKB מדויק לכל פוטנציאל ריבועי, ולכן גם עם קיר'
+        feedback: >-
+          הדיוק כאן אינו נובע מצורת הפוטנציאל לבדה, אלא מכך שגם תנאי הקיר (הסחת פאזה $\frac\pi2$) מתאים בדיוק לבחירת
+          המצבים האי-זוגיים. עם קיר ב-$x_0=-\sqrt{\hbar/m\omega}$, למשל, WKB נותן למצב היסוד $0.793\,\hbar\omega$,
+          והפתרון המספרי $0.734\,\hbar\omega$.
+      - text: 'בקיר פונקציית הגל אינה מתאפסת, ולכן תנאי השפה שם כמו בנקודת מפנה רכה'
+        feedback: >-
+          בקיר אינסופי $\psi=0$ (שיעור 5.2). עם $\frac\pi4$ גם בקיר היה יוצא $(2n+1)\hbar\omega$, ומצב היסוד $\hbar\omega$.
+        misconception: MC-c9-turning-point-node
+    hints: ['חזרו לשיעור 9.2 (קיר ונקודת מפנה), לשיעור 5.1 (זוגיות) ולשיעור 7.1 (רמות האוסצילטור).']
+
+  - id: Q-9-review-13
+    type: twotier
+    objectives: [OBJ-9.1-2, OBJ-9.3-1, OBJ-6.4-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מחסום דלתא $V(x)=\beta\,\delta(x)$ עם $\beta>0$. סטודנטית מחשבת לפי WKB: הרוחב אפס, ולכן $\int\kappa\,dx=0$ ו-$T=1$
+      בכל אנרגיה. האם התוצאה נכונה?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. התוצאה המדויקת (שיעור 6.4) היא $T=\left[1+\frac{m\beta^2}{2\hbar^2E}\right]^{-1}<1$; לאלקטרון עם
+          $\beta=0.1\ \mathrm{eV\,nm}$ ו-$E=1\ \mathrm{eV}$, $T\approx0.938$.
+      - text: כן
+        feedback: >-
+          מחסום דלתא מחזיר חלק מהגל בכל אנרגיה סופית: $R=1-T=\left[1+\frac{2\hbar^2E}{m\beta^2}\right]^{-1}>0$.
+        misconception: MC-c9-slow-potential-not-wavelength
+    reasons:
+      - text: 'פוטנציאל דלתא הוא המקרה הקיצוני של שינוי חד: אורך הגל אינו משתנה לאט, ו-WKB, שאין בו החזרה, אינו חל'
+        correct: true
+        feedback: >-
+          בדיוק. WKB מניח שהפוטנציאל משתנה לאט לעומת אורך הגל, ולכן לא רואה החזרה מקפיצות. כאן כל ההחזרה באה מהקפיצה
+          בנגזרת ב-$x=0$.
+      - text: 'WKB נכון, אבל צריך להוסיף את הגורם $2$ במעריך'
+        feedback: >-
+          $e^{-2\cdot0}=1$ גם עם הגורם $2$. הבעיה אינה בנוסחה אלא בכך שהקירוב אינו תקף.
+        misconception: MC-c9-tunnel-exponent-no-2
+      - text: 'בדלתא אין אזור אסור קלאסית, ולכן באמת אין מנהור ואין החזרה'
+        feedback: >-
+          אין אזור אסור ברוחב סופי, אבל יש החזרה: היא באה מתנאי הקפיצה בנגזרת (שיעור 5.4), לא מדעיכה.
+    hints: ['חזרו לשיעור 9.1 (תנאי התקפות), לשיעור 9.3 (מקדם המנהור) ולשיעור 6.4 (פיזור מדלתא).']
+
+  - id: Q-9-review-14
+    type: numeric
+    objectives: [OBJ-9.3-3, OBJ-6.3-1]
+    level: exam
+    prompt: >-
+      אלקטרון באנרגיה $E=2\ \mathrm{eV}$ פוגע במחסום מלבני בגובה $V_0=6\ \mathrm{eV}$ וברוחב $a=0.3\ \mathrm{nm}$. חשבו
+      את היחס $T_{\mathrm{exact}}/T_{\mathrm{WKB}}$, כאשר $T_{\mathrm{WKB}}=e^{-2\kappa a}$ ו-$T_{\mathrm{exact}}$ התוצאה
+      של שיעור 6.3. היעזרו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (שלוש ספרות משמעותיות)
+    answer: 3.54375262909
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$3.54$. $\kappa a\approx3.07$, $T_{\mathrm{exact}}\approx7.58\times10^{-3}$ ו-$T_{\mathrm{WKB}}\approx2.14\times10^{-3}$.
+      גבול המחסום העבה נותן $\frac{16E(V_0-E)}{V_0^2}=\frac{32}9\approx3.56$, קרוב כבר ב-$\kappa a\approx3$. WKB תופס את
+      המעריך ומחמיץ את הגורם, כי שפות המלבן חדות.
+    wrongFeedback: >-
+      חשבו $\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}$, הציבו ב-$T_{\mathrm{exact}}=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$
+      וחלקו ב-$e^{-2\kappa a}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          המעריכים זהים, אבל לא הגורם שלפניו: $\frac{16E(V_0-E)}{V_0^2}\neq1$. WKB אינו מדויק במחסום עם שפות חדות.
+        misconception: MC-c9-wkb-T-exact-for-rectangle
+    hints: ['חזרו לשיעור 9.3 (השוואה למחסום המלבני) ולשיעור 6.3 (מקדם המעבר המדויק).']

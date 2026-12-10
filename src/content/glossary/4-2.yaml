@@ -1,0 +1,47 @@
+# Terms first defined in lesson 4.2 (the momentum operator and the canonical commutation relation).
+- id: momentum-operator
+  term: אופרטור התנע
+  en: momentum operator
+  symbol: '\hat p=-i\hbar\,\partial_x'
+  definition: >-
+    הגודל הנצפה של התנע. בהצגת המקום $\braket{x|\hat p|\psi}=-i\hbar\,\psi'(x)$; המצבים העצמיים שלו הם הגלים
+    המישוריים $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, עם ערך עצמי $p$.
+  reject: []
+  lesson: '4.2'
+- id: translation-generator
+  term: יוצר ההזזות
+  en: translation generator
+  definition: >-
+    האופרטור ההרמיטי $\hat G$ שבעזרתו כותבים את אופרטור ההזזה $\hat T(a)=e^{-i\hat Ga/\hbar}$, כאשר
+    $\braket{x|\hat T(a)|\psi}=\psi(x-a)$. התנע הוא יוצר ההזזות: מ-$\hat T(\varepsilon)\approx\hat 1-\frac{i\varepsilon}{\hbar}\hat p$
+    נובע $\hat p=-i\hbar\,\partial_x$.
+  reject: []
+  lesson: '4.2'
+- id: canonical-commutation-relation
+  term: יחס החילוף הקנוני
+  en: canonical commutation relation
+  symbol: '[\hat x,\hat p]=i\hbar'
+  definition: >-
+    המחליף של המקום והתנע: $[\hat x,\hat p]=i\hbar\,\hat 1$. בהצגת המקום הוא נובע מכלל המכפלה,
+    $x(-i\hbar\psi')-(-i\hbar)(x\psi)'=i\hbar\psi$.
+  reject: ['יחס החלוף הקנוני']
+  lesson: '4.2'
+- id: heisenberg-uncertainty-principle
+  term: עקרון אי-הוודאות של הייזנברג
+  en: Heisenberg uncertainty principle
+  symbol: '\Delta x\,\Delta p\ge\frac{\hbar}{2}'
+  definition: >-
+    בכל מצב $\Delta x\,\Delta p\ge\frac\hbar2$: אי-שוויון רוברטסון עם $[\hat x,\hat p]=i\hbar$. זו תכונה של המצב (הפיזורים
+    של מדידות מקום ושל מדידות תנע על עותקים זהים), לא של המכשיר. השוויון מושג בחבילה גאוסית.
+  reject: ['עקרון אי הוודאות']
+  lesson: '4.2'
+- id: momentum-space-wave-function
+  term: פונקציית הגל בתנע
+  en: momentum-space wave function
+  symbol: '\varphi(p)=\braket{p|\psi}'
+  definition: >-
+    המקדמים של $\ket{\psi}$ בבסיס התנע: $\varphi(p)=\braket{p|\psi}=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$,
+    וההפך $\psi(x)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{ipx/\hbar}\varphi(p)\,dp$. $|\varphi(p)|^2$ היא צפיפות ההסתברות
+    של התנע, ו-$\int|\varphi|^2\,dp=\int|\psi|^2\,dx$.
+  reject: []
+  lesson: '4.2'

@@ -1,0 +1,314 @@
+# Chapter 1 — review questions over lessons 1.1–1.5, basic to exam level, several combining two lessons and some
+# reaching back to chapter 0 (complex phases, continuous probability). Each names the lesson to go back to.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1-review-01
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      מצביע לייזר אדום פולט אור באורך גל $650\ \mathrm{nm}$. מהי האנרגיה של פוטון אחד? תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 1.90744615385
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: 'נכון. $E=\frac{hc}{\lambda}=\frac{1239.84}{650}\ \mathrm{eV}\approx1.91\ \mathrm{eV}$.'
+    wrongFeedback: '$E=\frac{hc}{\lambda}$ עם $hc=1239.84\ \mathrm{eV\,nm}$.'
+    commonWrong:
+      - value: 0.30358
+        feedback: 'השתמשתם ב-$\hbar c$. אנרגיית פוטון היא $h\nu=\frac{hc}{\lambda}$.'
+        misconception: MC-c1-hbar-for-h
+    hints: ['חזרו לשיעור 1.2: אנרגיה ותנע של פוטון.']
+
+  - id: Q-1-review-02
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: basic
+    prompt: >-
+      מצלמה תרמית מראה שהספקטרום של עור אדם מגיע לשיא (לפי אורך גל) ב-$10.0\ \mu\mathrm{m}$. לפי חוק וין, מהי הטמפרטורה
+      של העור? השתמשו ב-$b=2.897771955\times10^{-3}\ \mathrm{m\,K}$. תשובה בקלווין, שלוש ספרות משמעותיות.
+    answer: 289.7771955
+    unit: K
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $T=\frac{b}{\lambda_{\max}}=\frac{2.898\times10^{-3}}{10^{-5}}\ \mathrm{K}\approx290\ \mathrm{K}$, כ-$17^\circ\mathrm{C}$:
+      טמפרטורת פני העור, נמוכה מטמפרטורת הגוף.
+    wrongFeedback: '$\lambda_{\max}T=b$, עם $\lambda$ במטרים: $10\ \mu\mathrm{m}=10^{-5}\ \mathrm{m}$.'
+    commonWrong:
+      - value: 16.6271955
+        feedback: 'זו הטמפרטורה במעלות צלזיוס. חוק וין נותן טמפרטורה מוחלטת, בקלווין.'
+        misconception: MC-c1-celsius-in-radiation-law
+    hints: ['חזרו לשיעור 1.1: חוק ההעתקה של וין.']
+
+  - id: Q-1-review-03
+    type: mc
+    objectives: [OBJ-1.3-1, OBJ-1.3-3]
+    qualitative: true
+    level: basic
+    prompt: 'איזה ניסוי הראה שלאטום יש רמות אנרגיה בדידות בלי למדוד אורכי גל של אור?'
+    choices:
+      - text: 'ניסוי פרנק-הרץ: אלקטרונים מאבדים לאטומי כספית רק מנות של $4.9\ \mathrm{eV}$'
+        correct: true
+        feedback: 'נכון. הירידות בזרם כל $4.9\ \mathrm{V}$ מראות שהאטום מקבל אנרגיה רק במנות מסוימות, בהתנגשויות.'
+      - text: 'ספקטרום הפליטה של המימן ונוסחת רידברג'
+        feedback: 'זו עדות לרמות בדידות, אבל דרך מדידת אורכי הגל של האור הנפלט, לא בלעדיה.'
+      - text: 'ניסוי דייוויסון-גרמר'
+        feedback: 'דייוויסון-גרמר הראה עקיפה של אלקטרונים, עדות לגלי חומר, ולא לרמות אנרגיה של אטום.'
+      - text: 'ניסוי שטרן-גרלך'
+        feedback: >-
+          שטרן-גרלך הראה שרכיב המומנט המגנטי בכיוון השדה מקבל שני ערכים בלבד. זו עדות לגודל מקוונטט, אבל לא לרמות
+          האנרגיה של האטום.
+    hints: ['חזרו לשיעור 1.3: ניסוי פרנק-הרץ.']
+
+  - id: Q-1-review-04
+    type: numeric
+    objectives: [OBJ-1.3-1, OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      מהו אורך הגל של הקו הראשון בסדרת לימן של המימן ($n=2\to n=1$), עם $E_n=-\frac{13.6057\ \mathrm{eV}}{n^2}$? תשובה
+      ב-nm, שלוש ספרות משמעותיות.
+    answer: 121.502017537
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: 'נכון. $h\nu=13.6057\cdot\frac34=10.204\ \mathrm{eV}$, $\lambda=\frac{1239.84}{10.204}\approx122\ \mathrm{nm}$, באולטרה-סגול.'
+    wrongFeedback: '$h\nu=E_2-E_1$, ואז $\lambda=\frac{hc}{h\nu}$.'
+    commonWrong:
+      - value: 19.337679551
+        feedback: 'השתמשתם ב-$\hbar c$ במקום ב-$hc$.'
+        misconception: MC-c1-hbar-for-h
+      - value: 91.1265131526
+        feedback: 'זה אורך הגל של $13.6\ \mathrm{eV}$, גבול הסדרה ($n=\infty\to1$). המעבר $2\to1$ משחרר רק $\frac34$ מזה.'
+    hints: ['חזרו לשיעור 1.3: ספקטרום המימן.']
+
+  - id: Q-1-review-05
+    type: mc
+    objectives: [OBJ-1.4-1]
+    qualitative: true
+    level: basic
+    prompt: 'אלקטרון ופרוטון נעים באותה מהירות (לא-יחסותית). למי מהם אורך גל דה-ברויי ארוך יותר, ופי כמה?'
+    choices:
+      - text: 'לאלקטרון, פי $\frac{m_p}{m_e}\approx1836$'
+        correct: true
+        feedback: 'נכון. $\lambda=\frac{h}{mv}$: באותה מהירות אורך הגל הפוך למסה.'
+      - text: 'לאלקטרון, פי $\sqrt{1836}\approx43$'
+        feedback: >-
+          $\lambda\propto\frac{1}{\sqrt{m}}$ כשהאנרגיה הקינטית שווה. כאן המהירות שווה, ולכן $\lambda\propto\frac1m$.
+      - text: 'לפרוטון, כי הוא כבד יותר ולכן יש לו תנע גדול יותר'
+        feedback: 'תנע גדול יותר פירושו אורך גל קצר יותר: $\lambda=\frac hp$.'
+      - text: 'אורכי הגל שווים, כי המהירויות שוות'
+        feedback: 'אורך הגל תלוי בתנע, $mv$, ולא במהירות לבדה.'
+    hints: ['חזרו לשיעור 1.4: אורך גל דה-ברויי.']
+
+  - id: Q-1-review-06
+    type: numeric
+    objectives: [OBJ-1.2-3, OBJ-1.4-1]
+    level: mid
+    prompt: >-
+      לפוטון ולאלקטרון יש אותו אורך גל, $0.500\ \mathrm{nm}$. מהי האנרגיה הקינטית של האלקטרון? (אנרגיית הפוטון היא
+      $2480\ \mathrm{eV}$.) תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 6.01646275472
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. אותו $\lambda$ פירושו אותו תנע, $pc=2479.68\ \mathrm{eV}$, ולאלקטרון $K=\frac{(pc)^2}{2m_ec^2}=\frac{2479.68^2}{1021998}\ \mathrm{eV}\approx6.02\ \mathrm{eV}$.
+      באותו אורך גל האלקטרון נושא פי $400$ פחות אנרגיה, ולכן מיקרוסקופ אלקטרונים פוגע פחות בדגם מצילום רנטגן.
+    wrongFeedback: '$\lambda$ שווה פירושו $p$ שווה. לפוטון $p=\frac{E}{c}$; לאלקטרון $K=\frac{p^2}{2m}$.'
+    commonWrong:
+      - value: 2479.68
+        feedback: 'זו אנרגיית הפוטון. לאלקטרון עם אותו תנע $K=\frac{p^2}{2m}$, לא $pc$.'
+        misconception: MC-c1-photon-formula-for-matter
+      - value: 12.0329255094
+        feedback: '$K=\frac{p^2}{2m}$: חסר הגורם $\frac12$.'
+    hints: ['חזרו לשיעורים 1.2 (תנע של פוטון) ו-1.4 (אורך גל דה-ברויי).']
+
+  - id: Q-1-review-07
+    type: twotier
+    objectives: [OBJ-1.3-2, OBJ-1.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: התנאי של דה-ברויי, שעל מסלול מעגלי נכנס מספר שלם של אורכי גל, נותן בדיוק את אותם רדיוסים ואת אותן
+      רמות אנרגיה כמו ההנחה של בוהר, $mvr=n\hbar$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $2\pi r=n\frac{h}{mv}$ הוא $mvr=n\hbar$ בכתיב אחר. מכאן, יחד עם כוח קולון, יוצאים אותם $r_n=n^2a_0$ ו-$E_n=-\frac{13.6\ \mathrm{eV}}{n^2}$.
+      - text: לא נכון
+        feedback: '$2\pi r=n\lambda$ עם $\lambda=\frac{h}{mv}$ נותן $mvr=\frac{nh}{2\pi}=n\hbar$: אותו תנאי בדיוק.'
+        misconception: MC-c1-one-wavelength-per-orbit
+    reasons:
+      - text: 'הצבה של $\lambda=\frac{h}{mv}$ ב-$2\pi r=n\lambda$ נותנת $mvr=n\hbar$, ושאר הגזירה זהה'
+        correct: true
+        feedback: 'בדיוק. דה-ברויי לא שינה את התוצאות של בוהר; הוא נתן פירוש להנחה שלו.'
+      - text: 'בשני המקרים ההיקף שווה לאורך גל אחד'
+        feedback: 'במסלול ה-$n$-י נכנסים $n$ אורכי גל. עם אורך גל אחד לכל מסלול לא היה יוצא $mvr=n\hbar$.'
+        misconception: MC-c1-one-wavelength-per-orbit
+      - text: 'גם בוהר וגם דה-ברויי הניחו שאנרגיית המסלול היא $-\frac{k}{r}$'
+        feedback: 'האנרגיה הכוללת במסלול היא $-\frac{k}{2r}$: הקינטית היא חצי מערך הפוטנציאלית. וזה אינו הקשר בין שתי ההנחות.'
+        misconception: MC-c1-bohr-energy-is-potential
+    hints: ['חזרו לשיעור 1.4: גל עומד על מסלול בוהר, ולשיעור 1.3: גזירת הרמות.']
+
+  - id: Q-1-review-08
+    type: twotier
+    objectives: [OBJ-1.5-2, OBJ-0.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי שני סדקים כופלים את שתי האמפליטודות, $\psi_1$ ו-$\psi_2$, באותו מספר $e^{i\alpha}$. נכון או לא נכון: תבנית
+      ההתאבכות על המסך לא משתנה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $|e^{i\alpha}(\psi_1+\psi_2)|^2=|e^{i\alpha}|^2|\psi_1+\psi_2|^2=|\psi_1+\psi_2|^2$. פאזה גלובלית אינה משנה שום
+          הסתברות.
+      - text: לא נכון
+        feedback: 'פאזה משותפת לשתי האמפליטודות יוצאת כגורם, וערכו המוחלט $1$. מה שמזיז פסים הוא פאזה יחסית.'
+    reasons:
+      - text: 'רק הפרש הפאזות בין $\psi_1$ ל-$\psi_2$ נכנס לאיבר המעורב $2\,\mathrm{Re}(\psi_1^*\psi_2)$, וכפל של שתיהן ב-$e^{i\alpha}$ אינו משנה אותו'
+        correct: true
+        feedback: >-
+          בדיוק. $(e^{i\alpha}\psi_1)^*(e^{i\alpha}\psi_2)=\psi_1^*\psi_2$. לעומת זאת, כפל של $\psi_2$ בלבד ב-$e^{i\alpha}$ מזיז את
+          הפסים.
+      - text: 'ההסתברויות מתחברות, ולכן פאזות אינן חשובות כלל'
+        feedback: >-
+          מחברים אמפליטודות, והפאזה היחסית קובעת איפה הפסים. רק פאזה משותפת לשתיהן אינה חשובה.
+        misconception: MC-c1-probabilities-add
+      - text: 'מספר מרוכב עם ערך מוחלט $1$ שווה $1$'
+        feedback: '$e^{i\alpha}\ne1$ כש-$\alpha\ne0$; רק הערך המוחלט שלו $1$. זה מה שמספיק כאן.'
+    hints: ['חזרו לשיעור 0.1: פאזה גלובלית ופאזה יחסית, ולשיעור 1.5.']
+
+  - id: Q-1-review-09
+    type: numeric
+    objectives: [OBJ-1.5-1, OBJ-0.2-1]
+    level: mid
+    prompt: >-
+      בקירוב, מקומות הפגיעה של אלקטרונים על מסך מתפלגים בתוך הפס הבהיר המרכזי, $-\frac a2\le y\le\frac a2$, לפי צפיפות
+      ההסתברות $p(y)=\frac2a\cos^2\frac{\pi y}{a}$. מהי ההסתברות שאלקטרון בודד יפגע ב-$|y|<\frac a4$? תשובה מדויקת (למשל
+      בכתיב 1/3+1/pi או 0.6).
+    answer: 0.818309886184
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\int_{-a/4}^{a/4}\frac2a\cos^2\frac{\pi y}{a}\,dy=\frac2a\left(\frac a4+\frac{a}{2\pi}\right)=\frac12+\frac1\pi\approx0.818$.
+      יותר ממחצית, כי הצפיפות מרוכזת במרכז הפס.
+    wrongFeedback: >-
+      השתמשו ב-$\cos^2u=\frac{1+\cos2u}{2}$ ושלבו על הקטע. בדיקה: על כל הפס האינטגרל $1$.
+    commonWrong:
+      - value: 0.5
+        feedback: 'זו התשובה לצפיפות אחידה (חצי מהקטע). הצפיפות כאן גדולה במרכז, ולכן ההסתברות גדולה מ-$\frac12$.'
+    hints: ['חזרו לשיעור 0.2: הסתברות לקטע מצפיפות, ולשיעור 1.5.']
+
+  - id: Q-1-review-10
+    type: multi
+    objectives: [OBJ-1.2-1, OBJ-1.3-1]
+    level: mid
+    prompt: >-
+      מאירים קתודה של צזיום ($W=2.14\ \mathrm{eV}$) בכל אחד מקווי באלמר של המימן בנפרד. אילו קווים יוציאו אלקטרונים? סמנו
+      את כולם.
+    choices:
+      - text: '$H_\alpha$ ($3\to2$, $656\ \mathrm{nm}$)'
+        feedback: '$h\nu=13.6057\left(\frac14-\frac19\right)=1.89\ \mathrm{eV}<2.14\ \mathrm{eV}$: מתחת לסף, אין פליטה בשום עוצמה.'
+        misconception: MC-c1-forget-work-function
+      - text: '$H_\beta$ ($4\to2$, $486\ \mathrm{nm}$)'
+        correct: true
+        feedback: 'נכון. $h\nu=2.55\ \mathrm{eV}>2.14\ \mathrm{eV}$, ו-$K_{\max}=0.41\ \mathrm{eV}$.'
+      - text: '$H_\gamma$ ($5\to2$, $434\ \mathrm{nm}$)'
+        correct: true
+        feedback: 'נכון. $h\nu=2.86\ \mathrm{eV}$, $K_{\max}=0.72\ \mathrm{eV}$.'
+      - text: '$H_\delta$ ($6\to2$, $410\ \mathrm{nm}$)'
+        correct: true
+        feedback: 'נכון. $h\nu=3.02\ \mathrm{eV}$, $K_{\max}=0.88\ \mathrm{eV}$.'
+    hints: ['חזרו לשיעור 1.2 (תדירות הסף) ולשיעור 1.3 (אנרגיות קווי באלמר).']
+
+  - id: Q-1-review-11
+    type: twotier
+    objectives: [OBJ-1.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אטומים שיצאו בערוץ $+$ של מכשיר z נכנסים למכשיר z נוסף, ואף אחד לא יוצא בערוץ $-$ שלו. נכון או לא נכון: אם מכניסים
+      ביניהם מכשיר x ומעבירים רק את ערוץ $+$ שלו, עדיין אף אטום לא יגיע לערוץ $-$ של המכשיר האחרון.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מחצית עוברים את מכשיר x, ומתוכם מחצית יוצאים $-$ במכשיר האחרון: $\frac14$ מהאטומים. מכשיר שחוסם אטומים פתח
+          ערוץ שהיה סגור.
+      - text: נכון
+        feedback: 'אילו האטום זכר את ה-$+$ של המכשיר הראשון. הניסוי מראה שאחרי מכשיר x מחצית יוצאים $-$.'
+        misconception: MC-c1-measurement-reveals-preexisting
+    reasons:
+      - text: 'המדידה ב-x משנה את המצב, ומה שיוצא ממנה מתחלק שוב חצי-חצי במכשיר z'
+        correct: true
+        feedback: 'בדיוק. מדידה אינה קריאה פסיבית של ערך קיים.'
+      - text: 'מכשיר x רק בורר אטומים, ואינו יכול להוסיף אטומים לערוץ $-$ של z'
+        feedback: 'הוא אינו מוסיף אטומים, אבל משנה את מצבם: מתוך האטומים שעברו, מחצית יוצאים $-$.'
+        misconception: MC-c1-measurement-reveals-preexisting
+      - text: 'מכשיר x מפצל כל אטום לשני חצאים'
+        feedback: 'כל אטום יוצא שלם בערוץ אחד. מה שמתחלק הוא ההסתברות.'
+        misconception: MC-c1-particle-splits
+    hints: ['חזרו לשיעור 1.5: שרשרת מכשירי שטרן-גרלך.']
+
+  - id: Q-1-review-12
+    type: numeric
+    objectives: [OBJ-1.2-2, OBJ-1.2-3]
+    level: exam
+    prompt: >-
+      קרני רנטגן באורך גל $0.0500\ \mathrm{nm}$ מתפזרות מאלקטרונים חופשיים. כמה אנרגיה מאבד פוטון שמתפזר בזווית
+      $120^\circ$? השתמשו ב-$\frac{h}{m_ec}=2.42631\times10^{-3}\ \mathrm{nm}$. תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 1682.47299107
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta\lambda=\lambda_C(1-\cos120^\circ)=1.5\lambda_C=0.00364\ \mathrm{nm}$, $\lambda'=0.05364\ \mathrm{nm}$, ו-$\frac{hc}{\lambda}-\frac{hc}{\lambda'}=24796.8-23114.3\approx1680\ \mathrm{eV}$.
+    wrongFeedback: 'חשבו את $\lambda''$ מנוסחת קומפטון, ואז את הפרש אנרגיות הפוטון. אל תעגלו לפני החיסור.'
+    commonWrong:
+      - value: 587.394291833
+        feedback: '$1+\cos120^\circ=0.5$: טעות סימן. ההסחה היא עם $1-\cos\theta=1.5$.'
+        misconception: MC-c1-compton-sign
+    hints: ['חזרו לשיעור 1.2: הסחת קומפטון.']
+
+  - id: Q-1-review-13
+    type: numeric
+    objectives: [OBJ-1.1-2, OBJ-1.1-3]
+    level: exam
+    prompt: >-
+      האנרגיה הממוצעת של אופן לפי פלאנק, $\frac{h\nu}{e^{x}-1}$ עם $x=\frac{h\nu}{k_BT}$, שווה למחצית הערך הקלאסי $k_BT$
+      כאשר $x=1.25643$. באיזה אורך גל זה קורה בטמפרטורה $300\ \mathrm{K}$? השתמשו ב-$k_B=8.61733\times10^{-5}\ \mathrm{eV/K}$.
+      תשובה ב-µm, שלוש ספרות משמעותיות.
+    answer: 38.170948253
+    unit: µm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $h\nu=1.25643\cdot0.025852\ \mathrm{eV}=0.03248\ \mathrm{eV}$, ו-$\lambda=\frac{1239.84}{0.03248}\ \mathrm{nm}\approx38.2\ \mu\mathrm{m}$.
+      באורכי גל ארוכים מזה ריילי-ג׳ינס מדויק כמעט; בקצרים ממנו הקוונטיזציה כבר משתיקה את האופנים.
+    wrongFeedback: '$h\nu=xk_BT$, ואז $\lambda=\frac{hc}{h\nu}$; המירו nm ל-µm.'
+    commonWrong:
+      - value: 6.07510542161
+        feedback: 'השתמשתם ב-$\hbar c$. $\lambda=\frac{c}{\nu}=\frac{hc}{h\nu}$.'
+        misconception: MC-c1-hbar-for-h
+    hints: ['חזרו לשיעור 1.1: האנרגיה הממוצעת של פלאנק.']
+
+  - id: Q-1-review-14
+    type: numeric
+    objectives: [OBJ-1.3-2, OBJ-1.4-1, OBJ-1.2-3]
+    level: exam
+    prompt: >-
+      פוטון באורך גל $58.4\ \mathrm{nm}$ מיינן אטום מימן במצב היסוד ($13.6057\ \mathrm{eV}$ אנרגיית יינון). מהו אורך הגל
+      של דה-ברויי של האלקטרון שנפלט (האטום הנרתע לוקח אנרגיה זניחה)? תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 0.444157224794
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $h\nu=\frac{1239.84}{58.4}=21.230\ \mathrm{eV}$, $K=21.230-13.606=7.624\ \mathrm{eV}$, ו-$\lambda=\frac{1239.84}{\sqrt{2\cdot510999\cdot7.624}}\ \mathrm{nm}\approx0.444\ \mathrm{nm}$.
+    wrongFeedback: >-
+      שלושה שלבים: אנרגיית הפוטון, פחות אנרגיית היינון, ואז אורך גל דה-ברויי של אלקטרון לא-יחסותי.
+    commonWrong:
+      - value: 0.266173136597
+        feedback: 'שכחתם להחסיר את אנרגיית היינון: האלקטרון משלם $13.6\ \mathrm{eV}$ כדי להשתחרר, כמו פונקציית העבודה באפקט הפוטואלקטרי.'
+        misconception: MC-c1-forget-work-function
+      - value: 162.613974281
+        feedback: 'זה $\frac{hc}{K}$, נוסחה של פוטון. לאלקטרון $\lambda=\frac{hc}{\sqrt{2m_ec^2K}}$.'
+        misconception: MC-c1-photon-formula-for-matter
+    hints: ['חזרו לשיעור 1.3 (אנרגיית יינון) ולשיעור 1.4 (אורך גל דה-ברויי).']

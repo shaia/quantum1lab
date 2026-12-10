@@ -1,0 +1,91 @@
+# Misconceptions first detected in lesson 7.4 (coherent states).
+- id: MC-c7-coherent-energy-eigenstate
+  title: חושבים שמצב קוהרנטי הוא מצב עצמי של האנרגיה או מצב מספר
+  belief: >-
+    מצב קוהרנטי $\ket{\alpha}$ הוא מצב עם מספר קוונטים מוגדר, $n=|\alpha|^2$, ולכן גם מצב עצמי של $\hat H$, ומצבי מספר
+    הם מקרה פרטי שלו.
+  truth: >-
+    $\ket{\alpha}=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\ket{n}$ הוא צירוף של כל מצבי המספר, עם התפלגות
+    פואסון של $n$. הוא מצב עצמי של $\hat a$, לא של $\hat H$. המצב המספרי היחיד שהוא גם קוהרנטי הוא $\ket{0}$ ($\alpha=0$).
+  remedy: { lesson: '7.4', label: 'הגדרת המצב הקוהרנטי' }
+
+- id: MC-c7-creation-eigenstate
+  title: חושבים שגם לאופרטור היצירה יש מצבים עצמיים
+  belief: >-
+    כמו ל-$\hat a$, גם ל-$\hat a^\dagger$ יש מצבים עצמיים מנורמלים; או: לכל אופרטור יש וקטורים עצמיים.
+  truth: >-
+    במרחב אינסופי-ממדי לאופרטור אין חייב להיות וקטור עצמי. אם $\psi=\sum_{n\ge n_0}c_n\ket{n}$ עם $c_{n_0}\ne0$, אז
+    $\hat a^\dagger\psi$ אינו מכיל את $\ket{n_0}$, ולכן $\hat a^\dagger\psi=\lambda\psi$ דורש $\lambda c_{n_0}=0$, כלומר
+    $\lambda=0$, ואז $\hat a^\dagger\psi=0$, שאין לו פתרון שונה מאפס.
+  remedy: { lesson: '7.4', label: 'למה רק לאופרטור ההשמדה יש מצבים עצמיים' }
+
+- id: MC-c7-poisson-std-equals-mean
+  title: מבלבלים בין הממוצע לפיזור בהתפלגות פואסון
+  belief: >-
+    במצב קוהרנטי $\Delta n=|\alpha|^2=\langle n\rangle$, או $\langle n\rangle=|\alpha|$.
+  truth: >-
+    בהתפלגות פואסון השונות שווה לממוצע: $\langle n\rangle=(\Delta n)^2=|\alpha|^2$, ולכן $\Delta n=|\alpha|$. הפיזור
+    היחסי $\Delta n/\langle n\rangle=1/|\alpha|$ קטן כש-$|\alpha|$ גדל.
+  remedy: { lesson: '7.4', label: 'הממוצע והפיזור של מספר הקוונטים' }
+
+- id: MC-c7-poisson-power
+  title: מעלים את אלפא בחזקה n במקום 2n בהתפלגות של מספר הקוונטים
+  belief: >-
+    $P(n)=e^{-|\alpha|^2}\frac{|\alpha|^n}{n!}$.
+  truth: >-
+    $P(n)=|c_n|^2=e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}$, התפלגות פואסון עם ממוצע $\lambda=|\alpha|^2$: $P(n)=e^{-\lambda}\lambda^n/n!$.
+    בדיקה: הגרסה עם $|\alpha|^n$ אינה מסתכמת ל-1.
+  remedy: { lesson: '7.4', label: 'התפלגות פואסון של מספר הקוונטים' }
+
+- id: MC-c7-amplitude-as-probability
+  title: קוראים הסתברות מהמקדם בלי להעלות אותו בריבוע
+  belief: >-
+    ההסתברות למצוא $n$ במצב קוהרנטי היא $c_n=e^{-|\alpha|^2/2}\frac{\alpha^n}{\sqrt{n!}}$.
+  truth: >-
+    ההסתברות היא $|c_n|^2$ (כלל בורן). למשל $|\braket{0|\alpha}|^2=e^{-|\alpha|^2}$, ולא $e^{-|\alpha|^2/2}$.
+  remedy: { lesson: '7.4', label: 'התפלגות פואסון של מספר הקוונטים' }
+
+- id: MC-c7-forget-conjugate-term
+  title: שוכחים את האיבר עם הצמוד המרוכב בערך התצפית של המקום במצב קוהרנטי
+  belief: >-
+    $\braket{\alpha|\hat x|\alpha}=\sqrt{\frac{\hbar}{2m\omega}}\,\alpha$: רק $\hat a$ פועל על $\ket{\alpha}$.
+  truth: >-
+    $\hat a^\dagger$ פועל שמאלה על הברא: $\bra{\alpha}\hat a^\dagger=\alpha^*\bra{\alpha}$. לכן
+    $\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*)=\sqrt{\frac{2\hbar}{m\omega}}\,\mathrm{Re}\,\alpha$ ו-$\langle\hat p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha$.
+  remedy: { lesson: '7.4', label: 'ערכי תצפית במצב קוהרנטי' }
+
+- id: MC-c7-rms-as-uncertainty
+  title: מחשבים אי-ודאות כשורש של ממוצע הריבוע בלי להחסיר את ריבוע הממוצע
+  belief: >-
+    $\Delta x=\sqrt{\langle\hat x^2\rangle}$ גם כש-$\langle\hat x\rangle\ne0$; במצב קוהרנטי זה נותן אי-ודאות שגדלה עם $|\alpha|$.
+  truth: >-
+    $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$. במצב קוהרנטי $\langle\hat x^2\rangle=\frac{\hbar}{2m\omega}\left((\alpha+\alpha^*)^2+1\right)$,
+    והחיסור משאיר $(\Delta x)^2=\frac{\hbar}{2m\omega}$, בלי תלות ב-$\alpha$.
+  remedy: { lesson: '7.4', label: 'אי-הוודאות במצב קוהרנטי' }
+
+- id: MC-c7-coherent-mixture
+  title: חושבים שמצב קוהרנטי הוא ערבוב סטטיסטי של מצבי מספר
+  belief: >-
+    מצב קוהרנטי הוא האוסצילטור במצב $\ket{n}$ בהסתברות $P(n)$ פואסונית: בכל פעם ב-$\ket{n}$ אחר, ואנחנו רק לא יודעים באיזה.
+  truth: >-
+    $\ket{\alpha}$ הוא צירוף, עם פאזות יחסיות מוגדרות בין המקדמים. האיברים המעורבים $\braket{n|\hat x|n+1}$ הם שנותנים
+    $\langle\hat x\rangle=\sqrt{2\hbar/(m\omega)}\,\mathrm{Re}\,\alpha\ne0$. בערבוב של מצבי מספר $\langle\hat x\rangle=0$ תמיד.
+  remedy: { lesson: '7.4', label: 'מצב קוהרנטי כצירוף' }
+
+- id: MC-c7-sudden-new-ground
+  title: חושבים שאחרי שינוי פתאומי של הפוטנציאל המערכת נמצאת במצב היסוד החדש
+  belief: >-
+    כשמפעילים פתאום כוח קבוע או משנים את התדירות, האוסצילטור עובר מיד למצב היסוד של ההמילטוניאן החדש ונשאר בו.
+  truth: >-
+    בשינוי פתאומי פונקציית הגל אינה מספיקה להשתנות: המצב רגע אחרי השינוי הוא המצב הישן. מפתחים אותו לפי המצבים
+    העצמיים החדשים; ההסתברות למצב היסוד החדש היא $|\braket{0_{\mathrm{new}}|0_{\mathrm{old}}}|^2<1$, והמצב מתפתח בזמן.
+  remedy: { lesson: '7.4', label: 'מצב היסוד המוזז כמצב קוהרנטי' }
+
+- id: MC-c7-coherent-spreads
+  title: חושבים שמצב קוהרנטי מתפשט בזמן כמו חבילת גלים חופשית
+  belief: >-
+    כמו חבילה גאוסית של חלקיק חופשי, גם מצב קוהרנטי מתרחב עם הזמן, ואי-הוודאות שלו גדלה.
+  truth: >-
+    $e^{-i\hat Ht/\hbar}\ket{\alpha}=e^{-i\omega t/2}\ket{\alpha e^{-i\omega t}}$: המצב נשאר קוהרנטי, עם $\Delta x$ ו-$\Delta p$
+    קבועים ו-$\Delta x\,\Delta p=\hbar/2$ בכל זמן. הפוטנציאל ההרמוני מחזיר את החבילה ומונע את ההתפשטות.
+  remedy: { lesson: '7.4', label: 'מצב קוהרנטי בזמן' }

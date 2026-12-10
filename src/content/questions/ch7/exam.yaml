@@ -1,0 +1,374 @@
+# Chapter 7 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Every number recomputed in screens/tools/recompute-ch7.py (sections "exam" and "7.1", "7.4").
+chapter: 7
+questions:
+  - id: Q-7-exam-1
+    type: exam
+    title: מצב התחלתי בהצגת המקום
+    prompt: >-
+      אוסצילטור הרמוני במסה $m$ ובתדירות $\omega$ מוכן בזמן $t=0$ במצב $\psi(x,0)=C\,\xi^2e^{-\xi^2/2}$, כאשר $\xi=x/\ell$,
+      $\ell=\sqrt{\hbar/(m\omega)}$ ו-$C>0$ קבוע נרמול. פונקציות הגל העצמיות הן
+      $\psi_n=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n(\xi)e^{-\xi^2/2}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-7.1-3]
+        prompt: >-
+          פתחו את $\psi(x,0)$ לפי הפונקציות $\psi_n$, ומצאו את ההסתברויות לתוצאות האפשריות של מדידת אנרגיה בזמן $t=0$.
+        solution:
+          - kind: given
+            text: >-
+              $\psi(x,0)=C\xi^2e^{-\xi^2/2}$, ו-$\psi_n=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n(\xi)e^{-\xi^2/2}$ עם
+              $H_0=1$, $H_2=4\xi^2-2$.
+          - kind: goal
+            text: 'המקדמים $c_n$ ב-$\psi=\sum c_n\psi_n$ וההסתברויות $P(E_n)=|c_n|^2$.'
+          - kind: idea
+            text: >-
+              $\xi^2$ הוא פולינום זוגי ממעלה 2, ולכן צירוף של $H_0$ ו-$H_2$ בלבד. את ההסתברויות קוראים רק אחרי שכותבים אותו לפי
+              הפונקציות המנורמלות $\psi_n$, לא לפי $H_ne^{-\xi^2/2}$.
+          - kind: computation
+            text: 'מ-$H_2=4\xi^2-2$: $\xi^2=\frac14H_2+\frac12H_0$.'
+          - kind: step
+            text: >-
+              $H_ne^{-\xi^2/2}=\left(\frac{\pi\hbar}{m\omega}\right)^{1/4}\sqrt{2^nn!}\,\psi_n$, ולכן
+              $\psi(x,0)=C\left(\frac{\pi\hbar}{m\omega}\right)^{1/4}\left(\frac12\psi_0+\frac{\sqrt8}{4}\psi_2\right)=C\left(\frac{\pi\hbar}{m\omega}\right)^{1/4}\left(\frac12\psi_0+\frac{1}{\sqrt2}\psi_2\right)$.
+          - kind: computation
+            text: >-
+              $\psi_0,\psi_2$ אורתונורמליות, ולכן הנרמול דורש $C^2\left(\frac{\pi\hbar}{m\omega}\right)^{1/2}\left(\frac14+\frac12\right)=1$, ו-$c_0=\frac{1/2}{\sqrt{3/4}}=\frac{1}{\sqrt3}$,
+              $c_2=\frac{1/\sqrt2}{\sqrt{3/4}}=\sqrt{\frac23}$.
+          - kind: check
+            text: >-
+              $|c_0|^2+|c_2|^2=1$. בדיקה ישירה: $\langle\xi^2\rangle=\frac{\int\xi^6e^{-\xi^2}d\xi}{\int\xi^4e^{-\xi^2}d\xi}=\frac{15\sqrt\pi/8}{3\sqrt\pi/4}=\frac52$, ומהפיתוח
+              $\frac13\cdot\frac12+\frac23\cdot\frac52+2\cdot\frac{1}{\sqrt3}\sqrt{\frac23}\cdot\frac{\sqrt2}{2}=\frac{11}{6}+\frac23=\frac52$.
+          - kind: result
+            text: >-
+              $\psi(x,0)=\frac{1}{\sqrt3}\psi_0+\sqrt{\frac23}\,\psi_2$: מדידת אנרגיה נותנת $\tfrac12\hbar\omega$ בהסתברות $\frac13$ ו-$\tfrac52\hbar\omega$
+              בהסתברות $\frac23$; כל ערך אחר בהסתברות $0$.
+        rubric:
+          - text: מזהים שרק n = 0 ו-n = 2 מופיעים (זוגיות ומעלת הפולינום)
+            weight: 2
+          - text: כותבים את ξ² כצירוף של H₀ ו-H₂ עם המקדמים 1/2 ו-1/4
+            weight: 3
+          - text: עוברים לפונקציות המנורמלות עם הגורם √(2ⁿn!) לפני ההעלאה בריבוע
+            weight: 3
+          - text: מנרמלים ומקבלים את ההסתברויות 1/3 ו-2/3
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-7.1-3]
+        prompt: >-
+          חשבו את $\langle\hat H\rangle$ ביחידות של $\hbar\omega$. תשובה מדויקת (למשל בכתיב 7/4, 5/3 או 13/6).
+        answer: 1.83333333333
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{11}{6}$: $\frac13\cdot\frac12+\frac23\cdot\frac52$. האנרגיה נשמרת, ולכן זה הערך בכל זמן.
+        wrongFeedback: '$\langle\hat H\rangle=\sum_n|c_n|^2E_n$ עם ההסתברויות מסעיף א.'
+        commonWrong:
+          - value: 1.5
+            feedback: 'זה $\frac12\left(\frac12+\frac52\right)$, עם משקלים שווים. ההסתברויות הן $\frac13$ ו-$\frac23$.'
+            misconception: MC-c7-unnormalised-expansion
+          - value: 0.9
+            feedback: >-
+              $0.8\cdot\frac12+0.2\cdot\frac52$: לקחתם את המקדמים $\frac12,\frac14$ של $H_0,H_2$ כאילו היו מקדמים לפי $\psi_n$ המנורמלות.
+            misconception: MC-c7-unnormalised-expansion
+        hints: ['$E_0=\tfrac12\hbar\omega$, $E_2=\tfrac52\hbar\omega$.']
+
+      - label: ג
+        points: 5
+        type: expr
+        standalone: false
+        objectives: [OBJ-7.2-3]
+        prompt: >-
+          $\langle\hat x^2\rangle(t)$ מתנודד בזמן. מצאו את הערך המינימלי שלו (בעזרת hbar, m, omega).
+        answer: '7*hbar/(6*m*omega)'
+        answerTex: '$\min_t\langle\hat x^2\rangle=\dfrac{7\hbar}{6m\omega}$'
+        variables: [hbar, m, omega]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\hat x^2=\frac{\hbar}{2m\omega}\left(\hat a^2+(\hat a^\dagger)^2+2\hat N+1\right)$ ו-$\braket{0|\hat a^2|2}=\sqrt2$, ולכן
+          $\langle\hat x^2\rangle(t)=\frac{\hbar}{2m\omega}\left(\frac13\cdot1+\frac23\cdot5+\frac43\cos2\omega t\right)=\frac{\hbar}{2m\omega}\left(\frac{11}{3}+\frac43\cos2\omega t\right)$.
+          המינימום ב-$\cos2\omega t=-1$.
+        wrongFeedback: >-
+          $\psi(t)=c_0e^{-i\omega t/2}\psi_0+c_2e^{-5i\omega t/2}\psi_2$. חשבו את האיברים האלכסוניים ואת האיבר המעורב, שמתנודד ב-$2\omega$.
+        commonWrong:
+          - expr: '11*hbar/(6*m*omega)'
+            feedback: >-
+              זה הממוצע בזמן, בלי האיבר המעורב. $\hat a^2$ מחבר את $\psi_2$ ל-$\psi_0$ ותורם $\frac{\hbar}{2m\omega}\cdot\frac43\cos2\omega t$.
+            misconception: MC-c7-cross-terms
+          - expr: '7*hbar/(3*m*omega)'
+            feedback: 'פי 2: המקדם של $\hat x^2$ הוא $\frac{\hbar}{2m\omega}$.'
+            misconception: MC-c7-x-prefactor
+        hints: ['$2c_0c_2\braket{0|\hat x^2|2}=2\cdot\frac{1}{\sqrt3}\sqrt{\frac23}\cdot\frac{\hbar}{2m\omega}\sqrt2$.']
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-7.2-3]
+        prompt: >-
+          נכון או לא נכון: במצב הזה $\langle\hat x\rangle(t)=0$ בכל זמן, אף שהמצב אינו סטציונרי.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: 'נכון. $\langle\hat x^2\rangle$ מתנודד, אבל $\langle\hat x\rangle$ נשאר אפס.'
+          - text: לא נכון
+            feedback: >-
+              $\braket{0|\hat x|2}=0$ ו-$\braket{n|\hat x|n}=0$: $\hat x$ מחבר רק רמות סמוכות, ואין כאן רמות סמוכות.
+            misconception: MC-c7-number-state-displaced
+        reasons:
+          - text: '$\hat x\propto\hat a+\hat a^\dagger$ משנה את $n$ באחד, ובמצב יש רק $n=0$ ו-$n=2$; גם: $\psi(x,t)$ זוגית בכל זמן'
+            correct: true
+            feedback: 'בדיוק. אי-סטציונריות מופיעה בגדלים שמחברים את $\psi_0$ ל-$\psi_2$, כמו $\hat x^2$ ו-$\hat p^2$.'
+          - text: 'כל רכיב סטציונרי, ולכן גם הצירוף סטציונרי וכל ערכי התצפית קבועים'
+            feedback: >-
+              הצירוף אינו סטציונרי: $\langle\hat x^2\rangle(t)$ מתנודד ב-$2\omega$, בגלל הפאזה היחסית $e^{-2i\omega t}$ בין הרכיבים.
+            misconception: MC-c7-cross-terms
+          - text: '$\langle\hat x\rangle$ שונה מאפס רק במצבים קוהרנטיים'
+            feedback: 'גם ב-$\frac{1}{\sqrt2}(\psi_0+\psi_1)$ למשל $\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t$.'
+            misconception: MC-c7-classical-orbit-only-coherent
+
+  - id: Q-7-exam-2
+    type: exam
+    title: מצב קוהרנטי עם תשעה קוונטים בממוצע
+    prompt: >-
+      אוסצילטור הרמוני במסה $m$ ובתדירות $\omega$ מוכן בזמן $t=0$ במצב קוהרנטי $\ket{\alpha}$, $\hat a\ket{\alpha}=\alpha\ket{\alpha}$,
+      עם $\alpha=3$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-7.4-1, OBJ-7.4-2]
+        prompt: >-
+          הראו ש-$\ket{\alpha}=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\ket{n}$, הסיקו שמספר הקוונטים מתפלג לפי פואסון, וחשבו את
+          $\langle n\rangle$ ואת $\Delta n$.
+        solution:
+          - kind: given
+            text: '$\hat a\ket{\alpha}=\alpha\ket{\alpha}$, $\alpha=3$; $\hat a\ket{n}=\sqrt n\ket{n-1}$.'
+          - kind: goal
+            text: 'המקדמים $c_n=\braket{n|\alpha}$, ההתפלגות $P(n)=|c_n|^2$, ו-$\langle n\rangle$, $\Delta n$.'
+          - kind: idea
+            text: >-
+              משוואת הערכים העצמיים בבסיס המספר היא נוסחת נסיגה בין מקדמים עוקבים; את $c_0$ קובע הנרמול.
+          - kind: step
+            text: >-
+              $\hat a\sum_nc_n\ket{n}=\sum_nc_n\sqrt n\ket{n-1}=\sum_nc_{n+1}\sqrt{n+1}\ket{n}$. השוואה ל-$\alpha\sum_nc_n\ket{n}$:
+              $c_{n+1}=\frac{\alpha}{\sqrt{n+1}}c_n$.
+          - kind: computation
+            text: >-
+              $c_n=\frac{\alpha^n}{\sqrt{n!}}c_0$, ו-$\sum_n|c_n|^2=|c_0|^2e^{|\alpha|^2}=1$, ולכן $c_0=e^{-|\alpha|^2/2}$ (עד כדי פאזה גלובלית).
+          - kind: step
+            text: >-
+              $P(n)=|c_n|^2=e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}$: התפלגות פואסון עם $\lambda=|\alpha|^2$.
+          - kind: computation
+            text: >-
+              $\langle n\rangle=\braket{\alpha|\hat a^\dagger\hat a|\alpha}=|\alpha|^2$;
+              $\langle n^2\rangle=\braket{\alpha|\hat a^\dagger(\hat a\hat a^\dagger)\hat a|\alpha}=|\alpha|^2\left(|\alpha|^2+1\right)$, ולכן $(\Delta n)^2=|\alpha|^2$.
+          - kind: check
+            text: 'בפואסון השונות שווה לממוצע, כמצופה. הפיזור היחסי $\Delta n/\langle n\rangle=1/|\alpha|=\frac13$.'
+          - kind: result
+            text: '$\langle n\rangle=|\alpha|^2=9$ ו-$\Delta n=|\alpha|=3$.'
+        rubric:
+          - text: כותבים את משוואת הערכים העצמיים בבסיס המספר ומקבלים את הנסיגה בין c(n+1) ל-c(n)
+            weight: 3
+          - text: פותרים את הנסיגה ומנרמלים, c₀ = e^(−|α|²/2)
+            weight: 3
+          - text: מזהים את התפלגות פואסון עם ממוצע |α|²
+            weight: 2
+          - text: מחשבים ⟨n⟩ = 9 ו-Δn = 3 (בעזרת a a† = N + 1 או מתכונות פואסון)
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-7.4-2]
+        prompt: >-
+          מהי ההסתברות שמדידת אנרגיה בזמן $t=0$ תיתן $\hbar\omega\left(9+\tfrac12\right)$? (שלוש ספרות משמעותיות)
+        answer: 0.13175564001
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, $P(9)=e^{-9}\frac{9^9}{9!}\approx0.132$. כש-$|\alpha|^2$ שלם, $P(9)=P(8)$: היחס $P(n)/P(n-1)=|\alpha|^2/n$ שווה 1 ב-$n=9$.
+        wrongFeedback: '$P(n)=e^{-|\alpha|^2}\frac{|\alpha|^{2n}}{n!}$ עם $|\alpha|^2=9$ ו-$n=9$.'
+        commonWrong:
+          - value: 0.00000669387999845
+            feedback: '$e^{-9}\frac{3^9}{9!}$: בהתפלגות מופיע $|\alpha|^{2n}=9^9$, לא $|\alpha|^n$.'
+            misconception: MC-c7-poisson-power
+          - value: 0.362981597343
+            feedback: 'זו האמפליטודה $|c_9|$. ההסתברות היא $|c_9|^2$.'
+            misconception: MC-c7-amplitude-as-probability
+        hints: ['$9!=362880$.']
+
+      - label: ג
+        points: 5
+        type: expr
+        objectives: [OBJ-7.5-1]
+        prompt: 'מהו $\langle\hat x\rangle(t)$? (בעזרת hbar, m, omega, t)'
+        answer: '3*sqrt(2*hbar/(m*omega))*cos(omega*t)'
+        answerTex: '$\langle\hat x\rangle(t)=3\sqrt{\dfrac{2\hbar}{m\omega}}\cos\omega t$'
+        variables: [hbar, m, omega, t]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\alpha(t)=3e^{-i\omega t}$ ו-$\langle\hat x\rangle=\sqrt{\frac{2\hbar}{m\omega}}\,\mathrm{Re}\,\alpha(t)$: תנודה קלאסית שמתחילה בנקודת מפנה.
+        wrongFeedback: 'הציבו $\alpha(t)=\alpha e^{-i\omega t}$ ב-$\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}(\alpha+\alpha^*)$.'
+        commonWrong:
+          - expr: '3*sqrt(hbar/(2*m*omega))*cos(omega*t)'
+            feedback: 'חסר האיבר $\alpha^*(t)$: $\alpha+\alpha^*=2\,\mathrm{Re}\,\alpha$.'
+            misconception: MC-c7-forget-conjugate-term
+          - expr: '3*sqrt(2*hbar/(m*omega))'
+            feedback: 'מצב קוהרנטי אינו מצב עצמי של $\hat H$: $\alpha$ מסתובב, ו-$\langle\hat x\rangle$ מתנודד.'
+            misconception: MC-c7-coherent-energy-eigenstate
+        hints: ['$\alpha(t)=\alpha e^{-i\omega t}$.']
+
+      - label: ד
+        points: 5
+        type: mc
+        objectives: [OBJ-7.4-3]
+        prompt: 'איך מתנהגת אי-הוודאות במקום $\Delta x(t)$?'
+        choices:
+          - text: 'קבועה: $\Delta x=\sqrt{\hbar/(2m\omega)}$ בכל זמן'
+            correct: true
+            feedback: >-
+              נכון. המצב נשאר קוהרנטי, $\ket{3e^{-i\omega t}}$, ולכל מצב קוהרנטי $\Delta x=\sqrt{\hbar/(2m\omega)}$ ו-$\Delta x\Delta p=\hbar/2$.
+          - text: 'גדלה עם הזמן, כמו חבילת גלים חופשית'
+            feedback: 'הכוח ההרמוני מחזיר את החבילה: $\ket{\alpha}\to\ket{\alpha e^{-i\omega t}}$, והרוחב אינו משתנה.'
+            misconception: MC-c7-coherent-spreads
+          - text: 'מתנודדת בתדירות $2\omega$, גדולה בנקודות המפנה וקטנה במרכז'
+            feedback: >-
+              זה $\sqrt{\langle\hat x^2\rangle}=\sqrt{\frac{\hbar}{2m\omega}\left(36\cos^2\omega t+1\right)}$, שמתנודד. אי-הוודאות היא
+              $\sqrt{\langle\hat x^2\rangle-\langle\hat x\rangle^2}$, והחלק המתנודד מתבטל.
+            misconception: MC-c7-rms-as-uncertainty
+
+  - id: Q-7-exam-3
+    type: exam
+    title: הפעלה פתאומית של כוח קבוע
+    prompt: >-
+      אוסצילטור הרמוני במסה $m$ ובתדירות $\omega$, עם ההמילטוניאן $\hat H_0=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$, נמצא
+      במצב היסוד $\ket{0}$ של $\hat H_0$. בזמן $t=0$ מפעילים בבת אחת כוח קבוע $F$, ומאז ההמילטוניאן הוא $\hat H=\hat H_0-F\hat x$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-7.2-1, OBJ-7.2-2, OBJ-7.4-1]
+        prompt: >-
+          מצאו את רמות האנרגיה של $\hat H$ ואת פונקציית הגל של מצב היסוד שלו. הראו ש-$\ket{0}$ הוא מצב עצמי של אופרטור ההשמדה
+          של $\hat H$, כלומר מצב קוהרנטי של האוסצילטור החדש, ומצאו את הערך העצמי.
+        solution:
+          - kind: given
+            text: '$\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2-F\hat x$; המצב ב-$t=0$ הוא $\ket{0}$, עם $\hat a\ket{0}=0$.'
+          - kind: goal
+            text: 'הספקטרום של $\hat H$, מצב היסוד שלו, והקשר בין $\ket{0}$ לאופרטור ההשמדה החדש.'
+          - kind: idea
+            text: >-
+              השלמה לריבוע: $\hat H$ הוא אוסצילטור באותה תדירות, שמרכזו הוזז, ועוד קבוע. אופרטור ההשמדה החדש הוא $\hat a$ פחות מספר.
+          - kind: computation
+            text: >-
+              $\frac12m\omega^2x^2-Fx=\frac12m\omega^2(x-d)^2-\frac{F^2}{2m\omega^2}$ עם $d=\frac{F}{m\omega^2}$.
+          - kind: definition
+            text: >-
+              $\hat b=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-d+\frac{i}{m\omega}\hat p\right)=\hat a-\beta$, עם $\beta=\sqrt{\frac{m\omega}{2\hbar}}\,d=\frac{F}{\sqrt{2m\hbar\omega^3}}$.
+          - kind: step
+            text: >-
+              $[\hat b,\hat b^\dagger]=[\hat a,\hat a^\dagger]=1$ ($\beta$ מספר), ו-$\hat x-d$, $\hat p$ מקיימים את אותו יחס חילוף כמו $\hat x$, $\hat p$. לכן, כמו בשיעור 7.2,
+              $\hat H=\hbar\omega\left(\hat b^\dagger\hat b+\tfrac12\right)-\frac{F^2}{2m\omega^2}$.
+          - kind: theorem
+            text: >-
+              מההוכחה בעזרת אופרטורי הסולם (שיעור 7.2): הערכים העצמיים של $\hat b^\dagger\hat b$ הם $n=0,1,2,\dots$, ומצב היסוד מקיים $\hat b\ket{0'}=0$.
+          - kind: computation
+            text: >-
+              $\hat b\psi=0$ בהצגת המקום: $\left(x-d+\frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi=0$, ולכן
+              $\psi_{0'}(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega(x-d)^2/2\hbar}$.
+          - kind: computation
+            text: '$\hat b\ket{0}=(\hat a-\beta)\ket{0}=-\beta\ket{0}$.'
+          - kind: check
+            text: >-
+              ב-$F\to0$: $d,\beta\to0$, הרמות חוזרות ל-$\hbar\omega(n+\tfrac12)$ ו-$\ket{0}$ הוא מצב היסוד החדש. מבחינת יחידות $\beta^2=\frac{F^2}{2m\hbar\omega^3}$
+              הוא היחס בין אנרגיית ההזזה $\frac12m\omega^2d^2$ לבין $\hbar\omega$, חסר ממד.
+          - kind: result
+            text: >-
+              $E_n=\hbar\omega\left(n+\tfrac12\right)-\frac{F^2}{2m\omega^2}$; מצב היסוד הוא גאוסיאן שמרכזו ב-$d=F/(m\omega^2)$; ו-$\ket{0}$ הוא מצב קוהרנטי של
+              $\hat b$ עם הערך העצמי $-\beta=-\frac{F}{\sqrt{2m\hbar\omega^3}}$.
+        rubric:
+          - text: משלימים לריבוע ומזהים את ההזזה d = F/(mω²) ואת הקבוע −F²/(2mω²)
+            weight: 3
+          - text: מגדירים b = a − β, מראים ש-[b, b†] = 1 ומסיקים את הרמות
+            weight: 3
+          - text: כותבים את מצב היסוד החדש כגאוסיאן מוזז
+            weight: 2
+          - text: מראים ש-b|0⟩ = −β|0⟩ עם β = F/√(2mħω³)
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: expr
+        standalone: false
+        objectives: [OBJ-7.5-1, OBJ-7.5-2]
+        prompt: 'מהו $\langle\hat x\rangle(t)$ עבור $t>0$? (בעזרת F, m, omega, t)'
+        answer: 'F/(m*omega^2)*(1 - cos(omega*t))'
+        answerTex: '$\langle\hat x\rangle(t)=\dfrac{F}{m\omega^2}\left(1-\cos\omega t\right)$'
+        variables: [F, m, omega, t]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. ביחס למרכז החדש המצב קוהרנטי עם $-\beta$, ולכן $\langle\hat x-d\rangle(t)=\sqrt{\frac{2\hbar}{m\omega}}(-\beta)\cos\omega t=-d\cos\omega t$.
+          זו בדיוק התנועה הקלאסית של מסה שמשוחררת ממנוחה ב-$x=0$: תנודה סביב $d$ בין $0$ ל-$2d$.
+        wrongFeedback: >-
+          לפי משפט אהרנפסט, $\langle\hat x\rangle$ מקיים את המשוואה הקלאסית $m\ddot x=-m\omega^2x+F$ עם $x(0)=0$, $\dot x(0)=0$.
+        commonWrong:
+          - expr: 'F/(m*omega^2)'
+            feedback: >-
+              זה מרכז מצב היסוד החדש. אבל המצב אינו קופץ למצב היסוד החדש: הוא נשאר $\ket{0}$, מצב קוהרנטי שמתנודד סביב $d$.
+            misconception: MC-c7-sudden-new-ground
+        hints: ['$\langle\hat x\rangle(0)=0$, $\langle\hat p\rangle(0)=0$.']
+
+      - label: ג
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-7.4-2]
+        prompt: >-
+          נתון $\frac{F^2}{2m\hbar\omega^3}=\frac12$. מודדים את האנרגיה מיד אחרי הפעלת הכוח. מהי ההסתברות לקבל את אנרגיית מצב היסוד של
+          $\hat H$? תשובה מדויקת (למשל בכתיב e^(-1/4), 1/2 או e^(-1)).
+        answer: 0.606530659713
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $e^{-1/2}$. $\ket{0}$ הוא מצב קוהרנטי של $\hat b$ עם $|\beta|^2=\frac{F^2}{2m\hbar\omega^3}=\frac12$, ולכן
+          $|\braket{0'|0}|^2=e^{-|\beta|^2}$. אותו מספר יוצא מהחפיפה של שני גאוסיאנים מוזזים ב-$d$.
+        wrongFeedback: 'ההתפלגות של מספר הקוונטים של $\hat b$ במצב $\ket{0}$ היא פואסון עם $\lambda=|\beta|^2$; $P(0)=e^{-\lambda}$.'
+        commonWrong:
+          - value: 1
+            feedback: >-
+              בהפעלה פתאומית המצב לא מספיק להשתנות: הוא $\ket{0}$, גאוסיאן ממורכז ב-$0$, ולא מצב היסוד החדש שממורכז ב-$d$.
+            misconception: MC-c7-sudden-new-ground
+          - value: 0.778800783071
+            feedback: 'זה $e^{-|\beta|^2/2}$, האמפליטודה $\braket{0''|0}$. ההסתברות היא הריבוע שלה.'
+            misconception: MC-c7-amplitude-as-probability
+        hints: ['$|\braket{0|\alpha}|^2=e^{-|\alpha|^2}$.']
+
+      - label: ד
+        points: 5
+        type: twotier
+        standalone: false
+        objectives: [OBJ-7.4-3]
+        prompt: >-
+          נכון או לא נכון: אחרי הפעלת הכוח $\Delta x(t)=\sqrt{\hbar/(2m\omega)}$ בכל זמן.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: 'נכון. החבילה מתנודדת בלי לשנות צורה.'
+          - text: לא נכון
+            feedback: >-
+              $\ket{0}$ הוא מצב קוהרנטי של $\hat b$, אופרטור ההשמדה של $\hat H$, וההתפתחות בזמן משאירה אותו קוהרנטי, $\ket{-\beta e^{-i\omega t}}$
+              (עד כדי פאזה גלובלית), עם הרוחב של מצב היסוד.
+            misconception: MC-c7-coherent-spreads
+        reasons:
+          - text: 'המצב קוהרנטי ביחס ל-$\hat b$, ומצב קוהרנטי נשאר קוהרנטי בזמן עם $\Delta x\,\Delta p=\hbar/2$'
+            correct: true
+            feedback: 'בדיוק. רק המרכז נע, לפי המסלול הקלאסי של סעיף ב.'
+          - text: 'המצב הוא מצב עצמי של $\hat H$, ולכן שום דבר בו אינו משתנה'
+            feedback: '$\langle\hat x\rangle(t)$ מתנודד (סעיף ב), ולכן המצב אינו מצב עצמי של $\hat H$.'
+            misconception: MC-c7-sudden-new-ground
+          - text: 'הכוח מאיץ את החבילה, ולכן היא מתרחבת כמו חבילה חופשית'
+            feedback: 'כוח קבוע אינו מרחיב חבילה, והפוטנציאל ההרמוני מחזיר את כל רכיביה באותו זמן מחזור.'
+            misconception: MC-c7-coherent-spreads

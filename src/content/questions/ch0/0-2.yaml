@@ -1,0 +1,354 @@
+# Lesson 0.2 — continuous probability.
+# Objectives (src/course.ts):
+#   OBJ-0.2-1  define a probability density, normalise it, compute the probability of an interval
+#   OBJ-0.2-2  mean, mean of the square and standard deviation, continuous and discrete
+#   OBJ-0.2-3  explain why a zero standard deviation means every measurement gives the same value
+# No Gaussian integrals here (lesson 0.3). Keys recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0.2-normalise-exp
+    type: expr
+    objectives: [OBJ-0.2-1]
+    level: basic
+    prompt: >-
+      זמן הדעיכה $x\ge0$ של גרעין רדיואקטיבי מתפלג לפי $\rho(x)=Ce^{-x/a}$ עבור $x\ge0$ (ואפס עבור $x<0$), כאשר
+      $a>0$. מצאו את קבוע הנרמול $C$ (בעזרת a).
+    answer: '1/a'
+    answerTex: '$C=\frac1a$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int_0^\infty Ce^{-x/a}\,dx=Ca=1$, ולכן $C=\frac1a$. בדיקת יחידות: ל-$\rho$ יחידות של $1/[x]$, כמו
+      ל-$\frac1a$.
+    wrongFeedback: 'דרשו $\int_0^\infty\rho(x)\,dx=1$ ופתרו עבור $C$.'
+    commonWrong:
+      - expr: 'a'
+        feedback: >-
+          $a$ הוא האינטגרל של $e^{-x/a}$. כדי שהשטח יהיה $1$ מחלקים בו: $C=\frac1a$. בדיקה: הצפיפות צריכה לרדת
+          כשההתפלגות מתרחבת.
+        misconception: MC-c0-normalise-multiply
+    hints: ['$\int_0^\infty e^{-x/a}\,dx=a$.']
+
+  - id: Q-0.2-density-above-one
+    type: twotier
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: צפיפות הסתברות מנורמלת $\rho(x)$ של משתנה רציף מקיימת $\rho(x)\le1$ לכל $x$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\rho(x)=2$ על $[0,\frac12]$ (ואפס מחוץ לו) מנורמלת: $\int\rho\,dx=2\cdot\frac12=1$. בכל קטע צר
+          מספיק ההסתברות $\rho\,dx$ עדיין קטנה מ-1.
+      - text: נכון
+        feedback: >-
+          $\rho=2$ על $[0,\frac12]$ היא דוגמה נגדית: היא מנורמלת וגדולה מ-1. מה שחסום ב-1 הוא ההסתברות
+          $\int_a^b\rho\,dx$, לא הצפיפות.
+        misconception: MC-c0-density-is-probability
+    reasons:
+      - text: 'ההסתברות היא השטח $\int_a^b\rho\,dx$, ושטח קטן מ-1 יכול לבוא מגובה גדול על קטע צר'
+        correct: true
+        feedback: >-
+          בדיוק. $\rho$ היא הסתברות ליחידת אורך. כשמשנים את יחידת האורך (נניח ממטרים לננומטרים) גם הערך המספרי
+          של $\rho$ משתנה, ולכן אין לו חסם עליון קבוע.
+      - text: '$\rho(x)$ היא ההסתברות לקבל בדיוק את הערך $x$, וכל הסתברות קטנה מ-1'
+        feedback: >-
+          ההסתברות לקבל ערך בודד במשתנה רציף היא אפס: $\int_x^x\rho=0$. $\rho(x)$ היא צפיפות, לא הסתברות.
+        misconception: MC-c0-density-is-probability
+      - text: 'האינטגרל הכולל הוא 1, ולכן אף ערך של $\rho$ לא יכול לעלות עליו'
+        feedback: >-
+          האינטגרל חוסם את השטח, לא את הגובה: ל-$\rho=10$ על קטע באורך $0.1$ שטח $1$.
+        misconception: MC-c0-density-is-probability
+
+  - id: Q-0.2-density-units
+    type: mc
+    objectives: [OBJ-0.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\rho(x)$ היא צפיפות ההסתברות של מקום $x$ של חלקיק, כאשר $x$ נמדד בננומטרים. מהן היחידות של $\rho$?
+    choices:
+      - text: '$\mathrm{nm^{-1}}$'
+        correct: true
+        feedback: >-
+          נכון. $\int\rho\,dx=1$ חסר יחידות ו-$dx$ בננומטרים, ולכן $\rho$ ביחידות $\mathrm{nm^{-1}}$. מעבר
+          למטרים מכפיל את הערך המספרי של $\rho$ ב-$10^9$.
+      - text: 'חסרת יחידות, כמו הסתברות'
+        feedback: >-
+          חסרת יחידות היא ההסתברות $\rho\,dx$. כדי שהמכפלה ב-$dx$ (ננומטרים) תהיה חסרת יחידות, ל-$\rho$ יחידות
+          הפוכות לאורך.
+        misconception: MC-c0-density-unitless
+      - text: '$\mathrm{nm}$'
+        feedback: >-
+          אז $\int\rho\,dx$ היה ביחידות $\mathrm{nm^2}$, ולא היה יכול להיות שווה ל-$1$.
+        misconception: MC-c0-density-unitless
+
+  - id: Q-0.2-prob-below-mean
+    type: numeric
+    objectives: [OBJ-0.2-1]
+    level: basic
+    prompt: >-
+      $\rho(x)=\frac1ae^{-x/a}$ עבור $x\ge0$, וממוצע ההתפלגות $\langle x\rangle=a$. חשבו את ההסתברות $P(x<a)$, כלומר
+      למצוא ערך קטן מהממוצע. תשובה מדויקת (למשל בכתיב 1/3, e^(-2) או 1-e^(-2)).
+    answer: 0.632120558829
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1-e^{-1}\approx0.632$. $\int_0^a\frac1ae^{-x/a}\,dx=\left[-e^{-x/a}\right]_0^a=1-e^{-1}$. יותר מחצי
+      מההסתברות מתחת לממוצע: ההתפלגות אינה סימטרית, והזנב הארוך מימין מושך את הממוצע ימינה.
+    wrongFeedback: 'חשבו $\int_0^a\rho(x)\,dx$.'
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          הממוצע מחלק את ההסתברות לחצאים רק בהתפלגות סימטרית. כאן $P(x<a)=1-e^{-1}\approx0.632$.
+        misconception: MC-c0-mean-is-median
+    hints: ['פונקציה קדומה של $\frac1ae^{-x/a}$ היא $-e^{-x/a}$.']
+
+  - id: Q-0.2-discrete-std
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    level: basic
+    prompt: >-
+      מדידה נותנת $-1$ בהסתברות $\frac14$, $0$ בהסתברות $\frac14$ ו-$2$ בהסתברות $\frac12$. חשבו את סטיית התקן
+      $\sigma$. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
+    answer: 1.299038105677
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\sigma=\frac{3\sqrt3}{4}$. $\langle x\rangle=-\frac14+0+1=\frac34$, $\langle x^2\rangle=\frac14+0+2=\frac94$,
+      ולכן $\sigma^2=\frac94-\frac{9}{16}=\frac{27}{16}$.
+    wrongFeedback: 'חשבו $\langle x\rangle=\sum x_ip_i$ ו-$\langle x^2\rangle=\sum x_i^2p_i$, ואז $\sigma=\sqrt{\langle x^2\rangle-\langle x\rangle^2}$.'
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          $\frac32=\sqrt{\langle x^2\rangle}$. צריך להחסיר את $\langle x\rangle^2=\frac{9}{16}$ לפני השורש.
+        misconception: MC-c0-mean-square-vs-square-mean
+      - value: 1.6875
+        feedback: >-
+          $\frac{27}{16}$ היא השונות $\sigma^2$. סטיית התקן היא השורש שלה.
+        misconception: MC-c0-std-is-variance
+      - value: 1.247219128925
+        feedback: >-
+          $\frac{\sqrt{14}}{3}$ יוצא מממוצעים לא משוקללים ($\frac13$ לכל תוצאה). ההסתברויות אינן שוות: $2$ מופיע בחצי מהמדידות.
+        misconception: MC-c0-mean-unweighted
+    hints: ['$\sigma^2=\langle x^2\rangle-\langle x\rangle^2$.']
+
+  - id: Q-0.2-mean-not-outcome
+    type: mc
+    objectives: [OBJ-0.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מדידה נותנת $+1$ או $-1$, כל אחד בהסתברות $\frac12$. איזו טענה נכונה?
+    choices:
+      - text: 'הממוצע $0$, ואף מדידה בודדת אינה נותנת $0$'
+        correct: true
+        feedback: >-
+          נכון. $\langle x\rangle=\frac12(1)+\frac12(-1)=0$: ממוצע על פני הרבה מדידות. כל מדידה בודדת נותנת $\pm1$,
+          ו-$\sigma=1$.
+      - text: 'הממוצע $0$, ולכן $0$ היא התוצאה השכיחה ביותר'
+        feedback: >-
+          ההסתברות לקבל $0$ היא אפס: התוצאות האפשריות הן רק $\pm1$. הממוצע אינו חייב להיות תוצאה אפשרית.
+        misconception: MC-c0-mean-is-outcome
+      - text: 'הממוצע $0$ וסטיית התקן $0$, כי התוצאות מתבטלות'
+        feedback: >-
+          $\sigma^2=\langle x^2\rangle-\langle x\rangle^2=1-0=1$. התוצאות מתבטלות בממוצע, אבל כל אחת רחוקה ממנו
+          ב-$1$.
+        misconception: MC-c0-std-zero-mean-zero
+      - text: 'הממוצע $1$, כי ערך מוחלט של כל תוצאה הוא $1$'
+        feedback: >-
+          $1$ הוא $\langle|x|\rangle$, או $\sqrt{\langle x^2\rangle}$. הממוצע של $x$ עצמו הוא $0$.
+        misconception: MC-c0-mean-square-vs-square-mean
+
+  - id: Q-0.2-uniform-std
+    type: expr
+    objectives: [OBJ-0.2-2]
+    level: mid
+    prompt: >-
+      $x$ מתפלג אחיד בקטע $[0,L]$. חשבו את סטיית התקן $\sigma$ (בעזרת L).
+    answer: 'L/(2*sqrt(3))'
+    answerTex: '$\sigma=\frac{L}{2\sqrt3}=\frac{L}{\sqrt{12}}$'
+    variables: [L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\rho=\frac1L$, $\langle x\rangle=\frac L2$, $\langle x^2\rangle=\frac1L\int_0^Lx^2dx=\frac{L^2}{3}$, ולכן
+      $\sigma^2=\frac{L^2}{3}-\frac{L^2}{4}=\frac{L^2}{12}$.
+    wrongFeedback: 'חשבו $\langle x\rangle$ ו-$\langle x^2\rangle$ עם $\rho=\frac1L$, ואז $\sigma=\sqrt{\langle x^2\rangle-\langle x\rangle^2}$.'
+    commonWrong:
+      - expr: 'L/sqrt(3)'
+        feedback: >-
+          $\frac{L}{\sqrt3}=\sqrt{\langle x^2\rangle}$, בלי להחסיר את $\langle x\rangle^2=\frac{L^2}{4}$.
+        misconception: MC-c0-mean-square-vs-square-mean
+      - expr: 'L^2/12'
+        feedback: >-
+          זו השונות. היחידות מסגירות: ל-$\sigma$ יחידות של אורך, ל-$\frac{L^2}{12}$ יחידות של אורך בריבוע.
+        misconception: MC-c0-std-is-variance
+    hints: ['$\int_0^Lx^2\,dx=\frac{L^3}{3}$.']
+
+  - id: Q-0.2-std-zero-claim
+    type: twotier
+    objectives: [OBJ-0.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      למשתנה בדיד עם תוצאות $x_i$ והסתברויות $p_i>0$ סטיית התקן $\sigma=0$. נכון או לא נכון: כל מדידה נותנת את
+      אותו ערך, $\langle x\rangle$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. אין פיזור: יש רק תוצאה אחת אפשרית, והיא בהכרח הממוצע.
+      - text: לא נכון
+        feedback: >-
+          נסו לבנות דוגמה נגדית: כל תוצאה $x_i\ne\langle x\rangle$ עם $p_i>0$ תורמת $p_i(x_i-\langle x\rangle)^2>0$
+          ל-$\sigma^2$, ואז $\sigma>0$.
+        misconception: MC-c0-small-spread-is-zero
+    reasons:
+      - text: '$\sigma^2=\sum_ip_i(x_i-\langle x\rangle)^2$ הוא סכום של איברים אי-שליליים, ולכן כל איבר אפס'
+        correct: true
+        feedback: >-
+          בדיוק. מאחר ש-$p_i>0$, האיבר ה-$i$ מתאפס רק כש-$x_i=\langle x\rangle$. לכן לכל התוצאות האפשריות אותו ערך.
+      - text: '$\sigma=0$ פירושו ש-$\langle x\rangle=0$'
+        feedback: >-
+          התוצאה הוודאית $5$ נותנת $\sigma=0$ ו-$\langle x\rangle=5$. סטיית התקן מודדת פיזור סביב הממוצע, לא את
+          גודלו.
+        misconception: MC-c0-std-zero-mean-zero
+      - text: 'ההתפלגות סימטרית סביב הממוצע, ולכן הסטיות מתבטלות'
+        feedback: >-
+          הסטיות $x_i-\langle x\rangle$ מתבטלות בממוצע תמיד: $\langle x-\langle x\rangle\rangle=0$ לכל התפלגות.
+          לכן $\sigma$ מוגדר עם ריבוע, ושם אין ביטולים.
+        misconception: MC-c0-deviations-cancel
+
+  - id: Q-0.2-which-zero-std
+    type: multi
+    objectives: [OBJ-0.2-3]
+    qualitative: true
+    level: mid
+    prompt: 'סמנו את כל ההתפלגויות שסטיית התקן שלהן היא בדיוק אפס.'
+    choices:
+      - text: 'מדידה שנותנת תמיד $5$'
+        correct: true
+        feedback: 'נכון: תוצאה אחת בהסתברות $1$, $\langle x\rangle=5$ ו-$\langle x^2\rangle=25=\langle x\rangle^2$.'
+      - text: 'מדידה שנותנת $0$ בהסתברות $1$'
+        correct: true
+        feedback: 'נכון: גם כאן תוצאה אחת. שימו לב שזה אינו קשור לכך שהערך $0$.'
+      - text: 'התפלגות אחידה בקטע $[0,10^{-6}]$'
+        feedback: >-
+          $\sigma=\frac{10^{-6}}{2\sqrt3}\approx2.9\times10^{-7}$: קטנה מאוד, אבל לא אפס. לכל התפלגות רציפה
+          יש $\sigma>0$.
+        misconception: MC-c0-small-spread-is-zero
+      - text: 'תוצאות $\pm1$ בהסתברות חצי כל אחת'
+        feedback: >-
+          הממוצע $0$, אבל $\sigma=1$: כל תוצאה רחוקה $1$ מהממוצע.
+        misconception: MC-c0-std-zero-mean-zero
+      - text: 'תוצאות $3$ ו-$3.001$ בהסתברות חצי כל אחת'
+        feedback: >-
+          $\sigma=0.0005$: שתי תוצאות שונות, גם אם קרובות, נותנות פיזור חיובי.
+        misconception: MC-c0-small-spread-is-zero
+
+  - id: Q-0.2-std-zero-proof
+    type: rank
+    objectives: [OBJ-0.2-3]
+    level: mid
+    prompt: >-
+      הוכחה: אם למשתנה בדיד עם תוצאות $x_i$ והסתברויות $p_i>0$ מתקיים $\sigma=0$, אז כל מדידה נותנת $\langle x\rangle$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: def
+        label: 'כותבים את השונות כממוצע של ריבוע הסטייה: $\sigma^2=\sum_ip_i(x_i-\langle x\rangle)^2$.'
+      - id: nonneg
+        label: 'כל איבר בסכום אי-שלילי, כי $p_i>0$ ו-$(x_i-\langle x\rangle)^2\ge0$.'
+      - id: each
+        label: 'סכום של איברים אי-שליליים שווה $0$ רק אם כל איבר $0$.'
+      - id: cancel
+        label: 'מחלקים ב-$p_i>0$: $(x_i-\langle x\rangle)^2=0$, כלומר $x_i=\langle x\rangle$ לכל $i$.'
+      - id: done
+        label: 'לכן לתוצאה היחידה שהסתברותה חיובית יש הערך $\langle x\rangle$, וכל מדידה נותנת אותו.'
+    order: [def, nonneg, each, cancel, done]
+    correctFeedback: >-
+      נכון. ההוכחה נשענת על כך ש-$\sigma^2$ הוא ממוצע של ריבועים. לכן משתמשים בהגדרה
+      $\sigma^2=\langle(x-\langle x\rangle)^2\rangle$, ולא בנוסחה השקולה $\langle x^2\rangle-\langle x\rangle^2$.
+    wrongFeedback: >-
+      מתחילים מההגדרה של $\sigma^2$ כסכום, מראים שכל איבר אי-שלילי, ומסיקים שכל איבר מתאפס.
+
+  - id: Q-0.2-sine-square-x2
+    type: expr
+    objectives: [OBJ-0.2-2]
+    level: exam
+    prompt: >-
+      צפיפות ההסתברות של מקום $x$ היא $\rho(x)=\frac2L\sin^2\frac{\pi x}{L}$ עבור $0\le x\le L$ (ואפס מחוץ לקטע). היא
+      מנורמלת ו-$\langle x\rangle=\frac L2$. חשבו את $\langle x^2\rangle$ (בעזרת L ו-pi).
+    answer: 'L^2*(1/3 - 1/(2*pi^2))'
+    answerTex: '$\langle x^2\rangle=L^2\left(\frac13-\frac{1}{2\pi^2}\right)\approx0.283L^2$'
+    variables: [L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\sin^2u=\frac{1-\cos2u}{2}$, ולכן $\langle x^2\rangle=\frac1L\int_0^Lx^2dx-\frac1L\int_0^Lx^2\cos\frac{2\pi x}{L}dx=\frac{L^2}{3}-\frac{L^2}{2\pi^2}$
+      (באינטגרל השני שתי אינטגרציות בחלקים). בדיקה: $\sigma^2=\langle x^2\rangle-\frac{L^2}{4}=L^2\left(\frac1{12}-\frac1{2\pi^2}\right)>0$.
+    wrongFeedback: >-
+      כתבו $\sin^2\frac{\pi x}{L}=\frac12\left(1-\cos\frac{2\pi x}{L}\right)$ וחשבו את $\int_0^Lx^2\cos\frac{2\pi x}{L}\,dx$
+      בשתי אינטגרציות בחלקים.
+    commonWrong:
+      - expr: 'L^2/4'
+        feedback: >-
+          $\frac{L^2}{4}=\langle x\rangle^2$. ממוצע הריבוע גדול ממנו תמיד, ההפרש הוא $\sigma^2>0$.
+        misconception: MC-c0-mean-square-vs-square-mean
+      - expr: 'L^2/3'
+        feedback: >-
+          $\frac{L^2}{3}=\frac1L\int_0^Lx^2dx$ ממצע את $x^2$ במשקל אחיד $\frac1L$ במקום במשקל $\rho(x)$; זה מה שיוצא
+          אם משמיטים את $\int_0^Lx^2\cos\frac{2\pi x}{L}dx$, שאינו אפס כי $x^2$ משתנה לאורך המחזור. הצפיפות מרוכזת
+          יותר באמצע, ולכן $\langle x^2\rangle$ קטן יותר: חסר האיבר $-\frac{L^2}{2\pi^2}$.
+        misconception: MC-c0-mean-unweighted
+    hints: ['$\int_0^Lx^2\cos\frac{2\pi x}{L}\,dx=\frac{L^3}{2\pi^2}$.']
+
+  - id: Q-0.2-gamma-std
+    type: expr
+    objectives: [OBJ-0.2-1, OBJ-0.2-2]
+    level: exam
+    prompt: >-
+      $\rho(x)=\frac{x}{a^2}e^{-x/a}$ עבור $x\ge0$ (ואפס עבור $x<0$), $a>0$. ודאו שהיא מנורמלת וחשבו את סטיית
+      התקן $\sigma$ (בעזרת a).
+    answer: 'sqrt(2)*a'
+    answerTex: '$\sigma=\sqrt2\,a$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. עם $\int_0^\infty x^ne^{-x/a}dx=n!\,a^{n+1}$: הנרמול $\frac{1!\,a^2}{a^2}=1$, $\langle x\rangle=\frac{2!\,a^3}{a^2}=2a$,
+      $\langle x^2\rangle=\frac{3!\,a^4}{a^2}=6a^2$, ולכן $\sigma^2=6a^2-4a^2=2a^2$.
+    wrongFeedback: >-
+      השתמשו ב-$\int_0^\infty x^ne^{-x/a}\,dx=n!\,a^{n+1}$ לחישוב $\langle x\rangle$ ו-$\langle x^2\rangle$.
+    commonWrong:
+      - expr: 'sqrt(6)*a'
+        feedback: >-
+          $\sqrt6a=\sqrt{\langle x^2\rangle}$. חסרה ההחסרה של $\langle x\rangle^2=4a^2$.
+        misconception: MC-c0-mean-square-vs-square-mean
+      - expr: '2*a^2'
+        feedback: 'זו השונות $\sigma^2$; סטיית התקן היא השורש.'
+        misconception: MC-c0-std-is-variance
+    hints: ['$\int_0^\infty x^ne^{-x/a}\,dx=n!\,a^{n+1}$.']
+
+  - id: Q-0.2-two-outcomes
+    type: expr
+    objectives: [OBJ-0.2-2, OBJ-0.2-3]
+    level: exam
+    prompt: >-
+      מדידה נותנת $L$ בהסתברות $p$ ו-$0$ בהסתברות $1-p$. חשבו את סטיית התקן $\sigma$ (בעזרת L ו-p), ובדקו מתי היא
+      מתאפסת.
+    answer: 'L*sqrt(p*(1-p))'
+    answerTex: '$\sigma=L\sqrt{p(1-p)}$'
+    variables: [L, p]
+    domain: [0.1, 0.9]
+    correctFeedback: >-
+      נכון. $\langle x\rangle=pL$, $\langle x^2\rangle=pL^2$, ולכן $\sigma^2=pL^2-p^2L^2=L^2p(1-p)$. היא מתאפסת רק
+      כש-$p=0$ או $p=1$, כלומר כשהתוצאה ודאית, והיא מרבית ב-$p=\frac12$.
+    wrongFeedback: 'חשבו $\langle x\rangle$ ו-$\langle x^2\rangle$ משתי התוצאות.'
+    commonWrong:
+      - expr: 'L*sqrt(p)'
+        feedback: >-
+          $L\sqrt p=\sqrt{\langle x^2\rangle}$. בלי להחסיר את $\langle x\rangle^2$, $\sigma$ לא היה מתאפס ב-$p=1$, כשהתוצאה
+          ודאית.
+        misconception: MC-c0-mean-square-vs-square-mean
+      - expr: 'L^2*p*(1-p)'
+        feedback: 'זו השונות; סטיית התקן היא השורש, ביחידות של $L$.'
+        misconception: MC-c0-std-is-variance
+    hints: ['$x^2$ מקבל את הערכים $L^2$ ו-$0$.']

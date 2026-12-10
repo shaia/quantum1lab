@@ -1,0 +1,399 @@
+# Lesson 0.4 — the Fourier transform.
+# Objectives (src/course.ts):
+#   OBJ-0.4-1  transforms of simple functions: a Gaussian, a step (box) function
+#   OBJ-0.4-2  the transform of a plane wave is a delta; Parseval's theorem
+#   OBJ-0.4-3  the width relation: the narrower the function, the wider its transform
+# Convention (symmetric, stated in every prompt that needs it):
+#   F(k) = (2 pi)^(-1/2) * integral f(x) e^{-ikx} dx,  f(x) = (2 pi)^(-1/2) * integral F(k) e^{ikx} dk.
+# Keys recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0.4-box-transform
+    type: expr
+    objectives: [OBJ-0.4-1]
+    level: basic
+    prompt: >-
+      $f(x)=1$ עבור $|x|<a$ ו-$f(x)=0$ אחרת ($a>0$). חשבו את ההתמרה
+      $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)e^{-ikx}dx$ עבור $k\ne0$ (בעזרת k, a ו-pi).
+    answer: 'sqrt(2/pi)*sin(k*a)/k'
+    answerTex: '$\tilde f(k)=\sqrt{\frac{2}{\pi}}\,\frac{\sin ka}{k}$'
+    variables: [k, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{1}{\sqrt{2\pi}}\int_{-a}^{a}e^{-ikx}dx=\frac{1}{\sqrt{2\pi}}\cdot\frac{e^{ika}-e^{-ika}}{ik}=\frac{1}{\sqrt{2\pi}}\cdot\frac{2\sin ka}{k}$.
+      בדיקה: כש-$k\to0$ מתקבל $\sqrt{\frac2\pi}\,a=\frac{2a}{\sqrt{2\pi}}$, השטח חלקי $\sqrt{2\pi}$.
+    wrongFeedback: 'חשבו $\int_{-a}^ae^{-ikx}dx$ והשתמשו ב-$e^{i\theta}-e^{-i\theta}=2i\sin\theta$.'
+    commonWrong:
+      - expr: '2*sin(k*a)/k'
+        feedback: 'חסר הגורם $\frac{1}{\sqrt{2\pi}}$ שבהגדרת ההתמרה.'
+        misconception: MC-c0-fourier-prefactor
+    hints: ['$\int_{-a}^ae^{-ikx}dx=\left[\frac{e^{-ikx}}{-ik}\right]_{-a}^{a}$.']
+
+  - id: Q-0.4-value-at-zero
+    type: mc
+    objectives: [OBJ-0.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$, מהו $\tilde f(0)$?
+    choices:
+      - text: '$\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}f(x)\,dx$'
+        correct: true
+        feedback: >-
+          נכון. ב-$k=0$ הגורם $e^{-ikx}=1$, ונשאר השטח מתחת ל-$f$. זו בדיקה מהירה לכל התמרה שמחשבים.
+      - text: '$f(0)$'
+        feedback: >-
+          $\tilde f(0)$ תלוי בכל ערכי $f$, לא בערך שלה בנקודה אחת. לגאוסיאן $e^{-x^2/2b^2}$: $f(0)=1$ אבל
+          $\tilde f(0)=b$.
+        misconception: MC-c0-fourier-pointwise
+      - text: '$\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}|f(x)|^2\,dx$'
+        feedback: >-
+          הריבוע מופיע במשפט פרסבל, $\int|f|^2dx=\int|\tilde f|^2dk$, ולא בערך של ההתמרה. ההתמרה לינארית ב-$f$.
+        misconception: MC-c0-parseval-no-square
+
+  - id: Q-0.4-plane-wave-delta
+    type: mc
+    objectives: [OBJ-0.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מהי ההתמרה של הגל המישורי $f(x)=e^{ik_0x}$ בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$?
+      (השתמשו ב-$\int_{-\infty}^{\infty}e^{iqx}dx=2\pi\,\delta(q)$.)
+    choices:
+      - text: '$\sqrt{2\pi}\,\delta(k-k_0)$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{\sqrt{2\pi}}\int e^{-i(k-k_0)x}dx=\frac{2\pi}{\sqrt{2\pi}}\delta(k-k_0)$. גל עם מספר גל
+          אחד בדיוק: כל המשקל ב-$k=k_0$.
+      - text: '$\sqrt{2\pi}\,\delta(k+k_0)$'
+        feedback: >-
+          המעריך הוא $e^{ik_0x}e^{-ikx}=e^{-i(k-k_0)x}$, שמתאפס בפאזה ב-$k=k_0$. ההתמרה ההפוכה של
+          $\sqrt{2\pi}\delta(k-k_0)$ מחזירה $e^{ik_0x}$.
+        misconception: MC-c0-fourier-sign
+      - text: 'גאוסיאן צר סביב $k_0$'
+        feedback: >-
+          גאוסיאן היה מתאים לחבילת גלים שדועכת ב-$x$. לפי פרסבל, התמרה גאוסית נותנת $\int|f|^2dx=\int|\tilde f|^2dk$
+          סופי, אבל ל-$e^{ik_0x}$ ערך מוחלט $1$ בכל מקום ו-$\int|f|^2dx=\infty$. לכן ההתמרה שלו אינה פונקציה רגילה
+          אלא דלתא.
+        misconception: MC-c0-plane-wave-normalisable
+      - text: '$\frac{1}{\sqrt{2\pi}}$, קבוע'
+        feedback: >-
+          זו ההתמרה של $\delta(x)$, בכיוון ההפוך: דלתא ב-$x$ מתפרסת על כל ה-$k$, וגל מישורי מתפרס על כל ה-$x$
+          ומתרכז ב-$k$.
+        misconception: MC-c0-fourier-width-same
+
+  - id: Q-0.4-parseval-statement
+    type: mc
+    objectives: [OBJ-0.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בקונבנציה הסימטרית $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$, מה אומר משפט פרסבל?
+    choices:
+      - text: '$\int_{-\infty}^{\infty}|f(x)|^2dx=\int_{-\infty}^{\infty}|\tilde f(k)|^2dk$'
+        correct: true
+        feedback: >-
+          נכון. לכן אם $|f|^2$ צפיפות מנורמלת, גם $|\tilde f|^2$ מנורמלת: זו הסיבה לבחור בקונבנציה הסימטרית.
+      - text: '$\int|f(x)|^2dx=2\pi\int|\tilde f(k)|^2dk$'
+        feedback: >-
+          גורם $2\pi$ מופיע רק בקונבנציה שבה ההתמרה בלי גורם וההפוכה עם $\frac{1}{2\pi}$. כאן הגורמים מחולקים
+          שווה, $\frac{1}{\sqrt{2\pi}}$ לכל כיוון.
+        misconception: MC-c0-parseval-2pi
+      - text: '$\int f(x)\,dx=\int\tilde f(k)\,dk$'
+        feedback: >-
+          $\int f\,dx=\sqrt{2\pi}\tilde f(0)$ ו-$\int\tilde f\,dk=\sqrt{2\pi}f(0)$, שונים בדרך כלל. לגאוסיאן
+          $e^{-x^2/2b^2}$: $b\sqrt{2\pi}$ לעומת $\sqrt{2\pi}$.
+        misconception: MC-c0-parseval-no-square
+      - text: '$|f(x)|=|\tilde f(x)|$ לכל $x$'
+        feedback: >-
+          פרסבל משווה אינטגרלים, לא ערכים נקודתיים. לקופסה ברוחב $2a$, $|\tilde f|$ היא $\left|\frac{\sin ka}{k}\right|$ עד כדי קבוע, שונה לגמרי.
+        misconception: MC-c0-fourier-pointwise
+
+  - id: Q-0.4-width-compare
+    type: mc
+    objectives: [OBJ-0.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לשלושה גאוסיאנים $f_b(x)=e^{-x^2/2b^2}$ עם $b=0.5$, $b=1$ ו-$b=2$. לאיזה מהם ההתמרה הצרה ביותר?
+    choices:
+      - text: '$b=2$'
+        correct: true
+        feedback: >-
+          נכון. $\tilde f_b(k)=b\,e^{-b^2k^2/2}$, ברוחב $\frac1b$: הרחב ביותר ב-$x$ הוא הצר ביותר ב-$k$.
+      - text: '$b=0.5$'
+        feedback: >-
+          $f_{0.5}$ הצר ביותר ב-$x$, ולכן ההתמרה שלו הרחבה ביותר, ברוחב $\frac{1}{0.5}=2$. ההתמרה הופכת רוחבים.
+        misconception: MC-c0-fourier-width-same
+      - text: 'לשלושתם אותו רוחב, כי ההתמרה של גאוסיאן היא גאוסיאן'
+        feedback: >-
+          הצורה נשמרת, אבל הרוחב מתהפך: $b\to\frac1b$.
+        misconception: MC-c0-fourier-width-same
+
+  - id: Q-0.4-step-exponential
+    type: expr
+    objectives: [OBJ-0.4-1]
+    level: mid
+    prompt: >-
+      $f(x)=e^{-ax}$ עבור $x>0$ ו-$f(x)=0$ עבור $x<0$ (אקספוננט כפול פונקציית מדרגה, $a>0$). חשבו את $|\tilde f(k)|^2$
+      בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$ (בעזרת a, k ו-pi).
+    answer: '1/(2*pi*(a^2+k^2))'
+    answerTex: '$\tilde f(k)=\frac{1}{\sqrt{2\pi}(a+ik)}$, $|\tilde f(k)|^2=\frac{1}{2\pi(a^2+k^2)}$'
+    variables: [a, k]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int_0^\infty e^{-(a+ik)x}dx=\frac{1}{a+ik}$, ו-$\left|\frac{1}{a+ik}\right|^2=\frac{1}{(a+ik)(a-ik)}=\frac{1}{a^2+k^2}$.
+      ההתמרה עצמה מרוכבת, למרות ש-$f$ ממשית, כי $f$ אינה זוגית.
+    wrongFeedback: 'חשבו את $\int_0^\infty e^{-(a+ik)x}dx$, ואז $|z|^2=zz^*$.'
+    commonWrong:
+      - expr: '1/(2*pi*(a+k)^2)'
+        feedback: >-
+          $|a+ik|^2=a^2+k^2$, לא $(a+k)^2$: החלק הממשי והמדומה ניצבים.
+        misconception: MC-c0-moduli-add
+      - expr: '1/(a^2+k^2)'
+        feedback: 'חסר הגורם $\left(\frac{1}{\sqrt{2\pi}}\right)^2=\frac{1}{2\pi}$.'
+        misconception: MC-c0-fourier-prefactor
+    hints: ['$e^{-(a+ik)x}\to0$ כש-$x\to\infty$, כי $a>0$.']
+
+  - id: Q-0.4-gauss-transform
+    type: expr
+    objectives: [OBJ-0.4-1]
+    level: mid
+    prompt: >-
+      חשבו את ההתמרה של $f(x)=e^{-x^2/2b^2}$ ($b>0$) בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$
+      (בעזרת b ו-k). היעזרו ב-$\int e^{-\alpha x^2+\beta x}dx=\sqrt{\pi/\alpha}\,e^{\beta^2/4\alpha}$, נכון גם עבור $\beta$ מרוכב.
+    answer: 'b*exp(-b^2*k^2/2)'
+    answerTex: '$\tilde f(k)=b\,e^{-b^2k^2/2}$'
+    variables: [b, k]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\alpha=\frac{1}{2b^2}$, $\beta=-ik$: $\sqrt{2\pi b^2}\,e^{(-ik)^2b^2/2}=b\sqrt{2\pi}\,e^{-b^2k^2/2}$, ואחרי
+      החלוקה ב-$\sqrt{2\pi}$ נשאר $b\,e^{-b^2k^2/2}$. גאוסיאן ברוחב $\frac1b$.
+    wrongFeedback: 'הציבו $\alpha=\frac{1}{2b^2}$ ו-$\beta=-ik$, וזכרו $(-ik)^2=-k^2$.'
+    commonWrong:
+      - expr: 'b*exp(-k^2/(2*b^2))'
+        feedback: >-
+          הרוחב לא מתהפך כך: $\frac{\beta^2}{4\alpha}=\frac{-k^2}{4/(2b^2)}=-\frac{b^2k^2}{2}$. גאוסיאן רחב ב-$x$
+          צר ב-$k$.
+        misconception: MC-c0-fourier-width-same
+      - expr: 'sqrt(2*pi)*b*exp(-b^2*k^2/2)'
+        feedback: 'זה האינטגרל לפני החלוקה ב-$\sqrt{2\pi}$ שבהגדרה.'
+        misconception: MC-c0-fourier-prefactor
+      - expr: 'b*exp(b^2*k^2/2)'
+        feedback: >-
+          $(-ik)^2=-k^2$. בדיקה: ההתמרה של פונקציה אינטגרבילית חסומה, $|\tilde f|\le\frac{1}{\sqrt{2\pi}}\int|f|=b$.
+        misconception: MC-c0-i-squared-plus
+    hints: ['$\beta=-ik$.']
+
+  - id: Q-0.4-gauss-derivation
+    type: rank
+    objectives: [OBJ-0.4-1]
+    level: mid
+    prompt: >-
+      גזירה: ההתמרה של $f(x)=e^{-x^2/2b^2}$ היא $\tilde f(k)=b\,e^{-b^2k^2/2}$ (בקונבנציה הסימטרית).
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: write
+        label: 'כותבים $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int e^{-x^2/2b^2-ikx}dx$: מעריך ריבועי ב-$x$.'
+      - id: square
+        label: 'משלימים לריבוע: $-\frac{x^2}{2b^2}-ikx=-\frac{1}{2b^2}(x+ikb^2)^2-\frac{b^2k^2}{2}$.'
+      - id: shift
+        label: 'הזזה (מרוכבת) של משתנה האינטגרציה אינה משנה את האינטגרל הגאוסי: $\int e^{-(x+ikb^2)^2/2b^2}dx=b\sqrt{2\pi}$.'
+      - id: collect
+        label: 'מקבלים $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\,b\sqrt{2\pi}\,e^{-b^2k^2/2}=b\,e^{-b^2k^2/2}$.'
+      - id: check
+        label: 'בדיקה: $\tilde f(0)=b=\frac{1}{\sqrt{2\pi}}\int f\,dx$, והרוחב ב-$k$ הוא $\frac1b$.'
+    order: [write, square, shift, collect, check]
+    correctFeedback: >-
+      נכון. ההשלמה לריבוע עם מקדם מרוכב היא הכלי של שיעור 0.3; כל התלות ב-$k$ נשארת בקבוע $e^{-b^2k^2/2}$.
+    wrongFeedback: 'כותבים את האינטגרל, משלימים לריבוע, משתמשים באינטגרל הגאוסי המוזז, ורק אז בודקים.'
+
+  - id: Q-0.4-real-transform
+    type: twotier
+    objectives: [OBJ-0.4-1]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: ההתמרה של כל פונקציה ממשית $f$ היא פונקציה ממשית של $k$.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. דוגמה נגדית: $f=e^{-x}$ עבור $x>0$ (ואפס אחרת) נותנת $\tilde f(k)=\frac{1}{\sqrt{2\pi}(1+ik)}$, מרוכבת.
+      - text: נכון
+        feedback: >-
+          הגאוסיאן והקופסה הסימטרית אכן נותנים התמרות ממשיות, אבל הם זוגיים. $e^{-x}$ עבור $x>0$ נותנת
+          $\frac{1}{\sqrt{2\pi}(1+ik)}$.
+        misconception: MC-c0-fourier-real-to-real
+    reasons:
+      - text: '$e^{-ikx}=\cos kx-i\sin kx$; החלק המדומה $-\frac{1}{\sqrt{2\pi}}\int f\sin kx\,dx$ מתאפס רק כש-$f$ זוגית (לכל $k$)'
+        correct: true
+        feedback: >-
+          בדיוק. לפונקציה ממשית מתקיים רק $\tilde f(-k)=\tilde f(k)^*$; ממשית וזוגית נותנת התמרה ממשית וזוגית.
+      - text: 'האינטגרל של פונקציה ממשית הוא מספר ממשי'
+        feedback: >-
+          האינטגרנד הוא $f(x)e^{-ikx}$, ולא $f$: הוא מרוכב גם כש-$f$ ממשית.
+        misconception: MC-c0-fourier-real-to-real
+
+  - id: Q-0.4-plane-wave-norm
+    type: twotier
+    objectives: [OBJ-0.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אפשר לבחור קבוע $A\ne0$ כך ש-$\int_{-\infty}^{\infty}|Ae^{ik_0x}|^2dx=1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $|Ae^{ik_0x}|^2=|A|^2$ בכל $x$, והאינטגרל על כל הישר אינסופי לכל $A\ne0$.
+      - text: נכון
+        feedback: >-
+          $|e^{ik_0x}|=1$, ולכן האינטגרנד הוא הקבוע $|A|^2$: האינטגרל על ישר אינסופי מתבדר. גל מישורי אינו
+          צפיפות מנורמלת.
+        misconception: MC-c0-plane-wave-normalisable
+    reasons:
+      - text: 'הערך המוחלט של גל מישורי קבוע, וההתמרה שלו היא דלתא, שגם הריבוע שלה אינו אינטגרבילי'
+        correct: true
+        feedback: >-
+          בדיוק, ומשפט פרסבל עקבי: אינסוף בשני האגפים. כדי לנרמל צריך חבילת גלים, צירוף של גלים מישוריים עם
+          התמרה ברוחב סופי.
+      - text: 'כל פונקציה חסומה אינטגרבילית על הישר'
+        feedback: >-
+          חסימות אינה מספיקה על תחום אינסופי: $\int_{-\infty}^\infty1\,dx=\infty$. צריך דעיכה בזנבות.
+        misconception: MC-c0-plane-wave-normalisable
+      - text: 'הפאזה $e^{ik_0x}$ מתנדנדת ומבטלת את עצמה באינטגרל'
+        feedback: >-
+          ב-$\int|f|^2$ הפאזה נעלמת לגמרי: $|e^{ik_0x}|^2=1$. ביטולים קורים ב-$\int e^{ik_0x}dx$, לא ב-$\int|e^{ik_0x}|^2dx$.
+        misconception: MC-c0-modsq-without-conjugate
+
+  - id: Q-0.4-cos-transform
+    type: mc
+    objectives: [OBJ-0.4-2]
+    level: mid
+    prompt: >-
+      מהי ההתמרה של $f(x)=\cos(k_0x)$, $k_0>0$, בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$?
+    choices:
+      - text: '$\sqrt{\frac{\pi}{2}}\left[\delta(k-k_0)+\delta(k+k_0)\right]$'
+        correct: true
+        feedback: >-
+          נכון. $\cos k_0x=\frac{e^{ik_0x}+e^{-ik_0x}}{2}$, וכל אקספוננט נותן $\sqrt{2\pi}\,\delta(k\mp k_0)$; חצי
+          מ-$\sqrt{2\pi}$ הוא $\sqrt{\pi/2}$.
+      - text: '$\sqrt{2\pi}\,\delta(k-k_0)$'
+        feedback: >-
+          זו ההתמרה של $e^{ik_0x}$ בלבד. הקוסינוס הוא חצי סכום של $e^{ik_0x}$ ו-$e^{-ik_0x}$, ולכן יש לו גם רכיב
+          ב-$k=-k_0$.
+        misconception: MC-c0-cos-single-exponential
+      - text: '$\sqrt{\frac{\pi}{2}}\left[\delta(k-k_0)-\delta(k+k_0)\right]$'
+        feedback: >-
+          ההפרש מתאים ל-$\frac{e^{ik_0x}-e^{-ik_0x}}{2}=i\sin k_0x$. בקוסינוס שני האקספוננטים באים עם פלוס.
+        misconception: MC-c0-fourier-sign
+      - text: '$\sqrt{2\pi}\,\delta(k)$'
+        feedback: >-
+          זו ההתמרה של הקבוע $1$ ($k_0=0$). לקוסינוס יש מספרי גל $\pm k_0$, ולכן הקוצים שם.
+        misconception: MC-c0-cos-single-exponential
+
+  - id: Q-0.4-squeeze
+    type: twotier
+    objectives: [OBJ-0.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $g(x)=f(2x)$. נכון או לא נכון: ההתמרה $\tilde g$ צרה פי $2$ מ-$\tilde f$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\tilde g(k)=\frac12\tilde f\left(\frac k2\right)$: רחבה פי $2$ ונמוכה פי $2$.
+      - text: נכון
+        feedback: >-
+          בדקו עם גאוסיאן: $f=e^{-x^2/2}$, $g=e^{-2x^2}=e^{-x^2/2(1/2)^2}$ עם $b=\frac12$, וההתמרה ברוחב $\frac1b=2$, רחבה פי $2$.
+        misconception: MC-c0-fourier-width-same
+    reasons:
+      - text: 'ההצבה $u=2x$ נותנת $\tilde g(k)=\frac{1}{2\sqrt{2\pi}}\int f(u)e^{-i(k/2)u}du=\frac12\tilde f(k/2)$'
+        correct: true
+        feedback: >-
+          בדיוק. ערך ש-$\tilde f$ מקבלת ב-$k$ מתקבל ב-$\tilde g$ ב-$2k$: הכיווץ ב-$x$ הוא מתיחה ב-$k$.
+      - text: 'צמצום ב-$x$ מצמצם כל מבנה, ולכן גם את ההתמרה'
+        feedback: >-
+          פונקציה צרה משתנה מהר, ולכן צריך מספרי גל גבוהים יותר כדי לבנות אותה: ההתמרה מתרחבת.
+        misconception: MC-c0-fourier-width-same
+      - text: 'לפי פרסבל $\int|\tilde g|^2=\int|\tilde f|^2$, ולכן הרוחבים שווים'
+        feedback: >-
+          $\int|g|^2dx=\frac12\int|f|^2dx$, ולכן גם האינטגרלים לא שווים. פרסבל משווה את $g$ להתמרה שלה, לא את $g$ ל-$f$.
+        misconception: MC-c0-parseval-no-square
+
+  - id: Q-0.4-box-first-zero
+    type: expr
+    objectives: [OBJ-0.4-1, OBJ-0.4-3]
+    level: mid
+    prompt: >-
+      ההתמרה של הקופסה $f(x)=1$ עבור $|x|<a$ (ואפס אחרת) היא $\tilde f(k)=\sqrt{\frac2\pi}\frac{\sin ka}{k}$. באיזה
+      $k>0$ היא מתאפסת בפעם הראשונה? (בעזרת a ו-pi)
+    answer: 'pi/a'
+    answerTex: '$k_1=\frac{\pi}{a}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\sin ka=0$ בפעם הראשונה ב-$ka=\pi$ (ב-$k\to0$ ההתמרה $\sqrt{2/\pi}\,a\ne0$). רוחב הקופסה $2a$ ורוחב השיא
+      המרכזי $\frac{2\pi}{a}$: המכפלה $4\pi$, קבועה. קופסה צרה, שיא רחב.
+    wrongFeedback: 'פתרו $\sin ka=0$ עם $k>0$.'
+    commonWrong:
+      - expr: 'pi*a'
+        feedback: >-
+          $k=\pi a$ היה אומר שקופסה רחבה נותנת שיא רחב. האפס הוא ב-$ka=\pi$: $k=\frac{\pi}{a}$, יורד כש-$a$ גדל.
+        misconception: MC-c0-fourier-width-same
+    hints: ['$\sin\theta=0$ ב-$\theta=\pi$.']
+
+  - id: Q-0.4-parseval-integral
+    type: numeric
+    objectives: [OBJ-0.4-1, OBJ-0.4-2]
+    level: exam
+    prompt: >-
+      ההתמרה של $f(x)=e^{-|x|}$ בקונבנציה הסימטרית היא $\tilde f(k)=\sqrt{\frac2\pi}\,\frac{1}{1+k^2}$. השתמשו במשפט
+      פרסבל כדי לחשב את $\int_{-\infty}^{\infty}\frac{dk}{(1+k^2)^2}$. תשובה מדויקת (למשל בכתיב pi/4, 2pi או 3/2).
+    answer: 1.570796326795
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac\pi2$. $\int|f|^2dx=\int e^{-2|x|}dx=1$, ו-$\int|\tilde f|^2dk=\frac2\pi\int\frac{dk}{(1+k^2)^2}$. השוויון
+      נותן $\frac\pi2$, בלי לחשב את האינטגרל ב-$k$ ישירות.
+    wrongFeedback: >-
+      חשבו את $\int e^{-2|x|}dx$ ואת $|\tilde f|^2=\frac2\pi\frac{1}{(1+k^2)^2}$, והשוו לפי פרסבל.
+    commonWrong:
+      - value: 3.14159265359
+        feedback: >-
+          $\pi$ יוצא אם משווים ל-$\int|f|\,dx=\int e^{-|x|}dx=2$ במקום ל-$\int|f|^2dx=\int e^{-2|x|}dx=1$.
+        misconception: MC-c0-parseval-no-square
+      - value: 0.25
+        feedback: >-
+          $\frac14$ יוצא מ-$\tilde f=\frac{2}{1+k^2}$, בלי $\frac{1}{\sqrt{2\pi}}$: $4\int\frac{dk}{(1+k^2)^2}=1$. עם
+          הקונבנציה הסימטרית $|\tilde f|^2=\frac2\pi\frac{1}{(1+k^2)^2}$.
+        misconception: MC-c0-fourier-prefactor
+    hints: ['$\int_{-\infty}^\infty e^{-2|x|}dx=2\int_0^\infty e^{-2x}dx$.']
+
+  - id: Q-0.4-width-product
+    type: numeric
+    objectives: [OBJ-0.4-3]
+    level: exam
+    prompt: >-
+      $f(x)=e^{-x^2/2b^2}$ ו-$\tilde f(k)=b\,e^{-b^2k^2/2}$. נגדיר את $\Delta x$ כסטיית התקן של הצפיפות שפרופורציונית
+      ל-$|f(x)|^2$, ואת $\Delta k$ כסטיית התקן של הצפיפות שפרופורציונית ל-$|\tilde f(k)|^2$. חשבו את המכפלה
+      $\Delta x\,\Delta k$. תשובה מדויקת (למשל בכתיב 1/4, 2 או sqrt(2)).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12$, בלי תלות ב-$b$. $|f|^2=e^{-x^2/b^2}$ נותן $\Delta x=\frac{b}{\sqrt2}$, ו-$|\tilde f|^2\propto e^{-b^2k^2}$
+      נותן $\Delta k=\frac{1}{b\sqrt2}$. בפרק 4, עם $p=\hbar k$, זה יהיה $\Delta x\,\Delta p=\frac\hbar2$.
+    wrongFeedback: >-
+      לצפיפות $\propto e^{-x^2/c^2}$ סטיית התקן היא $\frac{c}{\sqrt2}$ (שיעור 0.3). הפעילו זאת על $|f|^2$ ועל $|\tilde f|^2$,
+      לא על $f$ ו-$\tilde f$ עצמן.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $b\cdot\frac1b=1$ משתמש בפרמטרים שבמעריכים של $f$ ו-$\tilde f$. סטיות התקן מחושבות מ-$|f|^2$ ומ-$|\tilde f|^2$,
+          שבהם המעריך מוכפל ב-$2$, וכל רוחב קטן פי $\sqrt2$.
+        misconception: MC-c0-gaussian-width-convention
+      - value: 0.25
+        feedback: >-
+          $\frac14$ היא מכפלת השונויות, $(\Delta x)^2(\Delta k)^2$. המכפלה של סטיות התקן היא השורש.
+        misconception: MC-c0-std-is-variance
+    hints: ['$|f|^2=e^{-x^2/b^2}$ ו-$|\tilde f|^2=b^2e^{-b^2k^2}$.']

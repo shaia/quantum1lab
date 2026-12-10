@@ -1,0 +1,431 @@
+# Lesson 8.2 — a particle in several dimensions and separation of variables.
+# Objectives (src/course.ts):
+#   OBJ-8.2-1  write the state space of a particle in space as a tensor product of one-dimensional spaces
+#   OBJ-8.2-2  solve the infinite well and the harmonic oscillator in two and three dimensions by separation of variables
+#   OBJ-8.2-3  compute the degeneracy of the energy levels and relate it to symmetry
+# Infinite well on [0,L] in each direction, n >= 1; oscillator quantum numbers n >= 0.
+# Keys recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8.2-product-wavefunction
+    type: multi
+    objectives: [OBJ-8.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      איזו מפונקציות הגל הבאות (לא מנורמלות) של חלקיק במישור היא מצב מכפלה $\psi(x,y)=f(x)\,g(y)$ במרחב
+      $\mathcal H_x\otimes\mathcal H_y$? סמנו את כולן.
+    choices:
+      - text: '$e^{-(x^2+y^2)}$'
+        correct: true
+        feedback: 'כן: $e^{-x^2}\cdot e^{-y^2}$.'
+      - text: '$xy\,e^{-(x^2+y^2)}$'
+        correct: true
+        feedback: 'כן: $\left(xe^{-x^2}\right)\left(ye^{-y^2}\right)$.'
+      - text: '$e^{-x^2+x-2y^2}$'
+        correct: true
+        feedback: 'כן: $e^{-x^2+x}\cdot e^{-2y^2}$. רוחב שונה בכל כיוון לא מפריע.'
+      - text: '$(x+y)\,e^{-(x^2+y^2)}$'
+        feedback: >-
+          זה סכום של שתי מכפלות, $xe^{-x^2}\cdot e^{-y^2}+e^{-x^2}\cdot ye^{-y^2}$, ולא מכפלה אחת. מבחן: במכפלה
+          $\psi(x_1,y_1)\psi(x_2,y_2)=\psi(x_1,y_2)\psi(x_2,y_1)$; כאן ב-$(x_1,y_1)=(1,0)$, $(x_2,y_2)=(0,1)$ אגף שמאל
+          $e^{-2}$ ואגף ימין $\psi(1,1)\psi(0,0)=0$.
+        misconception: MC-c8-every-state-product
+      - text: '$e^{-(x^2+y^2+xy)}$'
+        feedback: >-
+          הגורם $e^{-xy}$ קושר את המשתנים. במבחן עם $(1,0)$ ו-$(0,1)$: $\psi(1,0)\psi(0,1)=e^{-2}$, אבל
+          $\psi(1,1)\psi(0,0)=e^{-3}$.
+        misconception: MC-c8-every-state-product
+    hints: ['מכפלה מקיימת $\psi(x_1,y_1)\psi(x_2,y_2)=\psi(x_1,y_2)\psi(x_2,y_1)$.']
+
+  - id: Q-8.2-joint-density
+    type: mc
+    objectives: [OBJ-8.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מרחב המצבים של חלקיק במישור הוא $\mathcal H_x\otimes\mathcal H_y$, עם בסיס $\ket{x,y}=\ket{x}\otimes\ket{y}$, ו-$\psi(x,y)=\braket{x,y|\psi}$.
+      מה המשמעות של $|\psi(x,y)|^2\,dx\,dy$?
+    choices:
+      - text: 'ההסתברות למצוא את החלקיק במלבן $[x,x+dx]\times[y,y+dy]$: גם $x$ וגם $y$ בתחומים האלה'
+        correct: true
+        feedback: >-
+          נכון. זו צפיפות הסתברות משותפת. ההסתברות לגבי $x$ בלבד מתקבלת באינטגרציה על $y$:
+          $\rho(x)=\int|\psi(x,y)|^2\,dy$.
+      - text: 'מכפלת ההסתברות למצוא את $x$ בתחום בהסתברות למצוא את $y$ בתחום, בכל מצב'
+        feedback: >-
+          רק במצב מכפלה $\psi=f(x)g(y)$ הצפיפות המשותפת מתפרקת ל-$|f(x)|^2|g(y)|^2$. ב-$\psi\propto(x+y)e^{-(x^2+y^2)}$, למשל,
+          היא לא מתפרקת, ו-$x$ ו-$y$ מתואמים.
+        misconception: MC-c8-every-state-product
+      - text: 'סכום ההסתברות למצוא את $x$ בתחום וההסתברות למצוא את $y$ בתחום'
+        feedback: >-
+          הסתברות של "גם וגם" אינה סכום. הסכום היה יכול לעבור את $1$; הצפיפות המשותפת מנורמלת כך ש-$\iint|\psi|^2\,dx\,dy=1$.
+        misconception: MC-c8-inner-product-adds
+    hints: ['$\ket{x,y}$ מתאר את שני הגדלים בבת אחת.']
+
+  - id: Q-8.2-rectangle-ground
+    type: expr
+    objectives: [OBJ-8.2-2]
+    level: basic
+    prompt: >-
+      חלקיק במסה $m$ כלוא בבור אינסופי מלבני, $0<x<L$ ו-$0<y<2L$. מהי אנרגיית מצב היסוד? (בעזרת hbar, m, L)
+    answer: '5*pi^2*hbar^2/(8*m*L^2)'
+    answerTex: '$E_{11}=\frac{\pi^2\hbar^2}{2m}\left(\frac{1}{L^2}+\frac{1}{(2L)^2}\right)=\frac{5\pi^2\hbar^2}{8mL^2}$'
+    variables: [hbar, m, L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. בהפרדת משתנים $E_{n_xn_y}=\frac{\pi^2\hbar^2}{2m}\left(\frac{n_x^2}{L^2}+\frac{n_y^2}{(2L)^2}\right)$, ומצב היסוד
+      $n_x=n_y=1$: $\frac{\pi^2\hbar^2}{2mL^2}\cdot\frac54$.
+    wrongFeedback: >-
+      האנרגיה היא סכום של אנרגיה של בור ברוחב $L$ בכיוון $x$ ושל בור ברוחב $2L$ בכיוון $y$, ובשני הכיוונים $n\ge1$.
+    commonWrong:
+      - expr: 'pi^2*hbar^2/(2*m*L^2)'
+        feedback: >-
+          זו רק האנרגיה של הכיוון $x$. גם בכיוון $y$ החלקיק כלוא, והוא תורם את אנרגיית היסוד שלו,
+          $\frac{\pi^2\hbar^2}{2m(2L)^2}$.
+        misconception: MC-c8-one-direction-only
+      - expr: 'pi^4*hbar^4/(16*m^2*L^4)'
+        feedback: >-
+          הכפלתם את האנרגיות של שני הכיוונים (והיחידות כבר אינן יחידות של אנרגיה). פונקציות הגל מוכפלות, אבל
+          $\hat H=\hat H_x+\hat H_y$, והאנרגיות מתחברות.
+        misconception: MC-c8-sum-vs-kron
+    hints: ['$E=E_x+E_y$, כל אחד של בור חד-ממדי.']
+
+  - id: Q-8.2-ho3d-ground
+    type: expr
+    objectives: [OBJ-8.2-2]
+    level: basic
+    prompt: >-
+      מהי אנרגיית מצב היסוד של אוסצילטור הרמוני איזוטרופי בשלושה ממדים,
+      $V=\frac12m\omega^2(x^2+y^2+z^2)$? (בעזרת hbar, omega)
+    answer: '3*hbar*omega/2'
+    answerTex: '$E_{000}=\frac32\hbar\omega$'
+    variables: [hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat H=\hat H_x+\hat H_y+\hat H_z$, כל אחד אוסצילטור חד-ממדי, ולכן
+      $E_{n_xn_yn_z}=\hbar\omega\left(n_x+n_y+n_z+\frac32\right)$. במצב היסוד כל כיוון תורם $\frac12\hbar\omega$.
+    wrongFeedback: 'הפרידו משתנים: כל אחד משלושת הכיוונים הוא אוסצילטור חד-ממדי במצב היסוד שלו.'
+    commonWrong:
+      - expr: 'hbar*omega/2'
+        feedback: >-
+          זו אנרגיית היסוד של כיוון אחד. גם $y$ ו-$z$ במצב היסוד שלהם, וכל אחד מהם תורם $\frac12\hbar\omega$.
+        misconception: MC-c8-one-direction-only
+      - expr: 'hbar^3*omega^3/8'
+        feedback: >-
+          הכפלתם את שלוש האנרגיות. ההמילטוניאן הוא סכום, ולכן על מכפלה של מצבים עצמיים האנרגיות מתחברות.
+        misconception: MC-c8-sum-vs-kron
+    hints: ['$E=E_x+E_y+E_z$.']
+
+  - id: Q-8.2-ho2d-degeneracy
+    type: numeric
+    objectives: [OBJ-8.2-3]
+    level: basic
+    prompt: >-
+      לאוסצילטור הרמוני איזוטרופי בשני ממדים, כמה מצבים יש ברמה $E=3\hbar\omega$? תשובה מדויקת.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $E=\hbar\omega(n_x+n_y+1)=3\hbar\omega$ פירושו $n_x+n_y=2$: $(2,0)$, $(1,1)$, $(0,2)$.
+    wrongFeedback: >-
+      כתבו $E=\hbar\omega(n_x+1/2)+\hbar\omega(n_y+1/2)$, מצאו את $n_x+n_y$ וספרו זוגות סדורים עם $n_x,n_y\ge0$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          ארבעה זוגות מקיימים $n_x+n_y=3$: שכחתם את אנרגיית היסוד, $\frac12\hbar\omega$ מכל כיוון. עם
+          $E=\hbar\omega(n_x+n_y+1)$ צריך $n_x+n_y=2$.
+        misconception: MC-c7-zero-ground-energy
+      - value: 2
+        feedback: >-
+          $(2,0)$ ו-$(0,2)$ הם שני מצבים שונים: $\psi_2(x)\psi_0(y)\neq\psi_0(x)\psi_2(y)$. עם $(1,1)$ יש שלושה.
+        misconception: MC-c8-degeneracy-miscount
+    hints: ['$E=\hbar\omega(n_x+n_y+1)$.']
+
+  - id: Q-8.2-energies-add
+    type: twotier
+    objectives: [OBJ-8.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בבור ריבועי, פונקציית הגל של מצב עצמי היא מכפלה $\psi_{n_x}(x)\psi_{n_y}(y)$, ולכן גם האנרגיה היא
+      מכפלה $E_{n_x}E_{n_y}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. $E_{n_xn_y}=E_{n_x}+E_{n_y}$.'
+      - text: נכון
+        feedback: >-
+          בדקו יחידות: $E_{n_x}E_{n_y}$ הוא אנרגיה בריבוע. הפעילו את $\hat H=-\frac{\hbar^2}{2m}(\partial_x^2+\partial_y^2)$
+          על $\psi_{n_x}(x)\psi_{n_y}(y)$: כל נגזרת פועלת על גורם אחד ומוציאה את האנרגיה שלו, והתוצאות מתחברות.
+        misconception: MC-c8-sum-vs-kron
+    reasons:
+      - text: '$\hat H=\hat H_x\otimes\hat 1+\hat 1\otimes\hat H_y$, וכל איבר מוציא מהמכפלה את האנרגיה של הגורם שלו'
+        correct: true
+        feedback: >-
+          בדיוק: $\hat H\,\psi_{n_x}\psi_{n_y}=(E_{n_x}+E_{n_y})\,\psi_{n_x}\psi_{n_y}$. מכפלה של מצבים עצמיים, סכום של ערכים
+          עצמיים.
+      - text: 'האנרגיה של מכפלה היא מכפלת האנרגיות, כמו שההסתברות של מכפלה היא מכפלת ההסתברויות'
+        feedback: >-
+          ההסתברויות מוכפלות כי $|\psi_{n_x}\psi_{n_y}|^2=|\psi_{n_x}|^2|\psi_{n_y}|^2$. האנרגיה היא ערך עצמי של אופרטור שהוא
+          סכום, ולכן היא סכום.
+        misconception: MC-c8-sum-vs-kron
+      - text: 'ערך התצפית של אופרטור במצב מכפלה הוא מכפלה, ולכן $\braket{\hat H}=\braket{\hat H_x}\braket{\hat H_y}$'
+        feedback: >-
+          במצב מכפלה $\braket{\hat A\otimes\hat B}=\braket{\hat A}\braket{\hat B}$, אבל $\hat H$ אינו $\hat H_x\otimes\hat H_y$:
+          הוא $\hat H_x\otimes\hat 1+\hat 1\otimes\hat H_y$, ולכן $\braket{\hat H}=\braket{\hat H_x}+\braket{\hat H_y}$.
+        misconception: MC-c8-sum-vs-kron
+
+  - id: Q-8.2-cube-ground
+    type: numeric
+    objectives: [OBJ-8.2-2]
+    level: mid
+    prompt: >-
+      אלקטרון כלוא בקופסה קובייתית אינסופית בצלע $L=1\ \mathrm{nm}$. מהי אנרגיית מצב היסוד שלו? (ב-eV, שלוש ספרות
+      משמעותיות; $\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$)
+    answer: 1.12809060088
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $E_{111}=3\cdot\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}=3\cdot0.376\ \mathrm{eV}=1.13\ \mathrm{eV}$.
+    wrongFeedback: >-
+      $E_{n_xn_yn_z}=\frac{\pi^2\hbar^2}{2mL^2}(n_x^2+n_y^2+n_z^2)$, ובמצב היסוד $n_x=n_y=n_z=1$. חשבו
+      $\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}$ ב-eV.
+    commonWrong:
+      - value: 0.376030200295
+        feedback: >-
+          $0.376\ \mathrm{eV}$ היא אנרגיית היסוד של בור חד-ממדי. בקופסה כל אחד משלושת הכיוונים תורם אותה.
+        misconception: MC-c8-one-direction-only
+      - value: 0.752060400589
+        feedback: >-
+          $0.752\ \mathrm{eV}=2\times0.376$: לקחתם $(1,1,0)$. בבור אינסופי $n=0$ אינו מצב (הפונקציה מתאפסת), ולכן בכל
+          כיוון $n\ge1$.
+        misconception: MC-c8-zero-quantum-number-in-well
+    hints: ['$E_{111}=3E_1$ של בור חד-ממדי.']
+
+  - id: Q-8.2-quadrant-probability
+    type: numeric
+    objectives: [OBJ-8.2-1]
+    level: mid
+    prompt: >-
+      חלקיק בבור ריבועי אינסופי $0<x,y<L$ נמצא במצב היסוד
+      $\psi_{11}(x,y)=\frac2L\sin\frac{\pi x}{L}\sin\frac{\pi y}{L}$. מהי ההסתברות למצוא אותו ב-$0<x<\frac L2$ וגם
+      ב-$0<y<\frac L4$? תשובה מדויקת.
+    answer: 0.0454225284541
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\pi-2}{8\pi}$. במצב מכפלה הצפיפות מתפרקת, $|\psi_{11}|^2=|\psi_1(x)|^2|\psi_1(y)|^2$, והאינטגרל על המלבן
+      הוא מכפלה: $P_x=\frac12$ (סימטריה) ו-$P_y=\int_0^{L/4}\frac2L\sin^2\frac{\pi y}{L}dy=\frac14-\frac{1}{2\pi}$.
+    wrongFeedback: >-
+      הצפיפות היא $|\psi_1(x)|^2|\psi_1(y)|^2$, והמלבן הוא מכפלה של קטעים: חשבו כל אינטגרל חד-ממדי לחוד והכפילו.
+    commonWrong:
+      - value: 0.590845056908
+        feedback: >-
+          $\frac12+\left(\frac14-\frac{1}{2\pi}\right)$: חיברתם את ההסתברויות. "גם וגם" במצב מכפלה הוא מכפלה, כי האינטגרל
+          הכפול של $|\psi_1(x)|^2|\psi_1(y)|^2$ מתפרק.
+        misconception: MC-c8-inner-product-adds
+      - value: 0.0908450569081
+        feedback: >-
+          $\frac14-\frac{1}{2\pi}$ היא ההסתברות לגבי $y$ בלבד. הדרישה $0<x<\frac L2$ מוסיפה גורם $\frac12$.
+        misconception: MC-c8-one-direction-only
+    hints: ['$\int_0^{L/4}\frac2L\sin^2\frac{\pi y}{L}dy=\frac14-\frac{1}{2\pi}$.']
+
+  - id: Q-8.2-anisotropic
+    type: expr
+    objectives: [OBJ-8.2-2]
+    level: mid
+    prompt: >-
+      אוסצילטור דו-ממדי $V=\frac12m\omega^2x^2+\frac12m(2\omega)^2y^2$. מהי האנרגיה של הרמה המעוררת הראשונה (השנייה
+      מלמטה)? (בעזרת hbar, omega)
+    answer: '5*hbar*omega/2'
+    answerTex: '$E_{10}=\hbar\omega\left(1+\tfrac12\right)+2\hbar\omega\cdot\tfrac12=\frac52\hbar\omega$'
+    variables: [hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $E_{n_xn_y}=\hbar\omega\left(n_x+\frac12\right)+2\hbar\omega\left(n_y+\frac12\right)$. היסוד $\frac32\hbar\omega$, וקוונט
+      בכיוון $x$ (הרך) זול יותר: $(1,0)$ ב-$\frac52\hbar\omega$, לפני $(0,1)$ ב-$\frac72\hbar\omega$.
+    wrongFeedback: 'הפרידו משתנים: בכיוון $x$ התדירות $\omega$ ובכיוון $y$ התדירות $2\omega$. איזה עירור זול יותר?'
+    commonWrong:
+      - expr: '7*hbar*omega/2'
+        feedback: >-
+          זו $(0,1)$: קוונט בכיוון $y$ עולה $2\hbar\omega$. קוונט בכיוון $x$ עולה רק $\hbar\omega$, ולכן $(1,0)$ נמוכה יותר.
+        misconception: MC-c8-excitation-order
+      - expr: '2*hbar*omega'
+        feedback: >-
+          $\hbar\omega\cdot1+\hbar\omega=2\hbar\omega$: חסרה אנרגיית היסוד $\frac12\hbar\omega$ של הכיוון $x$. כל כיוון
+          תורם $\hbar\omega_i\left(n_i+\frac12\right)$, גם הכיוון המעורר.
+        misconception: MC-c7-zero-ground-energy
+    hints: ['$E=\hbar\omega(n_x+\frac12)+2\hbar\omega(n_y+\frac12)$.']
+
+  - id: Q-8.2-separation-steps
+    type: rank
+    objectives: [OBJ-8.2-2]
+    level: mid
+    prompt: >-
+      הפרדת משתנים לבור ריבועי אינסופי, $V=0$ ב-$0<x,y<L$: גזירת המצבים העצמיים והאנרגיות.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: split
+        label: 'כותבים $\hat H=\hat H_x+\hat H_y$ עם $\hat H_x=-\frac{\hbar^2}{2m}\partial_x^2$ ו-$\hat H_y=-\frac{\hbar^2}{2m}\partial_y^2$, ותנאי השפה מתפרקים: $\psi=0$ ב-$x\in\{0,L\}$ וב-$y\in\{0,L\}$.'
+      - id: ansatz
+        label: 'מציבים $\psi(x,y)=X(x)\,Y(y)$ ומחלקים ב-$XY$: $-\frac{\hbar^2}{2m}\frac{X''''}{X}-\frac{\hbar^2}{2m}\frac{Y''''}{Y}=E$.'
+      - id: constants
+        label: 'האיבר הראשון תלוי רק ב-$x$ והשני רק ב-$y$, ולכן כל אחד קבוע: $\hat H_xX=E_xX$, $\hat H_yY=E_yY$, $E_x+E_y=E$.'
+      - id: solve1d
+        label: 'כל משוואה היא בור חד-ממדי: $X=\sqrt{\tfrac2L}\sin\frac{n_x\pi x}{L}$, $E_x=\frac{n_x^2\pi^2\hbar^2}{2mL^2}$, ובאותו אופן ב-$y$.'
+      - id: complete
+        label: 'המכפלות $\psi_{n_x}(x)\psi_{n_y}(y)$ הן בסיס של $\mathcal H_x\otimes\mathcal H_y$, ולכן אלה כל המצבים העצמיים, עם $E=\frac{\pi^2\hbar^2}{2mL^2}(n_x^2+n_y^2)$.'
+    order: [split, ansatz, constants, solve1d, complete]
+    correctFeedback: >-
+      נכון. השלב האחרון חשוב: ההצבה $XY$ היא ניחוש, ומה שמבטיח שלא הפסדנו מצבים עצמיים הוא שהמכפלות של בסיסים
+      חד-ממדיים הן בסיס של המכפלה הטנסורית.
+    wrongFeedback: >-
+      ההמילטוניאן מתפרק לסכום, אחר כך מציבים מכפלה ומפרידים, פותרים שתי בעיות חד-ממדיות, ובסוף מצדיקים שאלה כל
+      המצבים.
+
+  - id: Q-8.2-degeneracy-50
+    type: numeric
+    objectives: [OBJ-8.2-3]
+    level: mid
+    prompt: >-
+      בבור ריבועי אינסופי $E_{n_xn_y}=E_0\left(n_x^2+n_y^2\right)$ עם $E_0=\frac{\pi^2\hbar^2}{2mL^2}$. כמה מצבים יש ברמה
+      $E=50E_0$? תשובה מדויקת.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון: $(1,7)$, $(7,1)$, $(5,5)$. שני הראשונים מנוונים בגלל הסימטריה $x\leftrightarrow y$; $(5,5)$ מצטרף כי
+      $1^2+7^2=5^2+5^2$, צירוף מקרים של תורת המספרים.
+    wrongFeedback: 'מצאו את כל הזוגות הסדורים $n_x,n_y\ge1$ עם $n_x^2+n_y^2=50$.'
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $(1,7)$ ו-$(7,1)$ נכונים, אבל גם $5^2+5^2=50$. הניוון אינו רק מהחלפת $x$ ו-$y$.
+        misconception: MC-c8-degeneracy-only-from-symmetry
+      - value: 4
+        feedback: >-
+          $(5,5)$ הוא זוג אחד: החלפת $x$ ו-$y$ נותנת אותו מצב. הזוגות הם $(1,7)$, $(7,1)$, $(5,5)$.
+        misconception: MC-c8-degeneracy-miscount
+    hints: ['נסו $n_x=1,\ldots,7$.']
+
+  - id: Q-8.2-stretch
+    type: twotier
+    objectives: [OBJ-8.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם מותחים בור ריבועי $L\times L$ לבור מלבני $L\times(1.1L)$, המצבים $(1,2)$ ו-$(2,1)$, שהיו
+      מנוונים, נשארים באותה אנרגיה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. עם $L_y=1.1L$: $E_{12}\propto1+\frac{4}{1.21}$ ו-$E_{21}\propto4+\frac{1}{1.21}$, וההפרש
+          $3\left(1-\frac{1}{1.21}\right)\neq0$. הניוון הוסר.
+      - text: נכון
+        feedback: >-
+          חשבו: $E_{n_xn_y}\propto\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}$. עם $L_y\neq L_x$ ההחלפה $(1,2)\leftrightarrow(2,1)$
+          משנה את האנרגיה.
+        misconception: MC-c8-degeneracy-survives-asymmetry
+    reasons:
+      - text: 'הניוון נבע מהסימטריה $x\leftrightarrow y$ של הריבוע, והמתיחה שוברת אותה'
+        correct: true
+        feedback: >-
+          בדיוק. בריבוע ההחלפה $x\leftrightarrow y$ מתחלפת עם $\hat H$ ומעבירה את $\psi_{12}$ ל-$\psi_{21}$, ולכן הם באותה
+          אנרגיה. בלי הסימטריה אין סיבה לניוון.
+      - text: 'בשני ממדים תמיד יש ניוון, כי יש שני מספרים קוונטיים'
+        feedback: >-
+          שני מספרים קוונטיים אינם מבטיחים ניוון: באוסצילטור עם $\omega_y=\sqrt2\,\omega_x$ (יחס אי-רציונלי) כל רמה לא
+          מנוונת.
+        misconception: MC-c8-degeneracy-survives-asymmetry
+      - text: 'האנרגיה תלויה רק ב-$n_x^2+n_y^2$, וזה לא משתנה במתיחה'
+        feedback: >-
+          זה נכון רק כש-$L_x=L_y$. במלבן כל כיוון מחולק בריבוע של הצלע שלו, ו-$n_x^2+n_y^2$ כבר אינו קובע את האנרגיה.
+        misconception: MC-c8-degeneracy-survives-asymmetry
+
+  - id: Q-8.2-ho3d-degeneracy
+    type: expr
+    objectives: [OBJ-8.2-3]
+    level: exam
+    prompt: >-
+      לאוסצילטור הרמוני איזוטרופי בשלושה ממדים $E=\hbar\omega\left(N+\frac32\right)$ עם $N=n_x+n_y+n_z$. מהו הניוון של
+      הרמה $N$? (בעזרת n, כאשר n מחליף את N)
+    answer: '(n+1)*(n+2)/2'
+    answerTex: '$g_N=\frac{(N+1)(N+2)}{2}$'
+    variables: [n]
+    domain: [0.5, 3]
+    correctFeedback: >-
+      נכון. בוחרים $n_x=k$ ($k=0,\ldots,N$), ואז ל-$n_y+n_z=N-k$ יש $N-k+1$ פתרונות:
+      $\sum_{k=0}^N(N-k+1)=\frac{(N+1)(N+2)}{2}$. בדיקה: $N=0,1,2\Rightarrow1,3,6$.
+    wrongFeedback: 'קבעו את $n_x$, וספרו את הזוגות $(n_y,n_z)$ שמשלימים ל-$N$. אחר כך סכמו על $n_x$.'
+    commonWrong:
+      - expr: 'n+1'
+        feedback: >-
+          $N+1$ הוא הניוון בשני ממדים. ב-$N=1$ בשלושה ממדים יש שלושה מצבים, $(1,0,0)$, $(0,1,0)$, $(0,0,1)$.
+        misconception: MC-c8-degeneracy-miscount
+      - expr: '(n+1)^3'
+        feedback: >-
+          $(N+1)^3$ סופר את כל השלשות עם $0\le n_i\le N$, בלי הדרישה $n_x+n_y+n_z=N$. ב-$N=1$ זה $8$, אבל רק שלוש שלשות
+          מסתכמות ל-$1$.
+        misconception: MC-c8-degeneracy-miscount
+    hints: ['$\sum_{k=0}^{N}(N-k+1)$.']
+
+  - id: Q-8.2-accidental
+    type: twotier
+    objectives: [OBJ-8.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: בבור אינסופי מלבני $L\times2L$ אין סימטריה שמחליפה את $x$ ב-$y$, ולכן אף רמה בו אינה מנוונת.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $E\propto n_x^2+\frac{n_y^2}{4}$, ו-$(1,4)$ ו-$(2,2)$ נותנים שניהם $5$ (ביחידות
+          $\frac{\pi^2\hbar^2}{2mL^2}$). זו הרמה החמישית, הראשונה המנוונת.
+      - text: נכון
+        feedback: >-
+          חשבו את $n_x^2+\frac{n_y^2}{4}$ עבור $(1,4)$ ועבור $(2,2)$: $1+4=5$ ו-$4+1=5$. ניוון בלי סימטריה גלויה.
+        misconception: MC-c8-degeneracy-only-from-symmetry
+    reasons:
+      - text: 'סימטריה מבטיחה ניוון, אבל ניוון יכול להופיע גם בלעדיה כשיחס הצלעות רציונלי'
+        correct: true
+        feedback: >-
+          בדיוק. עם יחס צלעות $2$, $n_y=2n'$ נותן אותה תרומה כמו $n_x=n'$, ונוצרות התנגשויות. עם יחס אי-רציונלי לא היו
+          כאלה. ניוון כזה נקרא "מקרי".
+      - text: 'ניוון נובע רק מסימטריה, ולכן בלי סימטריה אין ניוון'
+        feedback: >-
+          הכיוון ההפוך של "סימטריה גוררת ניוון" אינו נכון: $(1,4)$ ו-$(2,2)$ באותה אנרגיה במלבן $L\times2L$, שאין בו
+          סימטריה $x\leftrightarrow y$.
+        misconception: MC-c8-degeneracy-only-from-symmetry
+      - text: 'יש ניוון, כי $(n_x,n_y)$ ו-$(n_y,n_x)$ תמיד באותה אנרגיה'
+        feedback: >-
+          לא במלבן: $(1,2)\mapsto1+1=2$ ו-$(2,1)\mapsto4+\frac14$. ההחלפה $x\leftrightarrow y$ אינה סימטריה כאן; הניוון
+          שקיים בא מהתנגשות אחרת.
+        misconception: MC-c8-degeneracy-survives-asymmetry
+
+  - id: Q-8.2-xy-correlated
+    type: expr
+    objectives: [OBJ-8.2-1]
+    level: exam
+    prompt: >-
+      בבור ריבועי אינסופי $0<x,y<L$ החלקיק במצב $\psi=\frac{1}{\sqrt2}\left(\psi_{11}+\psi_{22}\right)$, כאשר
+      $\psi_{n_xn_y}=\psi_{n_x}(x)\psi_{n_y}(y)$. נתון $\braket{\psi_1|\hat x|\psi_1}=\braket{\psi_2|\hat x|\psi_2}=\frac L2$
+      ו-$\braket{\psi_1|\hat x|\psi_2}=-\frac{16L}{9\pi^2}$. חשבו את $\braket{\hat x\hat y}$. (בעזרת L)
+    answer: 'L^2/4 + 256*L^2/(81*pi^4)'
+    answerTex: '$\braket{\hat x\hat y}=\frac{L^2}{4}+\left(\frac{16L}{9\pi^2}\right)^2=\frac{L^2}{4}+\frac{256L^2}{81\pi^4}$'
+    variables: [L]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat x\hat y=\hat x\otimes\hat y$, ולכן $\braket{n_xn_y|\hat x\hat y|n'_xn'_y}=\braket{n_x|\hat x|n'_x}\braket{n_y|\hat y|n'_y}$.
+      האיברים האלכסוניים נותנים $\frac12\cdot\frac{L^2}{4}+\frac12\cdot\frac{L^2}{4}$, ושני האיברים המעורבים
+      $2\cdot\frac12\left(-\frac{16L}{9\pi^2}\right)^2$. מצד שני $\braket{\hat x}=\braket{\hat y}=\frac L2$, ולכן
+      $\braket{\hat x\hat y}\neq\braket{\hat x}\braket{\hat y}$: המצב אינו מכפלה, ו-$x$ ו-$y$ מתואמים.
+    wrongFeedback: >-
+      פתחו את $\braket{\psi|\hat x\otimes\hat y|\psi}$ לארבעה איברים. בכל איבר איבר המטריצה מתפרק למכפלה של איבר של
+      $\hat x$ ואיבר של $\hat y$, ואל תשכחו את האיברים המעורבים $\braket{11|\cdot|22}$.
+    commonWrong:
+      - expr: 'L^2/4'
+        feedback: >-
+          זה $\braket{\hat x}\braket{\hat y}$, ערך שנכון במצב מכפלה. $\psi_{11}+\psi_{22}$ אינו מכפלה, והאיברים המעורבים
+          $\braket{1|\hat x|2}\braket{1|\hat y|2}$ אינם מתאפסים.
+        misconception: MC-c8-every-state-product
+    hints: ['האיבר המעורב: $\braket{11|\hat x\otimes\hat y|22}=\braket{1|\hat x|2}\braket{1|\hat y|2}$.']

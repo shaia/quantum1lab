@@ -1,0 +1,34 @@
+# Terms first defined in lesson 1.5 (the double slit and probability amplitudes; Stern-Gerlach).
+- id: interference
+  term: התאבכות
+  en: interference
+  definition: >-
+    חיבור של שני גלים או יותר שבו התוצאה תלויה בהפרש הפאזה ביניהם: העוצמה $|\psi_1+\psi_2|^2$ שונה מ-$|\psi_1|^2+|\psi_2|^2$
+    באיבר המעורב $2\,\mathrm{Re}(\psi_1^*\psi_2)$, חיובי בהתאבכות בונה ושלילי בהורסת.
+  reject: []
+  lesson: '1.5'
+- id: probability-amplitude
+  term: אמפליטודת הסתברות
+  en: probability amplitude
+  symbol: '\psi'
+  definition: >-
+    מספר מרוכב $\psi$ שמשויך לדרך שבה תוצאה יכולה לקרות, כך שההסתברות היא $|\psi|^2$. כשתוצאה יכולה לקרות בכמה דרכים
+    שאין שום רישום שמבחין ביניהן, מחברים את האמפליטודות ואז מעלים בריבוע: $P=|\psi_1+\psi_2|^2$.
+  reject: []
+  lesson: '1.5'
+- id: which-path-information
+  term: מידע על המסלול
+  en: which-path information
+  definition: >-
+    רישום, בגלאי או בכל מערכת אחרת, שמבחין באיזו דרך עבר החלקיק (למשל באיזה סדק). כשהמידע קיים הדרכים נבדלות,
+    ההסתברויות מתחברות ולא האמפליטודות, ותבנית ההתאבכות נעלמת.
+  reject: []
+  lesson: '1.5'
+- id: stern-gerlach-experiment
+  term: ניסוי שטרן-גרלך
+  en: Stern–Gerlach experiment
+  definition: >-
+    ניסוי (1922) שבו קרן אטומי כסף עוברת בשדה מגנטי לא אחיד ומתפצלת לשני כתמים בלבד, ולא לפס רציף: הרכיב של המומנט
+    המגנטי בכיוון השדה מקבל שני ערכים. בשרשרת מכשירים כאלה מדידה בכיוון אחד משנה את התוצאות בכיוון אחר.
+  reject: ['שטרן גרלך']
+  lesson: '1.5'

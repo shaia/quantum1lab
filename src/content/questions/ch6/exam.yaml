@@ -1,0 +1,385 @@
+# Chapter 6 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Conventions: j = (hbar/m) Im(psi* psi'); V = -alpha delta(x), alpha > 0 attractive, alpha < 0 a barrier;
+# the rectangular barrier of height V0 on [0, a]. Every number recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6-exam-1
+    type: exam
+    title: מדרגת פוטנציאל, זרמים והסחת פאזה
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E$ פוגע משמאל במדרגת הפוטנציאל $V(x)=0$ ל-$x<0$ ו-$V(x)=V_0>0$ ל-$x>0$. נסמן
+      $k=\frac{\sqrt{2mE}}{\hbar}$, ולפי המקרה $q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$ או $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-6.2-1, OBJ-6.1-3]
+        prompt: >-
+          נניח $E>V_0$. מצאו את משרעות ההחזרה והמעבר $r,t$, והראו ש-$R=\left(\frac{k-q}{k+q}\right)^2$,
+          $T=\frac{4kq}{(k+q)^2}$ ו-$R+T=1$.
+        solution:
+          - kind: given
+            text: 'מדרגה ב-$x=0$, $E>V_0$, פגיעה משמאל; $k,q>0$ ממשיים.'
+          - kind: goal
+            text: '$r$, $t$, ואת $R$, $T$ כיחסי זרמים, עם $R+T=1$.'
+          - kind: idea
+            text: >-
+              פותרים את משוואת שרדינגר הסטציונרית בכל אזור, משאירים רק גל יוצא מימין, ומתאימים את $\psi$ ואת $\psi'$ ב-$x=0$.
+              אחר כך מחשבים את שלושת הזרמים ומחלקים בזרם הנכנס.
+          - kind: step
+            text: >-
+              ל-$x<0$: $\psi=e^{ikx}+re^{-ikx}$. ל-$x>0$: $\psi=te^{iqx}$, בלי $e^{-iqx}$, כי אין גל שבא מימין.
+          - kind: theorem
+            text: >-
+              תנאי ההתאמה (שיעור 5.1): כשהפוטנציאל קופץ קפיצה סופית, $\psi$ ו-$\psi'$ רציפות.
+          - kind: computation
+            text: >-
+              $\psi(0^-)=\psi(0^+)$: $1+r=t$. $\psi'(0^-)=\psi'(0^+)$: $ik(1-r)=iqt=iq(1+r)$, ולכן
+              $r=\frac{k-q}{k+q}$ ו-$t=1+r=\frac{2k}{k+q}$.
+          - kind: definition
+            text: >-
+              $R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{inc}}}$, $T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}$ עם $j=\frac{\hbar}{m}\mathrm{Im}(\psi^*\psi')$:
+              $j_{\mathrm{inc}}=\frac{\hbar k}{m}$, $j_{\mathrm{ref}}=-\frac{\hbar k}{m}|r|^2$, $j_{\mathrm{tr}}=\frac{\hbar q}{m}|t|^2$.
+          - kind: computation
+            text: >-
+              $R=|r|^2=\left(\frac{k-q}{k+q}\right)^2$ ו-$T=\frac{q}{k}|t|^2=\frac qk\cdot\frac{4k^2}{(k+q)^2}=\frac{4kq}{(k+q)^2}$.
+          - kind: check
+            text: >-
+              $R+T=\frac{(k-q)^2+4kq}{(k+q)^2}=\frac{(k+q)^2}{(k+q)^2}=1$. גבולות: $V_0\to0$ ($q\to k$) נותן $R\to0$; $E\to V_0^+$
+              ($q\to0$) נותן $R\to1$. ובלי יחס המהירויות $|t|^2$ יכול לעלות על $1$.
+          - kind: result
+            text: '$r=\frac{k-q}{k+q}$, $t=\frac{2k}{k+q}$, $R=\left(\frac{k-q}{k+q}\right)^2$, $T=\frac{4kq}{(k+q)^2}$, ו-$R+T=1$.'
+        rubric:
+          - text: כותבים את הפתרון בשני האזורים, עם גל יוצא בלבד מימין
+            weight: 2
+          - text: מפעילים רציפות של ψ ושל הנגזרת ופותרים נכון את r ואת t
+            weight: 3
+          - text: מגדירים את R ואת T כיחסי זרמים וכוללים את יחס המהירויות q/k ב-T
+            weight: 3
+          - text: מראים ש-R + T = 1 ובודקים גבול אחד
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.2-1]
+        prompt: >-
+          אלקטרון באנרגיה $E=5.00$ eV פוגע במדרגה בגובה $V_0=4.00$ eV. חשבו את $R$ (שלוש ספרות משמעותיות).
+        answer: 0.14589803375
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\frac qk=\sqrt{\frac15}=0.447$, ולכן $R=\left(\frac{1-0.447}{1+0.447}\right)^2\approx0.146$ ו-$T\approx0.854$.
+        wrongFeedback: 'רק $\frac qk=\sqrt{\frac{E-V_0}{E}}$ חשוב; הציבו ב-$R=\left(\frac{k-q}{k+q}\right)^2$.'
+        commonWrong:
+          - value: 0.38196601125
+            feedback: 'זה $r=\frac{k-q}{k+q}$. $R=r^2$.'
+            misconception: MC-c6-amplitude-ratio-is-T
+          - value: 0
+            feedback: 'גם מעל המדרגה יש החזרה.'
+            misconception: MC-c6-no-reflection-above-step
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.2-2]
+        prompt: >-
+          כש-$E<V_0$ אותו חישוב עם $q\to i\kappa$ נותן $r=\frac{k-i\kappa}{k+i\kappa}$. לאלקטרון באנרגיה $E=2.00$ eV ומדרגה
+          בגובה $V_0=4.00$ eV, מהי הפאזה $\varphi$ של $r=e^{i\varphi}$, ברדיאנים, בתחום $(-\pi,0)$? תשובה מדויקת.
+        answer: -1.57079632679
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\varphi=-\frac\pi2$. כאן $V_0-E=E$, ולכן $\kappa=k$ ו-$\varphi=-2\arctan1=-\frac\pi2$: $r=-i$.
+        wrongFeedback: '$\varphi=-2\arctan\frac\kappa k$, ו-$\frac{\kappa}{k}=\sqrt{\frac{V_0-E}{E}}$.'
+        commonWrong:
+          - value: -0.785398163397
+            feedback: 'זו הפאזה של המונה בלבד; המכנה תורם עוד $-\frac\pi4$.'
+          - value: 1.57079632679
+            feedback: 'סימן הפוך: $\arg(k-i\kappa)<0$ ו-$\arg(k+i\kappa)>0$.'
+          - value: 0
+            feedback: '$|r|=1$ אינו $r=1$: יש הסחת פאזה שתלויה באנרגיה.'
+            misconception: MC-c6-reflection-phase-zero
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-6.2-2]
+        prompt: >-
+          במקרה של סעיף ג, $|\psi(x)|^2>0$ גם ב-$x>0$. נכון או לא נכון: לכן חלק מהאלקטרונים עוברים את המדרגה, ו-$T>0$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: 'נכון. $T=0$ ו-$R=|r|^2=1$ בדיוק.'
+          - text: נכון
+            feedback: 'מעבר נמדד בזרם, והזרם של $Ce^{-\kappa x}$ אפס.'
+            misconception: MC-c6-penetration-means-transmission
+        reasons:
+          - text: 'מימין $\psi=Ce^{-\kappa x}$, ו-$\psi^*\psi''=-\kappa|C|^2e^{-2\kappa x}$ ממשי, ולכן $j=0$ שם'
+            correct: true
+            feedback: 'בדיוק. החלקיק חודר לעומק של כ-$\frac{1}{2\kappa}$ וחוזר; לגל דועך יחיד אין זרם.'
+          - text: 'ההסתברות למצוא את החלקיק ב-$x>0$ היא ההסתברות שעבר'
+            feedback: 'זו צפיפות במצב סטציונרי, לא קצב מעבר. $T$ הוא יחס זרמים.'
+            misconception: MC-c6-penetration-means-transmission
+
+  - id: Q-6-exam-2
+    type: exam
+    title: מנהור דרך מחסום ומיקרוסקופ המנהור
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E<V_0$ פוגע משמאל במחסום $V=V_0$ ב-$0<x<a$ ($V=0$ מחוץ לו). מקדם המעבר המדויק הוא
+      $T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$ עם $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$.
+    parts:
+      - label: א
+        points: 9
+        type: open
+        objectives: [OBJ-6.3-2]
+        prompt: >-
+          הראו שבמחסום רחב $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$, ציינו את תנאי התקפות של הקירוב,
+          והסבירו מה הקירוב אומר על התלות של $T$ ברוחב המחסום ובמסת החלקיק.
+        solution:
+          - kind: given
+            text: 'הנוסחה המדויקת ל-$T$, $E<V_0$, $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$.'
+          - kind: goal
+            text: 'הקירוב $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$, תנאי התקפות, והתלות ב-$a$ וב-$m$.'
+          - kind: idea
+            text: >-
+              כש-$\kappa a$ גדול, $\sinh(\kappa a)$ נשלט על ידי $\frac{e^{\kappa a}}{2}$, והאיבר $1$ במכנה זניח לעומת האיבר השני.
+          - kind: computation
+            text: >-
+              $\sinh(\kappa a)=\frac{e^{\kappa a}-e^{-\kappa a}}{2}=\frac{e^{\kappa a}}{2}\left(1-e^{-2\kappa a}\right)$, ולכן
+              $\sinh^2(\kappa a)=\frac{e^{2\kappa a}}{4}\left(1+O(e^{-2\kappa a})\right)$.
+          - kind: computation
+            text: >-
+              $\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\approx\frac{V_0^2e^{2\kappa a}}{16E(V_0-E)}$. כשזה $\gg1$, מזניחים את ה-$1$:
+              $T\approx\frac{16E(V_0-E)}{V_0^2}e^{-2\kappa a}=16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$.
+          - kind: step
+            text: >-
+              תנאי התקפות: $\kappa a\gg1$, והוא מספיק לבדו. המקדם $\frac{V_0^2}{4E(V_0-E)}\ge1$ לכל $0<E<V_0$ (שוויון ב-$E=\frac{V_0}{2}$),
+              ולכן האיבר השני במכנה גדול מ-$\sinh^2(\kappa a)\gg1$. שתי ההזנחות הן מסדר $e^{-2\kappa a}$ יחסית. קרוב ל-$V_0$,
+              $\kappa\to0$ והתנאי נשבר.
+          - kind: step
+            text: >-
+              $\ln T\approx-2a\frac{\sqrt{2m(V_0-E)}}{\hbar}+\ln\left[16\frac E{V_0}\left(1-\frac E{V_0}\right)\right]$: הלוגריתם של $T$
+              יורד לינארית ברוחב, ו-$T$ עצמו אקספוננציאלית; המעריך גדל כמו $\sqrt m$ וכמו $\sqrt{V_0-E}$.
+          - kind: check
+            text: >-
+              לאלקטרון עם $E=1$ eV, $V_0=2$ eV, $a=0.5$ nm ($\kappa a=2.56$): המדויק $0.02355$ והקירוב $0.02383$, הפרש של $1.2\%$,
+              כצפוי מסדר $e^{-2\kappa a}\approx0.006$ כפול מקדם.
+          - kind: result
+            text: >-
+              $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$ כש-$\kappa a\gg1$; $T$ דועך אקספוננציאלית ברוחב,
+              ובמעריך המסה מופיעה בשורש.
+        rubric:
+          - text: מקרבים את sinh בחצי האקספוננט ומסבירים מדוע ה-1 במכנה זניח
+            weight: 3
+          - text: מגיעים למקדם 16(E/V₀)(1 − E/V₀) ולמעריך −2κa
+            weight: 3
+          - text: מנסחים את תנאי התקפות κa ≫ 1
+            weight: 1
+          - text: מסבירים את התלות האקספוננציאלית ברוחב ואת התלות דרך שורש המסה
+            weight: 2
+
+      - label: ב
+        points: 6
+        type: numeric
+        objectives: [OBJ-6.3-2]
+        prompt: >-
+          אלקטרון באנרגיה $E=1.00$ eV פוגע במחסום בגובה $V_0=5.00$ eV וברוחב $a=0.600$ nm. חשבו את $T$ בקירוב של סעיף א,
+          ביחידות של $10^{-5}$ (שלוש ספרות משמעותיות).
+        answer: 1.17038413126
+        unit: '10⁻⁵'
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\kappa=\frac{\sqrt{2\cdot510999\cdot4.00}}{197.327}=10.25\ \mathrm{nm^{-1}}$, $2\kappa a=12.30$, ו-$T\approx16\cdot0.2\cdot0.8\cdot e^{-12.30}\approx1.17\times10^{-5}$.
+          כאן $\kappa a=6.1$, והנוסחה המדויקת נותנת אותו ערך בשלוש ספרות.
+        wrongFeedback: '$\kappa$ מ-$V_0-E=4.00$ eV; המקדם $16\cdot\frac15\cdot\frac45=2.56$.'
+        commonWrong:
+          - value: 547.374038116
+            feedback: '$e^{-\kappa a}$: חסר הגורם $2$ במעריך, ו-$T$ גדול פי $500$.'
+            misconception: MC-c6-exponent-missing-two
+          - value: 0.457181301275
+            feedback: 'חסר המקדם $16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)=2.56$.'
+          - value: 0.274181006297
+            feedback: 'חישבתם את $\kappa$ מ-$V_0=5$ eV. הדעיכה נקבעת מ-$V_0-E=4$ eV.'
+            misconception: MC-c6-kappa-uses-E
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.3-3]
+        prompt: >-
+          במיקרוסקופ מנהור סורק זרם המנהור פרופורציוני ל-$e^{-2\kappa d}$, עם $\kappa=\frac{\sqrt{2m_eW}}{\hbar}$ ופונקציית עבודה
+          $W=4.50$ eV. המחט מתרחקת מהמשטח ב-$0.050$ nm. פי כמה משתנה הזרם? כתבו $\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}$
+          (שלוש ספרות משמעותיות).
+        answer: 0.337298214577
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\kappa=10.87\ \mathrm{nm^{-1}}$ ו-$e^{-2\cdot10.87\cdot0.050}=e^{-1.087}\approx0.337$: חצי אנגסטרם מקטין את הזרם
+          פי שלושה.
+        wrongFeedback: '$\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}=e^{-2\kappa\,\Delta d}$ עם $\kappa$ ב-$\mathrm{nm^{-1}}$.'
+        commonWrong:
+          - value: 0.580773806724
+            feedback: '$e^{-\kappa\,\Delta d}$: חסר הגורם $2$.'
+            misconception: MC-c6-exponent-missing-two
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-6.3-2]
+        prompt: >-
+          מחליפים את האלקטרון של סעיף ב בפרוטון באותה אנרגיה ($m_p\approx1836\,m_e$). נכון או לא נכון: מקדם המעבר קטן
+          בערך פי $1836$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. המעריך $2\kappa a$ גדל פי $\sqrt{1836}\approx42.9$, מ-$12.3$ ל-$527$: $T_p\sim10^{-228}$, קטן מ-$T_e$
+              בכ-$223$ סדרי גודל.
+          - text: נכון
+            feedback: 'המסה נכנסת למעריך, לא למקדם: $\kappa\propto\sqrt m$.'
+            misconception: MC-c6-mass-dependence
+        reasons:
+          - text: '$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$, ולכן המסה מופיעה בשורש בתוך המעריך $-2\kappa a$'
+            correct: true
+            feedback: 'בדיוק. המקדם $16\frac{E}{V_0}(1-\frac{E}{V_0})$ אינו תלוי במסה כלל.'
+          - text: '$T$ הוא יחס זרמים, וזרם הפוך למסה'
+            feedback: 'הזרם הנכנס והעובר שניהם $\propto\frac1m$, והמסה מתבטלת ביחס ביניהם. היא נשארת רק דרך $\kappa$.'
+            misconception: MC-c6-mass-dependence
+
+  - id: Q-6-exam-3
+    type: exam
+    title: שני מחסומי דלתא ומנהור תהודתי
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E=\frac{\hbar^2k^2}{2m}$ פוגע משמאל בפוטנציאל $V(x)=-\alpha\left[\delta(x)+\delta(x-d)\right]$ עם $\alpha<0$
+      (שני מחסומים). נסמן $\beta=\frac{m\alpha}{\hbar^2k}$ (כאן $\beta<0$). מטריצת ההעברה של רכיב מקשרת את המקדמים משמאל
+      לו, $\psi=Ae^{ikx}+Be^{-ikx}$, למקדמים מימינו, $\psi=Ce^{ikx}+De^{-ikx}$: $\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}$.
+    parts:
+      - label: א
+        points: 8
+        type: open
+        objectives: [OBJ-6.4-1]
+        prompt: >-
+          גזרו את מקדם המעבר של דלתא אחת, $V=-\alpha\,\delta(x)$, והראו ש-$T_1=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.
+          האם התוצאה תלויה בסימן של $\alpha$?
+        solution:
+          - kind: given
+            text: '$V=-\alpha\,\delta(x)$, פגיעה משמאל באנרגיה $E=\frac{\hbar^2k^2}{2m}>0$.'
+          - kind: goal
+            text: '$T_1$ כפונקציה של $\beta$ ושל $E$, והתלות בסימן של $\alpha$.'
+          - kind: idea
+            text: >-
+              מחוץ ל-$x=0$ החלקיק חופשי; הדלתא נכנסת רק דרך תנאי הקפיצה בנגזרת, שמתקבל מאינטגרציה של משוואת שרדינגר על
+              קטע קטן סביב $0$.
+          - kind: step
+            text: '$\psi=e^{ikx}+re^{-ikx}$ ל-$x<0$ ו-$\psi=te^{ikx}$ ל-$x>0$.'
+          - kind: theorem
+            text: >-
+              תנאי הקפיצה (שיעור 5.4): $\psi$ רציפה ו-$\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$.
+          - kind: computation
+            text: >-
+              רציפות: $1+r=t$. קפיצה: $ikt-ik(1-r)=-\frac{2m\alpha}{\hbar^2}t$. עם $t-1+r=2r$: $2ikr=-\frac{2m\alpha}{\hbar^2}t$,
+              כלומר $r=i\beta t$.
+          - kind: computation
+            text: >-
+              $t=1+r=1+i\beta t$, ולכן $t=\frac{1}{1-i\beta}$ ו-$r=\frac{i\beta}{1-i\beta}$.
+          - kind: step
+            text: >-
+              מספר הגל שווה משני הצדדים, ולכן $T_1=|t|^2=\frac{1}{1+\beta^2}$, ועם $\beta^2=\frac{m^2\alpha^2}{\hbar^4k^2}=\frac{m\alpha^2}{2\hbar^2E}$
+              מתקבל $T_1=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.
+          - kind: check
+            text: >-
+              $R_1=|r|^2=\frac{\beta^2}{1+\beta^2}$ ו-$R_1+T_1=1$. $E\to\infty$ נותן $T_1\to1$; $\alpha\to0$ נותן $T_1=1$.
+          - kind: result
+            text: >-
+              $T_1=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$. התוצאה תלויה רק ב-$\alpha^2$: בור דלתא ומחסום
+              דלתא באותו $|\alpha|$ מעבירים אותו דבר, ורק הפאזה של $t$ תלויה בסימן.
+        rubric:
+          - text: כותבים את הפתרון משני הצדדים ואת תנאי הרציפות
+            weight: 2
+          - text: כותבים את תנאי הקפיצה בנגזרת עם הסימן הנכון ופותרים את t
+            weight: 3
+          - text: מחשבים T = |t|² ומבטאים אותו באנרגיה
+            weight: 2
+          - text: מסיקים שהתוצאה תלויה רק ב-α²
+            weight: 1
+
+      - label: ב
+        points: 7
+        type: open
+        objectives: [OBJ-6.4-3]
+        prompt: >-
+          הראו שמטריצת ההעברה של דלתא אחת ב-$x=0$ היא $M_\delta=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix}$, ש-$\det M_\delta=1$,
+          ושבפגיעה משמאל $t=\frac{1}{M_{22}}$ לכל מטריצת העברה עם $\det M=1$.
+        solution:
+          - kind: given
+            text: 'משמאל $Ae^{ikx}+Be^{-ikx}$, מימין $Ce^{ikx}+De^{-ikx}$, דלתא ב-$x=0$.'
+          - kind: goal
+            text: '$M_\delta$, $\det M_\delta=1$, ו-$t=\frac{1}{M_{22}}$.'
+          - kind: idea
+            text: 'אותם שני תנאי התאמה כמו בסעיף א, אבל עם ארבעה מקדמים כלליים; פותרים בשביל $C,D$ כפונקציה של $A,B$.'
+          - kind: computation
+            text: >-
+              רציפות: $A+B=C+D$. קפיצה: $ik(C-D)-ik(A-B)=-\frac{2m\alpha}{\hbar^2}(A+B)$, כלומר $C-D=A-B+2i\beta(A+B)$.
+          - kind: computation
+            text: >-
+              חצי הסכום וחצי ההפרש: $C=A+i\beta(A+B)=(1+i\beta)A+i\beta B$ ו-$D=(A+B)-C=-i\beta A+(1-i\beta)B$. אלה עמודות $M_\delta$.
+          - kind: computation
+            text: '$\det M_\delta=(1+i\beta)(1-i\beta)-(i\beta)(-i\beta)=1+\beta^2-\beta^2=1$.'
+          - kind: step
+            text: >-
+              פגיעה משמאל: $A=1$, $B=r$, $C=t$, $D=0$. השורה השנייה: $0=M_{21}+M_{22}r$, כלומר $r=-\frac{M_{21}}{M_{22}}$. השורה
+              הראשונה: $t=M_{11}+M_{12}r=\frac{M_{11}M_{22}-M_{12}M_{21}}{M_{22}}=\frac{\det M}{M_{22}}=\frac{1}{M_{22}}$.
+          - kind: check
+            text: 'לדלתא $t=\frac{1}{1-i\beta}$, כמו בסעיף א.'
+          - kind: result
+            text: '$M_\delta=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix}$, $\det M_\delta=1$, ו-$t=\frac{1}{M_{22}}$, $T=\frac{1}{|M_{22}|^2}$.'
+        rubric:
+          - text: כותבים את שני תנאי ההתאמה עם ארבעה מקדמים
+            weight: 2
+          - text: פותרים את C ואת D וקוראים את איברי המטריצה
+            weight: 2
+          - text: מחשבים את הדטרמיננטה
+            weight: 1
+          - text: מציבים D = 0 ומקבלים t = det M / M₂₂
+            weight: 2
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.4-3]
+        prompt: >-
+          מטריצת ההעברה של דלתא ב-$x=d$ היא $M_\delta(d)=\begin{pmatrix}1+i\beta&i\beta e^{-2ikd}\\-i\beta e^{2ikd}&1-i\beta\end{pmatrix}$.
+          חשבו את מקדם המעבר של שני המחסומים יחד כש-$\beta=-1$ ו-$kd=\frac\pi4$. תשובה מדויקת (אפשר לכתוב שבר).
+        answer: 0.111111111111
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $T=\frac19$. $M=M_\delta(d)M_\delta(0)$ ו-$M_{22}=\beta^2e^{2ikd}+(1-i\beta)^2=i+(1+i)^2=3i$. כל מחסום לבדו מעביר
+          $\frac12$, ויחד רק $\frac19$.
+        wrongFeedback: 'כפלו $M_\delta(d)M_\delta(0)$, הרכיב השמאלי מימין, וחשבו את $M_{22}$.'
+        commonWrong:
+          - value: 0.25
+            feedback: '$T_1^2=\frac14$: מכפלת ההסתברויות. המשרעות בין המחסומים מתאבכות.'
+            misconception: MC-c6-transmissions-multiply
+          - value: 1
+            feedback: 'זה $M_\delta(0)M_\delta(d)$, בסדר ההפוך.'
+            misconception: MC-c6-transfer-order
+
+      - label: ד
+        points: 5
+        type: numeric
+        objectives: [OBJ-6.4-3]
+        prompt: >-
+          לשני המחסומים $M_{22}=\beta^2e^{2ikd}+(1-i\beta)^2$. עם $\beta=-1$, מצאו את ה-$kd>0$ הקטן ביותר שבו $T=1$. תשובה מדויקת
+          (למשל בכתיב pi/3).
+        answer: 2.35619449019
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $kd=\frac{3\pi}{4}$. $M_{22}=e^{2ikd}+2i$, וגודלו $1$ רק כש-$e^{2ikd}=-i$ (שני המחוברים בכיוונים מנוגדים, $|2i|-1=1$):
+          $2kd=\frac{3\pi}{2}$. שם $M_{22}=i$ ו-$T=1$: מנהור תהודתי.
+        wrongFeedback: >-
+          $|e^{2ikd}+2i|\ge2-1=1$, עם שוויון רק כש-$e^{2ikd}$ מצביע בכיוון $-i$.
+        commonWrong:
+          - value: 0.785398163397
+            feedback: >-
+              ב-$kd=\frac\pi4$, $M_{22}=3i$ ו-$T=\frac19$ (סעיף ג). $\frac\pi4$ הוא התהודה של שתי דלתאות מושכות, $\beta=+1$.
+          - value: 1.57079632679
+            feedback: 'ב-$kd=\frac\pi2$, $M_{22}=-1+2i$ ו-$T=\frac15$.'

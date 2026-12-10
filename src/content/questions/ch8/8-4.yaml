@@ -1,0 +1,355 @@
+# Lesson 8.4 — measurement on a subsystem and the density matrix (enrichment: no review or exam question uses
+# these objectives).
+# Objectives (src/course.ts):
+#   OBJ-8.4-1  compute the state of a subsystem after a measurement on the other subsystem
+#   OBJ-8.4-2  define the density matrix and the partial trace; compute the reduced density matrix of an entangled state
+#   OBJ-8.4-3  tell a pure state from a mixed state by the density matrix
+# Two qubits |ij> = |i>_A |j>_B; coefficient matrix C = (c_ij): rho_A = C C^dagger, rho_B = C^T C^*.
+# Keys recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8.4-post-measurement
+    type: mc
+    objectives: [OBJ-8.4-1]
+    level: basic
+    prompt: >-
+      $\ket\Psi=\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$, הקיוביט הראשון שייך ל-A והשני ל-B. A מודד את
+      הקיוביט שלו בבסיס $\ket0,\ket1$ ומקבל $0$. באיזה מצב נמצא עכשיו הקיוביט של B?
+    choices:
+      - text: '$\frac{1}{\sqrt2}\left(\ket0+\ket1\right)$'
+        correct: true
+        feedback: >-
+          נכון. משאירים את האיברים שבהם A ב-$\ket0$: $\frac{1}{\sqrt6}\ket0_A(\ket0+\ket1)_B$. הנורמה בריבוע של החלק של B
+          היא $P(A=0)=\frac26$, ומנרמלים: $\frac{1}{\sqrt2}(\ket0+\ket1)$.
+      - text: '$\frac{1}{\sqrt6}\left(\ket0+\ket1\right)$'
+        feedback: >-
+          זה $\bra{0}_A\ket\Psi$ לפני נרמול, בנורמה בריבוע $\frac13$. מצב צריך להיות מנורמל: מחלקים ב-$\sqrt{P(A=0)}=\frac{1}{\sqrt3}$.
+        misconception: MC-c8-no-renormalise
+      - text: 'B לא מושפע: המצב שלו לא השתנה במדידה של A'
+        feedback: >-
+          המצב המשותף קורס ל-$\ket0_A\otimes\frac{1}{\sqrt2}(\ket0+\ket1)_B$. לפני המדידה ל-B לא היה קט משלו בכלל (המצב
+          שזור, $\det C=\frac13\neq0$); אחרי המדידה יש לו.
+        misconception: MC-c3-no-collapse
+      - text: '$\ket0$'
+        feedback: >-
+          בחרתם את האיברים שבהם הספרה השנייה $0$, כלומר של B. A הוא הקיוביט הראשון: מתוצאה $0$ אצל A נשארים $\ket{00}$ ו-$\ket{01}$.
+        misconception: MC-c8-kron-order
+    hints: ['השאירו את האיברים $\ket{0j}$ ונרמלו.']
+
+  - id: Q-8.4-rho-pure
+    type: mc
+    objectives: [OBJ-8.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מהי מטריצת הצפיפות $\hat\rho=\ket\psi\bra\psi$ של המצב $\ket\psi=\frac{1}{\sqrt2}(\ket0+\ket1)$ בבסיס $\ket0,\ket1$?
+    choices:
+      - text: '$\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $\rho_{ij}=\psi_i\psi_j^*$. האיברים מחוץ לאלכסון, $\frac12$, נושאים את הפאזה היחסית: למצב
+          $\frac{1}{\sqrt2}(\ket0-\ket1)$ הם $-\frac12$.
+      - text: '$\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$'
+        feedback: >-
+          זו מטריצת הצפיפות של ערבוב שווה של $\ket0$ ושל $\ket1$. לצירוף $\frac{1}{\sqrt2}(\ket0+\ket1)$ יש איברים מחוץ
+          לאלכסון: $\braket{0|\hat\rho|1}=\psi_0\psi_1^*=\frac12$.
+        misconception: MC-c8-rho-mixture-is-superposition
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$'
+        feedback: >-
+          על האלכסון של $\hat\rho$ יושבות הסתברויות, $|\psi_i|^2=\frac12$, לא אמפליטודות. בדיקה: $\mathrm{Tr}\,\hat\rho$ חייבת
+          להיות $1$, וכאן היא $\sqrt2$.
+        misconception: MC-c8-amplitude-as-probability
+    hints: ['$\rho_{ij}=\psi_i\,\psi_j^*$.']
+
+  - id: Q-8.4-reduced-singlet
+    type: mc
+    objectives: [OBJ-8.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      שני ספינים בסינגלט $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$. מהי מטריצת הצפיפות המצומצמת
+      $\hat\rho_A=\mathrm{Tr}_B\ket{S}\bra{S}$ של הספין הראשון?
+    choices:
+      - text: '$\frac12\hat 1$'
+        correct: true
+        feedback: >-
+          נכון. $C=\frac{1}{\sqrt2}\begin{pmatrix}0&1\\-1&0\end{pmatrix}$ ו-$\rho_A=CC^\dagger=\frac12\hat 1$. כל מדידה על
+          הספין הראשון לבד נותנת $\pm$ בחצי-חצי, בכל כיוון.
+      - text: '$\ket{\psi}\bra{\psi}$ עם $\ket\psi=\frac{1}{\sqrt2}(\ket{+}-\ket{-})$'
+        feedback: >-
+          זה מצב טהור, שבו מדידה בכיוון $x$ נותנת $-\frac\hbar2$ בוודאות. לספין בסינגלט אין קט משלו: מטריצת הצפיפות שלו
+          $\frac12\hat 1$, מעורבת לגמרי.
+        misconception: MC-c8-subsystem-pure
+      - text: '$\ket{+}\bra{+}$, כי הספין הראשון ב-$\ket{{+}{-}}$ הוא $\ket{+}$'
+        feedback: >-
+          הסינגלט הוא גם $\ket{{+}{-}}$ וגם $\ket{{-}{+}}$, באותו משקל. העקבה החלקית נותנת
+          $\frac12\ket{+}\bra{+}+\frac12\ket{-}\bra{-}$.
+        misconception: MC-c8-subsystem-pure
+    hints: ['$\rho_A=CC^\dagger$.']
+
+  - id: Q-8.4-post-measurement-prob
+    type: numeric
+    objectives: [OBJ-8.4-1]
+    level: mid
+    prompt: >-
+      $\ket\Psi=\frac13\left(\ket{00}+2\ket{01}+2\ket{10}\right)$. A מודד את הקיוביט הראשון בבסיס $\ket0,\ket1$ ומקבל $0$.
+      אחר כך B מודד את $\sigma_x$ של הקיוביט השני. מהי ההסתברות ש-B יקבל $+1$? תשובה מדויקת.
+    answer: 0.9
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{9}{10}$. אחרי התוצאה $0$ אצל A, B במצב $\frac{1}{\sqrt5}(\ket0+2\ket1)$, ו-
+      $\left|\braket{{+}x|\psi_B}\right|^2=\frac{|1+2|^2}{2\cdot5}=\frac{9}{10}$.
+    wrongFeedback: >-
+      קודם מצאו את המצב של B אחרי התוצאה $0$: $\bra0_A\ket\Psi$, מנורמל. אחר כך כלל בורן עם
+      $\ket{{+}x}=\frac{1}{\sqrt2}(\ket0+\ket1)$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12=\frac{|1+2|^2}{9\cdot2}$ היא ההסתברות המשותפת $P(A=0,\ B={+}x)$: לא נרמלתם את המצב של B. בהינתן ש-A
+          קיבל $0$ מחלקים ב-$P(A=0)=\frac59$.
+        misconception: MC-c8-no-renormalise
+    hints: ['$\psi_B\propto\ket0+2\ket1$.']
+
+  - id: Q-8.4-steering
+    type: twotier
+    objectives: [OBJ-8.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: שני ספינים בסינגלט. A מודד את הספין שלו בכיוון $x$ ומקבל $+\frac\hbar2$. מעכשיו הספין של B במצב
+      $\ket{{-}x}$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. מדידה של B בכיוון $x$ תיתן עכשיו $-\frac\hbar2$ בוודאות.'
+      - text: לא נכון
+        feedback: >-
+          כתבו את הסינגלט בבסיס $x$: $-\frac{1}{\sqrt2}\left(\ket{{+}x\,{-}x}-\ket{{-}x\,{+}x}\right)$. התוצאה $+x$ אצל A משאירה
+          רק את האיבר הראשון, ו-B ב-$\ket{{-}x}$.
+        misconception: MC-c8-singlet-only-z
+    reasons:
+      - text: 'הסינגלט אנטי-מתואם בכל כיוון, וההיטל על $\ket{{+}x}_A$ משאיר את B ב-$\ket{{-}x}$'
+        correct: true
+        feedback: >-
+          בדיוק. $\bra{{+}x}_A\ket S\propto\ket{{-}x}_B$. לפני המדידה B היה מעורב ($\hat\rho_B=\frac12\hat 1$); אחרי התוצאה
+          של A יש לו קט. זה לא משנה את ההסתברויות של B לבד, כי B לא יודע איזו תוצאה קיבל A.
+      - text: 'B נשאר ב-$\frac12\hat 1$, כי מדידה רחוקה לא יכולה להשפיע עליו'
+        feedback: >-
+          בלי לדעת את התוצאה של A, אכן B מתואר ב-$\frac12\hat 1$. אבל השאלה היא על המצב בהינתן ש-A קיבל $+x$, והוא
+          $\ket{{-}x}$: מדידה של B בכיוון $x$ נותנת $-$ בוודאות בכל הפעמים האלה.
+        misconception: MC-c3-no-collapse
+      - text: 'B במצב $\ket{-}$, כי בסינגלט הספינים הפוכים בכיוון $z$'
+        feedback: >-
+          A מדד בכיוון $x$, ולכן B עובר למצב עצמי של $\sigma_x$. אנטי-המתאם של הסינגלט קיים בכל כיוון, לא רק ב-$z$.
+        misconception: MC-c8-singlet-only-z
+
+  - id: Q-8.4-rhoA-offdiag
+    type: numeric
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      $\ket\Psi=\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$. חשבו את האיבר $\braket{0|\hat\rho_A|1}$ של מטריצת
+      הצפיפות המצומצמת של הקיוביט הראשון, $\hat\rho_A=\mathrm{Tr}_B\ket\Psi\bra\Psi$. תשובה מדויקת.
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $(\rho_A)_{01}=\sum_bc_{0b}c_{1b}^*=\frac16(1\cdot0+1\cdot2)=\frac13$. כל המטריצה:
+      $\rho_A=CC^\dagger=\frac16\begin{pmatrix}2&2\\2&4\end{pmatrix}$.
+    wrongFeedback: >-
+      $\braket{i|\hat\rho_A|j}=\sum_b\braket{i\,b|\Psi}\braket{\Psi|j\,b}$: סוכמים על האינדקס של B, השני.
+    commonWrong:
+      - value: 0.166666666667
+        feedback: >-
+          $\frac16$ הוא $(\rho_B)_{01}=\sum_ac_{a0}c_{a1}^*$: סכמתם על האינדקס של A, כלומר חישבתם את מטריצת הצפיפות של
+          הקיוביט השני. $\rho_B=\frac16\begin{pmatrix}1&1\\1&5\end{pmatrix}$.
+        misconception: MC-c8-partial-trace-wrong-factor
+    hints: ['$\rho_A=CC^\dagger$, עם $C=\frac{1}{\sqrt6}\begin{pmatrix}1&1\\0&2\end{pmatrix}$.']
+
+  - id: Q-8.4-local-expectation
+    type: numeric
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      לאותו מצב $\ket\Psi=\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$, חשבו את
+      $\braket{\sigma_x\otimes\hat 1}=\mathrm{Tr}\left(\hat\rho_A\sigma_x\right)$. תשובה מדויקת.
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac23$. $\mathrm{Tr}(\rho_A\sigma_x)=(\rho_A)_{01}+(\rho_A)_{10}=\frac13+\frac13$. בדיקה ישירה:
+      $(\sigma_x\otimes\hat 1)\ket\Psi=\frac{1}{\sqrt6}(\ket{10}+\ket{11}+2\ket{01})$, ומכפלה פנימית עם $\ket\Psi$ נותנת $\frac{2+2}{6}$.
+    wrongFeedback: >-
+      $\mathrm{Tr}\left(\begin{pmatrix}a&b\\b^*&d\end{pmatrix}\sigma_x\right)=b+b^*$. השתמשו ב-$\rho_A=\frac16\begin{pmatrix}2&2\\2&4\end{pmatrix}$.
+    commonWrong:
+      - value: 0.333333333333
+        feedback: >-
+          $\frac13=\mathrm{Tr}(\rho_B\sigma_x)=\braket{\hat 1\otimes\sigma_x}$: לקחתם את מטריצת הצפיפות של הקיוביט השני.
+          $\sigma_x\otimes\hat 1$ שייך לראשון, ולכן $\rho_A=\mathrm{Tr}_B$.
+        misconception: MC-c8-partial-trace-wrong-factor
+    hints: ['$\mathrm{Tr}(\rho\sigma_x)=\rho_{01}+\rho_{10}$.']
+
+  - id: Q-8.4-partial-trace-steps
+    type: rank
+    objectives: [OBJ-8.4-2]
+    level: mid
+    prompt: >-
+      חישוב מטריצת הצפיפות המצומצמת של הספין הראשון בסינגלט $\ket S=\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: outer
+        label: '$\ket S\bra S=\frac12\left(\ket{{+}{-}}\bra{{+}{-}}-\ket{{+}{-}}\bra{{-}{+}}-\ket{{-}{+}}\bra{{+}{-}}+\ket{{-}{+}}\bra{{-}{+}}\right)$.'
+      - id: rule
+        label: 'העקבה החלקית על B של איבר: $\mathrm{Tr}_B\left(\ket{a\,b}\bra{a''\,b''}\right)=\ket{a}\bra{a''}\,\braket{b''|b}$.'
+      - id: cross
+        label: 'באיברים המעורבים $\braket{+|-}=0$, ולכן הם נעלמים.'
+      - id: diag
+        label: 'נשארים $\hat\rho_A=\frac12\ket{+}\bra{+}+\frac12\ket{-}\bra{-}=\frac12\hat 1$.'
+      - id: purity
+        label: '$\mathrm{Tr}\,\hat\rho_A^2=\frac12<1$: הספין הראשון במצב מעורב, אף שהמצב המשותף טהור.'
+    order: [outer, rule, cross, diag, purity]
+    correctFeedback: >-
+      נכון. האיברים המעורבים, שנושאים את הפאזה היחסית של הסינגלט, נמחקים כי מצבי B שלהם אורתוגונליים. המידע עליהם
+      נמצא רק במתאמים בין A ל-B.
+    wrongFeedback: >-
+      בונים את $\ket S\bra S$, מפעילים את כלל העקבה החלקית על כל איבר, מוחקים את המעורבים, ובסוף בודקים טוהר.
+
+  - id: Q-8.4-purity
+    type: numeric
+    objectives: [OBJ-8.4-3]
+    level: mid
+    prompt: >-
+      ל-$\hat\rho_A=\frac16\begin{pmatrix}2&2\\2&4\end{pmatrix}$, מטריצת הצפיפות המצומצמת של הקיוביט הראשון במצב
+      $\frac{1}{\sqrt6}\left(\ket{00}+\ket{01}+2\ket{11}\right)$, חשבו את $\mathrm{Tr}\,\hat\rho_A^2$. תשובה מדויקת.
+    answer: 0.777777777778
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac79<1$: הקיוביט הראשון במצב מעורב, כמו שצריך לתת-מערכת של מצב שזור. $\mathrm{Tr}\,\rho^2=\sum_{ij}|\rho_{ij}|^2=\frac{4+4+4+16}{36}$.
+    wrongFeedback: '$\mathrm{Tr}\,\rho^2=\sum_{ij}|\rho_{ij}|^2$ למטריצה הרמיטית: סכמו את ריבועי כל ארבעת האיברים.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\mathrm{Tr}\,\hat\rho_A^2=1$ רק כש-A במצב טהור, כלומר כשהמצב המשותף מכפלה. כאן $\det C=\frac13\neq0$, ו-A מעורב.
+          אולי חישבתם $\mathrm{Tr}\,\hat\rho_A=1$, שנכון לכל מטריצת צפיפות.
+        misconception: MC-c8-subsystem-pure
+      - value: 0.555555555556
+        feedback: >-
+          $\frac{4+16}{36}=\frac59$ הוא סכום ריבועי האלכסון בלבד. גם האיברים מחוץ לאלכסון נכנסים ל-$\mathrm{Tr}\,\rho^2$,
+          והם מה שמבדיל צירוף מערבוב.
+        misconception: MC-c8-rho-mixture-is-superposition
+    hints: ['$\mathrm{Tr}\,\rho^2=\sum_{ij}|\rho_{ij}|^2$.']
+
+  - id: Q-8.4-superposition-vs-mixture
+    type: twotier
+    objectives: [OBJ-8.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\hat\rho_1=\frac12\hat 1$ ו-$\hat\rho_2=\ket{{+}x}\bra{{+}x}$ מתארים אותו מצב, כי בשניהם מדידה של
+      $\sigma_z$ נותנת $\pm1$ בחצי-חצי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מדידה של $\sigma_x$ מבדילה: ב-$\hat\rho_2$ התוצאה $+1$ בוודאות ($\mathrm{Tr}(\hat\rho_2\sigma_x)=1$), וב-$\hat\rho_1$
+          היא $\pm1$ בחצי-חצי ($\mathrm{Tr}(\hat\rho_1\sigma_x)=0$).
+      - text: נכון
+        feedback: >-
+          ההסתברויות של $\sigma_z$ שוות, אבל של $\sigma_x$ לא: $\mathrm{Tr}(\hat\rho_2\sigma_x)=1$ ו-$\mathrm{Tr}(\hat\rho_1\sigma_x)=0$.
+          מצב נקבע מכל ההסתברויות, לא מאלה של בסיס אחד.
+        misconception: MC-c8-rho-mixture-is-superposition
+    reasons:
+      - text: '$\hat\rho_2=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ טהור ($\mathrm{Tr}\,\hat\rho_2^2=1$), ו-$\hat\rho_1$ מעורב ($\mathrm{Tr}\,\hat\rho_1^2=\frac12$); האיברים מחוץ לאלכסון הם ההבדל'
+        correct: true
+        feedback: >-
+          בדיוק. האלכסון בבסיס $z$ זהה, והאיברים מחוץ לאלכסון קובעים את ההסתברויות בבסיסים אחרים.
+      - text: 'מטריצות צפיפות שהאלכסון שלהן זהה מתארות אותו מצב'
+        feedback: >-
+          האלכסון תלוי בבסיס. ב-$\hat\rho_2$ בבסיס $\ket{\pm x}$ האלכסון הוא $(1,0)$, וב-$\hat\rho_1$ הוא $(\frac12,\frac12)$ בכל
+          בסיס.
+        misconception: MC-c8-rho-mixture-is-superposition
+      - text: 'צירוף של $\ket0$ ו-$\ket1$ במשקלים שווים הוא בדיוק ערבוב שלהם בחצי-חצי'
+        feedback: >-
+          צירוף הוא מצב אחד עם פאזה יחסית מוגדרת, וערבוב הוא חוסר ידיעה איזה מצב הוכן. ההבדל נמדד: $\sigma_x$ נותן $+1$
+          בוודאות בצירוף.
+        misconception: MC-c3-superposition-is-mixture
+
+  - id: Q-8.4-purity-angle
+    type: expr
+    objectives: [OBJ-8.4-2, OBJ-8.4-3]
+    level: exam
+    prompt: >-
+      $\ket\Psi=\cos a\ket{00}+\sin a\ket{11}$ עם $a$ ממשי. חשבו את $\mathrm{Tr}\,\hat\rho_A^2$, כאשר
+      $\hat\rho_A=\mathrm{Tr}_B\ket\Psi\bra\Psi$. (בעזרת a)
+    answer: 'cos(a)^4 + sin(a)^4'
+    answerTex: '$\mathrm{Tr}\,\hat\rho_A^2=\cos^4a+\sin^4a=1-\tfrac12\sin^22a$'
+    variables: [a]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\hat\rho_A=\cos^2a\ket0\bra0+\sin^2a\ket1\bra1$, ו-$\mathrm{Tr}\,\hat\rho_A^2=\cos^4a+\sin^4a=1-\frac12\sin^22a$. בדיקה:
+      ב-$a=0$ (מכפלה) $1$, טהור; ב-$a=\frac\pi4$ ($\ket{\Phi^+}$) $\frac12$, הערך המינימלי לקיוביט.
+    wrongFeedback: >-
+      $C=\begin{pmatrix}\cos a&0\\0&\sin a\end{pmatrix}$, ולכן $\rho_A=CC^\dagger$ אלכסונית. חשבו את סכום ריבועי האיברים
+      שלה.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          $1$ פירושו ש-A טהור לכל $a$. אבל למשל ב-$a=\frac\pi4$, $\hat\rho_A=\frac12\hat 1$ ו-$\mathrm{Tr}\,\hat\rho_A^2=\frac12$:
+          תת-מערכת של מצב שזור מעורבת.
+        misconception: MC-c8-subsystem-pure
+    hints: ['$\rho_A=\mathrm{diag}(\cos^2a,\ \sin^2a)$.']
+
+  - id: Q-8.4-bloch
+    type: numeric
+    objectives: [OBJ-8.4-3]
+    level: exam
+    prompt: >-
+      מטריצת הצפיפות של קיוביט היא $\hat\rho=\begin{pmatrix}0.7&0.2\\0.2&0.3\end{pmatrix}$. כתבו אותה בצורה
+      $\hat\rho=\frac12\left(\hat 1+\vec r\cdot\vec\sigma\right)$ וחשבו את $\mathrm{Tr}\,\hat\rho^2$. תשובה מדויקת.
+    answer: 0.66
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $r_x=\mathrm{Tr}(\hat\rho\sigma_x)=0.4$, $r_y=0$, $r_z=\mathrm{Tr}(\hat\rho\sigma_z)=0.4$, ולכן $|\vec r|^2=0.32$ ו-
+      $\mathrm{Tr}\,\hat\rho^2=\frac{1+|\vec r|^2}{2}=0.66<1$: מצב מעורב, נקודה בתוך כדור בלוך ולא על פניו.
+    wrongFeedback: >-
+      $\mathrm{Tr}\,\hat\rho^2=\sum_{ij}|\rho_{ij}|^2$, או $\frac{1+|\vec r|^2}{2}$ עם $r_i=\mathrm{Tr}(\hat\rho\sigma_i)$.
+    commonWrong:
+      - value: 0.58
+        feedback: >-
+          $0.49+0.09$: רק האלכסון. האיברים $0.2$ מחוץ לאלכסון תורמים עוד $2\cdot0.04$.
+        misconception: MC-c8-rho-mixture-is-superposition
+    hints: ['$\mathrm{Tr}\,\hat\rho^2=\frac{1+|\vec r|^2}{2}$.']
+
+  - id: Q-8.4-ensembles
+    type: twotier
+    objectives: [OBJ-8.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: מכינים קיוביטים בשתי דרכים. בדרך א מטילים מטבע ומכינים $\ket0$ או $\ket1$; בדרך ב מטילים
+      מטבע ומכינים $\ket{{+}x}$ או $\ket{{-}x}$. בלי לדעת את תוצאות המטבע, אפשר לגלות במדידות על הקיוביטים באיזו דרך
+      הוכנו.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בשתי הדרכים $\hat\rho=\frac12\ket0\bra0+\frac12\ket1\bra1=\frac12\ket{{+}x}\bra{{+}x}+\frac12\ket{{-}x}\bra{{-}x}=\frac12\hat 1$,
+          וכל הסתברות היא $\mathrm{Tr}(\hat\rho\hat P)$.
+      - text: נכון
+        feedback: >-
+          חשבו את מטריצת הצפיפות של כל דרך: בשתיהן $\frac12\hat 1$. מדידה של $\sigma_x$ נותנת $\pm1$ בחצי-חצי גם בדרך א
+          וגם בדרך ב, וכך כל מדידה אחרת.
+        misconception: MC-c8-ensemble-distinguishable
+    reasons:
+      - text: 'כל ההסתברויות של כל מדידה נקבעות ממטריצת הצפיפות, ולשני הערבובים אותה מטריצה'
+        correct: true
+        feedback: >-
+          בדיוק. אותה $\hat\rho$ אפשר לכתוב כערבוב בהרבה דרכים, והתורה אינה מבחינה ביניהן. מה שמבחין הוא מידע חיצוני, כמו
+          תוצאות המטבע.
+      - text: 'בדרך ב מדידה של $\sigma_x$ תיתן תוצאה ודאית, ובדרך א לא'
+        feedback: >-
+          בכל קיוביט בודד של דרך ב התוצאה ודאית, אבל אתם לא יודעים אם הוכן $\ket{{+}x}$ או $\ket{{-}x}$. על פני כל
+          הקיוביטים: $\pm1$ בחצי-חצי, בדיוק כמו בדרך א.
+        misconception: MC-c8-ensemble-distinguishable
+      - text: 'בדרך ב יש פאזה יחסית בין $\ket0$ ל-$\ket1$, ולכן יש איברים מחוץ לאלכסון'
+        feedback: >-
+          $\ket{{+}x}\bra{{+}x}$ תורם $+\frac12$ מחוץ לאלכסון ו-$\ket{{-}x}\bra{{-}x}$ תורם $-\frac12$, ובממוצע הם מתבטלים.
+        misconception: MC-c8-rho-mixture-is-superposition

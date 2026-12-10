@@ -1,0 +1,398 @@
+# Lesson 6.4 — scattering from a well and a delta; resonances; transfer matrices.
+# Objectives (src/course.ts):
+#   OBJ-6.4-1  compute R and T of a delta potential and of a square well
+#   OBJ-6.4-2  explain the condition for full transmission in a well and the Ramsauer effect
+#   OBJ-6.4-3  build the transfer matrix of a piecewise potential and use it to combine two barriers
+# Conventions: V = -alpha delta(x), alpha > 0 attractive (a well); a delta BARRIER has alpha < 0. Jump condition
+# (lesson 5.4): psi'(0+) - psi'(0-) = -(2 m alpha / hbar^2) psi(0); beta = m alpha / (hbar^2 k).
+# The square well of depth V0 on [-a, a] (width 2a), q = sqrt(2m(E + V0))/hbar inside.
+# Transfer matrix: psi = A e^{ikx} + B e^{-ikx} on the left, C e^{ikx} + D e^{-ikx} on the right, (C, D) = M (A, B);
+# elements in a row multiply right to left (M = M2 M1); incidence from the left: t = 1/M22, T = 1/|M22|^2.
+# Keys recomputed in screens/tools/recompute-ch6.py (closed formulas, transfer matrices and an independent matching
+# solver; R + T = 1 checked).
+chapter: 6
+questions:
+  - id: Q-6.4-delta-T-formula
+    type: expr
+    objectives: [OBJ-6.4-1]
+    level: basic
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E>0$ פוגע בפוטנציאל $V=-\alpha\,\delta(x)$. ההתאמה נותנת $t=\frac{1}{1-i\beta}$ עם
+      $\beta=\frac{m\alpha}{\hbar^2k}$. כתבו את מקדם המעבר $T$ (בעזרת m, alpha, hbar, E).
+    answer: '1/(1 + m*alpha^2/(2*hbar^2*E))'
+    answerTex: '$T=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$'
+    variables: [m, alpha, hbar, E]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. הפוטנציאל אפס משני הצדדים, ולכן $T=|t|^2=\frac{1}{1+\beta^2}$, ו-$\beta^2=\frac{m^2\alpha^2}{\hbar^4k^2}=\frac{m\alpha^2}{2\hbar^2E}$.
+      באנרגיה גבוהה $T\to1$, ובאנרגיה נמוכה $T\to0$.
+    wrongFeedback: '$|1-i\beta|^2=1+\beta^2$, והציבו $k^2=\frac{2mE}{\hbar^2}$.'
+    commonWrong:
+      - expr: '1/(1 + m*alpha^2/(hbar^2*E))'
+        feedback: '$\hbar^2k^2=2mE$: חסר הגורם $2$ במכנה.'
+      - expr: '(m*alpha^2/(2*hbar^2*E))/(1 + m*alpha^2/(2*hbar^2*E))'
+        feedback: 'זה $R=|r|^2=\frac{\beta^2}{1+\beta^2}$. $T=1-R$.'
+      - expr: '0'
+        feedback: >-
+          דלתא "גבוהה לאינסוף" אבל צרה לאפס, ו"השטח" שלה $\alpha$ סופי. היא מעבירה חלק, יותר ככל שהאנרגיה גדלה.
+        misconception: MC-c6-strength-is-height
+    hints: ['$T=|t|^2$ כי $k$ שווה משני הצדדים.']
+
+  - id: Q-6.4-delta-sign
+    type: twotier
+    objectives: [OBJ-6.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: באותה אנרגיה, בור דלתא ($\alpha>0$) מעביר יותר ממחסום דלתא ($\alpha<0$) עם אותו $|\alpha|$, כי
+      הבור מושך את החלקיק קדימה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $T=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$ תלוי ב-$\alpha^2$: אותו $T$ בדיוק. רק הפאזות של $r$ ו-$t$
+          תלויות בסימן.
+      - text: נכון
+        feedback: >-
+          $T$ תלוי רק ב-$\alpha^2$. בור דלתא מחזיר בדיוק כמו מחסום דלתא באותו חוזק.
+        misconception: MC-c6-well-does-not-reflect
+    reasons:
+      - text: 'ב-$t=\frac{1}{1-i\beta}$ הסימן של $\beta$ משנה רק את הפאזה; $|t|^2=\frac{1}{1+\beta^2}$'
+        correct: true
+        feedback: >-
+          בדיוק. ההחזרה נובעת מהקפיצה בנגזרת, ושינוי הסימן שלה משנה את הפאזה של הגל המוחזר, לא את גודלו.
+      - text: 'פוטנציאל מושך אינו יכול להחזיר חלקיק אחורה'
+        feedback: 'גם בור מחזיר: ב-$\beta=1$ (בור) $R=\frac12$, כמו ב-$\beta=-1$ (מחסום).'
+        misconception: MC-c6-well-does-not-reflect
+
+  - id: Q-6.4-resonance-condition
+    type: expr
+    objectives: [OBJ-6.4-2]
+    level: basic
+    prompt: >-
+      בבור מלבני בעומק $V_0$ על $[-a,a]$ מקדם המעבר הוא $1$ כשהגל בתוך הבור מקיים $2qa=n\pi$, עם $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$.
+      כתבו את האנרגיות $E_n$ של המעבר המלא (בעזרת n, hbar, m, a, V; כאשר V מסמן את $V_0$).
+    answer: 'n^2*pi^2*hbar^2/(8*m*a^2) - V'
+    answerTex: '$E_n=\frac{n^2\pi^2\hbar^2}{2m(2a)^2}-V_0=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0$'
+    variables: [n, hbar, m, a, V]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $q=\frac{n\pi}{2a}$ ו-$E+V_0=\frac{\hbar^2q^2}{2m}$. אלה רמות הבור האינסופי ברוחב $2a$, נמדדות מקרקעית
+      הבור; רק אלה עם $E_n>0$ הן אנרגיות פיזור.
+    wrongFeedback: 'פתרו את $2qa=n\pi$ בשביל $q$, והשתמשו ב-$E+V_0=\frac{\hbar^2q^2}{2m}$.'
+    commonWrong:
+      - expr: 'n^2*pi^2*hbar^2/(2*m*a^2) - V'
+        feedback: 'רוחב הבור $2a$, לא $a$: התנאי $2qa=n\pi$.'
+        misconception: MC-c6-well-width-2a
+      - expr: 'n^2*pi^2*hbar^2/(8*m*a^2)'
+        feedback: 'בתוך הבור האנרגיה הקינטית $E+V_0$, לא $E$: חסר $-V_0$.'
+        misconception: MC-c6-same-k-inside
+    hints: ['$E+V_0=\frac{\hbar^2}{2m}\left(\frac{n\pi}{2a}\right)^2$.']
+
+  - id: Q-6.4-ramsauer
+    type: mc
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ב-1921 גילה רמזאואר שאטומי ארגון כמעט שקופים לאלקטרונים באנרגיה נמוכה מסוימת: פיזור האלקטרונים כמעט נעלם.
+      מה ההסבר במודל החד-ממדי?
+    choices:
+      - text: 'הפוטנציאל המושך של האטום מתנהג כבור, ובאנרגיה הזו האלקטרון בתהודת מעבר: הגלים המוחזרים משני קצות הבור מתבטלים'
+        correct: true
+        feedback: >-
+          נכון. בבור מלבני $T=1$ כש-$2qa=n\pi$, עם $q$ של האלקטרון בתוך הבור. (באטום האמיתי, בשלושה ממדים, ההסבר
+          דומה: הפאזה של הגל המפוזר.)
+      - text: 'האלקטרונים עוברים במנהור דרך האטום'
+        feedback: 'אין כאן מחסום שגבוה מהאנרגיה: הפוטנציאל של האטום מושך. השקיפות היא תהודה של בור, לא מנהור.'
+        misconception: MC-c6-escape-needs-energy-above-barrier
+      - text: 'פוטנציאל מושך אינו מחזיר, ולכן כל אלקטרון איטי עובר'
+        feedback: 'בור מחזיר בכל אנרגיה חוץ מהתהודות. התופעה מפתיעה דווקא מפני שהשקיפות מופיעה באנרגיה מסוימת בלבד.'
+        misconception: MC-c6-well-does-not-reflect
+      - text: 'אורך הגל של האלקטרון שווה לרוחב האטום'
+        feedback: 'התנאי הוא על אורך הגל בתוך הבור, $\frac{2\pi}{q}$, ולא על אורך הגל החופשי; ו-$2a$ שווה למספר שלם של חצאי אורך גל.'
+        misconception: MC-c6-same-k-inside
+
+  - id: Q-6.4-T-from-M
+    type: mc
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      משמאל לרכיב $\psi=Ae^{ikx}+Be^{-ikx}$ ומימינו $\psi=Ce^{ikx}+De^{-ikx}$, ומטריצת ההעברה מוגדרת ב-$\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}$,
+      עם $\det M=1$. החלקיק פוגע משמאל. מהו $T$?
+    choices:
+      - text: '$T=\frac{1}{|M_{22}|^2}$'
+        correct: true
+        feedback: >-
+          נכון. אין גל שבא מימין, $D=0$: $0=M_{21}A+M_{22}B$ נותן $r=\frac BA=-\frac{M_{21}}{M_{22}}$, ו-$t=\frac CA=M_{11}-\frac{M_{12}M_{21}}{M_{22}}=\frac{\det M}{M_{22}}=\frac{1}{M_{22}}$.
+      - text: '$T=|M_{11}|^2$'
+        feedback: >-
+          $M_{11}$ אינו $t$: $M$ מעבירה מקדמים משמאל לימין, לא משרעות נכנסות ליוצאות. לדלתא $|M_{11}|^2=1+\beta^2>1$.
+        misconception: MC-c6-transfer-entries-are-amplitudes
+      - text: '$T=\left|\frac{M_{21}}{M_{22}}\right|^2$'
+        feedback: 'זה $|r|^2=R$. $T=1-R=\frac{1}{|M_{22}|^2}$ (מ-$\det M=1$ ושימור הזרם).'
+        misconception: MC-c6-transfer-entries-are-amplitudes
+      - text: '$T=|M_{12}|^2$'
+        feedback: 'בפגיעה משמאל $D=0$, והתנאי הזה קובע את $B$ דרך השורה השנייה. $M_{12}$ לבדו אינו משרעת.'
+        misconception: MC-c6-transfer-entries-are-amplitudes
+    hints: ['הציבו $A=1$, $D=0$.']
+
+  - id: Q-6.4-delta-electron
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=0.100$ eV פוגע במחסום דלתא $V=-\alpha\,\delta(x)$ עם $\alpha=-0.300$ eV nm (סימן שלילי: מחסום,
+      כלומר $V=0.300\ \mathrm{eV\,nm}\cdot\delta(x)$). חשבו את מקדם המעבר $T$ (שלוש ספרות משמעותיות).
+    answer: 0.144811289715
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{m\alpha^2}{2\hbar^2E}=\frac{m_ec^2\,\alpha^2}{2(\hbar c)^2E}=\frac{510999\cdot0.0900}{2\cdot197.327^2\cdot0.100}=5.91$,
+      ולכן $T=\frac{1}{6.91}\approx0.145$.
+    wrongFeedback: >-
+      כתבו $\frac{m\alpha^2}{2\hbar^2E}=\frac{(m_ec^2)\alpha^2}{2(\hbar c)^2E}$, עם $\alpha$ ב-eV nm, $\hbar c$ ב-eV nm ו-$E$ ב-eV:
+      יוצא מספר טהור.
+    commonWrong:
+      - value: 0.0780574444597
+        feedback: 'חסר $2$ במכנה: $\beta^2=\frac{m\alpha^2}{2\hbar^2E}$, כי $\hbar^2k^2=2mE$.'
+      - value: 0.855188710285
+        feedback: 'זה $R$. $T=1-R$.'
+    hints: ['$\hbar c=197.327$ eV nm, $m_ec^2=510999$ eV.']
+
+  - id: Q-6.4-delta-bound-link
+    type: expr
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      לבור הדלתא $V=-\alpha\,\delta(x)$ עם $\alpha>0$ מצב קשור יחיד באנרגיה $-B$, כאשר $B=\frac{m\alpha^2}{2\hbar^2}$ (שיעור 5.4).
+      כתבו את מקדם המעבר של אותו בור לחלקיק באנרגיה $E>0$ (בעזרת E, B).
+    answer: 'E/(E+B)'
+    answerTex: '$T=\frac{1}{1+B/E}=\frac{E}{E+B}$'
+    variables: [E, B]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{m\alpha^2}{2\hbar^2E}=\frac BE$. אנרגיית הקשר היא סקאלת האנרגיה של הבור: ב-$E=B$ בדיוק חצי עובר,
+      וב-$E\gg B$ כמעט הכול.
+    wrongFeedback: 'הציבו $\frac{m\alpha^2}{2\hbar^2}=B$ ב-$T=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.'
+    commonWrong:
+      - expr: 'B/(E+B)'
+        feedback: 'זה $R$. ב-$E\to\infty$ צריך $T\to1$.'
+      - expr: 'E/(E-B)'
+        feedback: 'הצבתם את אנרגיית המצב הקשור עם הסימן, $-B$. בנוסחה מופיע $\alpha^2$, כלומר $B>0$.'
+      - expr: '1'
+        feedback: 'גם בור מחזיר: ב-$E=B$, $T=\frac12$.'
+        misconception: MC-c6-well-does-not-reflect
+    hints: ['$\frac{m\alpha^2}{2\hbar^2E}=\frac{B}{E}$.']
+
+  - id: Q-6.4-delta-derive
+    type: rank
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      גזירת מקדם המעבר של $V=-\alpha\,\delta(x)$, פגיעה משמאל באנרגיה $E=\frac{\hbar^2k^2}{2m}$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: ansatz
+        label: 'כותבים $\psi=e^{ikx}+re^{-ikx}$ ל-$x<0$ ו-$\psi=te^{ikx}$ ל-$x>0$.'
+      - id: continuity
+        label: 'רציפות $\psi$ ב-$0$: $1+r=t$.'
+      - id: jump
+        label: 'תנאי הקפיצה בנגזרת (שיעור 5.4): $ikt-ik(1-r)=-\frac{2m\alpha}{\hbar^2}\,t$.'
+      - id: simplify
+        label: 'עם $1+r=t$ אגף שמאל הוא $2ikr$, ולכן $r=i\beta t$ עם $\beta=\frac{m\alpha}{\hbar^2k}$.'
+      - id: result
+        label: '$t=1+i\beta t$ נותן $t=\frac{1}{1-i\beta}$, ולכן $T=|t|^2=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.'
+    order: [ansatz, [continuity, jump], simplify, result]
+    correctFeedback: >-
+      נכון. בדיקה: $R=|r|^2=\frac{\beta^2}{1+\beta^2}$ ו-$R+T=1$. ההחזרה כולה מהקפיצה בנגזרת; $\psi$ עצמה רציפה.
+    wrongFeedback: >-
+      הפתרון משני הצדדים קודם, אחר כך רציפות, אחר כך הקפיצה בנגזרת, ובסוף פותרים.
+
+  - id: Q-6.4-well-T
+    type: numeric
+    objectives: [OBJ-6.4-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=0.200$ eV עובר מעל בור מלבני בעומק $V_0=1.00$ eV על $[-a,a]$ עם $a=0.300$ nm. מקדם המעבר
+      $T=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}$, עם $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$. חשבו אותו (שלוש
+      ספרות משמעותיות).
+    answer: 0.950420010398
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $q=\frac{\sqrt{2\cdot510999\cdot1.20}}{197.327}=5.61\ \mathrm{nm^{-1}}$, $2qa=3.37$ rad, $\sin^2(3.37)=0.0501$
+      ו-$\frac{V_0^2}{4E(E+V_0)}=1.04$, ולכן $T\approx0.950$. האנרגיה קרובה לתהודה $2qa=\pi$, ולכן כמעט הכול עובר.
+    wrongFeedback: 'חשבו את $q$ מהאנרגיה הקינטית בתוך הבור, $E+V_0=1.20$ eV, ואת $2qa$ ברדיאנים.'
+    commonWrong:
+      - value: 0.492985417533
+        feedback: 'השתמשתם ב-$\sin^2(qa)$. הבור ברוחב $2a$.'
+        misconception: MC-c6-well-width-2a
+      - value: 0.499471193522
+        feedback: 'השתמשתם ב-$k$, מספר הגל מחוץ לבור. בתוך הבור האנרגיה הקינטית $E+V_0$.'
+        misconception: MC-c6-same-k-inside
+      - value: 1
+        feedback: 'בור מחזיר חוץ מבתהודות. כאן $2qa=3.37$, קרוב ל-$\pi$ אבל לא שווה לו.'
+        misconception: MC-c6-well-does-not-reflect
+    hints: ['$2qa\approx3.37$.']
+
+  - id: Q-6.4-resonance-twotier
+    type: twotier
+    objectives: [OBJ-6.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: חלקיק עובר בור מלבני ברוחב $2a$ בלי החזרה כש-$2a$ הוא מספר שלם של חצאי אורך הגל שלו מחוץ לבור,
+      $\frac{\lambda}{2}=\frac{\pi}{k}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. התנאי הוא $2a=n\frac{\pi}{q}$, על אורך הגל בתוך הבור, שבו האנרגיה הקינטית $E+V_0$ ו-$q>k$.
+      - text: נכון
+        feedback: >-
+          בתוך הבור מספר הגל $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$, לא $k$. ההחזרות קורות בשפות הבור, וההתאבכות ביניהן תלויה
+          בפאזה $2qa$ שהגל צובר בפנים.
+        misconception: MC-c6-same-k-inside
+    reasons:
+      - text: 'הגלים המוחזרים משתי השפות מתבטלים כשהדרך הלוך-חזור בתוך הבור, $4a$, היא מספר שלם של אורכי גל פנימיים $\frac{2\pi}{q}$'
+        correct: true
+        feedback: 'בדיוק: $4a=n\frac{2\pi}{q}$, כלומר $2qa=n\pi$. אלה גם הרמות של בור אינסופי ברוחב $2a$.'
+      - text: 'החלקיק מחוץ לבור קובע את התנאי, כי שם נמדד אורך הגל'
+        feedback: 'מה שמתאבך הוא הגל בתוך הבור, ושם אורך הגל קצר יותר.'
+        misconception: MC-c6-same-k-inside
+      - text: 'התנאי הוא $qa=n\pi$, עם $a$ רוחב הבור'
+        feedback: 'על $[-a,a]$ הרוחב $2a$: $2qa=n\pi$.'
+        misconception: MC-c6-well-width-2a
+
+  - id: Q-6.4-tm-order
+    type: twotier
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      דלתא אחת ב-$x=0$ עם מטריצת העברה $M_1$ ודלתא שנייה ב-$x=d$ עם $M_2$ (במוסכמה $\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}$,
+      משמאל לימין). נכון או לא נכון: מטריצת ההעברה של שתיהן יחד היא $M_1M_2$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $M_1$ מעבירה מהאזור השמאלי לאמצעי, ו-$M_2$ מהאמצעי לימני: $M=M_2M_1$. בדוגמה עם $\beta=-1$ ו-$kd=\frac\pi4$
+          הסדר הנכון נותן $T=\frac19$, וההפוך $T=1$.
+      - text: נכון
+        feedback: >-
+          המטריצה של הרכיב השמאלי פועלת ראשונה על המקדמים השמאליים, ולכן היא מימין במכפלה: $M=M_2M_1$.
+        misconception: MC-c6-transfer-order
+    reasons:
+      - text: '$\begin{pmatrix}C\\D\end{pmatrix}=M_2\begin{pmatrix}A''\\B''\end{pmatrix}=M_2M_1\begin{pmatrix}A\\B\end{pmatrix}$, ומטריצות אינן מתחלפות בדרך כלל'
+        correct: true
+        feedback: 'בדיוק, כמו בהרכבת העתקות: ההעתקה הראשונה נכתבת מימין.'
+      - text: 'הסדר לא משנה, כי מכפלת מטריצות $2\times2$ מתחלפת'
+        feedback: 'מכפלת מטריצות אינה מתחלפת. כאן ההבדל בין שני הסדרים הוא $T=\frac19$ לעומת $T=1$.'
+        misconception: MC-c6-transfer-order
+
+  - id: Q-6.4-tm-delta
+    type: rank
+    objectives: [OBJ-6.4-3]
+    level: mid
+    prompt: >-
+      בניית מטריצת ההעברה של $V=-\alpha\,\delta(x)$: משמאל $Ae^{ikx}+Be^{-ikx}$, מימין $Ce^{ikx}+De^{-ikx}$,
+      $\beta=\frac{m\alpha}{\hbar^2k}$.
+    help: 'סדרו את שלבי הבנייה לפי הסדר הנכון.'
+    items:
+      - id: continuity
+        label: 'רציפות $\psi$ ב-$0$: $A+B=C+D$.'
+      - id: jump
+        label: 'קפיצה בנגזרת: $ik(C-D)-ik(A-B)=-\frac{2m\alpha}{\hbar^2}(A+B)$, כלומר $C-D=A-B+2i\beta(A+B)$.'
+      - id: solve
+        label: 'מחברים ומחסרים את שתי המשוואות: $C=(1+i\beta)A+i\beta B$, $D=-i\beta A+(1-i\beta)B$.'
+      - id: matrix
+        label: 'קוראים את המטריצה: $M_\delta=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix}$.'
+      - id: check
+        label: 'בדיקה: $\det M_\delta=(1+\beta^2)-\beta^2=1$, ו-$T=\frac{1}{|M_{22}|^2}=\frac{1}{1+\beta^2}$, כמו בחישוב הישיר.'
+    order: [[continuity, jump], solve, matrix, check]
+    correctFeedback: >-
+      נכון. דלתא ב-$x=d$ במקום ב-$0$ נותנת את אותה מטריצה עם $M_{12}\to i\beta e^{-2ikd}$ ו-$M_{21}\to-i\beta e^{2ikd}$:
+      ההזזה משנה רק את הפאזות שמחוץ לאלכסון.
+    wrongFeedback: >-
+      שני תנאי ההתאמה קודם, אחר כך פותרים בשביל $C,D$, קוראים את המטריצה, ובודקים.
+
+  - id: Q-6.4-double-delta
+    type: numeric
+    objectives: [OBJ-6.4-3]
+    level: mid
+    prompt: >-
+      שני מחסומי דלתא זהים, ב-$x=0$ וב-$x=d$, עם $\beta=\frac{m\alpha}{\hbar^2k}=-1$ (כל אחד לבדו מעביר $T_1=\frac12$).
+      מטריצות ההעברה $M_\delta(0)=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix}$ ו-$M_\delta(d)=\begin{pmatrix}1+i\beta&i\beta e^{-2ikd}\\-i\beta e^{2ikd}&1-i\beta\end{pmatrix}$.
+      חשבו את $T$ של שניהם יחד כש-$kd=\frac\pi4$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.111111111111
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $T=\frac19$. $M=M_\delta(d)M_\delta(0)$, ו-$M_{22}=\beta^2e^{2ikd}+(1-i\beta)^2=e^{i\pi/2}+(1+i)^2=i+2i=3i$, ולכן
+      $T=\frac{1}{|3i|^2}=\frac19$. כאן ההתאבכות בין המחסומים הורסת למעבר.
+    wrongFeedback: >-
+      כפלו $M_\delta(d)M_\delta(0)$ (השמאלי מימין) וחשבו רק את $M_{22}$: $T=\frac{1}{|M_{22}|^2}$.
+    commonWrong:
+      - value: 0.25
+        feedback: >-
+          $T_1T_2=\frac14$: כאילו החלקיק עובר כל מחסום בנפרד. המשרעות בין המחסומים מתאבכות, ו-$T$ יכול להיות קטן מ-$\frac14$
+          או גדול ממנו.
+        misconception: MC-c6-transmissions-multiply
+      - value: 1
+        feedback: 'זה $M_\delta(0)M_\delta(d)$, בסדר ההפוך. הרכיב השמאלי פועל ראשון.'
+        misconception: MC-c6-transfer-order
+    hints: ['$M_{22}=M_{21}(d)M_{12}(0)+M_{22}(d)M_{22}(0)$.']
+
+  - id: Q-6.4-first-resonance
+    type: numeric
+    objectives: [OBJ-6.4-2]
+    level: exam
+    prompt: >-
+      אלקטרון מפוזר מבור מלבני בעומק $V_0=10.0$ eV וברוחב $2a=0.400$ nm. מהי האנרגיה החיובית הנמוכה ביותר שבה $T=1$?
+      (ב-eV, שלוש ספרות משמעותיות)
+    answer: 11.1516987666
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_n=n^2\frac{\pi^2\hbar^2}{2m(2a)^2}-V_0=2.350\,n^2-10.0$ eV. $n=1$ ו-$n=2$ נותנים אנרגיה שלילית ($-7.65$ ו-$-0.60$ eV),
+      ולכן התהודה החיובית הראשונה היא $n=3$: $E_3=21.15-10.0\approx11.2$ eV.
+    wrongFeedback: >-
+      חשבו $\frac{\pi^2(\hbar c)^2}{2m_ec^2(2a)^2}$ ב-eV, ומצאו את ה-$n$ הקטן ביותר שעבורו $n^2\cdot2.35-10.0>0$.
+    commonWrong:
+      - value: 27.6030200295
+        feedback: 'השתמשתם ברוחב $a=0.200$ nm. רוחב הבור $2a=0.400$ nm.'
+        misconception: MC-c6-well-width-2a
+      - value: 2.35018875184
+        feedback: >-
+          זה $\frac{\pi^2\hbar^2}{2m(2a)^2}$ בלי $-V_0$: התנאי על מספר הגל בפנים, $\frac{\hbar^2q^2}{2m}=E+V_0$.
+        misconception: MC-c6-same-k-inside
+      - value: -7.64981124816
+        feedback: 'זו אנרגיה שלילית, לא מצב פיזור. חפשו את ה-$n$ הקטן ביותר שנותן $E_n>0$.'
+    hints: ['$\frac{\pi^2\hbar^2}{2m(2a)^2}\approx2.35$ eV.']
+
+  - id: Q-6.4-resonant-tunnelling
+    type: twotier
+    objectives: [OBJ-6.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: שני מחסומים, שכל אחד מהם לבדו מעביר $T_1=\frac12$, יכולים יחד להעביר $T=1$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. לשתי דלתאות עם $\beta=-1$: $M_{22}=e^{2ikd}+2i$, ו-$|M_{22}|=1$ כש-$e^{2ikd}=-i$, כלומר $kd=\frac{3\pi}{4}$. שם
+          $M_{22}=i$ ו-$T=1$: מנהור תהודתי.
+      - text: לא נכון
+        feedback: >-
+          חשבו: ב-$\beta=-1$, $kd=\frac{3\pi}{4}$, $M_{22}=e^{3\pi i/2}+(1+i)^2=-i+2i=i$, ולכן $T=1$.
+        misconception: MC-c6-transmissions-multiply
+    reasons:
+      - text: 'בין המחסומים הגל מוחזר הלוך וחזור; בתהודה הגלים המוחזרים משני המחסומים מתבטלים, כמו בבור בתנאי $2qa=n\pi$'
+        correct: true
+        feedback: 'בדיוק. זה עקרון הפעולה של דיודת מנהור תהודתי: זרם גדול רק באנרגיות התהודה.'
+      - text: 'החלקיק צריך לעבור את שני המחסומים זה אחר זה, ולכן $T=T_1T_2\le\frac14$'
+        feedback: 'זה חיבור הסתברויות של מסלולים, לא משרעות. לשתי דלתאות $T$ נע בין $\frac19$ ל-$1$ לפי $kd$.'
+        misconception: MC-c6-transmissions-multiply
+      - text: 'החלקיק צובר אנרגיה בין המחסומים ועובר את השני מעליו'
+        feedback: 'במצב סטציונרי האנרגיה קבועה. בין המחסומים מספר הגל $k$, כמו בחוץ.'
+        misconception: MC-c6-tunnelling-energy-loss

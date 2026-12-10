@@ -1,0 +1,27 @@
+# Terms first defined in lesson 9.3 (tunnelling in WKB, the Gamow model).
+- id: gamow-factor
+  term: גורם גאמוב
+  en: Gamow factor
+  symbol: 'e^{-2\gamma},\ \gamma=\frac1\hbar\int_a^b\sqrt{2m(V(x)-E)}\,dx'
+  definition: >-
+    מקדם המנהור בקירוב WKB דרך מחסום שבין נקודות המפנה $a$ ו-$b$: $T\approx e^{-2\gamma}$, עם
+    $\gamma=\frac1\hbar\int_a^b\sqrt{2m(V(x)-E)}\,dx$. במחסום קולון בין גרעין למטען שיוצא ממנו, כשהרדיוס זניח,
+    $2\gamma=\frac{\pi q}{\hbar}\sqrt{\frac{2m}{E}}$, כאשר $V=\frac qr$.
+  reject: ['גורם גמוב']
+  lesson: '9.3'
+- id: alpha-decay
+  term: דעיכת אלפא
+  en: alpha decay
+  definition: >-
+    פליטה של גרעין הליום (שני פרוטונים ושני נייטרונים, מטען $2e$) מגרעין כבד. במודל של גאמוב החלקיק כלוא בגרעין
+    ברדיוס $R$, פוגע שוב ושוב במחסום הקולון ומנהר דרכו; זמן החיים הוא $\tau\approx\frac{2R}{v}e^{2\gamma}$.
+  reject: []
+  lesson: '9.3'
+- id: geiger-nuttall-law
+  term: חוק גייגר-נאטל
+  en: Geiger–Nuttall law
+  definition: >-
+    הקשר האמפירי בין זמן החיים של פולט אלפא לאנרגיה $E$ של חלקיק האלפא: $\ln\tau$ לינארי ב-$\frac{Z}{\sqrt E}$
+    ($Z$ מטען גרעין הבת). המודל של גאמוב גוזר אותו: $\ln\tau\approx\mathrm{const}+\frac{2K_1Z}{\sqrt E}$.
+  reject: ['גייגר-נוטל']
+  lesson: '9.3'

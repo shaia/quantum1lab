@@ -1,0 +1,557 @@
+# Lesson 4.2 — the momentum operator and the canonical commutation relation.
+# Objectives (src/course.ts):
+#   OBJ-4.2-1  momentum as the generator of translations; derive its position-representation form
+#   OBJ-4.2-2  prove [x,p] = i hbar and deduce the Heisenberg uncertainty principle
+#   OBJ-4.2-3  pass between psi(x) and phi(p) by the Fourier transform; expectation values of p
+# Fixed convention: <x|p> = e^{ipx/hbar}/sqrt(2 pi hbar), p = -i hbar d/dx.
+# Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.2-p-form
+    type: mc
+    objectives: [OBJ-4.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      במוסכמה של הקורס, $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$. מהו $\braket{x|\hat p|\psi}$ בהצגת המקום?
+    choices:
+      - text: '$-i\hbar\,\psi''(x)$'
+        correct: true
+        feedback: >-
+          נכון. בדיקה על מצב עצמי: $-i\hbar\,\partial_x e^{ipx/\hbar}=p\,e^{ipx/\hbar}$. גל מישורי עם $p>0$ מקבל ערך עצמי
+          חיובי.
+      - text: '$i\hbar\,\psi''(x)$'
+        feedback: >-
+          עם הסימן הזה $i\hbar\,\partial_xe^{ipx/\hbar}=-p\,e^{ipx/\hbar}$: הגל $\braket{x|p}$ היה מצב עצמי עם ערך עצמי $-p$.
+        misconception: MC-c4-p-sign
+      - text: '$\hbar\,\psi''(x)$'
+        feedback: >-
+          בלי $i$ האופרטור אינו הרמיטי: $\braket{\psi|\hbar\,\partial_x\psi}$ מדומה טהור (או אפס) לכל $\psi$ שדועכת
+          באינסוף, וערך תצפית של תנע חייב להיות ממשי.
+        misconception: MC-c4-derivative-hermitian
+      - text: '$-\hbar^2\,\psi''''(x)$'
+        feedback: >-
+          זה $\braket{x|\hat p^2|\psi}$, הפעלה כפולה של $-i\hbar\,\partial_x$. התנע עצמו הוא נגזרת ראשונה.
+        misconception: MC-c4-p-sign
+
+  - id: Q-4.2-translation
+    type: mc
+    objectives: [OBJ-4.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אופרטור ההזזה $\hat T(a)$ מזיז כל מצב מקום ב-$a$ ימינה: $\hat T(a)\ket{x}=\ket{x+a}$. מהי פונקציית הגל של
+      המצב המוזז, $\braket{x|\hat T(a)|\psi}$?
+    choices:
+      - text: '$\psi(x-a)$'
+        correct: true
+        feedback: >-
+          נכון. $\hat T(a)$ אוניטרי ו-$\hat T^\dagger(a)\ket{x}=\ket{x-a}$, לכן $\braket{x|\hat T(a)|\psi}=\braket{x-a|\psi}=\psi(x-a)$:
+          הערך שהיה ב-$x-a$ נמצא עכשיו ב-$x$, והגרף זז ימינה.
+      - text: '$\psi(x+a)$'
+        feedback: >-
+          $\psi(x+a)$ היא הגרף של $\psi$ מוזז שמאלה: השיא שהיה ב-$0$ נמצא ב-$x=-a$. הזזה ימינה מציבה $x-a$.
+        misconception: MC-c4-translation-direction
+      - text: '$\psi(x)+a$'
+        feedback: >-
+          הוספת קבוע אינה הזזה, והיא גם הורסת את הנרמול. הזזה משנה את הארגומנט ולא את הערך.
+        misconception: MC-c4-translation-direction
+    hints: ['איפה נמצא השיא של $\psi(x-a)$ אם השיא של $\psi$ ב-$0$?']
+
+  - id: Q-4.2-p-eigenvalue
+    type: expr
+    objectives: [OBJ-4.2-1]
+    level: basic
+    prompt: >-
+      הפונקציה $u(x)=e^{3ix/a}$ היא פונקציה עצמית של $\hat p=-i\hbar\,\partial_x$. מהו הערך העצמי? (בעזרת hbar ו-a)
+    answer: '3*hbar/a'
+    answerTex: '$p=\frac{3\hbar}{a}$'
+    variables: [hbar, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $-i\hbar\cdot\frac{3i}{a}e^{3ix/a}=\frac{3\hbar}{a}e^{3ix/a}$: מספר הגל $k=\frac3a$ ותנע $\hbar k$.
+    wrongFeedback: 'גזרו את $e^{3ix/a}$ וכפלו ב-$-i\hbar$; זכרו ש-$i\cdot i=-1$.'
+    commonWrong:
+      - expr: '-3*hbar/a'
+        feedback: >-
+          טעות סימן: $(-i)(i)=+1$. עם $\hat p=-i\hbar\,\partial_x$ הגל $e^{ikx}$ עם $k>0$ נושא תנע חיובי.
+        misconception: MC-c4-p-sign
+
+  - id: Q-4.2-commutator-value
+    type: mc
+    objectives: [OBJ-4.2-2]
+    qualitative: true
+    level: basic
+    prompt: 'מהו המחליף $[\hat x,\hat p]=\hat x\hat p-\hat p\hat x$?'
+    choices:
+      - text: '$i\hbar\,\hat 1$'
+        correct: true
+        feedback: >-
+          נכון. על פונקציה כלשהי: $x(-i\hbar\psi')-(-i\hbar)(\psi+x\psi')=i\hbar\psi$.
+      - text: '$-i\hbar\,\hat 1$'
+        feedback: >-
+          זה $[\hat p,\hat x]$. בחישוב $\hat x\hat p\psi-\hat p\hat x\psi$ האיבר שנשאר בא מגזירת $x$ ב-$\hat p(x\psi)$, עם
+          סימן מינוס לפניו: $-(-i\hbar)\psi=+i\hbar\psi$.
+        misconception: MC-c4-commutator-order
+      - text: '$0$'
+        feedback: >-
+          $\hat p$ גוזר גם את הגורם $x$ ב-$\hat p(x\psi)$, ומשם בא ההפרש $i\hbar\psi$. אילו $\hat x$ ו-$\hat p$ היו
+          מתחלפים, היה להם בסיס עצמי משותף ומצבים עם $\Delta x=\Delta p=0$.
+        misconception: MC-c4-x-p-commute
+      - text: '$\hbar\,\hat 1$'
+        feedback: >-
+          המחליף של שני אופרטורים הרמיטיים הוא אנטי-הרמיטי: $[\hat x,\hat p]^\dagger=[\hat p,\hat x]=-[\hat x,\hat p]$. לכן
+          הוא מדומה טהור, $i\hbar$.
+        misconception: MC-c2-product-hermitian
+
+  - id: Q-4.2-dp-min
+    type: numeric
+    objectives: [OBJ-4.2-2]
+    level: basic
+    prompt: >-
+      אלקטרון נמצא במצב עם $\Delta x=0.1\ \mathrm{nm}$. מהו הערך המזערי האפשרי של $c\,\Delta p$ ב-$\mathrm{eV}$? השתמשו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ (שלוש ספרות משמעותיות).
+    answer: 986.635
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta p\ge\frac{\hbar}{2\Delta x}$, ולכן $c\,\Delta p\ge\frac{\hbar c}{2\Delta x}=\frac{197.327}{0.2}\approx987\ \mathrm{eV}$.
+    wrongFeedback: 'מעקרון אי-הוודאות $\Delta x\,\Delta p\ge\frac\hbar2$. כפלו ב-$c$.'
+    commonWrong:
+      - value: 1973.27
+        feedback: >-
+          $\frac{\hbar c}{\Delta x}$: החסם הוא $\frac\hbar2$, לא $\hbar$. מרוברטסון: $\frac12|\langle[\hat x,\hat p]\rangle|=\frac\hbar2$.
+        misconception: MC-c4-uncertainty-bound-hbar
+      - value: 6199.2
+        feedback: >-
+          $\frac{hc}{2\Delta x}$: השתמשתם ב-$h$ במקום ב-$\hbar$, גדול פי $2\pi$. החסם הוא $\frac\hbar2$.
+        misconception: MC-c4-uncertainty-bound-hbar
+
+  - id: Q-4.2-fourier-formula
+    type: mc
+    objectives: [OBJ-4.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      עם $\braket{x|p}=\frac{e^{ipx/\hbar}}{\sqrt{2\pi\hbar}}$, איזה ביטוי שווה לפונקציית הגל בתנע $\varphi(p)=\braket{p|\psi}$?
+    choices:
+      - text: '$\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{p|\psi}=\int\braket{p|x}\braket{x|\psi}\,dx$, ו-$\braket{p|x}=\braket{x|p}^*$: הצמוד המרוכב הופך את
+          סימן המעריך.
+      - text: '$\frac{1}{\sqrt{2\pi\hbar}}\int e^{ipx/\hbar}\psi(x)\,dx$'
+        feedback: >-
+          זה $\braket{-p|\psi}=\varphi(-p)$. שכחתם שבברא $\bra{p}$ מופיע הצמוד המרוכב של $\braket{x|p}$.
+        misconception: MC-c4-fourier-sign
+      - text: '$\frac{1}{2\pi\hbar}\int e^{-ipx/\hbar}\psi(x)\,dx$'
+        feedback: >-
+          עם המקדם הזה $\int|\varphi|^2\,dp=\frac{1}{2\pi\hbar}$ ולא $1$. המקדם $\frac{1}{\sqrt{2\pi\hbar}}$ בא מ-$\braket{x|p}$
+          ושומר על הנרמול.
+        misconception: MC-c4-fourier-normalisation
+      - text: '$\frac{1}{\sqrt{2\pi}}\int e^{-ipx}\psi(x)\,dx$'
+        feedback: >-
+          המעריך חייב להיות חסר יחידות: $\frac{px}{\hbar}=kx$. ההתמרה עם $\frac{1}{\sqrt{2\pi}}$ נכונה במשתנה $k=\frac p\hbar$; כשעוברים
+          ל-$p$ צריך גם את הגורם $\frac{1}{\sqrt\hbar}$, כדי ש-$\int|\varphi|^2\,dp=1$.
+        misconception: MC-c4-fourier-normalisation
+
+  - id: Q-4.2-mean-p
+    type: expr
+    objectives: [OBJ-4.2-3]
+    level: basic
+    prompt: >-
+      חלקיק במצב $\psi(x)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}e^{ikx}$. חשבו את $\langle\hat p\rangle$. (בעזרת hbar, k ו-a)
+    answer: 'hbar*k'
+    answerTex: '$\langle\hat p\rangle=\hbar k$'
+    variables: [hbar, k, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $-i\hbar\psi'=\left(\hbar k+\frac{i\hbar x}{2a^2}\right)\psi$; האיבר השני אי-זוגי ונותן $0$ באינטגרל, ונשאר
+      $\hbar k\int|\psi|^2\,dx=\hbar k$. התשובה לא תלויה ב-$a$.
+    wrongFeedback: >-
+      $\langle\hat p\rangle=\int\psi^*(-i\hbar\psi')\,dx$. גזרו את $\psi$ (גם את הגאוסיאן וגם את הפאזה) והשתמשו בזוגיות.
+    commonWrong:
+      - expr: '-hbar*k'
+        feedback: 'טעות סימן: $-i\hbar\cdot ik=+\hbar k$.'
+        misconception: MC-c4-p-sign
+      - expr: '0'
+        feedback: >-
+          $0$ נכון לגאוסיאן הממשי. הפאזה $e^{ikx}$ אינה משנה את $|\psi|^2$, אבל היא כן משנה את המצב: היא מזיזה את
+          התפלגות התנע ב-$\hbar k$.
+        misconception: MC-c4-modulus-determines-state
+    hints: ['$\int x\,|\psi|^2\,dx=0$ כאן.']
+
+  - id: Q-4.2-derive-p
+    type: rank
+    objectives: [OBJ-4.2-1]
+    level: mid
+    prompt: >-
+      גזירה: מההגדרה של התנע כיוצר ההזזות, $\hat T(\varepsilon)=\hat 1-\frac{i\varepsilon}{\hbar}\hat p+O(\varepsilon^2)$,
+      נובע $\braket{x|\hat p|\psi}=-i\hbar\,\psi'(x)$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: shift
+        label: '$\hat T(\varepsilon)\ket{x}=\ket{x+\varepsilon}$, ולכן $\braket{x|\hat T(\varepsilon)|\psi}=\psi(x-\varepsilon)$.'
+      - id: taylor
+        label: 'מטיילור: $\psi(x-\varepsilon)=\psi(x)-\varepsilon\psi''(x)+O(\varepsilon^2)$.'
+      - id: generator
+        label: 'מהצורה של $\hat T(\varepsilon)$: $\braket{x|\hat T(\varepsilon)|\psi}=\psi(x)-\frac{i\varepsilon}{\hbar}\braket{x|\hat p|\psi}+O(\varepsilon^2)$.'
+      - id: compare
+        label: 'משווים את האיברים מסדר $\varepsilon$: $-\frac{i}{\hbar}\braket{x|\hat p|\psi}=-\psi''(x)$, כלומר $\braket{x|\hat p|\psi}=-i\hbar\,\psi''(x)$.'
+    order: [shift, [taylor, generator], compare]
+    correctFeedback: >-
+      נכון. ה-$i$ בהגדרת היוצר הוא שהופך את $\hat p$ להרמיטי כש-$\hat T$ אוניטרי, ומכאן ה-$-i\hbar$ שבנגזרת.
+    wrongFeedback: >-
+      קודם כותבים מה ההזזה עושה לפונקציית הגל, אחר כך מפתחים לסדר ראשון בשתי דרכים (טיילור, והצורה של $\hat T$),
+      ובסוף משווים.
+
+  - id: Q-4.2-derivative-not-hermitian
+    type: twotier
+    objectives: [OBJ-4.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: האופרטור $\hat D=\frac{d}{dx}$, על פונקציות שדועכות באינסוף, הוא הרמיטי, ו-$-i\hbar$ ב-$\hat p=-i\hbar\hat D$
+      רק מוסיף יחידות.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$\psi=e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\hat D\psi}=ik_0$: ערך תצפית מדומה,
+          ולאופרטור הרמיטי כל ערכי התצפית ממשיים.
+      - text: נכון
+        feedback: >-
+          ב-$\psi=e^{ik_0x}g(x)$ (עם $g$ גאוסיאן ממשי ומנורמל) $\braket{\psi|\hat D\psi}=ik_0$, מדומה. $\hat D$ אנטי-הרמיטי,
+          ודווקא ה-$-i$ הופך אותו להרמיטי.
+        misconception: MC-c4-derivative-hermitian
+    reasons:
+      - text: 'באינטגרציה בחלקים $\braket{\phi|\hat D\psi}=-\braket{\hat D\phi|\psi}$, כי האיבר $\big[\phi^*\psi\big]_{-\infty}^{\infty}$ מתאפס'
+        correct: true
+        feedback: >-
+          בדיוק: $\hat D^\dagger=-\hat D$. אז $(-i\hbar\hat D)^\dagger=(+i\hbar)(-\hat D)=-i\hbar\hat D$, ו-$\hat p$ הרמיטי.
+      - text: 'למטריצה של $\hat D$ (על רשת נקודות) יש רק איברים ממשיים, ולכן היא הרמיטית'
+        feedback: >-
+          מטריצה ממשית היא הרמיטית רק אם היא סימטרית. ההפרש הסופי $\frac{\psi_{n+1}-\psi_{n-1}}{2h}$ נותן מטריצה ממשית
+          אנטי-סימטרית: $D_{n,n+1}=-D_{n+1,n}$.
+        misconception: MC-c4-derivative-hermitian
+      - text: 'כל אופרטור שמחזיר פונקציה ממשית מפונקציה ממשית הוא הרמיטי'
+        feedback: >-
+          הרמיטיות היא $\braket{\phi|\hat A\psi}=\braket{\hat A\phi|\psi}$, לא שימור של ממשיות. $\hat D$ שומר על ממשיות ובכל
+          זאת $\hat D^\dagger=-\hat D$.
+        misconception: MC-c4-derivative-hermitian
+
+  - id: Q-4.2-commutator-derive
+    type: rank
+    objectives: [OBJ-4.2-2]
+    level: mid
+    prompt: >-
+      הוכחה: $[\hat x,\hat p]=i\hbar$, ולכן בכל מצב $\Delta x\,\Delta p\ge\frac\hbar2$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: test
+        label: 'מפעילים את המחליף על פונקציה גזירה כלשהי: $[\hat x,\hat p]\psi=x\,(\hat p\psi)-\hat p\,(x\psi)$.'
+      - id: first
+        label: '$x\,(\hat p\psi)=-i\hbar\,x\psi''$.'
+      - id: product
+        label: 'מכלל המכפלה $\hat p(x\psi)=-i\hbar\left(\psi+x\psi''\right)$.'
+      - id: subtract
+        label: 'ההפרש הוא $i\hbar\psi$ לכל $\psi$, ולכן $[\hat x,\hat p]=i\hbar\,\hat 1$.'
+      - id: robertson
+        label: 'מאי-שוויון רוברטסון $\Delta x\,\Delta p\ge\frac12\left|\langle[\hat x,\hat p]\rangle\right|=\frac12|i\hbar|=\frac\hbar2$.'
+    order: [test, [first, product], subtract, robertson]
+    correctFeedback: >-
+      נכון. המחליף הוא קבוע, ולכן ערך התצפית שלו הוא $i\hbar$ בכל מצב, והחסם של רוברטסון אינו תלוי במצב.
+    wrongFeedback: >-
+      מחליף של אופרטורים בודקים על פונקציה. חשבו את שני המכפלות (בשנייה דרוש כלל המכפלה), החסירו, ורק בסוף
+      הציבו ברוברטסון.
+
+  - id: Q-4.2-commutator-x2
+    type: expr
+    objectives: [OBJ-4.2-2]
+    level: mid
+    prompt: >-
+      חשבו את $[\hat x^2,\hat p]$ וכתבו אותו בצורה $i\hbar\,g(\hat x)$. מהי $g(x)$? (במשתנה x)
+    answer: '2*x'
+    answerTex: '$[\hat x^2,\hat p]=2i\hbar\,\hat x$, כלומר $g(x)=2x$'
+    variables: [x]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $[\hat x^2,\hat p]=\hat x[\hat x,\hat p]+[\hat x,\hat p]\hat x=2i\hbar\hat x$, או ישירות:
+      $x^2(-i\hbar\psi')+i\hbar(x^2\psi)'=2i\hbar x\psi$. באופן כללי $[f(\hat x),\hat p]=i\hbar f'(\hat x)$.
+    wrongFeedback: 'השתמשו בזהות $[\hat A\hat B,\hat C]=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B$, או הפעילו על $\psi$.'
+    commonWrong:
+      - expr: '-2*x'
+        feedback: >-
+          זה $[\hat p,\hat x^2]=-2i\hbar\hat x$: הסדר הפוך. $[\hat x,\hat p]=+i\hbar$, וכך גם $[\hat x^2,\hat p]$ עם סימן פלוס.
+        misconception: MC-c4-commutator-order
+      - expr: '0'
+        feedback: >-
+          $\hat p$ גוזר את $x^2$ ב-$\hat p(x^2\psi)$, ומשם בא $2x$. $\hat x^2$ ו-$\hat p$ אינם מתחלפים.
+        misconception: MC-c4-x-p-commute
+    hints: ['$[\hat x^2,\hat p]=\hat x[\hat x,\hat p]+[\hat x,\hat p]\hat x$.']
+
+  - id: Q-4.2-disturbance
+    type: twotier
+    objectives: [OBJ-4.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\Delta x\,\Delta p\ge\frac\hbar2$ משמעו שכאשר מודדים את מקומו של חלקיק, המדידה מפריעה לתנע שלו,
+      ולכן אי-אפשר לדעת את שניהם.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\Delta x$ ו-$\Delta p$ מחושבים מאותו מצב $\ket{\psi}$, לפני כל מדידה: $\Delta x$ מהתפלגות של מדידות מקום
+          על עותק אחד של המצב, ו-$\Delta p$ ממדידות תנע על עותק אחר.
+      - text: נכון
+        feedback: >-
+          באי-השוויון אין שום מדידה עוקבת: שני הפיזורים מחושבים מאותו $\ket{\psi}$. גם חלקיק שאיש לא מדד מקיים אותו.
+        misconception: MC-c4-heisenberg-is-disturbance
+    reasons:
+      - text: 'האי-שוויון נובע מ-$[\hat x,\hat p]=i\hbar$ ומרוברטסון, והוא אומר שאין מצב שבו שתי ההתפלגויות צרות'
+        correct: true
+        feedback: >-
+          בדיוק. זו תכונה של מרחב המצבים: אין $\psi$ שגם $|\psi(x)|^2$ וגם $|\varphi(p)|^2$ שלה צרות, כמו שאין פונקציה
+          שגם היא וגם התמרת פורייה שלה צרות.
+      - text: 'כל מדידה של מקום נותנת לחלקיק "בעיטה" אקראית בתנע בגודל של לפחות $\frac{\hbar}{2\Delta x}$'
+        feedback: >-
+          מדידה אכן משנה את המצב (קריסה), אבל זה לא מה שהאי-שוויון אומר. הוא חל על המצב לפני כל מדידה, ומכשיר
+          עדין יותר לא היה עוקף אותו.
+        misconception: MC-c4-heisenberg-is-disturbance
+      - text: 'האי-שוויון נכון רק לחלקיקים קטנים; לגוף מאקרוסקופי $\Delta x\,\Delta p$ יכול להיות אפס'
+        feedback: >-
+          החסם $\frac\hbar2$ חל על כל מצב של כל מערכת. לגוף כבד הוא פשוט זניח ביחס לפיזורים המעשיים.
+        misconception: MC-c4-heisenberg-is-disturbance
+
+  - id: Q-4.2-gauss-dp
+    type: expr
+    objectives: [OBJ-4.2-3]
+    level: mid
+    prompt: >-
+      חלקיק במצב $\psi(x)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}$, כך ש-$\Delta x=a$. חשבו מפונקציית הגל בתנע $\varphi(p)$ את
+      $\Delta p$. (בעזרת hbar ו-a)
+    answer: 'hbar/(2*a)'
+    answerTex: '$\Delta p=\frac{\hbar}{2a}$'
+    variables: [hbar, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\varphi(p)=\left(\frac{2a^2}{\pi\hbar^2}\right)^{1/4}e^{-a^2p^2/\hbar^2}$, ולכן $|\varphi|^2\propto e^{-2a^2p^2/\hbar^2}=e^{-p^2/(2(\Delta p)^2)}$
+      עם $\Delta p=\frac{\hbar}{2a}$. המכפלה $\Delta x\,\Delta p=\frac\hbar2$: הגאוסיאן משיג שוויון.
+    wrongFeedback: >-
+      חשבו את $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$ בהשלמה לריבוע, וקראו את הרוחב מ-$|\varphi|^2$.
+    commonWrong:
+      - expr: 'hbar/a'
+        feedback: >-
+          $\frac\hbar a$ נותן $\Delta x\,\Delta p=\hbar$. השוויון של הגאוסיאן הוא עם $\frac\hbar2$.
+        misconception: MC-c4-uncertainty-bound-hbar
+      - expr: 'hbar/(sqrt(2)*a)'
+        feedback: >-
+          קראתם את הרוחב מ-$\varphi$ ולא מ-$|\varphi|^2$: $\varphi\propto e^{-a^2p^2/\hbar^2}=e^{-p^2/(2s^2)}$ עם
+          $s=\frac{\hbar}{\sqrt2a}$. פיזור מחושב מצפיפות ההסתברות $|\varphi|^2$, והריבוע מצר את הגאוסיאן פי $\sqrt2$.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$-\frac{x^2}{4a^2}-\frac{ipx}{\hbar}=-\frac{1}{4a^2}\left(x+\frac{2ia^2p}{\hbar}\right)^2-\frac{a^2p^2}{\hbar^2}$.']
+
+  - id: Q-4.2-phase-shift
+    type: mc
+    objectives: [OBJ-4.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ל-$\psi(x)$ יש פונקציית גל בתנע $\varphi(p)$. מה קורה ל-$\varphi$ כשכופלים את $\psi$ בפאזה $e^{ip_0x/\hbar}$, עם $p_0$
+      קבוע?
+    choices:
+      - text: '$\varphi(p)$ עוברת ל-$\varphi(p-p_0)$: התפלגות התנע זזה ב-$p_0$, והתפלגות המקום לא משתנה'
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}e^{ip_0x/\hbar}\psi\,dx=\varphi(p-p_0)$. לכן $\langle\hat p\rangle$
+          עולה ב-$p_0$ ו-$\Delta p$ לא משתנה.
+      - text: 'שום דבר, כי $|e^{ip_0x/\hbar}\psi|=|\psi|$'
+        feedback: >-
+          $|\psi|$ לא משתנה, ולכן הסתברויות המקום לא משתנות. אבל זו פאזה שתלויה ב-$x$, לא פאזה גלובלית: היא מזיזה את
+          כל התפלגות התנע.
+        misconception: MC-c4-modulus-determines-state
+      - text: '$\varphi(p)$ עוברת ל-$\varphi(p+p_0)$'
+        feedback: >-
+          זו התוצאה עם סימן הפוך בהתמרה. עם $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi\,dx$ המעריך המשותף הוא
+          $e^{-i(p-p_0)x/\hbar}$.
+        misconception: MC-c4-fourier-sign
+      - text: '$\psi$ זזה במקום ב-$p_0$'
+        feedback: >-
+          הזזה במקום היא $\psi(x-a)$, וב-$\varphi$ היא כפל בפאזה $e^{-ipa/\hbar}$. כאן הפאזה במקום, וההזזה היא בתנע.
+        misconception: MC-c4-translation-direction
+
+  - id: Q-4.2-real-psi
+    type: twotier
+    objectives: [OBJ-4.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לכל פונקציית גל ממשית ומנורמלת $\psi(x)$, גם כזו שאינה זוגית (למשל גאוסיאן שמרכזו ב-$x_0\neq0$),
+      $\langle\hat p\rangle=0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\langle\hat p\rangle=-i\hbar\int\psi\psi'\,dx=-\frac{i\hbar}{2}\big[\psi^2\big]_{-\infty}^{\infty}=0$. מרכז במקום אחר
+          אינו תנועה.
+      - text: לא נכון
+        feedback: >-
+          לגאוסיאן הממשי סביב $x_0$: $\int\psi\psi'\,dx=\frac12\big[\psi^2\big]=0$, ולכן $\langle\hat p\rangle=0$. כדי שחבילה
+          תנוע צריך פאזה תלוית מקום.
+        misconception: MC-c4-real-psi-moves
+    reasons:
+      - text: '$-i\hbar\int\psi\psi''\,dx$ מדומה טהור, וערך התצפית של $\hat p$ ההרמיטי ממשי; לכן הוא אפס'
+        correct: true
+        feedback: >-
+          בדיוק. ובאותה דרך: $|\varphi(p)|^2$ זוגית ב-$p$ לכל $\psi$ ממשית, כי $\varphi(-p)=\varphi(p)^*$.
+      - text: 'כי כל פונקציה ממשית ומנורמלת היא זוגית אחרי הזזה מתאימה'
+        feedback: >-
+          לא נכון: $\sqrt{2/a}\,e^{-x/a}$ ב-$x>0$ אינה זוגית סביב שום נקודה, ועדיין $\langle\hat p\rangle=0$. הנימוק אינו
+          סימטריה אלא ממשיות.
+        misconception: MC-c4-real-psi-moves
+      - text: 'כי פונקציית גל ממשית מתארת חלקיק במנוחה, $\Delta p=0$'
+        feedback: >-
+          $\langle\hat p\rangle=0$ אינו $\Delta p=0$: לגאוסיאן הממשי ברוחב $\sigma$ יש $\Delta p=\frac{\hbar}{2\sigma}$.
+        misconception: MC-c4-f-of-mean
+
+  - id: Q-4.2-p-negative
+    type: numeric
+    objectives: [OBJ-4.2-3]
+    level: mid
+    prompt: >-
+      חלקיק במצב $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/(4\sigma^2)}e^{ik_0x}$ עם $\sigma=0.1\ \mathrm{nm}$ ו-$k_0=10\ \mathrm{nm}^{-1}$.
+      מהי ההסתברות שמדידת תנע תיתן ערך שלילי? (שלוש ספרות משמעותיות)
+    answer: 0.0227501319482
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\approx0.0228$. $|\varphi(p)|^2$ גאוסית סביב $\hbar k_0$ עם $\Delta p=\frac{\hbar}{2\sigma}$, ולכן $p=0$ רחוק
+      $\frac{\hbar k_0}{\Delta p}=2\sigma k_0=2$ סטיות תקן מהמרכז: $P(p<0)=\frac12\mathrm{erfc}(\sqrt2)$.
+    wrongFeedback: >-
+      התפלגות התנע גאוסית, $\langle\hat p\rangle=\hbar k_0$ ו-$\Delta p=\frac{\hbar}{2\sigma}$. כמה סטיות תקן מפרידות בין
+      $p=0$ למרכז?
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ מתאים לגאוסיאן הממשי. הפאזה $e^{ik_0x}$ אינה משנה את $|\psi|^2$, אבל היא מזיזה את כל התפלגות התנע ל-$\hbar k_0$.
+        misconception: MC-c4-modulus-determines-state
+      - value: 0.158655253931
+        feedback: >-
+          $0.159$ הוא זנב של סטיית תקן אחת, כלומר $\Delta p=\frac\hbar\sigma$. לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}$, צר פי $2$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['$P(p<0)=\frac12\mathrm{erfc}\!\left(\frac{\hbar k_0}{\sqrt2\,\Delta p}\right)$.']
+
+  - id: Q-4.2-kinetic
+    type: numeric
+    objectives: [OBJ-4.2-3]
+    level: exam
+    prompt: >-
+      אלקטרון במצב $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/(4\sigma^2)}e^{ik_0x}$ עם $\sigma=0.2\ \mathrm{nm}$ ו-$k_0=10\ \mathrm{nm}^{-1}$.
+      מהו ערך התצפית של האנרגיה הקינטית $\frac{\hat p^2}{2m_e}$, ב-$\mathrm{eV}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$
+      (שלוש ספרות משמעותיות).
+    answer: 4.04810640403
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2=\hbar^2\left(k_0^2+\frac{1}{4\sigma^2}\right)$, ו-$\frac{(\hbar c)^2}{2m_ec^2}=0.0381\ \mathrm{eV\,nm^2}$:
+      $0.0381\times(100+6.25)\approx4.05\ \mathrm{eV}$.
+    wrongFeedback: >-
+      $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2$ עם $\langle\hat p\rangle=\hbar k_0$ ו-$\Delta p=\frac{\hbar}{2\sigma}$. חשבו
+      $\frac{(\hbar c)^2}{2m_ec^2}$ ב-$\mathrm{eV\,nm^2}$.
+    commonWrong:
+      - value: 3.80998249791
+        feedback: >-
+          $\frac{\hbar^2k_0^2}{2m}$ הוא $\frac{\langle\hat p\rangle^2}{2m}$. אבל $\langle\hat p^2\rangle\neq\langle\hat p\rangle^2$: הפיזור בתנע
+          תורם עוד $\frac{(\Delta p)^2}{2m}$.
+        misconception: MC-c4-f-of-mean
+    hints: ['$(\Delta p)^2=\langle\hat p^2\rangle-\langle\hat p\rangle^2$.']
+
+  - id: Q-4.2-dxdp-exp
+    type: expr
+    objectives: [OBJ-4.2-2]
+    level: exam
+    prompt: >-
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$. חשבו את המכפלה $\Delta x\,\Delta p$. (בעזרת hbar)
+    answer: 'hbar/sqrt(2)'
+    answerTex: '$\Delta x\,\Delta p=\frac{\hbar}{\sqrt2}\approx0.707\hbar$'
+    variables: [hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle=\langle\hat p\rangle=0$, $\langle\hat x^2\rangle=\frac{a^2}{2}$ ו-$\langle\hat p^2\rangle=\hbar^2\int|\psi'|^2\,dx=\frac{\hbar^2}{a^2}$.
+      המכפלה $\frac{a}{\sqrt2}\cdot\frac\hbar a=\frac{\hbar}{\sqrt2}>\frac\hbar2$, כצפוי ממצב שאינו גאוסי.
+    wrongFeedback: >-
+      חשבו את $\langle\hat x^2\rangle$ ואת $\langle\hat p^2\rangle=\braket{\hat p\psi|\hat p\psi}=\hbar^2\int|\psi'|^2\,dx$ (הצורה הזו
+      עוקפת את הקפיצה של $\psi'$ ב-$0$).
+    commonWrong:
+      - expr: 'hbar/2'
+        feedback: >-
+          $\frac\hbar2$ הוא החסם, ורק הגאוסיאן משיג אותו. כאן $\Delta x=\frac{a}{\sqrt2}$ ו-$\Delta p=\frac\hbar a$, והמכפלה
+          גדולה ממנו.
+        misconception: MC-c4-every-state-minimal
+      - expr: 'sqrt(2)*hbar'
+        feedback: >-
+          זה יוצא עם $\Delta x=\sqrt2\,a$, מההתפלגות $\frac{1}{2a}e^{-|x|/a}$ שיש לה צורה של $\psi$. הצפיפות היא
+          $|\psi|^2=\frac1ae^{-2|x|/a}$, ו-$\langle\hat x^2\rangle=\frac{a^2}{2}$.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$\psi''(x)=\mp\frac1a\psi(x)$ עבור $x\gtrless0$.']
+
+  - id: Q-4.2-gauss-fourier-derive
+    type: rank
+    objectives: [OBJ-4.2-3]
+    level: exam
+    prompt: >-
+      גזירה: ההתמרה של $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/(4\sigma^2)}$ היא $\varphi(p)=\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}e^{-\sigma^2p^2/\hbar^2}$,
+      ולכן $\Delta p=\frac{\hbar}{2\sigma}$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: write
+        label: '$\varphi(p)=\frac{(2\pi\sigma^2)^{-1/4}}{\sqrt{2\pi\hbar}}\int\exp\!\left(-\frac{x^2}{4\sigma^2}-\frac{ipx}{\hbar}\right)dx$.'
+      - id: square
+        label: 'משלימים לריבוע: $-\frac{x^2}{4\sigma^2}-\frac{ipx}{\hbar}=-\frac{1}{4\sigma^2}\left(x+\frac{2i\sigma^2p}{\hbar}\right)^2-\frac{\sigma^2p^2}{\hbar^2}$.'
+      - id: gauss
+        label: 'האינטגרל הגאוסי עם הזזה מרוכבת: $\int\exp\!\left(-\frac{(x+c)^2}{4\sigma^2}\right)dx=2\sigma\sqrt\pi$ (שיעור 0.3).'
+      - id: collect
+        label: 'מכנסים את הקבועים: $\varphi(p)=\left(\frac{2\sigma^2}{\pi\hbar^2}\right)^{1/4}e^{-\sigma^2p^2/\hbar^2}$.'
+      - id: width
+        label: '$|\varphi|^2\propto e^{-2\sigma^2p^2/\hbar^2}=e^{-p^2/(2(\Delta p)^2)}$, כלומר $\Delta p=\frac{\hbar}{2\sigma}$ ו-$\Delta x\,\Delta p=\frac\hbar2$.'
+    order: [write, square, gauss, collect, width]
+    correctFeedback: >-
+      נכון. בדיקה: $\int|\varphi|^2\,dp=1$, כמו שפרסבל דורש. הרוחב בתנע הפוך לרוחב במקום.
+    wrongFeedback: >-
+      כותבים את ההתמרה, משלימים לריבוע במעריך, מבצעים את האינטגרל הגאוסי, מכנסים קבועים, ורק אז קוראים את הרוחב
+      מ-$|\varphi|^2$.
+
+  - id: Q-4.2-box-dp
+    type: twotier
+    objectives: [OBJ-4.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt{2a}}$ עבור $|x|<a$ ו-$\psi(x)=0$ אחרת. נכון או לא נכון: $\Delta x=\frac{a}{\sqrt3}$
+      סופי, ולכן גם $\Delta p$ סופי, בערך $\frac{\hbar}{2\Delta x}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\varphi(p)=\sqrt{\frac{\hbar}{\pi a}}\,\frac{\sin(pa/\hbar)}{p}$, ולכן $|\varphi|^2$ דועכת רק כמו $\frac{1}{p^2}$:
+          $\int p^2|\varphi|^2\,dp=\frac{\hbar}{\pi a}\int\sin^2(pa/\hbar)\,dp=\infty$, ו-$\Delta p=\infty$.
+      - text: נכון
+        feedback: >-
+          $\varphi(p)=\sqrt{\frac{\hbar}{\pi a}}\,\frac{\sin(pa/\hbar)}{p}$, ו-$p^2|\varphi|^2=\frac{\hbar}{\pi a}\sin^2(pa/\hbar)$ אינה
+          דועכת: $\langle\hat p^2\rangle=\infty$. $\Delta p$ אינו נקבע מ-$\Delta x$.
+        misconception: MC-c4-every-state-minimal
+    reasons:
+      - text: 'הקפיצות של $\psi$ ב-$\pm a$ דורשות רכיבי תנע גבוהים מאוד; $|\varphi|^2\sim p^{-2}$ ו-$\langle\hat p^2\rangle$ מתבדר'
+        correct: true
+        feedback: >-
+          בדיוק. אי-השוויון $\Delta x\,\Delta p\ge\frac\hbar2$ מתקיים (אינסוף גדול מכל דבר). אנרגיה קינטית סופית דורשת
+          $\psi$ רציפה.
+      - text: 'עקרון אי-הוודאות קובע $\Delta p=\frac{\hbar}{2\Delta x}$ לכל מצב'
+        feedback: >-
+          זה אי-שוויון, חסם תחתון. רק הגאוסיאן משיג אותו; כאן $\Delta p$ אינו סופי בכלל.
+        misconception: MC-c4-every-state-minimal
+      - text: 'פונקציה שמרוכזת בקטע סופי היא גם צרה בתנע'
+        feedback: >-
+          להפך: ככל ש-$\psi$ צרה יותר, $\varphi$ רחבה יותר. וכאן גם הצורה (קפיצה) מרחיבה את $\varphi$ עד ש-$\Delta p$ מתבדר.
+        misconception: MC-c4-narrow-x-narrow-p
+    hints: ['חשבו את $\varphi(p)$ ובדקו איך $p^2|\varphi(p)|^2$ מתנהגת כש-$p\to\infty$.']

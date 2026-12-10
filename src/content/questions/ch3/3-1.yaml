@@ -1,0 +1,464 @@
+# Lesson 3.1 — the postulates: states, observables and measurement.
+# Objectives (src/course.ts):
+#   OBJ-3.1-1  state the postulates: normalised state, observable as Hermitian operator, outcomes as eigenvalues
+#   OBJ-3.1-2  compute outcome probabilities with the Born rule, also with degeneracy
+#   OBJ-3.1-3  find the state after a measurement and the probabilities of a sequence of measurements
+# The 3x3 observable A = [[1,0,0],[0,0,1],[0,1,0]] (eigenvalue 1 twice, -1 once) recurs. Spin states are the
+# S_z basis |+>, |-> met in 1.5; S_x is given by its eigenvectors (Pauli matrices come in 3.2).
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.1-which-observable
+    type: mc
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      במרחב מצבים דו-ממדי עם בסיס אורתונורמלי $\ket1,\ket2$, איזו מהמטריצות הבאות יכולה לייצג גודל נצפה?
+    choices:
+      - text: '$\begin{pmatrix}1&i\\-i&0\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. היא שווה לצמודה ההרמיטית שלה: השחלוף מחליף בין $i$ ל-$-i$ והצמידה מחזירה אותם. הערכים העצמיים
+          שלה $\frac{1\pm\sqrt5}{2}$ ממשיים, כמו שמובטח לאופרטור הרמיטי.
+      - text: '$\begin{pmatrix}1&1\\0&2\end{pmatrix}$'
+        feedback: >-
+          הערכים העצמיים $1$ ו-$2$ אכן ממשיים, אבל המטריצה אינה הרמיטית, והווקטורים העצמיים $(1,0)$ ו-$(1,1)$
+          אינם אורתוגונליים (המכפלה הפנימית $1$). בלי בסיס אורתונורמלי של מצבים עצמיים, ההסתברויות של כלל בורן לא
+          מסתכמות ל-$1$.
+        misconception: MC-c3-observable-criterion
+      - text: '$\begin{pmatrix}0&i\\i&0\end{pmatrix}$'
+        feedback: >-
+          היא סימטרית, אבל לא הרמיטית: הצמודה ההרמיטית שלה היא $\begin{pmatrix}0&-i\\-i&0\end{pmatrix}$. והערכים
+          העצמיים שלה $\pm i$ אינם יכולים להיות תוצאות מדידה.
+        misconception: MC-c3-observable-criterion
+      - text: '$\begin{pmatrix}2&0\\0&1+i\end{pmatrix}$'
+        feedback: >-
+          מטריצה אלכסונית היא הרמיטית רק כשהאיברים שעל האלכסון ממשיים. כאן $1+i$ הוא ערך עצמי מרוכב, ולא תוצאה
+          אפשרית של מדידה.
+        misconception: MC-c3-observable-criterion
+    hints: ['גודל נצפה מיוצג באופרטור הרמיטי: $\hat A^\dagger=\hat A$.']
+
+  - id: Q-3.1-possible-outcomes
+    type: multi
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      במרחב בעל שלושה ממדים, עם בסיס אורתונורמלי $\ket1,\ket2,\ket3$, הגודל הנצפה $\hat A$ מיוצג במטריצה
+      $$\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.$$
+      אילו ערכים יכולים לצאת במדידה של $\hat A$? סמנו את כולם.
+    choices:
+      - text: '$1$'
+        correct: true
+        feedback: >-
+          נכון. $1$ הוא ערך עצמי, ואפילו מנוון: $\hat A\ket1=\ket1$ ו-$\hat A\frac{\ket2+\ket3}{\sqrt2}=\frac{\ket2+\ket3}{\sqrt2}$.
+      - text: '$-1$'
+        correct: true
+        feedback: >-
+          נכון. $\hat A\frac{\ket2-\ket3}{\sqrt2}=-\frac{\ket2-\ket3}{\sqrt2}$. העקבה $1=1+1+(-1)$ מאשרת שזה הספקטרום
+          כולו.
+      - text: '$0$'
+        feedback: >-
+          $0$ מופיע על האלכסון, $A_{22}=A_{33}=0$, אבל אלה ערכי התצפית במצבים $\ket2$ ו-$\ket3$, לא ערכים עצמיים.
+          $\det\hat A=-1\ne0$, ולכן $0$ אינו ערך עצמי, ולא יכול לצאת אף פעם.
+        misconception: MC-c3-outcome-is-matrix-element
+      - text: 'כל ערך בין $-1$ ל-$1$, לפי המצב שבו נמצאת המערכת'
+        feedback: >-
+          המצב קובע רק את ההסתברויות של התוצאות, לא את רשימת התוצאות: בכל מצב המדידה נותנת $1$ או $-1$. ערך
+          ביניים יכול להיות ממוצע של הרבה מדידות, לא תוצאה של מדידה אחת.
+        misconception: MC-c3-outcome-depends-on-state
+    hints: ['מצאו את הערכים העצמיים. אפשר להיעזר בכך ש-$\hat A$ מחליפה בין $\ket2$ ל-$\ket3$.']
+
+  - id: Q-3.1-born-basic
+    type: numeric
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      ספין חצי נמצא במצב $\ket\psi=\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$, כאשר $\ket{\pm}$ המצבים העצמיים של $\hat S_z$
+      עם הערכים $\pm\tfrac\hbar2$. מהי ההסתברות שמדידה של $\hat S_z$ תיתן $-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב
+      שבר).
+    answer: 0.64
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac{16}{25}$. לפי כלל בורן $P(-)=|\braket{-|\psi}|^2=\left|\tfrac{4i}{5}\right|^2=\tfrac{16}{25}$. בדיקה:
+      $\tfrac{9}{25}+\tfrac{16}{25}=1$.
+    wrongFeedback: >-
+      ההסתברות היא ריבוע הערך המוחלט של המקדם של $\ket-$: $|z|^2=z^*z$, ו-$|i|=1$.
+    commonWrong:
+      - value: 0.8
+        feedback: >-
+          $\tfrac45=|\tfrac{4i}{5}|$ הוא הערך המוחלט של האמפליטודה. ההסתברות היא הריבוע שלו; בדיקה: $\tfrac35+\tfrac45\ne1$.
+        misconception: MC-c3-prob-is-amplitude
+      - value: -0.64
+        feedback: >-
+          $\left(\tfrac{4i}{5}\right)^2=-\tfrac{16}{25}$: העליתם בריבוע בלי צמוד מרוכב. הסתברות היא $|c|^2=c^*c\ge0$.
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$P(-)=|\braket{-|\psi}|^2$.']
+
+  - id: Q-3.1-born-formula
+    type: expr
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      לגודל נצפה $\hat A$ ערכים עצמיים שונים $a_1,a_2$ עם וקטורים עצמיים מנורמלים $\ket{1},\ket{2}$. המערכת נמצאת
+      במצב $\ket\psi=N\left(\ket1+a\ket2\right)$, כאשר $a>0$ ממשי ו-$N>0$ קבוע הנרמול. כתבו את ההסתברות למדוד את $a_2$
+      (בעזרת a).
+    answer: 'a^2/(1+a^2)'
+    answerTex: '$P(a_2)=\frac{a^2}{1+a^2}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $N=\frac{1}{\sqrt{1+a^2}}$, ולכן $P(a_2)=N^2a^2=\frac{a^2}{1+a^2}$. בדיקה: ב-$a\to0$ ההסתברות $0$, וב-$a\to\infty$
+      היא $1$.
+    wrongFeedback: >-
+      קודם נרמלו: $\braket{\psi|\psi}=N^2(1+a^2)=1$. אחר כך $P(a_2)=|\braket{2|\psi}|^2$.
+    commonWrong:
+      - expr: 'a^2'
+        feedback: >-
+          זה $|a|^2$ בלי הנרמול, וב-$a=2$ הוא $4$, יותר מ-$1$. כלל בורן חל על מצב מנורמל.
+        misconception: MC-c3-born-unnormalised
+      - expr: 'a/sqrt(1+a^2)'
+        feedback: >-
+          זו האמפליטודה המנורמלת, $\braket{2|\psi}$. ההסתברות היא הריבוע שלה.
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$N=1/\sqrt{1+a^2}$.']
+
+  - id: Q-3.1-born-unnormalised
+    type: numeric
+    objectives: [OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      ל-$\hat A$ שלושה ערכים עצמיים שונים $a_1,a_2,a_3$ עם וקטורים עצמיים מנורמלים $\ket1,\ket2,\ket3$. המערכת
+      הוכנה במצב שפרופורציוני ל-$\ket1+2\ket2-i\ket3$. מהי ההסתברות למדוד את $a_2$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac23$. הנורמה בריבוע $1+4+1=6$, ולכן $P(a_2)=\frac{|2|^2}{6}=\frac23$. שימו לב: $|-i|^2=1$, לא $-1$.
+    wrongFeedback: >-
+      חשבו את $\braket{\psi|\psi}=|1|^2+|2|^2+|-i|^2$, וחלקו בו את $|2|^2$.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          הסתברות $4$ היא סימן לנרמול שנשכח: $P(a_2)=\frac{|\braket{2|\psi}|^2}{\braket{\psi|\psi}}$.
+        misconception: MC-c3-born-unnormalised
+      - value: 1
+        feedback: >-
+          $\frac{4}{1+4-1}=1$: חישבתם $(-i)^2=-1$ במקום $|-i|^2=1$. הנורמה בריבוע היא סכום של ערכים מוחלטים בריבוע,
+          ולכן חיובית.
+        misconception: MC-c3-prob-is-amplitude
+      - value: 0.816496580928
+        feedback: >-
+          $\frac{2}{\sqrt6}$ היא האמפליטודה המנורמלת. ההסתברות היא הריבוע שלה, $\frac46$.
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$P(a)=\braket{\psi|\hat P_a|\psi}/\braket{\psi|\psi}$.']
+
+  - id: Q-3.1-collapse-repeat
+    type: mc
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ספין חצי במצב $\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$. מודדים $\hat S_z$ ומקבלים $+\tfrac\hbar2$. מיד אחר כך מודדים
+      שוב $\hat S_z$. מהי ההסתברות לקבל שוב $+\tfrac\hbar2$?
+    choices:
+      - text: '$1$'
+        correct: true
+        feedback: >-
+          נכון. אחרי המדידה הראשונה המצב קרס ל-$\ket{+}$, ובו $P(+)=|\braket{+|+}|^2=1$. זו התכונה שהופכת מדידה
+          להכנה של מצב.
+      - text: '$\tfrac{9}{25}$'
+        feedback: >-
+          $\tfrac{9}{25}$ היא ההסתברות לפני המדידה הראשונה. אחרי שיצא $+\tfrac\hbar2$, המצב הוא $\ket{+}$, ולא
+          המצב המקורי.
+        misconception: MC-c3-no-collapse
+      - text: '$\tfrac12$'
+        feedback: >-
+          המדידה לא "מאפסת" את המצב לצירוף שווה. אחרי שיצא $+\tfrac\hbar2$ המצב הוא $\ket{+}$, וחזרה מיד על אותה
+          מדידה נותנת את אותה תוצאה.
+        misconception: MC-c3-no-collapse
+      - text: '$\tfrac35$'
+        feedback: >-
+          זה המקדם, לא הסתברות; ובכל מקרה אחרי המדידה המצב כבר אינו הצירוף המקורי.
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['מה המצב מיד אחרי שהמדידה נתנה $+\tfrac\hbar2$?']
+
+  - id: Q-3.1-global-phase
+    type: twotier
+    objectives: [OBJ-3.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: המצבים $\ket\psi$ ו-$e^{i\gamma}\ket\psi$, עם $\gamma$ ממשי, נותנים אותן הסתברויות לכל
+      תוצאה של מדידה של כל גודל נצפה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. לכן הנחת היסוד אומרת שמצב פיסיקלי הוא וקטור מנורמל "עד כדי פאזה גלובלית": אין ניסוי שמבחין בין
+          השניים.
+      - text: לא נכון
+        feedback: >-
+          חשבו: $|\braket{a|e^{i\gamma}\psi}|^2=|e^{i\gamma}|^2\,|\braket{a|\psi}|^2$ ו-$|e^{i\gamma}|=1$. אין גודל נצפה
+          שמבחין ביניהם.
+        misconception: MC-c3-global-phase-matters
+    reasons:
+      - text: 'לכל וקטור עצמי $\ket a$: $|\braket{a|e^{i\gamma}\psi}|^2=|e^{i\gamma}|^2|\braket{a|\psi}|^2=|\braket{a|\psi}|^2$, וכך גם לכל היטל $\hat P_a$'
+        correct: true
+        feedback: >-
+          בדיוק. גם המצב אחרי מדידה שונה רק באותה פאזה, ולכן גם סדרות של מדידות לא מבחינות. פאזה יחסית בין רכיבים
+          היא סיפור אחר: היא משנה הסתברויות.
+      - text: 'כי $e^{i\gamma}=1$ לכל $\gamma$ ממשי'
+        feedback: >-
+          $e^{i\pi}=-1$ ו-$e^{i\pi/2}=i$. הפאזה אינה $1$; רק הערך המוחלט שלה $1$, וזה מה שכלל בורן רואה.
+        misconception: MC-c3-global-phase-matters
+      - text: 'כי שני המצבים זהים כווקטורים'
+        feedback: >-
+          הם שונים כווקטורים (ב-$\gamma=\pi$ אחד הוא מינוס השני), אבל מתארים אותו מצב פיסיקלי, כי כל התחזיות שוות.
+        misconception: MC-c3-global-phase-matters
+
+  - id: Q-3.1-postulate-order
+    type: rank
+    objectives: [OBJ-3.1-1]
+    level: mid
+    prompt: >-
+      רוצים לנבא מה יקרה במדידה של גודל נצפה $\hat A$ על מערכת שהוכנה במצב נתון, ומה יהיה המצב אחרי המדידה.
+    help: 'סדרו את השלבים לפי הסדר שבו משתמשים בהנחות היסוד.'
+    items:
+      - id: state
+        label: 'כותבים את המצב כווקטור מנורמל $\ket\psi$ במרחב המצבים.'
+      - id: spectrum
+        label: 'פותרים את בעיית הערכים העצמיים של האופרטור ההרמיטי $\hat A$: ערכים עצמיים והיטלים $\hat P_a$ על המרחבים העצמיים.'
+      - id: outcomes
+        label: 'רשימת התוצאות האפשריות היא רשימת הערכים העצמיים, בכל מצב.'
+      - id: born
+        label: 'לכל ערך עצמי $a$: $P(a)=\braket{\psi|\hat P_a|\psi}$ (כלל בורן).'
+      - id: collapse
+        label: 'אם יצא $a$, המצב החדש הוא $\hat P_a\ket\psi/\lVert\hat P_a\ket\psi\rVert$ (קריסת המצב).'
+    order: [state, spectrum, outcomes, born, collapse]
+    correctFeedback: >-
+      נכון. המצב והאופרטור הם הנתונים; הספקטרום קובע מה יכול לצאת; המצב קובע בכמה הסתברות; והתוצאה שיצאה קובעת את
+      המצב שממנו מתחילה המדידה הבאה.
+    wrongFeedback: >-
+      התחילו מהנתונים (מצב מנורמל, אופרטור), עברו לספקטרום של $\hat A$, אחר כך להסתברויות, ובסוף למצב שאחרי המדידה.
+
+  - id: Q-3.1-degenerate-prob
+    type: numeric
+    objectives: [OBJ-3.1-2]
+    level: mid
+    prompt: >-
+      עם $\hat A$ של השאלה על התוצאות האפשריות,
+      $$\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},$$
+      המערכת במצב $\ket\psi=\frac{1}{\sqrt5}\left(\ket1+2\ket2\right)$. מהי ההסתברות שמדידה של $\hat A$ תיתן $1$?
+      תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac35$. המרחב העצמי של $1$ נפרש על ידי $\ket1$ ו-$\frac{\ket2+\ket3}{\sqrt2}$, ולכן
+      $P(1)=\left|\tfrac{1}{\sqrt5}\right|^2+\left|\tfrac{2}{\sqrt{10}}\right|^2=\tfrac15+\tfrac25=\tfrac35$, ו-$P(-1)=\tfrac25$.
+    wrongFeedback: >-
+      ל-$1$ יש מרחב עצמי דו-ממדי. סכמו את $|\braket{a_k|\psi}|^2$ על שני וקטורי בסיס אורתונורמליים שלו.
+    commonWrong:
+      - value: 0.2
+        feedback: >-
+          $\tfrac15$ הוא רק ההיטל על $\ket1$. גם $\frac{\ket2+\ket3}{\sqrt2}$ שייך לערך $1$, ותורם עוד $\tfrac25$.
+        misconception: MC-c3-degeneracy-one-component
+      - value: 0.4
+        feedback: >-
+          $\tfrac25$ הוא רק ההיטל על $\frac{\ket2+\ket3}{\sqrt2}$ (וגם ההסתברות של $-1$). המרחב העצמי של $1$ כולל גם
+          את $\ket1$.
+        misconception: MC-c3-degeneracy-one-component
+      - value: 1
+        feedback: >-
+          $\tfrac15+\tfrac45$: חיברתם את ריבועי הרכיבים בבסיס $\ket1,\ket2,\ket3$, כאילו $\ket2$ מצב עצמי של $\hat A$.
+          אבל $\hat A\ket2=\ket3$.
+        misconception: MC-c3-born-wrong-basis
+    hints: ['$\hat P_1=\ket1\bra1+\frac{(\ket2+\ket3)(\bra2+\bra3)}{2}$.']
+
+  - id: Q-3.1-degeneracy-basis
+    type: twotier
+    objectives: [OBJ-3.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כשערך עצמי $a$ מנוון, ההסתברות $P(a)$ תלויה בבסיס האורתונורמלי שבוחרים בתוך המרחב העצמי
+      של $a$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $P(a)=\lVert\hat P_a\ket\psi\rVert^2$, וההיטל על מרחב תלוי רק במרחב. למשל ב-$\hat A$ שמחליפה בין
+          $\ket2$ ל-$\ket3$ גם הבסיס $\ket1,\frac{\ket2+\ket3}{\sqrt2}$ וגם $\frac{\ket1\pm(\ket2+\ket3)/\sqrt2}{\sqrt2}$
+          נותנים $P(1)=\tfrac35$ במצב $\frac{\ket1+2\ket2}{\sqrt5}$.
+      - text: נכון
+        feedback: >-
+          כל בסיס אורתונורמלי של אותו מרחב נותן אותו סכום: $\sum_k\ket{a_k}\bra{a_k}=\hat P_a$, אותו אופרטור. מה
+          שתלוי בבחירה הוא כל מחובר לבד, לא הסכום.
+        misconception: MC-c3-degeneracy-one-component
+    reasons:
+      - text: '$\sum_k\ket{a_k}\bra{a_k}$ הוא ההיטל $\hat P_a$ על המרחב העצמי לכל בסיס אורתונורמלי שלו, ו-$P(a)=\braket{\psi|\hat P_a|\psi}$'
+        correct: true
+        feedback: >-
+          בדיוק. זה יחס השלמות בתוך המרחב העצמי. לכן גם המצב אחרי המדידה, $\hat P_a\ket\psi$ מנורמל, אינו תלוי בבחירה.
+      - text: 'ההסתברות היא $|\braket{a_1|\psi}|^2$ עם הווקטור העצמי שנבחר ראשון'
+        feedback: >-
+          זה לוקח רק חלק מהמרחב העצמי, ובאמת היה תלוי בבחירה. ההסתברות של הערך $a$ היא הסכום על כל וקטורי הבסיס
+          של המרחב העצמי.
+        misconception: MC-c3-degeneracy-one-component
+      - text: 'כל מחובר $|\braket{a_k|\psi}|^2$ אינו תלוי בבסיס, ולכן גם הסכום'
+        feedback: >-
+          המחוברים כן תלויים בבסיס: $\ket1$ לבד נותן $\tfrac15$, ו-$\frac{\ket1+(\ket2+\ket3)/\sqrt2}{\sqrt2}$ לבד נותן
+          $\frac{(1+\sqrt2)^2}{10}\approx0.583$. רק הסכום קבוע.
+        misconception: MC-c3-degeneracy-one-component
+
+  - id: Q-3.1-post-state-degenerate
+    type: mc
+    objectives: [OBJ-3.1-3]
+    level: mid
+    prompt: >-
+      עם $\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$ והמצב $\frac{1}{\sqrt5}(\ket1+2\ket2)$, המדידה של $\hat A$
+      נתנה $1$. מהו המצב מיד אחרי המדידה?
+    choices:
+      - text: '$\frac{1}{\sqrt3}\left(\ket1+\ket2+\ket3\right)$'
+        correct: true
+        feedback: >-
+          נכון. $\hat P_1\ket\psi=\frac{1}{\sqrt5}\left(\ket1+\frac{2}{\sqrt2}\cdot\frac{\ket2+\ket3}{\sqrt2}\right)=\frac{1}{\sqrt5}(\ket1+\ket2+\ket3)$,
+          והנורמה בריבוע שלו $\tfrac35=P(1)$. מנרמלים ומקבלים $\frac{1}{\sqrt3}(\ket1+\ket2+\ket3)$. בדיקה: $\hat A$ נותנת
+          עליו $1$.
+      - text: '$\ket1$'
+        feedback: >-
+          $\ket1$ הוא רק וקטור בסיס אחד של המרחב העצמי. המדידה מטילה על כל המרחב העצמי ושומרת את היחס בין הרכיבים
+          שהיו שם.
+        misconception: MC-c3-degenerate-collapse-basis
+      - text: '$\frac{1}{\sqrt2}\left(\ket2+\ket3\right)$'
+        feedback: >-
+          גם זה רק וקטור בסיס אחד של המרחב העצמי של $1$. ההיטל של $\ket\psi$ כולל גם את הרכיב על $\ket1$.
+        misconception: MC-c3-degenerate-collapse-basis
+      - text: '$\frac{1}{\sqrt5}\left(\ket1+2\ket2\right)$, המצב לא השתנה'
+        feedback: >-
+          $\hat A\frac{\ket1+2\ket2}{\sqrt5}=\frac{\ket1+2\ket3}{\sqrt5}$: המצב המקורי אינו מצב עצמי של $\hat A$, ולכן
+          אחרי שיצא $1$ הוא חייב להשתנות; אחרת מדידה חוזרת לא הייתה נותנת $1$ בוודאות.
+        misconception: MC-c3-no-collapse
+    hints: ['המצב החדש הוא $\hat P_1\ket\psi$ מנורמל.']
+
+  - id: Q-3.1-degenerate-expr
+    type: expr
+    objectives: [OBJ-3.1-2]
+    level: mid
+    prompt: >-
+      עם $\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$, המערכת במצב שפרופורציוני ל-$\ket1+a\ket2+b\ket3$, עם $a,b$
+      ממשיים. כתבו את ההסתברות שמדידה של $\hat A$ תיתן $-1$ (בעזרת a, b).
+    answer: '(a-b)^2/(2*(1+a^2+b^2))'
+    answerTex: '$P(-1)=\frac{(a-b)^2}{2\,(1+a^2+b^2)}$'
+    variables: [a, b]
+    domain: [0.3, 2]
+    correctFeedback: >-
+      נכון. הווקטור העצמי של $-1$ הוא $\frac{\ket2-\ket3}{\sqrt2}$, והמכפלה הפנימית שלו עם המצב היא $\frac{a-b}{\sqrt2}$.
+      מחלקים בנורמה בריבוע $1+a^2+b^2$. בדיקה: ב-$a=b$ המצב בתוך המרחב העצמי של $1$, ו-$P(-1)=0$.
+    wrongFeedback: >-
+      מצאו את הווקטור העצמי המנורמל של $-1$, חשבו את המכפלה הפנימית עם המצב, העלו בריבוע וחלקו ב-$\braket{\psi|\psi}$.
+    commonWrong:
+      - expr: '(a-b)^2/2'
+        feedback: 'חסר הנרמול: המצב $\ket1+a\ket2+b\ket3$ אינו מנורמל, ו-$\braket{\psi|\psi}=1+a^2+b^2$.'
+        misconception: MC-c3-born-unnormalised
+      - expr: 'b^2/(1+a^2+b^2)'
+        feedback: >-
+          זה ריבוע הרכיב על $\ket3$, אבל $\ket3$ אינו מצב עצמי של $\hat A$. ההסתברות נמדדת בבסיס העצמי.
+        misconception: MC-c3-born-wrong-basis
+      - expr: '(a-b)/sqrt(2*(1+a^2+b^2))'
+        feedback: 'זו האמפליטודה המנורמלת. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$\hat A\frac{\ket2-\ket3}{\sqrt2}=-\frac{\ket2-\ket3}{\sqrt2}$.']
+
+  - id: Q-3.1-sg-chain
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    level: mid
+    prompt: >-
+      ספין חצי מוכן במצב $\ket{+}$. מודדים את $\hat S_x$, שהמצבים העצמיים שלו $\ket{\pm_x}=\frac{\ket+\pm\ket-}{\sqrt2}$ עם
+      הערכים $\pm\tfrac\hbar2$; אם יצא $+\tfrac\hbar2$, מודדים מיד את $\hat S_z$. מהי ההסתברות שבשתי המדידות יצא
+      $+\tfrac\hbar2$ ואחר כך $-\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac14$. $P(+_x)=|\braket{+_x|+}|^2=\tfrac12$; אחרי המדידה המצב $\ket{+_x}$, ובו
+      $P(-)=|\braket{-|+_x}|^2=\tfrac12$. ההסתברות של הסדרה היא המכפלה. זה שרשרת שטרן-גרלך של שיעור 1.5 בשפת
+      הנחות היסוד.
+    wrongFeedback: >-
+      הסתברות של סדרה היא מכפלה: ההסתברות של המדידה הראשונה, כפול ההסתברות של השנייה במצב שאחרי הראשונה.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          המצב ההתחלתי היה $\ket+$, אבל אחרי מדידת $\hat S_x$ הוא $\ket{+_x}$, בלי זיכרון של $\ket+$. לכן
+          $-\tfrac\hbar2$ אפשרי.
+        misconception: MC-c3-measurement-memory
+      - value: 0.5
+        feedback: >-
+          $\tfrac12$ היא ההסתברות המותנית של המדידה השנייה, בהינתן שהראשונה נתנה $+\tfrac\hbar2$. השאלה היא על
+          הסדרה כולה: כפלו גם ב-$P(+_x)=\tfrac12$.
+        misconception: MC-c3-sequence-conditional-as-joint
+    hints: ['$P=P(+_x)\cdot|\braket{-|+_x}|^2$.']
+
+  - id: Q-3.1-sequence-3level
+    type: numeric
+    objectives: [OBJ-3.1-3]
+    level: exam
+    prompt: >-
+      במרחב עם בסיס $\ket1,\ket2,\ket3$ נתונים $\hat A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}$ ו-$\hat B=\mathrm{diag}(1,2,3)$.
+      המערכת מוכנה ב-$\ket2$. מודדים את $\hat A$, ומיד אחר כך את $\hat B$. מהי ההסתברות שהמדידה של $\hat B$ תיתן
+      $3$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac12$. $\ket2=\frac{1}{\sqrt2}\left(\frac{\ket2+\ket3}{\sqrt2}+\frac{\ket2-\ket3}{\sqrt2}\right)$: המדידה של
+      $\hat A$ נותנת $1$ או $-1$ בהסתברות $\tfrac12$ כל אחת, והמצב קורס ל-$\frac{\ket2\pm\ket3}{\sqrt2}$. בשני
+      המקרים $P(B=3)=\tfrac12$, ולכן $\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$. בלי המדידה של $\hat A$
+      ההסתברות הייתה $0$.
+    wrongFeedback: >-
+      פרקו את $\ket2$ לפי הווקטורים העצמיים של $\hat A$, עברו על כל תוצאה של $\hat A$ ומצב שאחריה, וסכמו
+      $P(a)\cdot P(B=3\mid a)$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ הייתה התשובה בלי המדידה של $\hat A$. המדידה האמצעית מעבירה את המצב ל-$\frac{\ket2\pm\ket3}{\sqrt2}$, ושם
+          $\ket3$ מופיע.
+        misconception: MC-c3-measurement-memory
+      - value: 0.25
+        feedback: >-
+          $\tfrac14$ לוקח רק את הענף שבו $\hat A$ נתנה $1$. שני הענפים תורמים, וכל אחד $\tfrac14$.
+    hints: ['$\ket2$ הוא צירוף שווה של שני וקטורים עצמיים של $\hat A$.']
+
+  - id: Q-3.1-order-matters
+    type: twotier
+    objectives: [OBJ-3.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: לכל מצב, ההסתברות שמדידת $\hat A$ ואחריה מדידת $\hat B$ ייתנו את הזוג $(a,b)$ שווה להסתברות
+      שמדידת $\hat B$ ואחריה מדידת $\hat A$ ייתנו $(b,a)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ספין במצב $\ket+$: $\hat S_z$ ואחריו $\hat S_x$ נותנים $(+,+)$ בהסתברות $1\cdot\tfrac12=\tfrac12$, ו-$\hat S_x$
+          ואחריו $\hat S_z$ נותנים $(+,+)$ בהסתברות $\tfrac12\cdot\tfrac12=\tfrac14$.
+      - text: נכון
+        feedback: >-
+          בדקו את $\ket+$ עם $\hat S_z$ ו-$\hat S_x$: בסדר אחד יוצא $\tfrac12$, ובסדר השני $\tfrac14$. המדידה הראשונה
+          קובעת את המצב שממנו מתחילה השנייה.
+        misconception: MC-c3-no-collapse
+    reasons:
+      - text: 'ההסתברות בסדר $\hat A$ ואז $\hat B$ היא $\lVert\hat P_b\hat P_a\ket\psi\rVert^2$, ובסדר ההפוך $\lVert\hat P_a\hat P_b\ket\psi\rVert^2$; הן שוות לכל מצב כשההיטלים מתחלפים, ובדוגמה הם אינם מתחלפים'
+        correct: true
+        feedback: >-
+          בדיוק. כל מדידה מטילה את המצב, ולכן ההסתברות של סדרה היא נורמה בריבוע של מכפלת היטלים, וסדר הכפל משנה.
+          לגדלים מתחלפים, נושא שיעור 3.3, הסדר לא משנה.
+      - text: 'כל הסתברות היא $|\braket{\cdot|\psi}|^2$ של המצב ההתחלתי, ומכפלה של מספרים אינה תלויה בסדר'
+        feedback: >-
+          המדידה השנייה אינה מתחילה מהמצב ההתחלתי אלא מהמצב שאחרי הקריסה. ההסתברויות של הסדרה הן
+          $\tfrac12\cdot\tfrac12$ בסדר אחד ו-$1\cdot\tfrac12$ בסדר השני.
+        misconception: MC-c3-no-collapse
+      - text: 'מדידה של $\hat B$ אחרי $\hat A$ זוכרת את התוצאה של $\hat A$, ולכן הסדר לא משנה'
+        feedback: >-
+          אחרי מדידה של גודל שאינו מתחלף, אין שום זיכרון: ב-$\ket{+_x}$ אין רמז לכך שקודם היה $\ket+$.
+        misconception: MC-c3-measurement-memory

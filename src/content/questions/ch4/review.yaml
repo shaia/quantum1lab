@@ -1,0 +1,388 @@
+# Chapter 4 — review questions over lessons 4.1–4.5, easy to hard, several combining lessons and some reaching back
+# to chapters 2–3 (Hermitian operators, Robertson, unitary time evolution). Each names the lesson to go back to.
+# Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4-review-01
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: basic
+    prompt: >-
+      חלקיק במצב $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-(x-x_0)^2/(4\sigma^2)}$, כך ש-$\Delta x=\sigma$. מהי ההסתברות שמדידת מקום תיתן
+      ערך בקטע $|x-x_0|<\sigma$? (שלוש ספרות משמעותיות)
+    answer: 0.682689492137
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\approx0.683$. $|\psi|^2$ היא התפלגות נורמלית עם סטיית תקן $\sigma$, וההסתברות בטווח של סטיית תקן אחת היא
+      $\mathrm{erf}(1/\sqrt2)$.
+    wrongFeedback: >-
+      $|\psi|^2=(2\pi\sigma^2)^{-1/2}e^{-(x-x_0)^2/(2\sigma^2)}$: גאוסיאן עם סטיית תקן $\sigma$. ההסתברות היא $\mathrm{erf}\!\left(\frac{1}{\sqrt2}\right)$.
+    commonWrong:
+      - value: 0.520499877813
+        feedback: >-
+          $\mathrm{erf}(1/2)$ יוצא אם לוקחים את הצורה של $\psi$, ברוחב $\sqrt2\sigma$, כצפיפות. הצפיפות היא $|\psi|^2$, צרה פי $\sqrt2$.
+        misconception: MC-c4-psi-is-probability
+    hints: ['חזרו לשיעור 4.1: הסתברות בקטע מפונקציית הגל.']
+
+  - id: Q-4-review-02
+    type: expr
+    objectives: [OBJ-4.3-2]
+    level: basic
+    prompt: >-
+      חבילת גלים של חלקיק חופשי במסה $m$ מרוכזת סביב אנרגיה קינטית $E$. מהי מהירות החבורה שלה? (בעזרת E ו-m)
+    answer: 'sqrt(2*E/m)'
+    answerTex: '$v_g=\frac{p_0}{m}=\sqrt{\frac{2E}{m}}$'
+    variables: [E, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $v_g=\frac{d\omega}{dk}=\frac{\hbar k_0}{m}=\frac{p_0}{m}$, ו-$p_0=\sqrt{2mE}$: המהירות הקלאסית.
+    wrongFeedback: '$v_g=\frac{d\omega}{dk}$ עם $\omega=\frac{\hbar k^2}{2m}$; בטאו את $p_0=\hbar k_0$ דרך $E$.'
+    commonWrong:
+      - expr: 'sqrt(E/(2*m))'
+        feedback: >-
+          זו מהירות הפאזה $\frac{E}{p}=\frac{p}{2m}$, חצי מהמהירות הקלאסית. המעטפת נעה ב-$\frac{d\omega}{dk}$.
+        misconception: MC-c4-phase-velocity-is-particle
+    hints: ['חזרו לשיעור 4.3: מהירות פאזה ומהירות חבורה.']
+
+  - id: Q-4-review-03
+    type: twotier
+    objectives: [OBJ-4.4-2, OBJ-3.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\ket{E}$ מצב עצמי מנורמל של $\hat H=\frac{\hat p^2}{2m}+V(\hat x)$. נכון או לא נכון: $\braket{E|\hat p|E}=0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. במצב סטציונרי $\langle\hat x\rangle$ קבוע (שיעור 3.4), ולפי אהרנפסט $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle=0$.
+      - text: לא נכון
+        feedback: >-
+          במצב סטציונרי שום ערך תצפית אינו משתנה, ובפרט $\frac{d}{dt}\langle\hat x\rangle=0$. משפט אהרנפסט נותן
+          $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle=0$.
+        misconception: MC-c4-eigenstate-oscillates
+    reasons:
+      - text: '$\langle\hat x\rangle$ קבוע במצב סטציונרי, ו-$\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$'
+        correct: true
+        feedback: >-
+          בדיוק. שימו לב: $\langle\hat p\rangle=0$ אינו $\Delta p=0$; לפי עקרון אי-הוודאות $\Delta p>0$ בכל מצב מנורמל.
+      - text: 'התנע נשמר, ולכן הוא אפס'
+        feedback: >-
+          בפוטנציאל כללי התנע אינו נשמר: $[\hat H,\hat p]=i\hbar V'(\hat x)$. וגודל נשמר אינו חייב להיות אפס.
+        misconception: MC-c4-momentum-always-conserved
+      - text: 'במצב סטציונרי החלקיק במנוחה, ולכן כל מדידת תנע נותנת $0$'
+        feedback: >-
+          רק הממוצע אפס. מדידות תנע נותנות ערכים חיוביים ושליליים, ו-$\Delta p\ge\frac{\hbar}{2\Delta x}>0$.
+        misconception: MC-c3-stationary-is-frozen
+    hints: ['חזרו לשיעור 4.4 (משפט אהרנפסט) ולשיעור 3.4 (מצב סטציונרי).']
+
+  - id: Q-4-review-04
+    type: mc
+    objectives: [OBJ-4.1-1, OBJ-2.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בבסיס בדיד כותבים $\ket{\psi}=\sum_nc_n\ket{n}$ עם $c_n=\braket{n|\psi}$. מהו הביטוי המקביל בבסיס המקום?
+    choices:
+      - text: '$\ket{\psi}=\int\psi(x)\ket{x}\,dx$ עם $\psi(x)=\braket{x|\psi}$'
+        correct: true
+        feedback: >-
+          נכון. זה יחס השלמות $\int\ket{x}\bra{x}\,dx=\hat 1$ מופעל על $\ket{\psi}$: פונקציית הגל היא רשימת המקדמים, אחד לכל $x$.
+      - text: '$\ket{\psi}=\sum_x\psi(x)\ket{x}$ עם $\psi(x)=\braket{x|\psi}$'
+        feedback: >-
+          על רצף של ערכים אי-אפשר לסכם; זה גם לא מתיישב עם $\braket{x|x'}=\delta(x-x')$. הסכום הופך לאינטגרל.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$\ket{\psi}=\int|\psi(x)|^2\ket{x}\,dx$'
+        feedback: >-
+          המקדמים הם אמפליטודות, לא הסתברויות. עם $|\psi|^2$ הייתה הולכת לאיבוד הפאזה של $\psi(x)$, והמצב היה אחר.
+        misconception: MC-c4-psi-is-probability
+    hints: ['חזרו לשיעור 4.1 (בסיס רציף) ולשיעור 2.2 (פירוק לפי בסיס).']
+
+  - id: Q-4-review-05
+    type: multi
+    objectives: [OBJ-4.2-1, OBJ-2.3-4]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סמנו את כל האופרטורים ההרמיטיים, על פונקציות גל שדועכות באינסוף.
+    choices:
+      - text: '$-i\hbar\,\partial_x$'
+        correct: true
+        feedback: 'נכון: זה $\hat p$. באינטגרציה בחלקים $\partial_x^\dagger=-\partial_x$, וה-$-i$ מתקן את הסימן.'
+      - text: '$i\hbar\,\partial_x$'
+        correct: true
+        feedback: 'נכון: זה $-\hat p$, ומינוס כפול אופרטור הרמיטי הוא הרמיטי. ההרמיטיות לא קובעת את הסימן; המוסכמה $\braket{x|p}$ קובעת.'
+      - text: '$\partial_x$'
+        feedback: >-
+          $\partial_x^\dagger=-\partial_x$: אנטי-הרמיטי. ב-$e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\partial_x\psi}=ik_0$, מדומה.
+        misconception: MC-c4-derivative-hermitian
+      - text: '$-\hbar^2\partial_x^2$'
+        correct: true
+        feedback: 'נכון: זה $\hat p^2$, ריבוע של אופרטור הרמיטי.'
+      - text: '$\hat x\hat p$'
+        feedback: >-
+          $(\hat x\hat p)^\dagger=\hat p\hat x=\hat x\hat p-i\hbar$. מכפלה של שני אופרטורים הרמיטיים היא הרמיטית רק כשהם מתחלפים;
+          $\frac12(\hat x\hat p+\hat p\hat x)$ כן הרמיטי.
+        misconception: MC-c4-operators-commute-freely
+    hints: ['חזרו לשיעור 4.2 (למה יש $i$ באופרטור התנע) ולשיעור 2.3 (אופרטור הרמיטי, צמוד של מכפלה).']
+
+  - id: Q-4-review-06
+    type: expr
+    objectives: [OBJ-4.2-3, OBJ-4.1-3]
+    level: mid
+    prompt: >-
+      חלקיק במסה $m$ במצב $\psi(x)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}e^{ikx}$. חשבו את ערך התצפית של האנרגיה הקינטית
+      $\frac{\hat p^2}{2m}$. (בעזרת hbar, k, a ו-m)
+    answer: 'hbar^2*(k^2 + 1/(4*a^2))/(2*m)'
+    answerTex: '$\left\langle\frac{\hat p^2}{2m}\right\rangle=\frac{\hbar^2}{2m}\left(k^2+\frac{1}{4a^2}\right)$'
+    variables: [hbar, k, a, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat p\rangle=\hbar k$ ו-$\Delta p=\frac{\hbar}{2a}$, ולכן $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2$. החלק
+      $\frac{\hbar^2}{8ma^2}$ הוא המחיר של מיקום בתוך $a$.
+    wrongFeedback: >-
+      $\langle\hat p^2\rangle=\langle\hat p\rangle^2+(\Delta p)^2$. מצאו $\langle\hat p\rangle$ מהפאזה ו-$\Delta p$ מהרוחב (שיעור 4.2).
+    commonWrong:
+      - expr: 'hbar^2*k^2/(2*m)'
+        feedback: >-
+          זה $\frac{\langle\hat p\rangle^2}{2m}$. $\langle\hat p^2\rangle$ גדול ממנו ב-$(\Delta p)^2$, ולגאוסיאן ברוחב $a$ זה $\frac{\hbar^2}{4a^2}$.
+        misconception: MC-c4-f-of-mean
+      - expr: 'hbar^2*(k^2 + 1/a^2)/(2*m)'
+        feedback: >-
+          השתמשתם ב-$\Delta p=\frac\hbar a$. לגאוסיאן $\Delta x\,\Delta p=\frac\hbar2$, כלומר $\Delta p=\frac{\hbar}{2a}$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['חזרו לשיעור 4.2 (ערכי תצפית של התנע) ולשיעור 4.1 (ממוצע ופיזור).']
+
+  - id: Q-4-review-07
+    type: numeric
+    objectives: [OBJ-4.3-3, OBJ-4.2-2]
+    level: mid
+    prompt: >-
+      אלקטרון חופשי בחבילה גאוסית עם $\Delta x=1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. מהו פיזור המהירויות $\Delta v=\frac{\Delta p}{m_e}$,
+      ב-$\mathrm{km/s}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$
+      (שלוש ספרות משמעותיות).
+    answer: 57.8838181286
+    unit: km/s
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta v=\frac{\hbar}{2m\Delta x}=c\cdot\frac{\hbar c}{2m_ec^2\,\Delta x}\approx57.9\ \mathrm{km/s}$. אחרי $1\ \mathrm{ps}$ זה כבר
+      $58\ \mathrm{nm}$ של התפשטות, וזמן ההתפשטות $\tau=\frac{\Delta x}{\Delta v}\approx17\ \mathrm{fs}$ בלבד.
+    wrongFeedback: '$\Delta p=\frac{\hbar}{2\Delta x}$; כתבו $\frac{\Delta p}{m}=c\,\frac{c\,\Delta p}{mc^2}$.'
+    commonWrong:
+      - value: 115.767636257
+        feedback: >-
+          $\frac{\hbar}{m\Delta x}$: החסם הוא $\frac\hbar2$, לא $\hbar$. לגאוסיאן $\Delta p=\frac{\hbar}{2\Delta x}$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['חזרו לשיעור 4.3 (התפשטות) ולשיעור 4.2 (עקרון אי-הוודאות).']
+
+  - id: Q-4-review-08
+    type: twotier
+    objectives: [OBJ-4.5-1, OBJ-4.2-2, OBJ-3.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לכל המילטוניאן שאינו תלוי בזמן, $[\hat x_H(t),\hat p_H(t)]=i\hbar$ בכל זמן $t$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $[\hat x_H,\hat p_H]=\hat U^\dagger\hat x\hat U\hat U^\dagger\hat p\hat U-\hat U^\dagger\hat p\hat U\hat U^\dagger\hat x\hat U=\hat U^\dagger[\hat x,\hat p]\hat U=i\hbar\hat U^\dagger\hat U=i\hbar$.
+          למשל לחלקיק חופשי $\left[\hat x+\frac{\hat pt}{m},\hat p\right]=i\hbar$.
+      - text: לא נכון
+        feedback: >-
+          $\hat U$ אוניטרי (שיעור 3.4), ולכן ההצמדה $\hat A\mapsto\hat U^\dagger\hat A\hat U$ שומרת על מכפלות ועל מחליפים. לחלקיק חופשי:
+          $\left[\hat x+\frac{\hat pt}{m},\hat p\right]=i\hbar+0$.
+        misconception: MC-c4-heisenberg-double-evolution
+    reasons:
+      - text: '$\hat U^\dagger\hat U=\hat 1$, ולכן $\hat U^\dagger[\hat x,\hat p]\hat U=[\hat x_H,\hat p_H]$'
+        correct: true
+        feedback: >-
+          בדיוק. מחליפים בזמנים שווים אינם משתנים. מחליפים בזמנים שונים כן: $[\hat x_H(t),\hat x_H(0)]=-\frac{i\hbar t}{m}$ לחלקיק חופשי.
+      - text: 'כי $\hat x_H$ ו-$\hat p_H$ אינם תלויים בזמן'
+        feedback: >-
+          הם תלויים בזמן, למשל $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$. המחליף שלהם קבוע למרות זאת.
+        misconception: MC-c4-no-explicit-t-constant
+      - text: 'כי $[\hat x,\hat p]=i\hbar$ נכון רק בתמונת שרדינגר, ושם המצב הוא שזז'
+        feedback: >-
+          יחס החילוף מתקיים בשתי התמונות; מה שמשתנה בין התמונות הוא רק היכן נמצאת התלות בזמן.
+        misconception: MC-c4-heisenberg-double-evolution
+    hints: ['חזרו לשיעור 4.5 (תמונת הייזנברג) ולשיעור 3.4 (אוניטריות של אופרטור ההתפתחות).']
+
+  - id: Q-4-review-09
+    type: rank
+    objectives: [OBJ-4.4-2, OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      הראו בעזרת משפט אהרנפסט שהמרכז של כל חבילה חופשית נע במהירות קבועה $\frac{\langle\hat p\rangle}{m}$ בדיוק, ולא רק
+      בקירוב המעטפת של שיעור 4.3.
+    help: 'סדרו את שלבי הטיעון לפי הסדר הנכון.'
+    items:
+      - id: hx
+        label: '$[\hat H,\hat x]=\frac{1}{2m}[\hat p^2,\hat x]=-\frac{i\hbar}{m}\hat p$, ולכן $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$.'
+      - id: hp
+        label: '$[\hat H,\hat p]=0$ כש-$V=0$, ולכן $\langle\hat p\rangle$ קבוע.'
+      - id: integrate
+        label: 'מבצעים אינטגרל: $\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}$, לכל $t$.'
+      - id: compare
+        label: 'משווים: $\frac{\langle\hat p\rangle}{m}$ היא מהירות החבורה $\frac{\hbar k_0}{m}$ של המרכז; כאן אין הזנחה של $\omega''''$.'
+    order: [[hx, hp], integrate, compare]
+    correctFeedback: >-
+      נכון. ההתפשטות ($\omega''\neq0$) משנה את הרוחב, אבל לא את התנועה של $\langle\hat x\rangle$: משפט אהרנפסט מדויק.
+    wrongFeedback: >-
+      קודם שני המחליפים (הם בלתי תלויים), אחר כך האינטגרל, ובסוף ההשוואה למהירות החבורה.
+
+  - id: Q-4-review-10
+    type: multi
+    objectives: [OBJ-4.5-3, OBJ-4.2-2, OBJ-2.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $V(x)$ פונקציה שאינה קבועה. סמנו את כל המחליפים שהם אפס.
+    choices:
+      - text: '$\left[\hat p,\frac{\hat p^2}{2m}\right]$'
+        correct: true
+        feedback: 'נכון: אופרטור מתחלף עם כל פונקציה שלו. לכן לחלקיק חופשי התנע נשמר.'
+      - text: '$[\hat x,V(\hat x)]$'
+        correct: true
+        feedback: 'נכון: שתיהן פונקציות של $\hat x$, וכפל בפונקציות מתחלף.'
+      - text: '$[\hat x,\hat p]$'
+        feedback: '$[\hat x,\hat p]=i\hbar$: הגזירה פועלת גם על הגורם $x$.'
+        misconception: MC-c4-x-p-commute
+      - text: '$[\hat p,V(\hat x)]$'
+        feedback: >-
+          $[\hat p,V(\hat x)]=-i\hbar V'(\hat x)\neq0$. לכן בפוטנציאל שאינו קבוע התנע אינו נשמר.
+        misconception: MC-c4-momentum-always-conserved
+      - text: '$[\hat x,\hat p^2]$'
+        feedback: >-
+          $[\hat x,\hat p^2]=\hat p[\hat x,\hat p]+[\hat x,\hat p]\hat p=2i\hbar\hat p$. אי-אפשר להעביר את $\hat x$ דרך $\hat p$.
+        misconception: MC-c4-operators-commute-freely
+    hints: ['חזרו לשיעור 4.5 (גודל נשמר), לשיעור 4.2 (יחס החילוף) ולשיעור 2.3 (זהויות של מחליפים).']
+
+  - id: Q-4-review-11
+    type: numeric
+    objectives: [OBJ-4.3-3, OBJ-4.5-2]
+    level: exam
+    prompt: >-
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. מהו $\Delta x$ אחרי
+      $0.5\ \mathrm{fs}$, ב-$\mathrm{nm}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$
+      (שלוש ספרות משמעותיות).
+    answer: 0.30620811555
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. מ-$\hat x_H=\hat x+\frac{\hat pt}{m}$ ובלי מתאם התחלתי: $(\Delta x)^2(t)=(\Delta x)^2+\left(\frac{\Delta p\,t}{m}\right)^2$, כלומר
+      $\sqrt{0.1^2+0.289^2}\approx0.306\ \mathrm{nm}$.
+    wrongFeedback: >-
+      $\frac{\Delta p}{m}t=\frac{\hbar c\cdot c\,t}{2m_ec^2\,\Delta x}$, ואת הרוחבים מחברים בריבוע.
+    commonWrong:
+      - value: 0.389419090643
+        feedback: >-
+          $0.1+0.289$: חיבור ליניארי של הרוחבים. בלי מתאם בין מקום לתנע, השונויות מתחברות.
+        misconception: MC-c4-spread-adds-linearly
+    hints: ['חזרו לשיעור 4.3 (התפשטות חבילה גאוסית) ולשיעור 4.5 (פתרון משוואת הייזנברג לחלקיק חופשי).']
+
+  - id: Q-4-review-12
+    type: expr
+    objectives: [OBJ-4.4-2, OBJ-4.4-3]
+    level: exam
+    prompt: >-
+      חבילה בפוטנציאל $V(x)=\frac12m\omega^2x^2$ מתחילה עם $\langle\hat x\rangle(0)=a$ ו-$\langle\hat p\rangle(0)=p$. מהו $\langle\hat x\rangle(t)$?
+      (בעזרת a, p, m, omega ו-t)
+    answer: 'a*cos(omega*t) + p*sin(omega*t)/(m*omega)'
+    answerTex: '$\langle\hat x\rangle(t)=a\cos\omega t+\frac{p}{m\omega}\sin\omega t$'
+    variables: [a, p, m, omega, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $V'$ ליניארי, ולכן אהרנפסט נותן בדיוק $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\frac{d}{dt}\langle\hat p\rangle=-m\omega^2\langle\hat x\rangle$:
+      המתנד הקלאסי, לכל צורה של החבילה.
+    wrongFeedback: 'פתרו $\ddot X=-\omega^2X$ עם $X(0)=a$ ו-$\dot X(0)=\frac pm$.'
+    commonWrong:
+      - expr: 'a*cos(omega*t) - p*sin(omega*t)/(m*omega)'
+        feedback: >-
+          זה $\langle\hat x\rangle(-t)$: סימן הפוך במשוואת התנועה, $\frac{d}{dt}\langle\hat x\rangle=-\frac{\langle\hat p\rangle}{m}$. המחליף הוא
+          $[\hat H,\hat A]$, לא $[\hat A,\hat H]$.
+        misconception: MC-c4-ehrenfest-commutator-sign
+    hints: ['חזרו לשיעור 4.4: משפט אהרנפסט ומתי הוא נותן את המסלול הקלאסי בדיוק.']
+
+  - id: Q-4-review-13
+    type: twotier
+    objectives: [OBJ-4.2-2, OBJ-3.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      חלקיק במצב $\psi\propto g(x-d)+g(x+d)$, כאשר $g(x)=e^{-x^2/(4\sigma^2)}$ (חבילה אחת עם $\Delta x=\sigma$) ו-$d=5\sigma$. נכון או לא נכון: כי $\Delta x$
+      גדול (בערך $5\sigma$), $\Delta p$ קטן, בערך $\frac{\hbar}{2\Delta x}\approx\frac{\hbar}{10\sigma}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. החישוב נותן $\Delta p\approx\frac{\hbar}{2\sigma}$, כמו של חבילה אחת, ו-$\Delta x\,\Delta p\approx2.55\hbar$. רוחב
+          ההתפלגות במקום אינו קובע את $\Delta p$; הוא רק חוסם אותו מלמטה.
+      - text: נכון
+        feedback: >-
+          $\langle\hat p^2\rangle$ תלוי בעקמומיות של $\psi$, וכל אחת משתי החבילות צרה. כאן $\Delta p\approx\frac{\hbar}{2\sigma}$, גדול פי
+          $5$ מ-$\frac{\hbar}{2\Delta x}$.
+        misconception: MC-c4-every-state-minimal
+    reasons:
+      - text: 'עקרון אי-הוודאות הוא חסם תחתון על המכפלה; מצב שאינו גאוסי יחיד יכול להיות רחוק ממנו'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$|\varphi(p)|^2$ מופיעות פסי התאבכות, $\cos^2(pd/\hbar)$ כפול המעטפת של חבילה אחת, והמעטפת היא שקובעת את $\Delta p$.
+      - text: 'בכל מצב $\Delta x\,\Delta p=\frac\hbar2$, ולכן $\Delta p$ נקבע מ-$\Delta x$'
+        feedback: >-
+          שוויון מושג רק בגאוסיאן. כאן $\Delta x\,\Delta p\approx2.55\hbar$.
+        misconception: MC-c4-every-state-minimal
+      - text: 'עקרון אי-הוודאות אומר שמדידת המקום תפריע לתנע בשיעור $\frac{\hbar}{2\Delta x}$'
+        feedback: >-
+          האי-שוויון עוסק בפיזורים של המצב עצמו, לפני כל מדידה, ולא בהפרעה של מכשיר.
+        misconception: MC-c4-heisenberg-is-disturbance
+    hints: ['חזרו לשיעור 4.2 (עקרון אי-הוודאות של הייזנברג) ולשיעור 3.3 (מה אי-שוויון רוברטסון קובע).']
+
+  - id: Q-4-review-14
+    type: numeric
+    objectives: [OBJ-4.2-3, OBJ-4.1-2]
+    level: exam
+    prompt: >-
+      חלקיק במצב $\psi(x)=(2\pi\sigma^2)^{-1/4}e^{-x^2/(4\sigma^2)}e^{ip_0x/\hbar}$ עם $p_0=\frac{\hbar}{2\sigma}$. מהי ההסתברות שמדידת
+      תנע תיתן ערך חיובי? (שלוש ספרות משמעותיות)
+    answer: 0.841344746069
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\approx0.841$. $|\varphi(p)|^2$ גאוסית סביב $p_0$ עם $\Delta p=\frac{\hbar}{2\sigma}=p_0$, ולכן $p=0$ נמצא סטיית תקן אחת מתחת
+      למרכז: $P(p>0)=\frac12\left(1+\mathrm{erf}\frac{1}{\sqrt2}\right)$.
+    wrongFeedback: >-
+      הכפל ב-$e^{ip_0x/\hbar}$ מזיז את $\varphi$ ל-$\varphi(p-p_0)$. חשבו את $\Delta p$ של הגאוסיאן והשוו ל-$p_0$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ מתאים ל-$p_0=0$. הפאזה $e^{ip_0x/\hbar}$ אינה משנה את $|\psi|^2$, אבל היא מזיזה את כל התפלגות התנע ב-$p_0$.
+        misconception: MC-c4-modulus-determines-state
+    hints: ['חזרו לשיעור 4.2 (התמרת פורייה וכפל בפאזה) ולשיעור 4.1 (פאזה תלוית מקום).']
+
+  - id: Q-4-review-15
+    type: mc
+    objectives: [OBJ-4.5-3, OBJ-4.2-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      ידוע ש-$[\hat H,\hat T(a)]=0$ לכל $a$ ממשי, כאשר $\hat T(a)=e^{-i\hat pa/\hbar}$ אופרטור ההזזה. מה נובע מכך?
+    choices:
+      - text: '$[\hat H,\hat p]=0$, ולכן התפלגות התנע קבועה בזמן בכל מצב'
+        correct: true
+        feedback: >-
+          נכון. גוזרים את $[\hat H,\hat T(a)]=0$ לפי $a$ ב-$a=0$: $-\frac i\hbar[\hat H,\hat p]=0$. סימטריה רציפה נותנת את היוצר שלה כגודל
+          נשמר. בהצגת המקום זה $V$ קבוע.
+      - text: 'כל מצב עצמי של $\hat H$ הוא מצב עצמי של $\hat p$ עם $\Delta p=0$'
+        feedback: >-
+          $\hat H$ ו-$\hat p$ מתחלפים, ולכן יש בסיס משותף, אבל לא כל מצב עצמי של $\hat H$ הוא מצב עצמי של $\hat p$: $\cos(kx)$ הוא
+          מצב עצמי של $\hat H$ חופשי ואינו מצב עצמי של $\hat p$. והשימור אינו דורש מצב חד.
+        misconception: MC-c4-conserved-means-sharp
+      - text: '$\langle\hat x\rangle$ קבוע, כי ההמילטוניאן אינו מבחין בין מקומות'
+        feedback: >-
+          סימטריה להזזות שומרת על $\hat p$, לא על $\hat x$: לחלקיק חופשי $\langle\hat x\rangle(t)=\langle\hat x\rangle_0+\frac{\langle\hat p\rangle t}{m}$.
+        misconception: MC-c4-no-explicit-t-constant
+      - text: 'שום דבר על התנע: רק סימטריה לכל הזזה בנפרד, ולא היוצר, קובעת שימור'
+        feedback: >-
+          הקשר הוא דרך היוצר: מ-$\hat T(a)=\hat 1-\frac{ia}{\hbar}\hat p+O(a^2)$ ו-$[\hat H,\hat T(a)]=0$ לכל $a$ נובע $[\hat H,\hat p]=0$.
+        misconception: MC-c4-momentum-always-conserved
+    hints: ['חזרו לשיעור 4.5 (סימטריה וגודל נשמר) ולשיעור 4.2 (התנע כיוצר ההזזות).']

@@ -1,0 +1,386 @@
+# Chapter 8 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# No part uses an objective of the enrichment lesson 8.4. Every number recomputed in screens/tools/recompute-ch8.py.
+chapter: 8
+questions:
+  - id: Q-8-exam-1
+    type: exam
+    title: שני ספינים עם צימוד
+    prompt: >-
+      שני ספינים חצי מצומדים בהמילטוניאן
+      $$\hat H=A\left(\sigma_x\otimes\sigma_x+\sigma_y\otimes\sigma_y+\sigma_z\otimes\sigma_z\right),$$
+      כאשר $A>0$ קבוע בעל ממד של אנרגיה. הבסיס: $\ket{{+}{+}},\ket{{+}{-}},\ket{{-}{+}},\ket{{-}{-}}$, עם $\sigma_z\ket{\pm}=\pm\ket{\pm}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-8.3-2, OBJ-8.1-2]
+        prompt: >-
+          מצאו את רמות האנרגיה של $\hat H$ ואת המצבים העצמיים שלו. הראו שהרמות הן הטריפלט והסינגלט, וציינו את הניוון
+          של כל רמה.
+        solution:
+          - kind: given
+            text: >-
+              $\hat H=A\sum_i\sigma_i\otimes\sigma_i$; $\sigma_x\ket\pm=\ket\mp$, $\sigma_y\ket+=i\ket-$, $\sigma_y\ket-=-i\ket+$,
+              $\sigma_z\ket\pm=\pm\ket\pm$.
+          - kind: goal
+            text: 'הערכים העצמיים והווקטורים העצמיים של $\hat H$ במרחב הארבעה-ממדי.'
+          - kind: idea
+            text: >-
+              מפעילים את $\hat H$ על כל וקטור בסיס. כל $\sigma_i\otimes\sigma_i$ פועל על כל ספין לחוד:
+              $(\sigma_i\otimes\sigma_i)\ket{ab}=\sigma_i\ket a\otimes\sigma_i\ket b$. המטריצה מתפרקת לבלוקים, ובכל בלוק פותרים
+              בעיה קטנה.
+          - kind: computation
+            text: >-
+              על $\ket{{+}{+}}$: $\sigma_x\otimes\sigma_x\mapsto\ket{{-}{-}}$, $\sigma_y\otimes\sigma_y\mapsto(i)(i)\ket{{-}{-}}=-\ket{{-}{-}}$,
+              $\sigma_z\otimes\sigma_z\mapsto\ket{{+}{+}}$. לכן $\hat H\ket{{+}{+}}=A\ket{{+}{+}}$, ובאותו אופן
+              $\hat H\ket{{-}{-}}=A\ket{{-}{-}}$.
+          - kind: computation
+            text: >-
+              על $\ket{{+}{-}}$: $\sigma_x\otimes\sigma_x\mapsto\ket{{-}{+}}$, $\sigma_y\otimes\sigma_y\mapsto(i)(-i)\ket{{-}{+}}=\ket{{-}{+}}$,
+              $\sigma_z\otimes\sigma_z\mapsto-\ket{{+}{-}}$. לכן $\hat H\ket{{+}{-}}=A\left(2\ket{{-}{+}}-\ket{{+}{-}}\right)$, ובסימטריה
+              $\hat H\ket{{-}{+}}=A\left(2\ket{{+}{-}}-\ket{{-}{+}}\right)$.
+          - kind: step
+            text: >-
+              בתת-המרחב $\{\ket{{+}{-}},\ket{{-}{+}}\}$ המטריצה $A\begin{pmatrix}-1&2\\2&-1\end{pmatrix}$, עם ערכים עצמיים
+              $A(-1\pm2)$: $A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$ ו-$-3A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$.
+          - kind: check
+            text: >-
+              $\mathrm{Tr}\,\hat H=A(1-1-1+1)=0$ ו-$3A-3A=0$. שלושת המצבים הסימטריים בהחלפת הספינים הם הטריפלט, והאנטי-סימטרי
+              הוא הסינגלט.
+          - kind: result
+            text: >-
+              $E=A$ למצבי הטריפלט $\ket{{+}{+}}$, $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$, $\ket{{-}{-}}$ (ניוון $3$), ו-$E=-3A$
+              לסינגלט $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$ (לא מנוון). הפער $4A$.
+        rubric:
+          - text: מפעילים כל σ_i ⊗ σ_i על מצבי הבסיס בעזרת פעולת מטריצות פאולי על כל ספין לחוד, כולל הסימנים של σ_y
+            weight: 3
+          - text: מזהים ש-|++⟩ ו-|−−⟩ וקטורים עצמיים עם A
+            weight: 2
+          - text: מלכסנים את הבלוק 2×2 של |+−⟩, |−+⟩ ומקבלים A ו-(−3A) עם הצירוף הסימטרי והאנטי-סימטרי
+            weight: 3
+          - text: מזהים טריפלט (ניוון 3) וסינגלט (לא מנוון), ובודקים בעזרת העקבה
+            weight: 2
+
+      - label: ב
+        points: 8
+        type: expr
+        standalone: false
+        objectives: [OBJ-8.3-2, OBJ-3.4-3]
+        prompt: >-
+          ב-$t=0$ המערכת במצב $\ket{{+}{-}}$. מהי ההסתברות למצוא אותה במצב $\ket{{-}{+}}$ בזמן $t$? (בעזרת A, t, hbar)
+        answer: 'sin(2*A*t/hbar)^2'
+        answerTex: '$P(t)=\sin^2\frac{2At}{\hbar}$'
+        variables: [A, t, hbar]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\ket{{+}{-}}=\frac{1}{\sqrt2}(\ket{T_0}+\ket S)$, ולכן
+          $\ket{\psi(t)}=\frac{1}{\sqrt2}\left(e^{-iAt/\hbar}\ket{T_0}+e^{3iAt/\hbar}\ket S\right)$. האמפליטודה של $\ket{{-}{+}}$ היא
+          $\frac12\left(e^{-iAt/\hbar}-e^{3iAt/\hbar}\right)$, ובערך מוחלט בריבוע $\sin^2\frac{2At}{\hbar}$: תנודה בתדירות
+          $\frac{4A}{\hbar}$, הפער חלקי $\hbar$.
+        wrongFeedback: >-
+          פרקו את $\ket{{+}{-}}$ לפי המצבים העצמיים מסעיף א, הוסיפו לכל אחד את הפאזה $e^{-iEt/\hbar}$, וחשבו את ההיטל על
+          $\ket{{-}{+}}=\frac{1}{\sqrt2}(\ket{T_0}-\ket S)$.
+        commonWrong:
+          - expr: 'sin(4*A*t/hbar)^2'
+            feedback: >-
+              הפער $4A$ הוא התדירות של $P(t)$ עצמה: $\sin^2\frac{2At}{\hbar}=\frac12\left(1-\cos\frac{4At}{\hbar}\right)$. בתוך
+              ה-$\sin^2$ מופיע חצי הפער.
+            misconception: MC-c3-sin-squared-frequency
+          - expr: 'sin(A*t/hbar)^2'
+            feedback: >-
+              הפאזות של הטריפלט והסינגלט הן $e^{-iAt/\hbar}$ ו-$e^{+3iAt/\hbar}$: הפרש של $4At/\hbar$, לא $2At/\hbar$. אנרגיית
+              הסינגלט היא $-3A$, לא $-A$.
+          - expr: '0'
+            feedback: >-
+              $P=0$ לכל $t$ פירושו ש-$\ket{{+}{-}}$ אינו משתנה בזמן. אבל הוא אינו מצב עצמי של $\hat H$: הוא צירוף של
+              $\ket{T_0}$ ($E=A$) ושל $\ket S$ ($E=-3A$), והפאזה היחסית ביניהם, $e^{-4iAt/\hbar}$, משתנה ומעבירה אותו
+              ל-$\ket{{-}{+}}$.
+            misconception: MC-c3-superposition-stationary
+        hints: ['$\ket{{+}{-}}=\frac{1}{\sqrt2}(\ket{T_0}+\ket S)$, $\ket{{-}{+}}=\frac{1}{\sqrt2}(\ket{T_0}-\ket S)$.']
+
+      - label: ג
+        points: 7
+        type: twotier
+        standalone: false
+        objectives: [OBJ-8.3-1, OBJ-8.1-3]
+        prompt: >-
+          נכון או לא נכון: המצב ההתחלתי $\ket{{+}{-}}$ הוא מצב מכפלה, וההתפתחות בזמן אוניטרית, ולכן המצב נשאר מצב מכפלה
+          בכל זמן.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. ב-$t=\frac{\pi\hbar}{8A}$ המקדמים של $\ket{{+}{-}}$ ושל $\ket{{-}{+}}$ הם (עד פאזה גלובלית) $\frac{1+i}{2}$
+              ו-$\frac{1-i}{2}$, ו-$\det C=-c_{+-}c_{-+}=-\frac12\neq0$: שזור. המצב מכפלה רק כש-$\sin\frac{4At}{\hbar}=0$.
+          - text: נכון
+            feedback: >-
+              בדקו ב-$t=\frac{\pi\hbar}{8A}$: $|c_{+-}|^2=|c_{-+}|^2=\frac12$ ו-$c_{++}=c_{--}=0$, ולכן $\det C\neq0$. ההתפתחות
+              יצרה שזירה.
+            misconception: MC-c8-any-unitary-preserves-product
+        reasons:
+          - text: '$\hat H$ מצמיד את הספינים: הוא אינו מהצורה $\hat H_A\otimes\hat 1+\hat 1\otimes\hat H_B$, ולכן $e^{-i\hat Ht/\hbar}$ אינו $\hat U\otimes\hat V$'
+            correct: true
+            feedback: >-
+              בדיוק. רק אוניטרי מקומי שומר על מצבי מכפלה. ההתפתחות כאן מערבבת את $\ket{{+}{-}}$ ו-$\ket{{-}{+}}$ כך שהמקדמים
+              שלהם אינם מכפלה $a_ib_j$.
+          - text: 'אוניטרי שומר על מכפלות פנימיות, ולכן שומר גם על התכונה "מצב מכפלה"'
+            feedback: >-
+              שמירת מכפלות פנימיות אינה שמירת מבנה המכפלה הטנסורית. האוניטרי שמכפיל את $\ket{{-}{-}}$ ב-$-1$, למשל, מעביר
+              את המכפלה $\ket{{+}x}\ket{{+}x}$ למצב שזור.
+            misconception: MC-c8-any-unitary-preserves-product
+          - text: 'בכל זמן המצב צירוף של שני איברים בלבד, $\ket{{+}{-}}$ ו-$\ket{{-}{+}}$, ולכן הוא מכפלה'
+            feedback: >-
+              מספר האיברים אינו המבחן. $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$, הסינגלט, הוא צירוף של שני האיברים האלה,
+              והוא שזור.
+            misconception: MC-c8-product-test-by-terms
+
+  - id: Q-8-exam-2
+    type: exam
+    title: אלקטרון בבור ריבועי
+    prompt: >-
+      חלקיק במסה $m$ כלוא בבור אינסופי דו-ממדי: $V=0$ ב-$0<x<L$, $0<y<L$, ו-$V=\infty$ מחוץ לריבוע.
+    parts:
+      - label: א
+        points: 9
+        type: open
+        objectives: [OBJ-8.2-2, OBJ-8.2-1]
+        prompt: >-
+          גזרו בהפרדת משתנים את המצבים העצמיים המנורמלים ואת רמות האנרגיה, והסבירו מדוע המכפלות שמצאתם הן כל המצבים
+          העצמיים.
+        solution:
+          - kind: given
+            text: '$\hat H=-\frac{\hbar^2}{2m}\left(\partial_x^2+\partial_y^2\right)$ בתוך הריבוע, ו-$\psi=0$ על השפה.'
+          - kind: goal
+            text: '$\psi_{n_xn_y}(x,y)$ ו-$E_{n_xn_y}$.'
+          - kind: idea
+            text: >-
+              מרחב המצבים הוא $\mathcal H_x\otimes\mathcal H_y$, וההמילטוניאן סכום $\hat H_x\otimes\hat 1+\hat 1\otimes\hat H_y$; גם
+              תנאי השפה מתפרקים לתנאי על $x$ ותנאי על $y$. לכן מחפשים מכפלות של מצבים עצמיים חד-ממדיים.
+          - kind: step
+            text: >-
+              מציבים $\psi=X(x)Y(y)$ ומחלקים ב-$XY$: $-\frac{\hbar^2}{2m}\frac{X''}{X}-\frac{\hbar^2}{2m}\frac{Y''}{Y}=E$. האיבר
+              הראשון תלוי רק ב-$x$ והשני רק ב-$y$, ולכן כל אחד קבוע: $E_x+E_y=E$.
+          - kind: theorem
+            text: >-
+              הבור האינסופי החד-ממדי (שיעור 5.2): $-\frac{\hbar^2}{2m}X''=E_xX$, $X(0)=X(L)=0$ נותן
+              $X_n=\sqrt{\frac2L}\sin\frac{n\pi x}{L}$, $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$, $n=1,2,\ldots$, והם בסיס
+              אורתונורמלי.
+          - kind: computation
+            text: >-
+              $\psi_{n_xn_y}=\frac2L\sin\frac{n_x\pi x}{L}\sin\frac{n_y\pi y}{L}$ ו-$E_{n_xn_y}=\frac{\pi^2\hbar^2}{2mL^2}(n_x^2+n_y^2)$.
+              הנרמול: $\iint|\psi|^2=\int|X|^2\int|Y|^2=1\cdot1$.
+          - kind: step
+            text: >-
+              מכפלות של שני בסיסים אורתונורמליים הן בסיס אורתונורמלי של המכפלה הטנסורית, ולכן כל מצב הוא צירוף שלהן ואין
+              מצבים עצמיים נוספים.
+          - kind: result
+            text: >-
+              $\psi_{n_xn_y}(x,y)=\frac2L\sin\frac{n_x\pi x}{L}\sin\frac{n_y\pi y}{L}$,
+              $E_{n_xn_y}=\frac{\pi^2\hbar^2}{2mL^2}\left(n_x^2+n_y^2\right)$, עם $n_x,n_y=1,2,3,\ldots$
+        rubric:
+          - text: כותבים את ההמילטוניאן כסכום של חלק ב-x וחלק ב-y ומפרקים את תנאי השפה
+            weight: 2
+          - text: מציבים מכפלה, מחלקים ומנמקים למה כל איבר קבוע, עם E = E_x + E_y
+            weight: 3
+          - text: פותרים את הבור החד-ממדי בכל כיוון עם n ≥ 1 ומנרמלים את המכפלה
+            weight: 2
+          - text: מנמקים שהמכפלות הן בסיס של המכפלה הטנסורית, ולכן אלה כל המצבים העצמיים
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-8.2-2]
+        prompt: >-
+          החלקיק הוא אלקטרון ו-$L=1\ \mathrm{nm}$. מהי האנרגיה של הרמה המעוררת הראשונה? (ב-eV, שלוש ספרות משמעותיות;
+          $\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$)
+        answer: 1.88015100147
+        unit: eV
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, $E_{12}=E_{21}=5\cdot\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}=5\cdot0.376\ \mathrm{eV}=1.88\ \mathrm{eV}$.
+        wrongFeedback: '$E_0=\frac{\pi^2(\hbar c)^2}{2m_ec^2L^2}=0.376\ \mathrm{eV}$, והרמה המעוררת הראשונה $(1,2)$, עם $n_x^2+n_y^2=5$.'
+        commonWrong:
+          - value: 0.752060400589
+            feedback: >-
+              $0.752\ \mathrm{eV}=2E_0$ היא אנרגיית מצב היסוד $(1,1)$; אולי לקחתם את $(1,0)$ כמצב היסוד. בבור אינסופי
+              $n=0$ אינו מצב, והרמה המעוררת הראשונה היא $(1,2)$.
+            misconception: MC-c8-zero-quantum-number-in-well
+          - value: 1.50412080118
+            feedback: >-
+              $1.50\ \mathrm{eV}=4E_0$ מתאים ל-$(2,0)$ או $(0,2)$, שאינם מצבים: בבור אינסופי $n\ge1$ בכל כיוון.
+            misconception: MC-c8-zero-quantum-number-in-well
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-8.2-3]
+        prompt: >-
+          כמה מצבים יש ברמה $E=25\cdot\frac{\pi^2\hbar^2}{2mL^2}$? תשובה מדויקת.
+        answer: 2
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון: $(3,4)$ ו-$(4,3)$. $(5,0)$ ו-$(0,5)$ מקיימים $n_x^2+n_y^2=25$, אבל אינם מצבים.
+        wrongFeedback: 'מצאו את כל הזוגות הסדורים עם $n_x,n_y\ge1$ ו-$n_x^2+n_y^2=25$.'
+        commonWrong:
+          - value: 4
+            feedback: >-
+              ספרתם גם את $(5,0)$ ו-$(0,5)$. ב-$n=0$ הפונקציה $\sin0=0$ מתאפסת זהותית: זה לא מצב.
+            misconception: MC-c8-zero-quantum-number-in-well
+          - value: 1
+            feedback: >-
+              $(3,4)$ ו-$(4,3)$ הם שני מצבים שונים: $\psi_{34}(x,y)=\psi_{43}(y,x)\neq\psi_{43}(x,y)$.
+            misconception: MC-c8-degeneracy-miscount
+
+      - label: ד
+        points: 6
+        type: numeric
+        objectives: [OBJ-8.2-3, OBJ-3.1-2]
+        prompt: >-
+          ב-$t=0$ החלקיק במצב $\psi=\frac{1}{\sqrt3}\left(\psi_{11}+\psi_{12}+\psi_{21}\right)$. מודדים את האנרגיה. מהי ההסתברות
+          לקבל $E=5\cdot\frac{\pi^2\hbar^2}{2mL^2}$? תשובה מדויקת.
+        answer: 0.666666666667
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac23$. לערך המנוון שני מצבים עצמיים, $\psi_{12}$ ו-$\psi_{21}$, וההסתברות היא סכום ריבועי ההיטלים על
+          שניהם: $\frac13+\frac13$.
+        wrongFeedback: 'כשערך עצמי מנוון, ההסתברות שלו היא סכום $|c|^2$ על כל המצבים העצמיים שלו.'
+        commonWrong:
+          - value: 0.333333333333
+            feedback: >-
+              $\frac13$ הוא ההיטל על $\psi_{12}$ בלבד. גם $\psi_{21}$ באנרגיה $5$, והוא מוסיף עוד $\frac13$.
+            misconception: MC-c3-degeneracy-one-component
+
+  - id: Q-8-exam-3
+    type: exam
+    title: מתאמים בסינגלט
+    prompt: >-
+      שני ספינים חצי מוכנים בסינגלט $\ket S=\frac{1}{\sqrt2}\left(\ket{{+}{-}}-\ket{{-}{+}}\right)$ ונשלחים לשני גלאים רחוקים.
+      A מודד את רכיב הספין הראשון בכיוון $z$, ו-B את רכיב הספין השני בכיוון $\hat n=(\sin\alpha,0,\cos\alpha)$, כלומר
+      את $\sigma_{\hat n}=\cos\alpha\,\sigma_z+\sin\alpha\,\sigma_x$ (בתוצאות $\pm1$).
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-8.3-3, OBJ-8.3-2]
+        prompt: >-
+          הראו ש-$\braket{S|\sigma_z\otimes\sigma_{\hat n}|S}=-\cos\alpha$, ובדקו את התוצאה ב-$\alpha=0$ וב-$\alpha=\pi$.
+        solution:
+          - kind: given
+            text: '$\ket S=\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$, $\sigma_{\hat n}=\cos\alpha\,\sigma_z+\sin\alpha\,\sigma_x$.'
+          - kind: goal
+            text: '$\braket{\sigma_z\otimes\sigma_{\hat n}}=-\cos\alpha$.'
+          - kind: idea
+            text: >-
+              המכפלה הטנסורית לינארית בכל גורם: $\sigma_z\otimes\sigma_{\hat n}=\cos\alpha\,\sigma_z\otimes\sigma_z+\sin\alpha\,\sigma_z\otimes\sigma_x$.
+              מספיק לחשב שני ערכי תצפית פשוטים.
+          - kind: computation
+            text: >-
+              $(\sigma_z\otimes\sigma_z)\ket{{+}{-}}=-\ket{{+}{-}}$ ו-$(\sigma_z\otimes\sigma_z)\ket{{-}{+}}=-\ket{{-}{+}}$, ולכן
+              $(\sigma_z\otimes\sigma_z)\ket S=-\ket S$ ו-$\braket{\sigma_z\otimes\sigma_z}=-1$.
+          - kind: computation
+            text: >-
+              $(\sigma_z\otimes\sigma_x)\ket S=\frac{1}{\sqrt2}\left(\sigma_z\ket+\otimes\sigma_x\ket- -\sigma_z\ket-\otimes\sigma_x\ket+\right)=\frac{1}{\sqrt2}\left(\ket{{+}{+}}+\ket{{-}{-}}\right)$,
+              שאורתוגונלי ל-$\ket S$, ולכן $\braket{\sigma_z\otimes\sigma_x}=0$.
+          - kind: step
+            text: '$\braket{\sigma_z\otimes\sigma_{\hat n}}=\cos\alpha\cdot(-1)+\sin\alpha\cdot0=-\cos\alpha$.'
+          - kind: check
+            text: >-
+              ב-$\alpha=0$ שניהם מודדים ב-$z$, ו-$-1$: תוצאות הפוכות תמיד. ב-$\alpha=\pi$ B מודד ב-$-z$, ו-$+1$: ה"הפוכות"
+              נקראות עכשיו אותו סימן. בנוסף $\braket{\sigma_z\otimes\hat 1}=0$, ולכן כל הערך $-\cos\alpha$ הוא מתאם.
+          - kind: result
+            text: '$\braket{S|\sigma_z\otimes\sigma_{\hat n}|S}=-\cos\alpha$.'
+        rubric:
+          - text: מפרקים את σ_n בלינאריות לשני איברים
+            weight: 2
+          - text: מראים ש-|S⟩ וקטור עצמי של σ_z ⊗ σ_z עם −1
+            weight: 3
+          - text: מחשבים את (σ_z ⊗ σ_x)|S⟩ ומראים שהוא אורתוגונלי ל-|S⟩
+            weight: 3
+          - text: מצרפים ובודקים את המקרים α = 0 ו-α = π
+            weight: 2
+
+      - label: ב
+        points: 6
+        type: expr
+        objectives: [OBJ-8.3-3]
+        prompt: >-
+          מהי ההסתברות ש-A יקבל $+1$ ו-B יקבל $-1$? (בעזרת alpha)
+        answer: 'cos(alpha/2)^2/2'
+        answerTex: '$P(+,-)=\frac12\cos^2\frac\alpha2$'
+        variables: [alpha]
+        domain: [0, 3]
+        correctFeedback: >-
+          נכון. $\ket{{-}\hat n}=-\sin\frac\alpha2\ket++\cos\frac\alpha2\ket-$, ו-$\left(\bra+\otimes\bra{{-}\hat n}\right)\ket S=\frac{1}{\sqrt2}\cos\frac\alpha2$.
+          בדיקה: ב-$\alpha=0$ זה $\frac12$, כמו שצריך כשהתוצאות תמיד הפוכות; ובכל $\alpha$,
+          $P(+,+)+P(+,-)=\frac12\sin^2\frac\alpha2+\frac12\cos^2\frac\alpha2=\frac12$.
+        wrongFeedback: >-
+          רק $\ket{{+}{-}}$ תורם כש-A מקבל $+$. חשבו את $\braket{{-}\hat n|-}$ עם $\ket{{-}\hat n}=-\sin\frac\alpha2\ket++\cos\frac\alpha2\ket-$.
+        commonWrong:
+          - expr: 'cos(alpha/2)^2'
+            feedback: >-
+              $\cos^2\frac\alpha2$ היא ההסתברות ש-B יקבל $-1$ בהינתן ש-A קיבל $+1$. המשותפת מוכפלת ב-$P(A=+)=\frac12$.
+            misconception: MC-c8-joint-vs-conditional
+          - expr: 'cos(alpha)^2/2'
+            feedback: >-
+              במצב ספין בכיוון $\hat n$ מופיעה חצי הזווית. עם $\cos^2\alpha$, ב-$\alpha=\pi$ ההסתברות הייתה $\frac12$, אבל
+              כש-B מודד ב-$-z$ ותוצאות הסינגלט הפוכות, B מקבל $+1$ בוודאות כש-A מקבל $+1$.
+            misconception: MC-c3-spin-full-angle
+        hints: ['$\braket{{-}\hat n|-}=\cos\frac\alpha2$.']
+
+      - label: ג
+        points: 4
+        type: numeric
+        objectives: [OBJ-8.3-3]
+        prompt: >-
+          ב-$\alpha=\frac{2\pi}{3}$, מהי ההסתברות ששתי התוצאות יהיו באותו סימן? תשובה מדויקת.
+        answer: 0.75
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $P(\text{same})=P(+,+)+P(-,-)=\sin^2\frac\alpha2=\sin^2\frac\pi3=\frac34$; ובהתאם
+          $\braket{\sigma_z\otimes\sigma_{\hat n}}=\frac34-\frac14=\frac12=-\cos\frac{2\pi}{3}$, כמו בסעיף א.
+        wrongFeedback: '$P(+,+)=P(-,-)=\frac12\sin^2\frac\alpha2$. סכמו והציבו.'
+        commonWrong:
+          - value: 0.25
+            feedback: >-
+              $\frac14=\cos^2\frac\pi3$ היא ההסתברות לסימנים הפוכים. בדיקה בסעיף א: $\braket{\sigma_z\otimes\sigma_{\hat n}}=P(\text{same})-P(\text{opposite})=\frac12$,
+              ולכן $P(\text{same})>\frac12$.
+            misconception: MC-c8-singlet-correlated
+          - value: 0.375
+            feedback: '$\frac38=P(+,+)$ בלבד. גם $(-,-)$ הוא אותו סימן, ובאותה הסתברות.'
+            misconception: MC-c8-amplitude-as-probability
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-8.3-3]
+        prompt: >-
+          נכון או לא נכון: ההסתברות ש-B יקבל $+1$, בלי לדעת מה קיבל A, תלויה בזווית $\alpha$, כי המתאם $-\cos\alpha$ תלוי
+          בה.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $P(B=+)=P(+,+)+P(-,+)=\frac12\sin^2\frac\alpha2+\frac12\cos^2\frac\alpha2=\frac12$ לכל $\alpha$.
+          - text: נכון
+            feedback: >-
+              חשבו את השולית: $P(+,+)+P(-,+)=\frac12\left(\sin^2\frac\alpha2+\cos^2\frac\alpha2\right)=\frac12$. המתאם תלוי
+              ב-$\alpha$, ההסתברות של B לבד לא.
+            misconception: MC-c8-measurement-signals
+        reasons:
+          - text: 'השולית של B היא סכום ההסתברויות המשותפות על שתי התוצאות של A, והסכום הזה $\frac12$ לכל $\alpha$'
+            correct: true
+            feedback: >-
+              בדיוק. המתאם מופיע רק כשמשווים את שתי רשימות התוצאות, ולכן אי אפשר להעביר דרכו אות.
+          - text: 'המתאם משתנה עם $\alpha$, ולכן גם ההתפלגות של כל אחד מהם משתנה'
+            feedback: >-
+              $\braket{\sigma_z\otimes\sigma_{\hat n}}$ משתנה, אבל $\braket{\hat 1\otimes\sigma_{\hat n}}=0$ לכל $\alpha$. מתאם הוא
+              תכונה של הזוג, לא של כל צד לבד.
+            misconception: MC-c8-measurement-signals
+          - text: 'ערך התצפית של המכפלה הוא מכפלת ערכי התצפית, ולכן אחד מהם חייב להיות תלוי ב-$\alpha$'
+            feedback: >-
+              $\braket{\sigma_z\otimes\sigma_{\hat n}}=-\cos\alpha$ בעוד $\braket{\sigma_z\otimes\hat 1}\braket{\hat 1\otimes\sigma_{\hat n}}=0\cdot0$.
+              הפירוק למכפלה נכון רק במצב מכפלה.
+            misconception: MC-c8-correlation-factorizes

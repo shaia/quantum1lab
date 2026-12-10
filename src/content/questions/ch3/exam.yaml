@@ -1,0 +1,398 @@
+# Chapter 3 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Finite dimensions only. Every number recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3-exam-1
+    type: exam
+    title: מדידות במערכת של שלוש רמות
+    prompt: >-
+      במרחב מצבים בעל שלושה ממדים עם בסיס אורתונורמלי $\ket1,\ket2,\ket3$ נתונים שני גדלים נצפים
+      $$\hat A=\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix},\qquad \hat B=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}.$$
+      הערכים העצמיים של $\hat A$ הם $0,\pm\sqrt2$, עם הווקטורים העצמיים המנורמלים $\frac{\ket1-\ket3}{\sqrt2}$ ו-$\frac{\ket1\pm\sqrt2\ket2+\ket3}{2}$.
+      המערכת מוכנה במצב $\ket1$.
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-3.1-2]
+        prompt: >-
+          מהי ההסתברות שמדידה של $\hat A$ תיתן $0$? תשובה מדויקת (אפשר לכתוב שבר).
+        answer: 0.5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\tfrac12$. $\left|\frac{\bra1-\bra3}{\sqrt2}\ket1\right|^2=\tfrac12$, ו-$P(\pm\sqrt2)=\left|\tfrac12\right|^2=\tfrac14$ כל אחת; הסכום $1$.
+        wrongFeedback: 'ריבוע המכפלה הפנימית של $\ket1$ עם הווקטור העצמי של $0$.'
+        commonWrong:
+          - value: 1
+            feedback: >-
+              $A_{11}=0$ הוא ערך התצפית במצב $\ket1$, לא תוצאה ודאית: $\hat A\ket1=\ket2$, ו-$\ket1$ אינו מצב עצמי.
+            misconception: MC-c3-outcome-is-matrix-element
+          - value: 0.707106781187
+            feedback: '$\frac{1}{\sqrt2}$ היא האמפליטודה. ההסתברות היא הריבוע.'
+            misconception: MC-c3-prob-is-amplitude
+
+      - label: ב
+        points: 10
+        type: open
+        objectives: [OBJ-3.1-3, OBJ-3.1-2]
+        prompt: >-
+          המדידה של $\hat A$ נתנה $\sqrt2$, ומיד אחריה מודדים את $\hat B$. מצאו את המצב אחרי המדידה של $\hat A$, את ההסתברויות של כל
+          התוצאות של $\hat B$, ואת ההסתברות של הסדרה "$\hat A$ נתן $\sqrt2$ ואחריו $\hat B$ נתן $1$". השוו להסתברות לקבל $1$ כשמודדים את
+          $\hat B$ ישירות על $\ket1$.
+        solution:
+          - kind: given
+            text: 'המצב $\ket1$; המדידה של $\hat A$ נתנה $\sqrt2$, ו-$\hat B=\mathrm{diag}(1,0,-1)$ בבסיס $\ket1,\ket2,\ket3$.'
+          - kind: goal
+            text: 'המצב אחרי המדידה של $\hat A$, ההתפלגות של $\hat B$ בו, ההסתברות של הסדרה, והשוואה למדידה ישירה.'
+          - kind: idea
+            text: >-
+              לפי הנחת קריסת המצב, אחרי התוצאה $\sqrt2$ המצב הוא ההיטל המנורמל על המרחב העצמי של $\sqrt2$, שהוא חד-ממדי. ממנו מתחילה
+              המדידה של $\hat B$, וההסתברות של סדרה היא מכפלת ההסתברויות.
+          - kind: theorem
+            text: >-
+              כלל בורן: $P(a)=|\braket{a|\psi}|^2$ לערך עצמי לא מנוון; קריסה: $\ket\psi\mapsto\ket a$ עד כדי פאזה.
+          - kind: computation
+            text: >-
+              $\ket{a_+}=\frac{\ket1+\sqrt2\ket2+\ket3}{2}$, $\braket{a_+|1}=\tfrac12$, ולכן $P(A=\sqrt2)=\tfrac14$, והמצב אחרי המדידה $\ket{a_+}$.
+          - kind: computation
+            text: >-
+              $\hat B$ אלכסונית, ולכן $P(B=1)=|\braket{1|a_+}|^2=\tfrac14$, $P(B=0)=|\braket{2|a_+}|^2=\tfrac24=\tfrac12$, $P(B=-1)=\tfrac14$.
+          - kind: step
+            text: 'ההסתברות של הסדרה: $P(A=\sqrt2)\cdot P(B=1\mid a_+)=\tfrac14\cdot\tfrac14=\tfrac{1}{16}$.'
+          - kind: check
+            text: >-
+              מדידה ישירה של $\hat B$ על $\ket1$, מצב עצמי של $\hat B$, נותנת $1$ בוודאות. המדידה של $\hat A$ באמצע, שאינו מתחלף עם
+              $\hat B$, יצרה מצב חדש שבו גם $0$ ו-$-1$ אפשריים. ההסתברויות של $\hat B$ ב-$\ket{a_+}$ מסתכמות ל-$1$.
+          - kind: result
+            text: >-
+              המצב אחרי המדידה $\frac{\ket1+\sqrt2\ket2+\ket3}{2}$; $P(B=1,0,-1)=\tfrac14,\tfrac12,\tfrac14$; ההסתברות של הסדרה $\tfrac{1}{16}$,
+              לעומת $1$ במדידה ישירה.
+        rubric:
+          - text: מזהים את המצב אחרי המדידה כהיטל המנורמל על הווקטור העצמי של √2
+            weight: 3
+          - text: מחשבים את שלוש ההסתברויות של B במצב החדש ובודקים שסכומן 1
+            weight: 3
+          - text: כופלים את ההסתברויות לקבלת ההסתברות של הסדרה (1/16)
+            weight: 2
+          - text: משווים למדידה ישירה (ודאות) ומסבירים שהמדידה של A, שאינו מתחלף עם B, שינתה את המצב
+            weight: 2
+
+      - label: ג
+        points: 4
+        type: numeric
+        objectives: [OBJ-3.2-1]
+        prompt: >-
+          חשבו את אי-הוודאות $\Delta A$ במצב $\ket1$. תשובה מדויקת.
+        answer: 1
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\Delta A=1$. $\langle\hat A\rangle=A_{11}=0$, $\langle\hat A^2\rangle=\lVert\hat A\ket1\rVert^2=\lVert\ket2\rVert^2=1$. מההתפלגות: $0\cdot\tfrac12+2\cdot\tfrac14+2\cdot\tfrac14=1$.
+        wrongFeedback: '$\langle\hat A^2\rangle=\braket{1|\hat A^2|1}=\lVert\hat A\ket1\rVert^2$.'
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $\langle\hat A\rangle=0$ אינו אומר שהפיזור $0$: התוצאות $0,\pm\sqrt2$ כולן אפשריות במצב $\ket1$.
+            misconception: MC-c3-expectation-is-outcome
+          - value: 1.41421356237
+            feedback: '$\sqrt2$ הוא הערך העצמי המרבי, לא סטיית התקן. $\Delta A^2=\sum_aa^2P(a)-\langle\hat A\rangle^2=1$.'
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-3.3-2]
+        prompt: >-
+          נכון או לא נכון: יש מצב שבו גם $\Delta A=0$ וגם $\Delta B=0$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. מצב כזה חייב להיות וקטור עצמי משותף. ל-$\hat B$ שלושה ערכים עצמיים שונים, ולכן הווקטורים העצמיים שלו הם רק $\ket1,\ket2,\ket3$
+              (עד כדי קבוע), ואף אחד מהם אינו וקטור עצמי של $\hat A$: $\hat A\ket1=\ket2$, $\hat A\ket2=\ket1+\ket3$, $\hat A\ket3=\ket2$.
+          - text: נכון
+            feedback: >-
+              מצב עם $\Delta A=\Delta B=0$ הוא וקטור עצמי של שניהם. בדקו את הווקטורים העצמיים של $\hat B$, שאינו מנוון: אף אחד מהם אינו
+              נשלח על ידי $\hat A$ לכפולה של עצמו.
+            misconception: MC-c3-commuting-any-eigenbasis
+        reasons:
+          - text: '$\hat B$ אינו מנוון, ולכן כל וקטור עצמי משותף הוא אחד מ-$\ket1,\ket2,\ket3$; ואף אחד מהם אינו וקטור עצמי של $\hat A$'
+            correct: true
+            feedback: >-
+              בדיוק. הבדיקה הזו נחוצה: אי-חילוף לבדו אינו מספיק כדי לשלול וקטור עצמי משותף.
+          - text: '$[\hat A,\hat B]\ne0$, ולגדלים שאינם מתחלפים אף פעם אין וקטור עצמי משותף'
+            feedback: >-
+              המסקנה נכונה כאן, אבל הנימוק לא: $\mathrm{diag}(0,\sigma_z)$ ו-$\mathrm{diag}(0,\sigma_x)$ אינם מתחלפים ובכל זאת חולקים את $\ket1$.
+            misconception: MC-c3-noncommuting-no-common-eigenvector
+          - text: 'לפי רוברטסון $\Delta A\,\Delta B\ge\tfrac12|\langle[\hat A,\hat B]\rangle|>0$ בכל מצב'
+            feedback: >-
+              החסם תלוי במצב ויכול להיות $0$; למשל ב-$\ket1$: $[\hat A,\hat B]\ket1=\hat A\ket1-\hat B\ket2=\ket2$, ולכן $\braket{1|[\hat A,\hat B]|1}=0$.
+            misconception: MC-c3-robertson-constant-bound
+
+  - id: Q-3-exam-2
+    type: exam
+    title: ספין בשדה נטוי
+    prompt: >-
+      ספין חצי נמצא בשדה מגנטי קבוע בכיוון $\hat n=(\sin\alpha,0,\cos\alpha)$, $0<\alpha<\tfrac\pi2$, וההמילטוניאן
+      $$\hat H=\omega\,\hat n\cdot\hat{\vec S}=\frac{\hbar\omega}{2}\left(\cos\alpha\,\sigma_z+\sin\alpha\,\sigma_x\right),\qquad\omega>0.$$
+      ב-$t=0$ הספין במצב $\ket+$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-3.4-2, OBJ-3.5-1, OBJ-3.5-2]
+        prompt: >-
+          הראו ש-$\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, וגזרו את ההסתברות $P_-(t)$ שמדידת
+          $\hat S_z$ ברגע $t$ תיתן $-\tfrac\hbar2$.
+        solution:
+          - kind: given
+            text: '$\hat H=\frac{\hbar\omega}{2}\,\hat n\cdot\vec\sigma$ עם $|\hat n|=1$, אינו תלוי בזמן; $\ket{\psi(0)}=\ket+$.'
+          - kind: goal
+            text: 'צורה סגורה של $\hat U(t)=e^{-i\hat Ht/\hbar}$, ו-$P_-(t)=|\braket{-|\hat U(t)|+}|^2$.'
+          - kind: idea
+            text: >-
+              $\hat n\cdot\vec\sigma$ הוא בריבוע מטריצת היחידה, ולכן בטור של האקספוננט החזקות הזוגיות הן $\mathbb 1$ והאי-זוגיות
+              $\hat n\cdot\vec\sigma$: הטור מתפרק לטור של קוסינוס ולטור של סינוס.
+          - kind: computation
+            text: >-
+              $(\hat n\cdot\vec\sigma)^2=\sum_{ij}n_in_j\sigma_i\sigma_j=\sum_in_i^2\,\mathbb 1+\sum_{i<j}n_in_j\{\sigma_i,\sigma_j\}=\mathbb 1$, כי
+              $\sigma_i^2=\mathbb 1$ ומטריצות פאולי שונות נוגדות-חילוף.
+          - kind: step
+            text: >-
+              עם $\phi=\frac{\omega t}{2}$: $e^{-i\phi\,\hat n\cdot\vec\sigma}=\sum_k\frac{(-i\phi)^k}{k!}(\hat n\cdot\vec\sigma)^k=\left(\sum_m\frac{(-1)^m\phi^{2m}}{(2m)!}\right)\mathbb 1-i\left(\sum_m\frac{(-1)^m\phi^{2m+1}}{(2m+1)!}\right)\hat n\cdot\vec\sigma$,
+              כלומר $\cos\phi\,\mathbb 1-i\sin\phi\,\hat n\cdot\vec\sigma$.
+          - kind: check
+            text: >-
+              $\hat U^\dagger\hat U=(\cos\phi+i\sin\phi\,\hat n\cdot\vec\sigma)(\cos\phi-i\sin\phi\,\hat n\cdot\vec\sigma)=\cos^2\phi+\sin^2\phi=\mathbb 1$: אוניטרי,
+              כמו שצריך.
+          - kind: computation
+            text: >-
+              $\braket{-|\mathbb 1|+}=0$ ו-$\braket{-|\hat n\cdot\vec\sigma|+}=\sin\alpha\braket{-|\sigma_x|+}+\cos\alpha\braket{-|\sigma_z|+}=\sin\alpha$. לכן
+              $\braket{-|\hat U(t)|+}=-i\sin\frac{\omega t}{2}\sin\alpha$.
+          - kind: check
+            text: >-
+              ב-$\alpha=0$ (שדה לאורך z) $P_-=0$: $\ket+$ סטציונרי. ב-$\alpha=\frac\pi2$ המעבר מלא ב-$\omega t=\pi$. בכל מקרה $P_-\le\sin^2\alpha<1$:
+              הספין נוקף על חרוט סביב $\hat n$ ואינו מגיע ל-$-z$.
+          - kind: result
+            text: '$\hat U(t)=\cos\frac{\omega t}{2}\,\mathbb 1-i\sin\frac{\omega t}{2}\,\hat n\cdot\vec\sigma$, ו-$P_-(t)=\sin^2\alpha\,\sin^2\frac{\omega t}{2}$.'
+        rubric:
+          - text: מוכיחים ש-(n·σ)² = 1 מתוך σ_i² = 1 ומנוגדות-החילוף
+            weight: 3
+          - text: מפרקים את טור האקספוננט לחזקות זוגיות ואי-זוגיות ומזהים קוסינוס וסינוס של ωt/2
+            weight: 3
+          - text: מחשבים את האיבר ⟨−|n·σ|+⟩ = sin α ומקבלים את האמפליטודה
+            weight: 2
+          - text: מעלים בריבוע ובודקים גבולות (α = 0 ו-α = π/2)
+            weight: 2
+
+      - label: ב
+        points: 6
+        type: expr
+        standalone: false
+        objectives: [OBJ-3.5-1, OBJ-3.2-1]
+        prompt: >-
+          כתבו את $\langle\hat S_z\rangle(t)$ (בעזרת omega, t, alpha, hbar).
+        answer: 'hbar/2*(cos(alpha)^2 + sin(alpha)^2*cos(omega*t))'
+        answerTex: '$\langle\hat S_z\rangle(t)=\frac\hbar2\left(\cos^2\alpha+\sin^2\alpha\cos\omega t\right)=\frac\hbar2\left(1-2\sin^2\alpha\sin^2\frac{\omega t}{2}\right)$'
+        variables: [omega, t, alpha, hbar]
+        domain: [0.3, 1.4]
+        correctFeedback: >-
+          נכון. $\langle\hat S_z\rangle=\frac\hbar2(1-2P_-)$. הרכיב של $\langle\hat{\vec S}\rangle$ לאורך $\hat n$ הוא $\frac\hbar2\cos\alpha$ וקבוע, והרכיב
+          הניצב, באורך $\frac\hbar2\sin\alpha$, מסתובב בתדירות $\omega$; ההיטל על z נותן בדיוק את הביטוי הזה.
+        wrongFeedback: >-
+          $\langle\hat S_z\rangle=\frac\hbar2\left(P_+-P_-\right)=\frac\hbar2\left(1-2P_-\right)$, עם $P_-$ מסעיף א.
+        commonWrong:
+          - expr: 'hbar/2*cos(omega*t)'
+            feedback: >-
+              זה $\frac\hbar2(1-2\sin^2\frac{\omega t}{2})$: מעבר מלא, כאילו השדה ניצב ל-z. בשדה נטוי המעבר חלקי.
+            misconception: MC-c3-rabi-always-complete
+          - expr: 'hbar/2*(cos(alpha)^2 + sin(alpha)^2*cos(omega*t/2))'
+            feedback: 'התדירות של הנקיפה היא $\omega$, הפרש הרמות $\hbar\omega$ חלקי $\hbar$, ולא $\frac\omega2$.'
+            misconception: MC-c3-precession-half-frequency
+          - expr: 'hbar/2'
+            feedback: >-
+              $\ket+$ אינו מצב עצמי של $\hat H$ כש-$\alpha\ne0$, ולכן $\langle\hat S_z\rangle$ אינו קבוע: $\hat S_z$ אינו מתחלף עם $\hat H$.
+            misconception: MC-c3-superposition-stationary
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-3.5-2]
+        prompt: >-
+          עם $\alpha=\frac\pi3$, מהי ההסתברות $P_-$ ברגע שבו $\omega t=\frac\pi2$? תשובה מדויקת (אפשר לכתוב שבר).
+        answer: 0.375
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\tfrac38$. $\sin^2\frac\pi3\cdot\sin^2\frac\pi4=\tfrac34\cdot\tfrac12$.
+        wrongFeedback: 'הציבו ב-$P_-(t)=\sin^2\alpha\,\sin^2\frac{\omega t}{2}$.'
+        commonWrong:
+          - value: 0.5
+            feedback: '$\sin^2\frac\pi4$ בלבד: חסר הגורם $\sin^2\alpha=\tfrac34$, שמגביל את המעבר בשדה נטוי.'
+            misconception: MC-c3-rabi-always-complete
+          - value: 0.75
+            feedback: '$\sin^2\alpha\sin^2(\omega t)$: הארגומנט הוא $\frac{\omega t}{2}$, חצי מהפיצול כפול $\frac t\hbar$.'
+            misconception: MC-c3-sin-squared-frequency
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-3.5-1]
+        prompt: >-
+          נכון או לא נכון: $\langle\hat n\cdot\hat{\vec S}\rangle$ קבוע בזמן.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון. $\langle\hat n\cdot\hat{\vec S}\rangle=\frac\hbar2\cos\alpha$ בכל רגע: $\ket+$ נותן $\langle\hat n\cdot\vec\sigma\rangle=\cos\alpha$ ב-$t=0$,
+              והערך הזה נשמר.
+          - text: לא נכון
+            feedback: >-
+              $\hat n\cdot\hat{\vec S}=\frac{\hat H}{\omega}$, וההתפלגות של האנרגיה קבועה בכל מצב. רכיב הספין לאורך השדה אינו משתנה.
+            misconception: MC-c3-parallel-component-precesses
+        reasons:
+          - text: '$\hat n\cdot\hat{\vec S}$ פרופורציוני ל-$\hat H$, ולכן מתחלף איתו; ההתפלגות שלו קבועה, כמו של האנרגיה'
+            correct: true
+            feedback: >-
+              בדיוק. כל גודל שמתחלף עם $\hat H$ שמור. כאן זה הרכיב לאורך ציר הנקיפה.
+          - text: 'כל רכיבי $\langle\hat{\vec S}\rangle$ קבועים, כי $\hat H$ אינו תלוי בזמן'
+            feedback: >-
+              $\hat H$ שאינו תלוי בזמן לא הופך כל מצב לסטציונרי: בסעיף ב $\langle\hat S_z\rangle$ משתנה. רק הרכיב לאורך $\hat n$ שמור.
+            misconception: MC-c3-stationary-is-frozen
+          - text: '$\langle\hat S_z\rangle$ קבוע כי לשדה יש רכיב לאורך z, ומכאן גם הרכיב לאורך $\hat n$'
+            feedback: >-
+              $\langle\hat S_z\rangle$ אינו קבוע (סעיף ב). הרכיב השמור הוא זה שלאורך כיוון השדה כולו, $\hat n$, לא לאורך ציר אחר.
+            misconception: MC-c3-parallel-component-precesses
+
+  - id: Q-3-exam-3
+    type: exam
+    title: מולקולת האמוניה ועקרון אי-הוודאות
+    prompt: >-
+      במודל של מולקולת האמוניה, $\ket L$ ו-$\ket R$ הם שני המצבים שבהם אטום החנקן בצד אחד של מישור המימנים או בצד השני, ובבסיס הזה
+      $$\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix},\qquad \hat D=d\begin{pmatrix}1&0\\0&-1\end{pmatrix},$$
+      עם $A,d>0$; $\hat D$ הוא אופרטור הרכיב של מומנט הדיפול החשמלי בניצב למישור. ב-$t=0$ המולקולה במצב $\ket L$.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-3.5-3]
+        prompt: >-
+          הפיצול בין שתי הרמות הוא $2A=9.87\times10^{-5}\ \mathrm{eV}$. מהו זמן המחזור של $\langle\hat D\rangle(t)$? (ב-ps, שלוש ספרות משמעותיות)
+        answer: 41.901395096
+        unit: ps
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, $T=\frac{2\pi\hbar}{2A}=\frac{4.13567\times10^{-15}\ \mathrm{eV\,s}}{9.87\times10^{-5}\ \mathrm{eV}}\approx41.9\ \mathrm{ps}$, כלומר $\nu\approx23.9\ \mathrm{GHz}$.
+        wrongFeedback: >-
+          התנודה נקבעת על ידי הפאזה היחסית בין שני המצבים העצמיים, $e^{-i(2A)t/\hbar}$: המחזור $\frac{2\pi\hbar}{2A}$.
+        commonWrong:
+          - value: 83.802790193
+            feedback: '$\frac{2\pi\hbar}{A}$: התדירות נקבעת על ידי הפיצול $2A$, לא על ידי $A$.'
+            misconception: MC-c3-sin-squared-frequency
+          - value: 6.668814153
+            feedback: '$\frac{\hbar}{2A}$: חסר $2\pi$ בין תדירות זוויתית למחזור.'
+
+      - label: ב
+        points: 10
+        type: open
+        objectives: [OBJ-3.4-3, OBJ-3.5-2, OBJ-3.2-1]
+        prompt: >-
+          מצאו את $\ket{\psi(t)}$, והראו ש-$\langle\hat D\rangle(t)=d\cos\frac{2At}{\hbar}$ ו-$\Delta D(t)=d\left|\sin\frac{2At}{\hbar}\right|$.
+        solution:
+          - kind: given
+            text: '$\hat H=E_0\mathbb 1-A\sigma_x$ ו-$\hat D=d\,\sigma_z$ בבסיס $\ket L,\ket R$; $\ket{\psi(0)}=\ket L$.'
+          - kind: goal
+            text: '$\ket{\psi(t)}$, $\langle\hat D\rangle(t)$ ו-$\Delta D(t)$.'
+          - kind: idea
+            text: >-
+              פותרים בבסיס העצמי של $\hat H$: $\ket L$ הוא צירוף שווה של שני המצבים העצמיים, וכל אחד צובר פאזה משלו. הפאזה היחסית
+              מסתובבת בתדירות $\frac{2A}{\hbar}$ ומעבירה הסתברות בין $L$ ל-$R$.
+          - kind: computation
+            text: >-
+              $\hat H\ket S=(E_0-A)\ket S$ ו-$\hat H\ket{AS}=(E_0+A)\ket{AS}$, עם $\ket S=\frac{\ket L+\ket R}{\sqrt2}$, $\ket{AS}=\frac{\ket L-\ket R}{\sqrt2}$;
+              ו-$\ket L=\frac{\ket S+\ket{AS}}{\sqrt2}$.
+          - kind: step
+            text: >-
+              $\ket{\psi(t)}=\frac{1}{\sqrt2}\left(e^{-i(E_0-A)t/\hbar}\ket S+e^{-i(E_0+A)t/\hbar}\ket{AS}\right)=e^{-iE_0t/\hbar}\left(\cos\frac{At}{\hbar}\ket L+i\sin\frac{At}{\hbar}\ket R\right)$.
+          - kind: computation
+            text: >-
+              $P_L=\cos^2\frac{At}{\hbar}$, $P_R=\sin^2\frac{At}{\hbar}$, ולכן $\langle\hat D\rangle=d(P_L-P_R)=d\cos\frac{2At}{\hbar}$.
+          - kind: computation
+            text: >-
+              $\hat D^2=d^2\mathbb 1$, ולכן $\langle\hat D^2\rangle=d^2$ ו-$\Delta D^2=d^2\left(1-\cos^2\frac{2At}{\hbar}\right)=d^2\sin^2\frac{2At}{\hbar}$.
+          - kind: check
+            text: >-
+              ב-$t=0$: $\langle\hat D\rangle=d$ ו-$\Delta D=0$, כי $\ket L$ מצב עצמי של $\hat D$. ב-$t=\frac{\pi\hbar}{2A}$ המולקולה ב-$\ket R$: $\langle\hat D\rangle=-d$,
+              $\Delta D=0$. המחזור $\frac{\pi\hbar}{A}=\frac{2\pi\hbar}{2A}$, כמו בסעיף א.
+          - kind: result
+            text: >-
+              $\ket{\psi(t)}=e^{-iE_0t/\hbar}\left(\cos\frac{At}{\hbar}\ket L+i\sin\frac{At}{\hbar}\ket R\right)$, $\langle\hat D\rangle(t)=d\cos\frac{2At}{\hbar}$,
+              $\Delta D(t)=d\left|\sin\frac{2At}{\hbar}\right|$.
+        rubric:
+          - text: מוצאים את הערכים והמצבים העצמיים של H ומפרקים את |L⟩ לפיהם
+            weight: 3
+          - text: מפתחים כל רכיב בפאזה e^{−iE t/ħ} ומחזירים לבסיס L, R
+            weight: 3
+          - text: מחשבים את ⟨D⟩ מההסתברויות או ישירות
+            weight: 2
+          - text: מחשבים את ΔD בעזרת D² = d²·1 ובודקים את t = 0
+            weight: 2
+
+      - label: ג
+        points: 5
+        type: expr
+        standalone: false
+        objectives: [OBJ-3.3-3, OBJ-3.4-3]
+        prompt: >-
+          חשבו את המכפלה $\Delta D\cdot\Delta H$ ברגע $t$ (בעזרת A, d, t, hbar). השוו לחסם של רוברטסון.
+        answer: 'A*d*abs(sin(2*A*t/hbar))'
+        answerTex: '$\Delta D\,\Delta H=Ad\left|\sin\frac{2At}{\hbar}\right|$'
+        variables: [A, d, t, hbar]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. ההתפלגות של האנרגיה קבועה: $E_0\mp A$ בחצי-חצי, ולכן $\Delta H=A$ בכל רגע. החסם: $[\hat D,\hat H]=-Ad[\sigma_z,\sigma_x]=-2iAd\,\sigma_y$,
+          ו-$\langle\sigma_y\rangle=2\,\mathrm{Im}(c_L^*c_R)=\sin\frac{2At}{\hbar}$, כך ש-$\tfrac12|\langle[\hat D,\hat H]\rangle|=Ad\left|\sin\frac{2At}{\hbar}\right|$: שוויון בכל רגע.
+        wrongFeedback: >-
+          $\Delta H$ מחשבים מההתפלגות של האנרגיה, שאינה משתנה בזמן; $\Delta D$ לקוח מסעיף ב.
+        commonWrong:
+          - expr: '0'
+            feedback: >-
+              האנרגיה נשמרת, כלומר ההתפלגות שלה קבועה, אבל $\ket L$ אינו מצב עצמי של $\hat H$: $\Delta H=A\ne0$.
+          - expr: 'A*d'
+            feedback: '$\Delta H=A$ קבוע, אבל $\Delta D$ משתנה בזמן ומתאפס כשהמולקולה ב-$\ket L$ או ב-$\ket R$.'
+            misconception: MC-c3-robertson-constant-bound
+          - expr: 'A*d^2*sin(2*A*t/hbar)^2'
+            feedback: >-
+              זה $\Delta D^2\,\Delta H$: השתמשתם בשונות $\Delta D^2=d^2\sin^2\frac{2At}{\hbar}$ במקום באי-הוודאות, שהיא השורש שלה.
+              בדיקת יחידות מגלה זאת: $Ad^2$ אינו ביחידות של $\Delta D\,\Delta H$.
+            misconception: MC-c3-variance-formula
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-3.2-3]
+        prompt: >-
+          ברגע $t=\frac{\pi\hbar}{4A}$ מתקיים $P_L=P_R=\tfrac12$. נכון או לא נכון: ברגע הזה אוסף של מולקולות כאלה אינו ניתן להבחנה מאוסף שבו חצי
+          מהמולקולות ב-$\ket L$ וחצי ב-$\ket R$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. המצב (עד כדי פאזה גלובלית) $\frac{\ket L+i\ket R}{\sqrt2}$, מצב עצמי של $\sigma_y$ עם הערך $1$. מדידה של הגודל הנצפה
+              $\sigma_y$ (בבסיס $L,R$) נותנת $1$ בוודאות, והערבוב נותן $\pm1$ בחצי-חצי.
+          - text: נכון
+            feedback: >-
+              ההסתברויות של $L$ ו-$R$ באמת זהות, אבל בצירוף יש פאזה יחסית $i$ שנמדדת: $\langle\sigma_y\rangle=1$ בצירוף ו-$0$ בערבוב.
+            misconception: MC-c3-superposition-is-mixture
+        reasons:
+          - text: 'במצב $\frac{\ket L+i\ket R}{\sqrt2}$ הפאזה היחסית מוגדרת, וגודל נצפה שאינו מתחלף עם $\hat D$, כמו $\sigma_y$, מבחין בה'
+            correct: true
+            feedback: >-
+              בדיוק. ובסעיף ג $\langle\sigma_y\rangle=\sin\frac{2At}{\hbar}$ הוא בדיוק מה שנותן את החסם של רוברטסון; בערבוב הוא היה $0$.
+          - text: '$P_L=P_R=\tfrac12$ בשני האוספים, וזה כל מה שאפשר למדוד'
+            feedback: >-
+              זה כל מה שמדידת $\hat D$ רואה. גדלים אחרים, שאינם אלכסוניים בבסיס $L,R$, רואים את הפאזה היחסית.
+            misconception: MC-c3-superposition-is-mixture
+          - text: 'הפאזה $i$ בין $\ket L$ ל-$\ket R$ אינה ניתנת למדידה, כמו פאזה גלובלית'
+            feedback: >-
+              $i$ כופל רכיב אחד בלבד: זו פאזה יחסית. $\frac{\ket L+i\ket R}{\sqrt2}$ ו-$\frac{\ket L-i\ket R}{\sqrt2}$ אורתוגונליים, ולכן מובחנים
+              לגמרי.
+            misconception: MC-c3-relative-phase-irrelevant

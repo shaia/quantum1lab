@@ -1,0 +1,45 @@
+# Terms first defined in lesson 2.4 (eigenvalues and the spectral theorem).
+- id: eigenvalue
+  term: ערך עצמי
+  en: eigenvalue
+  symbol: '\hat A\ket{a}=a\ket{a}'
+  definition: >-
+    מספר $a$ שעבורו יש קט $\ket{a}\neq0$ עם $\hat A\ket{a}=a\ket{a}$. בבסיס נתון הערכים העצמיים הם שורשי
+    $\det(A-\lambda\hat 1)=0$. לאופרטור הרמיטי הם ממשיים.
+  reject: ['ערך אופייני']
+  lesson: '2.4'
+- id: eigenvector
+  term: וקטור עצמי
+  en: eigenvector
+  definition: >-
+    קט שאינו אפס $\ket{a}$ שהאופרטור רק מכפיל במספר: $\hat A\ket{a}=a\ket{a}$. כל כפולה שלו (שאינה אפס) היא שוב וקטור
+    עצמי עם אותו ערך. לאופרטור הרמיטי, וקטורים עצמיים של ערכים עצמיים שונים אורתוגונליים.
+  reject: []
+  lesson: '2.4'
+- id: degeneracy
+  term: ניוון
+  en: degeneracy
+  definition: >-
+    ערך עצמי מנוון כשיש לו יותר מכיוון אחד של וקטורים עצמיים בלתי תלויים; דרגת הניוון היא הממד של המרחב העצמי שלו.
+    כל צירוף לינארי של וקטורים עצמיים מאותו מרחב עצמי הוא וקטור עצמי, ובמרחב כזה בוחרים בסיס אורתונורמלי.
+  reject: ['התנוונות']
+  lesson: '2.4'
+- id: spectral-decomposition
+  term: פירוק ספקטרלי
+  en: spectral decomposition
+  symbol: '\hat A=\sum_n a_n\ket{a_n}\bra{a_n}'
+  definition: >-
+    לכל אופרטור הרמיטי במרחב סוף-ממדי יש בסיס אורתונורמלי של וקטורים עצמיים $\ket{a_n}$, ובו
+    $\hat A=\sum_n a_n\ket{a_n}\bra{a_n}$: סכום של ערכים עצמיים כפול היטלים. בבסיס הזה המטריצה של $\hat A$ אלכסונית.
+  reject: []
+  lesson: '2.4'
+- id: function-of-an-operator
+  term: פונקציה של אופרטור
+  en: function of an operator
+  symbol: 'f(\hat A)=\sum_n f(a_n)\ket{a_n}\bra{a_n}'
+  definition: >-
+    לאופרטור הרמיטי עם פירוק ספקטרלי $\hat A=\sum_n a_n\ket{a_n}\bra{a_n}$ מגדירים $f(\hat A)=\sum_n f(a_n)\ket{a_n}\bra{a_n}$:
+    אותם וקטורים עצמיים, וערכים עצמיים $f(a_n)$. לפולינום ולטור חזקות זה מסכים עם ההצבה הישירה, למשל
+    $e^{\hat A}=\sum_k\hat A^k/k!$. זו אינה הפעלה של $f$ על איברי המטריצה.
+  reject: []
+  lesson: '2.4'

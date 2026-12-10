@@ -1,0 +1,19 @@
+# Terms first defined in lesson 5.2 (the infinite well).
+- id: infinite-well
+  term: בור פוטנציאל אינסופי
+  en: infinite square well
+  symbol: 'E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}'
+  definition: >-
+    הפוטנציאל $V=0$ בקטע $[0,L]$ ו-$V=\infty$ מחוצה לו. פונקציית הגל מתאפסת מחוץ לקטע ובקצותיו, והמצבים העצמיים
+    המנורמלים הם $\psi_n(x)=\sqrt{2/L}\,\sin(n\pi x/L)$, $n=1,2,3,\dots$, באנרגיות $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$.
+    נקרא בקיצור בור אינסופי.
+  reject: ['באר אינסופית']
+  lesson: '5.2'
+- id: node
+  term: צומת
+  en: node
+  definition: >-
+    נקודה בתוך התחום שבו $\psi\ne0$ סביבה, שבה פונקציית הגל מתאפסת ומחליפה סימן. במימד אחד למצב הקשור ה-$n$ (מסודרים
+    לפי אנרגיה עולה, $n=1$ מצב היסוד) יש בדיוק $n-1$ צמתים; קירות הבור אינם צמתים. ברבים: צמתים.
+  reject: []
+  lesson: '5.2'

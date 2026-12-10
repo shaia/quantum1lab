@@ -1,0 +1,338 @@
+# Lesson 0.1 — complex numbers and phases.
+# Objectives (src/course.ts):
+#   OBJ-0.1-1  Cartesian and polar forms, complex conjugate, modulus
+#   OBJ-0.1-2  Euler's formula: a wave and a phase as a complex exponential, adding phases
+#   OBJ-0.1-3  global phase (no change in modulus) vs relative phase between two terms (changes it)
+# Keys recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0.1-product-modulus
+    type: numeric
+    objectives: [OBJ-0.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $|z|$ עבור $z=(1+2i)(2-i)$. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
+    answer: 5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $z=2-i+4i-2i^2=4+3i$, ו-$|z|=\sqrt{16+9}=5$. דרך קצרה יותר: $|z_1z_2|=|z_1||z_2|=\sqrt5\cdot\sqrt5=5$.
+    wrongFeedback: >-
+      פתחו סוגריים עם $i^2=-1$ וחשבו $|a+ib|=\sqrt{a^2+b^2}$, או השתמשו ב-$|z_1z_2|=|z_1||z_2|$.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          זה יוצא אם מציבים $i^2=+1$: $2-i+4i-2=3i$. אבל $i^2=-1$, ולכן $-2i^2=+2$ ו-$z=4+3i$.
+        misconception: MC-c0-i-squared-plus
+      - value: 25
+        feedback: >-
+          $25=|z|^2=zz^*$. הערך המוחלט הוא השורש: $|z|=5$.
+        misconception: MC-c0-modsq-without-conjugate
+    hints: ['$|z_1z_2|=|z_1|\,|z_2|$.']
+
+  - id: Q-0.1-modulus-squared
+    type: mc
+    objectives: [OBJ-0.1-1]
+    qualitative: true
+    level: basic
+    prompt: 'יהי $z=a+ib$ עם $a,b$ ממשיים. איזה ביטוי שווה תמיד ל-$|z|^2$?'
+    choices:
+      - text: '$z\,z^*$'
+        correct: true
+        feedback: >-
+          נכון. $(a+ib)(a-ib)=a^2-i^2b^2=a^2+b^2$: מספר ממשי ואי-שלילי. זו הדרך לחשב $|z|^2$ בלי לעבור לצורה
+          קוטבית.
+      - text: '$z^2$'
+        feedback: >-
+          $z^2=a^2-b^2+2iab$, מרוכב בדרך כלל: $(1+i)^2=2i$, בעוד $|1+i|^2=2$. בלי הצמוד המכפלה אינה ממשית.
+        misconception: MC-c0-modsq-without-conjugate
+      - text: '$a^2+(ib)^2$'
+        feedback: >-
+          $(ib)^2=-b^2$, ולכן הביטוי הוא $a^2-b^2$, שיכול להיות שלילי: עבור $z=i$ יוצא $-1$. ב-$|z|^2$ מופיע $b^2$
+          עם סימן פלוס.
+        misconception: MC-c0-modsq-without-conjugate
+      - text: '$(a+b)^2$'
+        feedback: >-
+          עבור $z=1+i$ זה $4$, אבל $|1+i|^2=2$. החלק הממשי והחלק המדומה הם רכיבים ניצבים במישור: משפט פיתגורס,
+          לא סכום.
+        misconception: MC-c0-moduli-add
+
+  - id: Q-0.1-polar-arg
+    type: numeric
+    objectives: [OBJ-0.1-1]
+    level: basic
+    prompt: >-
+      כתבו את $z=-1+i\sqrt3$ בצורה הקוטבית $z=re^{i\theta}$ עם $-\pi<\theta\le\pi$. מהי הפאזה $\theta$ (ברדיאנים)?
+      תשובה מדויקת (למשל בכתיב pi/4 או 3pi/4).
+    answer: 2.094395102393
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\theta=\frac{2\pi}{3}$ ו-$r=2$: $2\cos\frac{2\pi}{3}=-1$ ו-$2\sin\frac{2\pi}{3}=\sqrt3$. הנקודה ברביע
+      השני, כי החלק הממשי שלילי והמדומה חיובי.
+    wrongFeedback: >-
+      $r=|z|=2$. מצאו זווית שהקוסינוס שלה $-\frac12$ והסינוס שלה $\frac{\sqrt3}{2}$; שרטטו את הנקודה כדי לזהות
+      את הרביע.
+    commonWrong:
+      - value: -1.047197551197
+        feedback: >-
+          $\arctan\frac{\sqrt3}{-1}=-\frac\pi3$ היא זווית ברביע הרביעי, שם החלק הממשי חיובי. הנקודה $(-1,\sqrt3)$
+          ברביע השני: מוסיפים $\pi$ ומקבלים $\frac{2\pi}{3}$.
+        misconception: MC-c0-arg-arctan-quadrant
+      - value: 1.047197551197
+        feedback: >-
+          $\frac\pi3$ היא הפאזה של $1+i\sqrt3$, הנקודה ברביע הראשון. כאן החלק הממשי שלילי.
+        misconception: MC-c0-arg-arctan-quadrant
+    hints: ['שרטטו את $z$ במישור המרוכב.']
+
+  - id: Q-0.1-polar-product
+    type: mc
+    objectives: [OBJ-0.1-2]
+    qualitative: true
+    level: basic
+    prompt: 'מהי המכפלה $z_1z_2$ עבור $z_1=2e^{i\pi/6}$ ו-$z_2=3e^{i\pi/3}$?'
+    choices:
+      - text: '$6e^{i\pi/2}=6i$'
+        correct: true
+        feedback: >-
+          נכון. $e^{i\alpha}e^{i\beta}=e^{i(\alpha+\beta)}$: הערכים המוחלטים מוכפלים ($2\cdot3$) והפאזות מתחברות
+          ($\frac\pi6+\frac\pi3=\frac\pi2$). כפל במספר מרוכב הוא מתיחה וסיבוב.
+      - text: '$5e^{i\pi/2}$'
+        feedback: >-
+          הערכים המוחלטים מוכפלים, לא מתחברים: $|z_1z_2|=|z_1||z_2|=6$.
+        misconception: MC-c0-polar-multiply-rule
+      - text: '$6e^{i\pi^2/18}$'
+        feedback: >-
+          הפאזות מתחברות, לא מוכפלות, מכלל החזקות $e^{A}e^{B}=e^{A+B}$: $\frac\pi6+\frac\pi3=\frac\pi2$.
+        misconception: MC-c0-polar-multiply-rule
+      - text: '$6e^{i\pi/6}$'
+        feedback: >-
+          זו הפאזה של $z_1$ בלבד. גם $z_2$ מסובב: הפאזה של המכפלה היא $\frac\pi6+\frac\pi3$.
+        misconception: MC-c0-polar-multiply-rule
+
+  - id: Q-0.1-relative-phase-modsq
+    type: expr
+    objectives: [OBJ-0.1-3]
+    level: basic
+    prompt: >-
+      $a,b>0$ ממשיים ו-$\delta$ ממשי. חשבו את $|a+be^{i\delta}|^2$. כתבו בעזרת a, b והאות d במקום $\delta$.
+    answer: 'a^2 + b^2 + 2*a*b*cos(d)'
+    answerTex: '$|a+be^{i\delta}|^2=a^2+b^2+2ab\cos\delta$'
+    variables: [a, b, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $(a+be^{i\delta})(a+be^{-i\delta})=a^2+b^2+ab\left(e^{i\delta}+e^{-i\delta}\right)=a^2+b^2+2ab\cos\delta$.
+      איבר ההתאבכות $2ab\cos\delta$ תלוי רק בפאזה היחסית.
+    wrongFeedback: >-
+      כפלו ב-$(a+be^{i\delta})^*=a+be^{-i\delta}$ והשתמשו ב-$e^{i\delta}+e^{-i\delta}=2\cos\delta$.
+    commonWrong:
+      - expr: 'a^2 + b^2'
+        feedback: >-
+          חסרים האיברים המעורבים $ab\,e^{\pm i\delta}$. עבור $\delta=\pi$ ו-$a=b$ הסכום מתאפס, ולא $2a^2$.
+        misconception: MC-c0-relative-phase-irrelevant
+      - expr: '(a + b)^2'
+        feedback: >-
+          זה נכון רק עבור $\delta=0$, כששני המחוברים באותה פאזה. בכלל $|z_1+z_2|\le|z_1|+|z_2|$.
+        misconception: MC-c0-moduli-add
+      - expr: 'a^2 + b^2*cos(2*d) + 2*a*b*cos(d)'
+        feedback: >-
+          ריבוע במקום צמוד: $(be^{i\delta})^2$ במקום $|be^{i\delta}|^2=b^2$. כפלו ב-$z^*$, לא ב-$z$.
+        misconception: MC-c0-modsq-without-conjugate
+    hints: ['$|z|^2=z\,z^*$.']
+
+  - id: Q-0.1-demoivre
+    type: expr
+    objectives: [OBJ-0.1-2]
+    level: mid
+    prompt: >-
+      חשבו את $\mathrm{Re}\left[(\cos x+i\sin x)^3\right]$ ופשטו לביטוי של קוסינוס אחד (במשתנה x).
+    answer: 'cos(3*x)'
+    answerTex: '$\mathrm{Re}\left[(\cos x+i\sin x)^3\right]=\cos3x$'
+    variables: [x]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. לפי נוסחת אוילר $(\cos x+i\sin x)^3=(e^{ix})^3=e^{3ix}=\cos3x+i\sin3x$. פתיחת הסוגריים נותנת את אותו
+      דבר בצורה $\cos^3x-3\cos x\sin^2x=\cos3x$.
+    wrongFeedback: 'כתבו $\cos x+i\sin x=e^{ix}$: העלאה בחזקה מכפילה את הפאזה.'
+    commonWrong:
+      - expr: 'cos(x)^3'
+        feedback: >-
+          חזקה של סכום אינה סכום החזקות: באיבר $3\cos x\,(i\sin x)^2=-3\cos x\sin^2x$ יש גם תרומה ממשית.
+          ב-$x=\frac\pi2$: $\cos^3x=0$ ו-$\cos3x=0$, אבל ב-$x=\frac\pi3$: $\frac18$ לעומת $-1$.
+        misconception: MC-c0-power-componentwise
+      - expr: 'cos(x^3)'
+        feedback: >-
+          חזקה של $e^{ix}$ מכפילה את הפאזה ב-$3$, ולא מעלה אותה בשלישית: $(e^{ix})^3=e^{3ix}$.
+        misconception: MC-c0-polar-multiply-rule
+    hints: ['$(e^{ix})^n=e^{inx}$.']
+
+  - id: Q-0.1-global-phase
+    type: twotier
+    objectives: [OBJ-0.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f_1(x)$ ו-$f_2(x)$ פונקציות עם ערכים מרוכבים, ו-$\alpha$ ממשי קבוע. נכון או לא נכון: לכל $x$ מתקיים
+      $\left|e^{i\alpha}f_1(x)+e^{i\alpha}f_2(x)\right|^2=|f_1(x)+f_2(x)|^2$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. מוציאים גורם משותף: $|e^{i\alpha}(f_1+f_2)|^2=|e^{i\alpha}|^2|f_1+f_2|^2=|f_1+f_2|^2$. זו פאזה
+          גלובלית.
+      - text: לא נכון
+        feedback: >-
+          החלק הממשי והחלק המדומה אכן משתנים, למשל $1\to i$ עבור $\alpha=\frac\pi2$, אבל הערך המוחלט לא:
+          $|i|=|1|=1$.
+        misconception: MC-c0-global-phase-matters
+    reasons:
+      - text: 'הגורם $e^{i\alpha}$ משותף לשני המחוברים, ו-$|e^{i\alpha}|=1$'
+        correct: true
+        feedback: >-
+          בדיוק. $|zw|=|z||w|$, ולכן גורם בערך מוחלט 1 שמכפיל את כל הביטוי אינו משנה את $|\cdot|^2$ בשום נקודה.
+      - text: 'הערך המוחלט של סכום הוא סכום הערכים המוחלטים, ו-$|e^{i\alpha}f_j|=|f_j|$'
+        feedback: >-
+          המסקנה נכונה, אבל השלב הראשון לא: $|1+(-1)|=0\ne2$. הנימוק הנכון מוציא את $e^{i\alpha}$ מהסכום כולו, בלי
+          לפרק את הערך המוחלט.
+        misconception: MC-c0-moduli-add
+      - text: 'כל פאזה, גם פאזה שמכפילה רק את $f_2$, אינה משנה ערך מוחלט'
+        feedback: >-
+          פאזה של מחובר אחד היא פאזה יחסית, והיא משנה את הסכום: $|1+1|^2=4$ אבל $|1+e^{i\pi}\cdot1|^2=0$.
+        misconception: MC-c0-relative-phase-irrelevant
+
+  - id: Q-0.1-which-unchanged
+    type: multi
+    objectives: [OBJ-0.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f_1(x)$ ו-$f_2(x)$ פונקציות עם ערכים מרוכבים, ו-$f=f_1+f_2$. סמנו את כל הפונקציות $g$ שעבורן
+      $|g(x)|^2=|f(x)|^2$ לכל $x$ ולכל בחירה של $f_1,f_2$ ($\alpha$ ממשי קבוע).
+    choices:
+      - text: '$g=e^{i\alpha}f_1+e^{i\alpha}f_2$'
+        correct: true
+        feedback: 'נכון: פאזה גלובלית, $|e^{i\alpha}|=1$.'
+      - text: '$g=-f_1-f_2$'
+        correct: true
+        feedback: 'נכון: $-1=e^{i\pi}$ היא פאזה גלובלית.'
+      - text: '$g=f_1^*+f_2^*$'
+        correct: true
+        feedback: 'נכון: $g=f^*$, ו-$|f^*|=|f|$.'
+      - text: '$g=f_1+e^{i\alpha}f_2$'
+        feedback: >-
+          זו פאזה יחסית. עבור $f_1=f_2=1$ ו-$\alpha=\pi$: $|g|^2=0$, אבל $|f|^2=4$.
+        misconception: MC-c0-relative-phase-irrelevant
+      - text: '$g=f_1-f_2$'
+        feedback: >-
+          סימן מינוס על מחובר אחד הוא פאזה יחסית $\pi$: עבור $f_1=f_2=1$, $|g|^2=0\ne4$.
+        misconception: MC-c0-relative-phase-irrelevant
+      - text: '$g=e^{i\alpha x}f_1+e^{i\alpha x}f_2$'
+        correct: true
+        feedback: >-
+          נכון. הפאזה תלויה ב-$x$, אבל בכל נקודה היא משותפת לשני המחוברים, ו-$|e^{i\alpha x}|=1$. הערך המוחלט
+          בכל נקודה לא משתנה.
+
+  - id: Q-0.1-two-waves
+    type: numeric
+    objectives: [OBJ-0.1-2, OBJ-0.1-3]
+    level: mid
+    prompt: >-
+      בנקודה מסוימת נפגשים שני גלים, $A_1=e^{i(kx-\omega t)}$ ו-$A_2=2e^{i(kx-\omega t+2\pi/3)}$. חשבו את העוצמה
+      $|A_1+A_2|^2$ בנקודה זו. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הפאזה $kx-\omega t$ משותפת ונופלת: $|1+2e^{2\pi i/3}|^2=1+4+2\cdot1\cdot2\cos\frac{2\pi}{3}=5-2=3$.
+    wrongFeedback: >-
+      הוציאו את $e^{i(kx-\omega t)}$ כגורם משותף, והשתמשו ב-$|a+be^{i\delta}|^2=a^2+b^2+2ab\cos\delta$.
+    commonWrong:
+      - value: 5
+        feedback: >-
+          $1^2+2^2=5$ מחבר עוצמות ומשמיט את איבר ההתאבכות $2\cdot1\cdot2\cos\frac{2\pi}{3}=-2$.
+        misconception: MC-c0-relative-phase-irrelevant
+      - value: 9
+        feedback: >-
+          $(1+2)^2=9$ נכון רק כשהגלים באותה פאזה. כאן הפאזה היחסית $\frac{2\pi}{3}$.
+        misconception: MC-c0-moduli-add
+      - value: 7
+        feedback: >-
+          $5+2=7$ מניח $\cos\frac{2\pi}{3}=+\frac12$. אבל $e^{2\pi i/3}$ ברביע השני, שבו החלק הממשי שלילי:
+          $\cos\frac{2\pi}{3}=-\frac12$, ואיבר ההתאבכות $-2$.
+        misconception: MC-c0-trig-quadrant-sign
+    hints: ['$e^{i(kx-\omega t)}$ היא פאזה גלובלית לשני הגלים.']
+
+  - id: Q-0.1-interference-derivation
+    type: rank
+    objectives: [OBJ-0.1-3]
+    level: mid
+    prompt: >-
+      גזירה: לשני מספרים מרוכבים $z_1=r_1e^{i\theta_1}$, $z_2=r_2e^{i\theta_2}$ מתקיים
+      $|z_1+z_2|^2=r_1^2+r_2^2+2r_1r_2\cos(\theta_2-\theta_1)$, כך שרק הפאזה היחסית משנה.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: conj
+        label: 'כותבים $|z_1+z_2|^2=(z_1+z_2)(z_1+z_2)^*=(z_1+z_2)(z_1^*+z_2^*)$.'
+      - id: expand
+        label: 'פותחים סוגריים: $|z_1|^2+|z_2|^2+z_1^*z_2+z_1z_2^*$.'
+      - id: real
+        label: 'שני האיברים המעורבים צמודים זה לזה, ולכן סכומם $2\,\mathrm{Re}(z_1^*z_2)$.'
+      - id: polar
+        label: 'מציבים צורה קוטבית: $z_1^*z_2=r_1r_2e^{i(\theta_2-\theta_1)}$, והחלק הממשי $r_1r_2\cos(\theta_2-\theta_1)$.'
+      - id: conclude
+        label: 'הכפלת $z_1$ ו-$z_2$ באותה פאזה $e^{i\alpha}$ אינה משנה את $\theta_2-\theta_1$, ולכן גם לא את $|z_1+z_2|$.'
+    order: [conj, expand, real, polar, conclude]
+    correctFeedback: >-
+      נכון. הצמוד הופך את $|\cdot|^2$ למכפלה שאפשר לפתוח; האיברים המעורבים הם איבר ההתאבכות, והוא תלוי רק בהפרש
+      הפאזות.
+    wrongFeedback: >-
+      מתחילים מ-$|w|^2=ww^*$, פותחים סוגריים, מזהים את סכום האיברים המעורבים כחלק ממשי, ורק אז עוברים לצורה
+      קוטבית.
+
+  - id: Q-0.1-power
+    type: numeric
+    objectives: [OBJ-0.1-1, OBJ-0.1-2]
+    level: exam
+    prompt: >-
+      חשבו את החלק המדומה של $(1+i)^{10}$. תשובה מדויקת (למשל בכתיב 16, -8 או 2sqrt(2)).
+    answer: 32
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $1+i=\sqrt2\,e^{i\pi/4}$, ולכן $(1+i)^{10}=(\sqrt2)^{10}e^{i10\pi/4}=32\,e^{i5\pi/2}=32\,e^{i\pi/2}=32i$.
+      החלק המדומה $32$ והחלק הממשי $0$.
+    wrongFeedback: >-
+      עברו לצורה קוטבית: $|1+i|=\sqrt2$ והפאזה $\frac\pi4$. בהעלאה בחזקה הערך המוחלט עולה בחזקה והפאזה מוכפלת.
+    commonWrong:
+      - value: 1024
+        feedback: >-
+          $2^{10}=1024$ מניח $|1+i|=2$. אבל $|1+i|=\sqrt{1^2+1^2}=\sqrt2$, ו-$(\sqrt2)^{10}=32$.
+        misconception: MC-c0-moduli-add
+    hints: ['$(1+i)^2=2i$.']
+
+  - id: Q-0.1-n-phasors
+    type: expr
+    objectives: [OBJ-0.1-2]
+    level: exam
+    prompt: >-
+      סורג עם $N$ סדקים: בנקודה על המסך מגיעים $N$ גלים באותה משרעת, והפאזה של כל אחד גדולה מזו של קודמו ב-$\delta$, כך
+      שהעוצמה פרופורציונית ל-$\left|\sum_{n=0}^{N-1}e^{in\delta}\right|^2$. חשבו את הסכום הזה (עבור $\delta$ שאינו
+      כפולה של $2\pi$). כתבו בעזרת N והאות d במקום $\delta$.
+    answer: 'sin(N*d/2)^2/sin(d/2)^2'
+    answerTex: '$\left|\sum_{n=0}^{N-1}e^{in\delta}\right|^2=\frac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}$'
+    variables: [N, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. טור הנדסי עם מנה $e^{i\delta}$: $\sum=\frac{e^{iN\delta}-1}{e^{i\delta}-1}$. מוציאים
+      $e^{iN\delta/2}$ מהמונה ו-$e^{i\delta/2}$ מהמכנה (פאזה גלובלית): $e^{i\theta}-e^{-i\theta}=2i\sin\theta$, ולכן
+      $|\sum|=\left|\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right|$. בדיקה: עבור $N=2$ יוצא $4\cos^2\frac\delta2=2+2\cos\delta$.
+    wrongFeedback: >-
+      סכמו טור הנדסי עם מנה $e^{i\delta}$, והוציאו מהמונה ומהמכנה חצי פאזה כדי לקבל סינוסים.
+    commonWrong:
+      - expr: 'N^2'
+        feedback: >-
+          $N^2$ מתקבל רק כשכל הגלים באותה פאזה ($\delta=0$): אז הסכום $N$. עבור $\delta\ne0$ הפאזורים מסתובבים
+          ומבטלים זה את זה בחלקם.
+        misconception: MC-c0-moduli-add
+      - expr: 'N'
+        feedback: >-
+          $N$ הוא סכום העוצמות $\sum|e^{in\delta}|^2$, בלי איברי ההתאבכות. הוא הממוצע של התוצאה על פני $\delta$, לא
+          ערכה.
+        misconception: MC-c0-relative-phase-irrelevant
+    hints: ['$\sum_{n=0}^{N-1}q^n=\frac{q^N-1}{q-1}$, גם עבור $q$ מרוכב.']

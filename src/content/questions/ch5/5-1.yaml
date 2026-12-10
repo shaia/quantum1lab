@@ -1,0 +1,609 @@
+# Lesson 5.1 — the time-independent Schrödinger equation in one dimension.
+# Objectives (src/course.ts):
+#   OBJ-5.1-1  derive the TISE and the continuity conditions on psi and psi'
+#   OBJ-5.1-2  tell from the shape of V which energies give bound states and where the spectrum is continuous
+#   OBJ-5.1-3  prove that 1D bound states are non-degenerate, and that in an even potential they can be taken even or odd
+# Electron numbers use hbar^2/2m = (hbar c)^2/(2 m_e c^2) = 0.0380998 eV nm^2 (hbar c = 197.327 eV nm, m_e c^2 = 0.510999 MeV).
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.1-separation
+    type: mc
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      מציבים $\Psi(x,t)=\psi(x)f(t)$ במשוואת שרדינגר $i\hbar\,\partial_t\Psi=-\frac{\hbar^2}{2m}\partial_x^2\Psi+V(x)\Psi$
+      ומחלקים ב-$\psi f$:
+      $$i\hbar\frac{f'(t)}{f(t)}=\frac{1}{\psi(x)}\left(-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)\right).$$
+      מדוע שני האגפים שווים לקבוע $E$?
+    choices:
+      - text: 'אגף שמאל תלוי רק ב-$t$ ואגף ימין רק ב-$x$, והם שווים לכל $x$ ולכל $t$'
+        correct: true
+        feedback: >-
+          נכון. אם מקבעים $t$ ומשנים את $x$, אגף שמאל לא משתנה, ולכן גם אגף ימין קבוע ב-$x$; ובאותו אופן להפך. מכאן
+          $f(t)=e^{-iEt/\hbar}$ ו-$E\psi=-\frac{\hbar^2}{2m}\psi''+V\psi$. ההנחה החיונית: $V$ אינו תלוי בזמן.
+      - text: 'הם אינם קבוע: אגף ימין הוא האנרגיה המקומית $V(x)$ ועוד קינטית, ו-$E$ הוא רק הממוצע שלה'
+        feedback: >-
+          אגף ימין הוא פונקציה של $x$ בלבד שחייבת להיות שווה לפונקציה של $t$ בלבד, ולכן היא קבועה. מה שמשתנה עם
+          $x$ הוא $E-V(x)$, ההפרש שקובע את העקמומיות $\psi''/\psi$, לא $E$.
+        misconception: MC-c5-separation-constant-varies
+      - text: 'הקבוע נובע משימור האנרגיה הקלאסי, ולכן הוא נכון רק בגבול הקלאסי'
+        feedback: >-
+          הנימוק מתמטי ומדויק, לא קלאסי: פונקציה של $x$ ששווה לפונקציה של $t$ לכל $x,t$ היא קבוע. אין כאן קירוב,
+          ו-$E$ אינו משתנה גם כשהמצב רחוק מקלאסי.
+        misconception: MC-c5-separation-constant-varies
+    hints: ['קבעו $t$ ושנו את $x$: מה קורה לאגף שמאל?']
+
+  - id: Q-5.1-psi-continuous
+    type: mc
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לפוטנציאל יש קפיצה סופית ב-$x=0$. מדוע פונקציית הגל של מצב עצמי חייבת להיות רציפה שם?
+    choices:
+      - text: 'אם $\psi$ קופצת, $\psi''$ מכילה דלתא ו-$\psi''''$ מכילה נגזרת של דלתא, ושום איבר אחר במשוואה לא מאזן אותה'
+        correct: true
+        feedback: >-
+          נכון. במשוואה $\psi''=\frac{2m}{\hbar^2}(V-E)\psi$ אגף ימין לכל היותר קופץ, כי $V$ ו-$\psi$ חסומות, ואילו
+          קפיצה ב-$\psi$ הייתה יוצרת ב-$\psi''$ סינגולריות חזקה מדלתא.
+      - text: 'היא לא חייבת: במדרגה $\psi$ קופצת ביחס שנקבע מגובה המדרגה'
+        feedback: >-
+          קפיצה של $\psi$ הייתה נותנת $\psi''\propto\delta'(x)$, ואין איבר במשוואה מאותו סוג. $\psi$ רציפה בכל
+          פוטנציאל, גם במדרגה, גם בקיר אינסופי וגם בדלתא.
+        misconception: MC-c5-psi-may-jump
+      - text: 'כי $\psi''$ רציפה בכל נקודה, ולכן גם $\psi$'
+        feedback: >-
+          המסקנה נכונה והנימוק לא: $\psi'$ אינה רציפה בכל נקודה. ליד קיר אינסופי ובבור דלתא היא קופצת, ו-$\psi$
+          עדיין רציפה.
+        misconception: MC-c5-derivative-always-continuous
+    hints: ['מה הנגזרת השנייה של פונקציית מדרגה?']
+
+  - id: Q-5.1-kappa-ev
+    type: numeric
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=1.00\ \mathrm{eV}$ נמצא באזור שבו הפוטנציאל קבוע, $V=4.00\ \mathrm{eV}$. שם משוואת שרדינגר
+      הבלתי תלויה בזמן היא $\psi''=\kappa^2\psi$. חשבו את $\kappa$ ב-$\mathrm{nm}^{-1}$, שלוש ספרות משמעותיות. השתמשו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+    answer: 8.87358547559
+    unit: 'nm^-1'
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa^2=\frac{2m(V-E)}{\hbar^2}=\frac{V-E}{\hbar^2/2m}$, ו-$\frac{\hbar^2}{2m}=\frac{(\hbar c)^2}{2m_ec^2}=0.0381\ \mathrm{eV\,nm^2}$,
+      ולכן $\kappa=\sqrt{3.00/0.0381}\ \mathrm{nm}^{-1}=8.87\ \mathrm{nm}^{-1}$.
+    wrongFeedback: >-
+      כתבו את המשוואה בצורה $\psi''=\frac{2m}{\hbar^2}(V-E)\psi$, וחשבו $\frac{\hbar^2}{2m}=\frac{(\hbar c)^2}{2m_ec^2}$
+      ב-$\mathrm{eV\,nm^2}$.
+    commonWrong:
+      - value: 5.12316696301
+        feedback: 'זה $\sqrt{2mE}/\hbar$. העקמומיות נקבעת מ-$V-E=3.00\ \mathrm{eV}$, לא מ-$E$.'
+        misconception: MC-c5-kappa-wrong-energy
+      - value: 10.246333926
+        feedback: 'זה $\sqrt{2mV}/\hbar$. מה שקובע הוא כמה $E$ נמוכה מ-$V$: $V-E=3.00\ \mathrm{eV}$.'
+        misconception: MC-c5-kappa-wrong-energy
+      - value: 1.41227499139
+        feedback: 'קטן פי $2\pi$: הצבתם $h$ במקום $\hbar$. במשוואת שרדינגר מופיע $\hbar=h/2\pi$.'
+        misconception: MC-c5-h-for-hbar
+    hints: ['$\frac{\hbar^2}{2m_e}=\frac{(197.327)^2}{2\cdot510999}\ \mathrm{eV\,nm^2}$.']
+
+  - id: Q-5.1-local-wavelength
+    type: numeric
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=2.00\ \mathrm{eV}$ עובר באזור שבו הפוטנציאל קבוע, $V=0.500\ \mathrm{eV}$. שם פונקציית הגל
+      מתנודדת כמו $\sin(kx+\varphi)$. חשבו את אורך הגל $\lambda=2\pi/k$ ב-nm, שלוש ספרות משמעותיות
+      ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 1.0013726583
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $k=\sqrt{\frac{E-V}{\hbar^2/2m}}=\sqrt{\frac{1.50}{0.0381}}\ \mathrm{nm}^{-1}=6.27\ \mathrm{nm}^{-1}$, ו-$\lambda=\frac{2\pi}{k}=1.00\ \mathrm{nm}$.
+      ככל ש-$E-V$ קטן, הגל ארוך יותר: אורך הגל של דה-ברויי עם האנרגיה הקינטית המקומית.
+    wrongFeedback: 'באזור שבו $E>V$: $\psi''''=-k^2\psi$ עם $k^2=\frac{2m(E-V)}{\hbar^2}$.'
+    commonWrong:
+      - value: 0.867214160741
+        feedback: 'השתמשתם ב-$E$ במקום ב-$E-V$: הקינטית המקומית היא $1.50\ \mathrm{eV}$, לא $2.00\ \mathrm{eV}$.'
+        misconception: MC-c5-kappa-wrong-energy
+      - value: 6.29180997363
+        feedback: 'גדול פי $2\pi$: חישבתם את $k$ עם $h$ במקום $\hbar$.'
+        misconception: MC-c5-h-for-hbar
+    hints: ['$k=\sqrt{2m(E-V)}/\hbar$.']
+
+  - id: Q-5.1-classify-energies
+    type: multi
+    objectives: [OBJ-5.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      פוטנציאל חלק $V(x)$ שואף ל-$0$ כש-$x\to-\infty$ ול-$2\ \mathrm{eV}$ כש-$x\to+\infty$, ובאמצע יש לו בור שתחתיתו
+      $V_{\min}=-3\ \mathrm{eV}$. סמנו את כל הטענות הנכונות.
+    choices:
+      - text: 'ב-$E=-4\ \mathrm{eV}$ אין מצב עצמי'
+        correct: true
+        feedback: >-
+          נכון. מתחת ל-$V_{\min}$ מתקיים $\psi''/\psi>0$ בכל מקום, ואין פתרון שדועך בשני הצדדים, ואף לא פתרון חסום.
+      - text: 'אם $E=-1\ \mathrm{eV}$ היא ערך עצמי, המצב קשור ו-$\psi$ דועכת בשני הצדדים'
+        correct: true
+        feedback: >-
+          נכון. $E=-1\ \mathrm{eV}$ נמוכה גם מ-$V(-\infty)=0$ וגם מ-$V(+\infty)=2\ \mathrm{eV}$: שני הקצוות אסורים
+          קלאסית, ופונקציה עצמית חייבת לדעוך בשניהם.
+      - text: 'כל אנרגיה בתחום $V_{\min}<E<0$ היא ערך עצמי'
+        feedback: >-
+          בתחום הזה הספקטרום בדיד: הפתרון שדועך משמאל בדרך כלל מתפוצץ מימין, ורק באנרגיות מיוחדות הוא דועך בשני
+          הצדדים.
+        misconception: MC-c5-bound-any-energy
+      - text: 'ב-$E=1\ \mathrm{eV}$ יש מצב קשור, כי $1<2$ והחלקיק אינו יכול לברוח ימינה'
+        feedback: >-
+          משמאל $E=1>0=V(-\infty)$: שם $\psi$ מתנודדת ואינה דועכת, והחלקיק בורח שמאלה. האנרגיה הזו בספקטרום הרציף.
+        misconception: MC-c5-bound-energy-range
+      - text: 'ב-$E=3\ \mathrm{eV}$ הספקטרום רציף, ולכל אנרגיה כזו יש שני פתרונות חסומים בלתי תלויים'
+        correct: true
+        feedback: >-
+          נכון. מעל שני הגבולות $\psi$ מתנודדת בשני הצדדים, ולמשוואה מסדר שני יש שני פתרונות בלתי תלויים, ושניהם
+          חסומים: ניוון כפול.
+    hints: ['מצב קשור צריך $E<V(-\infty)$ וגם $E<V(+\infty)$.']
+
+  - id: Q-5.1-forbidden-zero
+    type: twotier
+    objectives: [OBJ-5.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: באזור שבו הפוטנציאל סופי ו-$V(x)>E$, פונקציית הגל של מצב סטציונרי באנרגיה $E$ שווה לאפס.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. שם $\psi''=\kappa^2\psi$ עם $\kappa^2=\frac{2m(V-E)}{\hbar^2}>0$, והפתרונות $e^{\pm\kappa x}$ אינם אפס.
+          לכן יש הסתברות חיובית למצוא את החלקיק באזור האסור קלאסית.
+      - text: נכון
+        feedback: >-
+          לחלקיק קלאסי אכן אין גישה לשם, אבל $\psi$ פותרת משוואה דיפרנציאלית ואינה "יודעת" על האנרגיה הקינטית. היא
+          דועכת שם אקספוננציאלית ואינה מתאפסת.
+        misconception: MC-c5-forbidden-region-zero
+    reasons:
+      - text: 'אם $\psi$ הייתה אפס בקטע, אז $\psi=\psi''=0$ בקצה שלו, ולפי יחידות הפתרון $\psi\equiv0$ בכל מקום'
+        correct: true
+        feedback: >-
+          בדיוק. משוואה מסדר שני עם $\psi$ ו-$\psi'$ נתונים בנקודה קובעת את הפתרון כולו. פתרון שמתאפס בקטע הוא אפס
+          זהותית, ולכן אינו מצב.
+      - text: 'האנרגיה הקינטית $E-V$ שלילית שם, ולכן החלקיק אינו יכול להיות שם'
+        feedback: >-
+          זה נימוק קלאסי. במכניקת הקוונטים מדידת מקום אינה מדידת אנרגיה קינטית, ו-$\psi$ חודרת לאזור הזה עם אורך
+          דעיכה $1/\kappa$.
+        misconception: MC-c5-forbidden-region-zero
+      - text: 'לפי המשוואה $\psi=0$ שם, אבל עקרון אי-הוודאות "מורח" את החלקיק מעט פנימה'
+        feedback: >-
+          המשוואה עצמה נותנת $e^{\pm\kappa x}$, לא אפס; אין צורך בתיקון חיצוני. החדירה היא תכונה של הפתרון.
+        misconception: MC-c5-forbidden-region-zero
+
+  - id: Q-5.1-even-potential-states
+    type: mc
+    objectives: [OBJ-5.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      הפוטנציאל זוגי, $V(-x)=V(x)$. מה נכון לגבי המצבים הקשורים שלו?
+    choices:
+      - text: 'כל מצב קשור הוא זוגי או אי-זוגי'
+        correct: true
+        feedback: >-
+          נכון. $\psi(-x)$ פותרת את אותה משוואה באותה אנרגיה, ומאי-הניוון $\psi(-x)=c\,\psi(x)$ עם $c=\pm1$.
+      - text: 'כל מצב קשור זוגי'
+        feedback: >-
+          גם $c=-1$ אפשרי. בבור סימטרי המצב השני אי-זוגי: יש לו צומת במרכז.
+        misconception: MC-c5-even-potential-all-states-even
+      - text: 'רק $|\psi|^2$ זוגית; $\psi$ עצמה יכולה להיות לא זוגית ולא אי-זוגית'
+        feedback: >-
+          במצב שאינו מנוון $\psi(-x)$ חייבת להיות כפולה של $\psi(x)$, ולכן הזוגיות מוגדרת. רק ברמה מנוונת אפשר לקבל
+          פתרון בלי זוגיות, כמו $e^{ikx}$ של חלקיק חופשי.
+        misconception: MC-c5-parity-automatic
+    hints: ['איזו משוואה פותרת $\varphi(x)=\psi(-x)$?']
+
+  - id: Q-5.1-sech-energy
+    type: expr
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
+    level: mid
+    prompt: >-
+      הפונקציה $\psi(x)=\operatorname{sech}(x/b)=\frac{1}{\cosh(x/b)}$ היא פונקציה עצמית של ההמילטוניאן עם הפוטנציאל
+      $V(x)=-\frac{\hbar^2}{mb^2}\operatorname{sech}^2(x/b)$. הציבו אותה במשוואת שרדינגר הבלתי תלויה בזמן וכתבו את
+      האנרגיה $E$ (בעזרת hbar, m, b).
+    answer: '-hbar^2/(2*m*b^2)'
+    answerTex: '$E=-\frac{\hbar^2}{2mb^2}$'
+    variables: [hbar, m, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi''=\frac{1}{b^2}\operatorname{sech}\left(1-2\operatorname{sech}^2\right)$, ולכן
+      $\hat H\psi=-\frac{\hbar^2}{2m}\psi''+V\psi=-\frac{\hbar^2}{2mb^2}\operatorname{sech}+\frac{\hbar^2}{mb^2}\operatorname{sech}^3-\frac{\hbar^2}{mb^2}\operatorname{sech}^3=-\frac{\hbar^2}{2mb^2}\psi$.
+      בדיקה: $V_{\min}=-\frac{\hbar^2}{mb^2}<E<0=V(\pm\infty)$, כמו שמצב קשור חייב.
+    wrongFeedback: >-
+      גזרו פעמיים: $\psi'=-\frac1b\operatorname{sech}\tanh$, והשתמשו ב-$\tanh^2=1-\operatorname{sech}^2$. האיברים עם
+      $\operatorname{sech}^3$ מתבטלים.
+    commonWrong:
+      - expr: 'hbar^2/(2*m*b^2)'
+        feedback: >-
+          סימן הפוך. $\psi$ דועכת בשני הצדדים, ולכן המצב קשור ו-$E<V(\pm\infty)=0$.
+        misconception: MC-c5-bound-energy-range
+      - expr: '-hbar^2/(m*b^2)'
+        feedback: >-
+          זו תחתית הבור, $V(0)$. אנרגיית מצב קשור גבוהה ממש מהמינימום של הפוטנציאל: כאן היא באמצע, בדיוק חצי מהעומק.
+        misconception: MC-c5-ground-at-bottom
+    hints: ['$\psi''''=\frac{1}{b^2}\operatorname{sech}(x/b)\left(1-2\operatorname{sech}^2(x/b)\right)$.']
+
+  - id: Q-5.1-finite-step
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לפוטנציאל יש קפיצה סופית ב-$x=0$, ולכן לפונקציית הגל של מצב עצמי יש שם "פינה", כלומר
+      $\psi'(0^+)\ne\psi'(0^-)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בקפיצה סופית של $V$ רק $\psi''$ קופצת; $\psi$ ו-$\psi'$ רציפות, ופונקציית הגל חלקה.
+      - text: נכון
+        feedback: >-
+          $\psi''=\frac{2m}{\hbar^2}(V-E)\psi$ קופצת כש-$V$ קופץ, אבל קפיצה של הנגזרת השנייה אינה יוצרת פינה; פינה
+          הייתה דורשת דלתא ב-$\psi''$.
+        misconception: MC-c5-finite-step-kink
+    reasons:
+      - text: 'אינטגרציה על $[-\varepsilon,\varepsilon]$ נותנת $\psi''(\varepsilon)-\psi''(-\varepsilon)=\frac{2m}{\hbar^2}\int_{-\varepsilon}^{\varepsilon}(V-E)\psi\,dx$, והאינטגרל שואף לאפס כי האינטגרנד חסום'
+        correct: true
+        feedback: >-
+          בדיוק. $|\int_{-\varepsilon}^{\varepsilon}(V-E)\psi\,dx|\le2\varepsilon\max|V-E|\max|\psi|\to0$. הנימוק נשבר
+          רק כש-$V$ אינו חסום ליד הנקודה: קיר אינסופי או דלתא.
+      - text: '$\psi''''$ קופצת, ולכן גם $\psi''$ קופצת'
+        feedback: >-
+          פונקציה שהנגזרת שלה קופצת היא רציפה: למשל $|x|$ היא האינטגרל של פונקציית סימן. קפיצה ב-$\psi''$ נותנת
+          שבירה ב-$\psi'$, לא קפיצה.
+        misconception: MC-c5-finite-step-kink
+      - text: '$\psi''$ רציפה תמיד, בכל פוטנציאל'
+        feedback: >-
+          לא בכל פוטנציאל: ליד קיר אינסופי ובבור דלתא $\psi'$ קופצת. הרציפות כאן נובעת מכך שהקפיצה של $V$ סופית.
+        misconception: MC-c5-derivative-always-continuous
+
+  - id: Q-5.1-continuity-derivation
+    type: rank
+    objectives: [OBJ-5.1-1]
+    level: mid
+    prompt: >-
+      גזירה: אם $V$ חסום בסביבה של $x_0$ (גם אם הוא קופץ שם), אז $\psi'$ של פתרון של משוואת שרדינגר הבלתי תלויה בזמן
+      רציפה ב-$x_0$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: integrate
+        label: 'מבצעים אינטגרציה למשוואה $E\psi=-\frac{\hbar^2}{2m}\psi''''+V\psi$ על הקטע $[x_0-\varepsilon,x_0+\varepsilon]$.'
+      - id: lhs
+        label: 'האיבר הקינטי נותן $\frac{\hbar^2}{2m}\left[\psi''(x_0-\varepsilon)-\psi''(x_0+\varepsilon)\right]$.'
+      - id: bound
+        label: 'שאר האיברים: $\left|\int(V-E)\psi\,dx\right|\le2\varepsilon\cdot\max|V-E|\cdot\max|\psi|$, כי $V$ חסום ו-$\psi$ רציפה.'
+      - id: limit
+        label: 'בשאיפה $\varepsilon\to0$ החסם שואף לאפס, ולכן $\psi''(x_0^+)=\psi''(x_0^-)$.'
+    order: [integrate, lhs, bound, limit]
+    correctFeedback: >-
+      נכון. השלב השלישי הוא כל הנקודה: החסם תלוי בכך ש-$V$ סופי ליד $x_0$. בבור דלתא $\int V\psi\,dx=-\alpha\psi(x_0)$
+      אינו שואף לאפס, ולכן שם $\psi'$ קופצת (שיעור 5.4).
+    wrongFeedback: >-
+      מתחילים מאינטגרציה של המשוואה, מזהים את הקפיצה של $\psi'$ באיבר הקינטי, חוסמים את האיברים האחרים, ורק אז
+      שואפים לגבול.
+
+  - id: Q-5.1-bound-range
+    type: mc
+    objectives: [OBJ-5.1-2]
+    level: mid
+    prompt: >-
+      לפוטנציאל $V(x)$ הגבולות $V(-\infty)=1\ \mathrm{eV}$ ו-$V(+\infty)=4\ \mathrm{eV}$, המינימום שלו $V_{\min}=-2\ \mathrm{eV}$,
+      ובין הבור לצד ימין יש מחסום שגובהו $6\ \mathrm{eV}$. באיזה תחום אנרגיות נמצאים כל המצבים הקשורים?
+    choices:
+      - text: '$E\in(-2,1)\ \mathrm{eV}$'
+        correct: true
+        feedback: >-
+          נכון. מלמטה: אין מצב עצמי מתחת ל-$V_{\min}$. מלמעלה: צריך $E$ מתחת לשני הגבולות, והקטן מהם $1\ \mathrm{eV}$.
+          מעל $1\ \mathrm{eV}$ פונקציית הגל מתנודדת בצד שמאל, והספקטרום רציף.
+      - text: '$E\in(-2,4)\ \mathrm{eV}$'
+        feedback: >-
+          ב-$E=2\ \mathrm{eV}$ הצד השמאלי מותר קלאסית ($2>1$), ושם $\psi$ מתנודדת ואינה דועכת. הגבול הוא הקטן מבין
+          $V(\pm\infty)$.
+        misconception: MC-c5-bound-energy-range
+      - text: '$E\in(-2,6)\ \mathrm{eV}$'
+        feedback: >-
+          המחסום הפנימי לא קובע: מה שקובע הוא ההתנהגות באינסוף. ב-$E=5\ \mathrm{eV}$ פונקציית הגל מתנודדת בשני
+          הקצוות.
+        misconception: MC-c5-bound-energy-range
+      - text: '$E<1\ \mathrm{eV}$, ללא חסם מלמטה'
+        feedback: >-
+          מתחת ל-$V_{\min}=-2\ \mathrm{eV}$ מתקיים $\psi''/\psi>0$ בכל מקום, ואין פתרון שדועך בשני הצדדים.
+        misconception: MC-c5-energy-below-minimum
+    hints: ['מצב קשור: $E$ מתחת ל-$V(-\infty)$ וגם מתחת ל-$V(+\infty)$, ומעל $V_{\min}$.']
+
+  - id: Q-5.1-shooting
+    type: mc
+    objectives: [OBJ-5.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בשיטת הירי מתחילים רחוק משמאל עם הפתרון הדועך ומבצעים אינטגרציה של משוואת שרדינגר הבלתי תלויה בזמן ימינה.
+      באנרגיה $E_a$ הפתרון מתפוצץ בקצה הימני, $\psi\to+\infty$, ובאנרגיה $E_b>E_a$ הוא מתפוצץ לכיוון ההפוך,
+      $\psi\to-\infty$. מה אפשר להסיק?
+    choices:
+      - text: 'בין $E_a$ ל-$E_b$ יש אנרגיה שבה הפתרון דועך גם מימין: ערך עצמי של מצב קשור'
+        correct: true
+        feedback: >-
+          נכון. הפתרון בנקודה ימנית קבועה תלוי ברציפות ב-$E$, ומחליף סימן בין $E_a$ ל-$E_b$, ולכן הוא עובר דרך
+          ההתנהגות הדועכת. רק שם שני תנאי הדעיכה מתקיימים יחד, וזה מה שיוצר ספקטרום בדיד.
+      - text: 'כל אנרגיה בין $E_a$ ל-$E_b$ היא מצב קשור; ההתפוצצות היא שגיאה מספרית'
+        feedback: >-
+          ההתפוצצות אמיתית: במשוואה מסדר שני הפתרון שדועך משמאל הוא בדרך כלל צירוף שמכיל גם $e^{+\kappa x}$ מימין.
+          רק באנרגיות בודדות המקדם הזה מתאפס.
+        misconception: MC-c5-bound-any-energy
+      - text: 'גם $E_a$ היא אנרגיה של מצב קשור, כי הפתרון דועך משמאל'
+        feedback: >-
+          מצב קשור צריך דעיכה בשני הצדדים. פתרון שמתפוצץ מימין אינו ניתן לנרמול ואינו מצב.
+        misconception: MC-c5-bound-energy-range
+    hints: ['כמה תנאים צריך פתרון כדי להיות ניתן לנרמול?']
+
+  - id: Q-5.1-superposition-tise
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\psi_1$ ו-$\psi_2$ פותרות את משוואת שרדינגר הבלתי תלויה בזמן באנרגיות $E_1\ne E_2$. אז גם
+      $\psi_1+\psi_2$ פותרת אותה, באנרגיה כלשהי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\hat H(\psi_1+\psi_2)=E_1\psi_1+E_2\psi_2$, ושוויון ל-$E(\psi_1+\psi_2)$ היה דורש $(E_1-E)\psi_1=(E-E_2)\psi_2$,
+          אבל פונקציות עצמיות של ערכים עצמיים שונים בלתי תלויות.
+      - text: נכון
+        feedback: >-
+          הלינאריות היא של המשוואה עם $E$ קבוע: צירוף של פתרונות באותה $E$ הוא פתרון. ב-$E_1\ne E_2$ אין $E$ אחד
+          שמתאים לשניהם.
+        misconception: MC-c5-superposition-solves-tise
+    reasons:
+      - text: '$\hat H(\psi_1+\psi_2)=E_1\psi_1+E_2\psi_2$ אינה כפולה של $\psi_1+\psi_2$'
+        correct: true
+        feedback: >-
+          בדיוק. הצירוף $\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}$ כן פותר את המשוואה התלויה בזמן, והוא אינו
+          סטציונרי.
+      - text: 'המשוואה לינארית, ולכן סכום של פתרונות הוא פתרון'
+        feedback: >-
+          $\hat H\psi=E\psi$ לינארית רק כש-$E$ קבוע. כאן לכל פתרון $E$ אחר, ולכן הן שתי משוואות שונות.
+        misconception: MC-c5-superposition-solves-tise
+      - text: 'הסכום פותר אותה באנרגיה הממוצעת $\frac{E_1+E_2}{2}$'
+        feedback: >-
+          $\hat H(\psi_1+\psi_2)-\frac{E_1+E_2}{2}(\psi_1+\psi_2)=\frac{E_1-E_2}{2}(\psi_1-\psi_2)\ne0$.
+        misconception: MC-c5-superposition-solves-tise
+
+  - id: Q-5.1-match-phase
+    type: numeric
+    objectives: [OBJ-5.1-1]
+    level: mid
+    prompt: >-
+      מדרגה: $V=0$ עבור $x<0$ ו-$V=V_1$ עבור $x>0$, ואנרגיה $E=V_1/2$, כך ש-$k=\sqrt{2mE}/\hbar$ שווה
+      ל-$\kappa=\sqrt{2m(V_1-E)}/\hbar$. הפתרון הוא $\psi=\sin(kx+\delta)$ עבור $x<0$ ו-$\psi=Be^{-\kappa x}$ עבור
+      $x>0$. מצאו את $\delta$ בקטע $(0,\pi)$ מתנאי ההתאמה. תשובה מדויקת (למשל בכתיב pi/3 או 2pi/5).
+    answer: 2.35619449019
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\delta=\frac{3\pi}{4}$. מחלקים את שני התנאים זה בזה (רציפות של $\psi'/\psi$): $k\cot\delta=-\kappa$, ועם
+      $k=\kappa$: $\cot\delta=-1$. אז $B=\sin\frac{3\pi}{4}=\frac{1}{\sqrt2}$.
+    wrongFeedback: >-
+      תנאי ההתאמה ב-$x=0$: $\sin\delta=B$ ו-$k\cos\delta=-\kappa B$. חלקו את השני בראשון.
+    commonWrong:
+      - value: 0.785398163397
+        feedback: >-
+          $\frac\pi4$ נותן $\cot\delta=+1$, כלומר $\psi'/\psi=+\kappa$ מימין: זה מתאים ל-$e^{+\kappa x}$, שמתפוצץ.
+          לזנב הדועך $\frac{d}{dx}e^{-\kappa x}=-\kappa e^{-\kappa x}$, ולכן $\psi'/\psi=-\kappa$.
+        misconception: MC-c5-log-derivative-sign
+    hints: ['$\frac{\psi''}{\psi}$ רציפה ב-$x=0$.']
+
+  - id: Q-5.1-degenerate
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בפוטנציאל זוגי במימד אחד יכולים מצב קשור זוגי ומצב קשור אי-זוגי להיות באותה אנרגיה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. במימד אחד אין ניוון של מצבים קשורים: שני פתרונות קשורים באותה אנרגיה פרופורציוניים, ופונקציה זוגית
+          ופונקציה אי-זוגית (שאינן אפס) אינן פרופורציוניות.
+      - text: נכון
+        feedback: >-
+          הניוון של $e^{\pm ikx}$ בחלקיק חופשי אפשרי כי הפתרונות אינם דועכים. במצבים קשורים משפט הוורונסקיאן אוסר זאת.
+        misconception: MC-c5-1d-bound-degenerate
+    reasons:
+      - text: 'לשני פתרונות באותה $E$ הוורונסקיאן $\psi_1\psi_2''-\psi_2\psi_1''$ קבוע, ומהדעיכה באינסוף הוא אפס, ולכן הם פרופורציוניים'
+        correct: true
+        feedback: >-
+          בדיוק. $W'=\psi_1\psi_2''-\psi_2\psi_1''=0$ מהמשוואה, $W\to0$ באינסוף, ולכן $W\equiv0$ ו-$(\psi_2/\psi_1)'=0$.
+      - text: 'הם אורתוגונליים ולכן בלתי תלויים, ולכן מותר להם להיות מנוונים'
+        feedback: >-
+          אורתוגונליות אינה מאפשרת ניוון; היא רק אומרת שאילו היו שני מצבים כאלה הם היו שונים. המשפט אומר שבאותה $E$
+          אין שני מצבים קשורים שונים.
+        misconception: MC-c5-1d-bound-degenerate
+      - text: 'בפוטנציאל זוגי כל המצבים הקשורים זוגיים, ולכן אין אי-זוגי שיתנוון איתו'
+        feedback: >-
+          יש מצבים אי-זוגיים: בבור סימטרי המצב השני אי-זוגי. הנימוק לאי-הניוון הוא הוורונסקיאן.
+        misconception: MC-c5-even-potential-all-states-even
+
+  - id: Q-5.1-parity-proof
+    type: rank
+    objectives: [OBJ-5.1-3]
+    level: mid
+    prompt: >-
+      הוכחה: אם $V(-x)=V(x)$, כל מצב קשור $\psi$ הוא זוגי או אי-זוגי.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: reflect
+        label: 'נגדיר $\varphi(x)=\psi(-x)$. כי $\frac{d^2}{dx^2}$ אינו משתנה תחת $x\to-x$ ו-$V(-x)=V(x)$, $\varphi$ פותרת את המשוואה באותה $E$.'
+      - id: bound
+        label: '$\varphi$ דועכת בשני הצדדים כמו $\psi$, ולכן היא מצב קשור באותה אנרגיה.'
+      - id: nondeg
+        label: 'מאי-הניוון של מצבים קשורים במימד אחד: $\psi(-x)=c\,\psi(x)$ לכל $x$.'
+      - id: twice
+        label: 'נציב $x\to-x$: $\psi(x)=c\,\psi(-x)=c^2\psi(x)$, ולכן $c^2=1$.'
+      - id: done
+        label: '$c=1$ (זוגי) או $c=-1$ (אי-זוגי).'
+    order: [reflect, bound, nondeg, twice, done]
+    correctFeedback: >-
+      נכון. השלב השלישי משתמש במשפט אי-הניוון, ולכן ההוכחה תקפה למצבים קשורים. ברמה מנוונת $\psi(-x)$ יכולה להיות
+      פתרון אחר, כמו $e^{-ikx}$ מול $e^{ikx}$.
+    wrongFeedback: >-
+      קודם מראים ש-$\psi(-x)$ היא פתרון קשור באותה אנרגיה, אחר כך מפעילים את אי-הניוון, ובסוף משקפים פעמיים.
+
+  - id: Q-5.1-odd-derivative
+    type: numeric
+    objectives: [OBJ-5.1-3]
+    level: mid
+    prompt: >-
+      $\psi$ מצב קשור אי-זוגי של פוטנציאל זוגי, ובנקודה $x=b>0$ מתקיים $\psi'(b)=0.8$ (ביחידות כלשהן). מהו
+      $\psi'(-b)$? תשובה מדויקת.
+    answer: 0.8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. גוזרים את שני האגפים של $\psi(-x)=-\psi(x)$; באגף שמאל כלל השרשרת נותן $\frac{d}{dx}\psi(-x)=-\psi'(-x)$,
+      ולכן $\psi'(-x)=\psi'(x)$. הנגזרת של פונקציה אי-זוגית זוגית, כמו $(\sin x)'=\cos x$.
+    wrongFeedback: 'גזרו את שני האגפים של $\psi(-x)=-\psi(x)$ לפי $x$, עם כלל השרשרת באגף שמאל.'
+    commonWrong:
+      - value: -0.8
+        feedback: >-
+          גזירה הופכת זוגיות: הנגזרת של פונקציה אי-זוגית היא זוגית. בדיקה עם $\sin x$: $\cos(-b)=\cos b$.
+        misconception: MC-c5-derivative-parity
+    hints: ['$\frac{d}{dx}\psi(-x)=-\psi''(-x)$.']
+
+  - id: Q-5.1-infinite-wall
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $V=\infty$ עבור $x<0$ ו-$V$ סופי עבור $x>0$. כיוון ש-$\psi=0$ עבור $x<0$ ו-$\psi'$ רציפה,
+      כל מצב עצמי מקיים $\psi'(0^+)=0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. דוגמה נגדית: עם $V=0$ עבור $x>0$, הפונקציה $\psi=\sin kx$ פותרת את המשוואה ומתאפסת בקיר, אבל
+          $\psi'(0^+)=k\ne0$. בקיר אינסופי רק $\psi$ רציפה.
+      - text: נכון
+        feedback: >-
+          אם גם $\psi(0)=0$ וגם $\psi'(0)=0$, לפי יחידות הפתרון $\psi\equiv0$ בכל $x>0$. קיר אינסופי מאפשר ל-$\psi'$
+          לקפוץ.
+        misconception: MC-c5-derivative-always-continuous
+    reasons:
+      - text: 'הוכחת הרציפות של $\psi''$ משתמשת בכך ש-$V$ חסום ליד הנקודה, וליד קיר אינסופי זה לא נכון'
+        correct: true
+        feedback: >-
+          בדיוק. האינטגרל $\int V\psi\,dx$ על קטע שחוצה את הקיר אינו שואף לאפס, ולכן אין תנאי על $\psi'$. התנאי
+          היחיד: $\psi(0)=0$.
+      - text: 'בקיר אינסופי גם $\psi$ עצמה קופצת, ולכן אין תנאי בכלל'
+        feedback: >-
+          $\psi$ רציפה תמיד, ולכן $\psi(0^+)=0$: זה תנאי השפה של הבור האינסופי.
+        misconception: MC-c5-psi-may-jump
+      - text: '$\psi''$ רציפה תמיד, ולכן צריך לבחור פתרון כמו $\sin^2kx$ שנגזרתו מתאפסת ב-$0$'
+        feedback: >-
+          $\sin^2kx$ אינה פותרת את $\psi''=-k^2\psi$. אין דרישה ש-$\psi'(0)=0$, ו-$\sin kx$ היא הפתרון.
+        misconception: MC-c5-derivative-always-continuous
+
+  - id: Q-5.1-below-minimum
+    type: twotier
+    objectives: [OBJ-5.1-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: יש פוטנציאל $V(x)$, בעל מינימום $V_{\min}$, שלמשוואת שרדינגר הבלתי תלויה בזמן שלו יש פתרון
+      ממשי ניתן לנרמול באנרגיה $E<V_{\min}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כל אנרגיה עצמית של מצב קשור גבוהה ממש מ-$V_{\min}$.
+      - text: נכון
+        feedback: >-
+          בור עמוק וצר מוריד את הרמות, אבל לא מתחת לתחתית שלו: שם $\psi''/\psi>0$ בכל מקום, ואין פתרון דועך.
+        misconception: MC-c5-energy-below-minimum
+    reasons:
+      - text: 'בנקודה שבה $|\psi|$ מקסימלי $\psi''''/\psi\le0$, אבל המשוואה נותנת $\psi''''/\psi=\frac{2m}{\hbar^2}(V-E)>0$'
+        correct: true
+        feedback: >-
+          בדיוק. $\psi\to0$ בשני הצדדים, ולכן ל-$|\psi|$ יש מקסימום חיובי. אם $\psi>0$ שם, זה מקסימום מקומי ו-$\psi''\le0$;
+          אם $\psi<0$, מינימום ו-$\psi''\ge0$. בשני המקרים $\psi''/\psi\le0$, בסתירה.
+      - text: 'האנרגיה הנמוכה ביותר שווה ל-$V_{\min}$, והחלקיק נח בתחתית'
+        feedback: >-
+          גם $E=V_{\min}$ אינה אפשרית. במצב עצמי מנורמל $E=\langle\hat H\rangle=\frac{\hbar^2}{2m}\int|\psi'|^2dx+\int V|\psi|^2dx$.
+          האיבר הראשון חיובי ממש, כי פונקציה ניתנת לנרמול אינה קבועה, והשני לפחות $V_{\min}$. לכן $E>V_{\min}$: מצב
+          היסוד גבוה ממש מהתחתית.
+        misconception: MC-c5-ground-at-bottom
+      - text: 'אנרגיה שלילית מתחת לתחתית אסורה רק בגלל שימור האנרגיה הקלאסי'
+        feedback: >-
+          הטיעון אינו קלאסי: הוא נובע ממשוואת שרדינגר עצמה, מהסימן של $\psi''/\psi$.
+        misconception: MC-c5-energy-below-minimum
+
+  - id: Q-5.1-wronskian-proof
+    type: rank
+    objectives: [OBJ-5.1-3]
+    level: exam
+    prompt: >-
+      הוכחה: במימד אחד שני מצבים קשורים $\psi_1,\psi_2$ באותה אנרגיה $E$ פרופורציוניים.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: eqs
+        label: 'משתי המשוואות: $\psi_1''''=\frac{2m}{\hbar^2}(V-E)\psi_1$ ו-$\psi_2''''=\frac{2m}{\hbar^2}(V-E)\psi_2$, ולכן $\psi_1\psi_2''''-\psi_2\psi_1''''=0$.'
+      - id: wprime
+        label: 'אגף שמאל הוא הנגזרת של $W=\psi_1\psi_2''-\psi_2\psi_1''$, ולכן $W$ קבוע.'
+      - id: infinity
+        label: 'במצבים קשורים $\psi_i\to0$ ו-$\psi_i''$ חסומות כש-$x\to\infty$, ולכן הקבוע הוא $W=0$.'
+      - id: ratio
+        label: 'בכל קטע שבו $\psi_1\ne0$: $\left(\frac{\psi_2}{\psi_1}\right)''=\frac{W}{\psi_1^2}=0$, ולכן $\psi_2=c\,\psi_1$ שם.'
+      - id: extend
+        label: 'ל-$\psi_2-c\,\psi_1$ ולנגזרת שלה ערך אפס בנקודה אחת, ולפי יחידות הפתרון $\psi_2=c\,\psi_1$ בכל מקום.'
+    order: [eqs, wprime, infinity, ratio, extend]
+    correctFeedback: >-
+      נכון. השלב השלישי הוא המקום שבו "קשור" נכנס: ל-$\psi_1=e^{ikx}$ ו-$\psi_2=e^{-ikx}$ הוורונסקיאן $W=-2ik\ne0$, ולכן ניוון של
+      מצבים לא קשורים אפשרי.
+    wrongFeedback: >-
+      מתחילים מהמשוואות, מזהים את הוורונסקיאן הקבוע, משתמשים בדעיכה כדי לקבוע שהוא אפס, ורק אז מסיקים פרופורציה
+      ומרחיבים אותה לכל הקו.
+
+  - id: Q-5.1-free-parity
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $V=0$ הוא פוטנציאל זוגי, ו-$e^{ikx}$ (עם $k>0$) היא פונקציה עצמית של ההמילטוניאן שאינה זוגית ואינה אי-זוגית. האם
+      זו סתירה למשפט שמצבים קשורים של פוטנציאל זוגי הם זוגיים או אי-זוגיים?
+    choices:
+      - text: לא, אין סתירה
+        correct: true
+        feedback: >-
+          נכון. המשפט עוסק במצבים לא מנוונים, ו-$e^{ikx}$ אינו מצב קשור: ברמה $E=\frac{\hbar^2k^2}{2m}$ יש שני פתרונות.
+      - text: כן, וזה מראה שהמשפט נכון רק לחלק מהפוטנציאלים
+        feedback: >-
+          המשפט נכון לכל פוטנציאל זוגי, אבל רק למצבים לא מנוונים. רמה מנוונת אינה חייבת להכיל רק פונקציות בעלות זוגיות.
+        misconception: MC-c5-parity-automatic
+    reasons:
+      - text: 'ההוכחה משתמשת באי-ניוון; הרמה של $e^{ikx}$ מנוונת עם $e^{-ikx}$, ובתוכה אפשר לבחור את $\cos kx$ ו-$\sin kx$'
+        correct: true
+        feedback: >-
+          בדיוק. השיקוף מעביר את $e^{ikx}$ ל-$e^{-ikx}$, פתרון אחר באותה רמה, ולא לכפולה שלו. מה שנשאר נכון: אפשר
+          לבחור בסיס של פתרונות בעלי זוגיות.
+      - text: '$e^{ikx}$ אינה פונקציה עצמית של ההמילטוניאן'
+        feedback: >-
+          היא כן: $\hat He^{ikx}=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}e^{ikx}=\frac{\hbar^2k^2}{2m}e^{ikx}$. היא רק אינה ניתנת לנרמול.
+        misconception: MC-c5-parity-automatic
+      - text: '$|e^{ikx}|^2=1$ זוגית, וזה כל מה שהמשפט דורש'
+        feedback: >-
+          המשפט אומר יותר: במצב קשור $\psi(-x)=\pm\psi(x)$, לא רק $|\psi(-x)|^2=|\psi(x)|^2$.
+        misconception: MC-c5-parity-automatic

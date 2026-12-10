@@ -1,0 +1,46 @@
+# Terms first defined in lesson 6.1 (the probability current and the continuity equation).
+- id: probability-current
+  term: זרם הסתברות
+  en: probability current
+  symbol: 'j=\frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\psi''\right)'
+  definition: >-
+    הקצב שבו הסתברות זורמת דרך נקודה, בכיוון $x$ החיובי: $j(x,t)=\frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\partial_x\psi\right)=\frac{\hbar}{2mi}\left(\psi^*\psi'-\psi\,\psi^{*\prime}\right)$.
+    במימד אחד יחידותיו $\mathrm{s^{-1}}$. לגל מישורי $Ae^{ikx}$ מתקבל $j=\frac{\hbar k}{m}|A|^2$; לפונקציה ממשית (עד
+    פאזה גלובלית) $j=0$.
+  reject: ['זרם הסתברויות']
+  lesson: '6.1'
+- id: continuity-equation
+  term: משוואת הרציפות
+  en: continuity equation
+  symbol: '\partial_t\rho+\partial_x j=0'
+  definition: >-
+    חוק שימור מקומי של הסתברות, $\partial_t\rho+\partial_xj=0$ עם $\rho=|\psi|^2$, שנובע ממשוואת שרדינגר כשהפוטנציאל
+    ממשי. בצורה אינטגרלית: קצב השינוי של ההסתברות בקטע $[a,b]$ הוא $j(a)-j(b)$, מה שנכנס פחות מה שיוצא.
+  reject: ['משוואת ההמשכיות']
+  lesson: '6.1'
+- id: scattering-state
+  term: מצב פיזור
+  en: scattering state
+  definition: >-
+    פתרון של משוואת שרדינגר הבלתי תלויה בזמן באנרגיה שבה החלקיק אינו כלוא: פונקציית הגל אינה דועכת באינסוף ואינה
+    ניתנת לנרמול, ומתארת זרם יציב של חלקיקים. בפגיעה משמאל: $e^{ikx}+re^{-ikx}$ משמאל לפוטנציאל וגל עובר מימין לו.
+  reject: []
+  lesson: '6.1'
+- id: reflection-coefficient
+  term: מקדם החזרה
+  en: reflection coefficient
+  symbol: 'R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{inc}}}'
+  definition: >-
+    היחס בין הזרם המוחזר לזרם הנכנס, $R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{inc}}}$: ההסתברות שחלקיק יוחזר. כשהגל
+    המוחזר הוא $re^{-ikx}$ והנכנס $e^{ikx}$, באותו מספר גל, $R=|r|^2$.
+  reject: ['מקדם השתקפות']
+  lesson: '6.1'
+- id: transmission-coefficient
+  term: מקדם מעבר
+  en: transmission coefficient
+  symbol: 'T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}'
+  definition: >-
+    היחס בין הזרם העובר לזרם הנכנס, $T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}$: ההסתברות שחלקיק יעבור. לגל עובר
+    $te^{iqx}$ וגל נכנס $e^{ikx}$: $T=\frac{q}{k}|t|^2$, עם יחס המהירויות. בפוטנציאל ממשי $R+T=1$.
+  reject: ['מקדם העברה', 'מקדם השידור']
+  lesson: '6.1'

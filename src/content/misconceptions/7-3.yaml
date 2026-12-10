@@ -1,0 +1,41 @@
+# Misconceptions first detected in lesson 7.3 (from the number basis to the position and momentum representations).
+- id: MC-c7-ladder-position-form
+  title: טועים בצורת אופרטורי הסולם בהצגת המקום
+  belief: >-
+    $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)$, או שנשאר $i$ ליד הנגזרת, או
+    שהאיבר עם הנגזרת נשמט ו-$\hat a^\dagger$ פועל ככפל ב-$x$ בלבד.
+  truth: >-
+    עם $\hat p=-i\hbar\,\frac{d}{dx}$: $\frac{i}{m\omega}\hat p=\frac{\hbar}{m\omega}\frac{d}{dx}$, ולכן
+    $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{\hbar}{m\omega}\frac{d}{dx}\right)$ ו-$\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)$.
+    על $\psi_0$ שני האיברים של $\hat a^\dagger$ תורמים שווה: $\hat a^\dagger\psi_0=\sqrt{\frac{2m\omega}{\hbar}}\,x\,\psi_0$.
+  remedy: { lesson: '7.3', label: 'אופרטורי הסולם בהצגת המקום' }
+
+- id: MC-c7-ground-from-second-order
+  title: חושבים שהתנאי שאופרטור ההשמדה מאפס את מצב היסוד הוא משוואה מסדר שני
+  belief: >-
+    $\hat a\psi_0=0$ היא משוואה דיפרנציאלית מסדר שני כמו משוואת שרדינגר, עם שני פתרונות בלתי תלויים, ולכן צריך
+    תנאי נוסף כדי לבחור את מצב היסוד.
+  truth: >-
+    $\left(x+\frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi_0=0$ היא משוואה לינארית מסדר ראשון: יש לה פתרון יחיד עד כדי
+    קבוע, $\psi_0\propto e^{-m\omega x^2/2\hbar}$. מכאן שמצב היסוד אינו מנוון.
+  remedy: { lesson: '7.3', label: 'מצב היסוד מהתנאי שאופרטור ההשמדה מאפס אותו' }
+
+- id: MC-c7-creation-kernel
+  title: חושבים שלסולם של האוסצילטור יש גם קצה עליון
+  belief: >-
+    כמו שיש מצב עם $\hat a\psi_0=0$, יש גם מצב עליון עם $\hat a^\dagger\psi=0$, והספקטרום סופי.
+  truth: >-
+    $\hat a^\dagger\psi=0$ נותן $\psi'=\frac{m\omega}{\hbar}x\psi$, כלומר $\psi\propto e^{+m\omega x^2/2\hbar}$, שאינה ניתנת
+    לנרמול. בנוסף $\lVert\hat a^\dagger\ket{n}\rVert^2=n+1>0$ לכל $n$: הסולם אינסופי כלפי מעלה.
+  remedy: { lesson: '7.3', label: 'למה אין מצב עליון' }
+
+- id: MC-c7-momentum-copy
+  title: מעתיקים את פונקציית הגל במקום לתנע בלי לשנות קנה מידה ופאזה
+  belief: >-
+    $\varphi_n(p)$ היא $\psi_n(x)$ עם $p$ במקום $x$: אותו רוחב, $\sqrt{\hbar/(m\omega)}$, ובלי פאזה. או: התמרת פורייה
+    שומרת תמיד על צורת הפונקציה.
+  truth: >-
+    $\varphi_n(p)=(-i)^n\left(\frac{1}{\pi m\hbar\omega}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n\!\left(\frac{p}{\sqrt{m\hbar\omega}}\right)e^{-p^2/(2m\hbar\omega)}$.
+    קנה המידה בתנע הוא $\sqrt{m\hbar\omega}=\hbar/\ell$, והפאזה $(-i)^n$ באה מההתמרה. הצורה נשמרת בזכות הסימטריה
+    של $\hat H$ בין $\hat x$ ל-$\hat p/(m\omega)$, לא בגלל התמרת פורייה באופן כללי (ההתמרה של פונקציית מדרגה היא sinc).
+  remedy: { lesson: '7.3', label: 'פונקציות הגל בהצגת התנע' }

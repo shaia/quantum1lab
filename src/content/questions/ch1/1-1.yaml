@@ -1,0 +1,343 @@
+# Lesson 1.1 — black-body radiation and Planck's hypothesis.
+# Objectives (src/course.ts):
+#   OBJ-1.1-1  the black-body spectrum and the ultraviolet catastrophe of Rayleigh-Jeans
+#   OBJ-1.1-2  how quantised oscillator energy (multiples of h nu) removes the catastrophe
+#   OBJ-1.1-3  Wien's displacement law and the Stefan-Boltzmann law, numerically
+# Planck's h is historical here; k_B T at room temperature is 0.0259 eV.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.1-rj-catastrophe
+    type: mc
+    objectives: [OBJ-1.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      לפי ריילי-ג׳ינס, צפיפות האנרגיה של קרינת גוף שחור ליחידת תדירות היא $u(\nu)=\frac{8\pi\nu^2}{c^3}k_BT$. מה הכשל
+      של הניבוי הזה?
+    choices:
+      - text: 'הוא גדל בלי חסם בתדירויות גבוהות, כך ש-$\int_0^\infty u(\nu)\,d\nu$ מתבדר: האנרגיה בחלל אינסופית'
+        correct: true
+        feedback: >-
+          נכון. זו הקטסטרופה האולטרה-סגולית. בתדירויות נמוכות הנוסחה דווקא מתאימה למדידות; בתדירויות גבוהות המדידה
+          יורדת לאפס והניבוי עולה כמו $\nu^2$.
+      - text: 'כל אופן בתדירות גבוהה מקבל לפיו יותר אנרגיה ממוצעת, ולכן הספקטרום מתבדר'
+        feedback: >-
+          לפי חלוקה שווה כל אופן מקבל אותה אנרגיה $k_BT$. מה שגדל כמו $\nu^2$ הוא מספר האופנים ליחידת תדירות,
+          $\frac{8\pi\nu^2}{c^3}$.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - text: 'הוא נכשל דווקא בתדירויות נמוכות, ומתאים למדידה בתדירויות גבוהות'
+        feedback: >-
+          להפך. בתדירויות נמוכות, $h\nu\ll k_BT$, גם נוסחת פלאנק נותנת $k_BT$ לאופן, וריילי-ג׳ינס מתאים למדידה. הכשל
+          הוא באולטרה-סגול.
+      - text: 'הוא צופה ספקטרום שתלוי בחומר שממנו עשויות הדפנות'
+        feedback: >-
+          $u(\nu)$ של ריילי-ג׳ינס תלוי רק ב-$\nu$ וב-$T$, כמו שצריך לגוף שחור. הכשל הוא בהתבדרות בתדירויות גבוהות.
+    hints: ['מה קורה ל-$\nu^2$ כש-$\nu\to\infty$?']
+
+  - id: Q-1.1-equipartition
+    type: mc
+    objectives: [OBJ-1.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בתורה הקלאסית, כל אופן תנודה של השדה בחלל הוא מתנד הרמוני. לפי חוק החלוקה השווה, מהי האנרגיה הממוצעת של אופן
+      כזה בטמפרטורה $T$?
+    choices:
+      - text: '$k_BT$, בלי תלות בתדירות'
+        correct: true
+        feedback: >-
+          נכון. למתנד שני איברים ריבועיים באנרגיה (קינטית ופוטנציאלית), ולכל אחד $\frac12k_BT$. כפול מספר האופנים
+          $\frac{8\pi\nu^2}{c^3}$ זה נותן את ריילי-ג׳ינס.
+      - text: '$k_BT$ כפול גורם שגדל עם $\nu$'
+        feedback: >-
+          חלוקה שווה לא מבדילה בין תדירויות: כל אופן מקבל $k_BT$. הגורם שגדל עם $\nu$ הוא מספר האופנים, לא האנרגיה של
+          כל אחד.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - text: '$\frac12k_BT$'
+        feedback: >-
+          $\frac12k_BT$ הוא לכל איבר ריבועי. למתנד יש שניים, $\frac12m\dot x^2$ ו-$\frac12m\omega^2x^2$, ולכן $k_BT$.
+      - text: '$h\nu$'
+        feedback: >-
+          בתורה הקלאסית אין $h$. הקבוע הזה נכנס רק עם השערת פלאנק.
+
+  - id: Q-1.1-planck-hypothesis
+    type: mc
+    objectives: [OBJ-1.1-2]
+    qualitative: true
+    level: basic
+    prompt: 'מה בדיוק הניח פלאנק ב-1900 כדי לקבל ספקטרום שמתאים למדידות?'
+    choices:
+      - text: 'שהאנרגיה של מתנד בתדירות $\nu$ מקבלת רק את הערכים $nh\nu$, $n=0,1,2,\dots$'
+        correct: true
+        feedback: >-
+          נכון. מספר האופנים נשאר $\frac{8\pi\nu^2}{c^3}$; השתנתה האנרגיה הממוצעת של אופן, שבתדירויות גבוהות נעשית
+          קטנה מאוד.
+      - text: 'שהאור עצמו עשוי מחלקיקים, שכל אחד נושא אנרגיה $h\nu$'
+        feedback: >-
+          זו ההשערה של איינשטיין מ-1905, לאפקט הפוטואלקטרי. פלאנק קוונטט את האנרגיה של המתנדים, והתייחס לזה ככלי
+          חישובי.
+        misconception: MC-c1-planck-quantised-light
+      - text: 'שמספר אופני התנודה בחלל מוגבל בתדירויות גבוהות'
+        feedback: >-
+          ספירת האופנים היא גאומטריה של גלים עומדים בקופסה, והיא לא השתנתה. הקושי לא היה במספר האופנים אלא באנרגיה
+          של כל אחד.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - text: 'שהדפנות אינן בולעות אור אולטרה-סגול'
+        feedback: >-
+          גוף שחור בולע הכול, וספקטרום שיווי המשקל אינו תלוי בחומר. ההנחה של פלאנק נוגעת לאנרגיה של מתנד, בכל חומר.
+
+  - id: Q-1.1-wien-filament
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: basic
+    prompt: >-
+      חוט להט של נורה בטמפרטורה $2700\ ^\circ\mathrm{C}$ קורן בקירוב כגוף שחור. באיזה אורך גל הספקטרום שלו (לפי אורך
+      גל) מגיע לשיא? השתמשו ב-$b=2.897771955\times10^{-3}\ \mathrm{m\,K}$. תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 974.647076333
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $T=2700+273.15=2973.15\ \mathrm{K}$, ו-$\lambda_{\max}=\frac{b}{T}=9.75\times10^{-7}\ \mathrm{m}=975\ \mathrm{nm}$,
+      באינפרא-אדום: רוב ההספק של נורת להט הולך לחום ולא לאור.
+    wrongFeedback: 'חוק וין: $\lambda_{\max}=\frac{b}{T}$, עם $T$ בקלווין, והמרה מ-m ל-nm.'
+    commonWrong:
+      - value: 1073.24887222
+        feedback: >-
+          הצבתם $T=2700$, במעלות צלזיוס. החוק דורש טמפרטורה מוחלטת: $T=2973.15\ \mathrm{K}$.
+        misconception: MC-c1-celsius-in-radiation-law
+    hints: ['המירו לקלווין לפני ההצבה.']
+
+  - id: Q-1.1-sb-ratio
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: basic
+    prompt: >-
+      הטמפרטורה המוחלטת של גוף שחור עולה פי $1.5$. פי כמה גדל ההספק שהוא קורן ליחידת שטח? תשובה מדויקת (למשל בכתיב
+      7/2 או 3.25).
+    answer: 5.0625
+    tolerance: 0.001
+    correctFeedback: 'נכון. לפי סטפן-בולצמן $j=\sigma T^4$, ולכן היחס הוא $1.5^4=\frac{81}{16}=5.0625$.'
+    wrongFeedback: 'חוק סטפן-בולצמן: $j=\sigma T^4$. היחס תלוי רק ביחס הטמפרטורות.'
+    commonWrong:
+      - value: 1.5
+        feedback: 'ההספק אינו לינארי ב-$T$: $j\propto T^4$.'
+        misconception: MC-c1-radiated-power-not-fourth-power
+      - value: 2.25
+        feedback: '$1.5^2$: החזקה היא רביעית, לא שנייה.'
+        misconception: MC-c1-radiated-power-not-fourth-power
+      - value: 3.375
+        feedback: >-
+          $1.5^3$: זה היחס של מספר הפוטונים בחלל ($\propto T^3$). ההספק הוא $T^4$, כי גם האנרגיה הטיפוסית של
+          פוטון גדלה כמו $T$.
+        misconception: MC-c1-radiated-power-not-fourth-power
+
+  - id: Q-1.1-mean-energy
+    type: expr
+    objectives: [OBJ-1.1-2]
+    level: mid
+    prompt: >-
+      לפי פלאנק, אופן בתדירות $\nu$ יכול להחזיק רק את האנרגיות $nh\nu$, וההסתברות של כל אחת יחסית ל-$e^{-nh\nu/k_BT}$.
+      כתבו את האנרגיה הממוצעת של האופן (בעזרת h, f, k, T, כאשר f היא התדירות $\nu$ ו-k הוא קבוע בולצמן).
+    answer: 'h*f/(exp(h*f/(k*T)) - 1)'
+    answerTex: '$\langle E\rangle=\frac{h\nu}{e^{h\nu/k_BT}-1}$'
+    variables: [h, f, k, T]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. עם $x=\frac{h\nu}{k_BT}$: $\sum_n e^{-nx}=\frac{1}{1-e^{-x}}$ ו-$\sum_n n\,e^{-nx}=\frac{e^{-x}}{(1-e^{-x})^2}$, והיחס
+      כפול $h\nu$ הוא $\frac{h\nu}{e^{x}-1}$. בגבול $x\to0$ זה $k_BT$, ובגבול $x\gg1$ זה דועך כמו $h\nu e^{-x}$.
+    wrongFeedback: >-
+      הממוצע הוא $\frac{\sum_n nh\nu\,e^{-nx}}{\sum_n e^{-nx}}$ עם $x=\frac{h\nu}{k_BT}$. המכנה הוא טור גיאומטרי; את המונה
+      מקבלים בגזירה של המכנה לפי $x$.
+    commonWrong:
+      - expr: 'k*T'
+        feedback: 'זו החלוקה השווה הקלאסית, הגבול $h\nu\ll k_BT$ של התשובה. היא בדיוק מה שמוביל לקטסטרופה.'
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - expr: 'h*f*exp(-h*f/(k*T))'
+        feedback: >-
+          זה קוונט אחד כפול משקל בולצמן אחד, בלי סכום על כל הרמות ובלי נרמול. זה רק הגבול $h\nu\gg k_BT$.
+        misconception: MC-c1-planck-boltzmann-only
+      - expr: 'h*f/(exp(h*f/(k*T)) + 1)'
+        feedback: >-
+          סימן: $\sum_{n\ge0}e^{-nx}=\frac{1}{1-e^{-x}}$, ולכן במכנה $e^x-1$. בדקו את הגבול $x\to0$: התשובה שלכם נותנת
+          $\frac{h\nu}{2}$ ולא $k_BT$.
+        misconception: MC-c1-planck-boltzmann-only
+    hints: ['$\sum_{n=0}^\infty q^n=\frac{1}{1-q}$, וגזירה לפי $q$ נותנת את $\sum nq^{n-1}$.']
+
+  - id: Q-1.1-room-temperature
+    type: twotier
+    objectives: [OBJ-1.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לפי פלאנק, בטמפרטורת החדר ($k_BT\approx0.0259\ \mathrm{eV}$) אופן של אור ירוק ($h\nu\approx2.48\ \mathrm{eV}$)
+      בחלל כמעט אינו מעורר.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{h\nu}{k_BT}\approx96$, והאנרגיה הממוצעת של האופן היא $\frac{h\nu}{e^{96}-1}$, זעירה. לכן חדר
+          בטמפרטורת החדר אינו זוהר באור נראה.
+      - text: לא נכון
+        feedback: >-
+          קלאסית כל אופן מקבל $k_BT$ גם בתדירות גבוהה, וזה מה שהוביל לקטסטרופה. אצל פלאנק אופן שהקוונט שלו גדול בהרבה
+          מ-$k_BT$ כמעט אף פעם לא מעורר.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+    reasons:
+      - text: 'כדי לעורר את האופן צריך לפחות קוונט שלם $h\nu$, וההסתברות לכך היא בערך $e^{-h\nu/k_BT}\approx e^{-96}$'
+        correct: true
+        feedback: >-
+          בדיוק. האנרגיה אינה יכולה להתחלק לחלקים קטנים מ-$h\nu$, וכשהקוונט גדול לעומת $k_BT$ כמעט אין לה איך להיכנס.
+      - text: 'מספר האופנים בתדירות של אור נראה קטן מאוד'
+        feedback: >-
+          להפך: מספר האופנים ליחידת תדירות גדל כמו $\nu^2$. ההשתקה של התדירויות הגבוהות באה מהאנרגיה הממוצעת לאופן,
+          לא מספירת האופנים.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - text: 'האור הנראה מורכב מפוטונים, ופוטונים אינם קיימים בחלל סגור'
+        feedback: >-
+          פלאנק לא הניח פוטונים כלל, וגם לפי איינשטיין החלל מלא בפוטונים בשיווי משקל. הנימוק הוא היחס $\frac{h\nu}{k_BT}$.
+        misconception: MC-c1-planck-quantised-light
+
+  - id: Q-1.1-low-frequency-limit
+    type: mc
+    objectives: [OBJ-1.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מה הגבול של האנרגיה הממוצעת של אופן לפי פלאנק, $\frac{h\nu}{e^{h\nu/k_BT}-1}$, כאשר $h\nu\ll k_BT$?
+    choices:
+      - text: '$k_BT$: בתדירויות נמוכות חוזרים לחלוקה השווה ולריילי-ג׳ינס'
+        correct: true
+        feedback: >-
+          נכון. $e^x-1\approx x$ ל-$x\ll1$, ולכן $\frac{h\nu}{x}=k_BT$. התורה החדשה חייבת להסכים עם הקלאסית בתחום שבו
+          הקלאסית עבדה.
+      - text: '$h\nu$'
+        feedback: >-
+          זה הגבול של $h\nu\,e^{-h\nu/k_BT}$, שאינו האנרגיה הממוצעת. פתחו את המכנה: $e^x-1\approx x$.
+        misconception: MC-c1-planck-boltzmann-only
+      - text: '$0$: כשהקוונט קטן, האופן אינו מעורר'
+        feedback: >-
+          קוונט קטן לעומת $k_BT$ מעורר בקלות, ומספר הקוונטים הממוצע $\frac{1}{e^x-1}\approx\frac{k_BT}{h\nu}$ גדול. האופנים
+          שאינם מעוררים הם אלה שהקוונט שלהם גדול.
+        misconception: MC-c1-catastrophe-from-energy-per-mode
+      - text: '$\frac12k_BT$'
+        feedback: '$e^x-1=x+\frac{x^2}{2}+\dots$; לסדר מוביל $\frac{h\nu}{x}=k_BT$, לא חצי ממנו.'
+
+  - id: Q-1.1-planck-derivation
+    type: rank
+    objectives: [OBJ-1.1-2]
+    level: mid
+    prompt: 'גזירת נוסחת פלאנק לצפיפות האנרגיה $u(\nu)$ של קרינת גוף שחור.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: levels
+        label: 'האנרגיה של אופן בתדירות $\nu$ מוגבלת לערכים $E_n=nh\nu$, $n=0,1,2,\dots$'
+      - id: weights
+        label: 'ההסתברות של כל ערך יחסית למשקל בולצמן $e^{-nx}$, עם $x=\frac{h\nu}{k_BT}$.'
+      - id: series
+        label: 'סכום המשקלות הוא טור גיאומטרי: $\sum_{n\ge0}e^{-nx}=\frac{1}{1-e^{-x}}$.'
+      - id: mean
+        label: 'הממוצע: $\langle E\rangle=\frac{\sum_n nh\nu\,e^{-nx}}{\sum_n e^{-nx}}=\frac{h\nu}{e^{x}-1}$.'
+      - id: modes
+        label: 'כופלים במספר האופנים ליחידת נפח ותדירות, $\frac{8\pi\nu^2}{c^3}$: $u(\nu)=\frac{8\pi h\nu^3}{c^3}\,\frac{1}{e^{h\nu/k_BT}-1}$.'
+    order: [levels, weights, series, mean, modes]
+    correctFeedback: >-
+      נכון. רק השלב הראשון חדש; השאר הוא הפיסיקה הסטטיסטית הקלאסית וספירת האופנים של ריילי-ג׳ינס. כש-$x\gg1$ הגורם
+      $\frac{1}{e^x-1}$ דועך מעריכית ומבטל את הגידול $\nu^3$, ולכן האינטגרל סופי.
+    wrongFeedback: >-
+      מתחילים מההנחה על הרמות, נותנים לכל רמה משקל בולצמן, סוכמים את הטור, מחשבים ממוצע, ורק בסוף כופלים במספר
+      האופנים.
+
+  - id: Q-1.1-heating
+    type: multi
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    qualitative: true
+    level: mid
+    prompt: 'הטמפרטורה המוחלטת של גוף שחור מוכפלת. סמנו את כל הטענות הנכונות.'
+    choices:
+      - text: 'אורך הגל של שיא הספקטרום (לפי אורך גל) קטן פי 2'
+        correct: true
+        feedback: 'נכון, לפי וין $\lambda_{\max}=\frac{b}{T}$. לכן גוף שמתחמם עובר מאדום ללבן.'
+      - text: 'ההספק הכולל ליחידת שטח גדל פי 16'
+        correct: true
+        feedback: 'נכון, $2^4=16$ לפי סטפן-בולצמן.'
+      - text: 'צפיפות האנרגיה גדלה בכל אורך גל'
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{e^{hc/\lambda k_BT}-1}$ עולה עם $T$ בכל $\lambda$: עקומות פלאנק של טמפרטורות שונות אינן נחתכות,
+          והחמה מעל הקרה בכל מקום.
+      - text: 'ההספק הכולל ליחידת שטח גדל פי 2'
+        feedback: 'ההספק אינו לינארי ב-$T$: $j=\sigma T^4$, ולכן פי 16.'
+        misconception: MC-c1-radiated-power-not-fourth-power
+      - text: 'אורך הגל של השיא גדל פי 2'
+        feedback: 'הכיוון הפוך: $\lambda_{\max}T$ קבוע, וגוף חם יותר זוהר בצבע כחול יותר.'
+
+  - id: Q-1.1-sun-luminosity
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: mid
+    prompt: >-
+      השמש קורנת בקירוב כגוף שחור בטמפרטורת פני שטח $T=5772\ \mathrm{K}$, ורדיוסה $R=6.957\times10^8\ \mathrm{m}$. חשבו
+      את ההספק הכולל שהיא קורנת, עם $\sigma=5.670374419\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$. תשובה ב-W, שלוש ספרות
+      משמעותיות (אפשר לכתוב בכתיב 1.23e20).
+    answer: 3.82799090315e+26
+    unit: W
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $L=4\pi R^2\sigma T^4\approx3.83\times10^{26}\ \mathrm{W}$, בהתאמה לבהירות הנמדדת של השמש.
+    wrongFeedback: >-
+      ההספק ליחידת שטח הוא $\sigma T^4$; כפלו בשטח הפנים של כדור, $4\pi R^2$ (לא בשטח החתך $\pi R^2$).
+    hints: ['$L=4\pi R^2\sigma T^4$.']
+
+  - id: Q-1.1-peak-frequency
+    type: twotier
+    objectives: [OBJ-1.1-1, OBJ-1.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      לפי וין, הספקטרום של השמש ליחידת אורך גל מגיע לשיא ב-$\lambda_{\max}\approx502\ \mathrm{nm}$. נכון או לא נכון: לכן
+      הספקטרום ליחידת תדירות מגיע לשיא ב-$\nu=\frac{c}{\lambda_{\max}}\approx5.97\times10^{14}\ \mathrm{Hz}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. שיא $u(\nu)$ הוא ב-$\frac{h\nu}{k_BT}\approx2.821$, כלומר $\nu\approx3.39\times10^{14}\ \mathrm{Hz}$, שמתאים ל-$\frac{c}{\nu}\approx883\ \mathrm{nm}$,
+          לא ל-$502\ \mathrm{nm}$.
+      - text: נכון
+        feedback: >-
+          $u(\lambda)$ ו-$u(\nu)$ הן צפיפויות שונות של אותה אנרגיה. השיא תלוי במשתנה שלפיו סופרים, והשיאים אינם באותו פוטון.
+        misconception: MC-c1-peak-wavelength-equals-peak-frequency
+    reasons:
+      - text: '$u(\lambda)=u(\nu)\left|\frac{d\nu}{d\lambda}\right|=u(\nu)\frac{c}{\lambda^2}$, והגורם $\frac{c}{\lambda^2}$ מזיז את השיא'
+        correct: true
+        feedback: >-
+          בדיוק. האנרגיה בתחום $d\nu$ שווה לאנרגיה בתחום $d\lambda$ המתאים, ולא הצפיפויות. הגורם $\lambda^{-2}$ מעדיף אורכי
+          גל קצרים, ולכן שיא $u(\lambda)$ ב-$\frac{hc}{\lambda k_BT}\approx4.965$.
+      - text: 'בתדירות יש להשתמש ב-$\hbar$ ולא ב-$h$, וזה מזיז את השיא פי $2\pi$'
+        feedback: >-
+          בחירת הקבוע לא משנה את הפיסיקה: $h\nu=\hbar\omega$. ההבדל בין השיאים הוא פי $\frac{4.965}{2.821}\approx1.76$, לא $2\pi$.
+        misconception: MC-c1-hbar-for-h
+      - text: 'חוק וין נכון רק בקירוב, ולכן יש סטייה קטנה'
+        feedback: >-
+          חוק וין מדויק עבור שיא $u(\lambda)$ של נוסחת פלאנק. הסטייה כאן היא כמעט פי 2, והיא נובעת מהחלפת המשתנה.
+        misconception: MC-c1-peak-wavelength-equals-peak-frequency
+
+  - id: Q-1.1-cmb-peak
+    type: numeric
+    objectives: [OBJ-1.1-3]
+    level: exam
+    prompt: >-
+      קרינת הרקע הקוסמית היא ספקטרום של גוף שחור בטמפרטורה $T=2.7255\ \mathrm{K}$. באיזה אורך גל מגיע לשיא הספקטרום שלה
+      ליחידת אורך גל? השתמשו ב-$b=2.897771955\times10^{-3}\ \mathrm{m\,K}$. תשובה ב-mm, שלוש ספרות משמעותיות.
+    answer: 1.06320746835
+    unit: mm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\lambda_{\max}=\frac{b}{T}=1.06\times10^{-3}\ \mathrm{m}$: גלי מיקרו, ולכן "קרינת רקע מיקרוגלית".
+    wrongFeedback: 'חוק וין, $\lambda_{\max}=\frac{b}{T}$, והמרה ממטר למילימטר.'
+    commonWrong:
+      - value: 1.87100957564
+        feedback: >-
+          זה $\frac{c}{\nu_{\max}}$, כאשר $\nu_{\max}$ שיא הספקטרום ליחידת תדירות ($h\nu=2.821\,k_BT$). השאלה על השיא ליחידת
+          אורך גל, שאותו נותן חוק וין.
+        misconception: MC-c1-peak-wavelength-equals-peak-frequency

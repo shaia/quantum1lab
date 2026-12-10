@@ -1,0 +1,31 @@
+# Terms first defined in lesson 9.1 (the semiclassical approximation).
+- id: wkb-approximation
+  term: קירוב WKB
+  en: WKB approximation
+  symbol: '\psi(x)\approx\frac{C}{\sqrt{p(x)}}\,e^{\pm\frac{i}{\hbar}\int^x p(x'')\,dx''}'
+  definition: >-
+    קירוב לפתרון משוואת שרדינגר הסטציונרית כשהפוטנציאל משתנה לאט לעומת אורך הגל המקומי. כותבים
+    $\psi=e^{iS(x)/\hbar}$ ומפתחים $S=S_0+\hbar S_1+\dots$; שני הסדרים הראשונים נותנים
+    $\psi\approx\frac{C}{\sqrt{p(x)}}e^{\pm\frac i\hbar\int^xp\,dx'}$, עם $p(x)=\sqrt{2m(E-V(x))}$. באזור האסור
+    קלאסית $\psi\approx\frac{C}{\sqrt{|p(x)|}}e^{\pm\int^x\kappa\,dx'}$, עם $\kappa(x)=\frac{\sqrt{2m(V(x)-E)}}{\hbar}$.
+    נקרא על שם ונצל, קרמרס וברילואן.
+  reject: []
+  lesson: '9.1'
+- id: semiclassical
+  term: קלאסי-למחצה
+  en: semiclassical
+  definition: >-
+    תיאור קוונטי שבו הפאזה של פונקציית הגל היא הפעולה הקלאסית חלקי $\hbar$, $S_0=\pm\int p\,dx$, והתיקונים הם
+    בחזקות של $\hbar$. הוא מדויק בגבול שבו הפעולה האופיינית גדולה בהרבה מ-$\hbar$, למשל ברמות גבוהות.
+  reject: ['חצי-קלאסי']
+  lesson: '9.1'
+- id: local-wavelength
+  term: אורך גל מקומי
+  en: local wavelength
+  symbol: '\lambda(x)=\frac{2\pi\hbar}{p(x)}'
+  definition: >-
+    אורך הגל של דה-ברויי של חלקיק באנרגיה $E$ במקום $x$: $\lambda(x)=\frac{2\pi\hbar}{p(x)}$, עם
+    $p(x)=\sqrt{2m(E-V(x))}$. קירוב WKB תקף כשהוא משתנה מעט לאורך אורך גל אחד:
+    $\left|\frac{d}{dx}\frac{\hbar}{p(x)}\right|=\frac{m\hbar|V'(x)|}{p(x)^3}\ll1$.
+  reject: []
+  lesson: '9.1'

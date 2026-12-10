@@ -1,0 +1,334 @@
+# Chapter 2 — review questions over lessons 2.1–2.5, easy to hard; some combine lessons, some reach back to
+# chapter 0 (complex numbers and phases, lesson 0.1). No postulates or Born rule (chapter 3). Each names the lesson
+# to go back to. Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2-review-01
+    type: numeric
+    objectives: [OBJ-2.1-1, OBJ-0.1-1]
+    level: basic
+    prompt: >-
+      חשבו את הנורמה של $\ket{\psi}=\begin{pmatrix}2\\ 1+2i\\ -i\end{pmatrix}$. תשובה מדויקת (אפשר לכתוב שורש, למשל sqrt(7)).
+    answer: 3.162277660168
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\sqrt{10}$. $\lVert\psi\rVert^2=|2|^2+|1+2i|^2+|-i|^2=4+5+1$.
+    wrongFeedback: '$\lVert\psi\rVert=\sqrt{\sum_k|\psi_k|^2}$, ו-$|a+ib|^2=a^2+b^2$.'
+    commonWrong:
+      - value: 10
+        feedback: '$10=\lVert\psi\rVert^2$. הנורמה היא השורש.'
+        misconception: MC-c2-norm-squared-confusion
+      - value: 3.741657386774
+        feedback: >-
+          $\sqrt{14}$: לקחתם $|1+2i|=1+2=3$. הערך המוחלט של מספר מרוכב הוא $\sqrt{a^2+b^2}$, ולכן $|1+2i|^2=5$.
+        misconception: MC-c0-moduli-add
+    hints: ['חזרו לשיעור 2.1 (נורמה) ולשיעור 0.1 (ערך מוחלט של מספר מרוכב).']
+
+  - id: Q-2-review-02
+    type: mc
+    objectives: [OBJ-2.1-1]
+    level: basic
+    prompt: 'ידוע ש-$\braket{\phi|\psi}=3-4i$. מהו $\braket{\psi|\phi}$?'
+    choices:
+      - text: '$3+4i$'
+        correct: true
+        feedback: 'נכון. $\braket{\psi|\phi}=\braket{\phi|\psi}^*$: החלפת הסדר מצמידה.'
+      - text: '$3-4i$'
+        feedback: >-
+          המכפלה הפנימית המרוכבת אינה סימטרית. עם $\ket{\phi}=\begin{pmatrix}1\\ 0\end{pmatrix}$ ו-$\ket{\psi}=\begin{pmatrix}3-4i\\ 0\end{pmatrix}$:
+          $\braket{\phi|\psi}=3-4i$ ו-$\braket{\psi|\phi}=3+4i$.
+        misconception: MC-c2-inner-product-symmetric
+      - text: '$-3+4i$'
+        feedback: 'הצמוד המרוכב הופך את סימן החלק המדומה בלבד; $-3+4i$ הוא $-(3-4i)$.'
+      - text: '$5$'
+        feedback: >-
+          $5=|\braket{\phi|\psi}|$, הערך המוחלט. $\braket{\psi|\phi}$ הוא מספר מרוכב עם אותו ערך מוחלט, הצמוד.
+    hints: ['חזרו לשיעור 2.1: תכונות המכפלה הפנימית.']
+
+  - id: Q-2-review-03
+    type: numeric
+    objectives: [OBJ-2.3-1, OBJ-2.2-2]
+    level: basic
+    prompt: >-
+      בבסיס $\{\ket{1},\ket{2}\}$: $\ket{\phi}\to\begin{pmatrix}1\\ i\end{pmatrix}$, $\ket{\psi}\to\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\hat A\to\begin{pmatrix}1&2\\ i&0\end{pmatrix}$.
+      חשבו את $\braket{\phi|\hat A|\psi}$ (הוא ממשי). תשובה מדויקת.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\hat A\ket{\psi}\to\begin{pmatrix}3\\ i\end{pmatrix}$, והשורה של $\bra{\phi}$ היא $(1,\ -i)$: $3+(-i)(i)=3+1=4$.
+    wrongFeedback: 'שורה של צמודים, כפול מטריצה, כפול עמודה.'
+    commonWrong:
+      - value: 2
+        feedback: '$3+i\cdot i=2$: לא הצמדתם את רכיבי $\ket{\phi}$ כשהפכתם אותם לשורה.'
+        misconception: MC-c2-bra-no-conjugate
+    hints: ['חזרו לשיעור 2.2 (ברא כשורה) ולשיעור 2.3 (אופרטור כמטריצה).']
+
+  - id: Q-2-review-04
+    type: multi
+    objectives: [OBJ-2.3-4, OBJ-2.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      סמנו את כל הטענות הנכונות על $M=\frac12\begin{pmatrix}1&1\\ 1&1\end{pmatrix}$.
+    choices:
+      - text: '$M$ הרמיטית'
+        correct: true
+        feedback: 'נכון. היא ממשית וסימטרית.'
+      - text: '$M$ אופרטור היטל'
+        correct: true
+        feedback: >-
+          נכון. $M^2=\frac14\begin{pmatrix}2&2\\ 2&2\end{pmatrix}=M$ ו-$M^\dagger=M$. זה $\ket{u}\bra{u}$ עם $\ket{u}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$.
+      - text: '$M$ אוניטרית'
+        feedback: >-
+          $M\begin{pmatrix}1\\ -1\end{pmatrix}=0$: היא מוחקת וקטור, ולכן אינה שומרת נורמות. היטל שאינו $\hat 1$ אינו אוניטרי ($\det M=0$).
+      - text: 'הערכים העצמיים של $M$ הם $\frac12$ ו-$\frac12$'
+        feedback: >-
+          $\frac12$ הם איברי האלכסון. הערכים העצמיים של היטל הם $1$ (על $\ket{u}$) ו-$0$ (על $\frac{1}{\sqrt2}(1,-1)$); הסכום $1$ הוא העקבה.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['חזרו לשיעור 2.3 (היטל, אוניטרי) ולשיעור 2.4 (ערכים עצמיים).']
+
+  - id: Q-2-review-05
+    type: numeric
+    objectives: [OBJ-2.4-1, OBJ-2.5-3]
+    level: mid
+    prompt: >-
+      מצאו את הערך העצמי הגדול של $A=\begin{pmatrix}2&i&0\\ -i&2&0\\ 0&0&1\end{pmatrix}$.
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הבלוק $\begin{pmatrix}2&i\\ -i&2\end{pmatrix}$ נותן $(2-\lambda)^2-1=0$, כלומר $\lambda=1,3$, ו-$\ket{3}$ נותן עוד $1$.
+      הערכים $3,1,1$ (הערך $1$ מנוון). בדיקה: הסכום $5=\mathrm{Tr}A$, והמכפלה $3=\det A$.
+    wrongFeedback: 'המטריצה מתפרקת לבלוק $2\times2$ ולבלוק $1\times1$; פתרו כל אחד לחוד.'
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2$ הוא איבר אלכסון של הבלוק. האיברים $\pm i$ מפצלים אותו ל-$2\pm|i|$.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['חזרו לשיעור 2.4 (ערכים עצמיים) ולשיעור 2.5 (עקבה ודטרמיננטה כבדיקה).']
+
+  - id: Q-2-review-06
+    type: twotier
+    objectives: [OBJ-2.3-2, OBJ-2.3-4]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: אם $\hat A$ ו-$\hat B$ הרמיטיים, אז $\hat A\hat B$ הרמיטי.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ הרמיטיות, ו-$ZX=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$
+          אינה הרמיטית.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $ZX=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$, שהצמוד שלה הוא $\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}=XZ\neq ZX$.
+        misconception: MC-c2-product-hermitian
+    reasons:
+      - text: '$(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger=\hat B\hat A$, ששווה ל-$\hat A\hat B$ רק כשהם מתחלפים'
+        correct: true
+        feedback: 'בדיוק. מכפלה של הרמיטיים הרמיטית אם ורק אם הם מתחלפים.'
+      - text: '$(\hat A\hat B)^\dagger=\hat A^\dagger\hat B^\dagger=\hat A\hat B$'
+        feedback: 'הצמוד הופך את הסדר: $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$.'
+        misconception: MC-c2-adjoint-product-order
+      - text: 'מכפלה של מטריצות עם איברים ממשיים היא ממשית, ולכן הרמיטית'
+        feedback: '$ZX$ ממשית ואינה הרמיטית: ממשית הרמיטית פירושה סימטרית, ו-$ZX$ אנטי-סימטרית.'
+        misconception: MC-c2-hermitian-real-entries
+    hints: ['חזרו לשיעור 2.3: הצמוד של מכפלה.']
+
+  - id: Q-2-review-07
+    type: expr
+    objectives: [OBJ-2.4-1, OBJ-0.1-1]
+    level: mid
+    prompt: >-
+      $a,b>0$. מצאו את הערך העצמי הגדול של $\begin{pmatrix}a&b(1+i)\\ b(1-i)&a\end{pmatrix}$. (בעזרת a, b)
+    answer: 'a+sqrt(2)*b'
+    answerTex: '$\lambda_+=a+\sqrt2\,b$'
+    variables: [a, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $(a-\lambda)^2=|b(1+i)|^2=2b^2$, ולכן $\lambda=a\pm\sqrt2\,b$. בדיקה: העקבה $2a$ היא סכום שני הערכים.
+    wrongFeedback: '$\det(A-\lambda)=(a-\lambda)^2-|A_{12}|^2$, ו-$|1+i|=\sqrt2$.'
+    commonWrong:
+      - expr: 'a+2*b'
+        feedback: '$|1+i|=\sqrt{1^2+1^2}=\sqrt2$, לא $1+1$.'
+        misconception: MC-c0-moduli-add
+      - expr: 'a'
+        feedback: '$a$ הוא איבר אלכסון; האיברים מחוץ לאלכסון מפצלים אותו ל-$a\pm|A_{12}|$.'
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['חזרו לשיעור 2.4 (ערכים עצמיים) ולשיעור 0.1 (ערך מוחלט).']
+
+  - id: Q-2-review-08
+    type: numeric
+    objectives: [OBJ-2.2-3, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      $\ket{\psi}$ מצב מנורמל ב-$\mathbb{C}^3$ עם בסיס אורתונורמלי $\{\ket{1},\ket{2},\ket{3}\}$, ו-$|\braket{1|\psi}|=|\braket{2|\psi}|=\frac12$.
+      מהו $|\braket{3|\psi}|$? תשובה מדויקת (אפשר לכתוב שורש, למשל sqrt(3)/2).
+    answer: 0.707106781187
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{1}{\sqrt2}$. מיחס השלמות $\sum_n|\braket{n|\psi}|^2=\braket{\psi|\psi}=1$, ולכן $|\braket{3|\psi}|^2=1-\frac14-\frac14$.
+    wrongFeedback: 'הכניסו $\hat 1=\sum_n\ket{n}\bra{n}$ לתוך $\braket{\psi|\psi}=1$.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $1-\frac12-\frac12=0$ מניח שסכום הערכים המוחלטים הוא $1$. יחס השלמות נותן את סכום הריבועים.
+        misconception: MC-c2-norm-squared-confusion
+      - value: 0.5
+        feedback: '$\frac12=|\braket{3|\psi}|^2$; המבוקש הוא השורש.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['חזרו לשיעור 2.2: יחס השלמות.']
+
+  - id: Q-2-review-09
+    type: twotier
+    objectives: [OBJ-2.3-3, OBJ-2.4-3]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: אופרטור הרמיטי $\hat A$ מתחלף עם כל פונקציה שלו $f(\hat A)$.'
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל ל-$H=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$, $[H,H^2-5H]=0$, וגם $[H,\sqrt H]=0$.
+      - text: לא נכון
+        feedback: >-
+          $f(\hat A)=\sum_nf(a_n)\ket{a_n}\bra{a_n}$ אלכסוני באותו בסיס כמו $\hat A$, ומטריצות אלכסוניות באותו בסיס מתחלפות.
+    reasons:
+      - text: 'ל-$\hat A$ ול-$f(\hat A)$ אותם היטלים $\ket{a_n}\bra{a_n}$, ולכן שניהם אלכסוניים באותו בסיס'
+        correct: true
+        feedback: >-
+          בדיוק. $\hat Af(\hat A)=\sum_na_nf(a_n)\ket{a_n}\bra{a_n}=f(\hat A)\hat A$, כי $\ket{a_n}\bra{a_n}\ket{a_m}\bra{a_m}=\delta_{nm}\ket{a_n}\bra{a_n}$.
+      - text: 'כל שני אופרטורים הרמיטיים מתחלפים'
+        feedback: '$Z$ ו-$X$ הרמיטיות ואינן מתחלפות. כאן החילוף נובע מכך ש-$f(\hat A)$ בנוי מאותם היטלים.'
+        misconception: MC-c2-operators-commute
+      - text: '$f(\hat A)$ מחושבת איבר-איבר מ-$\hat A$, ולכן היא "אותה מטריצה" עם מספרים אחרים'
+        feedback: >-
+          $f(\hat A)$ אינה מחושבת איבר-איבר; היא פועלת על הערכים העצמיים. מטריצה של $e^{A_{mn}}$ בדרך כלל אינה מתחלפת עם $A$.
+        misconception: MC-c2-function-entrywise
+    hints: ['חזרו לשיעור 2.4 (פונקציה של אופרטור) ולשיעור 2.3 (מחליף).']
+
+  - id: Q-2-review-10
+    type: numeric
+    objectives: [OBJ-2.5-2, OBJ-2.3-1]
+    level: mid
+    prompt: >-
+      האופרטור $\hat X=\ket{1}\bra{2}+\ket{2}\bra{1}$. בבסיס $\ket{v_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm i\ket{2}\right)$ חשבו את החלק
+      המדומה של $\braket{v_+|\hat X|v_-}$. תשובה מדויקת.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\hat X\ket{v_-}=\frac{1}{\sqrt2}\left(-i\ket{1}+\ket{2}\right)$, ו-$\braket{v_+|\hat X|v_-}=\frac12\left[-i+(-i)\cdot1\right]=-i$. כל
+      המטריצה בבסיס החדש: $U^\dagger XU=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$.
+    wrongFeedback: >-
+      הפעילו את $\hat X$ על $\ket{v_-}$ (הוא מחליף בין $\ket{1}$ ל-$\ket{2}$), ואז קחו מכפלה פנימית עם $\ket{v_+}$, עם $\bra{v_+}=\frac{1}{\sqrt2}(\bra{1}-i\bra{2})$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $UXU^\dagger=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ אלכסונית, אבל זה הכיוון ההפוך. המטריצה בבסיס החדש היא $U^\dagger XU$.
+        misconception: MC-c2-basis-change-direction
+      - value: 1
+        feedback: '$+i$ הוא $\braket{v_-|\hat X|v_+}$, האיבר בשורה $2$ ובעמודה $1$.'
+        misconception: MC-c2-row-column-swap
+    hints: ['חזרו לשיעור 2.5 (מעבר בסיס) ולשיעור 2.3 (איבר מטריצה).']
+
+  - id: Q-2-review-11
+    type: numeric
+    objectives: [OBJ-2.4-3, OBJ-2.5-3]
+    level: exam
+    prompt: >-
+      $H=\begin{pmatrix}5&4\\ 4&5\end{pmatrix}$. חשבו את $\mathrm{Tr}\sqrt H$, כאשר $\sqrt H$ מוגדר בפירוק הספקטרלי. תשובה מדויקת.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הערכים העצמיים $5\pm4$, כלומר $9$ ו-$1$ (עם $\frac{1}{\sqrt2}(1,\pm1)$), ולכן $\mathrm{Tr}\sqrt H=3+1$. בדיקה:
+      $\sqrt H=\begin{pmatrix}2&1\\ 1&2\end{pmatrix}$, ובריבוע $\begin{pmatrix}5&4\\ 4&5\end{pmatrix}$.
+    wrongFeedback: 'מצאו את הערכים העצמיים; העקבה של $f(H)$ היא $\sum_nf(\lambda_n)$, בכל בסיס.'
+    commonWrong:
+      - value: 3.162277660168
+        feedback: '$\sqrt{10}=\sqrt{\mathrm{Tr}H}$. העקבה של השורש היא סכום השורשים של הערכים העצמיים, לא השורש של סכומם.'
+        misconception: MC-c2-function-entrywise
+      - value: 4.472135955000
+        feedback: '$2\sqrt5$: הוצאתם שורש מאיברי האלכסון. $\sqrt H$ פועל על הערכים העצמיים.'
+        misconception: MC-c2-function-entrywise
+    hints: ['חזרו לשיעור 2.4 (פונקציה של אופרטור) ולשיעור 2.5 (העקבה אינה תלויה בבסיס).']
+
+  - id: Q-2-review-12
+    type: expr
+    objectives: [OBJ-2.1-3, OBJ-2.1-2, OBJ-0.1-3]
+    level: exam
+    prompt: >-
+      $0<t<\pi$, $\ket{\phi}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ e^{it}\end{pmatrix}$ ו-$\ket{\psi}=\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$. חשבו את
+      $|\braket{\phi|\psi}|$. (בעזרת t)
+    answer: 'cos(t/2)'
+    answerTex: '$|\braket{\phi|\psi}|=\cos\frac t2$'
+    variables: [t]
+    domain: [0.2, 3]
+    correctFeedback: >-
+      נכון. $\braket{\phi|\psi}=\frac12(1+e^{-it})=e^{-it/2}\cos\frac t2$. הפאזה היחסית $e^{it}$ בין הרכיבים משנה את המכפלה הפנימית:
+      ב-$t=0$ זה אותו מצב ($1$, שוויון בקושי-שוורץ), וב-$t=\pi$ מצבים אורתוגונליים ($0$).
+    wrongFeedback: >-
+      $\braket{\phi|\psi}=\frac12\left(1+(e^{it})^*\right)$. הוציאו $e^{-it/2}$ כגורם משותף.
+    commonWrong:
+      - expr: '(1+cos(t))/2'
+        feedback: '$\frac{1+\cos t}{2}=\cos^2\frac t2=|\braket{\phi|\psi}|^2$. המבוקש הוא הערך המוחלט עצמו.'
+        misconception: MC-c2-norm-squared-confusion
+      - expr: '1'
+        feedback: >-
+          $e^{it}$ כופל רק את הרכיב השני: פאזה יחסית, לא גלובלית. היא משנה את $|\braket{\phi|\psi}|$, שיורד מ-$1$ ל-$0$ כש-$t$ עולה מ-$0$ ל-$\pi$.
+        misconception: MC-c2-relative-phase-irrelevant
+    hints: ['חזרו לשיעור 2.1 (פאזה גלובלית מול יחסית, קושי-שוורץ) ולשיעור 0.1 (נוסחת אוילר).']
+
+  - id: Q-2-review-13
+    type: rank
+    objectives: [OBJ-2.3-4, OBJ-2.4-2]
+    level: exam
+    prompt: >-
+      הוכחה: אם $\hat U$ אוניטרי ו-$\hat U\ket{u}=\lambda\ket{u}$ עם $\ket{u}\neq0$, אז $|\lambda|=1$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: norm
+        label: 'מחשבים את ריבוע הנורמה של $\hat U\ket{u}$: $\braket{\hat Uu|\hat Uu}=\braket{u|\hat U^\dagger\hat U|u}$.'
+      - id: unitary
+        label: 'כי $\hat U^\dagger\hat U=\hat 1$: $\braket{\hat Uu|\hat Uu}=\braket{u|u}$.'
+      - id: eigen
+        label: 'מצד שני $\hat U\ket{u}=\lambda\ket{u}$, ולכן $\braket{\hat Uu|\hat Uu}=\lambda^*\lambda\braket{u|u}=|\lambda|^2\braket{u|u}$.'
+      - id: divide
+        label: 'משווים ומחלקים ב-$\braket{u|u}>0$: $|\lambda|^2=1$.'
+    order: [norm, unitary, eigen, divide]
+    correctFeedback: >-
+      נכון. אותו מבנה כמו בהוכחה שערכים עצמיים של אופרטור הרמיטי ממשיים: מחשבים מספר אחד בשתי דרכים ומחלקים ב-$\braket{u|u}>0$.
+      הערכים העצמיים של אוניטרי הם פאזות $e^{i\theta}$.
+    wrongFeedback: >-
+      מתחילים מריבוע הנורמה של $\hat U\ket{u}$, משתמשים פעם באוניטריות ופעם במשוואת הערך העצמי, ומשווים.
+    hints: ['חזרו לשיעור 2.3 (אופרטור אוניטרי) ולשיעור 2.4 (ההוכחה שערכים עצמיים של אופרטור הרמיטי ממשיים).']
+
+  - id: Q-2-review-14
+    type: twotier
+    objectives: [OBJ-2.5-1, OBJ-2.4-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      ל-$\hat H$ הרמיטי יש ערך עצמי מנוון. נכון או לא נכון: כל אופרטור הרמיטי $\hat K$ שמתחלף עם $\hat H$ מסיר את הניוון, כלומר
+      הבסיס המשותף של $\hat H$ ו-$\hat K$ נקבע ביחידות (עד כדי פאזות).
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\hat K=\hat 1$ מתחלף עם כל $\hat H$, ואינו מבחין בין שום שני וקטורים: כל בסיס של המרחב העצמי המנוון נשאר טוב באותה מידה.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\hat K=\hat 1$. הוא מתחלף עם $\hat H$, וכל וקטור במרחב העצמי המנוון הוא וקטור עצמי שלו עם אותו ערך $1$.
+        misconception: MC-c2-commuting-every-eigenbasis
+    reasons:
+      - text: '$\hat K$ מסיר את הניוון רק אם על המרחב העצמי המנוון של $\hat H$ יש לו ערכים עצמיים שונים זה מזה'
+        correct: true
+        feedback: >-
+          בדיוק. כך ב-$G=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$ ו-$K=\begin{pmatrix}1&0&0\\ 0&3&1\\ 0&1&3\end{pmatrix}$: על המרחב
+          העצמי של $2$ ל-$K$ יש $1$ ו-$4$, והזוגות $(2,1),(2,4),(0,2)$ שונים.
+      - text: 'מתחלפים חולקים כל וקטור עצמי, ולכן הבסיס המשותף הוא הבסיס העצמי של $\hat H$'
+        feedback: >-
+          בניוון ל-$\hat H$ אין בסיס עצמי יחיד: כל בסיס של המרחב העצמי מתאים לו. מתחלפים חולקים בסיס אחד, לא כל בסיס.
+        misconception: MC-c2-commuting-every-eigenbasis
+      - text: 'לערך עצמי מנוון יש בכל מקרה וקטור עצמי אחד, ולכן אין מה להסיר'
+        feedback: 'ניוון פירושו בדיוק שיש כמה כיוונים בלתי תלויים של וקטורים עצמיים עם אותו ערך.'
+        misconception: MC-c2-degenerate-unique-eigvec
+    hints: ['חזרו לשיעור 2.5 (הסרת ניוון) ולשיעור 2.4 (ניוון).']

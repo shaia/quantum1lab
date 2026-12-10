@@ -1,0 +1,37 @@
+# Terms first defined in lesson 3.4 (the Schrödinger equation and the time-evolution operator).
+- id: hamiltonian
+  term: המילטוניאן
+  en: Hamiltonian
+  symbol: '\hat H'
+  definition: >-
+    הגודל הנצפה של האנרגיה: אופרטור הרמיטי שהערכים העצמיים שלו הם רמות האנרגיה של המערכת. הוא גם קובע את
+    ההתפתחות בזמן דרך משוואת שרדינגר.
+  reject: []
+  lesson: '3.4'
+- id: schrodinger-equation
+  term: משוואת שרדינגר
+  en: Schrödinger equation (time-dependent)
+  symbol: 'i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}'
+  definition: >-
+    הנחת היסוד על ההתפתחות בזמן של מצב בין מדידות: $i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}$. היא משוואה
+    מסדר ראשון בזמן, ולכן המצב ברגע אחד קובע אותו בכל רגע אחר; מפני ש-$\hat H$ הרמיטי, היא שומרת על הנורמה.
+  reject: []
+  lesson: '3.4'
+- id: time-evolution-operator
+  term: אופרטור ההתפתחות בזמן
+  en: time-evolution operator
+  symbol: '\hat U(t)=e^{-i\hat Ht/\hbar}'
+  definition: >-
+    האופרטור שמעביר את המצב מרגע $0$ לרגע $t$: $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$. להמילטוניאן שאינו תלוי בזמן
+    $\hat U(t)=e^{-i\hat Ht/\hbar}=\sum_ne^{-iE_nt/\hbar}\ket{n}\bra{n}$, והוא אוניטרי: $\hat U^\dagger\hat U=\mathbb 1$.
+  reject: []
+  lesson: '3.4'
+- id: stationary-state
+  term: מצב סטציונרי
+  en: stationary state
+  symbol: '\ket{\psi(t)}=e^{-iEt/\hbar}\ket{E}'
+  definition: >-
+    מצב עצמי של ההמילטוניאן, $\hat H\ket E=E\ket E$. הוא מתפתח רק בפאזה גלובלית, $e^{-iEt/\hbar}\ket E$, ולכן כל
+    ההסתברויות וכל ערכי התצפית בו קבועים בזמן. צירוף של מצבים עצמיים עם אנרגיות שונות אינו סטציונרי.
+  reject: []
+  lesson: '3.4'

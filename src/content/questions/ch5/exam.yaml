@@ -1,0 +1,360 @@
+# Chapter 5 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Conventions: infinite well on [0, L]; finite well V = -V0 on [-a, a]; V = -alpha delta(x).
+# Every number recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5-exam-1
+    type: exam
+    title: מצב התחלתי פרבולי בבור אינסופי
+    prompt: >-
+      חלקיק במסה $m$ בבור אינסופי על $[0,L]$, עם המצבים העצמיים $\psi_n=\sqrt{2/L}\,\sin\frac{n\pi x}{L}$ והרמות
+      $E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}$. בזמן $t=0$ הוא מוכן במצב $\Psi(x,0)=A\,x(L-x)$ עבור $0\le x\le L$, עם $A>0$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-5.2-2]
+        prompt: >-
+          מצאו את $A$, והראו שהמקדמים בפיתוח $\Psi(x,0)=\sum_nc_n\psi_n(x)$ הם $c_n=\frac{8\sqrt{15}}{n^3\pi^3}$ עבור $n$
+          אי-זוגי ו-$c_n=0$ עבור $n$ זוגי.
+        solution:
+          - kind: given
+            text: '$\Psi(x,0)=A\,x(L-x)$ ב-$[0,L]$, $\psi_n=\sqrt{2/L}\sin\frac{n\pi x}{L}$ אורתונורמליות.'
+          - kind: goal
+            text: 'הקבוע $A$ והמקדמים $c_n=\int_0^L\psi_n(x)\Psi(x,0)\,dx$.'
+          - kind: idea
+            text: >-
+              נרמול הוא אינטגרל של פולינום. ב-$c_n$ אינטגרציה בחלקים פעמיים מורידה את הפולינום $u=x(L-x)$ לקבוע
+              $u''=-2$, ואיברי השפה מתאפסים כי $u(0)=u(L)=0$ ו-$\sin0=\sin n\pi=0$.
+          - kind: computation
+            text: >-
+              $\int_0^Lx^2(L-x)^2dx=\frac{L^5}{3}-\frac{2L^5}{4}+\frac{L^5}{5}=\frac{L^5}{30}$, ולכן $A^2\frac{L^5}{30}=1$
+              ו-$A=\sqrt{30/L^5}$.
+          - kind: computation
+            text: >-
+              עם $k=\frac{n\pi}{L}$: $\int_0^Lu\sin kx\,dx=\Big[-\frac{u\cos kx}{k}\Big]_0^L+\frac1k\int_0^Lu'\cos kx\,dx
+              =\frac{1}{k^2}\Big[u'\sin kx\Big]_0^L-\frac{1}{k^2}\int_0^Lu''\sin kx\,dx=\frac{2}{k^2}\int_0^L\sin kx\,dx=\frac{2}{k^3}\left(1-\cos n\pi\right)$.
+          - kind: step
+            text: >-
+              $1-\cos n\pi=1-(-1)^n$ הוא $2$ ל-$n$ אי-זוגי ו-$0$ לזוגי. לכן
+              $c_n=\sqrt{\frac2L}\sqrt{\frac{30}{L^5}}\cdot\frac{4L^3}{n^3\pi^3}=\frac{4\sqrt{60}}{n^3\pi^3}=\frac{8\sqrt{15}}{n^3\pi^3}$
+              ל-$n$ אי-זוגי.
+          - kind: check
+            text: >-
+              סימטריה: $\Psi(L-x)=\Psi(x)$, ו-$\psi_n$ עם $n$ זוגי אנטי-סימטריות סביב $\frac L2$, ולכן $c_n=0$ להן. ונרמול:
+              $\sum|c_n|^2=\frac{960}{\pi^6}\sum_{n\ \mathrm{odd}}\frac{1}{n^6}=\frac{960}{\pi^6}\cdot\frac{\pi^6}{960}=1$.
+          - kind: result
+            text: '$A=\sqrt{30/L^5}$; $c_n=\frac{8\sqrt{15}}{n^3\pi^3}$ ל-$n$ אי-זוגי ו-$c_n=0$ ל-$n$ זוגי.'
+        rubric:
+          - text: מנרמלים נכון ומקבלים A = √(30/L⁵)
+            weight: 2
+          - text: כותבים את c_n כמכפלה פנימית עם ψ_n, כולל √(2/L)
+            weight: 2
+          - text: מבצעים אינטגרציה בחלקים פעמיים ומנמקים למה איברי השפה מתאפסים
+            weight: 4
+          - text: מסיקים ש-c_n = 0 ל-n זוגי (מהחישוב או מהסימטריה סביב L/2) ומפשטים את c_n ל-n אי-זוגי
+            weight: 2
+
+      - label: ב
+        points: 4
+        type: mc
+        standalone: false
+        objectives: [OBJ-5.2-2]
+        prompt: 'מודדים את האנרגיה בזמן $t>0$. אילו תוצאות אפשריות?'
+        choices:
+          - text: 'רק $E_n$ עם $n$ אי-זוגי: $E_1,E_3,E_5,\dots$'
+            correct: true
+            feedback: >-
+              נכון. תוצאה אפשרית היא ערך עצמי עם $c_n\ne0$, והמקדמים קבועים בגודלם בזמן. רוב ההסתברות ב-$E_1$: $P_1=0.9986$.
+          - text: 'כל $E_n$, $n=1,2,3,\dots$'
+            feedback: '$c_n=0$ לכל $n$ זוגי, כי המצב סימטרי סביב מרכז הבור; $E_2$ לא תצא לעולם.'
+            misconception: MC-c5-symmetry-ignored-in-expansion
+          - text: 'רק $\langle\hat H\rangle$'
+            feedback: 'מדידה נותנת ערך עצמי. ערך התצפית הוא ממוצע, ואינו רמה של הבור.'
+            misconception: MC-c5-mean-is-outcome
+          - text: 'בהתחלה רק רמות אי-זוגיות, ואחר כך גם זוגיות, כשהמצב מתפתח'
+            feedback: '$|c_n(t)|^2=|c_n|^2$: ההסתברויות של האנרגיה אינן משתנות בזמן.'
+            misconception: MC-c5-energy-probs-change
+
+      - label: ג
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-5.2-2]
+        prompt: 'חשבו את ההסתברות למדוד $E_3$, שלוש ספרות משמעותיות.'
+        answer: 0.00136975996483
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $P_3=|c_3|^2=\frac{960}{729\pi^6}=1.37\times10^{-3}$: קטן פי $3^6=729$ מ-$P_1=\frac{960}{\pi^6}=0.9986$.
+        wrongFeedback: '$P_3=|c_3|^2$ עם $c_3=\frac{8\sqrt{15}}{27\pi^3}$.'
+        commonWrong:
+          - value: 0.0370102683702
+            feedback: 'זה $c_3$, האמפליטודה. ההסתברות היא $|c_3|^2$.'
+            misconception: MC-c5-prob-from-amplitude
+
+      - label: ד
+        points: 6
+        type: expr
+        standalone: false
+        objectives: [OBJ-5.2-2]
+        prompt: >-
+          חשבו את $\langle\hat H\rangle$ ישירות מ-$\Psi(x,0)$, בלי הטור (בעזרת hbar, m, L).
+        answer: '5*hbar^2/(m*L^2)'
+        answerTex: '$\langle\hat H\rangle=\frac{5\hbar^2}{mL^2}$'
+        variables: [hbar, m, L]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\Psi''=-2A$, ולכן $\langle\hat H\rangle=-\frac{\hbar^2}{2m}\int_0^L\Psi\Psi''dx=\frac{\hbar^2A^2}{m}\int_0^Lx(L-x)\,dx=\frac{\hbar^2}{m}\cdot\frac{30}{L^5}\cdot\frac{L^3}{6}$.
+          זה $\frac{10}{\pi^2}E_1=1.013E_1$: מעט מעל $E_1$, כמו שצריך: ממוצע משוקלל של $E_1,E_3,\dots$ שרובו ב-$E_1$.
+        wrongFeedback: '$\langle\hat H\rangle=\int_0^L\Psi\left(-\frac{\hbar^2}{2m}\Psi''''\right)dx$, ובתוך הבור $V=0$.'
+        commonWrong:
+          - expr: 'pi^2*hbar^2/(2*m*L^2)'
+            feedback: >-
+              זה $E_1$, התוצאה הסבירה ביותר של מדידה, לא הממוצע. קרוב (היחס $\frac{10}{\pi^2}=1.013$), אבל
+              $\langle\hat H\rangle=\sum|c_n|^2E_n$ כולל גם תרומות קטנות של $E_3,E_5,\dots$, ולכן גדול ממש מ-$E_1$.
+            misconception: MC-c5-mean-is-outcome
+
+  - id: Q-5-exam-2
+    type: exam
+    title: בור סופי לאלקטרון
+    prompt: >-
+      אלקטרון בבור $V(x)=-V_0$ עבור $|x|<a$ ו-$V(x)=0$ עבור $|x|>a$. נסמן $k=\sqrt{2m(E+V_0)}/\hbar$,
+      $\kappa=\sqrt{-2mE}/\hbar$, $z=ka$ ו-$z_0=a\sqrt{2mV_0}/\hbar$. השתמשו ב-$\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-5.3-1, OBJ-5.3-2]
+        prompt: >-
+          גזרו את תנאי הקוונטיזציה של המצבים הזוגיים ושל האי-זוגיים בצורה $\tan z=\sqrt{z_0^2/z^2-1}$ ו-$\sqrt{z_0^2/z^2-1}=-\cot z$,
+          והראו שמספר המצבים הקשורים הוא $N=\lfloor2z_0/\pi\rfloor+1$ (כש-$2z_0/\pi$ אינו שלם). בפרט, תמיד יש מצב
+          קשור.
+        solution:
+          - kind: given
+            text: 'בור זוגי בעומק $V_0$ ורוחב $2a$; מצב קשור באנרגיה $E\in(-V_0,0)$.'
+          - kind: goal
+            text: 'שני תנאי הקוונטיזציה, ומספר הפתרונות שלהם.'
+          - kind: idea
+            text: >-
+              הפוטנציאל זוגי, ולכן כל מצב קשור זוגי או אי-זוגי (שיעור 5.1), ומספיק להתאים ב-$x=a$. כל ענף של $y=\tan z$ או
+              של $y=-\cot z$ עולה מ-$0$ לאינסוף, ואגף ימין יורד ל-$0$ ב-$z=z_0$: חיתוך אחד בכל ענף שמתחיל לפני $z_0$.
+          - kind: step
+            text: >-
+              בפנים $\psi''=-k^2\psi$: $A\cos kx$ (זוגי) או $A\sin kx$ (אי-זוגי). בחוץ $\psi''=\kappa^2\psi$, והפתרון
+              הניתן לנרמול הוא $Be^{-\kappa|x|}$ (עם $\pm B$ בשני הצדדים לפי הזוגיות).
+          - kind: computation
+            text: >-
+              $\psi$ ו-$\psi'$ רציפות ב-$x=a$ (הפוטנציאל סופי). זוגי: $\frac{-kA\sin ka}{A\cos ka}=-\kappa$, כלומר
+              $k\tan ka=\kappa$. אי-זוגי: $\frac{kA\cos ka}{A\sin ka}=-\kappa$, כלומר $\kappa=-k\cot ka$.
+          - kind: step
+            text: >-
+              $k^2+\kappa^2=\frac{2mV_0}{\hbar^2}$, ולכן $\kappa a=\sqrt{z_0^2-z^2}$. מחלקים ב-$z$: $\tan z=\sqrt{z_0^2/z^2-1}$
+              ו-$\sqrt{z_0^2/z^2-1}=-\cot z$, עם $0<z<z_0$.
+          - kind: step
+            text: >-
+              אגף ימין חיובי ויורד ממש מאינסוף ($z\to0$) ל-$0$ ($z=z_0$). אגף שמאל חיובי ועולה ממש מ-$0$ לאינסוף בכל
+              ענף $\left(\frac{j\pi}{2},\frac{(j+1)\pi}{2}\right)$: $y=\tan z$ ל-$j$ זוגי ו-$y=-\cot z$ ל-$j$ אי-זוגי.
+          - kind: step
+            text: >-
+              בענף שמתחיל ב-$\frac{j\pi}{2}<z_0$ ההפרש (שמאל פחות ימין) שלילי בתחילתו וחיובי בסופו (ב-$z_0$ או בקצה הענף),
+              ומונוטוני: חיתוך אחד בדיוק. בענף שמתחיל ב-$\frac{j\pi}{2}>z_0$ אין חיתוך.
+          - kind: result
+            text: >-
+              $N$ הוא מספר ה-$j\ge0$ עם $\frac{j\pi}{2}<z_0$, כלומר $N=\lfloor2z_0/\pi\rfloor+1$. הענף $j=0$ קיים לכל
+              $z_0>0$, ולכן יש תמיד מצב קשור זוגי.
+        rubric:
+          - text: כותבים את הפתרונות בפנים ובחוץ, עם הבחירה הזוגית או האי-זוגית ועם הדעיכה בחוץ
+            weight: 3
+          - text: מפעילים את רציפות ψ ו-ψ' ב-x = a ומקבלים κ = k tan ka ו-κ = −k cot ka
+            weight: 3
+          - text: עוברים למשתנים z ו-z0 בעזרת k² + κ² = 2mV₀/ħ²
+            weight: 1
+          - text: סופרים חיתוכים בנימוק של מונוטוניות, ומסיקים N ואת קיום המצב הראשון
+            weight: 3
+
+      - label: ב
+        points: 4
+        type: numeric
+        objectives: [OBJ-5.3-2]
+        prompt: >-
+          עבור $a=0.300\ \mathrm{nm}$ (רוחב $0.600\ \mathrm{nm}$) ו-$V_0=2.00\ \mathrm{eV}$: כמה מצבים קשורים יש? תשובה
+          מדויקת.
+        answer: 2
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $z_0=0.3\sqrt{2.00/0.0381}=2.174$, $\frac{2z_0}{\pi}=1.38$, ולכן $N=2$: זוגי ואי-זוגי.
+        wrongFeedback: '$z_0=a\sqrt{V_0/(\hbar^2/2m)}$ עם $a=0.300\ \mathrm{nm}$.'
+        commonWrong:
+          - value: 3
+            feedback: 'הצבתם את הרוחב $0.600\ \mathrm{nm}$ במקום $a$.'
+            misconception: MC-c5-width-a-for-2a
+          - value: 1
+            feedback: '$\lfloor1.38\rfloor=1$, ועוד המצב הראשון שקיים תמיד.'
+            misconception: MC-c5-shallow-well-no-bound
+
+      - label: ג
+        points: 6
+        type: numeric
+        objectives: [OBJ-5.3-1]
+        prompt: >-
+          עבור אותו בור ($a=0.300\ \mathrm{nm}$, $V_0=2.00\ \mathrm{eV}$), מצאו מספרית את אנרגיית מצב היסוד ב-eV (מספר שלילי),
+          שלוש ספרות משמעותיות.
+        answer: -1.52353880455
+        unit: eV
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $z_1=1.061$ פותר את $\tan z=\sqrt{z_0^2/z^2-1}$ עם $z_0=2.174$, ו-$E_1=V_0\left(\frac{z_1^2}{z_0^2}-1\right)=-1.52\ \mathrm{eV}$.
+          בבור אינסופי ברוחב $0.600\ \mathrm{nm}$ היה יוצא $E_1=-0.955\ \mathrm{eV}$.
+        wrongFeedback: 'חפשו את השורש בקטע $(0,\frac\pi2)$, ואז $E+V_0=V_0z^2/z_0^2$.'
+        commonWrong:
+          - value: -0.955471665848
+            feedback: 'זו הרמה של בור אינסופי ברוחב $2a$. בבור הסופי $z_1<\frac\pi2$ והרמה נמוכה יותר.'
+            misconception: MC-c5-finite-levels-above-infinite
+          - value: 2.17811333661
+            feedback: 'בור אינסופי ברוחב $a$: גם רוחב לא נכון וגם תוצאה מעל שפת הבור, שאינה מצב קשור.'
+            misconception: MC-c5-width-a-for-2a
+
+      - label: ד
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-5.3-3]
+        prompt: >-
+          מהו אורך הדעיכה $1/\kappa$ של מצב היסוד מחוץ לבור, ב-nm? שלוש ספרות משמעותיות.
+        answer: 0.158137449564
+        unit: nm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\kappa=\sqrt{\frac{1.524}{0.0381}}\ \mathrm{nm}^{-1}=6.32\ \mathrm{nm}^{-1}$, ו-$1/\kappa=0.158\ \mathrm{nm}$, כחצי
+          מחצי הרוחב: חדירה ניכרת לקירות. שקול: $1/\kappa=\frac{a}{\sqrt{z_0^2-z_1^2}}$.
+        wrongFeedback: 'בחוץ $V=0$: $\kappa=\sqrt{-2mE_1}/\hbar$ עם $E_1$ מסעיף ג.'
+        commonWrong:
+          - value: 0.282779369809
+            feedback: 'השתמשתם ב-$E_1+V_0$, האנרגיה מעל התחתית. בחוץ קובע $0-E_1=1.52\ \mathrm{eV}$.'
+            misconception: MC-c5-kappa-wrong-energy
+          - value: 0.0790687247818
+            feedback: 'זה $\frac{1}{2\kappa}$, אורך הדעיכה של $|\psi|^2$, לא של $\psi$.'
+            misconception: MC-c5-density-decay-length
+
+  - id: Q-5-exam-3
+    type: exam
+    title: שני בורות דלתא
+    prompt: >-
+      חלקיק במסה $m$ בפוטנציאל $V(x)=-\alpha\left[\delta(x-d)+\delta(x+d)\right]$, עם $\alpha>0$ ו-$d>0$. נסמן
+      $\kappa=\sqrt{-2mE}/\hbar$ ו-$g=\frac{2m\alpha}{\hbar^2}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-5.4-1, OBJ-5.4-3]
+        prompt: >-
+          גזרו את תנאי הקוונטיזציה $\kappa(1+\tanh\kappa d)=g$ למצב הזוגי ו-$\kappa(1+\coth\kappa d)=g$ למצב האי-זוגי.
+          הראו שהמצב הזוגי קיים תמיד, ושהאי-זוגי קיים אם ורק אם $gd>1$.
+        solution:
+          - kind: given
+            text: '$V=-\alpha[\delta(x-d)+\delta(x+d)]$, זוגי; מצב קשור ב-$E<0$.'
+          - kind: goal
+            text: 'שני התנאים, ותנאי הקיום של כל מצב.'
+          - kind: idea
+            text: >-
+              בין הדלתאות ומחוצה להן $V=0$, ולכן הפתרונות אקספוננטים. הפוטנציאל זוגי, ולכן כל מצב קשור זוגי או אי-זוגי,
+              ומספיק להתאים ב-$x=d$: רציפות של $\psi$ וקפיצה של $\psi'$.
+          - kind: theorem
+            text: 'תנאי הקפיצה בדלתא שב-$x=d$ (שיעור 5.4): $\psi''(d^+)-\psi''(d^-)=-g\,\psi(d)$.'
+          - kind: step
+            text: >-
+              זוגי: $\psi=A\cosh\kappa x$ ב-$|x|<d$ ו-$\psi=Be^{-\kappa|x|}$ ב-$|x|>d$. אי-זוגי: $A\sinh\kappa x$ בפנים
+              ו-$\pm Be^{-\kappa|x|}$ בחוץ.
+          - kind: computation
+            text: >-
+              זוגי: $A\cosh\kappa d=Be^{-\kappa d}$ ו-$\psi'(d^+)-\psi'(d^-)=-\kappa Be^{-\kappa d}-\kappa A\sinh\kappa d=-gA\cosh\kappa d$. מציבים
+              את הראשון בשני ומחלקים ב-$A\cosh\kappa d$: $\kappa+\kappa\tanh\kappa d=g$. אי-זוגי באותו אופן עם $\sinh$:
+              $\kappa+\kappa\coth\kappa d=g$.
+          - kind: step
+            text: >-
+              $f_e(\kappa)=\kappa(1+\tanh\kappa d)$ רציפה ועולה ממש מ-$0$ (ב-$\kappa\to0$) לאינסוף, ולכן לכל $g>0$ יש לה
+              פתרון יחיד: המצב הזוגי קיים תמיד.
+          - kind: step
+            text: >-
+              $f_o(\kappa)=\kappa+\kappa\coth\kappa d$. הפונקציה $y\coth y$ עולה (נגזרתה $\frac{\sinh y\cosh y-y}{\sinh^2y}>0$)
+              ושואפת ל-$1$ כש-$y\to0$, ולכן $f_o$ עולה ממש מ-$\frac1d$ לאינסוף. יש פתרון אם ורק אם $g>\frac1d$.
+          - kind: check
+            text: >-
+              $d\to\infty$: $\tanh,\coth\to1$ ושני התנאים נותנים $\kappa=\frac g2=\frac{m\alpha}{\hbar^2}$, בור בודד. $d\to0$:
+              $\kappa=g$, בור דלתא אחד בעוצמה $2\alpha$, והאי-זוגי נעלם.
+          - kind: result
+            text: >-
+              זוגי: $\kappa(1+\tanh\kappa d)=g$, פתרון יחיד לכל $g$. אי-זוגי: $\kappa(1+\coth\kappa d)=g$, קיים אם ורק אם
+              $\frac{2m\alpha d}{\hbar^2}>1$.
+        rubric:
+          - text: כותבים פתרונות זוגיים ואי-זוגיים בעזרת cosh, sinh ואקספוננט דועך, ומנמקים את השימוש בזוגיות
+            weight: 2
+          - text: מפעילים רציפות וקפיצה של הנגזרת ב-x = d עם הסימן והגורם 2m/ħ² הנכונים
+            weight: 4
+          - text: מוכיחים קיום ויחידות של הפתרון הזוגי במונוטוניות
+            weight: 2
+          - text: מוצאים את הגבול 1/d של אגף שמאל האי-זוגי ומסיקים את התנאי gd > 1
+            weight: 2
+
+      - label: ב
+        points: 4
+        type: mc
+        standalone: false
+        objectives: [OBJ-5.4-3]
+        prompt: >-
+          עכשיו שמים קיר אינסופי ב-$x=0$ ומשאירים רק את הבור $V=-\alpha\,\delta(x-d)$ ב-$x>0$. מה האנרגיה של המצב הקשור
+          (כשהוא קיים)?
+        choices:
+          - text: 'האנרגיה של המצב האי-זוגי של הבור הכפול'
+            correct: true
+            feedback: >-
+              נכון. המצב האי-זוגי מתאפס ב-$0$, ולכן ב-$x>0$ הוא פותר את בעיית הקיר; והוא קיים רק כש-$gd>1$.
+          - text: 'האנרגיה של המצב הזוגי של הבור הכפול'
+            feedback: 'המצב הזוגי שווה $A$ ב-$x=0$ ($\cosh0=1$), ואינו מקיים את תנאי הקיר $\psi(0)=0$.'
+            misconception: MC-c5-wall-image-even
+          - text: '$E=-\frac{m\alpha^2}{2\hbar^2}$, כמו בור דלתא בודד, כי הקיר רחוק מהבור'
+            feedback: 'הקיר מכריח $\psi(0)=0$ ומעלה את האנרגיה; כש-$gd<1$ אין מצב קשור בכלל.'
+            misconception: MC-c5-half-line-always-binds
+
+      - label: ג
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-5.4-2, OBJ-5.4-3]
+        prompt: >-
+          מה היחס בין האנרגיה של המצב הזוגי בגבול $d\to0$ לבין האנרגיה $E_0=-\frac{m\alpha^2}{2\hbar^2}$ של בור דלתא בודד?
+          תשובה מדויקת.
+        answer: 4
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. ב-$d\to0$ התנאי הזוגי נותן $\kappa=g=\frac{2m\alpha}{\hbar^2}$, פי 2 מבור בודד, והאנרגיה פי 4: שתי
+          הדלתאות התמזגו לבור אחד, $V=-2\alpha\,\delta(x)$.
+        wrongFeedback: 'הציבו $d=0$ ב-$\kappa(1+\tanh\kappa d)=g$ והשוו ל-$\kappa_0=\frac g2$.'
+        commonWrong:
+          - value: 2
+            feedback: 'העוצמה הוכפלה, אבל $E\propto\alpha^2$: הקשירה גדלה פי 4.'
+            misconception: MC-c5-energy-linear-in-strength
+
+      - label: ד
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-5.4-3]
+        prompt: >-
+          עבור אלקטרון עם $\alpha=0.200\ \mathrm{eV\,nm}$ ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$), מהו $d$ המינימלי
+          (חצי המרחק בין הבורות) שבו קיים המצב האי-זוגי, ב-nm? שלוש ספרות משמעותיות.
+        answer: 0.190499124896
+        unit: nm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $gd>1$ כלומר $d>\frac{\hbar^2}{2m\alpha}=\frac{0.0381}{0.200}\ \mathrm{nm}=0.190\ \mathrm{nm}$: כחצי אורך הדעיכה
+          $\frac{\hbar^2}{m\alpha}=0.381\ \mathrm{nm}$ של בור בודד.
+        wrongFeedback: '$d_{\min}=\frac1g=\frac{\hbar^2}{2m\alpha}=\frac{\hbar^2/2m}{\alpha}$.'
+        commonWrong:
+          - value: 0.380998249791
+            feedback: 'פי 2: חישבתם עם תנאי קפיצה בלי הגורם 2, $\psi''(d^+)-\psi''(d^-)=-\frac{m\alpha}{\hbar^2}\psi(d)$.'
+            misconception: MC-c5-jump-missing-2
+          - value: 0
+            feedback: 'המצב האי-זוגי אינו קיים לכל מרחק; מתחת לסף נשאר רק הזוגי.'
+            misconception: MC-c5-odd-state-always-exists

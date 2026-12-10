@@ -1,0 +1,389 @@
+# Chapter 3 — review questions over lessons 3.1–3.5, easy to hard, several combining lessons, some reaching back
+# to chapter 2 (eigenvalues, bases, functions of an operator, commuting operators) and to 1.5 (Stern–Gerlach).
+# Each names the lesson to go back to. Finite dimensions only.
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3-review-01
+    type: numeric
+    objectives: [OBJ-3.1-2, OBJ-2.4-1]
+    level: basic
+    prompt: >-
+      גודל נצפה מיוצג בבסיס $\ket1,\ket2$ במטריצה $\hat A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$, והמערכת במצב $\ket1$. מהי ההסתברות
+      שמדידת $\hat A$ תיתן $3$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac12$. הערכים העצמיים $3$ ו-$1$ עם $\frac{\ket1\pm\ket2}{\sqrt2}$, ו-$P(3)=\left|\frac{\bra1+\bra2}{\sqrt2}\ket1\right|^2=\tfrac12$.
+    wrongFeedback: >-
+      מצאו את הווקטור העצמי המנורמל של $3$, וחשבו את ריבוע המכפלה הפנימית שלו עם $\ket1$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\ket1$ הוא וקטור בסיס, אבל לא וקטור עצמי של $\hat A$: $\hat A\ket1=2\ket1+\ket2$. ההסתברויות נקבעות בבסיס העצמי.
+        misconception: MC-c3-born-wrong-basis
+      - value: 0.707106781187
+        feedback: '$\frac{1}{\sqrt2}$ היא האמפליטודה. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['חזרו לשיעור 3.1 (כלל בורן) ולשיעור 2.4 (ערכים עצמיים של מטריצה הרמיטית).']
+
+  - id: Q-3-review-02
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      עם $\hat A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$ והמצב $\ket1$, חשבו את אי-הוודאות $\Delta A$. תשובה מדויקת.
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\Delta A=1$. ישירות: $\langle\hat A\rangle=A_{11}=2$, $\langle\hat A^2\rangle=(\hat A^2)_{11}=5$, ו-$\sqrt{5-4}=1$. מההתפלגות: $3$ ו-$1$
+      בחצי-חצי, ממוצע $2$, סטיית תקן $1$.
+    wrongFeedback: >-
+      $\hat A^2=\begin{pmatrix}5&4\\4&5\end{pmatrix}$. חשבו $\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$.
+    commonWrong:
+      - value: 0.2360679775
+        feedback: '$\sqrt5-2$: הוצאתם שורש לפני החיסור. $\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$.'
+        misconception: MC-c3-variance-formula
+      - value: 0
+        feedback: >-
+          $\ket1$ אינו מצב עצמי של $\hat A$, ולכן הפיזור אינו $0$. האיבר $A_{11}=2$ הוא ערך התצפית, לא תוצאה ודאית, ו-$2$ אינו
+          אפילו ערך עצמי.
+        misconception: MC-c3-outcome-is-matrix-element
+    hints: ['חזרו לשיעור 3.2: ערך תצפית ואי-ודאות.']
+
+  - id: Q-3-review-03
+    type: twotier
+    objectives: [OBJ-3.2-3, OBJ-1.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      קרן של אטומים במצב ספין $\ket+$ נכנסת למכשיר שטרן-גרלך שמכוון לאורך x, ומתפצלת לשתי קרניים שוות. נכון או לא נכון:
+      עוד לפני המכשיר, לחצי מהאטומים היה $S_x=+\tfrac\hbar2$ ולחצי $S_x=-\tfrac\hbar2$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כל אטום במצב $\ket+=\frac{\ket{+_x}+\ket{-_x}}{\sqrt2}$, צירוף ולא ערבוב. לאטום אין ערך מוגדר של $S_x$ לפני המדידה;
+          המדידה נותנת כל תוצאה בהסתברות $\tfrac12$.
+      - text: נכון
+        feedback: >-
+          אילו כך היה, הקרן הייתה ערבוב של $\ket{\pm_x}$, ומדידת $\hat S_z$ עליה הייתה נותנת חצי-חצי. אבל הקרן נותנת $+\tfrac\hbar2$
+          ב-$\hat S_z$ בוודאות.
+        misconception: MC-c3-superposition-is-mixture
+    reasons:
+      - text: 'ערבוב של $\ket{+_x}$ ו-$\ket{-_x}$ חצי-חצי היה נותן $P(+)=\tfrac12$ במדידת $\hat S_z$, והקרן נותנת $P(+)=1$'
+        correct: true
+        feedback: >-
+          בדיוק. זה המבחן שמבחין בין צירוף לערבוב: מדידה בבסיס שבו הפאזה היחסית משנה.
+      - text: 'כל אטום "באמת" מצביע לאורך x או נגדו, והמכשיר רק מגלה איך'
+        feedback: >-
+          ספין שמצביע "באמת" לאורך $\pm x$ לא היה נותן $+\tfrac\hbar2$ בוודאות במדידת $\hat S_z$. אין לו גם $S_x$ מוגדר וגם $S_z$ מוגדר.
+        misconception: MC-c3-superposition-is-mixture
+      - text: 'המכשיר מכריח כל אטום לבחור, ולכן לפני המדידה לאטום היה ערך של $S_x$ שהמכשיר מפריע לו'
+        feedback: >-
+          המכשיר באמת משנה את המצב (קריסה), אבל זה לא אומר שהיה ערך קודם: אילו היה, הקרן הייתה ערבוב, והיא לא.
+        misconception: MC-c3-uncertainty-is-disturbance
+    hints: ['חזרו לשיעור 3.2 (צירוף מול ערבוב) ולשיעור 1.5 (שרשרת שטרן-גרלך).']
+
+  - id: Q-3-review-04
+    type: numeric
+    objectives: [OBJ-3.4-3, OBJ-3.5-1]
+    level: mid
+    prompt: >-
+      ספין חצי עם $\hat H=\omega\hat S_z$ מתחיל במצב $\ket{+_x}$. ברגע שבו $\omega t=\frac\pi3$ מודדים את $\hat S_x$. מהי ההסתברות לקבל
+      $+\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac34$. $\ket{\psi(t)}\simeq\frac{\ket++e^{i\omega t}\ket-}{\sqrt2}$, ו-$|\braket{+_x|\psi(t)}|^2=\left|\frac{1+e^{i\omega t}}{2}\right|^2=\cos^2\frac{\omega t}{2}=\cos^2\frac\pi6$.
+      בדיקה: $\langle\sigma_x\rangle=2P(+_x)-1=\tfrac12=\cos\frac\pi3$.
+    wrongFeedback: >-
+      התפתחו את $\ket{+_x}$ בבסיס העצמי של $\hat H$, וחשבו את המכפלה הפנימית עם $\ket{+_x}$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\ket{+_x}$ אינו מצב עצמי של $\hat H=\omega\hat S_z$, ולכן אינו סטציונרי: הספין נוקף ומתרחק מציר x.
+        misconception: MC-c3-superposition-stationary
+      - value: 0.25
+        feedback: >-
+          $\cos^2\frac\pi3$: הזווית בין הספין לציר x היא $\omega t=\frac\pi3$, וההסתברות היא $\cos^2$ של חצי הזווית.
+        misconception: MC-c3-spin-full-angle
+    hints: ['חזרו לשיעור 3.4 (פירוק לפי מצבים עצמיים) ולשיעור 3.5 (נקיפת ספין).']
+
+  - id: Q-3-review-05
+    type: expr
+    objectives: [OBJ-3.3-3, OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\cos\tfrac\alpha2\ket++\sin\tfrac\alpha2\ket-$, עם $0<\alpha<\tfrac\pi2$. כתבו את המכפלה $\Delta S_z\,\Delta S_x$ (בעזרת alpha,
+      hbar).
+    answer: 'hbar^2/8*sin(2*alpha)'
+    answerTex: '$\Delta S_z\,\Delta S_x=\frac\hbar2\sin\alpha\cdot\frac\hbar2\cos\alpha=\frac{\hbar^2}{8}\sin2\alpha$'
+    variables: [alpha, hbar]
+    domain: [0.1, 1.4]
+    correctFeedback: >-
+      נכון. $\langle\hat S_z\rangle=\frac\hbar2\cos\alpha$, $\langle\hat S_x\rangle=\frac\hbar2\sin\alpha$, ולכן $\Delta S_z=\frac\hbar2\sin\alpha$ ו-$\Delta S_x=\frac\hbar2\cos\alpha$.
+      החסם של רוברטסון לזוג הזה, $\frac\hbar2|\langle\hat S_y\rangle|$, הוא $0$, והמכפלה חיובית: אי-שוויון חזק.
+    wrongFeedback: >-
+      חשבו כל אי-ודאות בעזרת $\langle\hat S_i^2\rangle=\frac{\hbar^2}{4}$, וכפלו.
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $0$ הוא החסם, $\frac\hbar2|\langle\hat S_y\rangle|$, לא המכפלה. במצב הזה אף אחת משתי אי-הוודאויות אינה $0$.
+        misconception: MC-c3-robertson-always-saturated
+      - expr: 'hbar^2/4'
+        feedback: >-
+          $\frac{\hbar^2}{4}$ היה דורש $\Delta S_z=\Delta S_x=\frac\hbar2$, כלומר ספין לאורך y. כאן הספין במישור xz.
+        misconception: MC-c3-robertson-constant-bound
+    hints: ['חזרו לשיעור 3.3 (בדיקת רוברטסון לספין) ולשיעור 3.2 (ספין בכיוון כלשהו).']
+
+  - id: Q-3-review-06
+    type: mc
+    objectives: [OBJ-3.3-2, OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\hat A=\mathrm{diag}(1,1,2)$ ו-$\hat B=\mathrm{diag}(3,4,4)$ בבסיס $\ket1,\ket2,\ket3$. איזו טענה נכונה?
+    choices:
+      - text: 'אפשר למדוד את שניהם; זוג התוצאות $(a,b)$ קובע את המצב שאחרי המדידות, עד כדי פאזה'
+        correct: true
+        feedback: >-
+          נכון. הם מתחלפים, ולזוגות $(1,3)$, $(1,4)$, $(2,4)$ מתאים וקטור אחד: $\ket1$, $\ket2$, $\ket3$. כל אחד לבד מנוון; יחד הם
+          קבוצה שלמה של גדלים מתחלפים.
+      - text: 'מדידה של $\hat A$ לבדה קובעת את המצב שאחריה'
+        feedback: >-
+          תוצאה $1$ משאירה את המצב בכל מקום במרחב שנפרש על ידי $\ket1,\ket2$: ההיטל של המצב הקודם, לא וקטור בסיס מסוים.
+        misconception: MC-c3-degenerate-collapse-basis
+      - text: 'אי אפשר למדוד את שניהם: המדידה של $\hat B$ מוחקת את התוצאה של $\hat A$'
+        feedback: >-
+          $\hat A$ ו-$\hat B$ מתחלפים, ולכן מדידת $\hat B$ משאירה את המצב במרחב העצמי של התוצאה של $\hat A$. מדידה נוספת של $\hat A$
+          תיתן אותה תוצאה.
+        misconception: MC-c3-every-measurement-randomises
+      - text: 'כדי להסיר את הניוון של $\hat A$ צריך גודל שאינו מתחלף איתו'
+        feedback: >-
+          להפך: גודל שאינו מתחלף עם $\hat A$ היה הורס את התוצאה של $\hat A$. מסירים ניוון בעזרת גודל מתחלף, כמו $\hat B$, שמבחין בין
+          $\ket1$ ל-$\ket2$.
+        misconception: MC-c3-commuting-any-eigenbasis
+    hints: ['חזרו לשיעור 3.3 (גדלים תואמים) ולשיעור 2.5 (בסיס משותף והסרת ניוון).']
+
+  - id: Q-3-review-07
+    type: numeric
+    objectives: [OBJ-3.4-3, OBJ-3.5-2]
+    level: mid
+    prompt: >-
+      $\hat H=\begin{pmatrix}1&1\\1&1\end{pmatrix}\ \mathrm{eV}$ בבסיס $\ket1,\ket2$, והמערכת מתחילה ב-$\ket1$. מהו הרגע הראשון $t>0$ שבו היא
+      ב-$\ket2$ בוודאות? (ב-fs, שלוש ספרות משמעותיות)
+    answer: 1.033916924
+    unit: fs
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. הערכים העצמיים $0$ ו-$2\ \mathrm{eV}$ עם $\frac{\ket1\mp\ket2}{\sqrt2}$, ו-$P_2(t)=\sin^2\frac{(1\ \mathrm{eV})t}{\hbar}$. $P_2=1$ לראשונה
+      ב-$t=\frac{\pi\hbar}{2\ \mathrm{eV}}=\frac{\pi\cdot0.658212\ \mathrm{fs}}{2}\approx1.03\ \mathrm{fs}$.
+    wrongFeedback: >-
+      לכסנו את $\hat H$, כתבו את $\ket1$ בבסיס העצמי, והפאזה היחסית בין הרכיבים היא $e^{-i(2\ \mathrm{eV})t/\hbar}$. מעבר מלא כשהיא $-1$.
+    commonWrong:
+      - value: 2.067833848
+        feedback: >-
+          $\frac{\pi\hbar}{1\ \mathrm{eV}}$: ב-$\frac{(1\ \mathrm{eV})t}{\hbar}=\pi$ הסינוס בריבוע חזר ל-$0$. הפיצול $2\ \mathrm{eV}$ קובע פאזה
+          יחסית $\pi$ כבר בחצי מהזמן.
+        misconception: MC-c3-sin-squared-frequency
+      - value: 0.516958462
+        feedback: >-
+          $\frac{\pi\hbar}{4\ \mathrm{eV}}$: שמתם את הפיצול $2\ \mathrm{eV}$ בתוך $\sin^2$. אבל $P_2=\sin^2\frac{(1\ \mathrm{eV})t}{\hbar}$, חצי
+          מהפיצול, וברגע הזה $P_2=\sin^2\frac\pi4=\tfrac12$, לא $1$.
+        misconception: MC-c3-sin-squared-frequency
+    hints: ['חזרו לשיעור 3.4 (פתרון בבסיס העצמי) ולשיעור 3.5 (הסתברות מעבר).']
+
+  - id: Q-3-review-08
+    type: twotier
+    objectives: [OBJ-3.3-2, OBJ-3.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $[\hat A,\hat B]=0$. מודדים $\hat A$ ומקבלים $a$, מיד מודדים $\hat B$, ומיד שוב $\hat A$. נכון או לא נכון: המדידה השנייה של $\hat A$
+      נותנת $a$ בוודאות, לכל מצב התחלתי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. בדוגמה של $\hat A=\mathrm{diag}(1,1,2)$ ו-$\hat B$ שמחליף בין $\ket1$ ל-$\ket2$: מ-$\ket1$ המדידה של $\hat B$ מעבירה ל-$\frac{\ket1\pm\ket2}{\sqrt2}$,
+          מצב חדש, אבל עדיין עם $A=1$.
+      - text: לא נכון
+        feedback: >-
+          כשההיטלים מתחלפים, $\hat P_a\hat P_b\hat P_a\ket\psi=\hat P_b\hat P_a\ket\psi$: המצב אחרי מדידת $\hat B$ נשאר במרחב העצמי של $a$.
+        misconception: MC-c3-every-measurement-randomises
+    reasons:
+      - text: 'ההיטל העצמי $\hat P_b$ של $\hat B$ מתחלף עם $\hat P_a$, ולכן מעביר את המרחב העצמי של $a$ לעצמו'
+        correct: true
+        feedback: >-
+          בדיוק. מדידת $\hat B$ כן משנה את המצב, אבל בתוך המרחב העצמי של $a$, ושם $\hat A$ נותן $a$ בוודאות.
+      - text: 'מדידה של $\hat B$ אינה משנה את המצב, כי $\hat B$ מתחלף עם $\hat A$'
+        feedback: >-
+          היא כן משנה אותו: $\ket1$ עובר ל-$\frac{\ket1\pm\ket2}{\sqrt2}$ בדוגמה. מה שנשמר הוא רק השייכות למרחב העצמי של $a$.
+        misconception: MC-c3-no-collapse
+      - text: 'זה נכון רק כש-$a$ אינו מנוון; עם ניוון מדידת $\hat B$ יכולה להוציא את המצב מהמרחב העצמי'
+        feedback: >-
+          גם עם ניוון: $\hat B$ מעביר כל מרחב עצמי של $\hat A$ לעצמו. בניוון $\hat B$ יכול להזיז את המצב בתוך המרחב, וזה בדיוק מה
+          שקורה בדוגמה.
+        misconception: MC-c3-commuting-any-eigenbasis
+    hints: ['חזרו לשיעור 3.3 (מדידות של גדלים תואמים) ולשיעור 3.1 (המצב אחרי מדידה).']
+
+  - id: Q-3-review-09
+    type: expr
+    objectives: [OBJ-3.5-1, OBJ-3.2-2]
+    level: exam
+    prompt: >-
+      ספין חצי עם $\hat H=\omega\hat S_z$, $\omega>0$, מתחיל במצב $\cos\tfrac\alpha2\ket++\sin\tfrac\alpha2\ket-$ (ספין במישור xz בזווית $\alpha$
+      מציר z). כתבו את $\langle\hat S_x\rangle(t)$ (בעזרת alpha, omega, t, hbar).
+    answer: 'hbar/2*sin(alpha)*cos(omega*t)'
+    answerTex: '$\langle\hat S_x\rangle(t)=\frac\hbar2\sin\alpha\cos\omega t$'
+    variables: [alpha, omega, t, hbar]
+    domain: [0.3, 2]
+    correctFeedback: >-
+      נכון. אחרי הוצאת פאזה גלובלית הזווית האזימוטלית היא $\varphi=\omega t$, ו-$\langle\hat{\vec S}\rangle=\frac\hbar2(\sin\alpha\cos\omega t,\sin\alpha\sin\omega t,\cos\alpha)$:
+      סיבוב על חרוט סביב z, והרכיב לאורך z קבוע.
+    wrongFeedback: >-
+      $c_\pm(t)=c_\pm e^{\mp i\omega t/2}$, ו-$\langle\hat S_x\rangle=\hbar\,\mathrm{Re}(c_+^*c_-)$.
+    commonWrong:
+      - expr: 'hbar/2*sin(alpha)'
+        feedback: 'זה הערך ב-$t=0$. המצב אינו סטציונרי (אלא אם $\alpha=0$ או $\pi$), והספין נוקף.'
+        misconception: MC-c3-superposition-stationary
+      - expr: 'hbar/2*sin(alpha)*cos(omega*t/2)'
+        feedback: 'הפאזה היחסית היא $e^{i\omega t}$: התדירות $\omega$, לא $\frac\omega2$.'
+        misconception: MC-c3-precession-half-frequency
+      - expr: 'hbar/2*cos(omega*t)'
+        feedback: >-
+          זה נכון רק ל-$\alpha=\frac\pi2$. כך היה אילו כל הספין, באורך $\frac\hbar2$, היה מסתובב במישור xy, כלומר אילו הרכיב
+          לאורך השדה, $\frac\hbar2\cos\alpha$, לא היה נשמר. הוא נשמר, ורק הרכיב הניצב, באורך $\frac\hbar2\sin\alpha$, מסתובב על החרוט.
+        misconception: MC-c3-parallel-component-precesses
+    hints: ['חזרו לשיעור 3.5 (נקיפת ספין) ולשיעור 3.2 (ערכי תצפית של ספין בכיוון כלשהו).']
+
+  - id: Q-3-review-10
+    type: mc
+    objectives: [OBJ-3.4-2, OBJ-2.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat H$ הרמיטי ואינו תלוי בזמן, עם מצבים עצמיים $\ket n$ ואנרגיות $E_n$. מהו אופרטור ההתפתחות בזמן $\hat U(t)$?
+    choices:
+      - text: '$e^{-i\hat Ht/\hbar}=\sum_ne^{-iE_nt/\hbar}\ket n\bra n$'
+        correct: true
+        feedback: >-
+          נכון: פונקציה של אופרטור הרמיטי מחושבת על הערכים העצמיים בפירוק הספקטרלי (שיעור 2.4).
+      - text: '$e^{+i\hat Ht/\hbar}=\sum_ne^{+iE_nt/\hbar}\ket n\bra n$'
+        feedback: 'זה $\hat U(-t)=\hat U(t)^\dagger$, ההתפתחות אחורה בזמן. ממשוואת שרדינגר $i\hbar\dot c_n=E_nc_n$ יוצא $e^{-iE_nt/\hbar}$.'
+        misconception: MC-c3-evolution-sign
+      - text: 'המטריצה שאיבריה $e^{-iH_{jk}t/\hbar}$'
+        feedback: >-
+          אקספוננט של מטריצה אינו אקספוננט של האיברים. ב-$t=0$ המטריצה הזו מלאה באחדות, ולא מטריצת היחידה.
+        misconception: MC-c3-exp-entrywise
+      - text: '$\mathbb 1-\frac{i\hat Ht}{\hbar}$'
+        feedback: >-
+          זה רק האיבר הראשון של הטור, טוב לזמנים קצרים. הוא אינו אוניטרי: $(\mathbb 1+\frac{i\hat Ht}{\hbar})(\mathbb 1-\frac{i\hat Ht}{\hbar})=\mathbb 1+\frac{\hat H^2t^2}{\hbar^2}$.
+        misconception: MC-c3-norm-conserved-automatically
+    hints: ['חזרו לשיעור 3.4 (אופרטור ההתפתחות) ולשיעור 2.4 (פונקציה של אופרטור).']
+
+  - id: Q-3-review-11
+    type: numeric
+    objectives: [OBJ-3.2-2, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\frac{1}{\sqrt5}\left(\ket{+_x}+2\ket{-_x}\right)$, כאשר $\ket{\pm_x}=\frac{\ket+\pm\ket-}{\sqrt2}$. מהי ההסתברות שמדידת
+      $\hat S_z$ תיתן $+\tfrac\hbar2$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.9
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac{9}{10}$. $\braket{+|+_x}=\braket{+|-_x}=\tfrac{1}{\sqrt2}$, ולכן $\braket{+|\psi}=\frac{1+2}{\sqrt{10}}$ ו-$P(+)=\frac{9}{10}$.
+      האמפליטודות מתחברות בהתאבכות בונה.
+    wrongFeedback: >-
+      כתבו את המצב בבסיס $\ket\pm$: $\frac{1}{\sqrt{10}}\left(3\ket+-\ket-\right)$.
+    commonWrong:
+      - value: 0.2
+        feedback: '$\tfrac15=|c_{+x}|^2$ היא ההסתברות של $+x$ במדידת $\hat S_x$. במדידת $\hat S_z$ צריך את הרכיבים בבסיס z.'
+        misconception: MC-c3-born-wrong-basis
+      - value: 0.5
+        feedback: >-
+          $\tfrac15\cdot\tfrac12+\tfrac45\cdot\tfrac12$: חיברתם הסתברויות כאילו זה ערבוב של $\ket{+_x}$ ו-$\ket{-_x}$. בצירוף מחברים
+          אמפליטודות.
+        misconception: MC-c3-superposition-is-mixture
+    hints: ['חזרו לשיעור 3.2 (ספין בכיוונים שונים) ולשיעור 2.2 (מקדמים בבסיס).']
+
+  - id: Q-3-review-12
+    type: numeric
+    objectives: [OBJ-3.5-2, OBJ-3.1-3]
+    level: exam
+    prompt: >-
+      מולקולת אמוניה, $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ בבסיס $\ket L,\ket R$, מתחילה ב-$\ket L$. ברגע $t_1=\frac{\pi\hbar}{4A}$ מודדים
+      אם היא ב-$L$ או ב-$R$, וברגע $2t_1$ מודדים שוב. מהי ההסתברות ששתי המדידות ייתנו $L$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac14$. $P_L(t)=\cos^2\frac{At}{\hbar}$, ו-$P_L(t_1)=\cos^2\frac\pi4=\tfrac12$. אחרי שיצא $L$ המצב שוב $\ket L$, והשעון
+      מתחיל מחדש: עוד $\tfrac12$. בלי המדידה הראשונה $P_L(2t_1)=\cos^2\frac\pi2=0$.
+    wrongFeedback: >-
+      אחרי המדידה הראשונה המצב קורס ל-$\ket L$ (אם יצא $L$), וההתפתחות מתחילה ממנו מחדש. כפלו את שתי ההסתברויות.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $0$ היא $P_L(2t_1)$ בלי מדידה באמצע. המדידה ב-$t_1$ מחזירה את המצב ל-$\ket L$, ומשם הוא מתפתח מחדש.
+        misconception: MC-c3-no-collapse
+      - value: 0.5
+        feedback: >-
+          $\tfrac12$ היא ההסתברות של המדידה הראשונה בלבד, וגם ההסתברות המותנית של השנייה בהינתן שהראשונה נתנה $L$. השאלה
+          על הסדרה כולה: מכפלת שתיהן.
+        misconception: MC-c3-sequence-conditional-as-joint
+    hints: ['חזרו לשיעור 3.5 (מולקולת האמוניה) ולשיעור 3.1 (קריסת המצב וסדרת מדידות).']
+
+  - id: Q-3-review-13
+    type: rank
+    objectives: [OBJ-3.3-2, OBJ-3.1-3]
+    level: exam
+    prompt: >-
+      הוכחה: אם $[\hat A,\hat B]=0$, מדדנו $\hat A$ וקיבלנו $a$ ואחר כך מדדנו $\hat B$, אז מדידה נוספת של $\hat A$ נותנת $a$ בוודאות.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: first
+        label: 'אחרי המדידה הראשונה המצב $\ket{\psi_1}=\hat P_a\ket\psi/\lVert\hat P_a\ket\psi\rVert$, ולכן $\hat P_a\ket{\psi_1}=\ket{\psi_1}$.'
+      - id: commute
+        label: '$[\hat A,\hat B]=0$, ולכן יש בסיס עצמי משותף, וכל היטל עצמי $\hat P_b$ של $\hat B$ מתחלף עם $\hat P_a$.'
+      - id: second
+        label: 'אחרי מדידת $\hat B$ עם תוצאה $b$ המצב $\ket{\psi_2}\propto\hat P_b\ket{\psi_1}=\hat P_b\hat P_a\ket{\psi_1}=\hat P_a\hat P_b\ket{\psi_1}$.'
+      - id: inside
+        label: 'לכן $\hat P_a\ket{\psi_2}=\ket{\psi_2}$: המצב עדיין במרחב העצמי של $a$.'
+      - id: born
+        label: 'לפי כלל בורן $P(a)=\braket{\psi_2|\hat P_a|\psi_2}=\braket{\psi_2|\psi_2}=1$.'
+    order: [first, commute, second, inside, born]
+    correctFeedback: >-
+      נכון. הצעד המרכזי הוא החילוף של ההיטלים, שבא מהבסיס העצמי המשותף (שיעור 2.5). בלי חילוף, $\hat P_b\hat P_a\ne\hat P_a\hat P_b$
+      והמצב יכול לצאת מהמרחב העצמי, כמו ב-$\hat S_z$ ואחריו $\hat S_x$.
+    wrongFeedback: >-
+      התחילו מהמצב אחרי המדידה הראשונה, השתמשו בחילוף כדי להראות שמדידת $\hat B$ משאירה אותו במרחב העצמי של $a$, וסיימו בכלל בורן.
+    hints: ['חזרו לשיעור 3.3 (גדלים תואמים) ולשיעור 3.1 (קריסת המצב).']
+
+  - id: Q-3-review-14
+    type: multi
+    objectives: [OBJ-3.4-3, OBJ-3.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\hat H$ הרמיטי ואינו תלוי בזמן, והמערכת במצב כלשהו (לא בהכרח סטציונרי). אילו גדלים קבועים בזמן? סמנו את כולם.
+    choices:
+      - text: 'הנורמה $\braket{\psi(t)|\psi(t)}$'
+        correct: true
+        feedback: 'נכון: $\hat U(t)$ אוניטרי, כי $\hat H$ הרמיטי.'
+      - text: 'ההסתברות $P(E_n)$ של כל רמה'
+        correct: true
+        feedback: 'נכון: $|c_n(t)|^2=|c_n(0)e^{-iE_nt/\hbar}|^2=|c_n(0)|^2$.'
+      - text: '$\langle\hat H\rangle$ ו-$\Delta H$'
+        correct: true
+        feedback: 'נכון: שניהם נקבעים על ידי ההתפלגות $P(E_n)$, שקבועה.'
+      - text: '$\langle\hat A\rangle$ לכל גודל נצפה $\hat A$'
+        feedback: >-
+          רק לגדלים שמתחלפים עם $\hat H$. ב-$\frac{\ket{E_1}+\ket{E_2}}{\sqrt2}$ ערך התצפית של $\ket{E_1}\bra{E_2}+\ket{E_2}\bra{E_1}$ הוא
+          $\cos\frac{(E_2-E_1)t}{\hbar}$.
+        misconception: MC-c3-superposition-stationary
+      - text: 'הווקטור $\ket{\psi(t)}$ עצמו'
+        feedback: >-
+          אפילו במצב סטציונרי הווקטור צובר פאזה $e^{-iEt/\hbar}$; בצירוף גם הפאזות היחסיות משתנות.
+        misconception: MC-c3-stationary-is-frozen
+    hints: ['חזרו לשיעור 3.4: שימור הנורמה ופתרון בבסיס העצמי.']

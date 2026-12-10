@@ -1,0 +1,54 @@
+# Misconceptions first detected in lesson 1.4 (matter waves: de Broglie's hypothesis).
+- id: MC-c1-photon-formula-for-matter
+  title: מחשבים אורך גל של חלקיק בעל מסה כאילו היה פוטון
+  belief: >-
+    לאלקטרון של $100\ \mathrm{eV}$ יש $\lambda=\frac{hc}{K}=12.4\ \mathrm{nm}$, ואורך הגל הפוך לאנרגיה הקינטית.
+  truth: >-
+    $\lambda=\frac{h}{p}$ לכל חלקיק, אבל הקשר בין תנע לאנרגיה שונה: לפוטון $p=\frac{E}{c}$, ולחלקיק איטי בעל מסה
+    $p=\sqrt{2mK}$. לכן $\lambda=\frac{hc}{\sqrt{2mc^2K}}$, כ-$0.123\ \mathrm{nm}$ לאלקטרון של $100\ \mathrm{eV}$, ו-$\lambda\propto K^{-1/2}$.
+  remedy: { lesson: '1.4', label: 'אורך גל דה-ברויי' }
+
+- id: MC-c1-macroscopic-no-wavelength
+  title: לגופים מקרוסקופיים אין אורך גל
+  belief: >-
+    רק לחלקיקים זעירים יש תכונות גליות; לכדור או לאבק אין אורך גל דה-ברויי בכלל.
+  truth: >-
+    לכל גוף עם תנע $p$ יש $\lambda=\frac{h}{p}$. לכדור בייסבול זה כ-$10^{-34}\ \mathrm{m}$, קטן בעשרות סדרי גודל מכל סדק או
+    סריג, ולכן זווית העקיפה $\sim\frac{\lambda}{d}$ אינה ניתנת למדידה. ההבדל הוא בגודל, לא בעיקרון.
+  remedy: { lesson: '1.4', label: 'מתי תופעות גליות ניכרות' }
+
+- id: MC-c1-bragg-angle-from-normal
+  title: בתנאי בראג מודדים את הזווית מהאנך למישורים
+  belief: >-
+    ב-$2d\sin\theta=n\lambda$ הזווית $\theta$ היא זווית הפגיעה ביחס לאנך למישורי הגביש, כמו בחוק השבירה.
+  truth: >-
+    בתנאי בראג $\theta$ היא זווית הפגיעה ביחס למישורי הגביש עצמם (glancing angle). הפרש הדרך בין שני מישורים סמוכים
+    הוא $2d\sin\theta$ בזווית הזו; מהאנך הייתה יוצאת הזווית המשלימה $90^\circ-\theta$.
+  remedy: { lesson: '1.4', label: 'תנאי בראג' }
+
+- id: MC-c1-grating-vs-bragg
+  title: משתמשים בתנאי בראג עם 2d במקום בתנאי הסריג של שורות על פני השטח
+  belief: >-
+    בניסוי דייוויסון-גרמר תמיד $2D\sin\phi=\lambda$, כאשר $D$ המרחק בין שורות האטומים על פני השטח.
+  truth: >-
+    עבור שורות אטומים על פני השטח ופגיעה ניצבת, הפרש הדרך בין קרניים משתי שורות סמוכות הוא $D\sin\phi$, ולכן
+    $D\sin\phi=n\lambda$, כמו בסריג עקיפה. $2d\sin\theta$ הוא הפרש הדרך בין מישורי גביש מקבילים, עם $\theta$ ביחס למישורים.
+  remedy: { lesson: '1.4', label: 'ניסוי דייוויסון-גרמר' }
+
+- id: MC-c1-nonrelativistic-at-high-energy
+  title: משתמשים בתנע הלא-יחסותי גם כשהאנרגיה הקינטית אינה קטנה לעומת mc בריבוע
+  belief: >-
+    לאלקטרון של $100\ \mathrm{keV}$ במיקרוסקופ אלקטרונים $p=\sqrt{2mK}$, כמו לאלקטרון של $100\ \mathrm{eV}$.
+  truth: >-
+    $p=\sqrt{2mK}$ תקף רק כש-$K\ll mc^2$. ביחסות $(pc)^2=K^2+2Kmc^2$. ל-$K=100\ \mathrm{keV}$, שהם כחמישית מ-$m_ec^2=511\ \mathrm{keV}$,
+    הנוסחה הלא-יחסותית מגדילה את $\lambda$ בכ-$5\%$.
+  remedy: { lesson: '1.4', label: 'אורך גל דה-ברויי' }
+
+- id: MC-c1-one-wavelength-per-orbit
+  title: היקף מסלול בוהר ה-n-י שווה לאורך גל אחד של דה-ברויי
+  belief: >-
+    במסלול $n=2$ אורך הגל של האלקטרון שווה להיקף המסלול, $2\pi r_2$.
+  truth: >-
+    תנאי הגל העומד הוא $2\pi r_n=n\lambda$: על המסלול ה-$n$-י נכנסים בדיוק $n$ אורכי גל. לכן $\lambda=\frac{2\pi r_n}{n}=2\pi na_0$,
+    וזה שקול ל-$mvr=n\hbar$.
+  remedy: { lesson: '1.4', label: 'גל עומד על מסלול בוהר' }

@@ -1,0 +1,10 @@
+# Terms first defined in lesson 7.5 (time evolution and the classical limit).
+- id: correspondence-principle
+  term: עקרון ההתאמה
+  en: correspondence principle
+  definition: >-
+    העיקרון של בוהר שלפיו התורה הקוונטית מתלכדת עם הפיסיקה הקלאסית בגבול של מספרים קוונטיים גדולים. באוסצילטור:
+    הממוצע המקומי של $|\psi_n(x)|^2$ מתקרב, כש-$n$ גדל, להתפלגות הקלאסית $P_{\mathrm{cl}}(x)=\frac{1}{\pi\sqrt{A^2-x^2}}$
+    עם $A=\sqrt{(2n+1)\hbar/(m\omega)}$, ומצב קוהרנטי עם $|\alpha|\gg1$ נע כחלקיק קלאסי עם פיזור יחסי זניח.
+  reject: ['עיקרון ההתאמה']
+  lesson: '7.5'

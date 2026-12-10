@@ -1,0 +1,363 @@
+# Chapter 0 — exam questions at the level a 77318 student needs on day one (original questions, not from a
+# real exam). Each is worth 25 points in lettered parts, with at least one open part graded against a model
+# solution. Fourier convention: F(k) = (2 pi)^(-1/2) * integral f(x) e^{-ikx} dx.
+# Every number recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0-exam-1
+    type: exam
+    title: שני גלים בתוך מעטפת גאוסית
+    prompt: >-
+      נתונה הפונקציה $\psi(x)=A\,e^{-x^2/2b^2}\left(1+e^{iqx}\right)$, כאשר $A,b,q>0$. היא סכום של שני גלים, $e^{0}$
+      ו-$e^{iqx}$, בתוך מעטפת גאוסית משותפת, ו-$|\psi(x)|^2$ משמשת כצפיפות הסתברות של $x$.
+    parts:
+      - label: א
+        points: 9
+        type: open
+        objectives: [OBJ-0.1-2, OBJ-0.1-3]
+        prompt: >-
+          הראו ש-$|\psi(x)|^2=4A^2e^{-x^2/b^2}\cos^2\frac{qx}{2}$. היכן הצפיפות מתאפסת, ומה תפקיד הפאזה היחסית
+          בין שני הגלים?
+        solution:
+          - kind: given
+            text: '$\psi(x)=A\,e^{-x^2/2b^2}\left(1+e^{iqx}\right)$ עם $A,b,q>0$.'
+          - kind: goal
+            text: 'ביטוי ל-$|\psi|^2$, נקודות האפס, ותפקיד הפאזה היחסית $qx$.'
+          - kind: idea
+            text: >-
+              המעטפת ממשית וחיובית, ולכן $|\psi|^2=A^2e^{-x^2/b^2}\left|1+e^{iqx}\right|^2$. בסוגריים שני מחוברים
+              בערך מוחלט $1$ עם פאזה יחסית $\theta=qx$, שמשתנה לאורך $x$.
+          - kind: computation
+            text: >-
+              $\left|1+e^{i\theta}\right|^2=(1+e^{i\theta})(1+e^{-i\theta})=2+e^{i\theta}+e^{-i\theta}=2+2\cos\theta$.
+          - kind: step
+            text: >-
+              לפי $1+\cos\theta=2\cos^2\frac\theta2$: $|\psi|^2=A^2e^{-x^2/b^2}\cdot4\cos^2\frac{qx}{2}$.
+          - kind: step
+            text: >-
+              $\cos\frac{qx}{2}=0$ כש-$\frac{qx}{2}=\frac\pi2+n\pi$, כלומר $x_n=\frac{(2n+1)\pi}{q}$, $n$ שלם. שם
+              $e^{iqx}=-1$: שני הגלים בפאזה הפוכה ומבטלים זה את זה.
+          - kind: check
+            text: >-
+              ב-$x=0$ הגלים באותה פאזה, ו-$|\psi|^2=4A^2$, פי $4$ מכל גל לבד ולא פי $2$: התאבכות בונה. בממוצע על פני
+              תנודה $\cos^2$ שווה $\frac12$, ונשאר $2A^2e^{-x^2/b^2}$, סכום העוצמות.
+          - kind: result
+            text: >-
+              $|\psi|^2=4A^2e^{-x^2/b^2}\cos^2\frac{qx}{2}$; אפסים ב-$x_n=\frac{(2n+1)\pi}{q}$. הפאזה היחסית $qx$ יוצרת
+              פסי התאבכות במרווח $\frac{2\pi}{q}$ בתוך המעטפת הגאוסית.
+        rubric:
+          - text: כותבים |ψ|² כמכפלה ψψ*, ומוציאים את המעטפת הממשית
+            weight: 2
+          - text: מחשבים |1 + e^{iθ}|² = 2 + 2cos θ דרך הצמוד, עם איבר ההתאבכות
+            weight: 3
+          - text: מעבירים לצורה 4cos²(qx/2) ומוצאים את האפסים x = (2n+1)π/q
+            weight: 2
+          - text: מסבירים שהאפסים והשיאים נקבעים על ידי הפאזה היחסית qx בין שני הגלים
+            weight: 2
+
+      - label: ב
+        points: 9
+        type: expr
+        objectives: [OBJ-0.2-1, OBJ-0.3-1]
+        prompt: >-
+          מצאו את $A^2$ כך ש-$\int_{-\infty}^{\infty}|\psi(x)|^2dx=1$ (בעזרת b, q ו-pi). היעזרו ב-$\cos qx=\mathrm{Re}\,e^{iqx}$
+          ובהשלמה לריבוע.
+        answer: '1/(2*b*sqrt(pi)*(1 + exp(-q^2*b^2/4)))'
+        answerTex: '$A^2=\frac{1}{2b\sqrt\pi\left(1+e^{-q^2b^2/4}\right)}$'
+        variables: [b, q]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\int|\psi|^2dx=2A^2\left[\int e^{-x^2/b^2}dx+\int e^{-x^2/b^2}\cos qx\,dx\right]=2A^2\left[b\sqrt\pi+b\sqrt\pi\,e^{-q^2b^2/4}\right]$,
+          כי $\int e^{-x^2/b^2+iqx}dx=b\sqrt\pi\,e^{(iq)^2b^2/4}$.
+        wrongFeedback: >-
+          השתמשו ב-$|\psi|^2=2A^2e^{-x^2/b^2}(1+\cos qx)$, וב-$\int e^{-ax^2+\beta x}dx=\sqrt{\pi/a}\,e^{\beta^2/4a}$
+          עם $a=\frac1{b^2}$, $\beta=iq$.
+        commonWrong:
+          - expr: '1/(2*b*sqrt(pi))'
+            feedback: >-
+              השמטתם את איבר ההתאבכות $\int e^{-x^2/b^2}\cos qx\,dx=b\sqrt\pi\,e^{-q^2b^2/4}$. הוא זניח רק כש-$qb\gg1$.
+            misconception: MC-c0-relative-phase-irrelevant
+          - expr: '1/(2*b*sqrt(pi)*(1 + exp(-q^2*b^2/2)))'
+            feedback: >-
+              $\frac{\beta^2}{4a}=\frac{(iq)^2}{4/b^2}=-\frac{q^2b^2}{4}$, לא $-\frac{q^2b^2}{2}$.
+            misconception: MC-c0-complete-square-factor
+          - expr: '1/(2*b*sqrt(pi)*(1 + exp(q^2*b^2/4)))'
+            feedback: >-
+              $(iq)^2=-q^2$. עם סימן פלוס האיבר היה גדל עם $q$, אבל $|\cos qx|\le1$.
+            misconception: MC-c0-i-squared-plus
+
+      - label: ג
+        points: 7
+        type: twotier
+        objectives: [OBJ-0.1-3]
+        prompt: >-
+          נכון או לא נכון: כש-$qb\gg1$, הנרמול $A^2$ מתקרב לזה שהיה יוצא אילו פשוט חיברנו את העוצמות של שני הגלים,
+          $A^2\to\frac{1}{2b\sqrt\pi}$, ובכל זאת $|\psi|^2$ עדיין מתאפסת בנקודות $x_n$.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון. $e^{-q^2b^2/4}\to0$, ולכן $A^2\to\frac{1}{2b\sqrt\pi}$. מקומית פסי ההתאבכות נשארים: $\cos^2\frac{qx_n}{2}=0$.
+          - text: לא נכון
+            feedback: >-
+              שני חלקי הטענה נכונים. ב-$qb=6$: $e^{-9}\approx1.2\times10^{-4}$, והנרמול כמעט בדיוק של סכום העוצמות;
+              ובכל זאת $|\psi(x_n)|^2=0$.
+            misconception: MC-c0-relative-phase-irrelevant
+        reasons:
+          - text: 'איבר ההתאבכות $\cos qx$ מתנדנד פעמים רבות בתוך המעטפת, והאינטגרל שלו מתבטל; הפאזה היחסית עדיין קובעת את הצפיפות בכל נקודה'
+            correct: true
+            feedback: >-
+              בדיוק. ההתאבכות נעלמת מהאינטגרל, לא מהצפיפות. מכשיר שמודד ברזולוציה גסה מ-$\frac{2\pi}{q}$ יראה רק את
+              הממוצע, סכום העוצמות.
+          - text: 'כש-$q$ גדול הפאזה היחסית מפסיקה להשפיע, ופסי ההתאבכות נעלמים'
+            feedback: >-
+              הפסים לא נעלמים: $|\psi|^2=4A^2e^{-x^2/b^2}\cos^2\frac{qx}{2}$ מתאפסת ב-$x_n$ לכל $q$. רק הממוצע שלהם על
+              פני הרבה פסים שווה לסכום העוצמות.
+            misconception: MC-c0-relative-phase-irrelevant
+          - text: 'הנרמול לא תלוי בפאזות, כי $|e^{iqx}|=1$'
+            feedback: >-
+              $|e^{iqx}|=1$ אומר שכל גל לבד תורם אותו דבר, אבל האיבר המעורב תלוי בפאזה היחסית: עבור $qb$ קטן
+              $A^2\approx\frac{1}{4b\sqrt\pi}$, חצי מהערך בגבול השני.
+            misconception: MC-c0-global-phase-matters
+
+  - id: Q-0-exam-2
+    type: exam
+    title: קופסה צרה, פונקציית הדלתא והתמרת פורייה
+    prompt: >-
+      לכל $a>0$ נגדיר $f_a(x)=\frac{1}{2a}$ עבור $|x|<a$ ו-$f_a(x)=0$ אחרת. ההתמרה היא
+      $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$.
+    parts:
+      - label: א
+        points: 6
+        type: expr
+        objectives: [OBJ-0.4-1]
+        prompt: 'חשבו את $\tilde f_a(k)$ עבור $k\ne0$ (בעזרת k, a ו-pi).'
+        answer: 'sin(k*a)/(sqrt(2*pi)*k*a)'
+        answerTex: '$\tilde f_a(k)=\frac{1}{\sqrt{2\pi}}\,\frac{\sin ka}{ka}$'
+        variables: [k, a]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\frac{1}{\sqrt{2\pi}}\cdot\frac{1}{2a}\int_{-a}^ae^{-ikx}dx=\frac{1}{\sqrt{2\pi}}\cdot\frac{1}{2a}\cdot\frac{2\sin ka}{k}$.
+        wrongFeedback: 'חשבו $\int_{-a}^ae^{-ikx}dx=\frac{2\sin ka}{k}$ והכפילו בגובה $\frac{1}{2a}$ ובגורם $\frac{1}{\sqrt{2\pi}}$.'
+        commonWrong:
+          - expr: 'sin(k*a)/(k*a)'
+            feedback: 'חסר הגורם $\frac{1}{\sqrt{2\pi}}$ שבהגדרה.'
+            misconception: MC-c0-fourier-prefactor
+          - expr: 'sin(k*a)/(sqrt(2*pi)*k)'
+            feedback: >-
+              זו ההתמרה של קופסה בגובה $\frac12$, בלי הגורם $\frac1a$. הגובה $\frac{1}{2a}$ הוא מה שמנרמל את הקופסה
+              לשטח $1$.
+            misconception: MC-c0-delta-height-one
+
+      - label: ב
+        points: 10
+        type: open
+        objectives: [OBJ-0.3-2, OBJ-0.4-2]
+        prompt: >-
+          הראו ש-$\int f_a(x)g(x)\,dx\to g(0)$ כש-$a\to0^+$ לכל $g$ רציפה, וש-$\tilde f_a(k)\to\frac{1}{\sqrt{2\pi}}$
+          לכל $k$. הסיקו בעזרת ההתמרה ההפוכה ש-$\delta(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk$.
+        solution:
+          - kind: given
+            text: '$f_a=\frac{1}{2a}$ על $(-a,a)$ ואפס מחוץ לו; $g$ רציפה; $\tilde f_a(k)=\frac{\sin ka}{\sqrt{2\pi}\,ka}$ מסעיף א.'
+          - kind: goal
+            text: 'שני הגבולות, ומהם הייצוג $\delta(x)=\frac{1}{2\pi}\int e^{ikx}dk$.'
+          - kind: idea
+            text: >-
+              $f_a$ היא ממוצע על קטע שמצטמצם, ולכן היא מתכנסת לדלתא. מה שמתקבל מההתמרה שלה בגבול הוא ההתמרה של
+              הדלתא, וההתמרה ההפוכה מחזירה את הדלתא כאינטגרל של גלים מישוריים.
+          - kind: theorem
+            text: >-
+              משפט הערך הממוצע לאינטגרלים: ל-$g$ רציפה ב-$[-a,a]$ יש $c_a\in[-a,a]$ עם $\frac{1}{2a}\int_{-a}^ag\,dx=g(c_a)$.
+          - kind: step
+            text: >-
+              לכן $\int f_ag\,dx=g(c_a)$, ו-$|c_a|\le a\to0$. מרציפות $g$ ב-$0$: $g(c_a)\to g(0)$. זו תכונת הסינון:
+              $f_a\to\delta$.
+          - kind: computation
+            text: >-
+              עבור $k$ קבוע, $u=ka\to0$ ו-$\frac{\sin u}{u}\to1$, ולכן $\tilde f_a(k)\to\frac{1}{\sqrt{2\pi}}$ (וב-$k=0$
+              הערך $\frac{1}{\sqrt{2\pi}}\int f_a=\frac{1}{\sqrt{2\pi}}$ לכל $a$).
+          - kind: step
+            text: >-
+              אותו ערך נותנת תכונת הסינון ישירות: $\frac{1}{\sqrt{2\pi}}\int\delta(x)e^{-ikx}dx=\frac{1}{\sqrt{2\pi}}e^{0}$.
+              ההתמרה של $\delta$ היא הקבוע $\frac{1}{\sqrt{2\pi}}$: כל מספרי הגל במשקל שווה.
+          - kind: computation
+            text: >-
+              ההתמרה ההפוכה של הקבוע: $\delta(x)=\frac{1}{\sqrt{2\pi}}\int\frac{1}{\sqrt{2\pi}}e^{ikx}dk=\frac{1}{2\pi}\int e^{ikx}dk$.
+          - kind: check
+            text: >-
+              יחידות: ל-$k$ יחידות $1/[x]$, ולכן ל-$\int e^{ikx}dk$ יחידות $1/[x]$, כמו לדלתא. ונרמול: לכל $a$,
+              $\sqrt{2\pi}\,\tilde f_a(0)=\int f_a\,dx=1$, ואותו ערך נותן הגבול, $\sqrt{2\pi}\cdot\frac{1}{\sqrt{2\pi}}=1=\int\delta\,dx$.
+          - kind: result
+            text: >-
+              $f_a\to\delta$, $\tilde f_a\to\frac{1}{\sqrt{2\pi}}$, ו-$\delta(x)=\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk$
+              (במובן של גבול, דרך אינטגרלים מול פונקציות רציפות).
+        rubric:
+          - text: משתמשים במשפט הערך הממוצע (או בחסם רציפות) כדי להראות ∫f_a g → g(0)
+            weight: 3
+          - text: מראים ש-sin(ka)/(ka) → 1 לכל k קבוע ומסיקים את גבול ההתמרה
+            weight: 2
+          - text: מזהים את הגבול כהתמרה של δ (גם מתכונת הסינון)
+            weight: 2
+          - text: מפעילים את ההתמרה ההפוכה ומקבלים את הגורם 1/2π
+            weight: 2
+          - text: בודקים יחידות או נרמול
+            weight: 1
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-0.4-3]
+        prompt: >-
+          כאשר $x$ נמדד בננומטרים ו-$a=0.05\ \mathrm{nm}$, באיזה $k>0$ מתאפסת $\tilde f_a$ בפעם הראשונה? (ב-$\mathrm{nm^{-1}}$;
+          תשובה מדויקת, למשל בכתיב 5pi או 100)
+        answer: 62.8318530718
+        unit: 'nm⁻¹'
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $k_1=\frac{\pi}{a}=20\pi\approx62.8\ \mathrm{nm^{-1}}$. קופסה צרה פי $10$ הייתה מזיזה את האפס פי $10$
+          החוצה: כך מתרחבת ההתמרה לקבוע בגבול.
+        wrongFeedback: '$\sin ka=0$ בפעם הראשונה ב-$ka=\pi$.'
+        commonWrong:
+          - value: 0.157079632679
+            feedback: >-
+              $\pi a$ היה אומר שקופסה צרה נותנת התמרה צרה. האפס ב-$k=\frac\pi a$: יחידות $\mathrm{nm^{-1}}$, ככל שהקופסה
+              צרה יותר הוא רחוק יותר.
+            misconception: MC-c0-fourier-width-same
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-0.4-2]
+        prompt: 'נכון או לא נכון: $\int_{-\infty}^{\infty}f_a(x)^2dx$ נשאר חסום כש-$a\to0^+$.'
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: 'נכון. $\int f_a^2dx=\frac{1}{4a^2}\cdot2a=\frac{1}{2a}\to\infty$.'
+          - text: נכון
+            feedback: >-
+              $\int f_a\,dx=1$ לכל $a$, אבל $\int f_a^2dx=\frac{1}{2a}$ מתבדר: הגובה גדל כמו $\frac1a$ והריבוע כמו $\frac{1}{a^2}$.
+            misconception: MC-c0-parseval-no-square
+        reasons:
+          - text: 'לפי פרסבל $\int f_a^2dx=\int|\tilde f_a|^2dk$, ו-$|\tilde f_a|^2\to\frac{1}{2\pi}$ בכל $k$: השטח מתחת לקבוע אינסופי'
+            correct: true
+            feedback: >-
+              בדיוק. ריבוע של דלתא אינו מוגדר; דלתא, כמו גל מישורי, אינה צפיפות של פונקציה שאפשר לנרמל בריבוע.
+          - text: '$\int f_a\,dx=1$ לכל $a$, ולכן גם האינטגרל של הריבוע חסום'
+            feedback: >-
+              $\int f$ ו-$\int f^2$ מתנהגים אחרת: $\int f_a=1$, $\int f_a^2=\frac{1}{2a}$.
+            misconception: MC-c0-parseval-no-square
+
+  - id: Q-0-exam-3
+    type: exam
+    title: צפיפות עם חור באמצע
+    prompt: >-
+      צפיפות ההסתברות של משתנה $x$ היא $\rho(x)=C\,x^2e^{-x^2/b^2}$ על כל הישר, עם $b>0$.
+    parts:
+      - label: א
+        points: 6
+        type: expr
+        objectives: [OBJ-0.2-1, OBJ-0.3-1]
+        prompt: 'מצאו את קבוע הנרמול $C$ (בעזרת b ו-pi).'
+        answer: '2/(sqrt(pi)*b^3)'
+        answerTex: '$C=\frac{2}{\sqrt\pi\,b^3}$'
+        variables: [b]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$ עם $a=\frac{1}{b^2}$ נותן $\frac{\sqrt\pi}{2}b^3$, ו-$C$ הוא
+          ההפכי.
+        wrongFeedback: 'השתמשו ב-$\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$ עם $a=\frac{1}{b^2}$.'
+        commonWrong:
+          - expr: 'sqrt(pi)*b^3/2'
+            feedback: 'זה האינטגרל עצמו; קבוע הנרמול הוא ההפכי שלו.'
+            misconception: MC-c0-normalise-multiply
+          - expr: '2/(pi*b^3)'
+            feedback: 'האינטגרל הגאוסי נותן $\sqrt\pi$, לא $\pi$.'
+            misconception: MC-c0-gaussian-no-sqrt
+
+      - label: ב
+        points: 10
+        type: open
+        objectives: [OBJ-0.2-2, OBJ-0.3-1]
+        prompt: >-
+          חשבו את $\langle x\rangle$, את $\langle x^2\rangle$ ואת סטיית התקן $\sigma$. השוו ל-$\sigma$ של הגאוסיאן
+          $\frac{1}{b\sqrt\pi}e^{-x^2/b^2}$ והסבירו את ההבדל.
+        solution:
+          - kind: given
+            text: '$\rho(x)=Cx^2e^{-x^2/b^2}$ עם $C=\frac{2}{\sqrt\pi\,b^3}$ מסעיף א.'
+          - kind: goal
+            text: '$\langle x\rangle$, $\langle x^2\rangle$, $\sigma$, והשוואה לגאוסיאן.'
+          - kind: idea
+            text: >-
+              $\rho$ זוגית, ולכן $\langle x\rangle=0$. את $\langle x^2\rangle=C\int x^4e^{-ax^2}dx$ נותנת גזירה שנייה של
+              האינטגרל הגאוסי לפי $a$.
+          - kind: step
+            text: '$x\rho(x)$ אי-זוגית ודועכת מהר, ולכן $\langle x\rangle=\int x\rho\,dx=0$.'
+          - kind: computation
+            text: >-
+              $\int x^4e^{-ax^2}dx=\frac{d^2}{da^2}\left(\sqrt\pi\,a^{-1/2}\right)=\frac34\sqrt\pi\,a^{-5/2}$, ועם
+              $a=\frac{1}{b^2}$: $\frac{3\sqrt\pi}{4}b^5$.
+          - kind: computation
+            text: >-
+              $\langle x^2\rangle=\frac{2}{\sqrt\pi b^3}\cdot\frac{3\sqrt\pi}{4}b^5=\frac32b^2$, ולכן
+              $\sigma=\sqrt{\frac32}\,b=\frac{\sqrt6}{2}b\approx1.22\,b$.
+          - kind: check
+            text: >-
+              לגאוסיאן $\frac{1}{b\sqrt\pi}e^{-x^2/b^2}$: $\sigma=\frac{b}{\sqrt2}\approx0.71\,b$. הגורם $x^2$ מאפס את
+              הצפיפות במרכז ודוחף את ההסתברות החוצה, לשיאים ב-$x=\pm b$ (מ-$\rho'=0$), ולכן הפיזור גדול יותר.
+              יחידות: $\sigma$ ביחידות של $b$.
+          - kind: result
+            text: '$\langle x\rangle=0$, $\langle x^2\rangle=\frac32b^2$, $\sigma=\sqrt{3/2}\,b$, גדולה פי $\sqrt3$ מזו של הגאוסיאן.'
+        rubric:
+          - text: מנמקים ⟨x⟩ = 0 בזוגיות של ρ
+            weight: 2
+          - text: מחשבים את ∫x⁴e^{−ax²}dx בגזירה לפי פרמטר (או באינטגרציה בחלקים)
+            weight: 3
+          - text: מקבלים ⟨x²⟩ = 3b²/2 ו-σ = √(3/2)·b
+            weight: 3
+          - text: משווים ל-b/√2 של הגאוסיאן ומסבירים בהזזת ההסתברות מהמרכז
+            weight: 2
+
+      - label: ג
+        points: 4
+        type: multi
+        objectives: [OBJ-0.2-2, OBJ-0.2-3]
+        prompt: 'סמנו את כל הטענות הנכונות על $\rho(x)=Cx^2e^{-x^2/b^2}$.'
+        choices:
+          - text: '$\rho(0)=0$, אף על פי ש-$\langle x\rangle=0$'
+            correct: true
+            feedback: 'נכון: הממוצע הוא ממוצע, לא ערך סביר; כאן הוא דווקא בנקודה שבה הצפיפות אפס.'
+          - text: 'הערכים הסבירים ביותר (שיאי הצפיפות) הם $x=\pm b$'
+            correct: true
+            feedback: 'נכון: $\frac{d}{dx}\left(x^2e^{-x^2/b^2}\right)=2x\left(1-\frac{x^2}{b^2}\right)e^{-x^2/b^2}=0$ ב-$x=\pm b$ (וב-$0$, שם מינימום).'
+          - text: '$\sigma>0$, ולכן מדידות חוזרות נותנות ערכים שונים'
+            correct: true
+            feedback: 'נכון: סטיית תקן חיובית פירושה פיזור בתוצאות.'
+          - text: 'מדידה בודדת נותנת לרוב ערך קרוב ל-$0$, הממוצע'
+            feedback: >-
+              ההפך: ליד $0$ הצפיפות כמעט אפס. ההסתברות לקטע $|x|<0.1b$ היא כ-$7.5\times10^{-4}$ בלבד.
+            misconception: MC-c0-mean-is-outcome
+          - text: 'מאחר ש-$\langle x\rangle=0$, גם $\sigma=0$'
+            feedback: '$\sigma=\sqrt{3/2}\,b$ (סעיף ב). ממוצע אפס אינו פיזור אפס.'
+            misconception: MC-c0-std-zero-mean-zero
+
+      - label: ד
+        points: 5
+        type: numeric
+        objectives: [OBJ-0.3-3]
+        prompt: >-
+          עבור $b=1$ נגדיר $y=x^2$. צפיפות ההסתברות של $y$ היא $\rho_y(y)=\int_{-\infty}^{\infty}\rho(x)\,\delta(y-x^2)\,dx$.
+          חשבו את $\rho_y(1)$. תשובה מדויקת (למשל בכתיב 1/e, 2/sqrt(pi) או e^(-2)).
+        answer: 0.415107497421
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{2}{\sqrt\pi\,e}$. $\delta(1-x^2)$ מתרכזת ב-$x=\pm1$ עם $|g'(\pm1)|=2$:
+          $\rho_y(1)=\frac{\rho(1)+\rho(-1)}{2}=\rho(1)=Ce^{-1}=\frac{2}{\sqrt\pi}e^{-1}$. בכלל $\rho_y(y)=\frac{2}{\sqrt\pi}\sqrt y\,e^{-y}$,
+          ובדיקה: $\int_0^\infty\rho_y\,dy=1$.
+        wrongFeedback: '$\delta(y-x^2)=\frac{\delta(x-\sqrt y)+\delta(x+\sqrt y)}{2\sqrt y}$.'
+        commonWrong:
+          - value: 0.207553748711
+            feedback: 'רק השורש $x=1$. גם $x=-1$ נותן $y=1$, ותורם אותו דבר.'
+            misconception: MC-c0-delta-g-one-root
+          - value: 0.830214994842
+            feedback: 'שני השורשים, אבל בלי לחלק ב-$|g''(\pm1)|=2$.'
+            misconception: MC-c0-delta-scaling

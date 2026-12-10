@@ -1,0 +1,488 @@
+# Lesson 2.3 — linear operators.
+# Objectives (src/course.ts):
+#   OBJ-2.3-1  represent a linear operator as a matrix in a given basis and compute its action on a state
+#   OBJ-2.3-2  compute the Hermitian adjoint of an operator, of a product and of a ket-bra
+#   OBJ-2.3-3  compute the commutator of two operators and use commutator identities
+#   OBJ-2.3-4  recognise Hermitian, unitary and projection operators by their properties
+# {|1>,|2>} is an orthonormal basis; A_mn = <m|A|n> (row m, column n). Z = diag(1,-1) and X = [[0,1],[1,0]] are
+# written out as matrices (their spin names come in chapter 3). No eigenvalues yet (2.4).
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.3-columns-meaning
+    type: mc
+    objectives: [OBJ-2.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $A$ היא המטריצה של האופרטור $\hat A$ בבסיס אורתונורמלי $\{\ket{n}\}$, עם $A_{mn}=\braket{m|\hat A|n}$. מה רשום
+      בעמודה ה-$n$ של $A$?
+    choices:
+      - text: 'הרכיבים של הקט $\hat A\ket{n}$ בבסיס'
+        correct: true
+        feedback: >-
+          נכון. $\hat A\ket{n}=\sum_m\ket{m}\braket{m|\hat A|n}=\sum_mA_{mn}\ket{m}$: האיברים $A_{1n},A_{2n},\dots$ של העמודה
+          ה-$n$ הם המקדמים של $\hat A\ket{n}$.
+      - text: 'הרכיבים של $\hat A\ket{n}$, אבל כתובים בשורה ה-$n$'
+        feedback: >-
+          $A_{mn}$ נמצא בשורה $m$ ובעמודה $n$. המקדמים של $\hat A\ket{n}$ הם $A_{mn}$ עם $n$ קבוע, כלומר עמודה. כתיבה
+          בשורות נותנת את המטריצה המשוחלפת, אופרטור אחר.
+        misconception: MC-c2-row-column-swap
+      - text: 'האיבר $\braket{n|\hat A|n}$ בשורה ה-$n$, ואפסים בשאר העמודה'
+        feedback: >-
+          זה נכון רק כש-$\hat A\ket{n}$ כפולה של $\ket{n}$. בדרך כלל $\hat A$ מעביר את $\ket{n}$ גם לכיוונים אחרים: ל-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$
+          מתקיים $X\ket{1}=\ket{2}$, והעמודה הראשונה היא $\begin{pmatrix}0\\ 1\end{pmatrix}$, עם אפס דווקא על האלכסון.
+      - text: 'המכפלות הפנימיות $\braket{n|m}$'
+        feedback: >-
+          בבסיס אורתונורמלי $\braket{n|m}=\delta_{nm}$: זו המטריצה של $\hat 1$, ואין בה שום מידע על $\hat A$.
+    hints: ['פרקו את $\hat A\ket{n}$ בעזרת יחס השלמות.']
+
+  - id: Q-2.3-matrix-from-action
+    type: mc
+    objectives: [OBJ-2.3-1]
+    level: basic
+    prompt: >-
+      אופרטור לינארי פועל כך: $\hat A\ket{1}=\ket{1}+i\ket{2}$ ו-$\hat A\ket{2}=2\ket{1}$. מהי המטריצה שלו בבסיס
+      $\{\ket{1},\ket{2}\}$?
+    choices:
+      - text: '$\begin{pmatrix}1&2\\ i&0\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. העמודה הראשונה היא $\hat A\ket{1}\to\begin{pmatrix}1\\ i\end{pmatrix}$ והשנייה $\hat A\ket{2}\to\begin{pmatrix}2\\ 0\end{pmatrix}$.
+          בדיקה: $A_{21}=\braket{2|\hat A|1}=i$.
+      - text: '$\begin{pmatrix}1&i\\ 2&0\end{pmatrix}$'
+        feedback: >-
+          כתבתם את $\hat A\ket{1}$ בשורה. אז $A_{12}=i$, אבל $\braket{1|\hat A|2}=\braket{1|2\cdot1}=2$. התמונות של וקטורי
+          הבסיס הן עמודות.
+        misconception: MC-c2-row-column-swap
+      - text: '$\begin{pmatrix}1&-i\\ 2&0\end{pmatrix}$'
+        feedback: >-
+          זו $A^\dagger$, המשוחלפת והצמודה. $\braket{2|\hat A|1}=i$ צריך לשבת בשורה $2$, עמודה $1$, כמו שהוא.
+        misconception: MC-c2-adjoint-half
+      - text: '$\begin{pmatrix}1&2\\ -i&0\end{pmatrix}$'
+        feedback: >-
+          $\braket{2|\hat A|1}=\braket{2|\left(\ket{1}+i\ket{2}\right)}=i$, בלי צמוד: המקדם בקט יוצא כמו שהוא.
+        misconception: MC-c2-inner-product-symmetric
+    hints: ['$A_{mn}=\braket{m|\hat A|n}$; העמודה ה-$n$ היא $\hat A\ket{n}$.']
+
+  - id: Q-2.3-action-norm
+    type: numeric
+    objectives: [OBJ-2.3-1]
+    level: basic
+    prompt: >-
+      עם האופרטור $\hat A\ket{1}=\ket{1}+i\ket{2}$, $\hat A\ket{2}=2\ket{1}$, ועם $\ket{\psi}=\ket{1}+2\ket{2}$, חשבו את
+      $\lVert\hat A\psi\rVert^2$, ריבוע הנורמה של $\hat A\ket{\psi}$. תשובה מדויקת.
+    answer: 26
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. מלינאריות $\hat A\ket{\psi}=\hat A\ket{1}+2\hat A\ket{2}=5\ket{1}+i\ket{2}$, ו-$|5|^2+|i|^2=26$. במטריצות:
+      $\begin{pmatrix}1&2\\ i&0\end{pmatrix}\begin{pmatrix}1\\ 2\end{pmatrix}=\begin{pmatrix}5\\ i\end{pmatrix}$.
+    wrongFeedback: >-
+      הפעילו את $\hat A$ על כל מחובר: $\hat A\ket{\psi}=\hat A\ket{1}+2\hat A\ket{2}$, ואז חשבו $\sum_k|\cdot|^2$.
+    commonWrong:
+      - value: 9
+        feedback: >-
+          $9$ יוצא מהמטריצה המשוחלפת $\begin{pmatrix}1&i\\ 2&0\end{pmatrix}$: $\begin{pmatrix}1+2i\\ 2\end{pmatrix}$ ו-$5+4$.
+          התמונה של $\ket{1}$ היא העמודה הראשונה, לא השורה.
+        misconception: MC-c2-row-column-swap
+      - value: 24
+        feedback: >-
+          $5^2+i^2=24$: ריבעתם את הרכיב $i$ בלי ערך מוחלט. $|i|^2=1$.
+        misconception: MC-c2-norm-without-modulus
+    hints: ['$\hat A\ket{\psi}=5\ket{1}+i\ket{2}$.']
+
+  - id: Q-2.3-adjoint-matrix
+    type: mc
+    objectives: [OBJ-2.3-2]
+    level: basic
+    prompt: >-
+      מהו הצמוד ההרמיטי $A^\dagger$ של $A=\begin{pmatrix}1&2i\\ 3&1+i\end{pmatrix}$?
+    choices:
+      - text: '$\begin{pmatrix}1&3\\ -2i&1-i\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $(A^\dagger)_{mn}=A_{nm}^*$: משחלפים ($2i$ עובר לשורה $2$, עמודה $1$) ומצמידים ($2i\to-2i$, $1+i\to1-i$).
+      - text: '$\begin{pmatrix}1&3\\ 2i&1+i\end{pmatrix}$'
+        feedback: >-
+          זו רק המשוחלפת $A^{T}$. הצמוד ההרמיטי גם מצמיד כל איבר, כדי ש-$\braket{\phi|\hat A^\dagger|\psi}=\braket{\psi|\hat A|\phi}^*$.
+        misconception: MC-c2-adjoint-half
+      - text: '$\begin{pmatrix}1&-2i\\ 3&1-i\end{pmatrix}$'
+        feedback: >-
+          זו רק $A^*$, הצמודה בלי שחלוף. צריך גם להחליף שורות בעמודות.
+        misconception: MC-c2-adjoint-half
+      - text: '$\begin{pmatrix}1&-3\\ -2i&1-i\end{pmatrix}$'
+        feedback: >-
+          הצמוד של $3$ הוא $3$: צמוד מרוכב הופך רק את סימן החלק המדומה.
+    hints: ['$(A^\dagger)_{mn}=A_{nm}^*$.']
+
+  - id: Q-2.3-ketbra-adjoint
+    type: mc
+    objectives: [OBJ-2.3-2]
+    qualitative: true
+    level: basic
+    prompt: 'מהו הצמוד ההרמיטי של האופרטור $\ket{a}\bra{b}$?'
+    choices:
+      - text: '$\ket{b}\bra{a}$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{\phi|(\ket{b}\bra{a})|\psi}=\braket{\phi|b}\braket{a|\psi}$, וזה הצמוד של
+          $\braket{\psi|(\ket{a}\bra{b})|\phi}=\braket{\psi|a}\braket{b|\phi}$. הצמוד מחליף את התפקידים של הקט והברא.
+      - text: '$\ket{a}\bra{b}$'
+        feedback: >-
+          $\ket{a}\bra{b}$ שולח את $\ket{b}$ לכיוון $\ket{a}$, והצמוד שולח את $\ket{a}$ לכיוון $\ket{b}$. הם שווים רק כש-$\ket{b}$
+          כפולה ממשית של $\ket{a}$, למשל $\ket{a}=\ket{b}$.
+      - text: 'המספר $\braket{b|a}$'
+        feedback: >-
+          הצמוד של אופרטור הוא אופרטור. $\braket{b|a}$ הוא מכפלה פנימית, מספר; $\ket{a}\bra{b}$ ו-$\ket{b}\bra{a}$ הם מכפלות
+          חיצוניות.
+        misconception: MC-c2-outer-is-inner
+      - text: '$\bra{a}\ket{b}$, כלומר אותם וקטורים בסדר הפוך'
+        feedback: >-
+          ברא ואחריו קט הוא מספר, $\braket{a|b}$, ולא אופרטור. הצמוד הופך כל קט לברא וכל ברא לקט, ומחליף את הסדר:
+          $\ket{b}\bra{a}$.
+        misconception: MC-c2-outer-is-inner
+    hints: ['השוו את $\braket{\phi|\hat O^\dagger|\psi}$ ל-$\braket{\psi|\hat O|\phi}^*$.']
+
+  - id: Q-2.3-commutator-element
+    type: numeric
+    objectives: [OBJ-2.3-3]
+    level: basic
+    prompt: >-
+      $Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$. חשבו את המחליף $[Z,X]$. מהו האיבר
+      בשורה $1$ ובעמודה $2$?
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $ZX=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$, $XZ=\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$, ולכן
+      $[Z,X]=ZX-XZ=\begin{pmatrix}0&2\\ -2&0\end{pmatrix}$.
+    wrongFeedback: 'חשבו את $ZX$ ואת $XZ$ בנפרד, ואז $[Z,X]=ZX-XZ$.'
+    commonWrong:
+      - value: 0
+        feedback: >-
+          המטריצות אינן מתחלפות: $ZX\neq XZ$. כפל מטריצות אינו חילופי, וזה בדיוק מה שהמחליף מודד.
+        misconception: MC-c2-operators-commute
+      - value: -2
+        feedback: '$-2$ הוא האיבר של $XZ-ZX=[X,Z]$. המחליף $[Z,X]$ מתחיל ב-$ZX$.'
+        misconception: MC-c2-commutator-symmetric
+    hints: ['$(ZX)_{12}=Z_{11}X_{12}$.']
+
+  - id: Q-2.3-hermitian-which
+    type: multi
+    objectives: [OBJ-2.3-4]
+    level: basic
+    prompt: 'סמנו את כל המטריצות ההרמיטיות.'
+    choices:
+      - text: '$\begin{pmatrix}2&1-i\\ 1+i&0\end{pmatrix}$'
+        correct: true
+        feedback: 'נכון. האלכסון ממשי, ו-$A_{21}=1+i=(1-i)^*=A_{12}^*$.'
+        misconception: MC-c2-hermitian-real-entries
+      - text: '$\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$'
+        correct: true
+        feedback: 'נכון. $A_{21}=i=(-i)^*=A_{12}^*$. איברים מדומים מותרים מחוץ לאלכסון.'
+        misconception: MC-c2-hermitian-real-entries
+      - text: '$\begin{pmatrix}1&i\\ i&1\end{pmatrix}$'
+        feedback: >-
+          היא סימטרית, אבל $A_{21}=i\neq A_{12}^*=-i$. הרמיטיות דורשת שחלוף וגם צמוד.
+        misconception: MC-c2-adjoint-half
+      - text: '$\begin{pmatrix}i&0\\ 0&1\end{pmatrix}$'
+        feedback: >-
+          איבר אלכסון של מטריצה הרמיטית מקיים $A_{11}=A_{11}^*$, כלומר הוא ממשי. $i$ אינו.
+        misconception: MC-c2-adjoint-half
+    hints: ['בדקו $A_{mn}=A_{nm}^*$, כולל $m=n$.']
+
+  - id: Q-2.3-ketbra-element
+    type: numeric
+    objectives: [OBJ-2.3-2]
+    level: mid
+    prompt: >-
+      $\ket{a}=\ket{1}+i\ket{2}$, $\ket{b}=2\ket{1}-\ket{2}$, ו-$\hat O=\ket{a}\bra{b}$. חשבו את החלק המדומה של
+      $\braket{1|\hat O^\dagger|2}$. תשובה מדויקת.
+    answer: -2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\hat O^\dagger=\ket{b}\bra{a}$, ולכן $\braket{1|\hat O^\dagger|2}=\braket{1|b}\braket{a|2}=2\cdot(i)^*=-2i$. או:
+      $\braket{1|\hat O^\dagger|2}=\braket{2|\hat O|1}^*=(\braket{2|a}\braket{b|1})^*=(2i)^*$.
+    wrongFeedback: >-
+      $\braket{m|\hat O^\dagger|n}=\braket{n|\hat O|m}^*$: החליפו את האינדקסים וגם הצמידו.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $\braket{2|\hat O|1}=2i$, בלי צמוד: שחלפתם ולא הצמדתם.
+        misconception: MC-c2-adjoint-half
+      - value: 0
+        feedback: >-
+          $\braket{1|\hat O|2}^*=(1\cdot(-1))^*=-1$ הוא ממשי: הצמדתם בלי להחליף את האינדקסים.
+        misconception: MC-c2-adjoint-half
+    hints: ['$(\ket{a}\bra{b})^\dagger=\ket{b}\bra{a}$.']
+
+  - id: Q-2.3-adjoint-product
+    type: twotier
+    objectives: [OBJ-2.3-2]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: לכל שני אופרטורים $(\hat A\hat B)^\dagger=\hat A^\dagger\hat B^\dagger$.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. עם $A=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$ ו-$B=A^\dagger=\begin{pmatrix}0&0\\ 1&0\end{pmatrix}$:
+          $(AB)^\dagger=\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$, אבל $A^\dagger B^\dagger=BA=\begin{pmatrix}0&0\\ 0&1\end{pmatrix}$.
+      - text: נכון
+        feedback: >-
+          בדקו את $A=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$, $B=A^\dagger$: $(AB)^\dagger$ ו-$A^\dagger B^\dagger$ הן שתי
+          מטריצות היטל שונות.
+        misconception: MC-c2-adjoint-product-order
+    reasons:
+      - text: '$(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$: הסדר מתהפך, ושני הסדרים שווים רק כש-$\hat A^\dagger$ ו-$\hat B^\dagger$ מתחלפים'
+        correct: true
+        feedback: >-
+          בדיוק. $\braket{\phi|(\hat A\hat B)^\dagger|\psi}=\braket{\psi|\hat A\hat B|\phi}^*=\braket{\hat A^\dagger\psi|\hat B\phi}^*=\braket{\hat B^\dagger\hat A^\dagger\psi|\phi}^*=\braket{\phi|\hat B^\dagger\hat A^\dagger|\psi}$.
+      - text: 'הצמוד הוא שחלוף וצמוד, ושתי הפעולות מתחלפות עם כפל'
+        feedback: >-
+          הצמוד המרוכב אכן מתחלף עם כפל, אבל השחלוף הופך סדר: $(AB)^{T}=B^{T}A^{T}$. ולכן גם $(AB)^\dagger=B^\dagger A^\dagger$.
+        misconception: MC-c2-adjoint-product-order
+      - text: 'אופרטורים תמיד מתחלפים, ולכן הסדר אינו משנה'
+        feedback: >-
+          $AB=\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$ ו-$BA=\begin{pmatrix}0&0\\ 0&1\end{pmatrix}$ בדוגמה: אופרטורים בדרך כלל אינם מתחלפים.
+        misconception: MC-c2-operators-commute
+
+  - id: Q-2.3-commutator-identity
+    type: mc
+    objectives: [OBJ-2.3-3]
+    level: mid
+    prompt: 'לכל שלושה אופרטורים, $[\hat A,\hat B\hat C]$ שווה ל-'
+    choices:
+      - text: '$\hat B[\hat A,\hat C]+[\hat A,\hat B]\hat C$'
+        correct: true
+        feedback: >-
+          נכון. $\hat B(\hat A\hat C-\hat C\hat A)+(\hat A\hat B-\hat B\hat A)\hat C=\hat A\hat B\hat C-\hat B\hat C\hat A$: האיברים
+          $\mp\hat B\hat A\hat C$ מתבטלים. כמו כלל לייבניץ, כל גורם נשאר במקומו.
+      - text: '$[\hat A,\hat B]\hat C+[\hat A,\hat C]\hat B$'
+        feedback: >-
+          פתחו: $\hat A\hat B\hat C-\hat B\hat A\hat C+\hat A\hat C\hat B-\hat C\hat A\hat B$, ואין כאן $-\hat B\hat C\hat A$. העברתם
+          את $\hat B$ לימין, וזה מותר רק כשהוא מתחלף עם $\hat C$.
+        misconception: MC-c2-commutator-identity-order
+      - text: '$\hat B[\hat A,\hat C]+\hat C[\hat A,\hat B]$'
+        feedback: >-
+          הפיתוח נותן $\hat B\hat A\hat C-\hat B\hat C\hat A+\hat C\hat A\hat B-\hat C\hat B\hat A$, שאינו
+          $\hat A\hat B\hat C-\hat B\hat C\hat A$. $\hat C$ צריך להישאר מימין.
+        misconception: MC-c2-commutator-identity-order
+      - text: '$[\hat A,\hat B][\hat A,\hat C]$'
+        feedback: >-
+          זו מכפלה של שני מחליפים, ריבועית ב-$\hat A$; $[\hat A,\hat B\hat C]$ לינארי ב-$\hat A$.
+    hints: ['פתחו את שני האגפים והשוו.']
+
+  - id: Q-2.3-commutator-diag
+    type: expr
+    objectives: [OBJ-2.3-3]
+    level: mid
+    prompt: >-
+      $a,b$ ממשיים, $D=\begin{pmatrix}a&0\\ 0&b\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$. מהו האיבר בשורה $1$
+      ובעמודה $2$ של $[D,X]$? (בעזרת a, b)
+    answer: 'a-b'
+    answerTex: '$[D,X]_{12}=a-b$'
+    variables: [a, b]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $(DX)_{12}=D_{11}X_{12}=a$ ו-$(XD)_{12}=X_{12}D_{22}=b$. בפרט $[D,X]=0$ רק כש-$a=b$, כלומר כש-$D$ כפולה של $\hat 1$.
+    wrongFeedback: '$(DX)_{12}=\sum_kD_{1k}X_{k2}$ ו-$(XD)_{12}=\sum_kX_{1k}D_{k2}$.'
+    commonWrong:
+      - expr: 'b-a'
+        feedback: 'זה האיבר של $XD-DX=[X,D]$. המחליף $[D,X]$ הוא $DX-XD$.'
+        misconception: MC-c2-commutator-symmetric
+      - expr: '0'
+        feedback: >-
+          מטריצה אלכסונית אינה מתחלפת עם כל מטריצה: היא מתחלפת עם $X$ רק כשאיברי האלכסון שלה שווים.
+        misconception: MC-c2-operators-commute
+    hints: ['$DX$ כופלת את השורות של $X$ ב-$a$ וב-$b$; $XD$ כופלת את העמודות.']
+
+  - id: Q-2.3-imaginary-hermitian
+    type: twotier
+    objectives: [OBJ-2.3-4]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: המטריצה $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$ אינה הרמיטית, כי יש בה איברים מדומים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $A^\dagger$: משחלפים ($-i$ ו-$i$ מתחלפים) ומצמידים ($i\to-i$, $-i\to i$), וחוזרת אותה מטריצה. היא הרמיטית.
+      - text: נכון
+        feedback: >-
+          חשבו את $A^\dagger$: $\begin{pmatrix}0&(i)^*\\ (-i)^*&0\end{pmatrix}=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}=A$. הרמיטיות אינה
+          ממשיות.
+        misconception: MC-c2-hermitian-real-entries
+    reasons:
+      - text: 'הרמיטיות היא $A_{mn}=A_{nm}^*$; רק האלכסון חייב להיות ממשי'
+        correct: true
+        feedback: >-
+          בדיוק. מחוץ לאלכסון כל זוג סימטרי צמוד זה לזה. כאן $A_{12}=-i$ ו-$A_{21}=i=(-i)^*$.
+      - text: 'מטריצה הרמיטית היא מטריצה ממשית וסימטרית'
+        feedback: >-
+          מטריצה ממשית סימטרית היא הרמיטית, אבל לא להפך: גם $\begin{pmatrix}2&1-i\\ 1+i&0\end{pmatrix}$ הרמיטית.
+        misconception: MC-c2-hermitian-real-entries
+      - text: 'מטריצה הרמיטית היא מטריצה סימטרית, $A^{T}=A$, וזו אינה סימטרית'
+        feedback: >-
+          $A^{T}\neq A$ כאן, אבל ההגדרה היא $A^\dagger=A$, עם צמוד. $\begin{pmatrix}1&i\\ i&1\end{pmatrix}$ סימטרית ואינה הרמיטית.
+        misconception: MC-c2-adjoint-half
+
+  - id: Q-2.3-projector-constant
+    type: numeric
+    objectives: [OBJ-2.3-4]
+    level: mid
+    prompt: >-
+      $\ket{\phi}=\ket{1}+2i\ket{2}$ (לא מנורמל). לאיזה מספר חיובי $c$ האופרטור $c\ket{\phi}\bra{\phi}$ הוא אופרטור היטל?
+      תשובה מדויקת (אפשר לכתוב שבר, למשל 1/3).
+    answer: 0.2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=\frac15$. $\left(c\ket{\phi}\bra{\phi}\right)^2=c^2\ket{\phi}\braket{\phi|\phi}\bra{\phi}=5c^2\ket{\phi}\bra{\phi}$,
+      ו-$\hat P^2=\hat P$ דורש $5c^2=c$. האופרטור $\frac{\ket{\phi}\bra{\phi}}{\braket{\phi|\phi}}$ הרמיטי, ולכן הוא היטל.
+    wrongFeedback: >-
+      חשבו את $(\ket{\phi}\bra{\phi})^2$: באמצע יושב המספר $\braket{\phi|\phi}$.
+    commonWrong:
+      - value: 0.447213595500
+        feedback: >-
+          $\frac{1}{\sqrt5}=\frac{1}{\lVert\phi\rVert}$ מנרמל את הקט, אבל ב-$\ket{\phi}\bra{\phi}$ הקט מופיע פעמיים: צריך
+          $\frac{1}{\lVert\phi\rVert^2}$.
+        misconception: MC-c2-projector-unnormalised
+      - value: 1
+        feedback: >-
+          $\left(\ket{\phi}\bra{\phi}\right)^2=5\ket{\phi}\bra{\phi}\neq\ket{\phi}\bra{\phi}$: מכפלה חיצונית של קט לא מנורמל עם
+          עצמו אינה היטל.
+        misconception: MC-c2-projector-unnormalised
+    hints: ['$\braket{\phi|\phi}=1+4$.']
+
+  - id: Q-2.3-unitary-param
+    type: expr
+    objectives: [OBJ-2.3-4]
+    level: mid
+    prompt: >-
+      $a,b$ ממשיים וחיוביים. המטריצה $U=\begin{pmatrix}a&ib\\ ib&a\end{pmatrix}$ אוניטרית בדיוק כאשר $b$ הוא פונקציה מסוימת
+      של $a$. מצאו אותה. (בעזרת a)
+    answer: 'sqrt(1-a^2)'
+    answerTex: '$b=\sqrt{1-a^2}$'
+    variables: [a]
+    domain: [0.1, 0.9]
+    correctFeedback: >-
+      נכון. $U^\dagger=\begin{pmatrix}a&-ib\\ -ib&a\end{pmatrix}$ ו-$U^\dagger U=\begin{pmatrix}a^2+b^2&0\\ 0&a^2+b^2\end{pmatrix}$.
+      אוניטריות: $a^2+b^2=1$. העמודות $\begin{pmatrix}a\\ ib\end{pmatrix}$ ו-$\begin{pmatrix}ib\\ a\end{pmatrix}$ אורתוגונליות לכל
+      $a,b$, ומנורמלות בדיוק כאן.
+    wrongFeedback: 'חשבו $U^\dagger U$ ודרשו שתהיה $\hat 1$.'
+    commonWrong:
+      - expr: '1-a^2'
+        feedback: '$b^2=1-a^2$, ו-$b$ הוא השורש.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$U^\dagger U=\hat 1$ פירושו שהעמודות אורתונורמליות.']
+
+  - id: Q-2.3-projector-norm
+    type: numeric
+    objectives: [OBJ-2.3-4]
+    level: mid
+    prompt: >-
+      ב-$\mathbb{C}^3$, $\ket{u}=\frac{1}{\sqrt3}\left(\ket{1}+\ket{2}+i\ket{3}\right)$ ו-$\hat P=\ket{u}\bra{u}$. חשבו את
+      $\lVert\hat P\ket{1}\rVert$. תשובה מדויקת (אפשר לכתוב שורש, למשל sqrt(2)/3).
+    answer: 0.57735026919
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{1}{\sqrt3}$. $\hat P\ket{1}=\ket{u}\braket{u|1}=\frac{1}{\sqrt3}\ket{u}$, ו-$\lVert u\rVert=1$. היטל מקצר
+      וקטורים: $\lVert\hat P\psi\rVert\le\lVert\psi\rVert$.
+    wrongFeedback: '$\hat P\ket{1}=\braket{u|1}\,\ket{u}$, ו-$\ket{u}$ מנורמל.'
+    commonWrong:
+      - value: 0.333333333333
+        feedback: '$\frac13=\lVert\hat P\ket{1}\rVert^2=|\braket{u|1}|^2$. הנורמה היא השורש.'
+        misconception: MC-c2-norm-squared-confusion
+      - value: 1
+        feedback: >-
+          $\lVert\ket{1}\rVert=1$: התייחסתם ל-$\hat P$ כאילו הוא $\hat 1$. היטל על כיוון אחד ב-$\mathbb{C}^3$ מוחק את
+          הרכיב האורתוגונלי ל-$\ket{u}$, ולכן אינו שומר נורמה.
+        misconception: MC-c2-completeness-any-set
+    hints: ['$\braket{u|1}=\frac{1}{\sqrt3}$.']
+
+  - id: Q-2.3-commutator-nested
+    type: numeric
+    objectives: [OBJ-2.3-3]
+    level: exam
+    prompt: >-
+      עם $Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, חשבו את $[Z,[Z,X]]$. מהו האיבר
+      בשורה $1$ ובעמודה $2$?
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $[Z,X]=\begin{pmatrix}0&2\\ -2&0\end{pmatrix}=:C$, ו-$ZC-CZ=\begin{pmatrix}0&2\\ 2&0\end{pmatrix}-\begin{pmatrix}0&-2\\ -2&0\end{pmatrix}=4X$.
+      דרך קצרה: $Z$ אלכסונית, ולכן $[Z,M]_{12}=(Z_{11}-Z_{22})M_{12}=2M_{12}$; פעמיים זה $4X_{12}$.
+    wrongFeedback: >-
+      חשבו קודם $C=[Z,X]$, ואז $[Z,C]=ZC-CZ$. לבדיקה: למטריצה אלכסונית $[Z,M]_{12}=(Z_{11}-Z_{22})M_{12}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $[Z,X]\neq0$, וגם $[Z,[Z,X]]\neq0$. מחליף מקונן של מטריצות שאינן מתחלפות אינו מתאפס מעצמו.
+        misconception: MC-c2-operators-commute
+      - value: -4
+        feedback: '$-4$ הוא האיבר של $[[Z,X],Z]=-[Z,[Z,X]]$: סדר הפוך במחליף החיצוני.'
+        misconception: MC-c2-commutator-symmetric
+    hints: ['$[Z,M]_{12}=2M_{12}$ לכל $M$.']
+
+  - id: Q-2.3-det-not-unitary
+    type: twotier
+    objectives: [OBJ-2.3-4]
+    qualitative: true
+    level: exam
+    prompt: 'נכון או לא נכון: כל מטריצה $U$ עם $|\det U|=1$ היא אוניטרית.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $U=\begin{pmatrix}1&1\\ 0&1\end{pmatrix}$: $\det U=1$, אבל $U^\dagger U=\begin{pmatrix}1&1\\ 1&2\end{pmatrix}\neq\hat 1$.
+          היא מותחת את $\begin{pmatrix}0\\ 1\end{pmatrix}$ לאורך $\sqrt2$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\begin{pmatrix}1&1\\ 0&1\end{pmatrix}$, עם דטרמיננטה $1$ ועמודות שאינן אורתוגונליות.
+        misconception: MC-c2-unitary-det-one
+    reasons:
+      - text: 'אוניטריות היא $U^\dagger U=\hat 1$ (עמודות אורתונורמליות); $|\det U|=1$ נובע ממנה, אבל אינו מספיק'
+        correct: true
+        feedback: >-
+          בדיוק. $\det(U^\dagger U)=|\det U|^2$, ולכן אוניטרית גוררת $|\det U|=1$. הכיוון ההפוך נכשל: הדטרמיננטה היא מספר אחד,
+          ואוניטריות היא $n^2$ תנאים.
+      - text: 'דטרמיננטה בערך מוחלט $1$ פירושה שהמטריצה שומרת נפח, ולכן שומרת אורכים'
+        feedback: >-
+          שמירת נפח אינה שמירת אורכים: $\begin{pmatrix}1&1\\ 0&1\end{pmatrix}$ משמרת שטח ומותחת וקטורים.
+        misconception: MC-c2-unitary-det-one
+      - text: 'מטריצה אוניטרית היא מטריצה הרמיטית, ו-$\begin{pmatrix}1&1\\ 0&1\end{pmatrix}$ אינה הרמיטית'
+        feedback: >-
+          אוניטריות והרמיטיות הן תכונות שונות: $\frac{1}{\sqrt2}\begin{pmatrix}1&i\\ i&1\end{pmatrix}$ אוניטרית ואינה הרמיטית.
+          כאן המסקנה נכונה מסיבה אחרת.
+
+  - id: Q-2.3-commutator-hermitian
+    type: twotier
+    objectives: [OBJ-2.3-3, OBJ-2.3-4]
+    qualitative: true
+    level: exam
+    prompt: 'נכון או לא נכון: אם $\hat A$ ו-$\hat B$ הרמיטיים, אז גם המחליף $[\hat A,\hat B]$ הרמיטי.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $Z$ ו-$X$ הרמיטיות, ו-$[Z,X]=\begin{pmatrix}0&2\\ -2&0\end{pmatrix}$ אינה הרמיטית: הצמוד שלה הוא
+          $\begin{pmatrix}0&-2\\ 2&0\end{pmatrix}=-[Z,X]$.
+      - text: נכון
+        feedback: >-
+          בדקו עם $Z$ ו-$X$ ההרמיטיות: $[Z,X]^\dagger=-[Z,X]$. המחליף אנטי-הרמיטי (ואינו אפס).
+        misconception: MC-c2-product-hermitian
+    reasons:
+      - text: '$[\hat A,\hat B]^\dagger=[\hat B^\dagger,\hat A^\dagger]=[\hat B,\hat A]=-[\hat A,\hat B]$: המחליף אנטי-הרמיטי, ו-$i[\hat A,\hat B]$ הרמיטי'
+        correct: true
+        feedback: >-
+          בדיוק. לכן נוח לכתוב את המחליף של שני אופרטורים הרמיטיים כ-$[\hat A,\hat B]=i\hat C$ עם $\hat C$ הרמיטי; בדוגמה
+          $\hat C=-i[Z,X]=\begin{pmatrix}0&-2i\\ 2i&0\end{pmatrix}$.
+      - text: 'מכפלה של הרמיטיים היא הרמיטית, ולכן גם הפרש של שתי מכפלות כאלה'
+        feedback: >-
+          $(\hat A\hat B)^\dagger=\hat B\hat A$, ולכן $\hat A\hat B$ הרמיטי רק כשהם מתחלפים. $ZX=\begin{pmatrix}0&1\\ -1&0\end{pmatrix}$
+          אינה הרמיטית.
+        misconception: MC-c2-product-hermitian
+      - text: 'הצמוד אינו הופך סדר, ולכן $[\hat A,\hat B]^\dagger=[\hat A^\dagger,\hat B^\dagger]=[\hat A,\hat B]$'
+        feedback: >-
+          הצמוד הופך סדר: $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$. מכאן הסימן מינוס.
+        misconception: MC-c2-adjoint-product-order

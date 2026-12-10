@@ -1,0 +1,503 @@
+# Lesson 7.1 — the oscillator in the position representation (no ladder operators: they come in 7.2).
+# Objectives (src/course.ts):
+#   OBJ-7.1-1  dimensionless form of the Schrödinger equation and the asymptotic behaviour
+#   OBJ-7.1-2  power-series solution; truncation of the series gives the quantised energies
+#   OBJ-7.1-3  Hermite polynomials, the low wave functions, the ground-state energy
+# xi = sqrt(m omega/hbar) x, epsilon = 2E/(hbar omega), psi = h(xi) e^{-xi^2/2}, physicists' H_n.
+# Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.1-length-scale
+    type: expr
+    objectives: [OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      במשוואת שרדינגר של האוסצילטור, $-\frac{\hbar^2}{2m}\psi''+\frac12m\omega^2x^2\psi=E\psi$, מציבים $x=\ell\,\xi$
+      כך שבמשוואה לא נשארים קבועים פיסיקליים מלבד האנרגיה. מהו האורך $\ell$? (בעזרת hbar, m, omega)
+    answer: 'sqrt(hbar/(m*omega))'
+    answerTex: '$\ell=\sqrt{\dfrac{\hbar}{m\omega}}$'
+    variables: [hbar, m, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. השוואת שני האיברים: $\frac{\hbar^2}{m\ell^2}\sim m\omega^2\ell^2$ נותנת $\ell^4=\hbar^2/(m\omega)^2$. עם
+      $\xi=x/\ell$ המשוואה היא $\psi''+(\varepsilon-\xi^2)\psi=0$.
+    wrongFeedback: >-
+      דרשו שהאנרגיה הקינטית האופיינית $\hbar^2/(m\ell^2)$ והפוטנציאלית $m\omega^2\ell^2$ יהיו מאותו סדר גודל, ובדקו
+      שהתוצאה היא באמת אורך.
+    commonWrong:
+      - expr: 'sqrt(hbar/(2*m*omega))'
+        feedback: >-
+          זו אי-הוודאות $\Delta x$ במצב היסוד, $\ell/\sqrt2$, ולא האורך שמנקה את המשוואה. עם $\ell/\sqrt2$, אחרי
+          שמחלקים כך שליד $\psi''$ עומד 1, נשאר מקדם $\tfrac14$ ליד $\xi^2$.
+        misconception: MC-c7-length-scale-vs-width
+      - expr: 'sqrt(m*omega/hbar)'
+        feedback: >-
+          ל-$\sqrt{m\omega/\hbar}$ יש יחידות של אחד חלקי אורך: זה המקדם ב-$\xi=\sqrt{m\omega/\hbar}\,x$, לא האורך עצמו.
+        misconception: MC-c7-scale-multiplied
+    hints: ['השוו $\frac{\hbar^2}{m\ell^2}$ ל-$m\omega^2\ell^2$.']
+
+  - id: Q-7.1-epsilon
+    type: expr
+    objectives: [OBJ-7.1-1]
+    level: basic
+    prompt: >-
+      אחרי ההצבה $x=\sqrt{\hbar/(m\omega)}\,\xi$ משוואת האוסצילטור מקבלת את הצורה
+      $\frac{d^2\psi}{d\xi^2}+(\varepsilon-\xi^2)\psi=0$. כתבו את $\varepsilon$ בעזרת E, hbar, omega.
+    answer: '2*E/(hbar*omega)'
+    answerTex: '$\varepsilon=\dfrac{2E}{\hbar\omega}$'
+    variables: [E, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. ב-$x=\ell\xi$ האיבר הקינטי הוא $-\frac{\hbar\omega}{2}\frac{d^2\psi}{d\xi^2}$ והפוטנציאל
+      $\frac{\hbar\omega}{2}\xi^2\psi$. מחלקים את המשוואה ב-$-\hbar\omega/2$.
+    wrongFeedback: >-
+      חשבו את $\frac{\hbar^2}{2m\ell^2}$ ואת $\frac12m\omega^2\ell^2$ עם $\ell^2=\hbar/(m\omega)$: שניהם $\hbar\omega/2$.
+      בזה מחלקים.
+    commonWrong:
+      - expr: 'E/(hbar*omega)'
+        feedback: >-
+          מחלקים ב-$\hbar\omega/2$, לא ב-$\hbar\omega$. עם הבחירה שלכם תנאי הקיטוע $\varepsilon=2n+1$ היה נותן
+          $E_n=(2n+1)\hbar\omega$, פי 2 מהרמות האמיתיות.
+        misconception: MC-c7-epsilon-factor
+    hints: ['כמה שווה $\frac{\hbar^2}{2m\ell^2}$ כאשר $\ell^2=\hbar/(m\omega)$?']
+
+  - id: Q-7.1-asymptotic
+    type: mc
+    objectives: [OBJ-7.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      עבור $|\xi|\gg1$ המשוואה $\psi''+(\varepsilon-\xi^2)\psi=0$ היא בקירוב $\psi''\approx\xi^2\psi$. איזו התנהגות
+      באינסוף יכולה להיות לפונקציית גל ניתנת לנרמול?
+    choices:
+      - text: '$\psi\sim e^{-\xi^2/2}$'
+        correct: true
+        feedback: >-
+          נכון. $\left(e^{-\xi^2/2}\right)''=(\xi^2-1)e^{-\xi^2/2}\approx\xi^2e^{-\xi^2/2}$ ל-$|\xi|$ גדול. זה הגורם
+          שמוציאים לפני הפתרון בטור: $\psi=h(\xi)e^{-\xi^2/2}$.
+      - text: '$\psi\sim e^{+\xi^2/2}$'
+        feedback: >-
+          גם היא פותרת את המשוואה האסימפטוטית, אבל $\int e^{\xi^2}d\xi$ מתבדר. את הפתרון הזה פוסלים, והדרישה הזו היא
+          שתבחר את הרמות.
+        misconception: MC-c7-any-energy-normalisable
+      - text: '$\psi\sim e^{-\kappa|\xi|}$ עם $\kappa$ קבוע'
+        feedback: >-
+          זו הדעיכה בבור סופי, שבו $V$ קבוע מחוץ לבור. כאן $V$ גדל כמו $\xi^2$: הצבה נותנת $\psi''=\kappa^2\psi$,
+          שאינה $\xi^2\psi$.
+        misconception: MC-c7-constant-decay-length
+    hints: ['גזרו פעמיים את $e^{\pm\xi^2/2}$.']
+
+  - id: Q-7.1-recursion
+    type: mc
+    objectives: [OBJ-7.1-2]
+    level: basic
+    prompt: >-
+      מציבים $\psi=h(\xi)e^{-\xi^2/2}$ ומקבלים $h''-2\xi h'+(\varepsilon-1)h=0$. עם $h=\sum_k a_k\xi^k$, מהי נוסחת
+      הנסיגה?
+    choices:
+      - text: '$a_{k+2}=\dfrac{2k+1-\varepsilon}{(k+1)(k+2)}\,a_k$'
+        correct: true
+        feedback: >-
+          נכון. $h''=\sum_k(k+2)(k+1)a_{k+2}\xi^k$, $-2\xi h'=-\sum_k2ka_k\xi^k$, והמקדם של $\xi^k$ מתאפס:
+          $(k+2)(k+1)a_{k+2}=(2k+1-\varepsilon)a_k$.
+      - text: '$a_{k+2}=\dfrac{2k+1-\varepsilon}{k(k+1)}\,a_k$'
+        feedback: >-
+          הזזתם את החזקה ב-$h''$ בלי להזיז את המקדם: אחרי $k\to k+2$ הגורם $k(k-1)$ נעשה $(k+2)(k+1)$. בגרסה הזו
+          $k=0$ נותן חלוקה באפס.
+        misconception: MC-c7-series-index-shift
+      - text: '$a_{k+2}=\dfrac{2k-\varepsilon}{(k+1)(k+2)}\,a_k$'
+        feedback: >-
+          במשוואה של $h$ המקדם הוא $\varepsilon-1$, לא $\varepsilon$: האיבר $-1$ בא מהנגזרת השנייה של
+          $e^{-\xi^2/2}$. עם הגרסה הזו הקיטוע היה נותן $\varepsilon=2n$, ו-$E_0=0$.
+        misconception: MC-c7-zero-ground-energy
+    hints: ['כתבו $h''''=\sum k(k-1)a_k\xi^{k-2}$ והזיזו $k\to k+2$.']
+
+  - id: Q-7.1-levels
+    type: expr
+    objectives: [OBJ-7.1-2]
+    level: basic
+    prompt: >-
+      הטור נקטע אחרי האיבר $\xi^n$ בדיוק כש-$\varepsilon=2n+1$. כתבו את רמת האנרגיה $E_n$ (בעזרת n, hbar, omega).
+    answer: 'hbar*omega*(n + 1/2)'
+    answerTex: '$E_n=\hbar\omega\left(n+\tfrac12\right),\quad n=0,1,2,\dots$'
+    variables: [n, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\varepsilon=2E/(\hbar\omega)=2n+1$. הרמות במרווחים שווים $\hbar\omega$, והנמוכה היא $\tfrac12\hbar\omega$, לא אפס.
+    wrongFeedback: 'הציבו $\varepsilon=2E/(\hbar\omega)$ בתנאי $\varepsilon=2n+1$ ובודדו את $E$.'
+    commonWrong:
+      - expr: 'n*hbar*omega'
+        feedback: >-
+          זו רמת האנרגיה של פלאנק לאוסצילטור. הפתרון של משוואת שרדינגר מוסיף $\tfrac12\hbar\omega$: גם ב-$n=0$ האנרגיה
+          חיובית.
+        misconception: MC-c7-zero-ground-energy
+      - expr: 'hbar*omega*(2*n + 1)'
+        feedback: 'זה $\varepsilon\,\hbar\omega$. $\varepsilon=2E/(\hbar\omega)$, ולכן $E=\varepsilon\hbar\omega/2$.'
+        misconception: MC-c7-epsilon-factor
+    hints: ['$\varepsilon=2E/(\hbar\omega)$.']
+
+  - id: Q-7.1-h2
+    type: expr
+    objectives: [OBJ-7.1-3]
+    level: basic
+    prompt: >-
+      כתבו את פולינום הרמיט $H_2$ (בקונבנציה של הקורס, $H_0=1$, $H_1=2\xi$) כפונקציה של המשתנה x.
+    answer: '4*x^2 - 2'
+    answerTex: '$H_2(\xi)=4\xi^2-2$'
+    variables: [x]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. מנוסחת הנסיגה עם $\varepsilon=5$: $a_2=-2a_0$, כלומר $h\propto1-2\xi^2$, והקונבנציה (מקדם מוביל $2^n$)
+      קובעת $H_2=4\xi^2-2$.
+    wrongFeedback: >-
+      פתרו את נוסחת הנסיגה ל-$\varepsilon=5$ עם $a_1=0$, ונרמלו כך שהמקדם המוביל יהיה $2^2=4$.
+    commonWrong:
+      - expr: 'x^2 - 1'
+        feedback: >-
+          זה פולינום הרמיט של ההסתברותנים, $He_2$. בקורס המקדם המוביל הוא $2^n$, ו-$x^2-1$ אף אינו פרופורציוני
+          ל-$4x^2-2$: השורשים שלהם שונים.
+        misconception: MC-c7-probabilists-hermite
+      - expr: '2*x^2 - 1'
+        feedback: 'הצורה נכונה (פרופורציונית ל-$1-2\xi^2$), אבל המקדם המוביל הוא $2^2=4$: $H_2=4\xi^2-2$.'
+        misconception: MC-c7-probabilists-hermite
+    hints: ['$a_{k+2}=\frac{2k+1-\varepsilon}{(k+1)(k+2)}a_k$ עם $\varepsilon=5$.']
+
+  - id: Q-7.1-ground-constant
+    type: expr
+    objectives: [OBJ-7.1-3]
+    level: basic
+    prompt: >-
+      מצב היסוד הוא $\psi_0(x)=A\,e^{-m\omega x^2/(2\hbar)}$ עם $A>0$. מצאו את $A$ (בעזרת m, omega, hbar, pi).
+    answer: '(m*omega/(pi*hbar))^(1/4)'
+    answerTex: '$A=\left(\dfrac{m\omega}{\pi\hbar}\right)^{1/4}$'
+    variables: [m, omega, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int|\psi_0|^2dx=A^2\int e^{-m\omega x^2/\hbar}dx=A^2\sqrt{\pi\hbar/(m\omega)}=1$.
+    wrongFeedback: >-
+      מנרמלים את $|\psi_0|^2$, שבה המעריך הוא $-m\omega x^2/\hbar$, בעזרת $\int e^{-bx^2}dx=\sqrt{\pi/b}$.
+    commonWrong:
+      - expr: 'sqrt(m*omega/(pi*hbar))'
+        feedback: >-
+          זה $A^2$. התנאי הוא $\int|\psi_0|^2=1$, ולכן $A^2=\sqrt{m\omega/(\pi\hbar)}$ ו-$A$ הוא השורש הרביעי.
+        misconception: MC-c7-normalise-amplitude
+      - expr: '(m*omega/(2*pi*hbar))^(1/4)'
+        feedback: >-
+          המעריך של $|\psi_0|^2$ הוא $-m\omega x^2/\hbar$ (פי 2 מזה של $\psi_0$), ולכן $b=m\omega/\hbar$ ולא $m\omega/(2\hbar)$.
+        misconception: MC-c7-normalise-amplitude
+    hints: ['$\int e^{-bx^2}dx=\sqrt{\pi/b}$.']
+
+  - id: Q-7.1-zero-point-ev
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: basic
+    prompt: >-
+      אלקטרון קשור בכוח הרמוני עם קבוע קפיץ $k=10\ \mathrm{eV/nm^2}$ (כ-$1.60\ \mathrm{N/m}$). מהי אנרגיית מצב
+      היסוד שלו? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (ב-eV, שלוש ספרות
+      משמעותיות)
+    answer: 0.436462054359
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\hbar\omega=\hbar c\sqrt{k/(m_ec^2)}=197.327\cdot\sqrt{10/510999}\approx0.873\ \mathrm{eV}$, ו-$E_0=\tfrac12\hbar\omega\approx0.436\ \mathrm{eV}$.
+    wrongFeedback: >-
+      $\omega=\sqrt{k/m}$, ולכן $\hbar\omega=\hbar c\sqrt{k/(mc^2)}$ (כש-$k$ ב-$\mathrm{eV/nm^2}$ ו-$mc^2$ ב-eV), ו-$E_0=\tfrac12\hbar\omega$.
+    commonWrong:
+      - value: 0.872924108719
+        feedback: 'זה $\hbar\omega$, המרווח בין רמות. מצב היסוד הוא חצי קוונט: $E_0=\tfrac12\hbar\omega$.'
+        misconception: MC-c7-zero-ground-energy
+      - value: 1.30938616308
+        feedback: '$\tfrac32\hbar\omega$ היא $E_1$, הרמה המעוררת הראשונה. המספור מתחיל ב-$n=0$.'
+        misconception: MC-c7-numbering-from-one
+    hints: ['$\hbar\omega=\hbar c\sqrt{k/(m_ec^2)}$.']
+
+  - id: Q-7.1-nodes
+    type: mc
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\psi_3(x)\propto H_3(\xi)e^{-\xi^2/2}$ עם $H_3=8\xi^3-12\xi$. כמה צמתים יש ל-$\psi_3$, ומהי הזוגיות שלה?
+    choices:
+      - text: 'שלושה צמתים, ב-$\xi=0$ וב-$\xi=\pm\sqrt{6}/2$; אי-זוגית'
+        correct: true
+        feedback: >-
+          נכון. הגאוסיאן אינו מתאפס, ולכן הצמתים הם שלושת השורשים של $H_3$. $H_n$ מכיל רק חזקות בזוגיות של $n$,
+          ולכן $\psi_n(-x)=(-1)^n\psi_n(x)$.
+      - text: 'שני צמתים, ב-$\xi=\pm\sqrt{6}/2$; זוגית'
+        feedback: >-
+          $\xi=0$ הוא גם שורש של $H_3=4\xi(2\xi^2-3)$, ו-$H_3(-\xi)=-H_3(\xi)$. שני צמתים ופונקציה זוגית מתאימים
+          ל-$\psi_2$: הספירה מתחילה ב-$n=0$.
+        misconception: MC-c7-numbering-from-one
+      - text: 'ארבעה צמתים; זוגית'
+        feedback: >-
+          ל-$\psi_n$ יש $n$ צמתים, ו-$n=3$ כאן. ארבעה צמתים יש ל-$\psi_4$, החמישית בסדרה.
+        misconception: MC-c7-numbering-from-one
+    hints: ['$H_3=4\xi(2\xi^2-3)$.']
+
+  - id: Q-7.1-length-nm
+    type: numeric
+    objectives: [OBJ-7.1-1]
+    level: mid
+    prompt: >-
+      לאלקטרון באוסצילטור עם $\hbar\omega=1\ \mathrm{eV}$, מהו אורך האוסצילטור $\ell=\sqrt{\hbar/(m\omega)}$? השתמשו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (ב-nm, שלוש ספרות משמעותיות)
+    answer: 0.276042840802
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\ell=\frac{\hbar c}{\sqrt{m_ec^2\cdot\hbar\omega}}=\frac{197.327}{\sqrt{510999\cdot1}}\approx0.276\ \mathrm{nm}$:
+      בערך גודל של אטום, כמצופה מאנרגיות של eV.
+    wrongFeedback: >-
+      הכפילו מונה ומכנה ב-$c$: $\ell^2=\frac{\hbar^2}{m\cdot\hbar\omega}=\frac{(\hbar c)^2}{(mc^2)(\hbar\omega)}$.
+    commonWrong:
+      - value: 0.195191764629
+        feedback: >-
+          זה $\ell/\sqrt2=\sqrt{\hbar/(2m\omega)}$, אי-הוודאות $\Delta x$ במצב היסוד, ולא האורך שהוגדר בשאלה.
+        misconception: MC-c7-length-scale-vs-width
+    hints: ['$\ell=\hbar c/\sqrt{(m_ec^2)(\hbar\omega)}$.']
+
+  - id: Q-7.1-a3
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      עבור $\varepsilon=7$ בוחרים $a_0=0$, $a_1=1$ בנוסחת הנסיגה $a_{k+2}=\frac{2k+1-\varepsilon}{(k+1)(k+2)}a_k$. מהו
+      $a_3$? תשובה מדויקת (למשל בכתיב 5/6, -1/4 או 3/2).
+    answer: -0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $a_3=\frac{3-7}{2\cdot3}=-\frac23$, ו-$a_5=\frac{7-7}{20}a_3=0$: הטור נקטע, $h=\xi-\frac23\xi^3=-\frac{1}{12}H_3(\xi)$,
+      וזו הרמה $n=3$, $E_3=\tfrac72\hbar\omega$.
+    wrongFeedback: 'הציבו $k=1$: $a_3=\frac{2\cdot1+1-7}{2\cdot3}a_1$.'
+    commonWrong:
+      - value: -1.33333333333
+        feedback: 'המכנה הוא $(k+1)(k+2)=6$, לא $k+2=3$.'
+        misconception: MC-c7-series-index-shift
+      - value: -2
+        feedback: 'המכנה הוא $(k+1)(k+2)$ אחרי הזזת האינדקס, לא $k(k+1)$.'
+        misconception: MC-c7-series-index-shift
+    hints: ['$k=1$.']
+
+  - id: Q-7.1-parity
+    type: mc
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      עבור $\varepsilon=5$, אילו ערכים התחלתיים $a_0,a_1$ בנוסחת הנסיגה נותנים פונקציית גל ניתנת לנרמול?
+    choices:
+      - text: '$a_1=0$ ו-$a_0\ne0$'
+        correct: true
+        feedback: >-
+          נכון. הטור הזוגי נקטע: $a_2=-2a_0$, $a_4=\frac{5-5}{12}a_2=0$, ו-$h=a_0(1-2\xi^2)\propto H_2$. בטור האי-זוגי
+          המונה $2k+1-5$ אינו מתאפס לשום $k$ אי-זוגי, ולכן חייבים $a_1=0$.
+      - text: 'כל זוג $a_0,a_1$: שני הטורים נקטעים'
+        feedback: >-
+          לכל $\varepsilon$ רק טור אחד יכול להיקטע, זה שהזוגיות שלו כזוגיות $n$. הטור האי-זוגי עם $a_1\ne0$ אינו
+          נקטע וגדל כמו $\xi e^{\xi^2}$.
+        misconception: MC-c7-any-energy-normalisable
+      - text: '$a_0=0$ ו-$a_1\ne0$'
+        feedback: >-
+          ב-$\varepsilon=5$ הטור האי-זוגי לא נקטע: $2k+1-5=0$ רק ב-$k=2$, שהוא זוגי. הפתרון האי-זוגי גדל באינסוף.
+        misconception: MC-c7-any-energy-normalisable
+    hints: ['באיזה $k$ מתאפס המונה $2k+1-\varepsilon$?']
+
+  - id: Q-7.1-series-grows
+    type: twotier
+    objectives: [OBJ-7.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: "כש-$\varepsilon\ne2n+1$ טור החזקות של $h(\xi)$ אינו מתכנס, ובגלל זה האנרגיה מקוונטטת."
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הטור מתכנס לכל $\xi$, אבל לפונקציה שגדלה מהר מדי. הקוונטיזציה באה מהנרמול, לא מההתכנסות.
+      - text: נכון
+        feedback: >-
+          מבחן המנה: $\left|\frac{a_{k+2}\xi^{k+2}}{a_k\xi^k}\right|\approx\frac{2\xi^2}{k}\to0$, ולכן הטור מתכנס לכל $\xi$.
+        misconception: MC-c7-series-diverges
+    reasons:
+      - text: '$a_{k+2}/a_k\to2/k$, כמו בטור של $e^{\xi^2}$, ולכן $\psi\sim e^{+\xi^2/2}$ ואינה ניתנת לנרמול'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$e^{\xi^2}=\sum\xi^{2j}/j!$ היחס בין מקדמים עוקבים הוא $\frac{1}{j+1}=\frac{2}{k+2}$ עם $k=2j$. הטור
+          הלא נקטע מתנהג כך, וכפול $e^{-\xi^2/2}$ נותן $e^{+\xi^2/2}$.
+      - text: 'רדיוס ההתכנסות של הטור סופי, ולכן הפתרון מוגדר רק בקטע'
+        feedback: >-
+          המשוואה $h''-2\xi h'+(\varepsilon-1)h=0$ אינה סינגולרית בשום $\xi$ סופי, ולכן רדיוס ההתכנסות אינסופי.
+        misconception: MC-c7-series-diverges
+      - text: 'הקוונטיזציה באה מרציפות הנגזרת בראשית, לא מהטור'
+        feedback: >-
+          בראשית אין שום קפיצה: $V$ חלק, וכל פתרון של הטור חלק שם. התנאי היחיד הוא ההתנהגות באינסוף.
+        misconception: MC-c7-any-energy-normalisable
+
+  - id: Q-7.1-derivation
+    type: rank
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    level: mid
+    prompt: >-
+      גזירה: רמות האנרגיה של האוסצילטור הן $E_n=\hbar\omega\left(n+\tfrac12\right)$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: dimless
+        label: >-
+          מציבים $x=\ell\xi$, $\ell=\sqrt{\hbar/(m\omega)}$, $\varepsilon=2E/(\hbar\omega)$, ומקבלים $\psi''+(\varepsilon-\xi^2)\psi=0$.
+      - id: asym
+        label: >-
+          ל-$|\xi|\gg1$ המשוואה היא $\psi''\approx\xi^2\psi$; מבין $e^{\pm\xi^2/2}$ רק $e^{-\xi^2/2}$ ניתנת לנרמול.
+      - id: subst
+        label: >-
+          מציבים $\psi=h(\xi)e^{-\xi^2/2}$ ומקבלים $h''-2\xi h'+(\varepsilon-1)h=0$.
+      - id: series
+        label: >-
+          מציבים $h=\sum a_k\xi^k$: $a_{k+2}=\frac{2k+1-\varepsilon}{(k+1)(k+2)}a_k$.
+      - id: growth
+        label: >-
+          אם הטור אינו נקטע, $a_{k+2}/a_k\to2/k$, כלומר $h\sim e^{\xi^2}$, ו-$\psi\sim e^{\xi^2/2}$ אינה ניתנת לנרמול.
+      - id: cut
+        label: >-
+          לכן הטור נקטע: $\varepsilon=2n+1$ (והטור בזוגיות השנייה מאופס), כלומר $E_n=\hbar\omega\left(n+\tfrac12\right)$.
+    order: [dimless, asym, subst, series, growth, cut]
+    correctFeedback: >-
+      נכון. היחידות חסרות הממד מראות את המבנה, האסימפטוטיקה מוציאה את הגאוסיאן, והנרמול באינסוף הוא שמכריח את
+      הטור להיקטע.
+    wrongFeedback: >-
+      קודם מנקים את הקבועים, אחר כך מוציאים את ההתנהגות באינסוף, ורק אז פותרים בטור. תנאי הקיטוע הוא המסקנה.
+
+  - id: Q-7.1-forbidden
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      במצב היסוד $|\psi_0|^2=\frac{1}{\sqrt\pi\,\ell}e^{-x^2/\ell^2}$. נקודות המפנה הקלאסיות לאנרגיה $E_0=\tfrac12\hbar\omega$
+      הן $x=\pm\ell$. מהי ההסתברות למצוא את החלקיק מחוץ לנקודות המפנה, $|x|>\ell$? היעזרו
+      ב-$\int_1^\infty e^{-u^2}du\approx0.139403$. (שלוש ספרות משמעותיות)
+    answer: 0.157299207050
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $P=2\int_\ell^\infty|\psi_0|^2dx=\frac{2}{\sqrt\pi}\int_1^\infty e^{-u^2}du=\mathrm{erfc}(1)\approx0.157$: כמעט
+      שישית מהמדידות מוצאות את החלקיק באזור האסור קלאסית.
+    wrongFeedback: >-
+      הציבו $u=x/\ell$, אל תשכחו את $\frac{1}{\sqrt\pi}$, וחברו את שני הצדדים, $x>\ell$ ו-$x<-\ell$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          קלאסית אכן אפס, אבל $\psi_0$ רק דועכת מעבר ל-$|x|=\ell$ ואינה מתאפסת שם. ההסתברות היא $\mathrm{erfc}(1)\approx0.157$.
+        misconception: MC-c7-confined-to-turning-points
+    hints: ['איפה $\tfrac12m\omega^2x^2=\tfrac12\hbar\omega$?']
+
+  - id: Q-7.1-zero-energy
+    type: twotier
+    objectives: [OBJ-7.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: "יש מצב של האוסצילטור הקוונטי עם אנרגיה $0$: החלקיק נח בתחתית הפוטנציאל, ב-$x=0$."
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. האנרגיה הנמוכה ביותר היא $E_0=\tfrac12\hbar\omega>0$, אנרגיית נקודת האפס.'
+      - text: נכון
+        feedback: >-
+          זו התמונה הקלאסית. $E=0$ דורש $\langle\hat p^2\rangle=0$ וגם $\langle\hat x^2\rangle=0$, כלומר $\Delta x=\Delta p=0$.
+        misconception: MC-c7-zero-ground-energy
+    reasons:
+      - text: >-
+          $\langle\hat H\rangle=\frac{\langle\hat p^2\rangle}{2m}+\frac12m\omega^2\langle\hat x^2\rangle$, ושני האיברים
+          אינם יכולים להתאפס יחד כי $\Delta x\,\Delta p\ge\hbar/2$
+        correct: true
+        feedback: >-
+          בדיוק. זה עקרון אי-הוודאות של הייזנברג (שיעור 4.2). בפתרון בטור אותה מסקנה היא $\varepsilon=2n+1\ge1$.
+      - text: 'האנרגיה אפס, אבל אי אפשר למדוד אותה בגלל הפרעת המדידה'
+        feedback: >-
+          זו לא שאלה של מדידה: אין מצב עצמי של $\hat H$ עם ערך עצמי $0$. הערכים העצמיים הם $\hbar\omega(n+\tfrac12)$.
+        misconception: MC-c7-zero-ground-energy
+      - text: 'מצב שמרוכז כולו סביב $x=0$ נותן $\langle V\rangle\to0$, ולכן אפשר להגיע ל-$E=0$'
+        feedback: >-
+          ככל שהמצב צר יותר, $\Delta p\ge\hbar/(2\Delta x)$ גדל, והאנרגיה הקינטית $\langle\hat p^2\rangle/2m$ מתבדרת.
+          המינימום של הסכום הוא $\tfrac12\hbar\omega$, ב-$\Delta x=\sqrt{\hbar/(2m\omega)}$.
+        misconception: MC-c7-zero-ground-energy
+
+  - id: Q-7.1-psi1-constant
+    type: expr
+    objectives: [OBJ-7.1-3]
+    level: mid
+    prompt: >-
+      המצב המעורר הראשון הוא $\psi_1(x)=B\,x\,e^{-m\omega x^2/(2\hbar)}$ עם $B>0$. מצאו את $B$ (בעזרת m, omega, hbar, pi).
+    answer: 'sqrt(2)*(m*omega/hbar)^(3/4)*pi^(-1/4)'
+    answerTex: '$B=\sqrt2\left(\dfrac{m\omega}{\hbar}\right)^{3/4}\pi^{-1/4}$'
+    variables: [m, omega, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int x^2e^{-bx^2}dx=\frac{\sqrt\pi}{2}b^{-3/2}$ עם $b=m\omega/\hbar$, ולכן $B^2\frac{\sqrt\pi}{2}\left(\frac{\hbar}{m\omega}\right)^{3/2}=1$.
+      זה גם $\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2}}H_1(\xi)$ חלקי $x$.
+    wrongFeedback: >-
+      חשבו $\int x^2e^{-bx^2}dx=\frac{\sqrt\pi}{2}b^{-3/2}$ עם $b=m\omega/\hbar$ ודרשו שהנורמה תהיה 1.
+    commonWrong:
+      - expr: '(m*omega/hbar)^(3/4)*pi^(-1/4)'
+        feedback: >-
+          חסר $\sqrt2$. כנראה לקחתם $\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\xi e^{-\xi^2/2}$, אבל קבוע הנרמול של
+          $\psi_n$ כולל $1/\sqrt{2^nn!}$, ו-$H_1=2\xi$: $\frac{2\xi}{\sqrt2}=\sqrt2\,\xi$.
+        misconception: MC-c7-missing-hermite-normalisation
+    hints: ['$\int x^2e^{-bx^2}dx=\frac{\sqrt\pi}{2}b^{-3/2}$.']
+
+  - id: Q-7.1-expansion-prob
+    type: numeric
+    objectives: [OBJ-7.1-3]
+    level: exam
+    prompt: >-
+      בזמן $t=0$ מצב האוסצילטור הוא $\psi(x)=C\,\xi^2e^{-\xi^2/2}$, עם $\xi=x/\ell$ ו-$C$ קבוע נרמול. מודדים את
+      האנרגיה. מהי ההסתברות לקבל $E_0=\tfrac12\hbar\omega$? תשובה מדויקת (למשל בכתיב 1/4, 2/5 או 3/7).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\xi^2=\frac14H_2+\frac12H_0$, ו-$\psi_n\propto H_ne^{-\xi^2/2}/\sqrt{2^nn!}$: המקדמים לפי
+      $\psi_0,\psi_2$ יחסיים ל-$\frac12\cdot1$ ול-$\frac14\sqrt{8}=\frac{1}{\sqrt2}$. ההסתברויות $\frac13$ ו-$\frac23$,
+      ו-$\langle E\rangle=\frac{11}{6}\hbar\omega$.
+    wrongFeedback: >-
+      כתבו $\xi^2$ כצירוף של $H_0$ ו-$H_2$, ואז הכפילו כל מקדם בנורמה של $H_ne^{-\xi^2/2}$, שהיא $\sqrt{2^nn!\sqrt\pi}$
+      (ב-$\xi$), לפני ההעלאה בריבוע.
+    commonWrong:
+      - value: 0.8
+        feedback: >-
+          לקחתם את המקדמים $\frac12$ ו-$\frac14$ של $H_0$ ו-$H_2$ ישירות. אבל $H_2e^{-\xi^2/2}$ ארוכה פי $\sqrt8$
+          מ-$H_0e^{-\xi^2/2}$, ולכן ריבועי המקדמים הם $\left(\frac12\right)^2\cdot1=\frac14$ ו-$\left(\frac14\right)^2\cdot8=\frac12$,
+          ביחס $\frac13:\frac23$.
+        misconception: MC-c7-unnormalised-expansion
+      - value: 0.5
+        feedback: >-
+          שני מחוברים אינם אומרים משקלים שווים. ריבועי המקדמים לפי $\psi_0$ ו-$\psi_2$ המנורמלות הם $\frac13$ ו-$\frac23$.
+        misconception: MC-c7-unnormalised-expansion
+    hints: ['$H_2=4\xi^2-2$, ולכן $\xi^2=\frac{H_2+2H_0}{4}$.']
+
+  - id: Q-7.1-mean-x-t
+    type: expr
+    objectives: [OBJ-7.1-3]
+    level: exam
+    prompt: >-
+      בזמן $t=0$ המצב הוא $\frac{1}{\sqrt2}\left(\psi_0+\psi_1\right)$, עם $\psi_0,\psi_1$ המנורמלות והחיוביות ל-$x>0$.
+      הראו ש-$\langle\hat x\rangle(t)=X\cos\omega t$, ומצאו את $X$ (בעזרת hbar, m, omega).
+    answer: 'sqrt(hbar/(2*m*omega))'
+    answerTex: '$X=\displaystyle\int\psi_0\,x\,\psi_1\,dx=\sqrt{\frac{\hbar}{2m\omega}}$'
+    variables: [hbar, m, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi(t)=\frac{1}{\sqrt2}\left(\psi_0e^{-i\omega t/2}+\psi_1e^{-3i\omega t/2}\right)$, ולכן
+      $\langle\hat x\rangle=\cos(\omega t)\int\psi_0x\psi_1dx$, כי $\int x\psi_0^2=\int x\psi_1^2=0$ (זוגיות). האינטגרל
+      עם $\psi_1=\sqrt2\,\xi\,\psi_0$ הוא $\sqrt2\,\ell\langle\xi^2\rangle_0=\sqrt2\,\ell\cdot\frac12=\ell/\sqrt2$.
+    wrongFeedback: >-
+      $\psi_1=\sqrt2\,(x/\ell)\,\psi_0$, ולכן $\int\psi_0x\psi_1dx=\frac{\sqrt2}{\ell}\int x^2\psi_0^2dx=\frac{\sqrt2}{\ell}\cdot\frac{\ell^2}{2}$.
+    commonWrong:
+      - expr: 'sqrt(hbar/(m*omega))'
+        feedback: >-
+          זה $\ell$. האינטגרל הוא $\sqrt2\,\ell\langle\xi^2\rangle_0$, ו-$\langle\xi^2\rangle_0=\frac12$ במצב היסוד: $X=\ell/\sqrt2$.
+        misconception: MC-c7-length-scale-vs-width
+      - expr: 'sqrt(hbar/(8*m*omega))'
+        feedback: >-
+          חצי מהתשובה: $\langle\hat x\rangle$ מקבל את האיבר המעורב פעמיים, $c_0^*c_1\int\psi_0x\psi_1+c_1^*c_0\int\psi_1x\psi_0$,
+          ועם $|c_0|^2=|c_1|^2=\frac12$ הסכום הוא $\cos(\omega t)\int\psi_0x\psi_1$.
+        misconception: MC-c7-cross-terms
+    hints: ['$\psi_1=\sqrt2\,\xi\,\psi_0$ ו-$\langle\xi^2\rangle_0=\tfrac12$.']

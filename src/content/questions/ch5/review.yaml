@@ -1,0 +1,351 @@
+# Chapter 5 — review questions over lessons 5.1–5.4, easy to hard, some reaching back to chapters 3 and 4
+# (Born rule, stationary states, two-level splitting, Ehrenfest, the uncertainty principle). Each names the lesson to revisit.
+# Conventions: infinite well on [0, L]; finite well V = -V0 on [-a, a]; V = -alpha delta(x).
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5-review-01
+    type: numeric
+    objectives: [OBJ-5.2-1]
+    level: basic
+    prompt: >-
+      אלקטרון בבור אינסופי ברוחב $L=0.500\ \mathrm{nm}$. מהי אנרגיית מצב היסוד ב-eV? שלוש ספרות משמעותיות
+      ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 1.50412080118
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_1=\frac{\pi^2\hbar^2}{2mL^2}=\frac{\pi^2\cdot0.0381}{0.250}\ \mathrm{eV}=1.50\ \mathrm{eV}$: חצי מהרוחב, פי 4
+      באנרגיה.
+    wrongFeedback: '$E_1=\pi^2\frac{\hbar^2}{2m}\frac{1}{L^2}$ עם $L^2=0.250\ \mathrm{nm^2}$.'
+    commonWrong:
+      - value: 59.3803091163
+        feedback: 'גדול פי $4\pi^2$: הצבתם $h$ במקום $\hbar$.'
+        misconception: MC-c5-h-for-hbar
+      - value: 6.01648320471
+        feedback: 'גדול פי 4: הנחתם $L=\lambda$ במצב היסוד, ולא $L=\frac\lambda2$.'
+        misconception: MC-c5-full-wavelengths
+    hints: ['חזרו לשיעור 5.2: רמות הבור האינסופי.']
+
+  - id: Q-5-review-02
+    type: mc
+    objectives: [OBJ-5.1-2, OBJ-5.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בבור הסופי $V=-V_0$ עבור $|x|<a$ ו-$V=0$ בחוץ. באיזה תחום נמצאות האנרגיות של המצבים הקשורים?
+    choices:
+      - text: '$-V_0<E<0$'
+        correct: true
+        feedback: >-
+          נכון. מעל $V_{\min}=-V_0$ ומתחת ל-$V(\pm\infty)=0$. ב-$E>0$ פונקציית הגל מתנודדת גם בחוץ, והספקטרום רציף.
+      - text: '$0<E<V_0$'
+        feedback: >-
+          כך זה היה בבור שתחתיתו ב-$0$ והקירות בגובה $V_0$. כאן הקירות ב-$0$, ולכן מצב קשור צריך $E<0$.
+        misconception: MC-c5-bound-energy-range
+      - text: '$E<-V_0$'
+        feedback: 'מתחת לתחתית $\psi''''/\psi>0$ בכל מקום, ואין פתרון דועך בשני הצדדים.'
+        misconception: MC-c5-energy-below-minimum
+    hints: ['חזרו לשיעור 5.1: מתי מצב קשור. ולשיעור 5.3: הגדרת הבור הסופי.']
+
+  - id: Q-5-review-03
+    type: twotier
+    objectives: [OBJ-5.1-1, OBJ-5.4-1]
+    qualitative: true
+    level: basic
+    prompt: 'נכון או לא נכון: הנגזרת $\psi''$ של פונקציה עצמית רציפה בכל נקודה, לכל פוטנציאל.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בקיר אינסופי ובפוטנציאל דלתא $\psi'$ קופצת; $\psi$ עצמה רציפה תמיד.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: בבור דלתא $\psi=e^{-\kappa|x|}$, ו-$\psi'(0^+)-\psi'(0^-)=-2\kappa\ne0$.
+        misconception: MC-c5-derivative-always-continuous
+    reasons:
+      - text: 'הוכחת הרציפות של $\psi''$ דורשת ש-$V$ יהיה חסום ליד הנקודה'
+        correct: true
+        feedback: >-
+          בדיוק. אז $\int_{-\varepsilon}^{\varepsilon}(V-E)\psi\to0$. בדלתא $\int_{-\varepsilon}^{\varepsilon}V\psi\,dx=-\alpha\psi(0)$
+          אינו שואף לאפס, ובקיר אינסופי אין חסם בכלל.
+      - text: '$\psi''$ רציפה תמיד, כי אחרת האנרגיה הקינטית אינסופית'
+        feedback: >-
+          קפיצה של $\psi'$ נותנת $\langle\hat p^2\rangle=\hbar^2\int|\psi'|^2dx$ סופי; אנרגיה קינטית אינסופית מתקבלת מקפיצה
+          של $\psi$ עצמה.
+        misconception: MC-c5-derivative-always-continuous
+      - text: 'בדלתא $\psi$ עצמה קופצת, ולכן גם $\psi''$'
+        feedback: '$\psi$ רציפה גם בדלתא; רק $\psi''$ קופצת.'
+        misconception: MC-c5-psi-may-jump
+    hints: ['חזרו לשיעור 5.1: תנאי ההתאמה, ולשיעור 5.4: תנאי הקפיצה.']
+
+  - id: Q-5-review-04
+    type: numeric
+    objectives: [OBJ-5.2-2, OBJ-3.1-2]
+    level: basic
+    prompt: >-
+      חלקיק בבור אינסופי במצב $\frac{1}{\sqrt3}\left(\psi_1+i\psi_2-\psi_3\right)$. מהי ההסתברות שמדידת אנרגיה תיתן
+      ערך קטן מ-$5E_1$? תשובה מדויקת.
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac23$. $E_1$ ו-$E_2=4E_1$ קטנות מ-$5E_1$, ו-$E_3=9E_1$ לא. $|c_1|^2+|c_2|^2=\frac13+\frac13$; גורמי
+      הפאזה $i$ ו-$e^{i\pi}$ שלפני $\psi_2$ ו-$\psi_3$ אינם משנים הסתברויות.
+    wrongFeedback: 'אילו רמות קטנות מ-$5E_1$? חברו את $|c_n|^2$ שלהן.'
+    commonWrong:
+      - value: 0.816496580928
+        feedback: '$\sqrt{2/3}$: חיברתם הסתברויות נכון ואז הוצאתם שורש, או חיברתם אמפליטודות בריבוע. ההסתברות היא $\sum|c_n|^2$.'
+        misconception: MC-c5-prob-from-amplitude
+    hints: ['חזרו לשיעור 5.2 (הסתברויות האנרגיה) ולשיעור 3.1 (כלל בורן).']
+
+  - id: Q-5-review-05
+    type: mc
+    objectives: [OBJ-5.1-3, OBJ-5.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בבור סימטרי (פוטנציאל זוגי סביב מרכזו), כמה צמתים יש למצב הקשור השלישי, ומה הזוגיות שלו סביב המרכז?
+    choices:
+      - text: 'שני צמתים, זוגי'
+        correct: true
+        feedback: >-
+          נכון. למצב ה-$n$ יש $n-1$ צמתים, והזוגיות מתחלפת: זוגי, אי-זוגי, זוגי. בבור האינסופי $\psi_3$ סימטרית סביב
+          $\frac L2$.
+      - text: 'שלושה צמתים, אי-זוגי'
+        feedback: '$n-1=2$ צמתים. מצב היסוד בלי צמתים, כל רמה מוסיפה אחד.'
+        misconception: MC-c5-node-count
+      - text: 'שני צמתים, ואין לו זוגיות מוגדרת'
+        feedback: 'מצב קשור במימד אחד אינו מנוון, ולכן בפוטנציאל זוגי הוא זוגי או אי-זוגי.'
+        misconception: MC-c5-parity-automatic
+    hints: ['חזרו לשיעור 5.1 (זוגיות) ולשיעור 5.2 (צמתים).']
+
+  - id: Q-5-review-06
+    type: expr
+    objectives: [OBJ-5.3-1, OBJ-5.2-1]
+    level: mid
+    prompt: >-
+      בבור סופי על $[-a,a]$ שולחים $V_0\to\infty$. כתבו את הגבול של $E_n+V_0$ (בעזרת n, hbar, m, a, pi).
+    answer: 'n^2*pi^2*hbar^2/(8*m*a^2)'
+    answerTex: '$E_n+V_0\to\frac{n^2\pi^2\hbar^2}{8ma^2}$'
+    variables: [n, hbar, m, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $z_n\to\frac{n\pi}{2}$, ו-$E_n+V_0=\frac{\hbar^2z_n^2}{2ma^2}\to\frac{n^2\pi^2\hbar^2}{2m(2a)^2}$: הבור האינסופי ברוחב
+      $2a$, עם מצבים זוגיים ואי-זוגיים לסירוגין.
+    wrongFeedback: 'השוו לבור אינסופי: מה רוחבו של בור על $[-a,a]$?'
+    commonWrong:
+      - expr: 'n^2*pi^2*hbar^2/(2*m*a^2)'
+        feedback: 'זה בור ברוחב $a$. הרוחב הוא $2a$, ולכן המכנה $2m(2a)^2=8ma^2$.'
+        misconception: MC-c5-width-a-for-2a
+    hints: ['חזרו לשיעור 5.3 (הגבול העמוק) ולשיעור 5.2 (רמות הבור האינסופי).']
+
+  - id: Q-5-review-07
+    type: expr
+    objectives: [OBJ-4.4-2, OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      חלקיק בבור אינסופי במצב $\frac{1}{\sqrt2}(\psi_1+\psi_2)$ בזמן $t=0$, ו-$\langle\hat x\rangle(t)=\frac L2-\frac{16L}{9\pi^2}\cos\frac{3\pi^2\hbar t}{2mL^2}$.
+      כתבו את $\langle\hat p\rangle(t)$ (בעזרת hbar, L, t, m, pi).
+    answer: '8*hbar/(3*L)*sin(3*pi^2*hbar*t/(2*m*L^2))'
+    answerTex: '$\langle\hat p\rangle(t)=m\frac{d\langle\hat x\rangle}{dt}=\frac{8\hbar}{3L}\sin\frac{3\pi^2\hbar t}{2mL^2}$'
+    variables: [hbar, L, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. לפי משפט אהרנפסט $\langle\hat p\rangle=m\frac{d}{dt}\langle\hat x\rangle=m\cdot\frac{16L}{9\pi^2}\cdot\frac{3\pi^2\hbar}{2mL^2}\sin\omega t=\frac{8\hbar}{3L}\sin\omega t$.
+    wrongFeedback: 'השתמשו ב-$\langle\hat p\rangle=m\,\frac{d\langle\hat x\rangle}{dt}$ וגזרו את הקוסינוס.'
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          $\langle\hat p\rangle=0$ בכל מצב עצמי, אבל בצירוף יש איבר התאבכות שמזיז את הצפיפות, ולכן $\langle\hat x\rangle$
+          ו-$\langle\hat p\rangle$ מתנודדים.
+        misconception: MC-c5-superposition-as-mixture
+    hints: ['חזרו לשיעור 4.4 (משפט אהרנפסט) ולשיעור 5.2 (התפתחות בזמן).']
+
+  - id: Q-5-review-08
+    type: numeric
+    objectives: [OBJ-4.2-2, OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\Delta x\,\Delta p/\hbar$ במצב $\psi_2$ של בור אינסופי, שלוש ספרות משמעותיות. נתון
+      $\langle\hat x^2\rangle_n=L^2\left(\frac13-\frac{1}{2n^2\pi^2}\right)$.
+    answer: 1.67028983524
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta x=L\sqrt{\frac{1}{12}-\frac{1}{8\pi^2}}=0.266L$, $\Delta p=\frac{2\pi\hbar}{L}$, והמכפלה $1.67\hbar$,
+      מעל $\frac\hbar2$ של הייזנברג ומעל $0.568\hbar$ של מצב היסוד.
+    wrongFeedback: '$\Delta x^2=\langle\hat x^2\rangle-\frac{L^2}{4}$ ו-$\Delta p=\frac{n\pi\hbar}{L}$ עם $n=2$.'
+    commonWrong:
+      - value: 1.81379936423
+        feedback: 'לקחתם $\Delta x=\frac{L}{\sqrt{12}}$ של התפלגות אחידה; הצפיפות $|\psi_2|^2$ אינה אחידה.'
+        misconception: MC-c5-density-uniform
+    hints: ['חזרו לשיעור 4.2 (עקרון אי-הוודאות) ולשיעור 5.2 (ערכי תצפית במצבים העצמיים).']
+
+  - id: Q-5-review-09
+    type: twotier
+    objectives: [OBJ-3.4-3, OBJ-5.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: במצב עצמי $\psi_n$ של בור אינסופי צפיפות ההסתברות אינה משתנה בזמן, ולכן החלקיק נח.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. "סטציונרי" פירושו שההתפלגויות אינן משתנות, לא שהחלקיק נח: $\Delta p=\frac{n\pi\hbar}{L}$ ו-$\langle\hat H\rangle=E_n>0$.
+      - text: נכון
+        feedback: >-
+          צפיפות קבועה אינה תנע אפס. $\langle\hat p^2\rangle=\left(\frac{n\pi\hbar}{L}\right)^2$: מדידת תנע תיתן ערכים שאינם אפס.
+        misconception: MC-c5-well-state-definite-momentum
+    reasons:
+      - text: 'ההתפלגות של התנע קבועה בזמן אבל רחבה, עם $\langle\hat p\rangle=0$ ו-$\langle\hat p^2\rangle=2mE_n>0$'
+        correct: true
+        feedback: >-
+          בדיוק. בכל מצב סטציונרי כל ההתפלגויות קבועות, ותנע לא אפס מופיע באותה מידה בשני הכיוונים.
+      - text: '$\langle\hat p\rangle=0$, ולכן התנע אפס בוודאות'
+        feedback: 'ממוצע אפס עם פיזור $\Delta p>0$ אינו תנע ודאי.'
+        misconception: MC-c5-well-state-definite-momentum
+      - text: 'אנרגיית המצב היא אנרגיית התחתית, ולכן אין אנרגיה קינטית'
+        feedback: '$E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}>0=V$ בתוך הבור: כל האנרגיה קינטית.'
+        misconception: MC-c5-ground-at-bottom
+    hints: ['חזרו לשיעור 3.4 (מצב סטציונרי) ולשיעור 5.2 (ערכי תצפית).']
+
+  - id: Q-5-review-10
+    type: numeric
+    objectives: [OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      לאלקטרון בבור סופי בעומק $V_0=3.00\ \mathrm{eV}$ וברוחב $0.600\ \mathrm{nm}$. כמה מצבים קשורים יש? תשובה
+      מדויקת ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $a=0.300\ \mathrm{nm}$, $z_0=0.3\sqrt{3.00/0.0381}=2.66$, $\frac{2z_0}{\pi}=1.69$, ולכן $N=2$: זוגי ואי-זוגי.
+    wrongFeedback: '$z_0=a\sqrt{2mV_0}/\hbar$ עם $a$ חצי הרוחב, ו-$N=\lfloor2z_0/\pi\rfloor+1$.'
+    commonWrong:
+      - value: 4
+        feedback: 'הצבתם $a=0.600\ \mathrm{nm}$, הרוחב כולו.'
+        misconception: MC-c5-width-a-for-2a
+      - value: 1
+        feedback: '$\lfloor1.69\rfloor=1$, ועוד המצב הראשון שקיים תמיד.'
+        misconception: MC-c5-shallow-well-no-bound
+    hints: ['חזרו לשיעור 5.3: ספירת המצבים.']
+
+  - id: Q-5-review-11
+    type: numeric
+    objectives: [OBJ-5.4-2, OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      אלקטרון במצב הקשור של בור דלתא, באנרגיה $E=-0.100\ \mathrm{eV}$. מהו אורך הדעיכה $1/\kappa$ של פונקציית הגל, ב-nm?
+      שלוש ספרות משמעותיות ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 0.617250556736
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\sqrt{\frac{0.100}{0.0381}}\ \mathrm{nm}^{-1}=1.62\ \mathrm{nm}^{-1}$, ו-$1/\kappa=0.617\ \mathrm{nm}$. כל
+      פונקציית הגל נמצאת באזור האסור קלאסית.
+    wrongFeedback: 'מחוץ לראשית $V=0$, ולכן $\kappa=\sqrt{-2mE}/\hbar$, כמו בזנב של בור סופי.'
+    commonWrong:
+      - value: 0.308625278368
+        feedback: 'זה $\frac{1}{2\kappa}$, אורך הדעיכה של $|\psi|^2$.'
+        misconception: MC-c5-density-decay-length
+      - value: 3.87829962893
+        feedback: 'גדול פי $2\pi$: $h$ במקום $\hbar$.'
+        misconception: MC-c5-h-for-hbar
+    hints: ['חזרו לשיעור 5.4 (המצב הקשור של הדלתא) ולשיעור 5.3 (אורך דעיכה).']
+
+  - id: Q-5-review-12
+    type: numeric
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    level: exam
+    prompt: >-
+      אלקטרון בבור סופי בעומק $V_0=3.00\ \mathrm{eV}$ וברוחב $0.600\ \mathrm{nm}$, כך ש-$z_0=a\sqrt{2mV_0}/\hbar=2.662$.
+      מצאו את אנרגיית מצב היסוד ב-eV (מספר שלילי), שלוש ספרות משמעותיות.
+    answer: -2.45781877297
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. פתרון מספרי של $\tan z=\sqrt{z_0^2/z^2-1}$ נותן $z_1=1.132$, ו-$E_1=V_0\left(\frac{z_1^2}{z_0^2}-1\right)=-2.46\ \mathrm{eV}$.
+      בבור אינסופי ברוחב $0.600\ \mathrm{nm}$ היה יוצא $E_1=-1.96\ \mathrm{eV}$.
+    wrongFeedback: 'פתרו $\tan z=\sqrt{z_0^2/z^2-1}$ בקטע $(0,\frac\pi2)$ והשתמשו ב-$E+V_0=V_0z^2/z_0^2$.'
+    commonWrong:
+      - value: -1.95547166585
+        feedback: 'זו הרמה של בור אינסופי ברוחב $2a$. בבור הסופי $z_1<\frac\pi2$, והרמה נמוכה יותר.'
+        misconception: MC-c5-finite-levels-above-infinite
+      - value: 1.17811333661
+        feedback: 'זה בור אינסופי ברוחב $a$, והתוצאה אפילו מעל שפת הבור: לא מצב קשור.'
+        misconception: MC-c5-width-a-for-2a
+    hints: ['חזרו לשיעור 5.3: משוואות הקוונטיזציה. $z_1$ בין $1.1$ ל-$1.2$.']
+
+  - id: Q-5-review-13
+    type: twotier
+    objectives: [OBJ-5.4-3, OBJ-3.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: בבור דלתא כפול רחב מכינים את החלקיק בבור השמאלי, $\psi_L=\frac{1}{\sqrt2}(\psi_{\text{even}}+\psi_{\text{odd}})$.
+      הוא יישאר שם, כי כל בור קושר אותו.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\psi_L$ אינו מצב סטציונרי. ההסתברות להיות בבור השמאלי מתנודדת כמו $\cos^2\frac{\Delta E\,t}{2\hbar}$, והחלקיק
+          עובר לבור הימני אחרי זמן $\frac{\pi\hbar}{\Delta E}$.
+      - text: נכון
+        feedback: >-
+          זה היה נכון אילו שתי הרמות היו מנוונות. הפיצול $\Delta E\ne0$ נותן פאזה יחסית שמסתובבת, כמו במולקולת האמוניה.
+        misconception: MC-c5-double-well-degenerate
+    reasons:
+      - text: 'שני הרכיבים צוברים פאזות שונות, $e^{-iE_{\text{even}}t/\hbar}$ ו-$e^{-iE_{\text{odd}}t/\hbar}$, ואחרי $\frac{\pi\hbar}{\Delta E}$ הסכום הופך להפרש, $\psi_R$'
+        correct: true
+        feedback: >-
+          בדיוק. זה אותו מנגנון של מערכת שתי רמות: צימוד בין שני מצבים מנוונים מפצל אותם ומניע מעברים ביניהם.
+      - text: 'שני הבורות זהים, ולכן "בבור השמאלי" ו"בבור הימני" הם שני מצבים עצמיים מנוונים'
+        feedback: 'מצבים קשורים במימד אחד אינם מנוונים; המצבים העצמיים הם הזוגי והאי-זוגי, ולא המצבים הממוקמים.'
+        misconception: MC-c5-double-well-degenerate
+      - text: 'החלקיק במצב אחד או בשני, חצי מהזמן בכל אחד, ולכן הממוצע לא משתנה'
+        feedback: 'צירוף אינו ערבוב: איבר ההתאבכות בין שני הרכיבים הוא שממקם את החלקיק ומזיז אותו.'
+        misconception: MC-c5-superposition-as-mixture
+    hints: ['חזרו לשיעור 5.4 (פיצול רמות) ולשיעור 3.5 (צימוד בין מצבים מנוונים).']
+
+  - id: Q-5-review-14
+    type: expr
+    objectives: [OBJ-5.4-3, OBJ-3.5-2]
+    level: exam
+    prompt: >-
+      בבור דלתא כפול רחב $\Delta E\approx\frac{2m\alpha^2}{\hbar^2}e^{-2m\alpha d/\hbar^2}$. חלקיק מוכן בבור השמאלי בזמן
+      $0$. כתבו את הזמן שאחריו הוא חוזר לראשונה כולו לבור השמאלי (בעזרת hbar, m, alpha, d, pi).
+    answer: 'pi*hbar^3/(m*alpha^2)*exp(2*m*alpha*d/hbar^2)'
+    answerTex: '$T=\frac{2\pi\hbar}{\Delta E}=\frac{\pi\hbar^3}{m\alpha^2}e^{2m\alpha d/\hbar^2}$'
+    variables: [hbar, m, alpha, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $P_L(t)=\cos^2\frac{\Delta E\,t}{2\hbar}$ חוזר ל-$1$ ב-$t=\frac{2\pi\hbar}{\Delta E}$. הזמן גדל אקספוננציאלית
+      עם המרחק: חלקיק עובר לאט מאוד בין בורות רחוקים.
+    wrongFeedback: 'כתבו $\psi_L(t)$ עם שתי הפאזות, ומצאו מתי הפאזה היחסית $\Delta E\,t/\hbar$ מסתובבת $2\pi$.'
+    commonWrong:
+      - expr: 'pi*hbar^3/(m*alpha^2)*exp(m*alpha*d/hbar^2)'
+        feedback: 'המעריך: $\Delta E\propto e^{-2\kappa_0d}$, ולכן $T\propto e^{+2m\alpha d/\hbar^2}$.'
+        misconception: MC-c5-overlap-exponent
+    hints: ['חזרו לשיעור 5.4 (פיצול רמות) ולשיעור 3.5 (הסתברות מעבר בזמן).']
+
+  - id: Q-5-review-15
+    type: numeric
+    objectives: [OBJ-5.2-2, OBJ-4.1-2]
+    level: exam
+    prompt: >-
+      חלקיק בבור אינסופי מוכן במצב $\Psi(x,0)=\sqrt{2/L}$ ב-$0<x<\frac L2$ ו-$0$ ב-$\frac L2<x<L$. בדקו שהוא מנורמל,
+      ומצאו את ההסתברות שמדידת אנרגיה תיתן $E_1$. תשובה מדויקת (למשל בכתיב 6/pi^2).
+    answer: 0.405284734569
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{4}{\pi^2}$. $\int_0^{L/2}\frac2L\,dx=1$. $c_1=\frac2L\int_0^{L/2}\sin\frac{\pi x}{L}dx=\frac2L\cdot\frac L\pi\left(1-\cos\frac\pi2\right)=\frac2\pi$,
+      ו-$P(E_1)=\frac{4}{\pi^2}$. במקרה גם $c_2=\frac2\pi$.
+    wrongFeedback: '$c_1=\int_0^L\psi_1\Psi\,dx$ עם $\psi_1=\sqrt{2/L}\sin\frac{\pi x}{L}$; האינטגרל רק על החצי השמאלי.'
+    commonWrong:
+      - value: 0.636619772368
+        feedback: '$\frac2\pi=c_1$, האמפליטודה. ההסתברות היא $|c_1|^2$.'
+        misconception: MC-c5-prob-from-amplitude
+      - value: 0.202642367285
+        feedback: 'חצי מהנכון: לקחתם $\psi_1$ עם $\frac{1}{\sqrt L}$ במקום $\sqrt{2/L}$.'
+        misconception: MC-c5-norm-missing-factor-2
+    hints: ['חזרו לשיעור 4.1 (נרמול) ולשיעור 5.2 (פיתוח לפי המצבים העצמיים).']

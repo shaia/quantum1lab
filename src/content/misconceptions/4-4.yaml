@@ -1,0 +1,78 @@
+# Misconceptions first detected in lesson 4.4 (Ehrenfest's theorem and the classical limit).
+- id: MC-c4-ehrenfest-commutator-sign
+  title: טועים בסימן או בסדר של המחליף בקצב השינוי של ערך תצפית
+  belief: >-
+    $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat A,\hat H]\rangle$, או $\frac1\hbar\langle[\hat H,\hat A]\rangle$ בלי $i$.
+  truth: >-
+    ממשוואת שרדינגר $i\hbar\,\partial_t\ket{\psi}=\hat H\ket{\psi}$:
+    $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle+\langle\partial_t\hat A\rangle$. בדיקה:
+    לחלקיק חופשי זה נותן $\frac{d}{dt}\langle\hat x\rangle=+\frac{\langle\hat p\rangle}{m}$. בלי ה-$i$ התוצאה לא הייתה ממשית,
+    כי $[\hat H,\hat A]$ אנטי-הרמיטי.
+  remedy: { lesson: '4.4', label: 'קצב השינוי של ערך תצפית' }
+
+- id: MC-c4-no-explicit-t-constant
+  title: אופרטור שאינו תלוי בזמן נותן ערך תצפית קבוע
+  belief: >-
+    $\hat x$ אינו תלוי ב-$t$, ולכן $\frac{d}{dt}\langle\hat x\rangle=\langle\frac{\partial\hat x}{\partial t}\rangle=0$.
+  truth: >-
+    בתמונת שרדינגר המצב הוא שמשתנה, ולכן $\langle\hat A\rangle=\braket{\psi(t)|\hat A|\psi(t)}$ משתנה גם כש-$\hat A$
+    קבוע. הקצב הוא $\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$, ואפס רק אם המחליף אפס (או במצב סטציונרי).
+  remedy: { lesson: '4.4', label: 'קצב השינוי של ערך תצפית' }
+
+- id: MC-c4-eigenstate-oscillates
+  title: גם במצב עצמי של האנרגיה ערך התצפית של המקום נע כמו חלקיק קלאסי
+  belief: >-
+    משפט אהרנפסט אומר ש-$\langle\hat x\rangle$ נע לפי ניוטון, ולכן במצב עצמי של ההמילטוניאן בפוטנציאל כלשהו הוא
+    מתנודד בין נקודות המפנה.
+  truth: >-
+    במצב עצמי $\ket{E}$: $\braket{E|[\hat H,\hat A]|E}=E\braket{E|\hat A|E}-E\braket{E|\hat A|E}=0$, ולכן כל ערך
+    תצפית קבוע. אהרנפסט מתקיים, בצורה טריוויאלית: $\langle\hat p\rangle=0$ ו-$\langle V'(\hat x)\rangle=0$.
+  remedy: { lesson: '4.4', label: 'ערכי תצפית במצב סטציונרי' }
+
+- id: MC-c4-ehrenfest-classical-always
+  title: משפט אהרנפסט אומר שמרכז החבילה נע תמיד לפי החוק השני של ניוטון
+  belief: >-
+    $\frac{d}{dt}\langle\hat p\rangle=-V'(\langle\hat x\rangle)$, ולכן $\langle\hat x\rangle(t)$ הוא המסלול הקלאסי
+    בכל פוטנציאל.
+  truth: >-
+    המשפט נותן $\frac{d}{dt}\langle\hat p\rangle=-\langle V'(\hat x)\rangle$, ממוצע של הכוח ולא הכוח בממוצע. השניים
+    שווים לכל מצב רק כש-$V'$ ליניארי ($V$ קבוע, ליניארי או ריבועי). ב-$V=\lambda x^4$ ובחבילה גאוסית
+    $\langle V'\rangle=V'(\langle x\rangle)\left(1+\frac{3\sigma^2}{\langle x\rangle^2}\right)$.
+  remedy: { lesson: '4.4', label: 'מתי ערכי התצפית נעים לפי ניוטון' }
+
+- id: MC-c4-classical-limit-hbar-only
+  title: הגבול הקלאסי מושג תמיד כשהגוף כבד או כש-ħ קטן
+  belief: >-
+    מספיק שהמסה גדולה (או ש"$\hbar\to0$") כדי שהתנועה תהיה קלאסית, בלי קשר לצורת המצב.
+  truth: >-
+    דרושים שני תנאים: החבילה צרה ביחס לאורך שעליו הכוח משתנה, כך ש-$\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)$,
+    והיא נשארת צרה בזמן התצפית (זמן התפשטות ארוך). גוף כבד במצב של שתי חבילות רחוקות אינו מתנהג קלאסית.
+  remedy: { lesson: '4.4', label: 'הגבול הקלאסי' }
+
+- id: MC-c4-ehrenfest-is-trajectory
+  title: משפט אהרנפסט אומר שהחלקיק עצמו נע במסלול קלאסי
+  belief: >-
+    $\langle\hat x\rangle(t)$ הוא המקום של החלקיק בזמן $t$: מכניקת הקוונטים מחזירה את המסלול, רק עם "רעש".
+  truth: >-
+    $\langle\hat x\rangle(t)$ הוא ממוצע של מדידות על עותקים זהים. כשהמצב מתפצל לשתי חבילות שנעות זו מזו, למשל,
+    $\langle\hat x\rangle$ יכול להישאר במקום שבו החלקיק לעולם אינו נמצא. המשפט עוסק בממוצעים, לא במסלולים.
+  remedy: { lesson: '4.4', label: 'מה משפט אהרנפסט אומר ומה לא' }
+
+- id: MC-c4-operators-commute-freely
+  title: מחליפים את הסדר של מקום ותנע בתוך מכפלה
+  belief: >-
+    $\hat x\hat p=\hat p\hat x$ בתוך ביטויים, ולכן למשל $\frac{d}{dt}\langle\hat x^2\rangle=\frac2m\langle\hat x\hat p\rangle$.
+  truth: >-
+    $\hat x\hat p-\hat p\hat x=i\hbar$. החישוב נותן $\frac{d}{dt}\langle\hat x^2\rangle=\frac1m\langle\hat x\hat p+\hat p\hat x\rangle$,
+    ממשי; $\frac2m\langle\hat x\hat p\rangle=\frac1m\langle\hat x\hat p+\hat p\hat x\rangle+\frac{i\hbar}{m}$ אינו ממשי.
+  remedy: { lesson: '4.4', label: 'סדר האופרטורים בחישוב מחליפים' }
+
+- id: MC-c4-newton-needs-narrow-packet
+  title: ערך התצפית של המקום נע לפי ניוטון רק בקירוב ורק לחבילה צרה
+  belief: >-
+    משפט אהרנפסט נותן את המסלול הקלאסי רק כשהחבילה צרה מאוד; בחבילה רחבה, או שאינה גאוסית, $\langle\hat x\rangle$ תמיד
+    סוטה ממנו.
+  truth: >-
+    כש-$V'$ ליניארי ($V$ קבוע, ליניארי או ריבועי) $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$ לכל התפלגות, ו-$\langle\hat x\rangle$
+    נע בדיוק במסלול הקלאסי, בלי קשר לרוחב או לצורה. רוחב קטן נדרש רק כש-$V'''\neq0$.
+  remedy: { lesson: '4.4', label: 'מתי ערכי התצפית נעים לפי ניוטון' }

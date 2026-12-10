@@ -1,0 +1,479 @@
+# Lesson 5.3 — the finite well, V = -V0 for |x| < a and 0 outside (width 2a, depth V0).
+# Objectives (src/course.ts):
+#   OBJ-5.3-1  solve the finite well: the transcendental quantisation conditions for even and odd states
+#   OBJ-5.3-2  solve them graphically and count the bound states from the depth and width
+#   OBJ-5.3-3  explain penetration into the classically forbidden region and the decay length
+# Bound states: -V0 < E < 0, k = sqrt(2m(E+V0))/hbar, kappa = sqrt(-2mE)/hbar, z = ka, z0 = a sqrt(2 m V0)/hbar.
+# Even: tan z = sqrt(z0^2/z^2 - 1); odd: -cot z = sqrt(z0^2/z^2 - 1); N = floor(2 z0/pi) + 1.
+# Roots found with scipy brentq; electron numbers use hbar^2/2m_e = 0.0380998 eV nm^2.
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.3-even-condition
+    type: mc
+    objectives: [OBJ-5.3-1]
+    level: basic
+    prompt: >-
+      בבור הסופי $V=-V_0$ עבור $|x|<a$ ו-$V=0$ בחוץ, מצב זוגי הוא $A\cos kx$ בפנים ו-$Be^{-\kappa|x|}$ בחוץ. מהו תנאי
+      הקוונטיזציה שמתקבל מתנאי ההתאמה ב-$x=a$?
+    choices:
+      - text: '$\kappa=k\tan ka$'
+        correct: true
+        feedback: >-
+          נכון. מחלקים את רציפות $\psi'$ ברציפות $\psi$: $\frac{-kA\sin ka}{A\cos ka}=\frac{-\kappa Be^{-\kappa a}}{Be^{-\kappa a}}$.
+          בדיקה: כש-$V_0\to\infty$, $\kappa\to\infty$ ולכן $\cos ka\to0$, התנאי של הבור האינסופי ברוחב $2a$.
+      - text: '$\kappa=-k\cot ka$'
+        feedback: >-
+          זה התנאי של המצבים האי-זוגיים, $A\sin kx$ בפנים: $\frac{k\cos ka}{\sin ka}=-\kappa$.
+        misconception: MC-c5-even-odd-conditions-swapped
+      - text: '$\kappa=k\tan 2ka$'
+        feedback: >-
+          ההתאמה נעשית בקצה $x=a$, ולכן הארגומנט הוא $ka$. $2a$ הוא הרוחב, לא המקום של הקיר.
+        misconception: MC-c5-width-a-for-2a
+    hints: ['חלקו את תנאי הרציפות של $\psi''$ בזה של $\psi$.']
+
+  - id: Q-5.3-k-kappa-sum
+    type: expr
+    objectives: [OBJ-5.3-1]
+    level: basic
+    prompt: >-
+      בבור הסופי $k=\sqrt{2m(E+V_0)}/\hbar$ בפנים ו-$\kappa=\sqrt{-2mE}/\hbar$ בחוץ. כתבו את $k^2+\kappa^2$ (בעזרת m, V
+      במקום $V_0$, hbar, ואם צריך E).
+    answer: '2*m*V/hbar^2'
+    answerTex: '$k^2+\kappa^2=\frac{2mV_0}{\hbar^2}$'
+    variables: [m, V, hbar, E]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{2m(E+V_0)}{\hbar^2}+\frac{-2mE}{\hbar^2}=\frac{2mV_0}{\hbar^2}$: האנרגיה מתבטלת. אחרי כפל ב-$a^2$ זה
+      המעגל $z^2+(\kappa a)^2=z_0^2$ של הפתרון הגרפי.
+    wrongFeedback: 'חברו את שני הריבועים; $E$ מופיע בהם בסימנים הפוכים.'
+    commonWrong:
+      - expr: '2*m*(2*E+V)/hbar^2'
+        feedback: >-
+          לקחתם $\kappa=\sqrt{2mE}/\hbar$. בחוץ $V=0$ ו-$E<0$, ולכן $\kappa^2=\frac{2m(0-E)}{\hbar^2}=-\frac{2mE}{\hbar^2}$.
+        misconception: MC-c5-kappa-wrong-energy
+    hints: ['$\kappa^2=\frac{2m(V-E)}{\hbar^2}$ עם $V=0$ בחוץ.']
+
+  - id: Q-5.3-shallow
+    type: twotier
+    objectives: [OBJ-5.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: לבור סופי רדוד וצר מאוד, עם $z_0=a\sqrt{2mV_0}/\hbar=0.1$, אין מצב קשור.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. במימד אחד לכל בור סופי יש לפחות מצב קשור אחד, זוגי. כש-$z_0$ קטן הוא קשור חלש מאוד וחודר רחוק לאזור
+          האסור.
+      - text: נכון
+        feedback: >-
+          זה נכון בשלושה ממדים, לא במימד אחד. כאן העקומה $\tan z$ והעקומה $\sqrt{z_0^2/z^2-1}$ נחתכות לכל $z_0>0$.
+        misconception: MC-c5-shallow-well-no-bound
+    reasons:
+      - text: '$\tan z$ עולה מ-$0$, ו-$\sqrt{z_0^2/z^2-1}$ יורדת מאינסוף ל-$0$ בקטע $(0,z_0)$, ולכן הן נחתכות שם'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$z\to0$ העקומה של אגף ימין גבוהה מ-$\tan z$, וב-$z=z_0$ היא אפס ו-$\tan z_0>0$ (כש-$z_0<\frac\pi2$),
+          ולכן לפי משפט ערך הביניים יש חיתוך.
+      - text: 'בבור צר אין מקום לחצי אורך גל, ולכן אין מצב'
+        feedback: >-
+          חצי אורך גל דרוש למצב האי-זוגי, לא לזוגי. מצב היסוד מתעקם מעט בפנים ודועך לאט בחוץ, ואין לו דרישת מינימום.
+        misconception: MC-c5-shallow-well-no-bound
+      - text: 'תחום האנרגיות של מצב קשור, בין $E=-V_0$ ל-$E=0$, צר מאוד, ולכן אין בו אנרגיה מותרת'
+        feedback: >-
+          רוחב התחום אינו קובע. הפתרון הגרפי מראה רמה אחת לכל $z_0>0$, קרובה ל-$0$ כש-$z_0$ קטן.
+        misconception: MC-c5-shallow-well-no-bound
+
+  - id: Q-5.3-count-z0
+    type: numeric
+    objectives: [OBJ-5.3-2]
+    level: basic
+    prompt: 'לבור סופי $z_0=a\sqrt{2mV_0}/\hbar=5$. כמה מצבים קשורים יש לו? תשובה מדויקת.'
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac{2z_0}{\pi}=3.18$, ולכן $N=\lfloor3.18\rfloor+1=4$: שני זוגיים (בענפים $z<\frac\pi2$ ו-$\pi<z<\frac{3\pi}{2}$)
+      ושני אי-זוגיים (בענפים $\frac\pi2<z<\pi$ ו-$\frac{3\pi}{2}<z<2\pi$, שמתחילים לפני $z_0=5$).
+    wrongFeedback: 'בכל קטע ברוחב $\frac\pi2$ שמתחיל לפני $z_0$ יש מצב אחד, ומצבים זוגיים ואי-זוגיים מתחלפים.'
+    commonWrong:
+      - value: 3
+        feedback: '$\lfloor2z_0/\pi\rfloor=3$, אבל צריך להוסיף 1: הענף הראשון של $\tan z$ נחתך תמיד.'
+        misconception: MC-c5-shallow-well-no-bound
+      - value: 2
+        feedback: 'ספרתם רק את המצבים הזוגיים. החיתוכים עם העקומה $y=-\cot z$ הם המצבים האי-זוגיים.'
+        misconception: MC-c5-count-one-family
+    hints: ['$N=\lfloor2z_0/\pi\rfloor+1$.']
+
+  - id: Q-5.3-decay-length
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: basic
+    prompt: >-
+      אלקטרון במצב קשור של בור סופי בעומק $V_0=5.00\ \mathrm{eV}$, באנרגיה $E=-0.500\ \mathrm{eV}$. חשבו את אורך הדעיכה
+      $1/\kappa$ של פונקציית הגל מחוץ לבור, ב-nm, שלוש ספרות משמעותיות ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 0.276042840802
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. בחוץ $V=0$, ולכן $\kappa=\sqrt{\frac{0-E}{\hbar^2/2m}}=\sqrt{\frac{0.500}{0.0381}}\ \mathrm{nm}^{-1}=3.62\ \mathrm{nm}^{-1}$
+      ו-$1/\kappa=0.276\ \mathrm{nm}$. העומק $V_0$ אינו נכנס: רק כמה $E$ נמוכה מהפוטנציאל בחוץ.
+    wrongFeedback: 'בחוץ $\psi''''=\kappa^2\psi$ עם $\kappa^2=\frac{2m(0-E)}{\hbar^2}$.'
+    commonWrong:
+      - value: 0.0920142802674
+        feedback: 'השתמשתם ב-$E+V_0=4.5\ \mathrm{eV}$, האנרגיה מעל תחתית הבור. היא קובעת את $k$ בפנים; בחוץ קובע $0-E$.'
+        misconception: MC-c5-kappa-wrong-energy
+      - value: 1.73442832148
+        feedback: 'גדול פי $2\pi$: הצבתם $h$ במקום $\hbar$.'
+        misconception: MC-c5-h-for-hbar
+      - value: 0.138021420401
+        feedback: 'זה $\frac{1}{2\kappa}$, אורך הדעיכה של $|\psi|^2$. השאלה על $\psi$ עצמה.'
+        misconception: MC-c5-density-decay-length
+    hints: ['$\kappa=\sqrt{-2mE}/\hbar$.']
+
+  - id: Q-5.3-forbidden-prob
+    type: mc
+    objectives: [OBJ-5.3-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק במצב היסוד של בור סופי. מה נכון לגבי ההסתברות למצוא אותו ב-$|x|>a$, מחוץ לבור?
+    choices:
+      - text: 'היא חיובית, וקטנה כשמעמיקים את הבור ברוחב קבוע'
+        correct: true
+        feedback: >-
+          נכון. בחוץ $\psi=Be^{-\kappa|x|}$ עם $B\ne0$. בבור עמוק יותר מצב היסוד קשור חזק יותר, $\kappa$ גדל, והזנב קצר
+          וקטן; בגבול $V_0\to\infty$ ההסתברות שואפת לאפס.
+      - text: 'היא אפס, כי שם $E<V$'
+        feedback: >-
+          $\psi$ דועכת שם אקספוננציאלית ואינה אפס. למשל ב-$z_0=2$ ההסתברות כמעט $10\%$.
+        misconception: MC-c5-forbidden-region-zero
+      - text: 'היא אפס במצב היסוד, כי החלקיק בתחתית הבור; רק מצבים מעוררים מגיעים לקירות'
+        feedback: >-
+          מצב היסוד אינו "בתחתית": האנרגיה שלו גבוהה מהתחתית $V=-V_0$, ופונקציית הגל שלו חודרת לקירות כמו של כל מצב קשור, אם
+          כי פחות מהמצבים העליונים.
+        misconception: MC-c5-ground-at-bottom
+    hints: ['מהי $\psi$ ב-$|x|>a$?']
+
+  - id: Q-5.3-derive-even
+    type: rank
+    objectives: [OBJ-5.3-1]
+    level: mid
+    prompt: >-
+      גזירת משוואת הקוונטיזציה $\tan z=\sqrt{z_0^2/z^2-1}$ למצבים הזוגיים של הבור הסופי.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: inside
+        label: 'בפנים: $\psi''''=-k^2\psi$ עם $k=\sqrt{2m(E+V_0)}/\hbar$; מצב זוגי: $\psi=A\cos kx$.'
+      - id: outside
+        label: 'בחוץ: $\psi''''=\kappa^2\psi$ עם $\kappa=\sqrt{-2mE}/\hbar$; ניתן לנרמול: $\psi=Be^{-\kappa|x|}$.'
+      - id: match
+        label: 'רציפות $\psi$ ו-$\psi''$ ב-$x=a$: $A\cos ka=Be^{-\kappa a}$ ו-$\psi''(a)=-kA\sin ka=-\kappa Be^{-\kappa a}$.'
+      - id: divide
+        label: 'מחלקים את המשוואות: $k\tan ka=\kappa$.'
+      - id: scale
+        label: 'עם $z=ka$ ו-$z_0=a\sqrt{2mV_0}/\hbar$: $\kappa a=\sqrt{z_0^2-z^2}$, ולכן $\tan z=\sqrt{z_0^2/z^2-1}$.'
+    order: [inside, outside, match, divide, scale]
+    correctFeedback: >-
+      נכון. מספיק להתאים ב-$x=a$: בזכות הזוגיות התנאי ב-$x=-a$ זהה. החלוקה מבטלת את $A$ ו-$B$ ומשאירה משוואה אחת
+      ב-$E$, טרנסצנדנטית.
+    wrongFeedback: >-
+      פותרים בכל אזור, בוחרים זוגיות בפנים ודעיכה בחוץ, מתאימים ב-$x=a$, מחלקים, ורק בסוף עוברים למשתנים חסרי הממד.
+
+  - id: Q-5.3-odd-threshold
+    type: expr
+    objectives: [OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      בבור סופי ברוחב $2a$ מגדילים את העומק $V_0$ מאפס. מאיזה עומק יש לבור מצב קשור שני (הראשון האי-זוגי)? כתבו את
+      $V_0$ של הסף (בעזרת hbar, m, a, pi).
+    answer: 'pi^2*hbar^2/(8*m*a^2)'
+    answerTex: '$V_0=\frac{\pi^2\hbar^2}{8ma^2}$'
+    variables: [hbar, m, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. הענף הראשון של העקומה $y=-\cot z$ מתחיל ב-$z=\frac\pi2$, ולכן המצב האי-זוגי קיים כש-$z_0>\frac\pi2$:
+      $a\sqrt{2mV_0}/\hbar>\frac\pi2$. בסף הזה הוא באנרגיה $E=0$, בדיוק בשפת הבור.
+    wrongFeedback: 'מצאו מאיזה $z_0$ העקומה $\sqrt{z_0^2/z^2-1}$ פוגשת את הענף הראשון של $y=-\cot z$, ובודדו את $V_0$.'
+    commonWrong:
+      - expr: 'pi^2*hbar^2/(2*m*a^2)'
+        feedback: >-
+          זו הרמה השנייה של בור אינסופי ברוחב $2a$, $\frac{4\pi^2\hbar^2}{2m(2a)^2}$. רמות הבור הסופי נמוכות מאלה של
+          האינסופי, והמצב השני מופיע כבר בעומק קטן פי 4.
+        misconception: MC-c5-finite-levels-above-infinite
+      - expr: '0'
+        feedback: >-
+          מצב אי-זוגי אינו קיים בכל בור: הוא מתאפס במרכז, וצריך $z_0>\frac\pi2$ כדי שיספיק להתעקם ולדעוך.
+        misconception: MC-c5-odd-state-always-exists
+    hints: ['בקטע $0<z<\pi$ מתקיים $\cot z<0$ רק כש-$z>\frac\pi2$.']
+
+  - id: Q-5.3-z-ground
+    type: numeric
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      לבור סופי $z_0=2$. פתרו מספרית (או בצורה גרפית מדויקת) את $\tan z=\sqrt{z_0^2/z^2-1}$ ומצאו את $z=ka$ של מצב
+      היסוד, שלוש ספרות משמעותיות.
+    answer: 1.02986652932
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $z_1=1.03$. בדיקה: ב-$z_1=1.0299$ שני האגפים שווים $1.665$. הוא קטן מ-$\frac\pi2=1.57$ של בור אינסופי
+      באותו רוחב: פונקציית הגל חודרת לקירות ואורך הגל בפנים ארוך יותר.
+    wrongFeedback: 'השורש נמצא בקטע $(0,\frac\pi2)$. נסו $z=1$: $\tan1=1.56$ ו-$\sqrt{3}=1.73$; הגדילו מעט את $z$.'
+    commonWrong:
+      - value: 1.57079632679
+        feedback: '$\frac\pi2$ הוא $z_1$ של בור אינסופי ברוחב $2a$. בבור הסופי $z_1<\frac\pi2$.'
+        misconception: MC-c5-finite-levels-above-infinite
+    hints: ['$f(z)=\tan z-\sqrt{4/z^2-1}$ מחליפה סימן בין $z=1$ ל-$z=1.1$.']
+
+  - id: Q-5.3-odd-exists
+    type: twotier
+    objectives: [OBJ-5.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לכל בור סופי יש לפחות שני מצבים קשורים, אחד זוגי ואחד אי-זוגי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כש-$z_0\le\frac\pi2$ יש מצב קשור אחד בלבד, הזוגי.
+      - text: נכון
+        feedback: >-
+          המצב הזוגי קיים תמיד, אבל האי-זוגי דורש $z_0>\frac\pi2$. למשל ב-$z_0=1$ יש מצב אחד.
+        misconception: MC-c5-odd-state-always-exists
+    reasons:
+      - text: 'ב-$0<z<\frac\pi2$ מתקיים $\cot z>0$, כלומר אגף שמאל של המשוואה האי-זוגית שלילי, ולכן אין לה פתרון כש-$z_0\le\frac\pi2$'
+        correct: true
+        feedback: >-
+          בדיוק. אגף ימין $\sqrt{z_0^2/z^2-1}\ge0$, והפתרונות בקטע $(0,z_0)$. מצב אי-זוגי מתאפס במרכז, ולכן הוא צריך רבע
+          אורך גל בתוך כל חצי בור לפני שהוא יכול לדעוך.
+      - text: 'כל בור מחזיק זוג של גל עומד זוגי ואי-זוגי, כמו שני האופנים הראשונים של מיתר'
+        feedback: >-
+          במיתר (בור אינסופי) אכן יש אינסוף אופנים. בבור סופי המצבים נגמרים, והאי-זוגי הראשון מופיע רק מעל עומק סף.
+        misconception: MC-c5-odd-state-always-exists
+      - text: 'לבור רדוד אין מצב קשור בכלל'
+        feedback: >-
+          לבור סופי במימד אחד יש תמיד מצב זוגי אחד לפחות. מה שחסר בבור רדוד הוא רק האי-זוגי.
+        misconception: MC-c5-shallow-well-no-bound
+
+  - id: Q-5.3-count-physical
+    type: numeric
+    objectives: [OBJ-5.3-2]
+    level: mid
+    prompt: >-
+      לאלקטרון בבור סופי בעומק $V_0=5.00\ \mathrm{eV}$ וברוחב $1.00\ \mathrm{nm}$. כמה מצבים קשורים יש? תשובה מדויקת
+      ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $a=0.500\ \mathrm{nm}$, ו-$z_0=a\sqrt{V_0/(\hbar^2/2m)}=0.5\sqrt{5.00/0.0381}=5.73$. $\frac{2z_0}{\pi}=3.65$,
+      ולכן $N=4$.
+    wrongFeedback: '$a$ הוא חצי הרוחב. חשבו $z_0=a\sqrt{2mV_0}/\hbar$ ו-$N=\lfloor2z_0/\pi\rfloor+1$.'
+    commonWrong:
+      - value: 8
+        feedback: 'הצבתם $a=1.00\ \mathrm{nm}$, הרוחב כולו. $a$ הוא חצי הרוחב, ולכן $z_0=5.73$ ולא $11.5$.'
+        misconception: MC-c5-width-a-for-2a
+      - value: 3
+        feedback: '$\lfloor3.65\rfloor=3$, ועוד המצב הראשון שקיים תמיד: $N=4$.'
+        misconception: MC-c5-shallow-well-no-bound
+    hints: ['$a=0.500\ \mathrm{nm}$.']
+
+  - id: Q-5.3-density-ratio
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      מחוץ לבור סופי $\psi=Be^{-\kappa(x-a)}$ עבור $x>a$. פי כמה קטנה צפיפות ההסתברות במרחק אורך דעיכה אחד מהקיר:
+      מהו $|\psi(a+1/\kappa)|^2/|\psi(a)|^2$? תשובה מדויקת (למשל בכתיב 1/e^3).
+    answer: 0.135335283237
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e^{-2}$. $\psi$ קטנה פי $e$ במרחק $1/\kappa$, והצפיפות היא הריבוע שלה: פי $e^2\approx7.4$.
+    wrongFeedback: '$|\psi|^2\propto e^{-2\kappa(x-a)}$; הציבו $x-a=1/\kappa$.'
+    commonWrong:
+      - value: 0.367879441171
+        feedback: '$e^{-1}$ הוא היחס של $\psi$, לא של $|\psi|^2$. הצפיפות דועכת פי שניים מהר יותר.'
+        misconception: MC-c5-density-decay-length
+    hints: ['$|e^{-\kappa x}|^2=e^{-2\kappa x}$.']
+
+  - id: Q-5.3-penetration-trend
+    type: mc
+    objectives: [OBJ-5.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לבור סופי שלושה מצבים קשורים. לאיזה מהם אורך הדעיכה $1/\kappa$ הגדול ביותר?
+    choices:
+      - text: 'למצב העליון'
+        correct: true
+        feedback: >-
+          נכון. $\kappa=\sqrt{-2mE}/\hbar$, והמצב העליון הכי קרוב ל-$E=0$, ולכן $\kappa$ שלו הקטן ביותר. הוא חודר הכי
+          רחוק לאזור האסור.
+      - text: 'למצב היסוד'
+        feedback: >-
+          מצב היסוד הוא הקשור ביותר: $|E|$ הגדול ביותר, ולכן $\kappa$ הגדול ביותר והזנב הקצר ביותר.
+        misconception: MC-c5-penetration-independent-of-energy
+      - text: 'לכולם אותו אורך דעיכה, כי הוא נקבע מהעומק $V_0$'
+        feedback: >-
+          אורך הדעיכה תלוי במרחק של $E$ מהפוטנציאל בחוץ, $0-E$, ולכן שונה לכל רמה. $V_0$ קובע רק את התחום שבו הרמות נמצאות.
+        misconception: MC-c5-penetration-independent-of-energy
+    hints: ['$\kappa=\sqrt{2m(0-E)}/\hbar$.']
+
+  - id: Q-5.3-graphical
+    type: mc
+    objectives: [OBJ-5.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בפתרון הגרפי משרטטים את $y=\tan z$ (מצבים זוגיים), את $y=-\cot z$ (אי-זוגיים) ואת $y=\sqrt{z_0^2/z^2-1}$,
+      שמתאפסת ב-$z=z_0$.
+      מה קורה כשמעמיקים את הבור ו-$z_0$ גדל מ-$1$ ל-$4$?
+    choices:
+      - text: 'ב-$z_0=\frac\pi2$ מופיע מצב אי-זוגי, ב-$z_0=\pi$ מצב זוגי שני; מצב חדש בכל $\frac\pi2$, והזוגיות מתחלפת'
+        correct: true
+        feedback: >-
+          נכון. כל ענף חדש של $y=\tan z$ או של $y=-\cot z$ מתחיל ב-$z=\frac{j\pi}{2}$, ונחתך ברגע ש-$z_0$ עובר אותו. ב-$z_0=4$
+          יש $\lfloor8/\pi\rfloor+1=3$ מצבים.
+      - text: 'מצבים חדשים מופיעים רק כש-$z_0$ עובר כפולה של $\pi$'
+        feedback: >-
+          זה נכון לענפים של $\tan z$ בלבד, כלומר למצבים הזוגיים. ענפי $y=-\cot z$ מתחילים ב-$\frac\pi2,\frac{3\pi}{2},\dots$
+          ומוסיפים מצבים אי-זוגיים ביניהם.
+        misconception: MC-c5-count-one-family
+      - text: 'המצבים מופיעים בזוגות, זוגי ואי-זוגי יחד'
+        feedback: >-
+          הם מופיעים אחד אחד, בספים שונים. ב-$1<z_0<\frac\pi2$ יש רק מצב זוגי.
+        misconception: MC-c5-odd-state-always-exists
+      - text: 'עד $z_0=\frac\pi2$ אין מצבים כלל'
+        feedback: >-
+          הענף הראשון של $\tan z$ יוצא מ-$z=0$ ונחתך לכל $z_0>0$: גם ב-$z_0=1$ יש מצב זוגי.
+        misconception: MC-c5-shallow-well-no-bound
+    hints: ['איפה מתחיל כל ענף של $y=\tan z$ ושל $y=-\cot z$?']
+
+  - id: Q-5.3-ground-energy
+    type: numeric
+    objectives: [OBJ-5.3-1]
+    level: exam
+    prompt: >-
+      אלקטרון בבור סופי בעומק $V_0=10.0\ \mathrm{eV}$ וברוחב $0.400\ \mathrm{nm}$ ($V=-V_0$ בפנים, $0$ בחוץ). מצאו את
+      אנרגיית מצב היסוד $E_1$ ב-eV (מספר שלילי), שלוש ספרות משמעותיות ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: -8.6431074024
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $a=0.200\ \mathrm{nm}$, $z_0=0.2\sqrt{10.0/0.0381}=3.24$, ופתרון $\tan z=\sqrt{z_0^2/z^2-1}$ נותן $z_1=1.194$.
+      אז $E_1+V_0=V_0\frac{z_1^2}{z_0^2}=1.36\ \mathrm{eV}$ ו-$E_1=-8.64\ \mathrm{eV}$. בבור אינסופי באותו רוחב היה
+      יוצא $E_1=-7.65\ \mathrm{eV}$: הבור הסופי נמוך יותר, כמו שצריך.
+    wrongFeedback: >-
+      חשבו $z_0$ עם $a=0.200\ \mathrm{nm}$, פתרו מספרית את משוואת המצבים הזוגיים בקטע $(0,\frac\pi2)$, והשתמשו
+      ב-$E+V_0=\frac{\hbar^2z^2}{2ma^2}=V_0\frac{z^2}{z_0^2}$.
+    commonWrong:
+      - value: -7.64981124816
+        feedback: >-
+          זו התוצאה של בור אינסופי ברוחב $0.400\ \mathrm{nm}$. פונקציית הגל חודרת לקירות, ולכן $z_1=1.19<\frac\pi2$ והרמה
+          נמוכה יותר.
+        misconception: MC-c5-finite-levels-above-infinite
+      - value: -0.599244992636
+        feedback: 'השתמשתם ברוחב $a=0.200\ \mathrm{nm}$ במקום $2a=0.400\ \mathrm{nm}$ (ובקירוב הבור האינסופי).'
+        misconception: MC-c5-width-a-for-2a
+    hints: ['$z_0=3.24$, ו-$z_1$ בקטע $(1.1,1.3)$.']
+
+  - id: Q-5.3-highest-fraction
+    type: numeric
+    objectives: [OBJ-5.3-2]
+    level: exam
+    prompt: >-
+      לבור סופי $z_0=4$. כמה מצבים קשורים יש לו, ומהו $E/V_0$ של המצב העליון? ענו על $E/V_0$ (מספר שלילי), שלוש
+      ספרות משמעותיות.
+    answer: -0.19211143201
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $N=\lfloor8/\pi\rfloor+1=3$: זוגי, אי-זוגי, זוגי. העליון על הענף השני של $\tan z$, ב-$\pi<z<4$; פתרון מספרי
+      נותן $z_3=3.595$, ו-$\frac{E}{V_0}=\frac{z^2}{z_0^2}-1=-0.192$.
+    wrongFeedback: >-
+      $E+V_0=V_0\frac{z^2}{z_0^2}$. המצב העליון זוגי, על הענף של $\tan z$ שמתחיל ב-$z=\pi$; חפשו את השורש בקטע $(\pi,4)$.
+    commonWrong:
+      - value: 0.387913118903
+        feedback: >-
+          $z=\frac{3\pi}{2}$ היא הרמה השלישית של בור אינסופי ברוחב $2a$, וכאן היא נותנת $E>0$, כלומר לא מצב קשור. בבור
+          הסופי $z_3<z_0=4<\frac{3\pi}{2}$.
+        misconception: MC-c5-finite-levels-above-infinite
+    hints: ['$\frac{E}{V_0}=\frac{z^2}{z_0^2}-1$, ו-$z_3\in(\pi,4)$.']
+
+  - id: Q-5.3-prob-outside
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: exam
+    prompt: >-
+      לבור סופי $z_0=2$, ומצב היסוד שלו ב-$z=ka=1.0299$, $\kappa a=\sqrt{z_0^2-z^2}=1.7145$. בפנים $\psi=A\cos kx$
+      ובחוץ $\psi=A\cos(ka)\,e^{-\kappa(|x|-a)}$. מהי ההסתברות למצוא את החלקיק ב-$|x|>a$? שלוש ספרות משמעותיות.
+    answer: 0.0976828594386
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כמעט $10\%$. ביחידות של $a$: בפנים $\int_{-1}^{1}\cos^2(zs)\,ds=1+\frac{\sin2z}{2z}=1.429$, ובחוץ
+      $2\cos^2z\int_0^\infty e^{-2\kappa a s}ds=\frac{\cos^2z}{\kappa a}=0.155$. היחס $\frac{0.155}{1.429+0.155}=0.0977$.
+    wrongFeedback: >-
+      חשבו את שני האינטגרלים של $|\psi|^2$ (בפנים ובשני הזנבות), וחלקו את החיצוני בסכום: $A$ מתבטל.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          באזור האסור $\psi$ דועכת ואינה אפס. בבור רדוד כזה כמעט עשירית מההסתברות שם.
+        misconception: MC-c5-forbidden-region-zero
+    hints: ['$\int_a^\infty e^{-2\kappa(x-a)}dx=\frac{1}{2\kappa}$, ויש שני זנבות.']
+
+  - id: Q-5.3-deep-limit
+    type: mc
+    objectives: [OBJ-5.3-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      בבור סופי ברוחב $2a$ שולחים $V_0\to\infty$. לאן שואפת $E_n+V_0$, האנרגיה של הרמה ה-$n$ מעל תחתית הבור?
+    choices:
+      - text: '$\frac{n^2\pi^2\hbar^2}{8ma^2}$'
+        correct: true
+        feedback: >-
+          נכון. $z_0\to\infty$, ואגף ימין של משוואות הקוונטיזציה שואף לאינסוף לכל $z$ קבוע, ולכן $z_n\to\frac{n\pi}{2}$:
+          הרמות של בור אינסופי ברוחב $2a$, $\frac{n^2\pi^2\hbar^2}{2m(2a)^2}$. מלמטה, כי $z_n<\frac{n\pi}{2}$ לכל $V_0$.
+      - text: '$\frac{n^2\pi^2\hbar^2}{2ma^2}$'
+        feedback: >-
+          זו הרמה של בור אינסופי ברוחב $a$. הבור על $[-a,a]$ ברוחב $2a$, ולכן הגבול קטן פי 4.
+        misconception: MC-c5-width-a-for-2a
+      - text: '$0$: בבור עמוק אינסופית כל הרמות יורדות לתחתית'
+        feedback: >-
+          הרמות יורדות יחד עם התחתית, אבל המרחק שלהן ממנה שואף לערך חיובי: כליאה ברוחב $2a$ מחייבת אנרגיה קינטית.
+        misconception: MC-c5-ground-at-bottom
+    hints: ['מה קורה ל-$\tan z=\sqrt{z_0^2/z^2-1}$ כש-$z_0\to\infty$?']
+
+  - id: Q-5.3-forbidden-measurement
+    type: twotier
+    objectives: [OBJ-5.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם מדידת מקום תמצא חלקיק שבמצב קשור של בור סופי ב-$|x|>a$, האנרגיה הקינטית שלו שם הייתה
+      $E-V<0$, ולכן תוצאה כזו לא מתקבלת לעולם.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ההסתברות לתוצאה כזו היא $\int_{|x|>a}|\psi|^2dx>0$, ותוצאות כאלה מתקבלות.
+      - text: נכון
+        feedback: >-
+          הטיעון מניח שאחרי המדידה לחלקיק עדיין אנרגיה $E$ ומקום מסוים יחד. מדידת המקום משנה את המצב, והאנרגיה כבר אינה
+          מוגדרת.
+        misconception: MC-c5-forbidden-region-zero
+    reasons:
+      - text: 'אחרי מדידת מקום המצב קורס לחבילה צרה שאינה מצב עצמי של ההמילטוניאן, ולכן אין סתירה עם אנרגיה קינטית שלילית'
+        correct: true
+        feedback: >-
+          בדיוק. מקום ואנרגיה אינם נמדדים יחד. מצב מרוכז בקטע צר מכיל אנרגיות גבוהות, ולמעשה ערך התצפית של האנרגיה
+          שלו גדל.
+      - text: 'פונקציית הגל של מצב קשור מתאפסת מחוץ לבור'
+        feedback: >-
+          מחוץ לבור $\psi=Be^{-\kappa(|x|-a)}$, לא אפס. רק בבור אינסופי היא מתאפסת בחוץ.
+        misconception: MC-c5-forbidden-region-zero
+      - text: 'רק המצב הקשור העליון מגיע לאזור האסור; שאר המצבים נשארים בפנים'
+        feedback: >-
+          כל המצבים הקשורים חודרים לאזור האסור; העליון חודר הכי רחוק, אבל גם למצב היסוד יש זנב.
+        misconception: MC-c5-penetration-independent-of-energy

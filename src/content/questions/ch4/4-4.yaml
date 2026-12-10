@@ -1,0 +1,442 @@
+# Lesson 4.4 — Ehrenfest's theorem and the classical limit.
+# Objectives (src/course.ts):
+#   OBJ-4.4-1  the rate of change of an expectation value from the commutator with the Hamiltonian
+#   OBJ-4.4-2  prove Ehrenfest's theorem for <x> and <p>
+#   OBJ-4.4-3  when expectation values obey Newton's second law and when not; the classical limit
+# Potentials appear only as forces on expectation values (no bound-state spectra: chapter 5; no oscillator
+# eigenstates: chapter 7). Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.4-rate-formula
+    type: mc
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat A$ גודל נצפה שאינו תלוי בזמן במפורש, והמצב $\ket{\psi(t)}$ מקיים את משוואת שרדינגר עם ההמילטוניאן $\hat H$.
+      מהו $\frac{d}{dt}\langle\hat A\rangle$?
+    choices:
+      - text: '$\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$'
+        correct: true
+        feedback: >-
+          נכון. בדיקה: לחלקיק חופשי $[\hat H,\hat x]=\frac{1}{2m}[\hat p^2,\hat x]=-\frac{i\hbar}{m}\hat p$, ומתקבל
+          $\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$, כצפוי.
+      - text: '$\frac{i}{\hbar}\langle[\hat A,\hat H]\rangle$'
+        feedback: >-
+          הסדר הפוך, וזה הופך את הסימן: לחלקיק חופשי היה יוצא $\frac{d}{dt}\langle\hat x\rangle=-\frac{\langle\hat p\rangle}{m}$, חבילה
+          שנעה נגד התנע שלה.
+        misconception: MC-c4-ehrenfest-commutator-sign
+      - text: '$\frac{1}{\hbar}\langle[\hat H,\hat A]\rangle$'
+        feedback: >-
+          המחליף של שני אופרטורים הרמיטיים אנטי-הרמיטי, וערך התצפית שלו מדומה. בלי ה-$i$ קצב השינוי של גודל ממשי היה
+          מדומה.
+        misconception: MC-c4-ehrenfest-commutator-sign
+      - text: '$0$, כי $\frac{\partial\hat A}{\partial t}=0$'
+        feedback: >-
+          $\hat A$ קבוע, אבל המצב משתנה: $\langle\hat A\rangle=\braket{\psi(t)|\hat A|\psi(t)}$. לחלקיק חופשי $\langle\hat x\rangle$
+          בהחלט זז.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.4-stationary
+    type: twotier
+    objectives: [OBJ-4.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\ket{E}$ מצב עצמי של $\hat H$ (בפוטנציאל כלשהו). נכון או לא נכון: בהתפתחות בזמן מהמצב הזה, $\frac{d}{dt}\langle\hat A\rangle=0$
+      לכל גודל נצפה $\hat A$ שאינו תלוי בזמן במפורש, גם ל-$\hat x$ ול-$\hat p$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\braket{E|[\hat H,\hat A]|E}=E\braket{E|\hat A|E}-E\braket{E|\hat A|E}=0$, כי $\bra{E}\hat H=E\bra{E}$. זה
+          המובן של "סטציונרי" (שיעור 3.4).
+      - text: לא נכון
+        feedback: >-
+          לכל $\hat A$: $\braket{E|[\hat H,\hat A]|E}=E\langle\hat A\rangle-E\langle\hat A\rangle=0$. במצב עצמי של האנרגיה שום
+          ערך תצפית אינו זז, גם $\langle\hat x\rangle$.
+        misconception: MC-c4-eigenstate-oscillates
+    reasons:
+      - text: 'ערך התצפית של $[\hat H,\hat A]$ במצב עצמי של $\hat H$ הוא אפס, כי $\hat H$ פועל על הקט ועל הברא עם אותו ערך עצמי'
+        correct: true
+        feedback: >-
+          בדיוק. ובאופן שקול: $\ket{\psi(t)}=e^{-iEt/\hbar}\ket{E}$, והפאזה הגלובלית מתבטלת בכל ערך תצפית.
+      - text: 'רק גדלים שמתחלפים עם $\hat H$ קבועים; $\langle\hat x\rangle$ מתנודד בין נקודות המפנה כמו חלקיק קלאסי'
+        feedback: >-
+          המחליף $[\hat H,\hat x]\neq0$, אבל ערך התצפית שלו במצב עצמי של $\hat H$ הוא אפס. תנודה של $\langle\hat x\rangle$
+          דורשת צירוף של כמה רמות אנרגיה.
+        misconception: MC-c4-eigenstate-oscillates
+      - text: 'כי $\hat A$ אינו תלוי בזמן, ולכן אף ערך תצפית אינו משתנה, בכל מצב'
+        feedback: >-
+          זה נכון רק במצב סטציונרי. בצירוף של שתי רמות $\langle\hat A\rangle$ מתנודד בתדירות $\frac{E_2-E_1}{\hbar}$.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.4-dxdt
+    type: expr
+    objectives: [OBJ-4.4-2]
+    level: basic
+    prompt: >-
+      חלקיק במסה $m$ ב-$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, ובזמן מסוים $\langle\hat p\rangle=p$. מהו $\frac{d}{dt}\langle\hat x\rangle$
+      באותו רגע? (בעזרת p ו-m)
+    answer: 'p/m'
+    answerTex: '$\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$'
+    variables: [p, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $[V(\hat x),\hat x]=0$ ו-$[\hat p^2,\hat x]=-2i\hbar\hat p$, ולכן $\frac i\hbar\langle[\hat H,\hat x]\rangle=\frac{\langle\hat p\rangle}{m}$,
+      בכל פוטנציאל.
+    wrongFeedback: 'חשבו $[\hat p^2,\hat x]=\hat p[\hat p,\hat x]+[\hat p,\hat x]\hat p$ והציבו ב-$\frac i\hbar\langle[\hat H,\hat x]\rangle$.'
+    commonWrong:
+      - expr: 'p/(2*m)'
+        feedback: >-
+          $\frac{p}{2m}$ היא מהירות הפאזה. ערך התצפית של המקום נע ב-$\frac{\langle\hat p\rangle}{m}$, המהירות הקלאסית.
+        misconception: MC-c4-phase-velocity-is-particle
+      - expr: '0'
+        feedback: >-
+          $\hat x$ אינו תלוי בזמן, אבל המצב כן. $\frac{d}{dt}\langle\hat x\rangle=\frac i\hbar\langle[\hat H,\hat x]\rangle\neq0$.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.4-dpdt-form
+    type: mc
+    objectives: [OBJ-4.4-2]
+    qualitative: true
+    level: basic
+    prompt: 'ל-$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$, מהו $\frac{d}{dt}\langle\hat p\rangle$?'
+    choices:
+      - text: '$-\langle V''(\hat x)\rangle$'
+        correct: true
+        feedback: >-
+          נכון. $[\hat H,\hat p]=[V(\hat x),\hat p]=i\hbar V'(\hat x)$, ולכן $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\cdot i\hbar\langle V'\rangle=-\langle V'(\hat x)\rangle$:
+          הממוצע של הכוח.
+      - text: '$-V''(\langle\hat x\rangle)$'
+        feedback: >-
+          זה הכוח במקום הממוצע, לא הממוצע של הכוח. השניים שווים לכל מצב רק כש-$V'$ ליניארי. ב-$V=\lambda x^4$ ובחבילה
+          סביב $x_0$ ברוחב $\sigma$: $\langle V'\rangle=4\lambda(x_0^3+3x_0\sigma^2)\neq4\lambda x_0^3$.
+        misconception: MC-c4-ehrenfest-classical-always
+      - text: '$+\langle V''(\hat x)\rangle$'
+        feedback: >-
+          הכוח הוא $-V'$: חלקיק מואץ אל עבר פוטנציאל נמוך. הסימן בא מ-$\frac i\hbar\cdot i\hbar=-1$.
+        misconception: MC-c4-ehrenfest-commutator-sign
+      - text: '$0$, כי התנע נשמר'
+        feedback: >-
+          התנע נשמר רק כש-$V'=0$. בפוטנציאל כללי $[\hat H,\hat p]=i\hbar V'(\hat x)\neq0$.
+        misconception: MC-c4-momentum-always-conserved
+
+  - id: Q-4.4-uniform-field
+    type: numeric
+    objectives: [OBJ-4.4-2]
+    level: basic
+    prompt: >-
+      אלקטרון בשדה חשמלי אחיד $\mathcal E=10^3\ \mathrm{V/m}$, כך ש-$V(x)=e\mathcal Ex$. ב-$t=0$ $\langle\hat p\rangle=0$. בכמה זז
+      $\langle\hat x\rangle$ אחרי $10\ \mathrm{ns}$, במילימטרים? השתמשו ב-$m_ec^2=0.510999\ \mathrm{MeV}$ וב-$c=2.998\times10^8\ \mathrm{m/s}$
+      (שלוש ספרות משמעותיות; כיוון התנועה לא נדרש).
+    answer: 8.79409919331
+    unit: mm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $V'=e\mathcal E$ קבוע, ולכן $\langle V'\rangle=V'(\langle x\rangle)$ ו-$\langle\hat x\rangle$ נע בדיוק כמו חלקיק קלאסי:
+      $|\Delta x|=\frac12\frac{e\mathcal E}{m}t^2$, עם $\frac{e\mathcal E}{m}=\frac{\mathcal E\,c^2}{m_ec^2/e}\approx1.76\times10^{14}\ \mathrm{m/s^2}$.
+    wrongFeedback: >-
+      משפט אהרנפסט עם כוח קבוע: $\frac{d^2}{dt^2}\langle\hat x\rangle=-\frac{e\mathcal E}{m}$. כתבו $\frac em=\frac{c^2}{m_ec^2/e}$, עם
+      $m_ec^2/e=0.510999\times10^6\ \mathrm{V}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $\hat x$ אינו תלוי בזמן, אבל המצב כן, ו-$\frac{d}{dt}\langle\hat p\rangle=-e\mathcal E\neq0$: החבילה מואצת.
+        misconception: MC-c4-no-explicit-t-constant
+      - value: 17.5881983866
+        feedback: >-
+          זה $\frac{e\mathcal E}{m}t^2$, בלי ה-$\frac12$. מ-$\frac{d}{dt}\langle\hat x\rangle=\frac{\langle\hat p\rangle}{m}$ ו-$\langle\hat p\rangle(t)=-e\mathcal Et$
+          האינטגרל נותן $\frac12\frac{e\mathcal E}{m}t^2$: המהירות הממוצעת היא חצי מהמהירות הסופית.
+
+  - id: Q-4.4-rate-derive
+    type: rank
+    objectives: [OBJ-4.4-1]
+    level: mid
+    prompt: >-
+      גזירה: לגודל נצפה $\hat A$ שאינו תלוי בזמן, $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: product
+        label: 'גוזרים מכפלה: $\frac{d}{dt}\braket{\psi|\hat A|\psi}=\left(\frac{d}{dt}\bra{\psi}\right)\hat A\ket{\psi}+\bra{\psi}\hat A\left(\frac{d}{dt}\ket{\psi}\right)$.'
+      - id: schrodinger
+        label: 'ממשוואת שרדינגר $\frac{d}{dt}\ket{\psi}=-\frac{i}{\hbar}\hat H\ket{\psi}$, ובצמוד ההרמיטי $\frac{d}{dt}\bra{\psi}=\frac{i}{\hbar}\bra{\psi}\hat H$ (כי $\hat H$ הרמיטי).'
+      - id: substitute
+        label: 'מציבים: $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\braket{\psi|\hat H\hat A|\psi}-\frac{i}{\hbar}\braket{\psi|\hat A\hat H|\psi}$.'
+      - id: done
+        label: 'מכנסים: $\frac{d}{dt}\langle\hat A\rangle=\frac{i}{\hbar}\langle[\hat H,\hat A]\rangle$.'
+    order: [product, schrodinger, substitute, done]
+    correctFeedback: >-
+      נכון. אם $\hat A$ תלוי בזמן במפורש, כלל המכפלה נותן עוד איבר, $\langle\partial_t\hat A\rangle$.
+    wrongFeedback: >-
+      מתחילים בכלל המכפלה, מביאים את הנגזרות של הקט ושל הברא ממשוואת שרדינגר, מציבים, ומזהים את המחליף.
+
+  - id: Q-4.4-dx2dt
+    type: mc
+    objectives: [OBJ-4.4-1]
+    level: mid
+    prompt: >-
+      לחלקיק חופשי, $\hat H=\frac{\hat p^2}{2m}$, מהו $\frac{d}{dt}\langle\hat x^2\rangle$?
+    choices:
+      - text: '$\frac1m\langle\hat x\hat p+\hat p\hat x\rangle$'
+        correct: true
+        feedback: >-
+          נכון. $[\hat p^2,\hat x^2]=-2i\hbar(\hat x\hat p+\hat p\hat x)$, ולכן $\frac i\hbar\cdot\frac{1}{2m}\cdot(-2i\hbar)\langle\hat x\hat p+\hat p\hat x\rangle$.
+          האופרטור $\hat x\hat p+\hat p\hat x$ הרמיטי, וערך התצפית ממשי, כמו שצריך.
+      - text: '$\frac2m\langle\hat x\hat p\rangle$'
+        feedback: >-
+          $\hat x\hat p$ אינו הרמיטי: $2\hat x\hat p=(\hat x\hat p+\hat p\hat x)+i\hbar$, ולכן התשובה הזו שונה מהנכונה ב-$\frac{i\hbar}{m}$
+          ואינה ממשית. אי-אפשר להחליף את הסדר של $\hat x$ ו-$\hat p$.
+        misconception: MC-c4-operators-commute-freely
+      - text: '$\frac2m\langle\hat x\rangle\langle\hat p\rangle$'
+        feedback: >-
+          ערך תצפית של מכפלה אינו מכפלת ערכי התצפית. ב-$\psi$ גאוסי ממשי שמרכזו ב-$0$ זה נותן $0$, בעוד שהביטוי הנכון,
+          $\frac1m\langle\hat x\hat p+\hat p\hat x\rangle$, מתאפס שם רק ב-$t=0$.
+        misconception: MC-c4-f-of-mean
+      - text: '$0$, כי $\hat x^2$ אינו תלוי בזמן'
+        feedback: >-
+          המצב תלוי בזמן. ואכן $\langle\hat x^2\rangle$ גדל כשחבילה חופשית מתפשטת.
+        misconception: MC-c4-no-explicit-t-constant
+    hints: ['$[\hat p^2,\hat x^2]=\hat p[\hat p,\hat x^2]+[\hat p,\hat x^2]\hat p$ ו-$[\hat p,\hat x^2]=-2i\hbar\hat x$.']
+
+  - id: Q-4.4-commutator-hp
+    type: expr
+    objectives: [OBJ-4.4-2]
+    level: mid
+    prompt: >-
+      ל-$\hat H=\frac{\hat p^2}{2m}+\alpha\hat x^3$ כתבו $[\hat H,\hat p]=i\hbar\,g(\hat x)$. מהי $g(x)$? (בעזרת alpha ו-x)
+    answer: '3*alpha*x^2'
+    answerTex: '$[\hat H,\hat p]=3i\hbar\alpha\hat x^2$, כלומר $g(x)=3\alpha x^2=V''(x)$'
+    variables: [alpha, x]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $[\hat p^2,\hat p]=0$ ו-$[\alpha\hat x^3,\hat p]=3i\hbar\alpha\hat x^2$. לכן $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\cdot3i\hbar\alpha\langle\hat x^2\rangle=-3\alpha\langle\hat x^2\rangle$.
+    wrongFeedback: 'השתמשו ב-$[f(\hat x),\hat p]=i\hbar f''(\hat x)$ (שיעור 4.2).'
+    commonWrong:
+      - expr: '-3*alpha*x^2'
+        feedback: >-
+          זה $[\hat p,\hat H]$. $[f(\hat x),\hat p]=+i\hbar f'(\hat x)$, כמו $[\hat x,\hat p]=+i\hbar$.
+        misconception: MC-c4-ehrenfest-commutator-sign
+    hints: ['$[\hat x^3,\hat p]=\hat x^2[\hat x,\hat p]+\hat x[\hat x,\hat p]\hat x+[\hat x,\hat p]\hat x^2$.']
+
+  - id: Q-4.4-ehrenfest-proof
+    type: rank
+    objectives: [OBJ-4.4-2]
+    level: mid
+    prompt: >-
+      הוכחה של משפט אהרנפסט: ל-$\hat H=\frac{\hat p^2}{2m}+V(\hat x)$ מתקיים $m\frac{d^2}{dt^2}\langle\hat x\rangle=-\langle V'(\hat x)\rangle$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: hx
+        label: '$[\hat H,\hat x]=\frac{1}{2m}[\hat p^2,\hat x]=-\frac{i\hbar}{m}\hat p$, כי $[V(\hat x),\hat x]=0$.'
+      - id: dx
+        label: 'לכן $\frac{d}{dt}\langle\hat x\rangle=\frac i\hbar\langle[\hat H,\hat x]\rangle=\frac{\langle\hat p\rangle}{m}$.'
+      - id: hp
+        label: '$[\hat H,\hat p]=[V(\hat x),\hat p]=i\hbar V''(\hat x)$, כי $[\hat p^2,\hat p]=0$.'
+      - id: dp
+        label: 'לכן $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle=-\langle V''(\hat x)\rangle$.'
+      - id: combine
+        label: 'גוזרים את השוויון הראשון ומציבים את השני: $m\frac{d^2}{dt^2}\langle\hat x\rangle=\frac{d}{dt}\langle\hat p\rangle=-\langle V''(\hat x)\rangle$.'
+    order: [[hx, hp], [dx, dp], combine]
+    correctFeedback: >-
+      נכון. שני המחליפים בלתי תלויים זה בזה, וכל אחד נותן משוואה אחת. המשפט מדויק, בלי קירוב; הקירוב נכנס רק כשמחליפים
+      $\langle V'(\hat x)\rangle$ ב-$V'(\langle\hat x\rangle)$.
+    wrongFeedback: >-
+      קודם מחשבים את שני המחליפים עם $\hat H$, אחר כך מציבים כל אחד בנוסחת קצב השינוי, ובסוף משלבים.
+
+  - id: Q-4.4-harmonic-exact
+    type: twotier
+    objectives: [OBJ-4.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חלקיק בפוטנציאל $V(x)=\frac12m\omega^2x^2$, במצב התחלתי כלשהו (לא בהכרח גאוסי). נכון או לא נכון: $\langle\hat x\rangle(t)$
+      הוא בדיוק המסלול הקלאסי עם התנאים ההתחלתיים $\langle\hat x\rangle(0)$ ו-$\langle\hat p\rangle(0)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $V'(x)=m\omega^2x$ ליניארי, ולכן $\langle V'(\hat x)\rangle=m\omega^2\langle\hat x\rangle=V'(\langle\hat x\rangle)$. משפט
+          אהרנפסט נותן בדיוק את משוואת המתנד הקלאסי עבור $\langle\hat x\rangle$.
+      - text: לא נכון
+        feedback: >-
+          כש-$V'$ ליניארי, ממוצע הכוח הוא הכוח בממוצע: $\langle m\omega^2\hat x\rangle=m\omega^2\langle\hat x\rangle$. לכן התנועה של
+          $\langle\hat x\rangle$ קלאסית בדיוק, בכל מצב.
+        misconception: MC-c4-newton-needs-narrow-packet
+    reasons:
+      - text: '$V''$ ליניארי, ולכן $\langle V''(\hat x)\rangle=V''(\langle\hat x\rangle)$ לכל מצב'
+        correct: true
+        feedback: >-
+          בדיוק. אותו דבר ל-$V=0$ ול-$V=-Fx$. בפוטנציאל אחר המשוואה של $\langle\hat x\rangle$ תלויה גם ב-$\Delta x$ ובמומנטים
+          גבוהים יותר.
+      - text: 'משפט אהרנפסט אומר שבכל פוטנציאל $\langle\hat x\rangle$ נע לפי ניוטון'
+        feedback: >-
+          המשפט נותן $-\langle V'(\hat x)\rangle$, לא $-V'(\langle\hat x\rangle)$. כאן הם שווים בגלל הליניאריות של $V'$, לא באופן כללי.
+        misconception: MC-c4-ehrenfest-classical-always
+      - text: 'רק אם החבילה צרה מאוד, כך שהיא מתנהגת כמו נקודה'
+        feedback: >-
+          הרוחב לא נכנס כאן בכלל: $\langle m\omega^2\hat x\rangle=m\omega^2\langle\hat x\rangle$ לכל התפלגות. רוחב קטן נדרש רק
+          כש-$V'$ אינו ליניארי.
+        misconception: MC-c4-newton-needs-narrow-packet
+
+  - id: Q-4.4-which-potentials
+    type: multi
+    objectives: [OBJ-4.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סמנו את כל הפוטנציאלים שבהם $m\frac{d^2}{dt^2}\langle\hat x\rangle=-V'(\langle\hat x\rangle)$ מתקיים בדיוק, לכל מצב. ($F$, $k$,
+      $\lambda$, $V_0$, $q$ קבועים חיוביים.)
+    choices:
+      - text: '$V=0$'
+        correct: true
+        feedback: 'נכון: $V''=0$, ו-$\langle\hat x\rangle$ נע במהירות קבועה.'
+      - text: '$V=-Fx$'
+        correct: true
+        feedback: 'נכון: $V''=-F$ קבוע, ו-$\langle-F\rangle=-F$.'
+      - text: '$V=\frac12kx^2$'
+        correct: true
+        feedback: 'נכון: $V''=kx$ ליניארי, ו-$\langle k\hat x\rangle=k\langle\hat x\rangle$.'
+      - text: '$V=\lambda x^4$'
+        feedback: >-
+          $\langle4\lambda\hat x^3\rangle\neq4\lambda\langle\hat x\rangle^3$: בחבילה גאוסית סביב $x_0$ ברוחב $\sigma$ ההפרש הוא
+          $12\lambda x_0\sigma^2$.
+        misconception: MC-c4-ehrenfest-classical-always
+      - text: '$V=V_0\cos(qx)$'
+        feedback: >-
+          $V'=-V_0q\sin(qx)$ אינו ליניארי. בחבילה גאוסית $\langle\sin(q\hat x)\rangle=e^{-q^2\sigma^2/2}\sin(q\langle\hat x\rangle)$:
+          הכוח הממוצע מוחלש.
+        misconception: MC-c4-ehrenfest-classical-always
+    hints: ['מתי $\langle V''(\hat x)\rangle=V''(\langle\hat x\rangle)$ לכל התפלגות?']
+
+  - id: Q-4.4-harmonic-xt
+    type: expr
+    objectives: [OBJ-4.4-3]
+    level: mid
+    prompt: >-
+      חבילה בפוטנציאל $V(x)=\frac12m\omega^2x^2$ מתחילה עם $\langle\hat x\rangle(0)=a$ ו-$\langle\hat p\rangle(0)=0$. מהו
+      $\langle\hat x\rangle(t)$? (בעזרת a, omega ו-t)
+    answer: 'a*cos(omega*t)'
+    answerTex: '$\langle\hat x\rangle(t)=a\cos\omega t$'
+    variables: [a, omega, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. אהרנפסט עם $V'$ ליניארי נותן $\frac{d^2}{dt^2}\langle\hat x\rangle=-\omega^2\langle\hat x\rangle$, משוואת המתנד, עם
+      $\langle\hat x\rangle(0)=a$ ו-$\frac{d}{dt}\langle\hat x\rangle(0)=\frac{\langle\hat p\rangle(0)}{m}=0$.
+    wrongFeedback: 'פתרו $\ddot X=-\omega^2X$ עם $X(0)=a$, $\dot X(0)=0$.'
+    commonWrong:
+      - expr: 'a'
+        feedback: >-
+          $\langle\hat x\rangle$ אינו נשאר במקום: ב-$t=0$ כבר $\frac{d}{dt}\langle\hat p\rangle=-m\omega^2a\neq0$. המצב אינו
+          סטציונרי, ו-$\hat x$ קבוע אינו אומר ש-$\langle\hat x\rangle$ קבוע.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.4-quartic-ratio
+    type: numeric
+    objectives: [OBJ-4.4-3]
+    level: exam
+    prompt: >-
+      חבילה גאוסית בפוטנציאל $V(x)=\lambda x^4$, ברגע שבו $|\psi|^2$ גאוסית עם $\langle\hat x\rangle=1\ \mathrm{nm}$ ו-$\Delta x=0.2\ \mathrm{nm}$.
+      חשבו את היחס $\frac{\langle V'(\hat x)\rangle}{V'(\langle\hat x\rangle)}$. תשובה מדויקת.
+    answer: 1.12
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1+\frac{3\sigma^2}{x_0^2}=1.12$. לגאוסיאן סביב $x_0$: $\langle\hat x^3\rangle=x_0^3+3x_0\sigma^2$ (המומנט השלישי
+      המרכזי אפס). הכוח הממוצע גדול ב-$12\%$ מהכוח במרכז: $\langle\hat x\rangle$ לא נע לפי ניוטון.
+    wrongFeedback: >-
+      כתבו $x=x_0+u$ עם $\langle u\rangle=\langle u^3\rangle=0$ ו-$\langle u^2\rangle=\sigma^2$, ופתחו את $\langle(x_0+u)^3\rangle$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1$ פירושו $\langle V'(\hat x)\rangle=V'(\langle\hat x\rangle)$, שנכון רק כש-$V'$ ליניארי. כאן $V'=4\lambda x^3$, והפיזור
+          תורם $3x_0\sigma^2$.
+        misconception: MC-c4-ehrenfest-classical-always
+    hints: ['$\langle(x_0+u)^3\rangle=x_0^3+3x_0\langle u^2\rangle$ כש-$\langle u\rangle=\langle u^3\rangle=0$.']
+
+  - id: Q-4.4-dpdt-quartic
+    type: expr
+    objectives: [OBJ-4.4-2]
+    level: exam
+    prompt: >-
+      חלקיק בפוטנציאל $V(x)=\lambda x^4$, ברגע שבו $|\psi|^2$ גאוסית עם $\langle\hat x\rangle=a$ ו-$\Delta x=s$. מהו $\frac{d}{dt}\langle\hat p\rangle$
+      באותו רגע? (בעזרת lambda, a ו-s)
+    answer: '-4*lambda*(a^3 + 3*a*s^2)'
+    answerTex: '$\frac{d}{dt}\langle\hat p\rangle=-4\lambda\left(a^3+3as^2\right)$'
+    variables: [lambda, a, s]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{d}{dt}\langle\hat p\rangle=-\langle4\lambda\hat x^3\rangle$, ולגאוסיאן $\langle\hat x^3\rangle=a^3+3as^2$. האיבר
+      $3as^2$ הוא התיקון הקוונטי לחוק ניוטון, והוא נעלם רק כש-$s\ll a$.
+    wrongFeedback: >-
+      משפט אהרנפסט נותן $-\langle V'(\hat x)\rangle$, ממוצע על פני ההתפלגות. חשבו $\langle\hat x^3\rangle$ לגאוסיאן.
+    commonWrong:
+      - expr: '-4*lambda*a^3'
+        feedback: >-
+          $-V'(\langle\hat x\rangle)$ הוא הכוח במרכז החבילה. אהרנפסט נותן את הממוצע של הכוח, $-4\lambda\langle\hat x^3\rangle$, וכאן
+          $\langle\hat x^3\rangle\neq\langle\hat x\rangle^3$.
+        misconception: MC-c4-ehrenfest-classical-always
+      - expr: '4*lambda*(a^3 + 3*a*s^2)'
+        feedback: 'הכוח הוא $-V''$: $\frac{d}{dt}\langle\hat p\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle=\frac i\hbar\cdot i\hbar\langle V''\rangle$.'
+        misconception: MC-c4-ehrenfest-commutator-sign
+    hints: ['$\langle(a+u)^3\rangle$ עם $\langle u\rangle=\langle u^3\rangle=0$ ו-$\langle u^2\rangle=s^2$.']
+
+  - id: Q-4.4-classical-condition
+    type: mc
+    objectives: [OBJ-4.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מתי $\langle\hat x\rangle(t)$ של חבילה בפוטנציאל $V$ כללי קרוב למסלול הקלאסי?
+    choices:
+      - text: 'כשהחבילה צרה לעומת האורך שעליו הכוח משתנה, $\frac12(\Delta x)^2|V''''''|\ll|V''|$, ונשארת צרה בזמן התצפית'
+        correct: true
+        feedback: >-
+          נכון. מטיילור סביב $\langle\hat x\rangle$: $\langle V'(\hat x)\rangle\approx V'(\langle\hat x\rangle)+\frac12V'''(\langle\hat x\rangle)(\Delta x)^2$.
+          התנאי הוא שהאיבר השני קטן, וזמן ההתפשטות ארוך מזמן התצפית.
+      - text: 'כשהמסה גדולה, בלי קשר למצב'
+        feedback: >-
+          גוף כבד במצב של שתי חבילות רחוקות (צירוף של "כאן" ו"שם") אינו נע כמו גוף קלאסי, ו-$\langle\hat x\rangle$ שלו אינו
+          מקום שבו הוא נמצא. מסה גדולה עוזרת רק דרך זמן התפשטות ארוך.
+        misconception: MC-c4-classical-limit-hbar-only
+      - text: 'תמיד, כש-$\hbar\to0$, כי משפט אהרנפסט הופך לחוק ניוטון'
+        feedback: >-
+          ב-$\hbar$ אין שום תפקיד במשוואה $\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle$. מה שקובע הוא הרוחב של ההתפלגות לעומת
+          סקאלת השינוי של הכוח.
+        misconception: MC-c4-classical-limit-hbar-only
+      - text: 'לעולם לא, כי ממוצע הכוח שונה תמיד מהכוח בממוצע'
+        feedback: >-
+          ב-$V=0$, $V=-Fx$ ו-$V=\frac12kx^2$ השניים שווים בדיוק, ובפוטנציאל כללי ההבדל קטן כשהחבילה צרה.
+        misconception: MC-c4-ehrenfest-classical-always
+
+  - id: Q-4.4-split-packet
+    type: twotier
+    objectives: [OBJ-4.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      חלקיק חופשי במצב $\psi=N(g_+ + g_-)$, כאשר $g_\pm$ חבילות גאוסיות צרות שמתחילות ב-$x=0$ עם תנע $\pm p_0$. אחרי
+      זמן ארוך הן רחוקות זו מזו. נכון או לא נכון: לפי משפט אהרנפסט החלקיק נשאר ליד $x=0$, כי $\langle\hat x\rangle(t)=0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\langle\hat x\rangle(t)=0$ נכון ($\langle\hat p\rangle=0$, ואהרנפסט לחלקיק חופשי מדויק), אבל אחרי זמן ארוך
+          $|\psi|^2$ אפס ליד $0$: מדידות ימצאו את החלקיק סביב $\pm\frac{p_0t}{m}$.
+      - text: נכון
+        feedback: >-
+          $\langle\hat x\rangle=0$ הוא ממוצע של תוצאות ב-$+\frac{p_0t}{m}$ ו-$-\frac{p_0t}{m}$. אף מדידה לא תמצא את החלקיק ליד
+          $0$ אחרי שהחבילות נפרדו.
+        misconception: MC-c4-ehrenfest-is-trajectory
+    reasons:
+      - text: 'משפט אהרנפסט עוסק בממוצעים; $\langle\hat x\rangle$ יכול להיות במקום שבו צפיפות ההסתברות אפס'
+        correct: true
+        feedback: >-
+          בדיוק. גם $\Delta x\approx\frac{p_0t}{m}$ גדל: התנאי של הגבול הקלאסי, חבילה צרה, אינו מתקיים כאן.
+      - text: '$\langle\hat x\rangle(t)$ הוא המסלול של החלקיק, ולכן הוא נמצא ב-$0$'
+        feedback: >-
+          $\langle\hat x\rangle$ אינו מסלול של חלקיק אלא ממוצע על הרבה מדידות. כאן כל מדידה נותנת בערך $\pm\frac{p_0t}{m}$.
+        misconception: MC-c4-ehrenfest-is-trajectory
+      - text: 'ערך התצפית הוא המקום הסביר ביותר, ולכן רוב המדידות יתנו בערך $0$'
+        feedback: >-
+          הצפיפות ב-$0$ כמעט אפס; המקומות הסבירים הם סביב שני המרכזים. ממוצע ושיא אינם אותו דבר.
+        misconception: MC-c4-expectation-is-likely

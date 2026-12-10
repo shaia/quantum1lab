@@ -1,0 +1,37 @@
+# Terms first defined in lesson 2.2 (bases and representations).
+- id: orthonormal-basis
+  term: בסיס אורתונורמלי
+  en: orthonormal basis
+  symbol: '\braket{m|n}=\delta_{mn}'
+  definition: >-
+    בסיס $\{\ket{n}\}$ של מרחב המצבים שבו כל וקטור מנורמל וכל שניים שונים אורתוגונליים: $\braket{m|n}=\delta_{mn}$. בבסיס
+    כזה כל קט מתפרק כ-$\ket{\psi}=\sum_n c_n\ket{n}$ עם $c_n=\braket{n|\psi}$.
+  reject: ['בסיס אורטונורמלי']
+  lesson: '2.2'
+- id: completeness-relation
+  term: יחס השלמות
+  en: completeness relation
+  symbol: '\sum_n\ket{n}\bra{n}=\hat 1'
+  definition: >-
+    לבסיס אורתונורמלי $\{\ket{n}\}$: $\sum_n\ket{n}\bra{n}=\hat 1$. זה הפירוק $\ket{\psi}=\sum_n\ket{n}\braket{n|\psi}$
+    שנכתב בלי $\ket{\psi}$. "מכניסים יחידה" בין ברא לקט כדי לעבור להצגה: $\braket{\phi|\psi}=\sum_n\braket{\phi|n}\braket{n|\psi}$.
+    סכום על חלק מהבסיס בלבד אינו $\hat 1$.
+  reject: []
+  lesson: '2.2'
+- id: representation
+  term: הצגה
+  en: representation (of a state, of an operator)
+  definition: >-
+    הרשימה של מספרים שמתארת קט או אופרטור בבסיס אורתונורמלי נתון: הקט מוצג בעמודת המקדמים $\braket{n|\psi}$, הברא
+    בשורת הצמודים שלהם, והאופרטור במטריצה $\braket{m|\hat A|n}$. לאותו קט יש הצגה שונה בכל בסיס.
+  reject: []
+  lesson: '2.2'
+- id: outer-product
+  term: מכפלה חיצונית
+  en: outer product
+  symbol: '\ket{a}\bra{b}'
+  definition: >-
+    האופרטור $\ket{a}\bra{b}$, שפועל על קט כך: $(\ket{a}\bra{b})\ket{\psi}=\braket{b|\psi}\,\ket{a}$. בהצגה זו מטריצה:
+    עמודה של $\ket{a}$ כפול שורה של $\bra{b}$. אין לבלבל עם המכפלה הפנימית $\braket{b|a}$, שהיא מספר.
+  reject: []
+  lesson: '2.2'

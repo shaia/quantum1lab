@@ -1,0 +1,506 @@
+# Lesson 7.2 — ladder operators and the number basis.
+# Objectives (src/course.ts):
+#   OBJ-7.2-1  define the annihilation and creation operators, their commutator, H in terms of them
+#   OBJ-7.2-2  prove with ladder operators: equally spaced levels, a|0> = 0, E_0 = hbar omega/2
+#   OBJ-7.2-3  expectation values of x, p and the energy in number states with ladder operators only
+# a = sqrt(m omega/2 hbar)(x + i p/(m omega)); x = sqrt(hbar/2 m omega)(a + a+), p = i sqrt(m hbar omega/2)(a+ - a).
+# Keys recomputed in screens/tools/recompute-ch7.py (truncated ladder matrices with sympy).
+chapter: 7
+questions:
+  - id: Q-7.2-adag-def
+    type: mc
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אופרטור ההשמדה הוא $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i}{m\omega}\hat p\right)$. מהו אופרטור
+      היצירה $\hat a^\dagger$?
+    choices:
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{i}{m\omega}\hat p\right)$'
+        correct: true
+        feedback: >-
+          נכון. $\hat x^\dagger=\hat x$, $\hat p^\dagger=\hat p$, והצמוד מחליף $i\to-i$. לכן $\hat a^\dagger\ne\hat a$:
+          $\hat a$ אינו הרמיטי.
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i}{m\omega}\hat p\right)$, כלומר $\hat a$ עצמו'
+        feedback: >-
+          $\hat x$ ו-$\hat p$ הרמיטיים, אבל המקדם $i$ אינו ממשי: $(i\hat p)^\dagger=-i\hat p$. אילו $\hat a$ היה
+          הרמיטי, המחליף $[\hat a,\hat a^\dagger]$ היה אפס ולא 1.
+        misconception: MC-c7-ladder-hermitian
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{1}{m\omega}\hat p\right)$'
+        feedback: >-
+          זה אופרטור הרמיטי, ולכן אינו יכול להיות הצמוד של $\hat a$ שאינו הרמיטי. הצמוד רק מחליף $i$ ב-$-i$.
+        misconception: MC-c7-ladder-hermitian
+    hints: ['מה הצמוד ההרמיטי של $i\hat p$?']
+
+  - id: Q-7.2-commutator
+    type: mc
+    objectives: [OBJ-7.2-1]
+    level: basic
+    prompt: 'מהו המחליף $[\hat a,\hat a^\dagger]$?'
+    choices:
+      - text: '$1$'
+        correct: true
+        feedback: >-
+          נכון. $[\hat a,\hat a^\dagger]=\frac{m\omega}{2\hbar}\left(-\frac{2i}{m\omega}\right)[\hat x,\hat p]=\frac{m\omega}{2\hbar}\cdot\frac{2\hbar}{m\omega}=1$.
+      - text: '$i\hbar$'
+        feedback: >-
+          זה $[\hat x,\hat p]$. ל-$\hat a$ אין ממד: הגורם $\sqrt{m\omega/2\hbar}$ מבטל את $\hbar$, וה-$i$ מתבטל עם
+          ה-$i$ שבהגדרה.
+        misconception: MC-c7-commutator-hbar
+      - text: '$\hbar$'
+        feedback: >-
+          $\hat a$ ו-$\hat a^\dagger$ חסרי ממד, ולכן המחליף שלהם חסר ממד. החישוב נותן $1$.
+        misconception: MC-c7-commutator-hbar
+      - text: '$0$'
+        feedback: >-
+          $\hat a$ ו-$\hat a^\dagger$ בנויים מ-$\hat x$ ומ-$\hat p$, שאינם מתחלפים. הסדר משנה: $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$.
+        misconception: MC-c7-operator-order
+    hints: ['$[\hat x,\hat p]=i\hbar$, ו-$[\hat x,\hat x]=[\hat p,\hat p]=0$.']
+
+  - id: Q-7.2-hamiltonian-constant
+    type: numeric
+    objectives: [OBJ-7.2-1]
+    level: basic
+    prompt: >-
+      ההמילטוניאן של האוסצילטור הוא $\hat H=\hbar\omega\left(\hat a^\dagger\hat a+c\right)$. מהו $c$? תשובה מדויקת (למשל
+      בכתיב 1/3, 3/2 או 1/4).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=\tfrac12$. $\hat a^\dagger\hat a=\frac{m\omega}{2\hbar}\hat x^2+\frac{\hat p^2}{2m\hbar\omega}+\frac{i}{2\hbar}[\hat x,\hat p]=\frac{\hat H}{\hbar\omega}-\frac12$.
+    wrongFeedback: >-
+      פתחו את $\hat a^\dagger\hat a$ בלי להחליף את סדר $\hat x$ ו-$\hat p$, והשתמשו ב-$[\hat x,\hat p]=i\hbar$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          אילו $c=0$, מצב היסוד היה עם אנרגיה $0$. האיבר $\frac{i}{2\hbar}[\hat x,\hat p]=-\frac12$ בא מכך ש-$\hat x$
+          ו-$\hat p$ אינם מתחלפים.
+        misconception: MC-c7-zero-ground-energy
+      - value: -0.5
+        feedback: >-
+          זה הקבוע ב-$\hat H=\hbar\omega\left(\hat a\hat a^\dagger-\tfrac12\right)$, בסדר ההפוך. עם $\hat a^\dagger\hat a$
+          הסימן חיובי, כי $\hat a\hat a^\dagger=\hat a^\dagger\hat a+1$.
+        misconception: MC-c7-operator-order
+    hints: ['$\hat a^\dagger\hat a=\frac{m\omega}{2\hbar}\left(\hat x-\frac{i}{m\omega}\hat p\right)\left(\hat x+\frac{i}{m\omega}\hat p\right)$.']
+
+  - id: Q-7.2-a-on-n
+    type: expr
+    objectives: [OBJ-7.2-2]
+    level: basic
+    prompt: >-
+      $\hat a\ket{n}=c_n\ket{n-1}$ עם $c_n>0$. מצאו את $c_n$ (בעזרת n).
+    answer: 'sqrt(n)'
+    answerTex: '$c_n=\sqrt n$'
+    variables: [n]
+    domain: [0.5, 5]
+    correctFeedback: >-
+      נכון. $|c_n|^2=\lVert\hat a\ket{n}\rVert^2=\braket{n|\hat a^\dagger\hat a|n}=\braket{n|\hat N|n}=n$. בפרט $\hat a\ket{0}=0$.
+    wrongFeedback: 'חשבו את הנורמה בריבוע של $\hat a\ket{n}$: היא $\braket{n|\hat a^\dagger\hat a|n}$.'
+    commonWrong:
+      - expr: 'sqrt(n+1)'
+        feedback: >-
+          זה המקדם של $\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$, שם הנורמה היא $\braket{n|\hat a\hat a^\dagger|n}=n+1$.
+          עם $\sqrt{n+1}$ גם $\hat a\ket{0}$ לא היה מתאפס.
+        misconception: MC-c7-ladder-coefficients
+      - expr: 'n'
+        feedback: '$n$ היא הנורמה בריבוע, $\lVert\hat a\ket{n}\rVert^2$; המקדם הוא השורש שלה.'
+        misconception: MC-c7-norm-not-squared
+    hints: ['$\hat N=\hat a^\dagger\hat a$.']
+
+  - id: Q-7.2-n-commutator
+    type: mc
+    objectives: [OBJ-7.2-2]
+    level: basic
+    prompt: 'עם $\hat N=\hat a^\dagger\hat a$, מהו $[\hat N,\hat a]$?'
+    choices:
+      - text: '$-\hat a$'
+        correct: true
+        feedback: >-
+          נכון. $[\hat a^\dagger\hat a,\hat a]=\hat a^\dagger[\hat a,\hat a]+[\hat a^\dagger,\hat a]\hat a=-\hat a$. לכן
+          $\hat N\hat a\ket{n}=\hat a(\hat N-1)\ket{n}=(n-1)\hat a\ket{n}$: $\hat a$ מוריד את $n$ באחד.
+      - text: '$\hat a$'
+        feedback: >-
+          $[\hat a^\dagger,\hat a]=-[\hat a,\hat a^\dagger]=-1$, ולכן הסימן מינוס. עם $+\hat a$ האופרטור היה מעלה את $n$.
+        misconception: MC-c7-operator-order
+      - text: '$0$'
+        feedback: >-
+          $\hat N$ ו-$\hat a$ אינם מתחלפים: אילו התחלפו, $\hat a\ket{n}$ היה מצב עצמי של $\hat N$ עם אותו $n$, ו-$\hat a$
+          לא היה משנה את הרמה.
+        misconception: MC-c7-operator-order
+    hints: ['$[\hat A\hat B,\hat C]=\hat A[\hat B,\hat C]+[\hat A,\hat C]\hat B$.']
+
+  - id: Q-7.2-x-mean-n
+    type: mc
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: basic
+    prompt: 'מהו $\braket{n|\hat x|n}$ במצב מספר $\ket{n}$?'
+    choices:
+      - text: '$0$, כי $\hat x\propto\hat a+\hat a^\dagger$ ו-$\braket{n|n\pm1}=0$'
+        correct: true
+        feedback: >-
+          נכון. $\hat a\ket{n}\propto\ket{n-1}$ ו-$\hat a^\dagger\ket{n}\propto\ket{n+1}$, שניהם מאונכים ל-$\ket{n}$. אותו
+          נימוק נותן $\braket{n|\hat p|n}=0$.
+      - text: '$\sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt n+\sqrt{n+1}\right)$'
+        feedback: >-
+          אלה הנורמות של $\hat a\ket{n}$ ושל $\hat a^\dagger\ket{n}$, אבל המצבים $\ket{n\pm1}$ מאונכים ל-$\ket{n}$, ולכן
+          המכפלה הפנימית עם $\bra{n}$ היא אפס.
+        misconception: MC-c7-number-state-displaced
+      - text: 'תלוי בזמן: הוא מתנודד בתדירות $\omega$ כמו חלקיק קלאסי'
+        feedback: >-
+          $\ket{n}$ מצב סטציונרי: ערכי התצפית בו אינם תלויים בזמן. התנודה דורשת צירוף של רמות סמוכות.
+        misconception: MC-c7-number-state-displaced
+    hints: ['$\hat x=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dagger\right)$.']
+
+  - id: Q-7.2-x-ladders
+    type: expr
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      הפכו את ההגדרות של $\hat a$ ו-$\hat a^\dagger$ וכתבו $\hat x=C\left(\hat a+\hat a^\dagger\right)$. מצאו את $C$
+      (בעזרת hbar, m, omega).
+    answer: 'sqrt(hbar/(2*m*omega))'
+    answerTex: '$\hat x=\sqrt{\dfrac{\hbar}{2m\omega}}\left(\hat a+\hat a^\dagger\right)$'
+    variables: [hbar, m, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat a+\hat a^\dagger=2\sqrt{\frac{m\omega}{2\hbar}}\,\hat x=\sqrt{\frac{2m\omega}{\hbar}}\,\hat x$. באותה דרך
+      $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$.
+    wrongFeedback: 'חברו את $\hat a$ ו-$\hat a^\dagger$: האיברים עם $\hat p$ מתבטלים.'
+    commonWrong:
+      - expr: 'sqrt(hbar/(m*omega))'
+        feedback: >-
+          בסכום $\hat a+\hat a^\dagger$ האיבר $\hat x$ מופיע פעמיים: $2\sqrt{m\omega/2\hbar}=\sqrt{2m\omega/\hbar}$. בדיקה:
+          עם המקדם שלכם $\braket{0|\hat x^2|0}=\hbar/(m\omega)$, פי 2 מהערך הנכון.
+        misconception: MC-c7-x-prefactor
+      - expr: 'sqrt(m*omega/(2*hbar))'
+        feedback: >-
+          זה המקדם בהגדרה של $\hat a$, ויש לו יחידות של אחד חלקי אורך. כשהופכים את ההגדרה המקדם מתהפך.
+        misconception: MC-c7-scale-multiplied
+    hints: ['$\hat a+\hat a^\dagger=?$']
+
+  - id: Q-7.2-reversed-order
+    type: twotier
+    objectives: [OBJ-7.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\hbar\omega\left(\hat a\hat a^\dagger+\tfrac12\right)$ הוא גם ההמילטוניאן של האוסצילטור.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\hbar\omega\left(\hat a\hat a^\dagger+\tfrac12\right)=\hat H+\hbar\omega$: אותם מצבים עצמיים, אבל כל
+          הרמות מוזזות, ומצב היסוד היה ב-$\tfrac32\hbar\omega$.
+      - text: נכון
+        feedback: >-
+          בדקו על $\ket{0}$: $\hat a\hat a^\dagger\ket{0}=\hat a\ket{1}=\ket{0}$, ולכן הביטוי נותן $\tfrac32\hbar\omega$ ולא $\tfrac12\hbar\omega$.
+        misconception: MC-c7-operator-order
+    reasons:
+      - text: '$\hat a\hat a^\dagger=\hat a^\dagger\hat a+[\hat a,\hat a^\dagger]=\hat a^\dagger\hat a+1$'
+        correct: true
+        feedback: 'בדיוק. המחליף $1$ הוא ההבדל, והוא מוסיף $\hbar\omega$ לכל רמה.'
+      - text: 'סדר הגורמים במכפלה אינו משנה, כמו במספרים'
+        feedback: >-
+          לאופרטורים שאינם מתחלפים הסדר משנה. $\hat a\hat a^\dagger-\hat a^\dagger\hat a=1\ne0$.
+        misconception: MC-c7-operator-order
+      - text: 'שני הביטויים הרמיטיים, ולכן הם שווים'
+        feedback: >-
+          גם $\hat H$ וגם $\hat H+\hbar\omega$ הרמיטיים, ובכל זאת שונים. הרמיטיות אינה קובעת אופרטור.
+        misconception: MC-c7-operator-order
+
+  - id: Q-7.2-commutator-derivation
+    type: rank
+    objectives: [OBJ-7.2-1]
+    level: mid
+    prompt: >-
+      גזירה: $[\hat a,\hat a^\dagger]=1$ ו-$\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: product
+        label: >-
+          כותבים $\hat a\hat a^\dagger=\frac{m\omega}{2\hbar}\left(\hat x+\frac{i}{m\omega}\hat p\right)\left(\hat x-\frac{i}{m\omega}\hat p\right)$.
+      - id: expand
+        label: >-
+          פותחים בלי להחליף סדר: $\hat a\hat a^\dagger=\frac{m\omega}{2\hbar}\left(\hat x^2+\frac{\hat p^2}{m^2\omega^2}-\frac{i}{m\omega}[\hat x,\hat p]\right)$.
+      - id: ccr
+        label: >-
+          מציבים $[\hat x,\hat p]=i\hbar$: $\hat a\hat a^\dagger=\frac{\hat H}{\hbar\omega}+\frac12$.
+      - id: other
+        label: >-
+          באותה דרך, עם הסימן ההפוך של המחליף: $\hat a^\dagger\hat a=\frac{\hat H}{\hbar\omega}-\frac12$.
+      - id: done
+        label: >-
+          מחסירים: $[\hat a,\hat a^\dagger]=1$; ומהשורה הקודמת $\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$.
+    order: [product, expand, ccr, other, done]
+    correctFeedback: >-
+      נכון. כל המידע הקוונטי נכנס דרך $[\hat x,\hat p]=i\hbar$: בלעדיו $\hat a\hat a^\dagger$ ו-$\hat a^\dagger\hat a$
+      היו שווים, והרמות היו מתחילות ב-$0$.
+    wrongFeedback: >-
+      מתחילים מהמכפלה, פותחים אותה בזהירות (הסדר של $\hat x$ ו-$\hat p$ נשמר), מציבים את יחס החילוף הקנוני, ורק
+      בסוף משווים בין שני הסדרים.
+
+  - id: Q-7.2-ladder-proof
+    type: rank
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      הוכחה: הרמות של $\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$ הן $\hbar\omega\left(n+\tfrac12\right)$,
+      $n=0,1,2,\dots$, ובמצב היסוד $\hat a\ket{0}=0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: comm
+        label: 'מ-$[\hat a,\hat a^\dagger]=1$: $[\hat H,\hat a]=-\hbar\omega\,\hat a$ ו-$[\hat H,\hat a^\dagger]=\hbar\omega\,\hat a^\dagger$.'
+      - id: lower
+        label: >-
+          אם $\hat H\ket{E}=E\ket{E}$ אז $\hat H\hat a\ket{E}=(E-\hbar\omega)\,\hat a\ket{E}$: $\hat a\ket{E}$ הוא מצב עצמי
+          עם אנרגיה נמוכה בקוונט, או וקטור האפס.
+      - id: norm
+        label: >-
+          $\lVert\hat a\ket{E}\rVert^2=\braket{E|\hat a^\dagger\hat a|E}=\frac{E}{\hbar\omega}-\frac12\ge0$, ולכן $E\ge\tfrac12\hbar\omega$.
+      - id: stop
+        label: >-
+          הפעלות חוזרות של $\hat a$ היו מורידות את $E$ מתחת ל-$\tfrac12\hbar\omega$, ולכן הירידה נעצרת במצב שבו
+          $\hat a\ket{0}=0$.
+      - id: ground
+        label: >-
+          מ-$\hat a\ket{0}=0$: $\hat H\ket{0}=\tfrac12\hbar\omega\ket{0}$, ו-$\hat a^\dagger$ בונה ממנו את הרמות
+          $\hbar\omega\left(n+\tfrac12\right)$.
+    order: [comm, lower, norm, stop, ground]
+    correctFeedback: >-
+      נכון. שני מרכיבים: המחליף נותן מרווחים שווים של $\hbar\omega$, והחיוביות של הנורמה עוצרת את הסולם מלמטה.
+    wrongFeedback: >-
+      התחילו מהמחליף עם $\hat H$, הראו ש-$\hat a$ מוריד את האנרגיה, ואז השתמשו בנורמה כדי להראות שהירידה חייבת
+      להיעצר.
+
+  - id: Q-7.2-ladder-stops
+    type: twotier
+    objectives: [OBJ-7.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: "אם מפעילים את $\hat a$ שוב ושוב על $\ket{3}$, מגיעים בסוף למצבים עם אנרגיה שלילית."
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\hat a^3\ket{3}=\sqrt{3\cdot2\cdot1}\ket{0}=\sqrt6\ket{0}$, והפעלה נוספת נותנת $\hat a\ket{0}=0$, וקטור
+          האפס, שאינו מצב.
+      - text: נכון
+        feedback: >-
+          אין מצב עם $E<\tfrac12\hbar\omega$: $\langle\hat H\rangle=\hbar\omega\left(\langle\hat a^\dagger\hat a\rangle+\tfrac12\right)$ ו-$\langle\hat a^\dagger\hat a\rangle=\lVert\hat a\psi\rVert^2\ge0$.
+        misconception: MC-c7-ladder-never-stops
+    reasons:
+      - text: '$\lVert\hat a\ket{0}\rVert^2=\braket{0|\hat a^\dagger\hat a|0}=0$, ולכן $\hat a\ket{0}$ הוא וקטור האפס'
+        correct: true
+        feedback: 'בדיוק. המקדם $\sqrt n$ מתאפס ב-$n=0$, והסולם נקטע מלמטה.'
+      - text: '$\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $-\tfrac12\hbar\omega$'
+        feedback: >-
+          לו $\ket{-1}$ היה מצב מנורמל, הנורמה של $\hat a\ket{-1}$ הייתה $-1<0$. אין מצב כזה.
+        misconception: MC-c7-ladder-never-stops
+      - text: 'האנרגיה יורדת עד $0$ ושם נעצרת, כי אנרגיה קינטית אינה שלילית'
+        feedback: >-
+          הירידה נעצרת ב-$\tfrac12\hbar\omega$, לא ב-$0$: $\hat a\ket{0}=0$ גורר $\hat H\ket{0}=\tfrac12\hbar\omega\ket{0}$.
+        misconception: MC-c7-zero-ground-energy
+
+  - id: Q-7.2-norm3
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      $\ket{3}=c\,(\hat a^\dagger)^3\ket{0}$ עם $c>0$. מהו $c$? תשובה מדויקת (למשל בכתיב 1/sqrt(2), 1/4 או sqrt(3)/2).
+    answer: 0.408248290464
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=\frac{1}{\sqrt6}$. $(\hat a^\dagger)^3\ket{0}=\sqrt1\sqrt2\sqrt3\ket{3}=\sqrt{3!}\ket{3}$.
+    wrongFeedback: 'הפעילו $\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$ שלוש פעמים.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$, לא $\ket{n+1}$: אופרטור היצירה משנה גם את הנורמה.
+        misconception: MC-c7-ladder-coefficients
+      - value: 0.166666666667
+        feedback: '$3!=6$ היא הנורמה בריבוע. מחלקים בנורמה, $\sqrt6$.'
+        misconception: MC-c7-norm-not-squared
+    hints: ['$\lVert(\hat a^\dagger)^n\ket{0}\rVert^2=n!$.']
+
+  - id: Q-7.2-e0-from-gap
+    type: numeric
+    objectives: [OBJ-7.2-2]
+    level: mid
+    prompt: >-
+      במולקולה דו-אטומית שהתנודה שלה הרמונית נמדד $E_3-E_1=0.400\ \mathrm{eV}$. מהי אנרגיית מצב היסוד של התנודה?
+      (ב-eV, שלוש ספרות משמעותיות)
+    answer: 0.1
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_3-E_1=2\hbar\omega$, ולכן $\hbar\omega=0.200\ \mathrm{eV}$ ו-$E_0=\tfrac12\hbar\omega=0.100\ \mathrm{eV}$.
+    wrongFeedback: 'המרווחים שווים: $E_3-E_1=2\hbar\omega$. ומצב היסוד הוא חצי קוונט.'
+    commonWrong:
+      - value: 0.2
+        feedback: 'זה $\hbar\omega$, המרווח בין רמות. מצב היסוד הוא $\tfrac12\hbar\omega$.'
+        misconception: MC-c7-zero-ground-energy
+      - value: 0
+        feedback: >-
+          זה היה נכון לרמות $n\hbar\omega$. כאן $\hat a\ket{0}=0$ נותן $\hat H\ket{0}=\tfrac12\hbar\omega\ket{0}$.
+        misconception: MC-c7-zero-ground-energy
+    hints: ['כמה קוונטים יש בין $n=1$ ל-$n=3$?']
+
+  - id: Q-7.2-x2-n
+    type: expr
+    objectives: [OBJ-7.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\braket{n|\hat x^2|n}$ בעזרת אופרטורי הסולם (בעזרת n, hbar, m, omega).
+    answer: 'hbar/(2*m*omega)*(2*n + 1)'
+    answerTex: '$\braket{n|\hat x^2|n}=\dfrac{\hbar}{2m\omega}(2n+1)$'
+    variables: [n, hbar, m, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $(\hat a+\hat a^\dagger)^2=\hat a^2+(\hat a^\dagger)^2+\hat a\hat a^\dagger+\hat a^\dagger\hat a$. האיברים
+      $\hat a^2$, $(\hat a^\dagger)^2$ משנים את $n$ בשתיים ותורמים אפס, ו-$\hat a\hat a^\dagger+\hat a^\dagger\hat a=2\hat N+1$.
+      יחד עם $\braket{n|\hat x|n}=0$ זה גם $(\Delta x)^2$.
+    wrongFeedback: >-
+      פתחו את $(\hat a+\hat a^\dagger)^2$ בלי להחליף סדר, וזרקו את האיברים שמשנים את $n$.
+    commonWrong:
+      - expr: 'hbar*n/(m*omega)'
+        feedback: >-
+          כתבתם $\hat a\hat a^\dagger=\hat a^\dagger\hat a$. בפועל $\hat a\hat a^\dagger=\hat N+1$, ולכן הסכום $2n+1$ ולא $2n$.
+          בדיקה: במצב היסוד התשובה שלכם נותנת $0$.
+        misconception: MC-c7-operator-order
+      - expr: 'hbar/(m*omega)*(2*n + 1)'
+        feedback: 'המקדם של $\hat x$ הוא $\sqrt{\hbar/(2m\omega)}$, ובריבוע $\hbar/(2m\omega)$.'
+        misconception: MC-c7-x-prefactor
+    hints: ['$\hat a\hat a^\dagger=\hat N+1$.']
+
+  - id: Q-7.2-matrix-element
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\braket{2|\hat x|3}$ ביחידות של $\sqrt{\hbar/(2m\omega)}$. תשובה מדויקת (למשל בכתיב sqrt(5), 3/2 או 2sqrt(2)).
+    answer: 1.73205080757
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\sqrt3$. $\hat a\ket{3}=\sqrt3\ket{2}$ ו-$\hat a^\dagger\ket{3}=2\ket{4}$, ולכן רק $\hat a$ תורם. בכלל:
+      $\braket{n|\hat x|m}=\sqrt{\frac{\hbar}{2m\omega}}\left(\sqrt m\,\delta_{n,m-1}+\sqrt{m+1}\,\delta_{n,m+1}\right)$.
+    wrongFeedback: 'הפעילו $\hat a+\hat a^\dagger$ על $\ket{3}$ וקחו את הרכיב לאורך $\ket{2}$.'
+    commonWrong:
+      - value: 1.41421356237
+        feedback: >-
+          $\sqrt2$ הוא המקדם של $\hat a\ket{2}$. כאן $\hat a$ פועל על $\ket{3}$: $\hat a\ket{3}=\sqrt3\ket{2}$. כלל זיכרון: בשורש
+          המספר הגדול מבין השניים.
+        misconception: MC-c7-ladder-coefficients
+      - value: 2
+        feedback: '$2=\sqrt4$ הוא המקדם של $\hat a^\dagger\ket{3}=2\ket{4}$, שמאונך ל-$\ket{2}$.'
+        misconception: MC-c7-ladder-coefficients
+    hints: ['$\hat a\ket{n}=\sqrt n\ket{n-1}$.']
+
+  - id: Q-7.2-virial
+    type: mc
+    objectives: [OBJ-7.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      במצב מספר $\ket{n}$, איך מתחלקת האנרגיה $E_n$ בין האנרגיה הקינטית $\langle\hat T\rangle=\langle\hat p^2\rangle/2m$
+      לאנרגיה הפוטנציאלית $\langle\hat V\rangle=\frac12m\omega^2\langle\hat x^2\rangle$?
+    choices:
+      - text: '$\langle\hat T\rangle=\langle\hat V\rangle=\tfrac12E_n$'
+        correct: true
+        feedback: >-
+          נכון. $\langle\hat x^2\rangle=\frac{\hbar}{2m\omega}(2n+1)$ ו-$\langle\hat p^2\rangle=\frac{m\hbar\omega}{2}(2n+1)$,
+          ולכן כל אחד מהם $\frac{\hbar\omega}{4}(2n+1)=\tfrac12E_n$, כמו הממוצע בזמן בתנועה הקלאסית.
+      - text: '$\langle\hat V\rangle=0$ ו-$\langle\hat T\rangle=E_n$, כי $\langle\hat x\rangle=0$'
+        feedback: >-
+          $\langle\hat V\rangle$ תלוי ב-$\langle\hat x^2\rangle$, לא ב-$\langle\hat x\rangle^2$. $\langle\hat x\rangle=0$
+          בגלל הסימטריה, אבל $\langle\hat x^2\rangle=(\Delta x)^2>0$.
+        misconception: MC-c7-x2-from-mean
+      - text: '$\langle\hat T\rangle=0$ ו-$\langle\hat V\rangle=E_n$, כי $\langle\hat p\rangle=0$'
+        feedback: >-
+          $\langle\hat T\rangle$ תלוי ב-$\langle\hat p^2\rangle=(\Delta p)^2>0$. מצב סטציונרי אינו מצב מנוחה.
+        misconception: MC-c7-x2-from-mean
+    hints: ['$\hat p^2=-\frac{m\hbar\omega}{2}\left(\hat a^\dagger-\hat a\right)^2$.']
+
+  - id: Q-7.2-uncertainty-n
+    type: expr
+    objectives: [OBJ-7.2-3]
+    level: mid
+    prompt: 'חשבו את $\Delta x\,\Delta p$ במצב $\ket{n}$ (בעזרת n, hbar).'
+    answer: 'hbar*(n + 1/2)'
+    answerTex: '$\Delta x\,\Delta p=\hbar\left(n+\tfrac12\right)$'
+    variables: [n, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle=\langle\hat p\rangle=0$, $(\Delta x)^2=\frac{\hbar}{2m\omega}(2n+1)$,
+      $(\Delta p)^2=\frac{m\hbar\omega}{2}(2n+1)$, והמכפלה $\frac{\hbar}{2}(2n+1)$. השוויון $\hbar/2$ רק במצב היסוד.
+    wrongFeedback: 'חשבו את $(\Delta x)^2$ ואת $(\Delta p)^2$ בנפרד בעזרת $\hat a\hat a^\dagger+\hat a^\dagger\hat a=2\hat N+1$.'
+    commonWrong:
+      - expr: 'hbar/2'
+        feedback: >-
+          זה נכון רק ב-$n=0$. מצב עצמי של האנרגיה אינו מצב של אי-ודאות מינימלית: ב-$\ket{1}$ המכפלה $\tfrac32\hbar$.
+        misconception: MC-c7-eigenstates-minimum-uncertainty
+      - expr: 'hbar*n'
+        feedback: >-
+          שכחתם את ה-$1$ שבא מ-$\hat a\hat a^\dagger=\hat N+1$. התשובה שלכם נותנת $0$ במצב היסוד, בסתירה לעקרון אי-הוודאות.
+        misconception: MC-c7-operator-order
+    hints: ['$\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$.']
+
+  - id: Q-7.2-x2-superposition
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    level: exam
+    prompt: >-
+      האוסצילטור במצב $\ket{\psi}=\frac{1}{\sqrt2}\left(\ket{0}+\ket{2}\right)$. חשבו את $\langle\hat x^2\rangle$ ביחידות
+      של $\hbar/(m\omega)$. תשובה מדויקת (למשל בכתיב 3/2+sqrt(3), 5/4 או 1+sqrt(2)).
+    answer: 2.20710678119
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{3+\sqrt2}{2}$. $\hat x^2=\frac{\hbar}{2m\omega}\left(\hat a^2+(\hat a^\dagger)^2+2\hat N+1\right)$. האיברים
+      האלכסוניים נותנים $\frac12(1+5)$, והאיבר המעורב $2\cdot\frac12\braket{0|\hat a^2|2}=\sqrt2$. יחד
+      $\frac{\hbar}{2m\omega}(3+\sqrt2)$.
+    wrongFeedback: >-
+      פתחו $\langle\hat x^2\rangle=\frac12\left(\braket{0|\hat x^2|0}+\braket{2|\hat x^2|2}+2\,\mathrm{Re}\braket{0|\hat x^2|2}\right)$,
+      והשתמשו ב-$\hat a^2\ket{2}=\sqrt2\ket{0}$.
+    commonWrong:
+      - value: 1.5
+        feedback: >-
+          זה ממוצע של $\braket{0|\hat x^2|0}$ ו-$\braket{2|\hat x^2|2}$ בלבד. $\hat x^2$ מכיל $\hat a^2$, שמחבר את $\ket{2}$
+          ל-$\ket{0}$, ולכן יש איבר מעורב $\frac{\hbar}{2m\omega}\sqrt2$.
+        misconception: MC-c7-cross-terms
+      - value: 4.41421356237
+        feedback: 'פי 2 מהתשובה: המקדם של $\hat x^2$ הוא $\frac{\hbar}{2m\omega}$, לא $\frac{\hbar}{m\omega}$.'
+        misconception: MC-c7-x-prefactor
+      - value: 2
+        feedback: >-
+          לקחתם $\hat a^2\ket{2}=\ket{0}$. המקדם הוא $\sqrt2\cdot\sqrt1=\sqrt2$.
+        misconception: MC-c7-ladder-coefficients
+    hints: ['$\hat a^2\ket{2}=\sqrt2\ket{0}$, $\braket{2|\hat x^2|2}=\frac{5\hbar}{2m\omega}$.']
+
+  - id: Q-7.2-p-superposition
+    type: numeric
+    objectives: [OBJ-7.2-3]
+    level: exam
+    prompt: >-
+      האוסצילטור במצב $\ket{\psi}=\frac{1}{\sqrt2}\left(\ket{0}+i\ket{1}\right)$. חשבו את $\langle\hat p\rangle$ ביחידות
+      של $\sqrt{m\hbar\omega/2}$. תשובה מדויקת (למשל בכתיב 1/2, -sqrt(2) או 2).
+    answer: 1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1$. $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$; $\braket{\psi|\hat a^\dagger|\psi}=c_1^*c_0=-\frac i2$
+      ו-$\braket{\psi|\hat a|\psi}=c_0^*c_1=\frac i2$, ולכן $\langle\hat p\rangle=i\left(-\frac i2-\frac i2\right)=1$. כאן
+      $\langle\hat x\rangle=0$: הפאזה היחסית $i$ קובעת אם הצירוף נמצא ברגע זה בתזוזה או בתנע.
+    wrongFeedback: >-
+      כתבו $\hat p$ בעזרת $\hat a,\hat a^\dagger$ וחשבו כל אחד מהם בנפרד; שימו לב לצמוד המרוכב של $c_1=\frac{i}{\sqrt2}$.
+    commonWrong:
+      - value: -1
+        feedback: >-
+          הסימן הפוך: $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$, לא $\left(\hat a-\hat a^\dagger\right)$.
+          בדקו בהפיכת ההגדרות: $\hat a-\hat a^\dagger=\frac{2i}{m\omega}\sqrt{\frac{m\omega}{2\hbar}}\,\hat p$.
+        misconception: MC-c7-p-ladder-sign
+      - value: 0
+        feedback: >-
+          $\braket{0|\hat p|0}=\braket{1|\hat p|1}=0$, אבל האיבר המעורב בין $\ket{0}$ ל-$\ket{1}$ אינו אפס, והפאזה $i$
+          היא שהופכת אותו לממשי ושונה מאפס.
+        misconception: MC-c7-cross-terms
+    hints: ['$\braket{0|\hat a|1}=1$.']

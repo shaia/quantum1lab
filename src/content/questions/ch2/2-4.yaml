@@ -1,0 +1,351 @@
+# Lesson 2.4 — eigenvalues and the spectral theorem.
+# Objectives (src/course.ts):
+#   OBJ-2.4-1  find eigenvalues and eigenvectors of a small Hermitian matrix, including a degenerate case
+#   OBJ-2.4-2  prove that a Hermitian operator has real eigenvalues and orthogonal eigenvectors for distinct eigenvalues
+#   OBJ-2.4-3  write a Hermitian operator as a sum of eigenvalues times projectors; compute a function of an operator
+# Matrices: H = [[2,1-i],[1+i,3]] (eigenvalues 1, 4; eigenvectors (1-i,-1)/sqrt3 and (1-i,2)/sqrt6);
+# G = [[2,0,0],[0,1,1],[0,1,1]] (eigenvalues 2, 2, 0). No measurement yet: eigenvalues are not "outcomes" until 3.1.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.4-spectral-form
+    type: mc
+    objectives: [OBJ-2.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat A$ הרמיטי, עם ערכים עצמיים $a_n$ ובסיס אורתונורמלי של וקטורים עצמיים $\ket{a_n}$. איזה ביטוי הוא הפירוק
+      הספקטרלי של $\hat A$?
+    choices:
+      - text: '$\hat A=\sum_n a_n\ket{a_n}\bra{a_n}$'
+        correct: true
+        feedback: >-
+          נכון. בדיקה על וקטור בסיס: $\left(\sum_na_n\ket{a_n}\bra{a_n}\right)\ket{a_m}=\sum_na_n\ket{a_n}\delta_{nm}=a_m\ket{a_m}$.
+          שני האגפים פועלים אותו דבר על בסיס, ולכן הם אותו אופרטור.
+      - text: '$\hat A=\sum_n a_n\braket{a_n|a_n}$'
+        feedback: >-
+          זה המספר $\sum_na_n$ (העקבה), לא אופרטור. הפירוק משתמש במכפלות החיצוניות $\ket{a_n}\bra{a_n}$, ההיטלים על
+          הווקטורים העצמיים.
+        misconception: MC-c2-outer-is-inner
+      - text: '$\hat A=\sum_n\ket{a_n}\bra{a_n}$'
+        feedback: >-
+          זה יחס השלמות, $\hat 1$, בלי הערכים העצמיים. כל היטל צריך להיות מוכפל בערך העצמי שלו.
+      - text: '$\hat A=\sum_n a_n\ket{a_n}$'
+        feedback: >-
+          זה קט, לא אופרטור: אין לו ברא שיאכל את הקט שעליו הוא פועל.
+        misconception: MC-c2-outer-is-inner
+    hints: ['הפעילו את הביטוי על $\ket{a_m}$.']
+
+  - id: Q-2.4-why-real
+    type: mc
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat A$ הרמיטי ו-$\ket{a}$ קט כלשהו. מדוע $\braket{a|\hat A|a}$ הוא מספר ממשי?
+    choices:
+      - text: '$\braket{a|\hat A|a}^*=\braket{a|\hat A^\dagger|a}=\braket{a|\hat A|a}$'
+        correct: true
+        feedback: >-
+          נכון. זו הגדרת הצמוד עם $\hat A^\dagger=\hat A$. מכאן, אם $\ket{a}$ וקטור עצמי, $a\braket{a|a}=\braket{a|\hat A|a}$
+          ממשי ו-$\braket{a|a}>0$, ולכן $a$ ממשי.
+      - text: 'כי כל האיברים של מטריצה הרמיטית ממשיים'
+        feedback: >-
+          לא כולם: $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$ הרמיטית. הממשיות של $\braket{a|\hat A|a}$ באה מ-$\hat A^\dagger=\hat A$, לא
+          מהאיברים.
+        misconception: MC-c2-hermitian-real-entries
+      - text: 'כי כל מכפלה פנימית של וקטור עם עצמו ממשית, ו-$\braket{a|\hat A|a}$ היא כזו'
+        feedback: >-
+          $\braket{a|\hat A|a}$ היא המכפלה של $\ket{a}$ עם $\hat A\ket{a}$, וקטור אחר. בלי הרמיטיות היא לא חייבת להיות
+          ממשית: עם $A=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$ ו-$\ket{a}=\begin{pmatrix}1\\ i\end{pmatrix}$ יוצא $i$.
+      - text: 'כי ערכים עצמיים תמיד ממשיים'
+        feedback: >-
+          $\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ ממשית וערכיה העצמיים $\pm i$. ממשיות הערכים העצמיים היא בדיוק מה
+          שמוכיחים מהרמיטיות, ואי אפשר להניח אותה.
+        misconception: MC-c2-real-matrix-real-eigenvalues
+    hints: ['$\braket{\phi|\hat A^\dagger|\psi}=\braket{\psi|\hat A|\phi}^*$.']
+
+  - id: Q-2.4-eigen-largest
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: basic
+    prompt: >-
+      מצאו את הערך העצמי הגדול של $H=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\det(H-\lambda)=(2-\lambda)(3-\lambda)-|1-i|^2=\lambda^2-5\lambda+4=(\lambda-1)(\lambda-4)$. וקטור עצמי:
+      $\frac{1}{\sqrt6}\begin{pmatrix}1-i\\ 2\end{pmatrix}$. בדיקה: סכום הערכים העצמיים $5$ הוא העקבה, ומכפלתם $4$ היא הדטרמיננטה.
+    wrongFeedback: 'פתרו $\det(H-\lambda)=0$; איבר מחוץ לאלכסון תורם $-(1-i)(1+i)=-|1-i|^2$.'
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3$ הוא איבר אלכסון. המטריצה אינה אלכסונית, והערכים העצמיים $1$ ו-$4$ "נדחפים" החוצה מ-$2$ ו-$3$ על ידי האיברים
+          שמחוץ לאלכסון.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['$|1-i|^2=2$.']
+
+  - id: Q-2.4-degeneracy-count
+    type: numeric
+    objectives: [OBJ-2.4-1]
+    level: basic
+    prompt: >-
+      למטריצה $J=\begin{pmatrix}1&1&1\\ 1&1&1\\ 1&1&1\end{pmatrix}$ יש ערך עצמי $0$. מהי דרגת הניוון שלו (הממד של המרחב העצמי)?
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $J\vec v=0$ פירושו $v_1+v_2+v_3=0$: מישור, ממד $2$, למשל $(1,-1,0)$ ו-$(1,0,-1)$. הערך העצמי השלישי הוא $3$, עם
+      $(1,1,1)$: סכום הערכים העצמיים $0+0+3$ הוא העקבה.
+    wrongFeedback: 'פתרו $J\vec v=0$: כל השורות נותנות את אותה משוואה.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          לערך עצמי יכולים להיות כמה כיוונים בלתי תלויים של וקטורים עצמיים. כאן כל וקטור עם $v_1+v_2+v_3=0$, מישור שלם.
+        misconception: MC-c2-degenerate-unique-eigvec
+    hints: ['כמה משוואות בלתי תלויות יש ב-$J\vec v=0$?']
+
+  - id: Q-2.4-eigen-expr
+    type: expr
+    objectives: [OBJ-2.4-1]
+    level: mid
+    prompt: >-
+      $a,b,k$ ממשיים. מצאו את הערך העצמי החיובי של $\begin{pmatrix}a&b-ik\\ b+ik&-a\end{pmatrix}$. (בעזרת a, b, k)
+    answer: 'sqrt(a^2+b^2+k^2)'
+    answerTex: '$\lambda_+=\sqrt{a^2+b^2+k^2}$'
+    variables: [a, b, k]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\det(A-\lambda)=-(a^2-\lambda^2)-(b-ik)(b+ik)=\lambda^2-a^2-b^2-k^2$, ולכן $\lambda=\pm\sqrt{a^2+b^2+k^2}$.
+      העקבה $0$ אכן שווה לסכום $\lambda_++\lambda_-$.
+    wrongFeedback: '$(b-ik)(b+ik)=|b+ik|^2=b^2+k^2$.'
+    commonWrong:
+      - expr: 'sqrt(a^2+b^2-k^2)'
+        feedback: >-
+          חישבתם את $|b+ik|^2$ כ-$b^2+(ik)^2=b^2-k^2$, בלי ערך מוחלט. במטריצה הרמיטית הדטרמיננטה מכילה את
+          $A_{12}A_{21}=|A_{12}|^2=b^2+k^2$.
+        misconception: MC-c2-norm-without-modulus
+      - expr: 'a'
+        feedback: >-
+          $a$ הוא איבר אלכסון. כשיש איברים מחוץ לאלכסון, הערכים העצמיים שונים מהאלכסון: $\sqrt{a^2+b^2+k^2}>a$.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['$\det\begin{pmatrix}a-\lambda&z^*\\ z&-a-\lambda\end{pmatrix}=\lambda^2-a^2-|z|^2$.']
+
+  - id: Q-2.4-degenerate-eigvecs
+    type: multi
+    objectives: [OBJ-2.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ל-$G=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$ יש ערך עצמי $2$ מנוון. סמנו את כל הווקטורים שהם וקטורים עצמיים של $G$
+      עם ערך עצמי $2$.
+    choices:
+      - text: '$(1,0,0)$'
+        correct: true
+        feedback: 'נכון. $G(1,0,0)=(2,0,0)$.'
+      - text: '$(0,1,1)$'
+        correct: true
+        feedback: 'נכון. $G(0,1,1)=(0,2,2)$.'
+      - text: '$(1,1,1)$'
+        correct: true
+        feedback: >-
+          נכון. $G(1,1,1)=(2,2,2)$: הסכום של שני וקטורים עצמיים עם אותו ערך עצמי הוא שוב וקטור עצמי. המרחב העצמי של $2$
+          הוא מישור.
+        misconception: MC-c2-degenerate-unique-eigvec
+      - text: '$(0,0,1)$'
+        feedback: >-
+          $G(0,0,1)=(0,1,1)$, לא כפולה של $(0,0,1)$. האיבר $G_{33}=1$ אינו ערך עצמי עם וקטור הבסיס, כי $G$ אינה אלכסונית
+          בבלוק התחתון.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['הפעילו את $G$ על כל וקטור.']
+
+  - id: Q-2.4-degenerate-orthogonal
+    type: twotier
+    objectives: [OBJ-2.4-2, OBJ-2.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כל שני וקטורים עצמיים של אופרטור הרמיטי אורתוגונליים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $(1,0,0)$ ו-$(1,1,1)$ הם וקטורים עצמיים של $G=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$, שניהם עם ערך
+          עצמי $2$, ומכפלתם הפנימית $1$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $(1,0,0)$ ו-$(1,1,1)$ ב-$G$, עם אותו ערך עצמי $2$ ומכפלה פנימית $1$.
+        misconception: MC-c2-degenerate-orthogonal
+    reasons:
+      - text: 'המשפט מבטיח אורתוגונליות רק לערכים עצמיים שונים; במרחב עצמי מנוון בוחרים בסיס אורתונורמלי'
+        correct: true
+        feedback: >-
+          בדיוק. ההוכחה נותנת $(a-b)\braket{b|a}=0$, ומחלקים ב-$a-b$ רק כש-$a\neq b$. במרחב העצמי של $2$ בוחרים, למשל,
+          $(1,0,0)$ ו-$\frac{1}{\sqrt2}(0,1,1)$.
+      - text: 'אופרטור הרמיטי אינו יכול להיות מנוון'
+        feedback: >-
+          $\hat 1$ הרמיטי, וכל וקטור הוא וקטור עצמי שלו עם ערך $1$: ניוון מלא. גם ל-$G$ יש ערך עצמי מנוון.
+        misconception: MC-c2-degenerate-unique-eigvec
+      - text: 'וקטורים עצמיים של אופרטור הרמיטי הם בסיס אורתונורמלי, ולכן כל שניים אורתוגונליים'
+        feedback: >-
+          המשפט הספקטרלי אומר שקיים בסיס אורתונורמלי של וקטורים עצמיים, לא שכל קבוצת וקטורים עצמיים היא כזו.
+        misconception: MC-c2-degenerate-orthogonal
+
+  - id: Q-2.4-real-matrix
+    type: twotier
+    objectives: [OBJ-2.4-2]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: לכל מטריצה שכל איבריה ממשיים יש ערכים עצמיים ממשיים.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ (סיבוב ב-$90^\circ$): $\lambda^2+1=0$, ו-$\lambda=\pm i$.
+      - text: נכון
+        feedback: >-
+          $\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ ממשית, ו-$\det\begin{pmatrix}-\lambda&-1\\ 1&-\lambda\end{pmatrix}=\lambda^2+1$: אין
+          לה ערכים עצמיים ממשיים.
+        misconception: MC-c2-real-matrix-real-eigenvalues
+    reasons:
+      - text: 'מה שמבטיח ערכים עצמיים ממשיים הוא הרמיטיות ($A^\dagger=A$), לא ממשיות האיברים'
+        correct: true
+        feedback: >-
+          בדיוק. ממשית וסימטרית היא הרמיטית, ולכן ערכיה ממשיים; ממשית ואנטי-סימטרית אינה. ולהפך, $\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$
+          מרוכבת והרמיטית, עם ערכים עצמיים $\pm1$.
+      - text: 'הפולינום האופייני של מטריצה ממשית הוא בעל מקדמים ממשיים, ולכן שורשיו ממשיים'
+        feedback: >-
+          פולינום עם מקדמים ממשיים יכול להיות בעל שורשים מרוכבים, בזוגות צמודים: $\lambda^2+1$.
+        misconception: MC-c2-real-matrix-real-eigenvalues
+      - text: 'מטריצה עם איברים ממשיים היא הרמיטית'
+        feedback: >-
+          הרמיטיות של מטריצה ממשית היא סימטריה, $A^{T}=A$. $\begin{pmatrix}0&-1\\ 1&0\end{pmatrix}$ אינה סימטרית.
+        misconception: MC-c2-adjoint-half
+
+  - id: Q-2.4-real-proof
+    type: rank
+    objectives: [OBJ-2.4-2]
+    level: mid
+    prompt: >-
+      הוכחה: אם $\hat A$ הרמיטי ו-$\hat A\ket{a}=a\ket{a}$ עם $\ket{a}\neq0$, אז $a$ ממשי.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: apply
+        label: 'מפעילים את $\bra{a}$ על משוואת הערך העצמי: $\braket{a|\hat A|a}=a\braket{a|a}$.'
+      - id: conj
+        label: 'מצמידים: $\braket{a|\hat A|a}^*=\braket{a|\hat A^\dagger|a}=\braket{a|\hat A|a}$, ולכן $a\braket{a|a}=a^*\braket{a|a}$ (כי $\braket{a|a}$ ממשי).'
+      - id: factor
+        label: 'מעבירים אגף: $(a-a^*)\braket{a|a}=0$.'
+      - id: divide
+        label: '$\braket{a|a}>0$ כי $\ket{a}\neq0$, ולכן $a=a^*$.'
+    order: [apply, conj, factor, divide]
+    correctFeedback: >-
+      נכון. רעיון ההוכחה: המספר $\braket{a|\hat A|a}$ שווה לצמוד של עצמו בגלל הרמיטיות, והוא $a$ כפול מספר חיובי.
+    wrongFeedback: >-
+      קודם בונים מספר ממשוואת הערך העצמי ($\braket{a|\hat A|a}$), אחר כך משתמשים בהרמיטיות כדי להשוות אותו לצמוד שלו,
+      ורק בסוף מחלקים ב-$\braket{a|a}$, שמותר כי הוא חיובי.
+
+  - id: Q-2.4-sqrt-element
+    type: numeric
+    objectives: [OBJ-2.4-3]
+    level: mid
+    prompt: >-
+      ל-$H=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$ הערכים העצמיים $1$ ו-$4$, עם וקטורים עצמיים מנורמלים
+      $\frac{1}{\sqrt3}\begin{pmatrix}1-i\\ -1\end{pmatrix}$ ו-$\frac{1}{\sqrt6}\begin{pmatrix}1-i\\ 2\end{pmatrix}$. האופרטור $\sqrt{H}$ מוגדר
+      בפירוק הספקטרלי. מהו האיבר $(\sqrt H)_{11}$? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 1.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac43$. $\sqrt H=1\cdot P_1+2\cdot P_4$, עם $(P_1)_{11}=\frac{|1-i|^2}{3}=\frac23$ ו-$(P_4)_{11}=\frac{|1-i|^2}{6}=\frac13$:
+      $\frac23+\frac23=\frac43$. בדיקה: $\sqrt H=\frac13\begin{pmatrix}4&1-i\\ 1+i&5\end{pmatrix}$, ו-$(\sqrt H)^2=H$.
+    wrongFeedback: >-
+      $\sqrt H=\sum_n\sqrt{\lambda_n}\,\ket{n}\bra{n}$. האיבר $(1,1)$ של היטל $\ket{v}\bra{v}$ הוא $|v_1|^2$.
+    commonWrong:
+      - value: 1.414213562373
+        feedback: >-
+          $\sqrt2=\sqrt{H_{11}}$: הוצאתם שורש מהאיבר. אבל $\begin{pmatrix}\sqrt2&\sqrt{1-i}\\ \cdot&\sqrt3\end{pmatrix}$ בריבוע
+          אינה $H$; פונקציה של אופרטור פועלת על הערכים העצמיים.
+        misconception: MC-c2-function-entrywise
+    hints: ['$(P_1)_{11}=\frac{|1-i|^2}{3}$.']
+
+  - id: Q-2.4-projector-formula
+    type: numeric
+    objectives: [OBJ-2.4-3]
+    level: exam
+    prompt: >-
+      ל-$H=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$ הפירוק הספקטרלי $H=1\cdot P_1+4\cdot P_4$, ו-$P_1+P_4=\hat 1$. בטאו את $P_4$
+      בעזרת $H$ ו-$\hat 1$ בלבד (בלי וקטורים עצמיים), וחשבו את החלק המדומה של $\braket{1|P_4|2}$. תשובה מדויקת.
+    answer: -0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $H-\hat 1=(1-1)P_1+(4-1)P_4=3P_4$, ולכן $P_4=\frac{H-\hat 1}{3}=\frac13\begin{pmatrix}1&1-i\\ 1+i&2\end{pmatrix}$, ו-$(P_4)_{12}=\frac{1-i}{3}$.
+      בדיקה: $\mathrm{Tr}P_4=1$ ו-$P_4^2=P_4$.
+    wrongFeedback: >-
+      הפעילו $H-\lambda\hat 1$ על הפירוק: ההיטל של $\lambda$ נמחק, ונשאר רק ההיטל השני.
+    commonWrong:
+      - value: 0.333333333333
+        feedback: >-
+          $\frac{1+i}{3}$ הוא $(P_4)_{21}$. האיבר $\braket{1|P_4|2}$ יושב בשורה $1$, עמודה $2$.
+        misconception: MC-c2-row-column-swap
+      - value: -0.25
+        feedback: >-
+          $\frac{H-\hat 1}{4}$: חילקתם בערך העצמי $4$ במקום בהפרש $4-1$. אז $\mathrm{Tr}=\frac34$, ו-$P^2\neq P$: זה אינו היטל.
+        misconception: MC-c2-projector-unnormalised
+    hints: ['$H-\hat 1=3P_4$.']
+
+  - id: Q-2.4-orthogonal-proof
+    type: rank
+    objectives: [OBJ-2.4-2]
+    level: exam
+    prompt: >-
+      הוכחה: אם $\hat A$ הרמיטי, $\hat A\ket{a}=a\ket{a}$, $\hat A\ket{b}=b\ket{b}$ ו-$a\neq b$, אז $\braket{b|a}=0$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: real
+        label: 'לפי הטענה הקודמת $a$ ו-$b$ ממשיים.'
+      - id: left
+        label: 'מפעילים את $\hat A$ ימינה: $\braket{b|\hat A|a}=a\braket{b|a}$.'
+      - id: right
+        label: 'מפעילים אותו שמאלה: $\braket{b|\hat A|a}=\braket{a|\hat A^\dagger|b}^*=\braket{a|\hat A|b}^*=(b\braket{a|b})^*=b\braket{b|a}$.'
+      - id: subtract
+        label: 'מחסרים: $(a-b)\braket{b|a}=0$.'
+      - id: divide
+        label: '$a-b\neq0$, ולכן $\braket{b|a}=0$.'
+    order: [real, left, right, subtract, divide]
+    correctFeedback: >-
+      נכון. רעיון ההוכחה: מחשבים את אותו איבר מטריצה בשתי דרכים, פעם בעזרת הערך העצמי של הקט ופעם בעזרת זה של הברא.
+      הממשיות של $b$ נדרשת כדי ש-$b^*=b$ בשלב השלישי; והחלוקה בשלב האחרון היא המקום שבו ניוון ($a=b$) שובר את הטענה.
+    wrongFeedback: >-
+      ממשיות קודם (היא נדרשת בהמשך), אחר כך שני החישובים של $\braket{b|\hat A|a}$, ההפרש, ובסוף החלוקה ב-$a-b$.
+
+  - id: Q-2.4-exp-involution
+    type: expr
+    objectives: [OBJ-2.4-3]
+    level: exam
+    prompt: >-
+      $\hat A$ הרמיטי ו-$\hat A^2=\hat 1$, ולכן ערכיו העצמיים $\pm1$. בעזרת הפירוק הספקטרלי $\hat A=\hat P_+-\hat P_-$, עם
+      $\hat P_++\hat P_-=\hat 1$, אפשר לכתוב $e^{t\hat A}=f(t)\,\hat 1+g(t)\,\hat A$ לכל $t$ ממשי. מצאו את $g(t)$. (בעזרת t)
+    answer: 'sinh(t)'
+    answerTex: '$g(t)=\sinh t$'
+    variables: [t]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\hat P_\pm=\frac12(\hat 1\pm\hat A)$, ולכן $e^{t\hat A}=e^t\hat P_++e^{-t}\hat P_-=\cosh t\,\hat 1+\sinh t\,\hat A$.
+      בדיקה בטור: $e^{t\hat A}=\sum_k\frac{t^k\hat A^k}{k!}$, והחזקות האי-זוגיות נותנות $\hat A$ עם $t+\frac{t^3}{3!}+\dots=\sinh t$.
+    wrongFeedback: >-
+      פתרו בשביל ההיטלים: $\hat P_++\hat P_-=\hat 1$ ו-$\hat P_+-\hat P_-=\hat A$. אחר כך $f(\hat A)=f(1)\hat P_++f(-1)\hat P_-$.
+    commonWrong:
+      - expr: 'exp(t)-exp(-t)'
+        feedback: >-
+          זה מה שיוצא עם $\hat P_\pm=\hat 1\pm\hat A$, בלי החצי. אבל $(\hat 1+\hat A)^2=2(\hat 1+\hat A)$: זה אינו היטל.
+          ההיטלים הם $\frac12(\hat 1\pm\hat A)$.
+        misconception: MC-c2-projector-unnormalised
+      - expr: 't'
+        feedback: >-
+          $t$ הוא רק האיבר הראשון בטור. $e^{t\hat A}$ מכיל את כל החזקות, והאי-זוגיות מסתכמות ל-$\sinh t$.
+      - expr: 'exp(t)'
+        feedback: >-
+          זה מה שיוצא כשמפעילים את $e^{t\,\cdot}$ על כל איבר של המטריצה. למשל ל-$\hat A\to X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$
+          ההפעלה איבר-איבר נותנת $\begin{pmatrix}1&e^t\\ e^t&1\end{pmatrix}=\hat 1+e^tX$. אבל פונקציה של אופרטור פועלת על
+          הערכים העצמיים $\pm1$: $e^{tX}=e^t\hat P_++e^{-t}\hat P_-=\cosh t\,\hat 1+\sinh t\,X$.
+        misconception: MC-c2-function-entrywise
+    hints: ['$\hat P_\pm=\frac12(\hat 1\pm\hat A)$.']

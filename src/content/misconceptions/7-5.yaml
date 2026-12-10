@@ -1,0 +1,46 @@
+# Misconceptions first detected in lesson 7.5 (time evolution and the classical limit).
+- id: MC-c7-evolution-sign
+  title: טועים בסימן של הפאזה בהתפתחות בזמן של אופרטור ההשמדה
+  belief: >-
+    $\hat a_H(t)=\hat a\,e^{+i\omega t}$, ולכן $\alpha(t)=\alpha e^{+i\omega t}$ והמצב מסתובב במרחב הפאזה נגד הכיוון הקלאסי.
+  truth: >-
+    $\frac{d\hat a_H}{dt}=\frac{i}{\hbar}[\hat H,\hat a_H]=-i\omega\hat a_H$, ולכן $\hat a_H(t)=\hat a\,e^{-i\omega t}$, בהתאם
+    ל-$e^{-iEt/\hbar}$. בדיקה: עם $\alpha$ ממשי, $\langle\hat p\rangle=-\sqrt{2m\hbar\omega}\,\alpha\sin\omega t$, ואכן
+    $\langle\hat p\rangle=m\frac{d\langle\hat x\rangle}{dt}$.
+  remedy: { lesson: '7.5', label: 'משוואות הייזנברג של האוסצילטור' }
+
+- id: MC-c7-heisenberg-all-conserved
+  title: חושבים שבתמונת הייזנברג כל אופרטור קבוע כשההמילטוניאן אינו תלוי בזמן
+  belief: >-
+    אם $\hat H$ אינו תלוי בזמן אז גם $\hat x_H$ ו-$\hat a_H$ קבועים; או: במצב סטציונרי האופרטורים אינם משתנים.
+  truth: >-
+    $\frac{d\hat A_H}{dt}=\frac{i}{\hbar}[\hat H,\hat A_H]$: קבוע רק אופרטור שמתחלף עם $\hat H$. באוסצילטור
+    $\hat x_H(t)=\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t$, בלי קשר למצב. מה שקבוע במצב סטציונרי הם ערכי התצפית.
+  remedy: { lesson: '7.5', label: 'משוואות הייזנברג של האוסצילטור' }
+
+- id: MC-c7-classical-orbit-only-coherent
+  title: חושבים שרק מצב קוהרנטי נע במסלול הקלאסי
+  belief: >-
+    באוסצילטור רק במצב קוהרנטי $\langle\hat x\rangle(t)$ מקיים את משוואת התנועה הקלאסית; במצבים אחרים המרכז זז אחרת.
+  truth: >-
+    הכוח $-m\omega^2x$ לינארי, ולכן משפט אהרנפסט מדויק לכל מצב: $\langle\hat x\rangle(t)=\langle\hat x\rangle_0\cos\omega t+\frac{\langle\hat p\rangle_0}{m\omega}\sin\omega t$.
+    מה שמיוחד במצב קוהרנטי הוא שהחבילה עצמה שומרת על צורתה ועל אי-ודאות מינימלית.
+  remedy: { lesson: '7.5', label: 'משפט אהרנפסט באוסצילטור' }
+
+- id: MC-c7-classical-density-uniform
+  title: חושבים שאוסצילטור קלאסי שוהה זמן שווה בכל מקום, או בעיקר במרכז
+  belief: >-
+    ההתפלגות הקלאסית של המקום אחידה בין נקודות המפנה, או מרוכזת בתחתית הפוטנציאל כמו במצב היסוד הקוונטי.
+  truth: >-
+    החלקיק הקלאסי איטי ליד נקודות המפנה ומהיר במרכז, ולכן $P_{\mathrm{cl}}(x)=\frac{1}{\pi\sqrt{A^2-x^2}}$, מינימלית במרכז
+    ומתבדרת (באופן אינטגרבילי) ב-$x=\pm A$. למשל $P_{\mathrm{cl}}(|x|<A/2)=\frac13$, לא $\frac12$.
+  remedy: { lesson: '7.5', label: 'ההתפלגות הקלאסית ועקרון ההתאמה' }
+
+- id: MC-c7-correspondence-pointwise
+  title: חושבים שבמצבים מעוררים גבוהים צפיפות ההסתברות הקוונטית שווה לקלאסית בכל נקודה
+  belief: >-
+    כש-$n\to\infty$, $|\psi_n(x)|^2\to P_{\mathrm{cl}}(x)$ בכל $x$, וההסתברות מחוץ לנקודות המפנה מתאפסת מיד.
+  truth: >-
+    ל-$|\psi_n|^2$ יש $n$ צמתים, ובין נקודות המפנה היא מתנודדת בין $0$ לבערך $2P_{\mathrm{cl}}$ (חישוב מספרי ב-$n=20$
+    וב-$n=200$ נותן מקסימום של $2.00\,P_{\mathrm{cl}}$). רק הממוצע המקומי על כמה אורכי גל מתקרב ל-$P_{\mathrm{cl}}$. ההסתברות מחוץ לנקודות המפנה קטנה לאט: $0.157$ ב-$n=0$, $0.112$ ב-$n=1$, $0.074$ ב-$n=5$.
+  remedy: { lesson: '7.5', label: 'ההתפלגות הקלאסית ועקרון ההתאמה' }

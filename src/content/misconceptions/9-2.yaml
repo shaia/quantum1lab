@@ -1,0 +1,48 @@
+# Misconceptions first detected in lesson 9.2 (turning points and the quantisation condition).
+- id: MC-c9-bs-no-half
+  title: כותבים את תנאי בוהר-זומרפלד בלי תיקון החצי
+  belief: >-
+    $\oint p\,dx=nh$, כלומר $\int_a^bp\,dx=n\pi\hbar$, גם כששתי נקודות המפנה רכות. לאוסצילטור יוצא $E_n=n\hbar\omega$
+    ואנרגיית יסוד אפס.
+  truth: >-
+    כל נקודת מפנה רכה תורמת הסחת פאזה $\frac{\pi}{4}$ (נוסחאות החיבור), ולכן $\int_a^bp\,dx=\left(n+\frac12\right)\pi\hbar$,
+    $n=0,1,2,\dots$ לאוסצילטור זה נותן $E_n=\left(n+\frac12\right)\hbar\omega$, כמו הפתרון המדויק.
+  remedy: { lesson: '9.2', label: 'תנאי בוהר-זומרפלד עם תיקון החצי' }
+
+- id: MC-c9-half-always
+  title: מוסיפים את החצי לתנאי הקוונטיזציה גם ליד קיר קשיח
+  belief: >-
+    תנאי הקוונטיזציה הוא תמיד $\int p\,dx=\left(n+\frac12\right)\pi\hbar$, גם בבור אינסופי.
+  truth: >-
+    החצי בא משתי נקודות מפנה רכות, $\frac\pi4$ מכל אחת. בקיר קשיח $\psi=0$ והסחת הפאזה היא $\frac\pi2$: בבור
+    אינסופי $\int_0^Lp\,dx=n\pi\hbar$, $n=1,2,\dots$, ועם קיר אחד ונקודת מפנה רכה אחת
+    $\int p\,dx=\left(n-\frac14\right)\pi\hbar$, $n=1,2,\dots$ (כלומר $\frac34$, $\frac74$, ...).
+  remedy: { lesson: '9.2', label: 'קיר קשיח לעומת נקודת מפנה רכה' }
+
+- id: MC-c9-orbit-integral-factor
+  title: מתבלבלים בין האינטגרל על מסלול סגור לאינטגרל בין נקודות המפנה
+  belief: >-
+    $\int_a^bp\,dx=\left(n+\frac12\right)h$, או $\oint p\,dx=\left(n+\frac12\right)\pi\hbar$: אותו תנאי, רק בסימון אחר.
+  truth: >-
+    במסלול סגור עוברים את הקטע פעמיים, הלוך וחזור: $\oint p\,dx=2\int_a^bp\,dx=\left(n+\frac12\right)2\pi\hbar$. החלפה
+    בין השניים מכפילה או מחלקת את $\left(n+\frac12\right)$ בשתיים, ולכן משנה את הרמות.
+  remedy: { lesson: '9.2', label: 'השטח במרחב הפאזה' }
+
+- id: MC-c9-turning-point-node
+  title: חושבים שפונקציית הגל מתאפסת בנקודת מפנה רכה כמו בקיר
+  belief: >-
+    בנקודת המפנה החלקיק "נעצר ומסתובב", ולכן $\psi$ מתאפסת שם כמו בקיר של בור אינסופי, והסחת הפאזה היא $\frac\pi2$.
+  truth: >-
+    פונקציית הגל אינה מתאפסת בנקודת מפנה רכה: היא חודרת לאזור האסור ודועכת בו. ליד נקודת מפנה לינארית הפתרון
+    המדויק הוא פונקציית איירי, ו-$\mathrm{Ai}(0)\approx0.355\neq0$. החדירה מתבטאת בהסחת פאזה $\frac\pi4$, קטנה
+    מ-$\frac\pi2$ של קיר.
+  remedy: { lesson: '9.2', label: 'נוסחאות החיבור' }
+
+- id: MC-c9-wkb-worse-at-high-n
+  title: חושבים שקירוב WKB מדויק ברמות הנמוכות ונהרס ברמות הגבוהות
+  belief: >-
+    WKB הוא קירוב, ולכן הוא טוב במצב היסוד ומצטברות בו שגיאות ככל ש-$n$ עולה.
+  truth: >-
+    להפך: WKB דורש הרבה אורכי גל בין נקודות המפנה, וזה מתקיים ב-$n$ גדול. בפוטנציאל $F|x|$ השגיאה היחסית
+    היא כ-9.5% במצב היסוד, 0.76% ב-$n=1$ ו-0.06% ב-$n=5$. זה עקרון ההתאמה.
+  remedy: { lesson: '9.2', label: 'השוואת רמות WKB לפתרון המדויק' }

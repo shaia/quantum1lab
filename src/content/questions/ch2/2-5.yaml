@@ -1,0 +1,441 @@
+# Lesson 2.5 — commuting operators and change of basis.
+# Objectives (src/course.ts):
+#   OBJ-2.5-1  prove that commuting Hermitian operators have a common eigenbasis; use it to lift a degeneracy
+#   OBJ-2.5-2  pass between two representations of a state and of an operator with a unitary matrix
+#   OBJ-2.5-3  use the trace and the determinant as basis-independent quantities
+# Matrices: G = [[2,0,0],[0,1,1],[0,1,1]] (eigenvalues 2, 2, 0), K = [[1,0,0],[0,3,1],[0,1,3]] ([G,K] = 0);
+# Z = diag(1,-1), X = [[0,1],[1,0]], Y = [[0,-i],[i,0]] written out (their spin names come in chapter 3).
+# U has the new basis kets as columns (components in the old basis): psi' = U^dagger psi, A' = U^dagger A U.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.5-which-commute
+    type: multi
+    objectives: [OBJ-2.5-1]
+    level: basic
+    prompt: 'סמנו את כל הזוגות של מטריצות מתחלפות.'
+    choices:
+      - text: '$\begin{pmatrix}1&0\\ 0&2\end{pmatrix}$ ו-$\begin{pmatrix}3&0\\ 0&-1\end{pmatrix}$'
+        correct: true
+        feedback: 'נכון. מטריצות אלכסוניות (באותו בסיס) תמיד מתחלפות: המכפלה היא האלכסון $(3,-2)$ בשני הסדרים.'
+      - text: '$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ ו-$\hat 1$'
+        correct: true
+        feedback: 'נכון. אופרטור היחידה מתחלף עם כל אופרטור.'
+      - text: '$\hat A$ ו-$\hat A^2$, לכל $\hat A$'
+        correct: true
+        feedback: 'נכון. $\hat A\hat A^2=\hat A^3=\hat A^2\hat A$. כך גם כל פונקציה של $\hat A$ מתחלפת איתו.'
+      - text: '$Z=\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ ו-$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$'
+        feedback: '$[Z,X]=\begin{pmatrix}0&2\\ -2&0\end{pmatrix}\neq0$. שתיהן הרמיטיות, ובכל זאת אינן מתחלפות.'
+        misconception: MC-c2-operators-commute
+      - text: '$X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$ ו-$Y=\begin{pmatrix}0&-i\\ i&0\end{pmatrix}$'
+        feedback: '$XY=\begin{pmatrix}i&0\\ 0&-i\end{pmatrix}$ ו-$YX=\begin{pmatrix}-i&0\\ 0&i\end{pmatrix}$: $[X,Y]\neq0$.'
+        misconception: MC-c2-operators-commute
+    hints: ['חשבו את שתי המכפלות, או חפשו סיבה כללית.']
+
+  - id: Q-2.5-invariants
+    type: multi
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אופרטור $\hat A$ מוצג במטריצה $A$ בבסיס אורתונורמלי אחד ובמטריצה $A'=U^\dagger AU$ בבסיס אורתונורמלי אחר. סמנו את כל
+      הגדלים שבהכרח שווים ב-$A$ וב-$A'$.
+    choices:
+      - text: 'העקבה'
+        correct: true
+        feedback: 'נכון. $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(AUU^\dagger)=\mathrm{Tr}A$, מהתכונה $\mathrm{Tr}(BC)=\mathrm{Tr}(CB)$.'
+        misconception: MC-c2-basis-dependent-spectrum
+      - text: 'הדטרמיננטה'
+        correct: true
+        feedback: 'נכון. $\det(U^\dagger AU)=\det U^\dagger\det A\det U=|\det U|^2\det A=\det A$.'
+        misconception: MC-c2-basis-dependent-spectrum
+      - text: 'הערכים העצמיים'
+        correct: true
+        feedback: >-
+          נכון. הם של האופרטור: אם $\hat A\ket{a}=a\ket{a}$, זה נכון בכל הצגה. גם הפולינום האופייני זהה,
+          $\det(U^\dagger AU-\lambda)=\det(A-\lambda)$.
+        misconception: MC-c2-basis-dependent-spectrum
+      - text: 'האיבר $A_{11}$'
+        feedback: >-
+          $A_{11}=\braket{1|\hat A|1}$ תלוי בווקטור הבסיס הראשון. למשל $\begin{pmatrix}1&0\\ 0&-1\end{pmatrix}$ בבסיס
+          $\frac{1}{\sqrt2}(\ket{1}\pm\ket{2})$ היא $\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, עם $A'_{11}=0$.
+        misconception: MC-c2-column-is-the-state
+      - text: 'סכום כל האיברים של המטריצה'
+        feedback: >-
+          באותה דוגמה הסכום $0$ הופך ל-$2$. איברי המטריצה תלויים בבסיס; רק צירופים מיוחדים, כמו העקבה, אינם.
+        misconception: MC-c2-column-is-the-state
+    hints: ['מה מהם מוגדר בלי להזכיר בסיס?']
+
+  - id: Q-2.5-new-components
+    type: mc
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      העמודות של המטריצה $U$ הן הרכיבים של וקטורי הבסיס החדש $\ket{u_m}$ בבסיס הישן, כלומר $U_{nm}=\braket{n|u_m}$. העמודה
+      $\psi$ היא ההצגה של $\ket{\psi}$ בבסיס הישן. מהי ההצגה שלו בבסיס החדש?
+    choices:
+      - text: '$U^\dagger\psi$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{u_m|\psi}=\sum_n\braket{u_m|n}\braket{n|\psi}=\sum_nU_{nm}^*\psi_n=(U^\dagger\psi)_m$. בדיקה: $\ket{\psi}=\ket{u_1}$
+          נותן $U^\dagger U$ כפול $(1,0,\dots)$, כלומר $(1,0,\dots)$.
+      - text: '$U\psi$'
+        feedback: >-
+          $U$ לוקחת רכיבים בבסיס החדש ומחזירה רכיבים בבסיס הישן: $\ket{\psi}=\sum_m\psi'_m\ket{u_m}$ נותן $\psi=U\psi'$. הכיוון
+          ההפוך הוא $U^{-1}=U^\dagger$.
+        misconception: MC-c2-basis-change-direction
+      - text: '$U^{T}\psi$'
+        feedback: >-
+          חסר הצמוד: $\braket{u_m|n}=\braket{n|u_m}^*$. ההבדל נראה כשלווקטורי הבסיס החדש יש רכיבים מרוכבים.
+        misconception: MC-c2-adjoint-half
+      - text: '$\psi$, כי הקט לא השתנה'
+        feedback: >-
+          הקט לא השתנה, אבל העמודה היא רשימת המקדמים שלו בבסיס מסוים, ובבסיס אחר המקדמים אחרים.
+        misconception: MC-c2-column-is-the-state
+    hints: ['הכניסו יחס שלמות של הבסיס הישן לתוך $\braket{u_m|\psi}$.']
+
+  - id: Q-2.5-det-new-basis
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: basic
+    prompt: >-
+      בבסיס $\{\ket{1},\ket{2}\}$ המטריצה של $\hat A$ היא $\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$. מהי הדטרמיננטה של המטריצה של
+      $\hat A$ בבסיס $\ket{v_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm i\ket{2}\right)$? (אין צורך לחשב את המטריצה החדשה.)
+    answer: -3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הדטרמיננטה אינה תלויה בבסיס: $1-4=-3$. ואכן המטריצה החדשה היא $\begin{pmatrix}1&-2i\\ 2i&1\end{pmatrix}$, עם
+      $1-(-2i)(2i)=1-4=-3$.
+    wrongFeedback: '$\det(U^\dagger AU)=\det A$ לכל $U$ אוניטרית.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1\cdot1$ היא מכפלת איברי האלכסון של המטריצה החדשה. הדטרמיננטה שווה למכפלת האלכסון רק במטריצה אלכסונית
+          (או משולשית); כאן יש איברים מחוץ לאלכסון.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['מה קורה ל-$\det$ תחת $A\to U^\dagger AU$?']
+
+  - id: Q-2.5-common-eigvecs
+    type: multi
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $G=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$ ו-$K=\begin{pmatrix}1&0&0\\ 0&3&1\\ 0&1&3\end{pmatrix}$ מתחלפות. סמנו את כל
+      הווקטורים שהם וקטורים עצמיים משותפים של שתיהן.
+    choices:
+      - text: '$(1,0,0)$'
+        correct: true
+        feedback: 'נכון. $G\to2$, $K\to1$.'
+      - text: '$(0,1,1)$'
+        correct: true
+        feedback: 'נכון. $G(0,1,1)=(0,2,2)$ ו-$K(0,1,1)=(0,4,4)$: הזוג $(2,4)$.'
+      - text: '$(0,1,-1)$'
+        correct: true
+        feedback: 'נכון. $G\to0$, $K\to2$.'
+      - text: '$(1,1,1)$'
+        feedback: >-
+          $G(1,1,1)=(2,2,2)$: זה וקטור עצמי של $G$ (במרחב העצמי המנוון של $2$). אבל $K(1,1,1)=(1,4,4)$, לא כפולה. מתחלפות
+          אינן חולקות כל וקטור עצמי, רק בסיס אחד מתאים.
+        misconception: MC-c2-commuting-every-eigenbasis
+      - text: '$(0,1,0)$'
+        feedback: >-
+          $G(0,1,0)=(0,1,1)$ ו-$K(0,1,0)=(0,3,1)$: אינו וקטור עצמי של אף אחת. איבר אלכסון אינו ערך עצמי של וקטור בסיס
+          כשיש איברים מחוץ לאלכסון באותה שורה.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['הפעילו את שתי המטריצות על כל וקטור.']
+
+  - id: Q-2.5-lift
+    type: numeric
+    objectives: [OBJ-2.5-1]
+    level: mid
+    prompt: >-
+      עם $G$ ו-$K$ של השאלה הקודמת: למרחב העצמי של $G$ עם ערך עצמי $2$ יש ממד $2$, ו-$K$ מעבירה אותו לעצמו. מצאו את הערכים
+      העצמיים של $K$ על המרחב הזה. מהו הגדול מביניהם?
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. המרחב נפרש על ידי $(1,0,0)$ ו-$\frac{1}{\sqrt2}(0,1,1)$, ושניהם כבר וקטורים עצמיים של $K$, עם $1$ ו-$4$. הזוגות
+      $(2,1)$, $(2,4)$, $(0,2)$ שונים זה מזה: $K$ מסירה את הניוון של $G$, ויחד $G$ ו-$K$ קובעות בסיס יחיד (עד כדי פאזות).
+    wrongFeedback: >-
+      כתבו וקטור כללי במרחב העצמי, $\alpha(1,0,0)+\beta(0,1,1)$, והפעילו עליו את $K$.
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $3=K_{22}=K_{33}$ הוא איבר אלכסון. על $(0,1,1)$ האיבר $K_{23}=1$ מוסיף: $K(0,1,1)=(0,4,4)$.
+        misconception: MC-c2-eigenvalues-diagonal
+    hints: ['$K(0,1,1)=(0,3+1,1+3)$.']
+
+  - id: Q-2.5-every-eigvec
+    type: twotier
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $\hat A$ ו-$\hat B$ הרמיטיים ו-$[\hat A,\hat B]=0$, אז כל וקטור עצמי של $\hat A$ הוא גם וקטור עצמי של $\hat B$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\hat 1$ מתחלף עם $X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, ו-$\begin{pmatrix}1\\ 0\end{pmatrix}$ הוא וקטור עצמי של $\hat 1$,
+          אבל $X\begin{pmatrix}1\\ 0\end{pmatrix}=\begin{pmatrix}0\\ 1\end{pmatrix}$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\hat A=\hat 1$, $\hat B=X$. כל וקטור הוא וקטור עצמי של $\hat 1$, ורוב הווקטורים אינם וקטורים עצמיים של $X$.
+        misconception: MC-c2-commuting-every-eigenbasis
+    reasons:
+      - text: 'החילוף מבטיח רק ש-$\hat B$ משאיר כל מרחב עצמי של $\hat A$ במקומו; כשהמרחב מנוון, בתוכו צריך לבחור את הבסיס של $\hat B$'
+        correct: true
+        feedback: >-
+          בדיוק. לערך עצמי לא מנוון של $\hat A$ הטענה נכונה: $\hat B\ket{a}$ נשאר במרחב חד-ממדי, ולכן הוא כפולה של $\ket{a}$.
+          הכשל הוא רק בניוון.
+      - text: 'החילוף גורר ש-$\hat B$ הוא פונקציה של $\hat A$'
+        feedback: >-
+          $X$ מתחלף עם $\hat 1$, אבל כל פונקציה של $\hat 1$ היא כפולה של $\hat 1$, ו-$X$ אינו כזה. רק כש-$\hat A$ לא מנוון
+          כל אופרטור שמתחלף איתו הוא פונקציה שלו.
+        misconception: MC-c2-commuting-every-eigenbasis
+      - text: 'אופרטורים הרמיטיים אינם יכולים להיות מנוונים'
+        feedback: >-
+          $\hat 1$ הרמיטי ומנוון לגמרי; גם $G=\begin{pmatrix}2&0&0\\ 0&1&1\\ 0&1&1\end{pmatrix}$.
+        misconception: MC-c2-degenerate-unique-eigvec
+
+  - id: Q-2.5-share-one
+    type: twotier
+    objectives: [OBJ-2.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם לשני אופרטורים הרמיטיים יש וקטור עצמי משותף, הם מתחלפים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $A=\mathrm{diag}(1,2,3)$ ו-$B=\begin{pmatrix}5&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$ חולקות את $(1,0,0)$, אבל
+          $[A,B]=\begin{pmatrix}0&0&0\\ 0&0&-1\\ 0&1&0\end{pmatrix}\neq0$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\mathrm{diag}(1,2,3)$ ו-$\begin{pmatrix}5&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$. בבלוק של $\ket{2},\ket{3}$ הן אינן
+          מתחלפות.
+        misconception: MC-c2-common-eigvec-implies-commute
+    reasons:
+      - text: 'החילוף שקול לבסיס שלם של וקטורים עצמיים משותפים, ווקטור אחד אינו בסיס'
+        correct: true
+        feedback: >-
+          בדיוק. על הווקטור המשותף $[\hat A,\hat B]\ket{v}=(ab-ba)\ket{v}=0$, אבל המחליף יכול לא להתאפס על שאר המרחב.
+      - text: 'על הווקטור המשותף $[\hat A,\hat B]\ket{v}=0$, ולכן $[\hat A,\hat B]=0$'
+        feedback: >-
+          אופרטור שמתאפס על וקטור אחד אינו בהכרח אופרטור האפס; צריך שיתאפס על בסיס.
+        misconception: MC-c2-common-eigvec-implies-commute
+      - text: 'שני אופרטורים הרמיטיים תמיד מתחלפים'
+        feedback: '$Z$ ו-$X$ הרמיטיות, ו-$[Z,X]\neq0$.'
+        misconception: MC-c2-operators-commute
+
+  - id: Q-2.5-rotate-component
+    type: expr
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      בסיס חדש: $\ket{u_1}=\cos t\ket{1}+\sin t\ket{2}$, $\ket{u_2}=-\sin t\ket{1}+\cos t\ket{2}$. הקט $\ket{\psi}=\ket{1}$ נכתב בבסיס
+      החדש כעמודה $\begin{pmatrix}\psi'_1\\ \psi'_2\end{pmatrix}$. מהו $\psi'_2$? (בעזרת t)
+    answer: '-sin(t)'
+    answerTex: '$\psi''_2=\braket{u_2|1}=-\sin t$'
+    variables: [t]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\psi'_2=\braket{u_2|1}=-\sin t$. במטריצות: $U=\begin{pmatrix}\cos t&-\sin t\\ \sin t&\cos t\end{pmatrix}$ ו-
+      $U^\dagger\begin{pmatrix}1\\ 0\end{pmatrix}=\begin{pmatrix}\cos t\\ -\sin t\end{pmatrix}$. בדיקה: $\cos t\ket{u_1}-\sin t\ket{u_2}=\ket{1}$.
+    wrongFeedback: 'הרכיב החדש הוא המכפלה הפנימית עם וקטור הבסיס החדש: $\psi''_m=\braket{u_m|\psi}$.'
+    commonWrong:
+      - expr: 'sin(t)'
+        feedback: >-
+          $\sin t$ הוא הרכיב השני של $U\begin{pmatrix}1\\ 0\end{pmatrix}$, כלומר של $\ket{u_1}$ בבסיס הישן. הרכיבים החדשים הם
+          $U^\dagger\psi$, ו-$\cos t\ket{u_1}+\sin t\ket{u_2}=\cos2t\ket{1}+\sin2t\ket{2}\neq\ket{1}$.
+        misconception: MC-c2-basis-change-direction
+    hints: ['$\braket{u_2|1}$ הוא המקדם של $\ket{1}$ ב-$\ket{u_2}$ (וקטורי הבסיס ממשיים).']
+
+  - id: Q-2.5-matrix-new-basis
+    type: numeric
+    objectives: [OBJ-2.5-2]
+    level: mid
+    prompt: >-
+      $\hat A$ מוצג בבסיס $\{\ket{1},\ket{2}\}$ במטריצה $\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$. בבסיס
+      $\ket{v_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm i\ket{2}\right)$, חשבו את החלק המדומה של האיבר $A'_{12}=\braket{v_+|\hat A|v_-}$.
+      תשובה מדויקת.
+    answer: -2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\hat A\ket{v_-}\to\frac{1}{\sqrt2}\begin{pmatrix}1-2i\\ 2-i\end{pmatrix}$, ו-$\braket{v_+|\hat A|v_-}=\frac12\left[(1-2i)+(-i)(2-i)\right]=\frac12(-4i)=-2i$.
+      כל המטריצה: $U^\dagger AU=\begin{pmatrix}1&-2i\\ 2i&1\end{pmatrix}$, עם אותה עקבה $2$ ואותה דטרמיננטה $-3$.
+    wrongFeedback: >-
+      $A'=U^\dagger AU$ עם $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}$ (עמודות: $\ket{v_+}$, $\ket{v_-}$); או ישירות
+      $\braket{v_+|\hat A|v_-}$, עם הברא $\frac{1}{\sqrt2}(1,\ -i)$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $UAU^\dagger=\begin{pmatrix}3&0\\ 0&-1\end{pmatrix}$ יוצאת אלכסונית, אבל זו אינה המטריצה בבסיס $\ket{v_\pm}$: הכיוון הוא
+          $U^\dagger AU$.
+        misconception: MC-c2-basis-change-direction
+      - value: 2
+        feedback: >-
+          $+2i$ הוא $A'_{21}=\braket{v_-|\hat A|v_+}$, האיבר בשורה $2$ ובעמודה $1$. $A'_{12}$ הוא שורה $1$, עמודה $2$.
+        misconception: MC-c2-row-column-swap
+    hints: ['$\bra{v_+}=\frac{1}{\sqrt2}(\bra{1}-i\bra{2})$.']
+
+  - id: Q-2.5-hermitian-stays
+    type: twotier
+    objectives: [OBJ-2.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם המטריצה $A$ של $\hat A$ בבסיס אורתונורמלי אחד הרמיטית, גם המטריצה $U^\dagger AU$ שלו בכל בסיס אורתונורמלי
+      אחר הרמיטית.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $(U^\dagger AU)^\dagger=U^\dagger A^\dagger(U^\dagger)^\dagger=U^\dagger AU$. דוגמה: $\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$ הופכת
+          ל-$\begin{pmatrix}1&-2i\\ 2i&1\end{pmatrix}$, שוב הרמיטית.
+      - text: לא נכון
+        feedback: >-
+          הרמיטיות היא תכונה של האופרטור, $\braket{\phi|\hat A|\psi}=\braket{\psi|\hat A|\phi}^*$ לכל זוג קטים, בלי בסיס. היא נראית
+          בכל הצגה אורתונורמלית.
+    reasons:
+      - text: '$(U^\dagger AU)^\dagger=U^\dagger A^\dagger U$ (הצמוד הופך סדר), ו-$A^\dagger=A$'
+        correct: true
+        feedback: >-
+          בדיוק. שימו לב שלא השתמשנו בכך ש-$U$ אוניטרית: $B^\dagger AB$ הרמיטית לכל $B$. האוניטריות נדרשת כדי ש-$U^\dagger AU$ תהיה
+          המטריצה של אותו אופרטור.
+      - text: 'כי $U$ הרמיטית'
+        feedback: >-
+          $U$ אוניטרית, לא בהכרח הרמיטית: $\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ i&-i\end{pmatrix}$ אינה הרמיטית, והטענה נכונה גם
+          עבורה.
+      - text: '$(U^\dagger AU)^\dagger=U^\dagger A^\dagger U^{\dagger\dagger}$ רק כשהמטריצות מתחלפות'
+        feedback: >-
+          $(BCD)^\dagger=D^\dagger C^\dagger B^\dagger$ תמיד, בלי שום תנאי חילוף. היפוך הסדר הוא בדיוק מה שמחזיר את אותו
+          מבנה.
+        misconception: MC-c2-adjoint-product-order
+
+  - id: Q-2.5-trace-exp
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: mid
+    prompt: >-
+      ל-$H=\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$ הערכים העצמיים $1$ ו-$4$. חשבו את $\mathrm{Tr}\,e^{H}$. תשובה מדויקת (אפשר
+      לכתוב ביטוי, למשל e^3-1).
+    answer: 57.316431861603
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e+e^4$. העקבה אינה תלויה בבסיס, ובבסיס העצמי $e^H=\mathrm{diag}(e^1,e^4)$. כך בלי לחשב את $e^H$ עצמה.
+    wrongFeedback: >-
+      עברו לבסיס העצמי: שם $e^H$ אלכסונית עם $e^{\lambda_n}$, והעקבה היא סכומם.
+    commonWrong:
+      - value: 148.413159102577
+        feedback: >-
+          $e^5=e^{\mathrm{Tr}H}$. העקבה של פונקציה אינה הפונקציה של העקבה: $\mathrm{Tr}\,e^H=\sum_ne^{\lambda_n}$, ואילו
+          $e^{\mathrm{Tr}H}=\prod_ne^{\lambda_n}=\det e^H$.
+        misconception: MC-c2-function-entrywise
+      - value: 27.474593022118
+        feedback: >-
+          $e^2+e^3$: הפעלתם את האקספוננט על איברי האלכסון של $H$. זה נכון רק כש-$H$ אלכסונית.
+        misconception: MC-c2-function-entrywise
+    hints: ['$\mathrm{Tr}\,f(H)=\sum_nf(\lambda_n)$.']
+
+  - id: Q-2.5-trace-cyclic
+    type: twotier
+    objectives: [OBJ-2.5-3]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: לכל שלוש מטריצות $\mathrm{Tr}(ABC)=\mathrm{Tr}(ACB)$.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. עם $E_{11}=\begin{pmatrix}1&0\\ 0&0\end{pmatrix}$, $E_{12}=\begin{pmatrix}0&1\\ 0&0\end{pmatrix}$, $E_{21}=\begin{pmatrix}0&0\\ 1&0\end{pmatrix}$:
+          $\mathrm{Tr}(E_{11}E_{12}E_{21})=\mathrm{Tr}E_{11}=1$, אבל $E_{11}E_{21}=0$ ולכן $\mathrm{Tr}(E_{11}E_{21}E_{12})=0$.
+      - text: נכון
+        feedback: >-
+          בדקו עם $E_{11},E_{12},E_{21}$: הסדר $E_{11}E_{12}E_{21}$ נותן עקבה $1$, והסדר $E_{11}E_{21}E_{12}$ נותן $0$.
+        misconception: MC-c2-trace-any-order
+    reasons:
+      - text: 'העקבה אינווריאנטית רק תחת תמורה מעגלית, $ABC\to BCA\to CAB$; $ACB$ אינה תמורה מעגלית של $ABC$'
+        correct: true
+        feedback: >-
+          בדיוק. מ-$\mathrm{Tr}(XY)=\mathrm{Tr}(YX)$ עם $X=A$, $Y=BC$ מקבלים $\mathrm{Tr}(ABC)=\mathrm{Tr}(BCA)$; החלפה של שני
+          גורמים סמוכים בלבד אינה נובעת מזה.
+      - text: '$\mathrm{Tr}(XY)=\mathrm{Tr}(YX)$, ולכן אפשר לסדר את הגורמים בכל סדר'
+        feedback: >-
+          הכלל מחליף את המקום של שני בלוקים שלמים, $X$ ו-$Y=BC$, ולא את $B$ ו-$C$ בתוך $Y$.
+        misconception: MC-c2-trace-any-order
+      - text: 'העקבה של מכפלה היא מכפלת העקבות'
+        feedback: >-
+          $\mathrm{Tr}(E_{12}E_{21})=\mathrm{Tr}E_{11}=1$, אבל $\mathrm{Tr}E_{12}\cdot\mathrm{Tr}E_{21}=0$. העקבה לינארית, לא כפלית.
+
+  - id: Q-2.5-common-basis-proof
+    type: rank
+    objectives: [OBJ-2.5-1]
+    level: exam
+    prompt: >-
+      הוכחה: אם $\hat A$ ו-$\hat B$ הרמיטיים במרחב סוף-ממדי ו-$[\hat A,\hat B]=0$, יש בסיס אורתונורמלי של וקטורים עצמיים משותפים.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: spectralA
+        label: 'לפי המשפט הספקטרלי המרחב הוא סכום של המרחבים העצמיים $V_a$ של $\hat A$, אורתוגונליים זה לזה.'
+      - id: invariant
+        label: 'אם $\ket{v}\in V_a$ אז $\hat A(\hat B\ket{v})=\hat B\hat A\ket{v}=a\,\hat B\ket{v}$, כלומר $\hat B\ket{v}\in V_a$.'
+      - id: restrict
+        label: 'לכן $\hat B$ מגדיר אופרטור על $V_a$, והוא הרמיטי שם (אותם איברי מטריצה $\braket{v|\hat B|w}$).'
+      - id: spectralB
+        label: 'לפי המשפט הספקטרלי ב-$V_a$ יש בסיס אורתונורמלי של וקטורים עצמיים של $\hat B$; כל אחד מהם הוא גם וקטור עצמי של $\hat A$ עם ערך $a$.'
+      - id: union
+        label: 'האיחוד של הבסיסים האלה על כל $a$ הוא בסיס אורתונורמלי של כל המרחב, של וקטורים עצמיים משותפים.'
+    order: [spectralA, invariant, restrict, spectralB, union]
+    correctFeedback: >-
+      נכון. רעיון ההוכחה: החילוף אומר ש-$\hat B$ לא מוציא וקטורים מהמרחבים העצמיים של $\hat A$, ולכן אפשר ללכסן את $\hat B$
+      בתוך כל אחד מהם לחוד. כש-$V_a$ חד-ממדי אין מה לבחור; בניוון הבחירה של $\hat B$ היא שמסירה אותו.
+    wrongFeedback: >-
+      מתחילים מהפירוק של המרחב לפי $\hat A$, מראים ש-$\hat B$ שומר על כל חלק, מלכסנים את $\hat B$ בתוך כל חלק, ובסוף מאחדים.
+
+  - id: Q-2.5-transform-derive
+    type: rank
+    objectives: [OBJ-2.5-2]
+    level: exam
+    prompt: >-
+      גזירה: אם $U_{nk}=\braket{n|u_k}$ (העמודות הן וקטורי הבסיס החדש), אז המטריצה של $\hat A$ בבסיס $\{\ket{u_k}\}$ היא
+      $A'=U^\dagger AU$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: def
+        label: 'לפי ההגדרה $A''_{mk}=\braket{u_m|\hat A|u_k}$.'
+      - id: insert
+        label: 'מכניסים פעמיים את יחס השלמות של הבסיס הישן: $A''_{mk}=\sum_{n,j}\braket{u_m|n}\braket{n|\hat A|j}\braket{j|u_k}$.'
+      - id: identify
+        label: 'מזהים: $\braket{j|u_k}=U_{jk}$ ו-$\braket{u_m|n}=\braket{n|u_m}^*=U_{nm}^*=(U^\dagger)_{mn}$.'
+      - id: result
+        label: 'לכן $A''_{mk}=\sum_{n,j}(U^\dagger)_{mn}A_{nj}U_{jk}=(U^\dagger AU)_{mk}$.'
+    order: [def, insert, identify, result]
+    correctFeedback: >-
+      נכון. אותה גזירה עם קט במקום $\hat A\ket{u_k}$ נותנת $\psi'=U^\dagger\psi$. מהגזירה גם רואים ש-$U$ אוניטרית: $(U^\dagger U)_{mk}=\braket{u_m|u_k}=\delta_{mk}$.
+    wrongFeedback: >-
+      מתחילים מהגדרת איבר המטריצה בבסיס החדש, מכניסים יחידה של הבסיס הישן משני הצדדים של $\hat A$, ורק אז מזהים כל גורם כאיבר
+      של $U$ או של $U^\dagger$.
+
+  - id: Q-2.5-trace-square
+    type: numeric
+    objectives: [OBJ-2.5-3]
+    level: exam
+    prompt: >-
+      $\hat A$ הרמיטי במרחב דו-ממדי, עם $\mathrm{Tr}\hat A=1$ ו-$\det\hat A=-6$. חשבו את $\mathrm{Tr}(\hat A^2)$. תשובה מדויקת.
+    answer: 13
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הערכים העצמיים מקיימים $\lambda_1+\lambda_2=1$, $\lambda_1\lambda_2=-6$, ולכן הם $3$ ו-$-2$, ו-$\mathrm{Tr}\hat A^2=9+4=13$.
+      בלי לפתור: $\lambda_1^2+\lambda_2^2=(\lambda_1+\lambda_2)^2-2\lambda_1\lambda_2=1+12$.
+    wrongFeedback: >-
+      בבסיס העצמי $\hat A^2=\mathrm{diag}(\lambda_1^2,\lambda_2^2)$. בטאו $\lambda_1^2+\lambda_2^2$ דרך הסכום והמכפלה.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $(\mathrm{Tr}\hat A)^2=1$. אבל $\mathrm{Tr}(\hat A^2)=\sum\lambda_n^2\neq\left(\sum\lambda_n\right)^2$: חסר $-2\lambda_1\lambda_2=12$.
+        misconception: MC-c2-function-entrywise
+    hints: ['$(\lambda_1+\lambda_2)^2=\lambda_1^2+\lambda_2^2+2\lambda_1\lambda_2$.']

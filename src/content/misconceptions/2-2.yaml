@@ -1,0 +1,56 @@
+# Misconceptions first detected in lesson 2.2 (bases and representations).
+- id: MC-c2-coefficient-order
+  title: מחשבים מקדם בבסיס כמכפלה הפנימית בסדר ההפוך
+  belief: >-
+    המקדם של $\ket{n}$ בפירוק $\ket{\psi}=\sum_n c_n\ket{n}$ הוא $c_n=\braket{\psi|n}$.
+  truth: >-
+    $c_n=\braket{n|\psi}$: מפעילים את $\bra{n}$ על שני האגפים, ובבסיס אורתונורמלי $\braket{n|m}=\delta_{nm}$ משאיר רק
+    את $c_n$. הביטוי $\braket{\psi|n}$ הוא $c_n^*$, ושונה ממנו בכל פעם ש-$c_n$ אינו ממשי.
+  remedy: { lesson: '2.2', label: 'פירוק לפי בסיס אורתונורמלי' }
+
+- id: MC-c2-coefficients-any-basis
+  title: מחשבים מקדמים כמכפלות פנימיות גם בבסיס שאינו אורתונורמלי
+  belief: >-
+    בכל בסיס $\{\ket{b_n}\}$ המקדם של $\ket{b_n}$ הוא $\braket{b_n|\psi}$.
+  truth: >-
+    הנוסחה $c_n=\braket{n|\psi}$ נשענת על $\braket{n|m}=\delta_{nm}$. בבסיס $\ket{a}=\ket{1}$,
+    $\ket{b}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$, שאינו אורתוגונלי, $\ket{2}=\sqrt2\ket{b}-\ket{a}$: המקדם של $\ket{a}$
+    הוא $-1$, אף ש-$\braket{a|2}=0$.
+  remedy: { lesson: '2.2', label: 'למה הבסיס צריך להיות אורתונורמלי' }
+
+- id: MC-c2-column-is-the-state
+  title: מזהים את וקטור העמודה עם הקט עצמו, כאילו אינו תלוי בבסיס
+  belief: >-
+    הקט $\ket{\psi}$ "הוא" העמודה $\begin{pmatrix}3/5\\ 4i/5\end{pmatrix}$, ולכן בכל בסיס הוא נכתב באותה עמודה.
+  truth: >-
+    העמודה היא ההצגה של הקט בבסיס מסוים: רשימת המקדמים $\braket{n|\psi}$. בבסיס אחר אותו קט נכתב בעמודה אחרת.
+    מה שאינו תלוי בבסיס הוא הקט עצמו, והמכפלות הפנימיות בין קטים.
+  remedy: { lesson: '2.2', label: 'הצגה של קט בבסיס' }
+
+- id: MC-c2-completeness-any-set
+  title: חושבים שכל סכום של היטלים על וקטורים אורתונורמליים הוא אופרטור היחידה
+  belief: >-
+    $\ket{1}\bra{1}+\ket{2}\bra{2}=\hat 1$ גם במרחב תלת-ממדי, כי הווקטורים אורתונורמליים.
+  truth: >-
+    יחס השלמות $\sum_n\ket{n}\bra{n}=\hat 1$ דורש בסיס, כלומר קבוצה שלמה. ב-$\mathbb{C}^3$ הסכום של שני היטלים
+    מאפס את $\ket{3}$, ולכן אינו $\hat 1$.
+  remedy: { lesson: '2.2', label: 'יחס השלמות' }
+
+- id: MC-c2-outer-is-inner
+  title: מבלבלים בין מכפלה חיצונית, שהיא אופרטור, לבין מכפלה פנימית, שהיא מספר
+  belief: >-
+    $\ket{n}\bra{n}$ הוא המספר $\braket{n|n}=1$, ולכן $\sum_n\ket{n}\bra{n}$ שווה למספר וקטורי הבסיס; או:
+    $(\ket{a}\bra{b})^\dagger=\braket{b|a}$.
+  truth: >-
+    $\ket{a}\bra{b}$ הוא אופרטור: הוא פועל על קט ומחזיר קט, $(\ket{a}\bra{b})\ket{\psi}=\braket{b|\psi}\,\ket{a}$.
+    הסדר "קט ואחריו ברא" נותן אופרטור, והסדר "ברא ואחריו קט" נותן מספר.
+  remedy: { lesson: '2.2', label: 'מכפלה חיצונית' }
+
+- id: MC-c2-cross-terms-dropped
+  title: מחשבים ריבוע ערך מוחלט של סכום כסכום ריבועי הערכים המוחלטים
+  belief: >-
+    $|z_1+z_2+z_3|^2=|z_1|^2+|z_2|^2+|z_3|^2$, ולכן $|\braket{f|\psi}|^2$ הוא סכום הריבועים של המחוברים.
+  truth: >-
+    $|z_1+z_2|^2=|z_1|^2+|z_2|^2+2\,\mathrm{Re}(z_1^*z_2)$: איברי ההצלבה תלויים בפאזות היחסיות, והם מה שמבדיל בין
+    חיבור אמפליטודות לחיבור ריבועים.
+  remedy: { lesson: '2.2', label: 'מכפלות פנימיות בהצגה' }

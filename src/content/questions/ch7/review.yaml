@@ -1,0 +1,332 @@
+# Chapter 7 — review questions over lessons 7.1–7.5 (the harmonic oscillator), easy to hard, several reaching back to
+# chapters 2–4 (Hermitian operators, the Born rule, superposition vs mixture, the uncertainty principle, Ehrenfest).
+# Each names the lesson to go back to. Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7-review-01
+    type: numeric
+    objectives: [OBJ-7.1-2]
+    level: basic
+    prompt: >-
+      לאוסצילטור הרמוני $\hbar\omega=0.250\ \mathrm{eV}$. מהי האנרגיה של הרמה המעוררת השנייה? (ב-eV, שלוש ספרות משמעותיות)
+    answer: 0.625
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. הרמה המעוררת השנייה היא $n=2$: $E_2=\tfrac52\hbar\omega=0.625\ \mathrm{eV}$.
+    wrongFeedback: '$E_n=\hbar\omega\left(n+\tfrac12\right)$, ומצב היסוד הוא $n=0$.'
+    commonWrong:
+      - value: 0.5
+        feedback: 'זה $2\hbar\omega$, בלי אנרגיית נקודת האפס. $E_2=\hbar\omega\left(2+\tfrac12\right)$.'
+        misconception: MC-c7-zero-ground-energy
+      - value: 0.875
+        feedback: 'זה $E_3=\tfrac72\hbar\omega$. מצב היסוד הוא $n=0$, והמעוררת השנייה $n=2$.'
+        misconception: MC-c7-numbering-from-one
+    hints: ['חזרו לשיעור 7.1: קיטוע הטור ורמות האנרגיה.']
+
+  - id: Q-7-review-02
+    type: multi
+    objectives: [OBJ-7.2-1, OBJ-2.3-4]
+    qualitative: true
+    level: basic
+    prompt: 'אילו מהאופרטורים הבאים הרמיטיים, ולכן יכולים לייצג גודל נצפה? סמנו את כולם.'
+    choices:
+      - text: '$\hat a^\dagger\hat a$'
+        correct: true
+        feedback: 'נכון: $(\hat a^\dagger\hat a)^\dagger=\hat a^\dagger\hat a^{\dagger\dagger}=\hat a^\dagger\hat a$. זה אופרטור המספר.'
+      - text: '$\hat a+\hat a^\dagger$'
+        correct: true
+        feedback: 'נכון: הוא פרופורציוני ל-$\hat x$.'
+      - text: '$i\left(\hat a^\dagger-\hat a\right)$'
+        correct: true
+        feedback: 'נכון: $\left(i(\hat a^\dagger-\hat a)\right)^\dagger=-i(\hat a-\hat a^\dagger)=i(\hat a^\dagger-\hat a)$. הוא פרופורציוני ל-$\hat p$.'
+      - text: '$\hat a$'
+        feedback: '$\hat a^\dagger\ne\hat a$: הצמוד מחליף את $i$ ב-$-i$. במטריצה של $\hat a$ בבסיס המספר יש איברים רק מעל האלכסון.'
+        misconception: MC-c7-ladder-hermitian
+      - text: '$\hat a^2$'
+        feedback: '$(\hat a^2)^\dagger=(\hat a^\dagger)^2\ne\hat a^2$: $\braket{0|\hat a^2|2}=\sqrt2$ אבל $\braket{2|\hat a^2|0}=0$.'
+        misconception: MC-c7-ladder-hermitian
+    hints: ['חזרו לשיעור 2.3 (הצמוד של מכפלה) ולשיעור 7.2 (הגדרת $\hat a$).']
+
+  - id: Q-7-review-03
+    type: expr
+    objectives: [OBJ-7.4-3]
+    level: basic
+    prompt: >-
+      האוסצילטור במצב קוהרנטי עם $\alpha=ib$, $b$ ממשי וחיובי. מהו $\langle\hat p\rangle$? (בעזרת m, hbar, omega, b)
+    answer: 'sqrt(2*m*hbar*omega)*b'
+    answerTex: '$\langle\hat p\rangle=\sqrt{2m\hbar\omega}\;\mathrm{Im}\,\alpha=\sqrt{2m\hbar\omega}\,b$'
+    variables: [m, hbar, omega, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat p\rangle=i\sqrt{\frac{m\hbar\omega}{2}}(\alpha^*-\alpha)=i\sqrt{\frac{m\hbar\omega}{2}}(-2ib)=\sqrt{2m\hbar\omega}\,b$, ו-$\langle\hat x\rangle=0$.
+    wrongFeedback: '$\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$, ו-$\hat a^\dagger$ נותן $\alpha^*$ כשהוא פועל על הברא.'
+    commonWrong:
+      - expr: 'sqrt(m*hbar*omega/2)*b'
+        feedback: 'שכחתם את $\braket{\alpha|\hat a^\dagger|\alpha}=\alpha^*=-ib$, שתורם כמו $\alpha$: יחד $-2ib$.'
+        misconception: MC-c7-forget-conjugate-term
+      - expr: '-sqrt(2*m*hbar*omega)*b'
+        feedback: 'הסימן הפוך: $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$, לא $\left(\hat a-\hat a^\dagger\right)$.'
+        misconception: MC-c7-p-ladder-sign
+    hints: ['חזרו לשיעור 7.4: ערכי תצפית במצב קוהרנטי.']
+
+  - id: Q-7-review-04
+    type: numeric
+    objectives: [OBJ-7.2-3, OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      האוסצילטור במצב $\frac{1}{\sqrt3}\left(\ket{0}+\ket{1}+\ket{2}\right)$. מהו $\langle\hat H\rangle$ ביחידות של $\hbar\omega$? תשובה מדויקת
+      (למשל בכתיב 5/4, 2 או 7/3).
+    answer: 1.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac32$. $\langle\hat H\rangle=\sum_n|c_n|^2E_n=\frac13\left(\tfrac12+\tfrac32+\tfrac52\right)\hbar\omega$.
+    wrongFeedback: '$\langle\hat H\rangle=\sum_n|c_n|^2E_n$ עם $E_n=\hbar\omega\left(n+\tfrac12\right)$.'
+    commonWrong:
+      - value: 1
+        feedback: 'זה $\langle\hat N\rangle$. האנרגיה מוסיפה $\tfrac12\hbar\omega$: $\hat H=\hbar\omega\left(\hat N+\tfrac12\right)$.'
+        misconception: MC-c7-zero-ground-energy
+    hints: ['חזרו לשיעור 3.2 (ערך תצפית מהתפלגות התוצאות) ולשיעור 7.2.']
+
+  - id: Q-7-review-05
+    type: twotier
+    objectives: [OBJ-7.2-3, OBJ-4.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: המצב $\frac{1}{\sqrt2}\left(\ket{0}+\ket{1}\right)$ משיג שוויון באי-שוויון של הייזנברג, $\Delta x\,\Delta p=\hbar/2$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $(\Delta x)^2=\frac{\hbar}{2m\omega}$ אבל $(\Delta p)^2=m\hbar\omega$, ולכן $\Delta x\,\Delta p=\hbar/\sqrt2>\hbar/2$.
+      - text: נכון
+        feedback: >-
+          חשבו: $\langle\hat x^2\rangle=\frac{\hbar}{2m\omega}\cdot2$, $\langle\hat x\rangle^2=\frac{\hbar}{2m\omega}$, $\langle\hat p^2\rangle=\frac{m\hbar\omega}{2}\cdot2$,
+          $\langle\hat p\rangle=0$. המכפלה $\hbar/\sqrt2$. ש-$\Delta x$ שווה לזה של מצב היסוד אינו קובע את $\Delta p$:
+          השוויון $\Delta x\,\Delta p=\hbar/2$ אינו מתקיים בכל מצב.
+        misconception: MC-c4-every-state-minimal
+    reasons:
+      - text: 'החישוב בעזרת אופרטורי הסולם נותן $\Delta x=\sqrt{\frac{\hbar}{2m\omega}}$ ו-$\Delta p=\sqrt{m\hbar\omega}$'
+        correct: true
+        feedback: >-
+          בדיוק. השוויון $\hbar/2$ מושג רק בחבילה גאוסית (כמו מצב היסוד או מצב קוהרנטי); $\psi_0+\psi_1\propto(1+\sqrt2\,\xi)e^{-\xi^2/2}$
+          אינה גאוסיאן, אף ש-$\Delta x$ שלה שווה לזה של מצב היסוד.
+      - text: 'צירוף של שני מצבים שכל אחד מהם משיג אי-ודאות נמוכה גם הוא משיג אותה'
+        feedback: >-
+          ל-$\ket{1}$ לבדו $\Delta x\Delta p=\tfrac32\hbar$. ואי-ודאות אינה עוברת "בממוצע" לצירוף: יש איברים מעורבים.
+        misconception: MC-c7-cross-terms
+    hints: ['חזרו לשיעור 4.2 (אי-שוויון הייזנברג) ולשיעור 7.2 (ערכי תצפית בעזרת אופרטורי הסולם).']
+
+  - id: Q-7-review-06
+    type: expr
+    objectives: [OBJ-7.3-1, OBJ-4.2-3]
+    level: mid
+    prompt: >-
+      חשבו את $\langle\hat p^2\rangle$ במצב היסוד ישירות בהצגת המקום, $\langle\hat p^2\rangle=\hbar^2\int|\psi_0'(x)|^2dx$, עם
+      $\psi_0=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}$. (בעזרת m, hbar, omega)
+    answer: 'm*hbar*omega/2'
+    answerTex: '$\langle\hat p^2\rangle=\dfrac{m\hbar\omega}{2}$'
+    variables: [m, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi_0'=-\frac{m\omega}{\hbar}x\psi_0$, ולכן $\hbar^2\int|\psi_0'|^2=m^2\omega^2\langle\hat x^2\rangle=m^2\omega^2\frac{\hbar}{2m\omega}$. זה
+      מסכים עם $\frac{m\hbar\omega}{2}\braket{0|(\hat a^\dagger-\hat a)(\hat a-\hat a^\dagger)|0}$.
+    wrongFeedback: >-
+      גזרו את $\psi_0$ והשתמשו ב-$\langle\hat x^2\rangle_0=\frac{\hbar}{2m\omega}$, או חשבו את האינטגרל הגאוסי ישירות.
+    commonWrong:
+      - expr: 'm*hbar*omega'
+        feedback: >-
+          פי 2. $\langle\hat x^2\rangle_0=\frac{\hbar}{2m\omega}=\ell^2/2$, לא $\ell^2$: $(\Delta p)^2=\frac{m\hbar\omega}{2}$.
+        misconception: MC-c7-length-scale-vs-width
+    hints: ['חזרו לשיעור 4.2 (אופרטור התנע) ולשיעור 7.3 (מצב היסוד מ-$\hat a\psi_0=0$).']
+
+  - id: Q-7-review-07
+    type: numeric
+    objectives: [OBJ-7.1-3, OBJ-4.1-2]
+    level: mid
+    prompt: >-
+      במצב היסוד, מהי ההסתברות למצוא את החלקיק ב-$|x|<\Delta x$, כאשר $\Delta x=\sqrt{\hbar/(2m\omega)}$? היעזרו
+      ב-$\int_0^{1/\sqrt2}e^{-u^2}du\approx0.605018$. (שלוש ספרות משמעותיות)
+    answer: 0.682689492137
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, בערך $0.683$. $|\psi_0|^2$ היא גאוסיאן עם סטיית תקן $\Delta x$, וזה הכלל של "סטיית תקן אחת": $\mathrm{erf}(1/\sqrt2)$.
+    wrongFeedback: >-
+      $|\psi_0|^2=\frac{1}{\sqrt\pi\,\ell}e^{-x^2/\ell^2}$ עם $\ell=\sqrt2\,\Delta x$. הציבו $u=x/\ell$: הגבול הוא $u=1/\sqrt2$.
+    commonWrong:
+      - value: 0.84270079295
+        feedback: >-
+          זו ההסתברות ל-$|x|<\ell=\sqrt{\hbar/(m\omega)}$. אי-הוודאות קטנה מ-$\ell$ פי $\sqrt2$.
+        misconception: MC-c7-length-scale-vs-width
+    hints: ['חזרו לשיעור 4.1 (הסתברות למצוא בקטע) ולשיעור 7.1 (מצב היסוד).']
+
+  - id: Q-7-review-08
+    type: twotier
+    objectives: [OBJ-7.4-1, OBJ-3.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מצב קוהרנטי $\ket{\alpha}$ שקול לאוסצילטור שנמצא במצב $\ket{n}$ בהסתברות $P(n)=e^{-|\alpha|^2}|\alpha|^{2n}/n!$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. התפלגות $n$ זהה, אבל ערבוב כזה אינו צירוף: בו $\langle\hat x\rangle=0$ בכל זמן, ובמצב הקוהרנטי $\langle\hat x\rangle$ מתנודד.
+      - text: נכון
+        feedback: >-
+          מדידה של $\hat N$ לא תבדיל ביניהם, אבל מדידה של $\hat x$ כן: בערבוב $\sum P(n)\braket{n|\hat x|n}=0$, ובמצב הקוהרנטי
+          $\langle\hat x\rangle=\sqrt{2\hbar/(m\omega)}\,\mathrm{Re}\,\alpha$.
+        misconception: MC-c7-coherent-mixture
+    reasons:
+      - text: 'בצירוף יש פאזות יחסיות בין המקדמים, והאיברים המעורבים $\braket{n|\hat x|n\pm1}$ תורמים לערכי תצפית'
+        correct: true
+        feedback: 'בדיוק (שיעור 3.2): צירוף וערבוב נבדלים בגדלים שאינם מתחלפים עם הבסיס שבו נכתבו ההסתברויות.'
+      - text: 'כל המידע על המצב נמצא בהסתברויות של תוצאות המדידה של האנרגיה'
+        feedback: >-
+          ההסתברויות של גודל נצפה אחד אינן קובעות את המצב: $\ket{\alpha}$ ו-$\ket{-\alpha}$ נותנים אותה $P(n)$ והפוכים ב-$\langle\hat x\rangle$.
+        misconception: MC-c7-coherent-mixture
+    hints: ['חזרו לשיעור 3.2 (צירוף מול ערבוב) ולשיעור 7.4.']
+
+  - id: Q-7-review-09
+    type: expr
+    objectives: [OBJ-7.5-2, OBJ-4.4-2]
+    level: mid
+    prompt: >-
+      במצב כלשהו של האוסצילטור $\langle\hat x\rangle(0)=x_0$ ו-$\langle\hat p\rangle(0)=p_0$. מהו $\langle\hat p\rangle(t)$? כתבו בעזרת
+      x (עבור $x_0$), p (עבור $p_0$), m, omega, t.
+    answer: 'p*cos(omega*t) - m*omega*x*sin(omega*t)'
+    answerTex: '$\langle\hat p\rangle(t)=p_0\cos\omega t-m\omega x_0\sin\omega t$'
+    variables: [x, p, m, omega, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. ממשפט אהרנפסט $\frac{d\langle\hat p\rangle}{dt}=-m\omega^2\langle\hat x\rangle$ ו-$\frac{d\langle\hat x\rangle}{dt}=\frac{\langle\hat p\rangle}{m}$, או
+      מ-$\hat p_H(t)=\hat p\cos\omega t-m\omega\hat x\sin\omega t$. בדיקה: $\langle\hat p\rangle=m\frac{d}{dt}\left(x_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t\right)$.
+    wrongFeedback: 'גזרו את $\langle\hat x\rangle(t)=x_0\cos\omega t+\frac{p_0}{m\omega}\sin\omega t$ והכפילו ב-$m$.'
+    commonWrong:
+      - expr: 'p*cos(omega*t) + m*omega*x*sin(omega*t)'
+        feedback: >-
+          הסימן הפוך: בזמן קצר הכוח $-m\omega^2x_0$ מקטין את התנע כש-$x_0>0$. הסימן הזה יוצא מ-$\hat a_H=\hat ae^{+i\omega t}$.
+        misconception: MC-c7-evolution-sign
+    hints: ['חזרו לשיעור 4.4 (משפט אהרנפסט) ולשיעור 7.5 (משוואות הייזנברג של האוסצילטור).']
+
+  - id: Q-7-review-10
+    type: numeric
+    objectives: [OBJ-7.4-2]
+    level: mid
+    prompt: >-
+      במצב קוהרנטי עם $|\alpha|^2=3$, מהי ההסתברות שמדידה של מספר הקוונטים תיתן $n\ge1$? תשובה מדויקת (למשל בכתיב
+      1-e^(-2), e^(-3) או 3/4).
+    answer: 0.950212931632
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1-e^{-3}$. המשלים של $P(0)=|\braket{0|\alpha}|^2=e^{-|\alpha|^2}$.
+    wrongFeedback: 'חשבו את $P(0)$ והחסירו מ-1.'
+    commonWrong:
+      - value: 0.776869839852
+        feedback: '$1-e^{-3/2}$: לקחתם את האמפליטודה $c_0=e^{-|\alpha|^2/2}$ כהסתברות.'
+        misconception: MC-c7-amplitude-as-probability
+    hints: ['חזרו לשיעור 7.4: התפלגות פואסון של מספר הקוונטים.']
+
+  - id: Q-7-review-11
+    type: numeric
+    objectives: [OBJ-7.2-3, OBJ-3.4-3]
+    level: exam
+    prompt: >-
+      אלקטרון באוסצילטור עם $\hbar\omega=1\ \mathrm{eV}$ מוכן בזמן $t=0$ במצב $\frac{1}{\sqrt2}\left(\ket{0}+\ket{1}\right)$. אז
+      $\langle\hat x\rangle(t)=X\cos\omega t$. מהו $X$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+      (ב-nm, שלוש ספרות משמעותיות)
+    answer: 0.195191764629
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle(t)=2\,\mathrm{Re}\left(c_0^*c_1e^{-i\omega t}\right)\braket{0|\hat x|1}=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t$, ו-$\sqrt{\frac{\hbar}{2m\omega}}=\frac{\hbar c}{\sqrt{2m_ec^2\hbar\omega}}\approx0.195\ \mathrm{nm}$.
+      התדירות היא הפרש האנרגיות חלקי $\hbar$.
+    wrongFeedback: >-
+      פתחו את המצב בזמן לפי $e^{-iE_nt/\hbar}$, וחשבו $\braket{0|\hat x|1}=\sqrt{\hbar/(2m\omega)}$ בעזרת אופרטורי הסולם.
+    commonWrong:
+      - value: 0.276042840802
+        feedback: 'זה $\ell=\sqrt{\hbar/(m\omega)}$. $\braket{0|\hat x|1}=\ell/\sqrt2$.'
+        misconception: MC-c7-x-prefactor
+      - value: 0.0975958823146
+        feedback: >-
+          חצי מהתשובה: האיבר המעורב מופיע פעמיים, $c_0^*c_1\braket{0|\hat x|1}e^{-i\omega t}$ ועוד הצמוד שלו.
+        misconception: MC-c7-cross-terms
+    hints: ['חזרו לשיעור 3.4 (התפתחות בזמן לפי מצבים עצמיים) ולשיעור 7.2.']
+
+  - id: Q-7-review-12
+    type: expr
+    objectives: [OBJ-7.4-3, OBJ-7.5-1]
+    level: exam
+    prompt: >-
+      בזמן $t=0$ האוסצילטור במצב קוהרנטי עם $\alpha$ ממשי וחיובי. מהו $\langle\hat p\rangle(t)$? (בעזרת m, hbar, omega, alpha, t)
+    answer: '-sqrt(2*m*hbar*omega)*alpha*sin(omega*t)'
+    answerTex: '$\langle\hat p\rangle(t)=-\sqrt{2m\hbar\omega}\,\alpha\sin\omega t$'
+    variables: [m, hbar, omega, alpha, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\alpha(t)=\alpha e^{-i\omega t}$ ו-$\langle\hat p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha(t)$. בדיקה: $m\frac{d}{dt}\left(\sqrt{\frac{2\hbar}{m\omega}}\alpha\cos\omega t\right)$
+      נותן את אותה תוצאה.
+    wrongFeedback: 'הציבו $\alpha(t)=\alpha e^{-i\omega t}$ ב-$\langle\hat p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha$.'
+    commonWrong:
+      - expr: 'sqrt(2*m*hbar*omega)*alpha*sin(omega*t)'
+        feedback: >-
+          הסימן הפוך: החבילה מתחילה בנקודת מפנה ימנית ($\langle\hat x\rangle>0$) ונעה שמאלה. הסימן שלכם יוצא מ-$\alpha(t)=\alpha e^{+i\omega t}$.
+        misconception: MC-c7-evolution-sign
+      - expr: '-sqrt(m*hbar*omega/2)*alpha*sin(omega*t)'
+        feedback: 'חצי מהאמפליטודה: $\alpha^*(t)$ תורם כמו $\alpha(t)$.'
+        misconception: MC-c7-forget-conjugate-term
+    hints: ['חזרו לשיעור 7.4 (ערכי תצפית) ולשיעור 7.5 (מצב קוהרנטי בזמן).']
+
+  - id: Q-7-review-13
+    type: multi
+    objectives: [OBJ-7.1-3, OBJ-7.2-2, OBJ-7.2-3, OBJ-7.4-1]
+    qualitative: true
+    level: exam
+    prompt: 'אילו מהטענות הבאות על האוסצילטור ההרמוני נכונות? סמנו את כולן.'
+    choices:
+      - text: 'הרמות במרווחים שווים של $\hbar\omega$, ומצב היסוד ב-$\tfrac12\hbar\omega$'
+        correct: true
+        feedback: 'נכון: $[\hat H,\hat a^\dagger]=\hbar\omega\hat a^\dagger$ נותן את המרווחים, ו-$\hat a\ket{0}=0$ את חצי הקוונט.'
+      - text: '$\braket{n|\hat x|n}=0$ לכל $n$'
+        correct: true
+        feedback: 'נכון: $\hat x\propto\hat a+\hat a^\dagger$ משנה את $n$ באחד. גם לפי זוגיות: $|\psi_n|^2$ זוגית.'
+      - text: 'מצב היסוד בהצגת המקום הוא גאוסיאן, והוא הפתרון היחיד של $\hat a\psi=0$'
+        correct: true
+        feedback: 'נכון: משוואה מסדר ראשון, $\psi_0\propto e^{-m\omega x^2/2\hbar}$.'
+      - text: 'מצב קוהרנטי הוא מצב עצמי של $\hat H$'
+        feedback: 'הוא מצב עצמי של $\hat a$. הוא צירוף של כל הרמות, ו-$\langle\hat x\rangle$ בו מתנודד.'
+        misconception: MC-c7-coherent-energy-eigenstate
+      - text: 'בכל $\ket{n}$ מתקיים $\Delta x\,\Delta p=\hbar/2$'
+        feedback: '$\Delta x\Delta p=\hbar\left(n+\tfrac12\right)$; השוויון רק ב-$n=0$.'
+        misconception: MC-c7-eigenstates-minimum-uncertainty
+      - text: '$\hat a$ הרמיטי, והערכים העצמיים שלו ממשיים'
+        feedback: '$\hat a^\dagger\ne\hat a$, ולכל $\alpha$ מרוכב יש מצב קוהרנטי עם $\hat a\ket{\alpha}=\alpha\ket{\alpha}$.'
+        misconception: MC-c7-ladder-hermitian
+    hints: ['חזרו לשיעורים 7.2 ו-7.4.']
+
+  - id: Q-7-review-14
+    type: numeric
+    objectives: [OBJ-7.1-3, OBJ-3.1-2]
+    level: exam
+    prompt: >-
+      אוסצילטור בתדירות $\omega$ נמצא במצב היסוד שלו. ברגע מסוים מחליפים בבת אחת את הקפיץ, כך שהתדירות נעשית $2\omega$,
+      ומיד מודדים את האנרגיה. מהי ההסתברות לקבל $\hbar\omega$, אנרגיית מצב היסוד החדש? תשובה מדויקת (למשל בכתיב
+      sqrt(3)/2, 2/3 או 3sqrt(2)/5).
+    answer: 0.942809041582
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{2\sqrt2}{3}$. בשינוי פתאומי המצב עדיין $\psi_0^{(\omega)}$. עם $a=m\omega/\hbar$ ו-$b=2a$:
+      $\braket{0_{2\omega}|0_\omega}=(ab)^{1/4}\sqrt{\frac{2}{a+b}}$, ובריבוע $\frac{2\sqrt{ab}}{a+b}=\frac{2\sqrt2}{3}$.
+    wrongFeedback: >-
+      כלל בורן: $P=\left|\int\psi_0^{(2\omega)}\psi_0^{(\omega)}dx\right|^2$, עם שני גאוסיאנים מנורמלים ו-$\int e^{-cx^2}dx=\sqrt{\pi/c}$.
+    commonWrong:
+      - value: 0.970983543415
+        feedback: 'זו האמפליטודה $\braket{0_{2\omega}|0_\omega}$. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c7-amplitude-as-probability
+      - value: 1
+        feedback: >-
+          המצב אינו מספיק להשתנות בשינוי פתאומי: הוא גאוסיאן ברוחב הישן, ולכן אינו מצב היסוד החדש. רוב ההסתברות שם,
+          ושאר ההסתברות ברמות הזוגיות $n=2,4,\dots$ של האוסצילטור החדש.
+        misconception: MC-c7-sudden-new-ground
+    hints: ['חזרו לשיעור 3.1 (כלל בורן) ולשיעור 7.1 (מצב היסוד המנורמל).']

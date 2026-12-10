@@ -1,0 +1,55 @@
+# Misconceptions first detected in lesson 3.5 (two-level dynamics).
+- id: MC-c3-precession-half-frequency
+  title: מבלבלים בין תדירות הנקיפה לחצי שלה, כי הרכיבים צוברים פאזה של חצי אומגה t
+  belief: >-
+    ב-$\hat H=\omega\hat S_z$ הרכיבים צוברים $e^{\mp i\omega t/2}$, ולכן הספין מסתובב בתדירות $\tfrac\omega2$, ו-$\langle\hat S_x\rangle=\tfrac\hbar2\cos\frac{\omega t}{2}$.
+  truth: >-
+    מה שקובע את הכיוון הוא הפאזה היחסית, $e^{i\omega t}$: הספין נוקף בתדירות $\omega$, ו-$\langle\hat S_x\rangle=\tfrac\hbar2\cos\omega t$.
+    התדירות היא הפרש האנרגיות חלקי $\hbar$: $\frac{\hbar\omega/2-(-\hbar\omega/2)}{\hbar}=\omega$.
+  remedy: { lesson: '3.5', label: 'נקיפת ספין' }
+
+- id: MC-c3-parallel-component-precesses
+  title: חושבים שבנקיפה גם הרכיב של הספין בכיוון השדה משתנה
+  belief: >-
+    בשדה לאורך z גם $\langle\hat S_z\rangle$ מתנודד, כמו $\langle\hat S_x\rangle$ ו-$\langle\hat S_y\rangle$.
+  truth: >-
+    $\hat S_z$ מתחלף עם $\hat H=\omega\hat S_z$, ולכן $P(\pm z)=|c_\pm e^{\mp i\omega t/2}|^2$ קבועות. הווקטור
+    $\langle\hat{\vec S}\rangle$ מסתובב סביב השדה על חרוט, והרכיב שלו לאורך השדה נשמר. בשדה בכיוון $\hat n$ נשמר $\langle\hat n\cdot\hat{\vec S}\rangle$.
+  remedy: { lesson: '3.5', label: 'נקיפה סביב כיוון השדה' }
+
+- id: MC-c3-rabi-always-complete
+  title: חושבים שצימוד בין שתי רמות מעביר תמיד את כל ההסתברות מרמה לרמה
+  belief: >-
+    בכל המילטוניאן $\begin{pmatrix}a&V\\V&-a\end{pmatrix}$, אם מחכים מספיק, המערכת עוברת בוודאות מ-$\ket1$ ל-$\ket2$.
+  truth: >-
+    $P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$. המעבר מלא רק כש-$a=0$ (תהודה, שתי הרמות
+    באותה אנרגיה לפני הצימוד); אחרת המקסימום $\frac{V^2}{a^2+V^2}<1$.
+  remedy: { lesson: '3.5', label: 'תנודות רבי' }
+
+- id: MC-c3-sin-squared-frequency
+  title: טועים בפקטור שתיים בין התדירות שבתוך הסינוס בריבוע לבין תדירות התנודה של ההסתברות
+  belief: >-
+    $P(t)=\sin^2\frac{At}{\hbar}$ מתנודדת בתדירות זוויתית $\frac{A}{\hbar}$, ולכן הפיצול הוא $A$.
+  truth: >-
+    $\sin^2\frac{At}{\hbar}=\frac{1-\cos(2At/\hbar)}{2}$: ההסתברות מתנודדת בתדירות זוויתית $\frac{2A}{\hbar}$, שהיא
+    הפיצול $\Delta E=2A$ חלקי $\hbar$, ובתדירות $\nu=\frac{\Delta E}{2\pi\hbar}$.
+  remedy: { lesson: '3.5', label: 'תדירות התנודה של הסתברות המעבר' }
+
+- id: MC-c3-coupling-shifts-not-splits
+  title: חושבים שצימוד בין שני מצבים מנוונים מזיז את שניהם יחד, או שאינו משנה את הרמות
+  belief: >-
+    במולקולת האמוניה עם $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ שתי הרמות זזות ל-$E_0-A$, או נשארות
+    ב-$E_0$ והצימוד רק גורם לקפיצות.
+  truth: >-
+    הערכים העצמיים הם $E_0-A$ ו-$E_0+A$, עם המצבים $\frac{\ket L\pm\ket R}{\sqrt2}$: הצימוד מפצל את הרמה
+    המנוונת לשתיים, בפיצול $2A$. העקבה נשמרת, $2E_0$, ולכן רמה אחת יורדת ואחת עולה.
+  remedy: { lesson: '3.5', label: 'פיצול רמות במולקולת האמוניה' }
+
+- id: MC-c3-localised-state-stationary
+  title: חושבים שהמצבים הממוקמים במולקולת האמוניה הם מצבים סטציונריים, או שבמצב היסוד החנקן קופץ הלוך ושוב
+  belief: >-
+    החנקן נמצא למעלה ($\ket L$) או למטה ($\ket R$), ואלה המצבים העצמיים; במצב היסוד הוא קופץ ביניהם.
+  truth: >-
+    $\ket L$ ו-$\ket R$ אינם מצבים עצמיים של $\hat H$ כשיש צימוד, ולכן מצב שמתחיל ב-$\ket L$ מתנודד אל $\ket R$. מצב
+    היסוד הוא $\frac{\ket L+\ket R}{\sqrt2}$, והוא סטציונרי: $P(L)=P(R)=\tfrac12$ בכל רגע, בלי שום קפיצות.
+  remedy: { lesson: '3.5', label: 'המולקולה במצב היסוד' }

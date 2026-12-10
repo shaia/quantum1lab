@@ -1,0 +1,35 @@
+# Terms first defined in lesson 1.4 (matter waves: de Broglie's hypothesis).
+- id: de-broglie-wavelength
+  term: אורך גל דה-ברויי
+  en: de Broglie wavelength
+  symbol: '\lambda=\frac{h}{p}'
+  definition: >-
+    אורך הגל שדה-ברויי (1924) ייחס לכל חלקיק עם תנע $p$: $\lambda=\frac{h}{p}$. לחלקיק לא-יחסותי עם אנרגיה קינטית $K$,
+    $\lambda=\frac{h}{\sqrt{2mK}}=\frac{hc}{\sqrt{2mc^2K}}$.
+  reject: ['דה ברולי', 'דה-ברולי']
+  lesson: '1.4'
+- id: matter-wave
+  term: גל חומר
+  en: matter wave
+  definition: >-
+    הגל שהשערת דה-ברויי מייחסת לחלקיק בעל מסה, עם $\lambda=\frac{h}{p}$ ו-$\nu=\frac{E}{h}$. עקיפה והתאבכות של אלקטרונים,
+    נייטרונים ואטומים הן העדות לו. מה בדיוק "מתנודד" יתברר בשיעור 1.5: אמפליטודת הסתברות.
+  reject: []
+  lesson: '1.4'
+- id: bragg-condition
+  term: תנאי בראג
+  en: Bragg condition
+  symbol: '2d\sin\theta=n\lambda'
+  definition: >-
+    התנאי להתאבכות בונה של גלים המוחזרים ממישורי גביש מקבילים במרחק $d$: $2d\sin\theta=n\lambda$, כאשר $\theta$ זווית
+    הפגיעה ביחס למישורים ו-$n$ שלם.
+  reject: []
+  lesson: '1.4'
+- id: davisson-germer-experiment
+  term: ניסוי דייוויסון-גרמר
+  en: Davisson–Germer experiment
+  definition: >-
+    ניסוי (1927) שבו אלקטרונים של $54\ \mathrm{eV}$ פוגעים ניצבת בגביש ניקל, ועוצמת הפיזור מגיעה לשיא בזווית $50^\circ$
+    בערך: עקיפה מסריג שורות האטומים, $D\sin\phi=\lambda$, עם $\lambda=\frac{h}{p}$ של דה-ברויי.
+  reject: ['דייויסון-גרמר']
+  lesson: '1.4'

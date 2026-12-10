@@ -1,0 +1,395 @@
+# Lesson 7.3 — from the number basis to the position and momentum representations.
+# Objectives (src/course.ts):
+#   OBJ-7.3-1  derive the ground-state wave function from a psi_0 = 0
+#   OBJ-7.3-2  build the excited wave functions with the creation operator in the position representation
+#   OBJ-7.3-3  the x-p symmetry of the oscillator; the momentum-space wave function
+# Position rep: p = -i hbar d/dx; momentum rep: x = i hbar d/dp (from <x|p> = e^{ipx/hbar}/sqrt(2 pi hbar)).
+# Keys recomputed in screens/tools/recompute-ch7.py (Fourier transforms with sympy: phi_n = (-i)^n ...).
+chapter: 7
+questions:
+  - id: Q-7.3-a-position
+    type: mc
+    objectives: [OBJ-7.3-1]
+    level: basic
+    prompt: >-
+      בהצגת המקום $\hat p=-i\hbar\,\frac{d}{dx}$. איך נראה אופרטור ההשמדה $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i}{m\omega}\hat p\right)$?
+    choices:
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{\hbar}{m\omega}\frac{d}{dx}\right)$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{i}{m\omega}\cdot(-i\hbar)\frac{d}{dx}=\frac{\hbar}{m\omega}\frac{d}{dx}$. אופרטור היצירה נבדל רק
+          בסימן של הנגזרת.
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)$'
+        feedback: >-
+          זה $\hat a^\dagger$. $i\cdot(-i)=+1$, ולכן ב-$\hat a$ הסימן פלוס. בדיקה: התנאי $\hat a\psi=0$ עם הסימן שלכם נותן
+          $e^{+m\omega x^2/2\hbar}$, שאינה ניתנת לנרמול.
+        misconception: MC-c7-ladder-position-form
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{i\hbar}{m\omega}\frac{d}{dx}\right)$'
+        feedback: >-
+          ה-$i$ שבהגדרה מתבטל עם ה-$-i$ שב-$\hat p$. עם $i$ שנשאר, $\hat a\psi=0$ היה נותן פונקציה מתנודדת ולא גאוסיאן.
+        misconception: MC-c7-ladder-position-form
+    hints: ['$i\cdot(-i)=1$.']
+
+  - id: Q-7.3-ground-exponent
+    type: expr
+    objectives: [OBJ-7.3-1]
+    level: basic
+    prompt: >-
+      פתרו את $\hat a\psi_0=0$ בהצגת המקום. הפתרון הוא $\psi_0\propto e^{-\beta x^2}$. מצאו את $\beta$ (בעזרת m, omega, hbar).
+    answer: 'm*omega/(2*hbar)'
+    answerTex: '$\beta=\dfrac{m\omega}{2\hbar}$'
+    variables: [m, omega, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi_0'=-\frac{m\omega}{\hbar}x\,\psi_0$, ולכן $\ln\psi_0=-\frac{m\omega}{2\hbar}x^2+C$. זה אותו מצב יסוד
+      שהתקבל בשיעור 7.1 מהפתרון בטור, בלי לפתור משוואה מסדר שני.
+    wrongFeedback: >-
+      כתבו $\left(x+\frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi_0=0$, הפרידו משתנים וחשבו אינטגרל.
+    commonWrong:
+      - expr: 'hbar/(2*m*omega)'
+        feedback: >-
+          המקדם $\beta$ מוכפל ב-$x^2$ במעריך, ולכן יחידותיו אחד חלקי אורך בריבוע: $\beta=\frac{1}{2\ell^2}=\frac{m\omega}{2\hbar}$.
+        misconception: MC-c7-scale-multiplied
+    hints: ['$\frac{\psi_0''}{\psi_0}=-\frac{m\omega}{\hbar}x$.']
+
+  - id: Q-7.3-adag-position
+    type: mc
+    objectives: [OBJ-7.3-2]
+    level: basic
+    prompt: 'איך נראה אופרטור היצירה $\hat a^\dagger$ בהצגת המקום?'
+    choices:
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)$'
+        correct: true
+        feedback: >-
+          נכון. $\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{i}{m\omega}\hat p\right)$, ו-$-\frac{i}{m\omega}(-i\hbar)\frac{d}{dx}=-\frac{\hbar}{m\omega}\frac{d}{dx}$.
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{\hbar}{m\omega}\frac{d}{dx}\right)$'
+        feedback: >-
+          זה $\hat a$. על $\psi_0$ הוא נותן אפס, ולא את $\psi_1$.
+        misconception: MC-c7-ladder-position-form
+      - text: '$\sqrt{\frac{m\omega}{2\hbar}}\,x$'
+        feedback: >-
+          חסר האיבר של התנע. על $\psi_0$ שני האיברים תורמים שווה, ובלי הנגזרת מקבלים חצי מהתוצאה.
+        misconception: MC-c7-ladder-position-form
+    hints: ['הצמוד מחליף את הסימן של $i\hat p$.']
+
+  - id: Q-7.3-dp-ground
+    type: expr
+    objectives: [OBJ-7.3-3]
+    level: basic
+    prompt: 'מהי אי-הוודאות בתנע $\Delta p$ במצב היסוד? (בעזרת m, hbar, omega)'
+    answer: 'sqrt(m*hbar*omega/2)'
+    answerTex: '$\Delta p=\sqrt{\dfrac{m\hbar\omega}{2}}$'
+    variables: [m, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $|\varphi_0(p)|^2\propto e^{-p^2/(m\hbar\omega)}$, גאוסיאן עם $(\Delta p)^2=\frac{m\hbar\omega}{2}$. עם
+      $\Delta x=\sqrt{\hbar/(2m\omega)}$ המכפלה $\hbar/2$.
+    wrongFeedback: >-
+      התחלפו התפקידים: $x\to p/(m\omega)$. לכן $\Delta p=m\omega\,\Delta x$ עם $\Delta x=\sqrt{\hbar/(2m\omega)}$.
+    commonWrong:
+      - expr: 'sqrt(hbar/(2*m*omega))'
+        feedback: >-
+          זה $\Delta x$, ויש לו יחידות של אורך. הסימטריה היא בין $x$ ל-$p/(m\omega)$, ולכן $\Delta p=m\omega\Delta x$.
+        misconception: MC-c7-momentum-copy
+      - expr: 'sqrt(m*hbar*omega)'
+        feedback: >-
+          זה קנה המידה של התנע, $\hbar/\ell$. אי-הוודאות קטנה ממנו פי $\sqrt2$, כמו ש-$\Delta x=\ell/\sqrt2$.
+        misconception: MC-c7-length-scale-vs-width
+    hints: ['$\Delta p=m\omega\,\Delta x$ במצב היסוד.']
+
+  - id: Q-7.3-phi0-shape
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: basic
+    prompt: 'מהי פונקציית הגל בתנע $\varphi_0(p)$ של מצב היסוד, עד כדי קבוע?'
+    choices:
+      - text: '$e^{-p^2/(2m\hbar\omega)}$'
+        correct: true
+        feedback: >-
+          נכון. התמרת פורייה של גאוסיאן היא גאוסיאן, והרוחב מתהפך: $\ell\to\hbar/\ell=\sqrt{m\hbar\omega}$.
+      - text: '$e^{-m\omega p^2/(2\hbar)}$'
+        feedback: >-
+          זה $\psi_0$ עם $p$ במקום $x$, ויחידות המעריך אינן מסתדרות: $m\omega p^2/\hbar$ אינו חסר ממד.
+        misconception: MC-c7-momentum-copy
+      - text: '$\delta(p)$, כי $\langle\hat p\rangle=0$'
+        feedback: >-
+          $\langle\hat p\rangle=0$ הוא ממוצע, לא ערך חד. מצב היסוד ממוקם במקום, ולכן מפוזר בתנע: $\Delta p=\sqrt{m\hbar\omega/2}$,
+          והאנרגיה הקינטית $\frac{\langle\hat p^2\rangle}{2m}=\tfrac14\hbar\omega$.
+        misconception: MC-c3-expectation-is-outcome
+    hints: ['$\int e^{-x^2/2\ell^2}e^{-ipx/\hbar}dx\propto e^{-p^2\ell^2/2\hbar^2}$.']
+
+  - id: Q-7.3-ground-unique
+    type: twotier
+    objectives: [OBJ-7.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: התנאי $\hat a\psi_0=0$ קובע את מצב היסוד באופן יחיד (עד כדי קבוע), ולכן מצב היסוד אינו מנוון.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. $\psi_0=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}$, ואין פתרון אחר.'
+      - text: לא נכון
+        feedback: >-
+          כל מצב עם $E=\tfrac12\hbar\omega$ מקיים $\lVert\hat a\psi\rVert^2=\frac{E}{\hbar\omega}-\frac12=0$, כלומר $\hat a\psi=0$,
+          ולמשוואה הזו יש פתרון יחיד.
+        misconception: MC-c7-ground-from-second-order
+    reasons:
+      - text: '$\hat a\psi=0$ היא משוואה לינארית מסדר ראשון, ולכן מרחב הפתרונות שלה חד-ממדי'
+        correct: true
+        feedback: >-
+          בדיוק. $\psi'=-\frac{m\omega}{\hbar}x\psi$ קובעת את $\psi$ מערך אחד, $\psi(0)$. ההמשך: כל $\ket{n}=\frac{(\hat a^\dagger)^n}{\sqrt{n!}}\ket{0}$
+          יחיד, וכל הרמות אינן מנוונות.
+      - text: >-
+          $\hat a\psi=0$ היא משוואה מסדר שני כמו משוואת שרדינגר, אבל אחד משני הפתרונות שלה אינו ניתן לנרמול
+        feedback: >-
+          $\hat a$ מכיל נגזרת ראשונה בלבד, ולכן המשוואה מסדר ראשון. הפתרון השני $e^{+m\omega x^2/2\hbar}$ שייך ל-$\hat a^\dagger\psi=0$,
+          משוואה אחרת.
+        misconception: MC-c7-ground-from-second-order
+
+  - id: Q-7.3-no-top
+    type: mc
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      למה אין "מצב עליון" $\psi$ עם $\hat a^\dagger\psi=0$, כמו שיש מצב יסוד עם $\hat a\psi_0=0$?
+    choices:
+      - text: 'הפתרון של $\hat a^\dagger\psi=0$ הוא $e^{+m\omega x^2/2\hbar}$, שאינו ניתן לנרמול'
+        correct: true
+        feedback: >-
+          נכון. $\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)\psi=0$ נותן $\psi'=+\frac{m\omega}{\hbar}x\psi$. באותה
+          מסקנה בבסיס המספר: $\lVert\hat a^\dagger\ket{n}\rVert^2=n+1>0$ לכל $n$.
+      - text: 'יש מצב כזה: הסולם נגמר ברמה סופית, כמו ספין'
+        feedback: >-
+          בספין המרחב סופי-ממדי. כאן $\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}\ne0$ לכל $n$, והפתרון היחיד של
+          $\hat a^\dagger\psi=0$ גדל כמו $e^{+m\omega x^2/2\hbar}$.
+        misconception: MC-c7-creation-kernel
+      - text: 'כי $\hat a^\dagger\psi=0$ שקול ל-$\hat a\psi=0$, שפתרונו $\psi_0$'
+        feedback: >-
+          $\hat a^\dagger\psi_0=\psi_1\ne0$. הצמוד ההרמיטי של $\hat a$ הוא אופרטור אחר, ולמשוואות $\hat a\psi=0$ ו-$\hat a^\dagger\psi=0$
+          פתרונות שונים.
+        misconception: MC-c7-ladder-hermitian
+    hints: ['כתבו את $\hat a^\dagger$ בהצגת המקום ופתרו.']
+
+  - id: Q-7.3-psi1-factor
+    type: expr
+    objectives: [OBJ-7.3-2]
+    level: mid
+    prompt: >-
+      הפעילו את $\hat a^\dagger$ בהצגת המקום על $\psi_0(x)=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-m\omega x^2/2\hbar}$.
+      התוצאה היא $K\,x\,\psi_0(x)$. מצאו את $K$ (בעזרת m, omega, hbar).
+    answer: 'sqrt(2*m*omega/hbar)'
+    answerTex: '$\hat a^\dagger\psi_0=\sqrt{\dfrac{2m\omega}{\hbar}}\;x\,\psi_0=\psi_1$'
+    variables: [m, omega, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $-\frac{\hbar}{m\omega}\psi_0'=x\psi_0$, ולכן $\hat a^\dagger\psi_0=\sqrt{\frac{m\omega}{2\hbar}}\cdot2x\psi_0$. זה
+      $\psi_1=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\sqrt2\,\xi\,e^{-\xi^2/2}$, מנורמל מעצמו כי $\lVert\hat a^\dagger\ket{0}\rVert=1$.
+    wrongFeedback: >-
+      חשבו $\psi_0'=-\frac{m\omega}{\hbar}x\psi_0$ והציבו ב-$\sqrt{\frac{m\omega}{2\hbar}}\left(x\psi_0-\frac{\hbar}{m\omega}\psi_0'\right)$.
+    commonWrong:
+      - expr: 'sqrt(m*omega/(2*hbar))'
+        feedback: >-
+          זה רק האיבר $x\psi_0$. גם האיבר עם הנגזרת תורם $x\psi_0$, ויחד $2x\psi_0$.
+        misconception: MC-c7-ladder-position-form
+    hints: ['$-\frac{\hbar}{m\omega}\psi_0''=x\psi_0$.']
+
+  - id: Q-7.3-psi2-normalised
+    type: twotier
+    objectives: [OBJ-7.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $(\hat a^\dagger)^2\psi_0$ היא כבר $\psi_2$ המנורמלת, כי $\psi_0$ מנורמלת.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $(\hat a^\dagger)^2\ket{0}=\hat a^\dagger\ket{1}=\sqrt2\ket{2}$, ולכן $\psi_2=\frac{1}{\sqrt2}(\hat a^\dagger)^2\psi_0$.
+      - text: נכון
+        feedback: >-
+          חשבו את הנורמה: $\lVert(\hat a^\dagger)^2\ket{0}\rVert^2=\braket{0|\hat a^2(\hat a^\dagger)^2|0}=2$.
+        misconception: MC-c7-ladder-coefficients
+    reasons:
+      - text: '$\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$, ולכן כל הפעלה מכפילה את הנורמה ב-$\sqrt{n+1}$'
+        correct: true
+        feedback: 'בדיוק. בכלל $\ket{n}=\frac{1}{\sqrt{n!}}(\hat a^\dagger)^n\ket{0}$.'
+      - text: '$\hat a^\dagger$ רק מכפיל בפולינום ומוסיף נגזרת, ולכן אינו משנה נורמה'
+        feedback: >-
+          אופרטור שאינו אוניטרי משנה נורמה. $\hat a^\dagger$ אינו אוניטרי: $\hat a\hat a^\dagger=\hat N+1\ne1$.
+        misconception: MC-c7-ladder-coefficients
+
+  - id: Q-7.3-build-psi1
+    type: rank
+    objectives: [OBJ-7.3-2]
+    level: mid
+    prompt: 'גזירה: $\psi_1$ המנורמלת מתוך $\psi_0$ בעזרת אופרטור היצירה.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: op
+        label: 'בהצגת המקום $\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(x-\frac{\hbar}{m\omega}\frac{d}{dx}\right)$.'
+      - id: deriv
+        label: 'גוזרים את מצב היסוד: $\psi_0''=-\frac{m\omega}{\hbar}x\,\psi_0$.'
+      - id: apply
+        label: 'מציבים: $\hat a^\dagger\psi_0=\sqrt{\frac{m\omega}{2\hbar}}\,2x\,\psi_0=\sqrt{\frac{2m\omega}{\hbar}}\,x\,\psi_0$.'
+      - id: norm
+        label: '$\lVert\hat a^\dagger\ket{0}\rVert^2=\braket{0|\hat a\hat a^\dagger|0}=1$, ולכן התוצאה כבר מנורמלת.'
+      - id: hermite
+        label: 'בעזרת $\xi$: $\psi_1=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt2}H_1(\xi)e^{-\xi^2/2}$ עם $H_1=2\xi$.'
+    order: [op, deriv, apply, norm, hermite]
+    correctFeedback: >-
+      נכון. אותה דרך נותנת כל $\psi_n=\frac{1}{\sqrt{n}}\hat a^\dagger\psi_{n-1}$, ומכאן נוסחת נסיגה לפולינומי הרמיט:
+      $H_{n}=2\xi H_{n-1}-H_{n-1}'$.
+    wrongFeedback: >-
+      כותבים את האופרטור, גוזרים את $\psi_0$, מפעילים, בודקים נורמה, ורק בסוף משווים לפולינום הרמיט.
+
+  - id: Q-7.3-psi2-at-zero
+    type: numeric
+    objectives: [OBJ-7.3-2]
+    level: mid
+    prompt: >-
+      חשבו את היחס $\psi_2(0)/\psi_0(0)$ לפונקציות המנורמלות (עם $\psi_2=\frac{1}{\sqrt2}(\hat a^\dagger)^2\psi_0$). תשובה
+      מדויקת (למשל בכתיב -1/2, sqrt(3)/2 או -2/3).
+    answer: -0.707106781187
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac{1}{\sqrt2}$. $\psi_2=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt8}(4\xi^2-2)e^{-\xi^2/2}$, וב-$\xi=0$
+      היחס $\frac{-2}{\sqrt8}$. הסימן השלילי: ל-$\psi_2$ שני צמתים, והיא חיובית כש-$|x|$ גדול.
+    wrongFeedback: >-
+      הפעילו את $\hat a^\dagger$ על $\psi_1=\sqrt2\,\xi\psi_0$ (ב-$\xi$: $\hat a^\dagger=\frac{1}{\sqrt2}\left(\xi-\frac{d}{d\xi}\right)$)
+      וחלקו ב-$\sqrt2$; או השתמשו ב-$\psi_2\propto H_2/\sqrt{2^2\cdot2!}$.
+    commonWrong:
+      - value: -2
+        feedback: >-
+          $H_2(0)=-2$, אבל $\psi_2$ כוללת גם $\frac{1}{\sqrt{2^2\cdot2!}}=\frac{1}{\sqrt8}$.
+        misconception: MC-c7-missing-hermite-normalisation
+      - value: -0.25
+        feedback: >-
+          חילקתם ב-$2^2\cdot2!=8$ במקום בשורש שלו: הנורמה בריבוע של $H_2e^{-\xi^2/2}$ (ביחס ל-$H_0e^{-\xi^2/2}$) היא $8$.
+        misconception: MC-c7-norm-not-squared
+    hints: ['$H_2=4\xi^2-2$, והגורם $\frac{1}{\sqrt{2^nn!}}$.']
+
+  - id: Q-7.3-phi1-phase
+    type: mc
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      עם $\langle x\vert p\rangle=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$, פונקציית הגל בתנע של המצב המעורר הראשון היא
+      $\varphi_1(p)=c\,p\,e^{-p^2/(2m\hbar\omega)}$ עם $|c|$ חיובי. מה הפאזה של $c$, כלומר $c/|c|$?
+    choices:
+      - text: '$-i$'
+        correct: true
+        feedback: >-
+          נכון. $\varphi_1(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi_1(x)dx$, ו-$\int x\,e^{-x^2/2\ell^2}e^{-ipx/\hbar}dx\propto-i\,p$.
+          בכלל $\varphi_n\propto(-i)^n$: אותה פונקציה בתנע, עם פאזה גלובלית.
+      - text: '$1$'
+        feedback: >-
+          ההתמרה של פונקציה אי-זוגית וממשית היא מדומה טהורה: $\int x\,e^{-ax^2}\cos(px/\hbar)\,dx=0$, ונשאר רק החלק עם $\sin$.
+        misconception: MC-c7-momentum-copy
+      - text: '$+i$'
+        feedback: >-
+          זה היה יוצא בהתמרה עם $e^{+ipx/\hbar}$. בקונבנציה של הקורס $\varphi(p)=\braket{p|\psi}$ מכיל $e^{-ipx/\hbar}$, וזה
+          נותן $-i$.
+        misconception: MC-c7-momentum-copy
+    hints: ['$e^{-ipx/\hbar}=\cos(px/\hbar)-i\sin(px/\hbar)$.']
+
+  - id: Q-7.3-xp-symmetry
+    type: twotier
+    objectives: [OBJ-7.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $|\varphi_n(p)|^2$ זהה בצורתה ל-$|\psi_n(x)|^2$ כאשר מציבים $x=p/(m\omega)$ (עד כדי קבוע).
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. בשתי ההצגות הארגומנט של $H_n$ הוא אותו משתנה חסר ממד: $\xi=\sqrt{m\omega/\hbar}\,x$ ו-$p/\sqrt{m\hbar\omega}$
+          שווים כש-$x=p/(m\omega)$.
+      - text: לא נכון
+        feedback: >-
+          בדקו ב-$n=0$: $|\psi_0|^2\propto e^{-m\omega x^2/\hbar}$, ועם $x=p/(m\omega)$ זה $e^{-p^2/(m\hbar\omega)}=|\varphi_0|^2$ עד כדי קבוע.
+        misconception: MC-c7-momentum-copy
+    reasons:
+      - text: >-
+          ההחלפה $\hat x\to\hat p/(m\omega)$, $\hat p\to-m\omega\hat x$ שומרת על $[\hat x,\hat p]=i\hbar$ ועל $\hat H$, ולכן משוואת
+          הערכים העצמיים בתנע זהה לזו שבמקום
+        correct: true
+        feedback: >-
+          בדיוק. $\frac{(m\omega\hat x)^2}{2m}+\frac12m\omega^2\frac{\hat p^2}{m^2\omega^2}=\hat H$. בהצגת התנע $\hat x=i\hbar\frac{d}{dp}$,
+          והמשוואה מקבלת את אותה צורה.
+      - text: 'התמרת פורייה שומרת תמיד על צורת הפונקציה'
+        feedback: >-
+          לא תמיד: ההתמרה של פונקציית מדרגה היא sinc. הגאוסיאן ופונקציות הרמיט הן מקרה מיוחד, בגלל הסימטריה של $\hat H$.
+        misconception: MC-c7-momentum-copy
+
+  - id: Q-7.3-phi0-constant
+    type: expr
+    objectives: [OBJ-7.3-3]
+    level: mid
+    prompt: >-
+      $\varphi_0(p)=B\,e^{-p^2/(2m\hbar\omega)}$ עם $B>0$, מנורמלת ב-$\int|\varphi_0|^2dp=1$. מצאו את $B$ (בעזרת m, hbar, omega, pi).
+    answer: '(pi*m*hbar*omega)^(-1/4)'
+    answerTex: '$B=\left(\pi m\hbar\omega\right)^{-1/4}$'
+    variables: [m, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $B^2\int e^{-p^2/(m\hbar\omega)}dp=B^2\sqrt{\pi m\hbar\omega}=1$. אותו קבוע יוצא מהתמרת פורייה של $\psi_0$, בזכות
+      משפט פרסבל.
+    wrongFeedback: 'מנרמלים את $|\varphi_0|^2$: $\int e^{-bp^2}dp=\sqrt{\pi/b}$ עם $b=1/(m\hbar\omega)$.'
+    commonWrong:
+      - expr: '(m*omega/(pi*hbar))^(1/4)'
+        feedback: >-
+          זה קבוע הנרמול של $\psi_0(x)$, ויחידותיו אחד חלקי שורש של אורך. ל-$\varphi_0$ יחידות של אחד חלקי שורש של תנע.
+        misconception: MC-c7-momentum-copy
+      - expr: '(pi*m*hbar*omega)^(-1/2)'
+        feedback: 'זה $B^2$. מנרמלים את הריבוע, ולכן $B$ הוא השורש: $(\pi m\hbar\omega)^{-1/4}$.'
+        misconception: MC-c7-normalise-amplitude
+    hints: ['$\int e^{-bp^2}dp=\sqrt{\pi/b}$.']
+
+  - id: Q-7.3-ground-momentum-rep
+    type: expr
+    objectives: [OBJ-7.3-1, OBJ-7.3-3]
+    level: exam
+    prompt: >-
+      בהצגת התנע $\hat x=i\hbar\frac{d}{dp}$ ו-$\hat p$ הוא כפל ב-$p$. כתבו את $\hat a\varphi_0=0$ כמשוואה דיפרנציאלית ופתרו
+      אותה. הפתרון הוא $\varphi_0\propto e^{-\gamma p^2}$. מצאו את $\gamma$ (בעזרת m, hbar, omega).
+    answer: '1/(2*m*hbar*omega)'
+    answerTex: '$\gamma=\dfrac{1}{2m\hbar\omega}$'
+    variables: [m, hbar, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(i\hbar\frac{d}{dp}+\frac{i}{m\omega}p\right)$, ולכן $\varphi_0'=-\frac{p}{m\hbar\omega}\varphi_0$.
+      אותה משוואה כמו במקום, עם $x\to p/(m\omega)$: זו הסימטריה בין ההצגות.
+    wrongFeedback: >-
+      הציבו את $\hat x=i\hbar\frac{d}{dp}$ ב-$\hat a$, הוציאו את $i$ כגורם משותף ופתרו כמו בהצגת המקום.
+    commonWrong:
+      - expr: 'm*omega/(2*hbar)'
+        feedback: >-
+          זה המקדם של $x^2$ ב-$\psi_0$. ב-$p^2$ המקדם חייב להיות ביחידות של אחד חלקי תנע בריבוע: $\frac{1}{2m\hbar\omega}$.
+        misconception: MC-c7-momentum-copy
+    hints: ['$i\hbar\varphi_0''+\frac{i}{m\omega}p\,\varphi_0=0$.']
+
+  - id: Q-7.3-momentum-forbidden
+    type: numeric
+    objectives: [OBJ-7.3-3]
+    level: exam
+    prompt: >-
+      חלקיק קלאסי עם אנרגיה $E_0=\tfrac12\hbar\omega$ מגיע לכל היותר לתנע $p_{\max}=\sqrt{2mE_0}$. במצב היסוד הקוונטי, מהי
+      ההסתברות למדוד $|p|>p_{\max}$? היעזרו ב-$\int_1^\infty e^{-u^2}du\approx0.139403$. (שלוש ספרות משמעותיות)
+    answer: 0.157299207050
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $\mathrm{erfc}(1)\approx0.157$. $p_{\max}=\sqrt{m\hbar\omega}$, ו-$|\varphi_0|^2=\frac{1}{\sqrt{\pi m\hbar\omega}}e^{-p^2/(m\hbar\omega)}$.
+      עם $u=p/\sqrt{m\hbar\omega}$ זה בדיוק החישוב של ההסתברות להימצא מעבר לנקודות המפנה במקום: הסימטריה בין $x$ ל-$p/(m\omega)$.
+    wrongFeedback: >-
+      $p_{\max}^2=2m\cdot\tfrac12\hbar\omega$. הציבו $u=p/\sqrt{m\hbar\omega}$ ב-$2\int_{p_{\max}}^\infty|\varphi_0|^2dp$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          קלאסית $|p|\le p_{\max}$ תמיד. בתנע, כמו במקום, ההתפלגות הקוונטית הגאוסית אינה נקטעת: $\mathrm{erfc}(1)\approx0.157$.
+        misconception: MC-c7-confined-to-turning-points
+    hints: ['$p_{\max}=\sqrt{m\hbar\omega}$.']

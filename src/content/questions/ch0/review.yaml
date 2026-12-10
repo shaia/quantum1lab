@@ -1,0 +1,313 @@
+# Chapter 0 — review questions over lessons 0.1–0.4, easy to hard; several combine two lessons.
+# Each names the lesson to go back to. Fourier convention: F(k) = (2 pi)^(-1/2) * integral f(x) e^{-ikx} dx.
+# Keys recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0-review-01
+    type: numeric
+    objectives: [OBJ-0.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\left|\frac{3+4i}{1-i}\right|$. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
+    answer: 3.535533905933
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{5}{\sqrt2}=\frac{5\sqrt2}{2}$. $\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}=\frac{\sqrt{9+16}}{\sqrt{1+1}}$,
+      בלי לחשב את המנה עצמה.
+    wrongFeedback: '$|z_1/z_2|=|z_1|/|z_2|$, ו-$|a+ib|=\sqrt{a^2+b^2}$.'
+    commonWrong:
+      - value: 2.5
+        feedback: >-
+          $|1-i|=\sqrt{1^2+(-1)^2}=\sqrt2$, לא $1+1=2$.
+        misconception: MC-c0-moduli-add
+    hints: ['חזרו לשיעור 0.1: ערך מוחלט של מנה.']
+
+  - id: Q-0-review-02
+    type: numeric
+    objectives: [OBJ-0.2-2]
+    level: basic
+    prompt: >-
+      מדידה של אנרגיה נותנת $1$, $2$ או $3$ (ביחידות כלשהן) בהסתברויות $\frac12$, $\frac13$ ו-$\frac16$. חשבו את
+      הממוצע. תשובה מדויקת (למשל בכתיב 3/2, 2sqrt(3) או sqrt(2)/2).
+    answer: 1.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac53$. $\frac12\cdot1+\frac13\cdot2+\frac16\cdot3=\frac{3+4+3}{6}$.
+    wrongFeedback: '$\langle E\rangle=\sum_iE_ip_i$.'
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2$ הוא הממוצע הלא משוקלל של $1,2,3$. ל-$1$ הסתברות גבוהה יותר, והיא מושכת את הממוצע מטה.
+        misconception: MC-c0-mean-unweighted
+    hints: ['חזרו לשיעור 0.2: ממוצע של התפלגות בדידה.']
+
+  - id: Q-0-review-03
+    type: mc
+    objectives: [OBJ-0.2-3, OBJ-0.3-2]
+    qualitative: true
+    level: basic
+    prompt: 'איזו "צפיפות" של מקום $x$ מתארת מדידה שבה סטיית התקן היא בדיוק אפס?'
+    choices:
+      - text: '$\delta(x-x_0)$'
+        correct: true
+        feedback: >-
+          נכון. $\langle x\rangle=x_0$ ו-$\langle x^2\rangle=x_0^2$ לפי תכונת הסינון, ולכן $\sigma=0$: כל ההסתברות
+          בנקודה אחת. אין פונקציה רגילה כזו; הדלתא היא הגבול של צפיפויות צרות.
+      - text: 'גאוסיאן מנורמל צר מאוד סביב $x_0$'
+        feedback: >-
+          לגאוסיאן $\frac{1}{b\sqrt\pi}e^{-(x-x_0)^2/b^2}$ סטיית התקן $\frac{b}{\sqrt2}>0$, קטנה ככל שנרצה אבל לא אפס.
+        misconception: MC-c0-small-spread-is-zero
+      - text: 'התפלגות אחידה סביב $x_0=0$'
+        feedback: >-
+          ממוצע אפס אינו פיזור אפס: לאחידה על $[-L,L]$, $\sigma=\frac{L}{\sqrt3}$.
+        misconception: MC-c0-std-zero-mean-zero
+    hints: ['חזרו לשיעור 0.2 (סטיית תקן אפס) ולשיעור 0.3 (הדלתא כגבול).']
+
+  - id: Q-0-review-04
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}\sin x\;\delta\!\left(x+\frac\pi6\right)dx$. תשובה מדויקת (למשל בכתיב 1/3, -2
+      או sqrt(3)/2).
+    answer: -0.5
+    tolerance: 0.001
+    correctFeedback: 'נכון. הדלתא בוררת $x=-\frac\pi6$, ו-$\sin\left(-\frac\pi6\right)=-\frac12$.'
+    wrongFeedback: 'מצאו היכן $x+\frac\pi6=0$.'
+    commonWrong:
+      - value: 0.5
+        feedback: '$\sin\frac\pi6=\frac12$: הצבתם $x=+\frac\pi6$, אבל הארגומנט מתאפס ב-$x=-\frac\pi6$.'
+        misconception: MC-c0-delta-shift-sign
+      - value: 0
+        feedback: '$\sin0=0$: זה הערך ב-$0$. הדלתא מוזזת.'
+        misconception: MC-c0-delta-shift-sign
+    hints: ['חזרו לשיעור 0.3: תכונת הסינון.']
+
+  - id: Q-0-review-05
+    type: twotier
+    objectives: [OBJ-0.1-3, OBJ-0.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $g(x)=f(x-x_0)$ היא $f$ מוזזת ב-$x_0$. נכון או לא נכון: $|\tilde g(k)|=|\tilde f(k)|$ לכל $k$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\tilde g(k)=e^{-ikx_0}\tilde f(k)$: ההזזה משנה רק את הפאזה של כל רכיב.
+      - text: לא נכון
+        feedback: >-
+          $\tilde g$ אכן שונה מ-$\tilde f$, אבל רק בגורם $e^{-ikx_0}$, שערכו המוחלט $1$. לכן $|\tilde g|^2$, ההתפלגות
+          של מספרי הגל, לא משתנה.
+        misconception: MC-c0-global-phase-matters
+    reasons:
+      - text: 'ההצבה $u=x-x_0$ נותנת $\tilde g(k)=e^{-ikx_0}\tilde f(k)$, ו-$|e^{-ikx_0}|=1$'
+        correct: true
+        feedback: >-
+          בדיוק. בכל $k$ בנפרד זו פאזה גלובלית לרכיב הזה; בין רכיבים שונים היא משתנה, וזה מה שמזיז את $f$.
+      - text: 'הזזה אינה משנה את $\tilde f$ בכלל'
+        feedback: >-
+          ההתמרה משתנה: $e^{-ikx_0}\tilde f(k)\ne\tilde f(k)$ כש-$kx_0$ אינו כפולה של $2\pi$. אילו לא השתנתה, ההתמרה
+          ההפוכה הייתה מחזירה את $f$ ולא את $g$.
+        misconception: MC-c0-relative-phase-irrelevant
+      - text: 'לפי פרסבל $\int|g|^2=\int|f|^2$, ולכן $|\tilde g|=|\tilde f|$ בכל נקודה'
+        feedback: >-
+          פרסבל משווה אינטגרלים ולא ערכים בנקודה. כאן השוויון הנקודתי נכון, אבל מסיבה אחרת: הגורם $e^{-ikx_0}$.
+        misconception: MC-c0-fourier-pointwise
+    hints: ['חזרו לשיעור 0.1 (פאזה גלובלית) ולשיעור 0.4 (חישוב התמרה).']
+
+  - id: Q-0-review-06
+    type: expr
+    objectives: [OBJ-0.2-2, OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      חשבו את $\langle x^2\rangle$ עבור $\rho(x)=\frac{1}{b\sqrt\pi}e^{-x^2/b^2}$, $b>0$ (בעזרת b).
+    answer: 'b^2/2'
+    answerTex: '$\langle x^2\rangle=\frac{b^2}{2}$'
+    variables: [b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. זה $\sqrt{a/\pi}e^{-ax^2}$ עם $a=\frac{1}{b^2}$, ו-$\langle x^2\rangle=\frac{1}{2a}=\frac{b^2}{2}$. מאחר
+      ש-$\langle x\rangle=0$, סטיית התקן $\frac{b}{\sqrt2}$.
+    wrongFeedback: 'השתמשו ב-$\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$ עם $a=\frac{1}{b^2}$.'
+    commonWrong:
+      - expr: 'b^2'
+        feedback: >-
+          $b^2$ היה נכון ל-$e^{-x^2/2b^2}$. כאן במעריך $b^2$ בלי $2$, ו-$\sigma^2=\frac{b^2}{2}$.
+        misconception: MC-c0-gaussian-width-convention
+      - expr: 'b/sqrt(2)'
+        feedback: 'זו סטיית התקן $\sigma$. $\langle x^2\rangle=\sigma^2$ כאן, כי $\langle x\rangle=0$.'
+        misconception: MC-c0-std-is-variance
+    hints: ['חזרו לשיעור 0.3 (מומנטים של גאוסיאן) ולשיעור 0.2 (ממוצע של ריבוע).']
+
+  - id: Q-0-review-07
+    type: numeric
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}\cos x\;\delta(x^2-\pi^2)\,dx$. תשובה מדויקת (למשל בכתיב 1/pi, -2 או pi/2).
+    answer: -0.318309886184
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $-\frac1\pi$. השורשים $x=\pm\pi$ עם $|g'(\pm\pi)|=2\pi$: $\frac{\cos\pi+\cos(-\pi)}{2\pi}=\frac{-2}{2\pi}$.
+    wrongFeedback: '$\delta(x^2-\pi^2)=\frac{\delta(x-\pi)+\delta(x+\pi)}{2\pi}$.'
+    commonWrong:
+      - value: -0.159154943092
+        feedback: '$-\frac{1}{2\pi}$: רק השורש $x=\pi$. גם $x=-\pi$ תורם.'
+        misconception: MC-c0-delta-g-one-root
+      - value: -2
+        feedback: 'שני השורשים, בלי לחלק ב-$|g''(\pm\pi)|=2\pi$.'
+        misconception: MC-c0-delta-scaling
+    hints: ['חזרו לשיעור 0.3: דלתא של פונקציה.']
+
+  - id: Q-0-review-08
+    type: numeric
+    objectives: [OBJ-0.4-1, OBJ-0.4-2]
+    level: mid
+    prompt: >-
+      ההתמרה של הקופסה $f(x)=1$ עבור $|x|<1$ (ואפס אחרת) היא $\tilde f(k)=\sqrt{\frac2\pi}\frac{\sin k}{k}$. בעזרת
+      משפט פרסבל, חשבו את $\int_{-\infty}^{\infty}\frac{\sin^2k}{k^2}\,dk$. תשובה מדויקת (למשל בכתיב 2, pi/4 או 3pi).
+    answer: 3.14159265359
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\pi$. $\int|f|^2dx=2$, ו-$\int|\tilde f|^2dk=\frac2\pi\int\frac{\sin^2k}{k^2}dk$. השוויון נותן $\pi$.
+    wrongFeedback: 'חשבו את $\int|f|^2dx$ (אורך הקופסה) והשוו ל-$\int|\tilde f|^2dk$.'
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ יוצא מ-$\tilde f=\frac{2\sin k}{k}$, בלי $\frac{1}{\sqrt{2\pi}}$. בקונבנציה הסימטרית
+          $|\tilde f|^2=\frac2\pi\frac{\sin^2k}{k^2}$.
+        misconception: MC-c0-fourier-prefactor
+      - value: 19.7392088022
+        feedback: >-
+          $2\pi^2$ יוצא אם מוסיפים גורם $2\pi$ לפרסבל, $2\pi\int|f|^2dx=\int|\tilde f|^2dk$: $4\pi=\frac2\pi\int$. בקונבנציה
+          הסימטרית אין גורם $2\pi$ בשום צד.
+        misconception: MC-c0-parseval-2pi
+    hints: ['חזרו לשיעור 0.4: משפט פרסבל.']
+
+  - id: Q-0-review-09
+    type: rank
+    objectives: [OBJ-0.3-1, OBJ-0.3-2, OBJ-0.4-2]
+    level: mid
+    prompt: >-
+      גזירה: $\frac{1}{2\pi}\int_{-\infty}^{\infty}e^{ikx}\,dk=\delta(x)$, כגבול של פונקציות צרות.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: regulate
+        label: 'האינטגרל אינו מתכנס כפשוטו; מכפילים בגורם $e^{-\varepsilon k^2}$, $\varepsilon>0$, ומגדירים $\delta_\varepsilon(x)=\frac{1}{2\pi}\int e^{-\varepsilon k^2+ikx}dk$.'
+      - id: gauss
+        label: 'אינטגרל גאוסי עם מקדם לינארי מרוכב ($a=\varepsilon$, $b=ix$): $\delta_\varepsilon(x)=\frac{1}{2\pi}\sqrt{\frac\pi\varepsilon}\,e^{-x^2/4\varepsilon}$.'
+      - id: norm
+        label: 'בודקים: $\int\delta_\varepsilon(x)\,dx=1$ לכל $\varepsilon$, ו-$\delta_\varepsilon$ גאוסיאן ברוחב $\propto\sqrt\varepsilon$.'
+      - id: limit
+        label: 'כש-$\varepsilon\to0$ הגאוסיאן המנורמל מצטמצם, ו-$\int\delta_\varepsilon f\,dx\to f(0)$: הגבול הוא $\delta(x)$.'
+    order: [regulate, gauss, norm, limit]
+    correctFeedback: >-
+      נכון. זה בדיוק מה שהופך את ההתמרה של גל מישורי לדלתא: $\frac{1}{\sqrt{2\pi}}\int e^{ik_0x}e^{-ikx}dx=\sqrt{2\pi}\,\delta(k-k_0)$.
+    wrongFeedback: >-
+      קודם הופכים את האינטגרל למתכנס, אחר כך מחשבים אותו כאינטגרל גאוסי, בודקים נרמול, ורק בסוף לוקחים גבול.
+    hints: ['חזרו לשיעור 0.3 (אינטגרל גאוסי, דלתא כגבול) ולשיעור 0.4 (ההתמרה של גל מישורי).']
+
+  - id: Q-0-review-10
+    type: expr
+    objectives: [OBJ-0.1-2, OBJ-0.4-1, OBJ-0.4-2]
+    level: mid
+    prompt: >-
+      ההתמרה של $e^{-x^2/2}$ היא $e^{-k^2/2}$ (בקונבנציה הסימטרית). חשבו את ההתמרה של $f(x)=\cos(ax)\,e^{-x^2/2}$,
+      $a>0$ (בעזרת a ו-k).
+    answer: '(exp(-(k-a)^2/2) + exp(-(k+a)^2/2))/2'
+    answerTex: '$\tilde f(k)=\frac12\left[e^{-(k-a)^2/2}+e^{-(k+a)^2/2}\right]$'
+    variables: [a, k]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\cos ax=\frac{e^{iax}+e^{-iax}}{2}$, וכפל ב-$e^{iax}$ מזיז את ההתמרה: $\tilde f(k)\to\tilde f(k-a)$. שני
+      גאוסיאנים סביב $k=\pm a$, כל אחד בחצי משקל.
+    wrongFeedback: >-
+      כתבו את הקוסינוס בעזרת נוסחת אוילר, והראו שההתמרה של $e^{iax}g(x)$ היא $\tilde g(k-a)$.
+    commonWrong:
+      - expr: 'exp(-(k-a)^2/2)'
+        feedback: >-
+          זו ההתמרה של $e^{iax}e^{-x^2/2}$. הקוסינוס הוא חצי סכום של $e^{iax}$ ו-$e^{-iax}$: שני שיאים.
+        misconception: MC-c0-cos-single-exponential
+      - expr: 'exp(-(k-a)^2/2)/2'
+        feedback: >-
+          חסר הרכיב $\frac12e^{-(k+a)^2/2}$ של $e^{-iax}$.
+        misconception: MC-c0-cos-single-exponential
+    hints: ['חזרו לשיעור 0.1 (נוסחת אוילר) ולשיעור 0.4 (ההתמרה של גל מישורי).']
+
+  - id: Q-0-review-11
+    type: expr
+    objectives: [OBJ-0.1-1, OBJ-0.2-1, OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      $f(x)=A\,e^{ikx}e^{-x^2/2b^2}$ עם $k$ ממשי, $b>0$. מצאו $A>0$ כך ש-$|f(x)|^2$ תהיה צפיפות הסתברות מנורמלת
+      (בעזרת b ו-pi).
+    answer: '(pi*b^2)^(-1/4)'
+    answerTex: '$A=\left(\pi b^2\right)^{-1/4}$'
+    variables: [b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $|e^{ikx}|=1$, ולכן $|f|^2=A^2e^{-x^2/b^2}$ ו-$\int|f|^2dx=A^2b\sqrt\pi=1$. הגל המישורי לא משנה את הנרמול.
+    wrongFeedback: >-
+      חשבו $|f|^2=ff^*$; הגורם $e^{ikx}$ נעלם. אחר כך אינטגרל גאוסי.
+    commonWrong:
+      - expr: '1/(b*sqrt(2*pi))'
+        feedback: >-
+          זה הנרמול של $f$ עצמה, $\int Ae^{-x^2/2b^2}dx=1$. הצפיפות היא $|f|^2$, שבה המעריך כפול.
+        misconception: MC-c0-normalise-amplitude-not-square
+    hints: ['חזרו לשיעור 0.2 (נרמול) ולשיעור 0.3 (האינטגרל הגאוסי).']
+
+  - id: Q-0-review-12
+    type: expr
+    objectives: [OBJ-0.1-3, OBJ-0.3-1]
+    level: exam
+    prompt: >-
+      $f(x)=e^{-(x-a)^2/2}+e^{i\delta}e^{-(x+a)^2/2}$, עם $a>0$ ו-$\delta$ ממשי: שני גאוסיאנים במרחק $2a$ ובפאזה יחסית
+      $\delta$. חשבו את $\int_{-\infty}^{\infty}|f(x)|^2\,dx$ (בעזרת a, pi והאות d במקום $\delta$).
+    answer: '2*sqrt(pi)*(1 + exp(-a^2)*cos(d))'
+    answerTex: '$\int|f|^2dx=2\sqrt\pi\left(1+e^{-a^2}\cos\delta\right)$'
+    variables: [a, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. כל גאוסיאן תורם $\int e^{-(x\mp a)^2}dx=\sqrt\pi$. האיבר המעורב:
+      $2\cos\delta\int e^{-(x-a)^2/2-(x+a)^2/2}dx=2\cos\delta\int e^{-x^2-a^2}dx=2\sqrt\pi\,e^{-a^2}\cos\delta$.
+      בדיקה: כש-$a\to\infty$ החפיפה נעלמת והתוצאה $2\sqrt\pi$; כש-$a\to0$ ו-$\delta=\pi$, $f\to0$.
+    wrongFeedback: >-
+      פתחו $|f|^2=|f_1|^2+|f_2|^2+2\,\mathrm{Re}(f_1^*f_2)$, ובאיבר המעורב חברו את המעריכים.
+    commonWrong:
+      - expr: '2*sqrt(pi)'
+        feedback: >-
+          חסר איבר ההתאבכות $2\,\mathrm{Re}(f_1^*f_2)$. הוא קטן כשהגאוסיאנים רחוקים, אבל תלוי בפאזה היחסית.
+        misconception: MC-c0-relative-phase-irrelevant
+      - expr: '2*sqrt(pi)*(1 + cos(d))'
+        feedback: >-
+          חברתם את המעריכים בלי הקבוע: $-\frac{(x-a)^2}{2}-\frac{(x+a)^2}{2}=-x^2-a^2$, והגורם $e^{-a^2}$ (החפיפה) נשאר
+          מחוץ לאינטגרל.
+        misconception: MC-c0-shift-drops-constant
+    hints: ['חזרו לשיעור 0.1 (פאזה יחסית) ולשיעור 0.3 (אינטגרלים גאוסיים).']
+
+  - id: Q-0-review-13
+    type: expr
+    objectives: [OBJ-0.4-1, OBJ-0.4-3]
+    level: exam
+    prompt: >-
+      חשבו את ההתמרה של $f(x)=e^{-|x|/a}$, $a>0$, בקונבנציה $\tilde f(k)=\frac{1}{\sqrt{2\pi}}\int f(x)e^{-ikx}dx$
+      (בעזרת a, k ו-pi). איך משתנה רוחב ההתמרה עם $a$?
+    answer: 'sqrt(2/pi)*a/(1 + a^2*k^2)'
+    answerTex: '$\tilde f(k)=\sqrt{\frac2\pi}\,\frac{a}{1+a^2k^2}$'
+    variables: [a, k]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. מפצלים ל-$x>0$ ו-$x<0$: $\int_0^\infty e^{-(1/a+ik)x}dx+\int_0^\infty e^{-(1/a-ik)x}dx=\frac{1}{1/a+ik}+\frac{1}{1/a-ik}=\frac{2a}{1+a^2k^2}$.
+      רוחב ההתמרה $\frac1a$: פונקציה רחבה ב-$x$, התמרה צרה ב-$k$. ממשית וזוגית, כמו $f$.
+    wrongFeedback: >-
+      פצלו את האינטגרל ל-$x>0$ ו-$x<0$, חשבו כל חלק כאינטגרל של אקספוננט, וחברו.
+    commonWrong:
+      - expr: 'sqrt(2/pi)*a/(1 + k^2/a^2)'
+        feedback: >-
+          ההתמרה שלכם רחבה כש-$a$ גדול, כמו $f$. אבל $\frac{1}{1/a+ik}=\frac{a}{1+iak}$: המשתנה המשולב הוא $ak$.
+        misconception: MC-c0-fourier-width-same
+      - expr: '2*a/(1 + a^2*k^2)'
+        feedback: 'חסר הגורם $\frac{1}{\sqrt{2\pi}}$.'
+        misconception: MC-c0-fourier-prefactor
+    hints: ['חזרו לשיעור 0.4: התמרה של פונקציות פשוטות ויחס הרוחבים.']

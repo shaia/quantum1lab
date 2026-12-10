@@ -1,0 +1,21 @@
+# Terms first defined in lesson 7.4 (coherent states).
+- id: coherent-state
+  term: מצב קוהרנטי
+  en: coherent state
+  symbol: '\hat a\ket{\alpha}=\alpha\ket{\alpha}'
+  definition: >-
+    מצב עצמי של אופרטור ההשמדה, $\hat a\ket{\alpha}=\alpha\ket{\alpha}$ עם $\alpha$ מרוכב:
+    $\ket{\alpha}=e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}\ket{n}$. זה מצב היסוד מוזז במרחב הפאזה, עם
+    $\langle\hat x\rangle=\sqrt{2\hbar/(m\omega)}\,\mathrm{Re}\,\alpha$, $\langle\hat p\rangle=\sqrt{2m\hbar\omega}\,\mathrm{Im}\,\alpha$
+    ו-$\Delta x\,\Delta p=\hbar/2$. בזמן $\alpha\to\alpha e^{-i\omega t}$, והמרכז נע במסלול הקלאסי.
+  reject: []
+  lesson: '7.4'
+- id: poisson-distribution
+  term: התפלגות פואסון
+  en: Poisson distribution
+  symbol: 'P(n)=e^{-\lambda}\frac{\lambda^n}{n!}'
+  definition: >-
+    התפלגות בדידה על $n=0,1,2,\dots$ עם $P(n)=e^{-\lambda}\lambda^n/n!$, שבה הממוצע והשונות שווים ל-$\lambda$. במצב
+    קוהרנטי מספר הקוונטים מתפלג כך עם $\lambda=|\alpha|^2$, ולכן $\Delta n=|\alpha|$.
+  reject: ['התפלגות פויסון']
+  lesson: '7.4'

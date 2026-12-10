@@ -1,0 +1,30 @@
+# Terms first defined in lesson 0.3 (Gaussian integrals and the delta function).
+- id: gaussian-integral
+  term: אינטגרל גאוסי
+  en: Gaussian integral
+  symbol: '\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt{\pi/a}'
+  definition: >-
+    $\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac{\pi}{a}}$ עבור $a>0$. ממנו, בגזירה לפי $a$ ובהשלמה לריבוע:
+    $\int x^2e^{-ax^2}dx=\frac{1}{2a}\sqrt{\frac\pi a}$ ו-$\int e^{-ax^2+bx}dx=\sqrt{\frac\pi a}\,e^{b^2/4a}$,
+    גם עבור $b$ מרוכב.
+  reject: []
+  lesson: '0.3'
+- id: dirac-delta
+  term: פונקציית הדלתא של דיראק
+  en: Dirac delta function
+  symbol: '\delta(x)'
+  definition: >-
+    הגבול של משפחת פונקציות צרות $\delta_\varepsilon$ שהאינטגרל של כל אחת מהן $1$ וכל השטח שלהן מתרכז ליד $0$
+    כש-$\varepsilon\to0$, למשל $\frac{1}{\varepsilon\sqrt\pi}e^{-x^2/\varepsilon^2}$. היא מוגדרת דרך
+    האינטגרלים שלה: $\int f(x)\,\delta(x)\,dx=f(0)$ לכל $f$ רציפה. יחידותיה $1/[x]$.
+  reject: ['פונקצית דלתא']
+  lesson: '0.3'
+- id: sifting-property
+  term: תכונת הסינון
+  en: sifting property
+  symbol: '\int f(x)\,\delta(x-c)\,dx=f(c)'
+  definition: >-
+    $\int_a^bf(x)\,\delta(x-c)\,dx=f(c)$ לכל $f$ רציפה ב-$c$, כש-$a<c<b$ (ואפס כש-$c$ מחוץ ל-$[a,b]$). ממנה
+    $\delta(g(x))=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}$ על השורשים הפשוטים של $g$, ו-$\int f\,\delta'(x-c)\,dx=-f'(c)$.
+  reject: []
+  lesson: '0.3'

@@ -1,0 +1,309 @@
+# Lesson 1.4 — matter waves: de Broglie's hypothesis.
+# Objectives (src/course.ts):
+#   OBJ-1.4-1  compute de Broglie wavelengths of various particles; when are wave effects noticeable
+#   OBJ-1.4-2  the Davisson-Germer experiment and the Bragg condition as evidence for matter waves
+#   OBJ-1.4-3  a de Broglie standing wave explains Bohr's quantisation condition
+# lambda = hc / sqrt(2 mc^2 K) (non-relativistic); 54 eV electrons: lambda = 0.166895 nm.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.4-electron-100ev
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: basic
+    prompt: >-
+      מהו אורך הגל של דה-ברויי של אלקטרון עם אנרגיה קינטית $100\ \mathrm{eV}$? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+      תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 0.122642394329
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $pc=\sqrt{2m_ec^2K}=\sqrt{2\cdot510999\cdot100}\ \mathrm{eV}=10109\ \mathrm{eV}$, ו-$\lambda=\frac{hc}{pc}\approx0.123\ \mathrm{nm}$:
+      כמו המרחקים בין אטומים בגביש.
+    wrongFeedback: '$\lambda=\frac{h}{p}$ עם $p=\sqrt{2mK}$. כפלו מונה ומכנה ב-$c$: $\lambda=\frac{hc}{\sqrt{2mc^2K}}$.'
+    commonWrong:
+      - value: 12.3984
+        feedback: >-
+          זה $\frac{hc}{K}$, אורך הגל של פוטון באנרגיה $100\ \mathrm{eV}$. לאלקטרון $p=\sqrt{2mK}$, לא $\frac{K}{c}$.
+        misconception: MC-c1-photon-formula-for-matter
+      - value: 0.0195191764629
+        feedback: 'השתמשתם ב-$\hbar c$. $\lambda=\frac{h}{p}$, ו-$\frac{\hbar}{p}$ הוא $\frac{\lambda}{2\pi}$.'
+        misconception: MC-c1-hbar-for-h
+
+  - id: Q-1.4-wavelength-formula
+    type: expr
+    objectives: [OBJ-1.4-1]
+    level: basic
+    prompt: >-
+      כתבו את אורך הגל של דה-ברויי של חלקיק לא-יחסותי במסה $m$ עם אנרגיה קינטית $E$ (בעזרת h, m, E).
+    answer: 'h/sqrt(2*m*E)'
+    answerTex: '$\lambda=\frac{h}{\sqrt{2mE}}$'
+    variables: [h, m, E]
+    domain: [0.5, 2]
+    correctFeedback: 'נכון. $E=\frac{p^2}{2m}$, ולכן $p=\sqrt{2mE}$ ו-$\lambda=\frac hp$. אורך הגל יורד כמו $E^{-1/2}$.'
+    wrongFeedback: 'התחילו מ-$\lambda=\frac{h}{p}$ והביעו את $p$ דרך האנרגיה הקינטית $E=\frac{p^2}{2m}$.'
+    commonWrong:
+      - expr: 'h/sqrt(m*E)'
+        feedback: 'מ-$E=\frac{p^2}{2m}$ יוצא $p^2=2mE$; חסר הגורם $2$.'
+      - expr: 'h/(2*m*E)'
+        feedback: '$p=\sqrt{2mE}$, עם שורש. בדקו יחידות: $2mE$ הוא תנע בריבוע.'
+
+  - id: Q-1.4-baseball
+    type: twotier
+    objectives: [OBJ-1.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      כדור בייסבול במסה $0.145\ \mathrm{kg}$ נע במהירות $40\ \mathrm{m/s}$. נכון או לא נכון: אי אפשר לראות בו עקיפה או
+      התאבכות בשום ניסוי מעשי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\lambda=\frac{h}{mv}=\frac{6.626\times10^{-34}}{0.145\cdot40}\ \mathrm{m}\approx1.1\times10^{-34}\ \mathrm{m}$, קטן פי
+          $10^{19}$ מגרעין אטום.
+      - text: לא נכון
+        feedback: >-
+          זווית העקיפה היא בערך $\frac{\lambda}{d}$; עם $\lambda\sim10^{-34}\ \mathrm{m}$ אין סדק או סריג שיתנו זווית מדידה.
+    reasons:
+      - text: 'יש לו אורך גל, $\lambda=\frac{h}{mv}\approx10^{-34}\ \mathrm{m}$, אבל הוא קטן בעשרות סדרי גודל מכל פתח שאפשר לבנות'
+        correct: true
+        feedback: 'בדיוק. תופעות גליות ניכרות רק כש-$\lambda$ משתווה לגודל המכשול או הפתח.'
+      - text: 'לגופים מקרוסקופיים אין אורך גל כלל'
+        feedback: >-
+          ההשערה של דה-ברויי חלה על כל גוף עם תנע. ההבדל כמותי: $\lambda$ זעיר. עקיפה נמדדה גם במולקולות של $60$ אטומי פחמן.
+        misconception: MC-c1-macroscopic-no-wavelength
+      - text: 'הכדור עשוי מאטומים רבים, והגלים שלהם מבטלים זה את זה'
+        feedback: 'לגוף שלם יש אורך גל של התנע הכולל שלו, $\frac{h}{p}$. מה שקטן כאן הוא $\lambda$, לא שהגלים מתבטלים.'
+        misconception: MC-c1-macroscopic-no-wavelength
+
+  - id: Q-1.4-bragg-angle
+    type: numeric
+    objectives: [OBJ-1.4-2]
+    level: basic
+    prompt: >-
+      אלקטרונים עם אורך גל $\lambda=0.166895\ \mathrm{nm}$ מוחזרים ממישורי גביש שהמרחק ביניהם $d=0.0910\ \mathrm{nm}$. באיזו
+      זווית בין הקרן הפוגעת למישורים מתקבל שיא בראג מסדר ראשון? תשובה במעלות, שלוש ספרות משמעותיות.
+    answer: 66.4922845315
+    unit: °
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\sin\theta=\frac{\lambda}{2d}=0.917$, ו-$\theta\approx66.5^\circ$. זה אחד מתיאורי ניסוי דייוויסון-גרמר: אלקטרונים של
+      $54\ \mathrm{eV}$ על מישורי ניקל.
+    wrongFeedback: 'תנאי בראג: $2d\sin\theta=n\lambda$ עם $n=1$, ו-$\theta$ ביחס למישורים.'
+    commonWrong:
+      - value: 23.5077154685
+        feedback: 'זו הזווית מהאנך למישורים. בתנאי בראג $\theta$ נמדדת מהמישורים עצמם, ו-$90^\circ-23.5^\circ=66.5^\circ$.'
+        misconception: MC-c1-bragg-angle-from-normal
+
+  - id: Q-1.4-standing-wave-why
+    type: mc
+    objectives: [OBJ-1.4-3]
+    qualitative: true
+    level: basic
+    prompt: 'דה-ברויי הציע שבמסלול בוהר מותר נכנס מספר שלם של אורכי גל. מה הנימוק?'
+    choices:
+      - text: 'אחרת הגל אינו חוזר לעצמו באותה פאזה אחרי הקפה, ואחרי הקפות רבות הוא מבטל את עצמו בהתאבכות הורסת'
+        correct: true
+        feedback: >-
+          נכון. רק כש-$2\pi r=n\lambda$ הגל על המעגל הוא גל עומד יציב, כמו מיתר שאורכו מספר שלם של חצאי גל.
+      - text: 'היקף המסלול חייב להיות אורך גל אחד בדיוק'
+        feedback: 'זה המקרה $n=1$ בלבד. במסלול ה-$n$-י נכנסים $n$ אורכי גל: $2\pi r_n=n\lambda_n$.'
+        misconception: MC-c1-one-wavelength-per-orbit
+      - text: 'כדי שהאלקטרון לא יקרין, כפי שבוהר דרש'
+        feedback: >-
+          בוהר הניח את היעדר הקרינה; דה-ברויי לא הסביר אותה. הגל העומד מסביר את תנאי הקוונטיזציה $mvr=n\hbar$, לא את
+          היציבות מפני קרינה.
+      - text: 'כי אורך הגל של אלקטרון קבוע, ולכן הרדיוסים חייבים להיות כפולות שלו'
+        feedback: '$\lambda=\frac{h}{mv}$ תלוי במהירות, שונה בכל מסלול: $\lambda_n=2\pi na_0$.'
+
+  - id: Q-1.4-energy-scaling
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: mid
+    prompt: >-
+      האנרגיה הקינטית של אלקטרון לא-יחסותי גדלה פי 4. פי כמה משתנה אורך הגל של דה-ברויי שלו? תשובה מדויקת (למשל בכתיב
+      1/3 או 0.7).
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: 'נכון. $\lambda=\frac{h}{\sqrt{2mK}}\propto K^{-1/2}$, ולכן $4^{-1/2}=\frac12$.'
+    wrongFeedback: '$\lambda=\frac{h}{p}$ ו-$p=\sqrt{2mK}$: באיזו חזקה של $K$ תלוי $\lambda$?'
+    commonWrong:
+      - value: 0.25
+        feedback: 'זו התלות של פוטון, $\lambda=\frac{hc}{E}$. לחלקיק בעל מסה $p\propto\sqrt K$, ולכן $\lambda\propto K^{-1/2}$.'
+        misconception: MC-c1-photon-formula-for-matter
+      - value: 2
+        feedback: 'אנרגיה גבוהה יותר פירושה תנע גדול יותר, ולכן אורך גל קצר יותר, לא ארוך.'
+
+  - id: Q-1.4-which-diffracts
+    type: mc
+    objectives: [OBJ-1.4-1, OBJ-1.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      גביש שבו המרחק בין המישורים $d=0.2\ \mathrm{nm}$ משמש כסריג עקיפה. עבור איזה מהבאים יתקבלו שיאי בראג בזוויות
+      מדידות?
+    choices:
+      - text: 'נייטרונים תרמיים, עם אנרגיה קינטית $0.0253\ \mathrm{eV}$'
+        correct: true
+        feedback: >-
+          נכון. $\lambda=\frac{hc}{\sqrt{2m_nc^2K}}=\frac{1239.84}{\sqrt{2\cdot939.565\times10^6\cdot0.0253}}\ \mathrm{nm}\approx0.180\ \mathrm{nm}$,
+          קרוב ל-$d$. עקיפת נייטרונים היא כלי מרכזי לחקר גבישים.
+      - text: 'חלקיקי אלפא של $5\ \mathrm{MeV}$'
+        feedback: >-
+          $\lambda\approx6.4\ \mathrm{fm}$, קטן פי $3\times10^4$ מ-$d$: $\sin\theta=\frac{\lambda}{2d}$ זעיר, והשיאים צמודים לקרן
+          הישירה. אלפא כאלה מתפזרים מגרעינים, לא מגבישים.
+      - text: 'גרגר אבק במסה $1\ \mu\mathrm{g}$ במהירות $1\ \mathrm{mm/s}$'
+        feedback: >-
+          יש לו אורך גל, אבל $\lambda=\frac{h}{mv}\approx6.6\times10^{-22}\ \mathrm{m}$, קטן בעשרות סדרי גודל מ-$d$: אין שום
+          זווית מדידה.
+      - text: 'פוטונים של $1\ \mathrm{eV}$ (אינפרא-אדום)'
+        feedback: >-
+          $\lambda=1240\ \mathrm{nm}$, הרבה יותר מ-$2d=0.4\ \mathrm{nm}$: למשוואה $2d\sin\theta=\lambda$ אין פתרון. לגבישים
+          צריך קרני רנטגן.
+
+  - id: Q-1.4-davisson-germer-angle
+    type: numeric
+    objectives: [OBJ-1.4-1, OBJ-1.4-2]
+    level: mid
+    prompt: >-
+      בניסוי דייוויסון-גרמר אלקטרונים של $54\ \mathrm{eV}$ פוגעים ניצבת בפני גביש ניקל, שבהם שורות האטומים במרחק
+      $D=0.215\ \mathrm{nm}$. באיזו זווית $\phi$ מהכיוון הניצב לפני השטח צפוי שיא העקיפה מסדר ראשון? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$
+      וב-$m_ec^2=0.510999\ \mathrm{MeV}$. תשובה במעלות, שלוש ספרות משמעותיות.
+    answer: 50.9190955196
+    unit: °
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\lambda=\frac{1239.84}{\sqrt{2\cdot510999\cdot54}}=0.1669\ \mathrm{nm}$, ו-$\sin\phi=\frac{\lambda}{D}=0.776$, $\phi\approx50.9^\circ$.
+      דייוויסון וגרמר מדדו שיא בכ-$50^\circ$.
+    wrongFeedback: >-
+      חשבו את $\lambda$ של דה-ברויי, ואז תנאי הסריג לשורות על פני השטח: $D\sin\phi=n\lambda$.
+    commonWrong:
+      - value: 22.8380854038
+        feedback: >-
+          השתמשתם ב-$2D\sin\phi=\lambda$. שורות על פני השטח הן סריג עקיפה רגיל: הפרש הדרך הוא $D\sin\phi$.
+        misconception: MC-c1-grating-vs-bragg
+      - value: 39.0809044804
+        feedback: 'זו הזווית המשלימה, מפני השטח. השאלה על הזווית מהכיוון הניצב לפני השטח, שבו הקרן פוגעת.'
+        misconception: MC-c1-bragg-angle-from-normal
+
+  - id: Q-1.4-davisson-germer-evidence
+    type: twotier
+    objectives: [OBJ-1.4-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי דייוויסון-גרמר יש שיא חד בעוצמת הפיזור בזווית מסוימת, והזווית משתנה כשמשנים את אנרגיית האלקטרונים. נכון או
+      לא נכון: התוצאה מתיישבת גם עם תמונה של כדורים קטנים שמוחזרים מאטומי הגביש.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. כדורים שמוחזרים מאטומים היו נותנים התפלגות חלקה בזווית. שיא חד שזז עם האנרגיה בדיוק לפי $\sin\phi=\frac{h}{D\sqrt{2mK}}$
+          הוא סימן של התאבכות.
+      - text: נכון
+        feedback: >-
+          התפלגות של חלקיקים שמוחזרים מאטומים אינה מייצרת שיא חד שזווית שלו נקבעת על ידי $\frac{h}{p}$ ומרחקי הסריג. השיא
+          הוא התאבכות של גלים משורות אטומים רבות.
+    reasons:
+      - text: 'הזווית של השיא מקיימת $D\sin\phi=\lambda$ עם $\lambda=\frac{h}{p}$, ומשתנה עם האנרגיה כמו $K^{-1/2}$, כמו בעקיפת קרני רנטגן מאותו גביש'
+        correct: true
+        feedback: 'בדיוק. אותו גביש, אותה גאומטריה, ואורך הגל של דה-ברויי במקום אורך הגל של קרני הרנטגן.'
+      - text: 'האלקטרונים מאבדים אנרגיה בגביש, ולכן הזווית משתנה'
+        feedback: 'השיא הוא בפיזור אלסטי: אנרגיית האלקטרונים המפוזרים שווה לאנרגיה הפוגעת. הזווית נקבעת על ידי $\lambda$ והסריג.'
+      - text: 'אלקטרון עובר בכמה שורות אטומים בבת אחת, כי הוא מתפצל'
+        feedback: 'כל גלאי מוצא אלקטרון שלם. מה שמגיע מכל השורות ומתאבך הוא הגל, והאלקטרון נרשם בנקודה אחת.'
+
+  - id: Q-1.4-bohr-from-de-broglie
+    type: rank
+    objectives: [OBJ-1.4-3]
+    level: mid
+    prompt: 'הראו שתנאי הגל העומד של דה-ברויי שקול לתנאי הקוונטיזציה של בוהר.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון. שני השלבים הראשונים אפשר לכתוב בכל סדר.'
+    items:
+      - id: debroglie
+        label: 'לאלקטרון במסלול יש אורך גל $\lambda=\frac{h}{p}=\frac{h}{mv}$.'
+      - id: circle
+        label: 'גל עומד על מעגל: ההיקף הוא מספר שלם של אורכי גל, $2\pi r=n\lambda$.'
+      - id: substitute
+        label: 'מציבים את $\lambda$: $2\pi r=\frac{nh}{mv}$.'
+      - id: bohr
+        label: 'מסדרים: $mvr=\frac{nh}{2\pi}=n\hbar$, התנאי של בוהר.'
+    order: [[debroglie, circle], substitute, bohr]
+    correctFeedback: >-
+      נכון. הנחה שבוהר הוסיף בלי נימוק מקבלת פירוש גלי: תנע זוויתי מקוונטט כי הגל של האלקטרון חייב להיסגר על עצמו.
+    wrongFeedback: 'מתחילים משני הנתונים (אורך הגל ותנאי הסגירה), מציבים אחד בשני, ומזהים את התנע הזוויתי.'
+
+  - id: Q-1.4-orbit-wavelength
+    type: numeric
+    objectives: [OBJ-1.4-3]
+    level: mid
+    prompt: >-
+      לפי התמונה של דה-ברויי, מהו אורך הגל של אלקטרון במסלול $n=2$ של המימן, שרדיוסו $r_2=4a_0$ עם $a_0=0.0529177\ \mathrm{nm}$?
+      תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 0.664983430259
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $2\pi r_2=2\lambda$, ולכן $\lambda=\pi r_2=4\pi a_0\approx0.665\ \mathrm{nm}$. בדיקה: $v_2=\frac{\alpha c}{2}$ נותן
+      $\frac{h}{m_ev_2}=\frac{2hc}{m_ec^2\alpha}$, אותו מספר.
+    wrongFeedback: 'במסלול ה-$n$-י נכנסים $n$ אורכי גל: $\lambda=\frac{2\pi r_n}{n}$.'
+    commonWrong:
+      - value: 1.32996686052
+        feedback: 'זה כל היקף המסלול. ב-$n=2$ נכנסים בו שני אורכי גל.'
+        misconception: MC-c1-one-wavelength-per-orbit
+
+  - id: Q-1.4-electron-microscope
+    type: numeric
+    objectives: [OBJ-1.4-1]
+    level: exam
+    prompt: >-
+      במיקרוסקופ אלקטרונים האלקטרונים מואצים לאנרגיה קינטית $K=100\ \mathrm{keV}$. חשבו את אורך הגל של דה-ברויי שלהם,
+      עם הקשר היחסותי בין תנע לאנרגיה ($m_ec^2=0.510999\ \mathrm{MeV}$, $hc=1239.84\ \mathrm{eV\,nm}$). תשובה ב-pm, שלוש ספרות
+      משמעותיות.
+    answer: 3.70143052478
+    unit: pm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $(pc)^2=(K+m_ec^2)^2-(m_ec^2)^2=K^2+2Km_ec^2$, $pc=335\ \mathrm{keV}$, ו-$\lambda=\frac{hc}{pc}\approx3.70\ \mathrm{pm}$, קטן
+      פי כ-$50$ ממרחקים בין אטומים: זה כוח ההפרדה של המיקרוסקופ.
+    wrongFeedback: '$E=K+m_ec^2$ ו-$E^2=(pc)^2+(m_ec^2)^2$. מצאו את $pc$ ואז $\lambda=\frac{hc}{pc}$.'
+    commonWrong:
+      - value: 3.87829303777
+        feedback: >-
+          זו התוצאה הלא-יחסותית, $pc=\sqrt{2Km_ec^2}$. ב-$K\approx0.2\,m_ec^2$ התיקון $K^2$ מקטין את $\lambda$ בכ-$5\%$.
+        misconception: MC-c1-nonrelativistic-at-high-energy
+      - value: 12.3984
+        feedback: 'זה $\frac{hc}{K}$, כאילו $pc=K$ כמו לפוטון. זה נכון רק בגבול $K\gg m_ec^2$.'
+        misconception: MC-c1-photon-formula-for-matter
+
+  - id: Q-1.4-wavelength-grows-with-n
+    type: twotier
+    objectives: [OBJ-1.4-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: בתמונה של דה-ברויי לאטום המימן, אורך הגל של האלקטרון גדל עם מספר המסלול $n$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\lambda_n=\frac{2\pi r_n}{n}=\frac{2\pi n^2a_0}{n}=2\pi na_0$, כלומר $\lambda_n\propto n$, בהתאמה ל-$v_n=\frac{\alpha c}{n}$
+          שקטנה עם $n$.
+      - text: לא נכון
+        feedback: >-
+          $\lambda=\frac{h}{mv}$, והמהירות במסלולי בוהר קטנה כמו $\frac1n$. במסלול $n=1$: $\lambda=2\pi a_0=0.332\ \mathrm{nm}$; ב-$n=2$:
+          $0.665\ \mathrm{nm}$.
+        misconception: MC-c1-one-wavelength-per-orbit
+    reasons:
+      - text: 'ההיקף $2\pi n^2a_0$ מכיל $n$ אורכי גל, ולכן $\lambda_n=2\pi na_0$; זה מתאים ל-$\lambda=\frac{h}{mv}$ עם $v_n\propto\frac1n$'
+        correct: true
+        feedback: 'בדיוק. שתי הדרכים, מתנאי הגל העומד וממהירות המסלול, נותנות אותו אורך גל: זו העקביות של התמונה.'
+      - text: 'בכל מסלול ההיקף הוא אורך גל אחד, וההיקף גדל עם $n$'
+        feedback: 'התוצאה הייתה $\lambda_n=2\pi n^2a_0$, שאינה מתאימה ל-$\frac{h}{mv_n}$. במסלול ה-$n$-י נכנסים $n$ אורכי גל.'
+        misconception: MC-c1-one-wavelength-per-orbit
+      - text: 'האנרגיה הקינטית גדלה עם $n$, ולכן גם אורך הגל'
+        feedback: >-
+          האנרגיה הקינטית $\frac{13.6\ \mathrm{eV}}{n^2}$ קטנה עם $n$ (האנרגיה הכוללת גדלה). וגם אילו גדלה, אורך הגל היה
+          מתקצר, לא מתארך.
+        misconception: MC-c1-photon-formula-for-matter

@@ -1,0 +1,41 @@
+# Terms first defined in lesson 3.1 (the postulates: states, observables, measurement).
+- id: postulates
+  term: הנחות היסוד
+  en: postulates of quantum mechanics
+  definition: >-
+    הכללים שמחברים את המתמטיקה של מרחב המצבים למדידות: (1) מצב של מערכת הוא וקטור מנורמל $\ket{\psi}$ במרחב
+    הילברט, עד כדי פאזה גלובלית; (2) כל גודל נצפה מיוצג באופרטור הרמיטי $\hat A$; (3) תוצאה של מדידה של $\hat A$
+    היא אחד מהערכים העצמיים שלו; (4) ההסתברות של כל ערך עצמי נתונה בכלל בורן; (5) אחרי המדידה המצב קורס
+    להיטל המנורמל על המרחב העצמי של התוצאה; (6) בין מדידות המצב מתפתח לפי משוואת שרדינגר. ההנחות אינן מוכחות:
+    הן נבחנות מול הניסוי.
+  reject: []
+  lesson: '3.1'
+- id: observable
+  term: גודל נצפה
+  en: observable
+  symbol: '\hat A=\hat A^\dagger'
+  definition: >-
+    גודל פיסיקלי שאפשר למדוד (אנרגיה, רכיב של ספין, מקום), שמיוצג באופרטור הרמיטי $\hat A$. בגלל ההרמיטיות
+    הערכים העצמיים ממשיים, ויש בסיס אורתונורמלי של וקטורים עצמיים, ולכן $\hat A=\sum_a a\,\hat P_a$, כאשר
+    $\hat P_a$ ההיטל על המרחב העצמי של $a$.
+  reject: []
+  lesson: '3.1'
+- id: born-rule
+  term: כלל בורן
+  en: Born rule
+  symbol: 'P(a)=\braket{\psi|\hat P_a|\psi}'
+  definition: >-
+    ההסתברות שמדידה של $\hat A$ במצב המנורמל $\ket{\psi}$ תיתן את הערך העצמי $a$ היא
+    $P(a)=\braket{\psi|\hat P_a|\psi}=\sum_k|\braket{a_k|\psi}|^2$, כאשר $\{\ket{a_k}\}$ בסיס אורתונורמלי של המרחב
+    העצמי של $a$. בלי ניוון זה $|\braket{a|\psi}|^2$: ריבוע הערך המוחלט של האמפליטודה.
+  reject: []
+  lesson: '3.1'
+- id: state-collapse
+  term: קריסת המצב
+  en: state collapse (projection postulate)
+  symbol: '\ket{\psi}\mapsto\frac{\hat P_a\ket{\psi}}{\lVert\hat P_a\ket{\psi}\rVert}'
+  definition: >-
+    הנחת היסוד שלפיה מיד אחרי מדידה של $\hat A$ שנתנה את $a$ המצב הוא ההיטל המנורמל של המצב הקודם על המרחב
+    העצמי של $a$. לכן מדידה חוזרת מיד נותנת שוב $a$ בוודאות, ומדידה של גודל אחר מתחילה מהמצב החדש.
+  reject: []
+  lesson: '3.1'

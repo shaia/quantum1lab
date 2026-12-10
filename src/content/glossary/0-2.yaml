@@ -1,0 +1,36 @@
+# Terms first defined in lesson 0.2 (continuous probability).
+- id: probability-density
+  term: צפיפות הסתברות
+  en: probability density
+  symbol: '\rho(x)'
+  definition: >-
+    פונקציה $\rho(x)\ge0$ שההסתברות למצוא ערך בקטע היא האינטגרל שלה: $P(a<x<b)=\int_a^b\rho(x)\,dx$. היחידות
+    שלה $1/[x]$, והיא יכולה להיות גדולה מ-1; ההסתברות לערך בודד היא אפס.
+  reject: []
+  lesson: '0.2'
+- id: normalisation
+  term: נרמול
+  en: normalisation (of a density)
+  definition: >-
+    הדרישה שההסתברות הכוללת תהיה 1: $\int_{-\infty}^{\infty}\rho(x)\,dx=1$. לצפיפות לא מנורמלת $\rho_0$
+    מוצאים את קבוע הנרמול $C=1/\int\rho_0\,dx$.
+  reject: []
+  lesson: '0.2'
+- id: mean
+  term: ממוצע
+  en: mean (expectation of a distribution)
+  symbol: '\langle x\rangle'
+  definition: >-
+    הממוצע המשוקלל של התוצאות: $\langle x\rangle=\int x\,\rho(x)\,dx$ להתפלגות רציפה, $\langle x\rangle=\sum_ix_ip_i$
+    לבדידה; ובאותו אופן $\langle f(x)\rangle=\int f(x)\rho(x)\,dx$. הממוצע אינו בהכרח תוצאה אפשרית.
+  reject: []
+  lesson: '0.2'
+- id: standard-deviation
+  term: סטיית תקן
+  en: standard deviation
+  symbol: '\sigma=\sqrt{\langle x^2\rangle-\langle x\rangle^2}'
+  definition: >-
+    מדד הפיזור של התפלגות: $\sigma^2=\langle(x-\langle x\rangle)^2\rangle=\langle x^2\rangle-\langle x\rangle^2$
+    (השונות), ו-$\sigma$ השורש החיובי שלה, ביחידות של $x$. $\sigma=0$ אם ורק אם כל ההסתברות מרוכזת בערך אחד.
+  reject: []
+  lesson: '0.2'

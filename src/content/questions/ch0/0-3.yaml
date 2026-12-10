@@ -1,0 +1,451 @@
+# Lesson 0.3 — Gaussian integrals and the Dirac delta function.
+# Objectives (src/course.ts):
+#   OBJ-0.3-1  Gaussian integral and its moments, completing the square with a complex coefficient
+#   OBJ-0.3-2  the delta function as a limit of narrow functions; the sifting property
+#   OBJ-0.3-3  integrals with a delta of a function and with a derivative of a delta
+# No Fourier transform here (lesson 0.4). Keys recomputed in screens/tools/recompute-ch0.py.
+chapter: 0
+questions:
+  - id: Q-0.3-gauss-basic
+    type: expr
+    objectives: [OBJ-0.3-1]
+    level: basic
+    prompt: 'חשבו את $\int_{-\infty}^{\infty}e^{-ax^2}\,dx$ עבור $a>0$ (בעזרת a ו-pi).'
+    answer: 'sqrt(pi/a)'
+    answerTex: '$\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac{\pi}{a}}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. הריבוע של האינטגרל הוא $\iint e^{-a(x^2+y^2)}dx\,dy=\int_0^{2\pi}\!\int_0^\infty e^{-ar^2}r\,dr\,d\theta=\frac{\pi}{a}$,
+      והאינטגרל הוא השורש. בדיקה: $a$ גדול, גאוסיאן צר, אינטגרל קטן.
+    wrongFeedback: 'הציבו $u=\sqrt a\,x$ כדי להגיע ל-$\int e^{-u^2}du=\sqrt\pi$.'
+    commonWrong:
+      - expr: 'pi/a'
+        feedback: >-
+          $\frac\pi a$ הוא הריבוע של האינטגרל, האינטגרל הכפול במישור. בדיקת יחידות: ל-$a$ יחידות $1/[x]^2$, ולאינטגרל
+          צריכות להיות יחידות $[x]$.
+        misconception: MC-c0-gaussian-no-sqrt
+      - expr: 'sqrt(pi*a)'
+        feedback: >-
+          ככל ש-$a$ גדל הגאוסיאן צר יותר, ולכן השטח קטן: $a$ במכנה. בהצבה $u=\sqrt ax$, $dx=\frac{du}{\sqrt a}$.
+        misconception: MC-c0-gaussian-width-scaling
+    hints: ['$\int_{-\infty}^\infty e^{-u^2}du=\sqrt\pi$.']
+
+  - id: Q-0.3-gauss-normalise
+    type: expr
+    objectives: [OBJ-0.3-1]
+    level: basic
+    prompt: >-
+      מצאו את $C>0$ כך ש-$\rho(x)=Ce^{-(x-x_0)^2/b^2}$ תהיה צפיפות הסתברות מנורמלת, כאשר $b>0$ ו-$x_0$ ממשי
+      (בעזרת b ו-pi).
+    answer: '1/(b*sqrt(pi))'
+    answerTex: '$C=\frac{1}{b\sqrt\pi}$'
+    variables: [b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. ההזזה $u=x-x_0$ אינה משנה את האינטגרל, ו-$\int e^{-u^2/b^2}du=\sqrt{\pi b^2}=b\sqrt\pi$ (כאן $a=\frac{1}{b^2}$).
+      $C$ אינו תלוי ב-$x_0$.
+    wrongFeedback: 'זהו $a=\frac{1}{b^2}$ באינטגרל $\int e^{-au^2}du=\sqrt{\pi/a}$.'
+    commonWrong:
+      - expr: '1/(b*sqrt(2*pi))'
+        feedback: >-
+          זה הנרמול של $e^{-x^2/2b^2}$, הכתיב עם $2\sigma^2$. כאן במעריך $b^2$ בלי $2$, ו-$a=\frac1{b^2}$.
+        misconception: MC-c0-gaussian-width-convention
+      - expr: 'b*sqrt(pi)'
+        feedback: >-
+          $b\sqrt\pi$ הוא האינטגרל. כדי שהשטח יהיה $1$ מחלקים בו.
+        misconception: MC-c0-normalise-multiply
+    hints: ['הציבו $u=x-x_0$.']
+
+  - id: Q-0.3-gauss-width
+    type: twotier
+    objectives: [OBJ-0.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: כשמכפילים את $a$ פי $2$ בצפיפות המנורמלת $\sqrt{a/\pi}\,e^{-ax^2}$, סטיית התקן שלה קטנה פי $2$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\sigma=\frac{1}{\sqrt{2a}}$, ולכן הכפלת $a$ מקטינה את $\sigma$ פי $\sqrt2$ בלבד.
+      - text: נכון
+        feedback: >-
+          $\sigma=\frac{1}{\sqrt{2a}}$: עבור $a=1$, $\sigma\approx0.707$, ועבור $a=2$, $\sigma=0.5$. היחס $\sqrt2$, לא $2$.
+        misconception: MC-c0-gaussian-width-scaling
+    reasons:
+      - text: 'ב-$e^{-ax^2}$ המשתנה מופיע בצירוף $\sqrt a\,x$, ולכן כל רוחב פרופורציוני ל-$\frac{1}{\sqrt a}$'
+        correct: true
+        feedback: >-
+          בדיוק. ההצבה $u=\sqrt ax$ מעבירה כל גאוסיאן לגאוסיאן אחד, $e^{-u^2}$. רוחב בהצגה זו קבוע, ולכן ב-$x$ הוא
+          $\propto\frac{1}{\sqrt a}$.
+      - text: '$a$ מכפיל את $x^2$ במעריך, ולכן הרוחב פרופורציוני ל-$\frac1a$'
+        feedback: >-
+          $a$ מכפיל את $x^2$, לא את $x$: כדי לשמור על $ax^2$ קבוע מקטינים את $x$ פי $\sqrt a$ בלבד.
+        misconception: MC-c0-gaussian-width-scaling
+      - text: 'גובה השיא $\sqrt{a/\pi}$ גדל פי $\sqrt2$, ולכן הרוחב קטן פי $2$'
+        feedback: >-
+          הגובה אכן גדל פי $\sqrt2$, ומאחר שהשטח נשאר $1$, הרוחב קטן באותו יחס, $\sqrt2$, ולא פי $2$.
+        misconception: MC-c0-gaussian-width-scaling
+
+  - id: Q-0.3-sifting
+    type: numeric
+    objectives: [OBJ-0.3-2]
+    level: basic
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}(x^3+1)\,\delta(x+2)\,dx$. תשובה מדויקת (למשל בכתיב 1/2, -5 או 2sqrt(3)).
+    answer: -7
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\delta(x+2)=\delta(x-(-2))$ מתרכזת ב-$x=-2$: $(-2)^3+1=-7$.
+    wrongFeedback: 'מצאו היכן הארגומנט של הדלתא מתאפס, והציבו את הנקודה הזו ב-$x^3+1$.'
+    commonWrong:
+      - value: 9
+        feedback: >-
+          $2^3+1=9$: הצבתם $x=2$. הארגומנט $x+2$ מתאפס ב-$x=-2$.
+        misconception: MC-c0-delta-shift-sign
+      - value: 1
+        feedback: >-
+          $1$ הוא הערך ב-$x=0$. הדלתא המוזזת $\delta(x+2)$ בוררת את הערך ב-$x=-2$.
+        misconception: MC-c0-delta-shift-sign
+    hints: ['$\int f(x)\,\delta(x-c)\,dx=f(c)$.']
+
+  - id: Q-0.3-delta-units
+    type: mc
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: basic
+    prompt: 'אם $x$ נמדד במטרים, מהן היחידות של $\delta(x)$?'
+    choices:
+      - text: '$\mathrm{m^{-1}}$'
+        correct: true
+        feedback: >-
+          נכון. $\int\delta(x)\,dx=1$ חסר יחידות, ולכן ל-$\delta(x)$ יחידות $1/[x]$, כמו לצפיפות הסתברות. ממנה גם
+          $\delta(ax)=\frac{\delta(x)}{|a|}$.
+      - text: 'חסרת יחידות'
+        feedback: >-
+          אז $\int\delta(x)\,dx$ היה במטרים, ולא המספר $1$. דלתא היא צפיפות: כל השטח בנקודה.
+        misconception: MC-c0-density-unitless
+      - text: '$\mathrm{m}$'
+        feedback: 'אז $\int\delta\,dx$ היה ביחידות $\mathrm{m^2}$.'
+        misconception: MC-c0-density-unitless
+
+  - id: Q-0.3-delta-limit
+    type: multi
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סמנו את כל המשפחות $\delta_\varepsilon(x)$ שמתכנסות ל-$\delta(x)$ כש-$\varepsilon\to0^+$, כלומר
+      $\int\delta_\varepsilon(x)f(x)\,dx\to f(0)$ לכל $f$ רציפה וחסומה.
+    choices:
+      - text: '$\frac{1}{\varepsilon\sqrt\pi}e^{-x^2/\varepsilon^2}$'
+        correct: true
+        feedback: 'נכון: האינטגרל $1$ לכל $\varepsilon$, והשטח מתרכז ברוחב $\varepsilon$ סביב $0$.'
+      - text: '$\frac{1}{2\varepsilon}$ עבור $|x|<\varepsilon$, ואפס אחרת'
+        correct: true
+        feedback: >-
+          נכון: שטח $\frac{1}{2\varepsilon}\cdot2\varepsilon=1$. ממשפט הערך הממוצע, $\int\delta_\varepsilon f=\frac{1}{2\varepsilon}\int_{-\varepsilon}^\varepsilon f\to f(0)$.
+      - text: '$\frac{\varepsilon}{\pi(x^2+\varepsilon^2)}$'
+        correct: true
+        feedback: >-
+          נכון: $\int\frac{\varepsilon\,dx}{\pi(x^2+\varepsilon^2)}=\frac1\pi\left[\arctan\frac x\varepsilon\right]_{-\infty}^{\infty}=1$,
+          והשיא בגובה $\frac{1}{\pi\varepsilon}$ ברוחב $\varepsilon$. הזנבות ארוכים, אבל השטח שבהם מחוץ לכל קטע קבוע שואף לאפס.
+      - text: '$e^{-x^2/\varepsilon^2}$'
+        feedback: >-
+          הגובה ב-$0$ הוא $1$, אבל השטח $\varepsilon\sqrt\pi\to0$: הגבול הוא $0\cdot f(0)=0$. חסר הגורם
+          $\frac{1}{\varepsilon\sqrt\pi}$.
+        misconception: MC-c0-delta-height-one
+      - text: '$\frac{1}{\varepsilon}$ עבור $|x|<\varepsilon$, ואפס אחרת'
+        feedback: >-
+          השטח $\frac1\varepsilon\cdot2\varepsilon=2$, ולכן הגבול $2\delta(x)$. הנרמול חשוב, לא רק הצמצום.
+        misconception: MC-c0-delta-height-one
+
+  - id: Q-0.3-sifting-range
+    type: twotier
+    objectives: [OBJ-0.3-2]
+    qualitative: true
+    level: mid
+    prompt: 'נכון או לא נכון: $\int_2^5x^2\,\delta(x-1)\,dx=1$.'
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. האינטגרל $0$: הנקודה $x=1$ אינה בתחום $[2,5]$.'
+      - text: נכון
+        feedback: >-
+          תכונת הסינון נותנת $f(1)$ רק כשהנקודה $1$ בתוך תחום האינטגרציה. ב-$[2,5]$ הדלתא מתאפסת בכל מקום.
+        misconception: MC-c0-sifting-outside-range
+    reasons:
+      - text: 'כל השטח של $\delta(x-1)$ מרוכז ב-$x=1$, מחוץ לקטע $[2,5]$'
+        correct: true
+        feedback: >-
+          בדיוק. עבור $\delta_\varepsilon$ צרה מספיק ($\varepsilon<1$), $\delta_\varepsilon(x-1)=0$ בכל $[2,5]$,
+          ולכן האינטגרל $0$ עוד לפני הגבול.
+      - text: 'תכונת הסינון נותנת תמיד $f(c)=1^2$'
+        feedback: >-
+          $\int_a^bf\,\delta(x-c)\,dx=f(c)$ רק כש-$a<c<b$. על כל הישר זה היה $1$.
+        misconception: MC-c0-sifting-outside-range
+      - text: 'האינטגרל של דלתא הוא תמיד $1$'
+        feedback: >-
+          $\int\delta=1$ על תחום שמכיל את הקוץ. על תחום שלא מכיל אותו האינטגרל $0$.
+        misconception: MC-c0-sifting-outside-range
+
+  - id: Q-0.3-second-moment
+    type: expr
+    objectives: [OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      חשבו את $\langle x^2\rangle$ עבור הצפיפות המנורמלת $\rho(x)=\sqrt{\frac a\pi}\,e^{-ax^2}$, $a>0$ (בעזרת a).
+    answer: '1/(2*a)'
+    answerTex: '$\langle x^2\rangle=\frac{1}{2a}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. גזירה לפי $a$ של $\int e^{-ax^2}dx=\sqrt{\pi}\,a^{-1/2}$ נותנת $\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$,
+      וכפל ב-$\sqrt{a/\pi}$ נותן $\frac{1}{2a}$. לכן $\sigma=\frac{1}{\sqrt{2a}}$.
+    wrongFeedback: 'גזרו את $\int e^{-ax^2}dx=\sqrt{\pi/a}$ לפי $a$: $-\frac{d}{da}$ מוריד $x^2$.'
+    commonWrong:
+      - expr: '1/a'
+        feedback: >-
+          חסר הגורם $\frac12$ מגזירת $a^{-1/2}$. עם $a=\frac{1}{2\sigma^2}$ צריך לצאת $\sigma^2$, ו-$\frac1a=2\sigma^2$.
+        misconception: MC-c0-gaussian-width-convention
+      - expr: 'sqrt(pi)/(2*a^(3/2))'
+        feedback: >-
+          זה $\int x^2e^{-ax^2}dx$ בלי גורם הנרמול $\sqrt{a/\pi}$ של הצפיפות.
+        misconception: MC-c0-normalise-multiply
+    hints: ['$\int x^2e^{-ax^2}dx=-\frac{d}{da}\int e^{-ax^2}dx$.']
+
+  - id: Q-0.3-moment-derivation
+    type: rank
+    objectives: [OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      גזירה: $\int_{-\infty}^{\infty}x^2e^{-ax^2}\,dx=\frac{\sqrt\pi}{2}a^{-3/2}$ עבור $a>0$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: start
+        label: 'נקודת המוצא: $I(a)=\int_{-\infty}^{\infty}e^{-ax^2}dx=\sqrt\pi\,a^{-1/2}$ לכל $a>0$.'
+      - id: diff
+        label: 'גוזרים את שני האגפים לפי $a$; משמאל גוזרים בתוך האינטגרל (מותר, כי האינטגרנד ונגזרתו דועכים מהר).'
+      - id: inside
+        label: 'משמאל $\frac{\partial}{\partial a}e^{-ax^2}=-x^2e^{-ax^2}$, ולכן $I''(a)=-\int x^2e^{-ax^2}dx$.'
+      - id: right
+        label: 'מימין $\frac{d}{da}\sqrt\pi\,a^{-1/2}=-\frac{\sqrt\pi}{2}a^{-3/2}$.'
+      - id: equate
+        label: 'משווים ומכפילים ב-$-1$: $\int x^2e^{-ax^2}dx=\frac{\sqrt\pi}{2}a^{-3/2}$.'
+    order: [start, diff, inside, right, equate]
+    correctFeedback: >-
+      נכון. גזירה לפי פרמטר מורידה $x^2$ מהמעריך; אותו צעד שוב נותן $\int x^4e^{-ax^2}dx=\frac{3\sqrt\pi}{4}a^{-5/2}$.
+    wrongFeedback: >-
+      מתחילים מהאינטגרל הגאוסי כפונקציה של $a$, גוזרים את שני האגפים, ומשווים.
+
+  - id: Q-0.3-complete-square
+    type: expr
+    objectives: [OBJ-0.3-1]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}e^{-ax^2+bx}\,dx$ עבור $a>0$ ו-$b$ ממשי (בעזרת a, b ו-pi).
+    answer: 'sqrt(pi/a)*exp(b^2/(4*a))'
+    answerTex: '$\int_{-\infty}^{\infty}e^{-ax^2+bx}\,dx=\sqrt{\frac{\pi}{a}}\,e^{b^2/4a}$'
+    variables: [a, b]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $-ax^2+bx=-a\left(x-\frac{b}{2a}\right)^2+\frac{b^2}{4a}$. ההזזה $u=x-\frac{b}{2a}$ אינה משנה את
+      האינטגרל הגאוסי, והקבוע $e^{b^2/4a}$ יוצא החוצה.
+    wrongFeedback: 'השלימו לריבוע: $-ax^2+bx=-a\left(x-\frac{b}{2a}\right)^2+\ ?$, ובדקו בפתיחת סוגריים.'
+    commonWrong:
+      - expr: 'sqrt(pi/a)*exp(b^2/(2*a))'
+        feedback: >-
+          פתחו את $-a\left(x-\frac b{2a}\right)^2=-ax^2+bx-\frac{b^2}{4a}$: הקבוע שצריך להחזיר הוא $\frac{b^2}{4a}$.
+        misconception: MC-c0-complete-square-factor
+      - expr: 'sqrt(pi/a)*exp(-b^2/(4*a))'
+        feedback: >-
+          טעות סימן: $-a(x-x_0)^2$ מוריד $\frac{b^2}{4a}$, ולכן מחזירים $+\frac{b^2}{4a}$. בדיקה: עבור $b>0$ המעריך
+          $-ax^2+bx$ חיובי בחלק מהתחום, והאינטגרל גדול מ-$\sqrt{\pi/a}$.
+        misconception: MC-c0-complete-square-factor
+      - expr: 'sqrt(pi/a)'
+        feedback: >-
+          ההזזה אינה משנה את $\int e^{-a(x-x_0)^2}dx$, אבל אחרי ההשלמה לריבוע נשאר גורם קבוע $e^{b^2/4a}$ מחוץ לאינטגרל.
+        misconception: MC-c0-shift-drops-constant
+    hints: ['$x_0=\frac{b}{2a}$.']
+
+  - id: Q-0.3-delta-scaling
+    type: numeric
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}(x+3)\,\delta(2x-4)\,dx$. תשובה מדויקת (למשל בכתיב 1/2, -5 או 2sqrt(3)).
+    answer: 2.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac52$. $\delta(2x-4)=\delta(2(x-2))=\frac12\delta(x-2)$, ולכן $\frac12(2+3)$.
+    wrongFeedback: >-
+      הציבו $u=2x-4$, $dx=\frac{du}{2}$, או השתמשו ב-$\delta(g(x))=\frac{\delta(x-x_0)}{|g'(x_0)|}$.
+    commonWrong:
+      - value: 5
+        feedback: >-
+          המקום נכון ($x=2$), אבל חסר הגורם $\frac{1}{|g'|}=\frac12$: $\delta(2x-4)\ne\delta(x-2)$.
+        misconception: MC-c0-delta-scaling
+      - value: 10
+        feedback: 'כפלתם ב-$2$ במקום לחלק: $dx=\frac{du}{2}$.'
+        misconception: MC-c0-delta-scaling
+      - value: 3.5
+        feedback: >-
+          $\frac{4+3}{2}$: הארגומנט $2x-4$ מתאפס ב-$x=2$, לא ב-$x=4$.
+        misconception: MC-c0-delta-shift-sign
+    hints: ['$\delta(ax)=\frac{\delta(x)}{|a|}$.']
+
+  - id: Q-0.3-delta-of-g
+    type: numeric
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}x^4\,\delta(x^2-4)\,dx$. תשובה מדויקת (למשל בכתיב 1/2, -5 או 2sqrt(3)).
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $g(x)=x^2-4$ מתאפסת ב-$x=\pm2$, ו-$|g'(\pm2)|=4$: $\frac{2^4}{4}+\frac{(-2)^4}{4}=4+4=8$.
+    wrongFeedback: >-
+      $\delta(g(x))=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}$: מצאו את כל השורשים של $g$ ואת $|g'|$ בכל אחד.
+    commonWrong:
+      - value: 4
+        feedback: >-
+          רק השורש $x=2$. גם $x=-2$ מאפס את $x^2-4$, ותורם $4$ נוספים.
+        misconception: MC-c0-delta-g-one-root
+      - value: 32
+        feedback: >-
+          שני השורשים, אבל בלי לחלק ב-$|g'(\pm2)|=4$.
+        misconception: MC-c0-delta-scaling
+      - value: 16
+        feedback: 'שורש אחד ובלי הגורם $\frac{1}{|g''|}$: שתי טעויות.'
+        misconception: MC-c0-delta-g-one-root
+    hints: ['$x^2-4=0$ בשתי נקודות.']
+
+  - id: Q-0.3-delta-prime
+    type: numeric
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}x^3\,\delta'(x-1)\,dx$, כאשר $\delta'$ היא הנגזרת של הדלתא. תשובה מדויקת (למשל
+      בכתיב 1/2, -5 או 2sqrt(3)).
+    answer: -3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. אינטגרציה בחלקים: $\int f\,\delta'(x-1)\,dx=-\int f'\,\delta(x-1)\,dx=-f'(1)=-3\cdot1^2=-3$.
+    wrongFeedback: 'בצעו אינטגרציה בחלקים: איבר השפה מתאפס, והנגזרת עוברת אל $x^3$ עם מינוס.'
+    commonWrong:
+      - value: 3
+        feedback: >-
+          $f'(1)=3$ בלי המינוס שבא מהאינטגרציה בחלקים.
+        misconception: MC-c0-delta-prime-sign
+      - value: 1
+        feedback: >-
+          $1=f(1)$: כך פועלת $\delta$, לא $\delta'$. הנגזרת של הדלתא בוררת את מינוס השיפוע.
+        misconception: MC-c0-delta-prime-as-delta
+    hints: ['$\int f\,\delta''\,dx=-\int f''\,\delta\,dx$.']
+
+  - id: Q-0.3-delta-prime-derivation
+    type: rank
+    objectives: [OBJ-0.3-3]
+    level: mid
+    prompt: >-
+      גזירה: לכל $f$ גזירה ברציפות, $\int_{-\infty}^{\infty}f(x)\,\delta'(x)\,dx=-f'(0)$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: limit
+        label: 'מחליפים את $\delta$ במשפחה חלקה $\delta_\varepsilon$ (למשל גאוסיאן מנורמל) ומגדירים את האינטגרל כגבול כש-$\varepsilon\to0$.'
+      - id: parts
+        label: 'אינטגרציה בחלקים: $\int f\,\delta_\varepsilon''\,dx=\big[f\,\delta_\varepsilon\big]_{-\infty}^{\infty}-\int f''\,\delta_\varepsilon\,dx$.'
+      - id: boundary
+        label: 'איבר השפה מתאפס, כי $\delta_\varepsilon$ דועכת לאפס רחוק מהראשית.'
+      - id: sift
+        label: 'לפי תכונת הסינון, $\int f''\,\delta_\varepsilon\,dx\to f''(0)$ כש-$\varepsilon\to0$.'
+      - id: result
+        label: 'לכן $\int f\,\delta''\,dx=-f''(0)$.'
+    order: [limit, parts, boundary, sift, result]
+    correctFeedback: >-
+      נכון. כל תכונה של $\delta'$ מוגדרת דרך אינטגרלים, ומחושבת עם משפחה חלקה ובגבול. המינוס הוא סימן המינוס של
+      האינטגרציה בחלקים.
+    wrongFeedback: >-
+      קודם מגדירים מה פירוש $\delta'$ (דרך משפחה חלקה), אחר כך אינטגרציה בחלקים, ורק בסוף הגבול.
+
+  - id: Q-0.3-delta-2x
+    type: twotier
+    objectives: [OBJ-0.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\delta(2x)=\delta(x)$, כי שתיהן מתאפסות בכל $x\ne0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\delta(2x)=\frac12\delta(x)$: לשתיהן אותו מקום, אבל משקל שונה.
+      - text: נכון
+        feedback: >-
+          בדקו באינטגרל: $\int\delta(2x)\,dx$ עם $u=2x$ הוא $\frac12\int\delta(u)\,du=\frac12$, ולא $1$.
+        misconception: MC-c0-delta-scaling
+    reasons:
+      - text: 'דלתא מוגדרת דרך האינטגרלים שלה, ו-$\int f(x)\,\delta(2x)\,dx=\frac12f(0)$'
+        correct: true
+        feedback: >-
+          בדיוק. שתי "פונקציות" שמתאפסות באותן נקודות שונות זו מזו אם האינטגרלים שלהן שונים. עם $\delta_\varepsilon$:
+          $\delta_\varepsilon(2x)$ צרה פי $2$ באותו גובה, ולכן שטחה חצי.
+      - text: 'שתיהן מתרכזות באותה נקודה, ולכן הן שוות'
+        feedback: >-
+          המקום הוא רק חצי מהמידע: גם $2\delta(x)$ מתרכזת ב-$0$. מה שמבדיל ביניהן הוא השטח.
+        misconception: MC-c0-delta-height-one
+      - text: 'הדלתא זוגית, ולכן אינה רגישה לשינוי קנה מידה'
+        feedback: >-
+          זוגיות אומרת $\delta(-x)=\delta(x)$, כלומר $|a|=1$ ב-$\delta(ax)=\frac{\delta(x)}{|a|}$. עבור $a=2$ יש גורם $\frac12$.
+        misconception: MC-c0-delta-scaling
+
+  - id: Q-0.3-complex-shift
+    type: expr
+    objectives: [OBJ-0.3-1]
+    level: exam
+    prompt: >-
+      בעזרת $\int e^{-ax^2+bx}dx=\sqrt{\pi/a}\,e^{b^2/4a}$, שנשאר נכון גם עבור $b$ מרוכב, חשבו את
+      $\int_{-\infty}^{\infty}e^{-x^2}\cos(kx)\,dx$ עבור $k$ ממשי (בעזרת k ו-pi).
+    answer: 'sqrt(pi)*exp(-k^2/4)'
+    answerTex: '$\int_{-\infty}^{\infty}e^{-x^2}\cos kx\,dx=\sqrt\pi\,e^{-k^2/4}$'
+    variables: [k]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\cos kx=\mathrm{Re}\,e^{ikx}$, ועם $a=1$, $b=ik$: $\int e^{-x^2+ikx}dx=\sqrt\pi\,e^{(ik)^2/4}=\sqrt\pi\,e^{-k^2/4}$,
+      ממשי, ולכן זה גם האינטגרל עם $\cos$. בדיקה: ב-$k=0$ חוזרים ל-$\sqrt\pi$, והתנודות המהירות של $\cos kx$ עבור $k$
+      גדול מבטלות את האינטגרל.
+    wrongFeedback: 'כתבו $\cos kx=\mathrm{Re}\,e^{ikx}$ והציבו $b=ik$, $a=1$.'
+    commonWrong:
+      - expr: 'sqrt(pi)*exp(k^2/4)'
+        feedback: >-
+          $(ik)^2=-k^2$, לא $k^2$. בדיקה: התשובה שלכם גדלה עם $k$, אבל $|\cos kx|\le1$ ולכן האינטגרל לכל היותר $\sqrt\pi$.
+        misconception: MC-c0-i-squared-plus
+      - expr: 'sqrt(pi)'
+        feedback: >-
+          זה נכון רק עבור $k=0$. אחרי ההשלמה לריבוע נשאר הגורם $e^{(ik)^2/4}$, וכל התלות ב-$k$ נמצאת בו.
+        misconception: MC-c0-shift-drops-constant
+    hints: ['$b=ik$.']
+
+  - id: Q-0.3-delta-two-roots
+    type: expr
+    objectives: [OBJ-0.3-3]
+    level: exam
+    prompt: >-
+      חשבו את $\int_{-\infty}^{\infty}e^{x}\,\delta(x^2-a^2)\,dx$ עבור $a>0$ (בעזרת a; מותר להשתמש ב-cosh).
+    answer: 'cosh(a)/a'
+    answerTex: '$\int e^x\delta(x^2-a^2)\,dx=\frac{e^a+e^{-a}}{2a}=\frac{\cosh a}{a}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. השורשים $x=\pm a$, ו-$|g'(\pm a)|=|2x|=2a$: $\frac{e^a}{2a}+\frac{e^{-a}}{2a}=\frac{\cosh a}{a}$.
+    wrongFeedback: >-
+      $\delta(x^2-a^2)=\frac{\delta(x-a)+\delta(x+a)}{2a}$: שני שורשים, ובכל אחד $|g'|=2a$.
+    commonWrong:
+      - expr: 'exp(a)/(2*a)'
+        feedback: 'רק השורש $x=a$. גם $x=-a$ מאפס את $x^2-a^2$ ותורם $\frac{e^{-a}}{2a}$.'
+        misconception: MC-c0-delta-g-one-root
+      - expr: '2*cosh(a)'
+        feedback: 'שני השורשים נכונים, אבל חסר הגורם $\frac{1}{|g''(\pm a)|}=\frac{1}{2a}$.'
+        misconception: MC-c0-delta-scaling
+    hints: ['$g(x)=x^2-a^2$, $g''(x)=2x$.']

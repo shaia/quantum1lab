@@ -1,0 +1,20 @@
+# Terms first defined in lesson 3.3 (the uncertainty principle).
+- id: robertson-uncertainty-relation
+  term: אי-שוויון אי-הוודאות של רוברטסון
+  en: Robertson uncertainty relation
+  symbol: '\Delta A\,\Delta B\ge\tfrac12\left|\langle[\hat A,\hat B]\rangle\right|'
+  definition: >-
+    לכל שני גדלים נצפים $\hat A,\hat B$ ולכל מצב מנורמל: $\Delta A\,\Delta B\ge\frac12|\langle[\hat A,\hat B]\rangle|$.
+    נובע מאי-שוויון קושי-שוורץ על $(\hat A-\langle\hat A\rangle)\ket\psi$ ו-$(\hat B-\langle\hat B\rangle)\ket\psi$. החסם
+    תלוי במצב; לספין חצי $\Delta S_x\Delta S_y\ge\frac\hbar2|\langle\hat S_z\rangle|$.
+  reject: []
+  lesson: '3.3'
+- id: compatible-observables
+  term: גדלים נצפים תואמים
+  en: compatible observables
+  definition: >-
+    גדלים נצפים שהאופרטורים שלהם מתחלפים, $[\hat A,\hat B]=0$. לכן יש להם בסיס משותף של וקטורים עצמיים, אפשר להכין
+    מצב שבו לשניהם ערך מוגדר, ומדידה של אחד אינה מוחקת תוצאה של מדידה קודמת של השני. לגדלים שאינם מתחלפים אין בסיס
+    משותף כזה.
+  reject: []
+  lesson: '3.3'

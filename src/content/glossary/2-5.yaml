@@ -1,0 +1,39 @@
+# Terms first defined in lesson 2.5 (commuting operators and change of basis).
+- id: commuting-operators
+  term: אופרטורים מתחלפים
+  en: commuting operators
+  symbol: '[\hat A,\hat B]=0'
+  definition: >-
+    אופרטורים שהמחליף שלהם אפס: $\hat A\hat B=\hat B\hat A$. לשני אופרטורים הרמיטיים מתחלפים יש בסיס אורתונורמלי משותף
+    של וקטורים עצמיים; זה אינו אומר שכל וקטור עצמי של אחד מהם הוא וקטור עצמי של השני.
+  reject: []
+  lesson: '2.5'
+- id: complete-set-of-commuting-observables
+  term: קבוצה שלמה של גדלים נצפים מתחלפים
+  en: complete set of commuting observables
+  definition: >-
+    קבוצה של אופרטורים הרמיטיים שמתחלפים בזוגות, כך שלכל צירוף של ערכים עצמיים שמופיע בבסיס העצמי המשותף שלהם יש
+    וקטור עצמי משותף אחד בלבד (עד כדי מספר): הבסיס המשותף נקבע ביחידות, עד כדי פאזות. אופרטור שנוסף לקבוצה ומתחלף עם השאר מסיר ניוון: הוא מבחין בין וקטורים שהיו להם אותם ערכים עצמיים.
+    המשמעות של "גודל נצפה" תוגדר בהנחות היסוד (שיעור 3.1).
+  reject: []
+  lesson: '2.5'
+- id: change-of-basis
+  term: מעבר בסיס
+  en: change of basis
+  symbol: '\psi''=U^\dagger\psi,\quad A''=U^\dagger AU'
+  definition: >-
+    המעבר מהצגה בבסיס אורתונורמלי $\{\ket{n}\}$ להצגה בבסיס אורתונורמלי $\{\ket{u_m}\}$. אם העמודות של $U$ הן הרכיבים של
+    $\ket{u_m}$ בבסיס הישן, $U_{nm}=\braket{n|u_m}$, אז $U$ אוניטרית, הרכיבים החדשים של קט הם $U^\dagger\psi$ והמטריצה
+    החדשה של אופרטור היא $U^\dagger AU$.
+  reject: []
+  lesson: '2.5'
+- id: trace
+  term: עקבה
+  en: trace
+  symbol: '\mathrm{Tr}\,\hat A=\sum_n\braket{n|\hat A|n}'
+  definition: >-
+    סכום האיברים שעל האלכסון: $\mathrm{Tr}\,\hat A=\sum_n\braket{n|\hat A|n}$. היא אינה תלויה בבסיס, כי
+    $\mathrm{Tr}(AB)=\mathrm{Tr}(BA)$; לכן לאופרטור הרמיטי, כשמחשבים אותה בבסיס העצמי, היא סכום הערכים העצמיים, כל
+    ערך עצמי כמספר הפעמים שהוא מופיע (דרגת הניוון). העקבה אינווריאנטית רק תחת תמורה מעגלית של מכפלה.
+  reject: ['טרייס']
+  lesson: '2.5'

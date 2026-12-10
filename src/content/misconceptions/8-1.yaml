@@ -1,0 +1,73 @@
+# Misconceptions first detected in lesson 8.1 (the tensor product of state spaces).
+- id: MC-c8-dimension-adds
+  title: מחברים את הממדים של שתי תת-מערכות במקום לכפול אותם
+  belief: >-
+    מערכת של קיוביט (ממד $2$) ומערכת של שלוש רמות (ממד $3$) מתוארת במרחב מממד $2+3=5$, ו-$n$ קיוביטים במרחב מממד $2n$.
+  truth: >-
+    בסיס של $\mathcal H_A\otimes\mathcal H_B$ הוא כל הזוגות $\ket{a_i}\otimes\ket{b_j}$, ולכן
+    $\dim(\mathcal H_A\otimes\mathcal H_B)=\dim\mathcal H_A\cdot\dim\mathcal H_B$. לקיוביט ולמערכת שלוש רמות $2\cdot3=6$, ול-$n$
+    קיוביטים $2^n$. סכום הממדים הוא הממד של סכום ישר, שמתאר מערכת אחת שנמצאת "או כאן או שם", לא שתי מערכות יחד.
+  remedy: { lesson: '8.1', label: 'הבסיס והממד של מרחב המכפלה' }
+
+- id: MC-c8-every-state-product
+  title: חושבים שכל מצב של מערכת מורכבת הוא מכפלה של מצב של כל חלק
+  belief: >-
+    כל וקטור ב-$\mathcal H_A\otimes\mathcal H_B$ אפשר לכתוב כ-$\ket{a}\otimes\ket{b}$; וכל פונקציית גל $\psi(x,y)$ היא
+    $f(x)\,g(y)$.
+  truth: >-
+    מכפלות $\ket{a}\otimes\ket{b}$ פורשות את המרחב, אבל רוב הווקטורים הם סכומים שלהן שאינם מכפלה אחת. למשל
+    $\frac{1}{\sqrt2}(\ket{00}+\ket{11})$: מטריצת המקדמים שלו
+    $\frac{1}{\sqrt2}\begin{pmatrix}1&0\\0&1\end{pmatrix}$ מדרגה $2$, ולמכפלה הדרגה היא $1$.
+  remedy: { lesson: '8.1', label: 'מטריצת המקדמים ובדיקת הדרגה' }
+
+- id: MC-c8-kron-order
+  title: מחליפים את סדר הגורמים במכפלה טנסורית
+  belief: >-
+    $\ket{\psi}\otimes\ket{\phi}=\ket{\phi}\otimes\ket{\psi}$ ו-$\hat A\otimes\hat B=\hat B\otimes\hat A$, כי "זו
+    מכפלה".
+  truth: >-
+    הגורם הראשון שייך לתת-מערכת הראשונה והשני לשנייה, ובבסיס $\ket{00},\ket{01},\ket{10},\ket{11}$ הסדר קובע איפה
+    עומד כל מקדם: $\left(\hat A\otimes\hat B\right)_{(ij),(kl)}=A_{ik}B_{jl}$. למשל
+    $\braket{01|\sigma_x\otimes\sigma_z|11}=-1$, אבל $\braket{01|\sigma_z\otimes\sigma_x|11}=0$.
+  remedy: { lesson: '8.1', label: 'מכפלה טנסורית של מטריצות' }
+
+- id: MC-c8-inner-product-adds
+  title: מחברים במקום לכפול את המכפלות הפנימיות, הנורמות או ההסתברויות של הגורמים במצב מכפלה
+  belief: >-
+    $\braket{a_1 b_1|a_2 b_2}=\braket{a_1|a_2}+\braket{b_1|b_2}$, $\lVert\ket{a}\otimes\ket{b}\rVert^2=\lVert a\rVert^2+\lVert b\rVert^2$,
+    וההסתברות ש-A בתחום אחד וגם B בתחום אחר היא סכום שתי ההסתברויות.
+  truth: >-
+    המכפלה הפנימית במרחב המכפלה מוגדרת על מכפלות כ-$\braket{a_1|a_2}\braket{b_1|b_2}$, ולכן גם
+    $\lVert\ket{a}\otimes\ket{b}\rVert=\lVert a\rVert\,\lVert b\rVert$. בדיקה: שני מצבים מנורמלים נותנים מכפלה מנורמלת
+    ($1\cdot1=1$), לא מצב בנורמה בריבוע $2$. מאותה סיבה, במצב מכפלה ההסתברות של "גם וגם" היא מכפלת ההסתברויות.
+  remedy: { lesson: '8.1', label: 'מכפלה פנימית במרחב המכפלה' }
+
+- id: MC-c8-local-ops-dont-commute
+  title: חושבים שאופרטורים על תת-מערכות שונות מתחלפים רק אם המטריצות שלהם מתחלפות
+  belief: >-
+    $[\hat\sigma_x\otimes\hat 1,\ \hat 1\otimes\hat\sigma_z]\neq0$, כי $[\sigma_x,\sigma_z]\neq0$.
+  truth: >-
+    $(\hat A\otimes\hat 1)(\hat 1\otimes\hat B)=\hat A\otimes\hat B=(\hat 1\otimes\hat B)(\hat A\otimes\hat 1)$ לכל
+    $\hat A,\hat B$: כל אחד פועל על גורם אחר. $[\sigma_x,\sigma_z]\neq0$ מדבר על שני אופרטורים על אותו ספין.
+  remedy: { lesson: '8.1', label: 'אופרטורים על תת-מערכות שונות מתחלפים' }
+
+- id: MC-c8-wrong-subsystem
+  title: מפעילים אופרטור של תת-מערכת אחת על הגורם הלא נכון, או כאילו הוא מטריצה קטנה על כל המצב
+  belief: >-
+    $\sigma_x\otimes\hat 1$ הופך את הקיוביט השני; או: לאופרטור $\hat A\otimes\hat 1$ יש בדיוק הערכים העצמיים של $\hat A$,
+    כל אחד פעם אחת.
+  truth: >-
+    $\hat A\otimes\hat 1$ פועל על הגורם הראשון ומשאיר את השני: $(\hat A\otimes\hat 1)\ket{a}\ket{b}=(\hat A\ket{a})\ket{b}$.
+    זו מטריצה $4\times4$, וכל ערך עצמי של $\hat A$ מופיע בה $\dim\mathcal H_B$ פעמים.
+  remedy: { lesson: '8.1', label: 'אופרטור על תת-מערכת אחת' }
+
+- id: MC-c8-sum-vs-kron
+  title: מבלבלים בין סכום של אופרטורים על כל תת-מערכת לבין המכפלה הטנסורית שלהם
+  belief: >-
+    $\hat A\otimes\hat 1+\hat 1\otimes\hat B$ ו-$\hat A\otimes\hat B$ הם אותו דבר, ולכן הערכים העצמיים של סכום כזה הם
+    מכפלות; למשל אנרגיות של חלקיק בשני ממדים מוכפלות כמו פונקציות הגל.
+  truth: >-
+    על מכפלה $\ket{a_i}\ket{b_j}$ של וקטורים עצמיים, $\hat A\otimes\hat 1+\hat 1\otimes\hat B$ נותן $a_i+b_j$ ו-$\hat A\otimes\hat B$
+    נותן $a_ib_j$. ההמילטוניאן של חלקיק בשני ממדים הוא סכום, $\hat H=\hat H_x\otimes\hat 1+\hat 1\otimes\hat H_y$: פונקציות
+    הגל מוכפלות והאנרגיות מתחברות.
+  remedy: { lesson: '8.1', label: 'סכום של אופרטורים על תת-מערכות' }

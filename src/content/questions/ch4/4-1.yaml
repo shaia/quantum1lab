@@ -1,0 +1,539 @@
+# Lesson 4.1 — the position basis and the wave function.
+# Objectives (src/course.ts):
+#   OBJ-4.1-1  from a discrete to a continuous basis: delta-normalised position states, completeness with an integral
+#   OBJ-4.1-2  the wave function as an amplitude: normalise it, probability of finding the particle in an interval
+#   OBJ-4.1-3  expectation values of x and of functions of x from a given wave function
+# No momentum operator yet (4.2). Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.1-delta-normalisation
+    type: mc
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\ket{x}$ הם המצבים העצמיים של אופרטור המקום, $\hat x\ket{x}=x\ket{x}$, לכל $x$ ממשי. מהי המכפלה הפנימית
+      $\braket{x|x'}$?
+    choices:
+      - text: '$\delta(x-x'')$'
+        correct: true
+        feedback: >-
+          נכון. רק עם הדלתא של דיראק יחס השלמות עובד:
+          $\braket{x|\psi}=\int\braket{x|x'}\braket{x'|\psi}\,dx'=\int\delta(x-x')\psi(x')\,dx'=\psi(x)$.
+      - text: '$1$ אם $x=x''$ ו-$0$ אחרת'
+        feedback: >-
+          זו הדלתא של קרונקר, של בסיס בדיד. באינטגרל על $x'$ היא נותנת אפס, כי היא שונה מאפס בנקודה אחת בלבד:
+          $\int\delta_{xx'}\psi(x')\,dx'=0$, ולא $\psi(x)$.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$x\,\delta(x-x'')$'
+        feedback: >-
+          זה $\braket{x|\hat x|x'}=x'\braket{x|x'}=x\,\delta(x-x')$, איבר המטריצה של $\hat x$, ולא המכפלה הפנימית של
+          שני הקטים.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$1$ לכל $x,x''$'
+        feedback: >-
+          מצבים עצמיים של אופרטור הרמיטי עם ערכים עצמיים שונים אורתוגונליים (שיעור 2.4), ולכן
+          $\braket{x|x'}=0$ כש-$x\neq x'$.
+        misconception: MC-c4-position-ket-unit-norm
+    hints: ['מה צריך לצאת מ-$\int\braket{x|x''}\psi(x'')\,dx''$?']
+
+  - id: Q-4.1-completeness
+    type: mc
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בבסיס אורתונורמלי בדיד יחס השלמות הוא $\sum_n\ket{n}\bra{n}=\hat 1$. מהו יחס השלמות בבסיס המקום?
+    choices:
+      - text: '$\int_{-\infty}^{\infty}\ket{x}\bra{x}\,dx=\hat 1$'
+        correct: true
+        feedback: >-
+          נכון. הסכום על אינדקס בדיד הופך לאינטגרל על משתנה רציף. בהפעלה על $\ket{\psi}$ מתקבל
+          $\ket{\psi}=\int\psi(x)\ket{x}\,dx$, עם המקדמים $\psi(x)=\braket{x|\psi}$, כמו $c_n=\braket{n|\psi}$.
+      - text: '$\sum_x\ket{x}\bra{x}=\hat 1$'
+        feedback: >-
+          אין דרך לסכם על רצף של ערכים $x$: הבסיס אינו בן מנייה. האינטגרל הוא שמחליף את הסכום, ובגללו המצבים
+          מנורמלים ל-$\delta$ ולא ל-$1$.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$\int_{-\infty}^{\infty}x\ket{x}\bra{x}\,dx=\hat 1$'
+        feedback: >-
+          זה הפירוק הספקטרלי של $\hat x$ עצמו: $\int x\ket{x}\bra{x}\,dx=\hat x$. ביחס השלמות כל היטל מופיע עם
+          מקדם $1$.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$\int_{-\infty}^{\infty}\braket{x|x}\,dx=1$'
+        feedback: >-
+          זה מספר ולא אופרטור, והוא גם אינסופי: $\braket{x|x}=\delta(0)$. יחס השלמות הוא סכום (כאן אינטגרל) של
+          היטלים $\ket{x}\bra{x}$.
+        misconception: MC-c4-position-ket-unit-norm
+    hints: ['מה מחליף את הסכום כשהאינדקס רציף?']
+
+  - id: Q-4.1-born-density
+    type: mc
+    objectives: [OBJ-4.1-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\psi(x)=\braket{x|\psi}$ היא פונקציית הגל של חלקיק במצב $\ket{\psi}$ המנורמל, ו-$dx$ קטן. מה פירוש
+      $|\psi(x)|^2\,dx$?
+    choices:
+      - text: 'ההסתברות שמדידת מקום תמצא את החלקיק בקטע $[x,x+dx]$'
+        correct: true
+        feedback: >-
+          נכון. זה כלל בורן בבסיס רציף: $|\braket{x|\psi}|^2$ היא צפיפות הסתברות, וההסתברות בקטע היא האינטגרל שלה.
+          כל מדידה מוצאת חלקיק שלם בנקודה אחת.
+      - text: 'החלק מהמסה של החלקיק שנמצא בקטע $[x,x+dx]$'
+        feedback: >-
+          החלקיק אינו מרוח: מדידת מקום מוצאת תמיד אלקטרון שלם, עם כל המטען והמסה, בנקודה אחת. $|\psi|^2$ אומרת
+          באיזו שכיחות זה יקרה בכל קטע, על פני הרבה מדידות.
+        misconception: MC-c4-wave-function-physical-wave
+      - text: 'שום דבר: ההסתברות לקטע היא $\psi(x)\,dx$'
+        feedback: >-
+          $\psi$ היא אמפליטודה, והיא יכולה להיות שלילית או מרוכבת, למשל $\psi(x)=-\frac{1}{\sqrt a}e^{-|x|/a}$. הסתברות
+          היא הריבוע של הערך המוחלט.
+        misconception: MC-c4-psi-is-probability
+      - text: 'ההסתברות למצוא את החלקיק בנקודה $x$ היא $|\psi(x)|^2$, וה-$dx$ מיותר'
+        feedback: >-
+          $|\psi(x)|^2$ היא צפיפות ביחידות של $1/\mathrm{m}$, ולא הסתברות: היא יכולה להיות גדולה מ-$1$. ההסתברות
+          לנקודה בודדת היא אפס, ורק $|\psi|^2\,dx$ חסר יחידות.
+        misconception: MC-c4-density-is-probability
+
+  - id: Q-4.1-norm-gauss
+    type: expr
+    objectives: [OBJ-4.1-2]
+    level: basic
+    prompt: >-
+      מצאו את הקבוע החיובי $A$ שמנרמל את $\psi(x)=Ae^{-x^2/(2a^2)}$, כאשר $a>0$. (בעזרת a ו-pi)
+    answer: '(pi*a^2)^(-1/4)'
+    answerTex: '$A=(\pi a^2)^{-1/4}=\frac{1}{\pi^{1/4}\sqrt a}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $|\psi|^2=A^2e^{-x^2/a^2}$, ו-$\int e^{-x^2/a^2}\,dx=a\sqrt\pi$, לכן $A^2a\sqrt\pi=1$.
+    wrongFeedback: >-
+      התנאי הוא $\int|\psi|^2\,dx=1$. העלו בריבוע את כל הפונקציה, גם את המעריך, והשתמשו ב-$\int e^{-x^2/b^2}\,dx=b\sqrt\pi$.
+    commonWrong:
+      - expr: '1/(a*sqrt(2*pi))'
+        feedback: >-
+          זה הקבוע שנותן $\int\psi\,dx=1$, נרמול של התפלגות. $\psi$ היא אמפליטודה: מנרמלים את $|\psi|^2$.
+        misconception: MC-c4-normalise-psi-not-square
+      - expr: '(2*pi*a^2)^(-1/4)'
+        feedback: >-
+          העליתם בריבוע רק את $A$ והשארתם $e^{-x^2/(2a^2)}$. בריבוע המעריך מוכפל ב-$2$: $|\psi|^2=A^2e^{-x^2/a^2}$.
+        misconception: MC-c4-normalise-psi-not-square
+    hints: ['$\int_{-\infty}^{\infty}e^{-x^2/b^2}\,dx=b\sqrt\pi$.']
+
+  - id: Q-4.1-prob-interval
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: basic
+    prompt: >-
+      חלקיק במצב $\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$. מהי ההסתברות שמדידת מקום תמצא אותו בקטע $-a<x<a$?
+      תשובה מדויקת (למשל בכתיב 1-e^(-3) או 2/3).
+    answer: 0.864664716763
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1-e^{-2}\approx0.865$. $P=\int_{-a}^{a}\frac1ae^{-2|x|/a}\,dx=2\cdot\frac1a\cdot\frac a2\left(1-e^{-2}\right)$.
+    wrongFeedback: >-
+      הצפיפות היא $|\psi|^2=\frac1ae^{-2|x|/a}$: המעריך מוכפל ב-$2$. בצעו אינטגרל מ-$0$ עד $a$ וכפלו ב-$2$ (הפונקציה
+      זוגית).
+    commonWrong:
+      - value: 0.632120558829
+        feedback: >-
+          $1-e^{-1}$ יוצא אם לוקחים את הצורה $e^{-|x|/a}$ של $\psi$ כצפיפות. הצפיפות היא $|\psi|^2\propto e^{-2|x|/a}$,
+          והיא דועכת מהר פי $2$.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$|\psi(x)|^2=\frac1ae^{-2|x|/a}$.']
+
+  - id: Q-4.1-sandwich
+    type: mc
+    objectives: [OBJ-4.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\psi(x)$ פונקציית גל מנורמלת ו-$f$ פונקציה ממשית. איזה ביטוי שווה ל-$\langle f(\hat x)\rangle=\braket{\psi|f(\hat x)|\psi}$?
+    choices:
+      - text: '$\int_{-\infty}^{\infty}f(x)\,|\psi(x)|^2\,dx$'
+        correct: true
+        feedback: >-
+          נכון. מכניסים יחס שלמות: $\braket{\psi|f(\hat x)|\psi}=\int\braket{\psi|x}f(x)\braket{x|\psi}\,dx=\int\psi^*f\psi\,dx$,
+          כי $f(\hat x)\ket{x}=f(x)\ket{x}$.
+      - text: '$f\!\left(\int_{-\infty}^{\infty}x\,|\psi(x)|^2\,dx\right)$'
+        feedback: >-
+          זה $f(\langle\hat x\rangle)$. ב-$f(x)=x^2$ ובמצב סימטרי סביב $0$ הוא נותן $0$, בעוד ש-$\langle\hat x^2\rangle>0$
+          לכל מצב שאינו מרוכז בנקודה.
+        misconception: MC-c4-f-of-mean
+      - text: '$\int_{-\infty}^{\infty}f(x)\,\psi(x)\,dx$'
+        feedback: >-
+          בביטוי הזה $\psi$ מופיעה פעם אחת, והוא תלוי בפאזה הגלובלית: החלפת $\psi$ ב-$-\psi$ הופכת את הסימן. ערך
+          תצפית משקלל את $f$ בצפיפות $|\psi|^2$.
+        misconception: MC-c4-psi-is-probability
+      - text: '$\int_{-\infty}^{\infty}f(x)\,|\psi(x)|\,dx$'
+        feedback: >-
+          המשקל הוא $|\psi|^2$, לא $|\psi|$. עם $|\psi|$ אפילו $f=1$ לא נותן $1$: ל-$\frac{1}{\sqrt a}e^{-|x|/a}$ יוצא
+          $2\sqrt a$.
+        misconception: MC-c4-psi-is-probability
+
+  - id: Q-4.1-mean-halfline
+    type: expr
+    objectives: [OBJ-4.1-3]
+    level: basic
+    prompt: >-
+      חלקיק במצב $\psi(x)=\sqrt{2/a}\,e^{-x/a}$ עבור $x\ge0$ ו-$\psi(x)=0$ עבור $x<0$. חשבו את $\langle\hat x\rangle$.
+      (בעזרת a)
+    answer: 'a/2'
+    answerTex: '$\langle\hat x\rangle=\frac a2$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle=\frac2a\int_0^\infty xe^{-2x/a}\,dx=\frac2a\left(\frac a2\right)^2=\frac a2$.
+    wrongFeedback: >-
+      הצפיפות היא $|\psi|^2=\frac2ae^{-2x/a}$, והאינטגרל הוא $\int_0^\infty xe^{-x/b}\,dx=b^2$ עם $b=\frac a2$.
+    commonWrong:
+      - expr: 'a'
+        feedback: >-
+          $a$ הוא הממוצע של ההתפלגות $\frac1ae^{-x/a}$, שיש לה צורה של $\psi$. הצפיפות היא $|\psi|^2\propto e^{-2x/a}$,
+          והיא דועכת באורך $\frac a2$.
+        misconception: MC-c4-psi-is-probability
+      - expr: '0'
+        feedback: >-
+          $0$ הוא המקום שבו הצפיפות מרבית, לא הממוצע. כל הערכים $x>0$ תורמים לממוצע, והוא חיובי.
+        misconception: MC-c4-expectation-is-likely
+    hints: ['$|\psi(x)|^2=\frac2ae^{-2x/a}$ עבור $x\ge0$.']
+
+  - id: Q-4.1-x2-shifted
+    type: numeric
+    objectives: [OBJ-4.1-3]
+    level: basic
+    prompt: >-
+      חלקיק במצב גאוסי עם $\langle\hat x\rangle=1\ \mathrm{nm}$ ו-$\Delta x=0.5\ \mathrm{nm}$. מהו $\langle\hat x^2\rangle$, ב-$\mathrm{nm}^2$?
+      תשובה מדויקת.
+    answer: 1.25
+    unit: nm²
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\langle\hat x^2\rangle=(\Delta x)^2+\langle\hat x\rangle^2=0.25+1=1.25\ \mathrm{nm}^2$. הנוסחה נובעת מההגדרה
+      $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$, לכל מצב ולא רק לגאוסי.
+    wrongFeedback: 'הפכו את ההגדרה $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $1=\langle\hat x\rangle^2$. ערך התצפית של הריבוע גדול מהריבוע של ערך התצפית בדיוק ב-$(\Delta x)^2$.
+        misconception: MC-c4-f-of-mean
+      - value: 0.25
+        feedback: >-
+          $0.25=(\Delta x)^2$. זה $\langle\hat x^2\rangle$ רק כשהמרכז ב-$0$; כאן החבילה סביב $1\ \mathrm{nm}$.
+        misconception: MC-c4-spread-without-mean
+    hints: ['$(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$.']
+
+  - id: Q-4.1-overlap
+    type: numeric
+    objectives: [OBJ-4.1-1]
+    level: mid
+    prompt: >-
+      שני מצבים נתונים בהצגת המקום (המקום ביחידות של $\mathrm{nm}$): $\psi_1(x)=(2/\pi)^{1/4}e^{-x^2}$ ו-$\psi_2(x)=(2/\pi)^{1/4}e^{-(x-1)^2}$.
+      חשבו את המכפלה הפנימית $\braket{\psi_1|\psi_2}$ בעזרת יחס השלמות של בסיס המקום. תשובה מדויקת.
+    answer: 0.606530659713
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $e^{-1/2}\approx0.607$. $\braket{\psi_1|\psi_2}=\int\psi_1^*\psi_2\,dx=\sqrt{2/\pi}\int e^{-2x^2+2x-1}\,dx$, ובהשלמה
+      לריבוע $-2\left(x-\frac12\right)^2-\frac12$ האינטגרל הוא $\sqrt{\pi/2}\,e^{-1/2}$.
+    wrongFeedback: >-
+      הכניסו $\int\ket{x}\bra{x}\,dx$ בין הברא לקט: $\braket{\psi_1|\psi_2}=\int\psi_1^*(x)\psi_2(x)\,dx$. השלימו לריבוע במעריך.
+    commonWrong:
+      - value: 0.367879441171
+        feedback: >-
+          $e^{-1}=|\braket{\psi_1|\psi_2}|^2$, ההסתברות למצוא את $\psi_1$ במדידה על $\psi_2$. המכפלה הפנימית עצמה היא
+          אמפליטודה.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$-x^2-(x-1)^2=-2\left(x-\frac12\right)^2-\frac12$.']
+
+  - id: Q-4.1-inner-product-derive
+    type: rank
+    objectives: [OBJ-4.1-1]
+    level: mid
+    prompt: >-
+      גזירה: המכפלה הפנימית של שני מצבים בהצגת המקום היא $\braket{\phi|\psi}=\int\phi^*(x)\psi(x)\,dx$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: insert
+        label: 'מכניסים את אופרטור היחידה בצורת יחס השלמות: $\braket{\phi|\psi}=\braket{\phi|\hat 1|\psi}=\int\braket{\phi|x}\braket{x|\psi}\,dx$.'
+      - id: ket
+        label: 'לפי ההגדרה $\braket{x|\psi}=\psi(x)$.'
+      - id: bra
+        label: 'מתכונת המכפלה הפנימית $\braket{\phi|x}=\braket{x|\phi}^*=\phi^*(x)$.'
+      - id: done
+        label: 'מציבים: $\braket{\phi|\psi}=\int\phi^*(x)\psi(x)\,dx$, ובפרט $\braket{\psi|\psi}=\int|\psi(x)|^2\,dx$.'
+    order: [insert, [ket, bra], done]
+    correctFeedback: >-
+      נכון. זה אותו מהלך כמו בבסיס בדיד, $\braket{\phi|\psi}=\sum_n\phi_n^*\psi_n$, עם אינטגרל במקום סכום. שני האמצעיים
+      אינם תלויים זה בזה.
+    wrongFeedback: >-
+      מתחילים מהכנסת יחס השלמות, מזהים את שני הגורמים כפונקציות הגל (אחד עם צמוד מרוכב), ורק אז מציבים.
+
+  - id: Q-4.1-units
+    type: mc
+    objectives: [OBJ-4.1-1, OBJ-4.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\ket{\psi}$ מנורמל ($\braket{\psi|\psi}=1$, חסר יחידות). מהן היחידות של פונקציית הגל $\psi(x)=\braket{x|\psi}$ של
+      חלקיק במימד אחד?
+    choices:
+      - text: '$\mathrm{m}^{-1/2}$'
+        correct: true
+        feedback: >-
+          נכון. $\int|\psi|^2\,dx=1$ חסר יחידות, ולכן ל-$|\psi|^2$ יחידות של $\mathrm{m}^{-1}$. באותו אופן
+          $\braket{x|x'}=\delta(x-x')$ ביחידות $\mathrm{m}^{-1}$, כך שגם ל-$\ket{x}$ יש יחידות $\mathrm{m}^{-1/2}$.
+      - text: 'חסרת יחידות, כמו כל מקדם של מצב בבסיס'
+        feedback: >-
+          המקדמים בבסיס בדיד חסרי יחידות כי $\braket{n|m}=\delta_{nm}$ חסר יחידות. בבסיס המקום
+          $\braket{x|x'}=\delta(x-x')$ ביחידות $\mathrm{m}^{-1}$, ומזה נובעות יחידות של $\psi$.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: '$\mathrm{m}^{-1}$'
+        feedback: >-
+          אלה היחידות של הצפיפות $|\psi|^2$. $\psi$ היא אמפליטודה, השורש של הצפיפות עד כדי פאזה.
+        misconception: MC-c4-psi-is-probability
+    hints: ['מה היחידות של $\int|\psi|^2\,dx$?']
+
+  - id: Q-4.1-ket-not-physical
+    type: twotier
+    objectives: [OBJ-4.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אפשר להכין אלקטרון במצב $\ket{x_0}$, ואז מדידת מקום תיתן בוודאות $x_0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\ket{x_0}$ אינו מנורמל, ולכן אינו מצב פיסיקלי. אפשר להכין גאוסיאן צר ככל שרוצים סביב $x_0$, אבל
+          לעולם לא עם $\Delta x=0$.
+      - text: נכון
+        feedback: >-
+          $\braket{x_0|x_0}=\delta(0)$ אינסופי, ואין קבוע שמנרמל אותו. $\ket{x_0}$ הוא וקטור בסיס, הגבול של חבילות
+          צרות יותר ויותר, ולא מצב שאפשר להכין.
+        misconception: MC-c4-position-eigenstate-physical
+    reasons:
+      - text: '$\braket{x_0|x_0}=\delta(0)$ אינסופי, ומצב פיסיקלי חייב להיות מנורמל לאחד'
+        correct: true
+        feedback: >-
+          בדיוק. פונקציית הגל של $\ket{x_0}$ היא $\braket{x|x_0}=\delta(x-x_0)$, ו-$\int\delta(x-x_0)^2\,dx$ אינו
+          מוגדר כמספר סופי.
+      - text: 'מצבי המקום מנורמלים לאחד, $\braket{x_0|x_0}=1$, כמו כל בסיס אורתונורמלי'
+        feedback: >-
+          בבסיס רציף הנרמול הוא $\braket{x|x'}=\delta(x-x')$, ולכן $\braket{x_0|x_0}=\delta(0)$, לא $1$.
+        misconception: MC-c4-position-ket-unit-norm
+      - text: 'הכנה כזו אפשרית, אבל מדידה של המקום תמיד מפריעה ולכן לא תיתן בדיוק $x_0$'
+        feedback: >-
+          הבעיה אינה במדידה אלא במצב: אין מצב מנורמל עם $\Delta x=0$. גם מדידה אידאלית לא הייתה עוזרת.
+        misconception: MC-c4-position-eigenstate-physical
+
+  - id: Q-4.1-density-above-one
+    type: twotier
+    objectives: [OBJ-4.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סטודנט חישב לחלקיק במצב מנורמל $|\psi(0)|^2=4\ \mathrm{nm}^{-1}$ וכתב: "טעיתי, הסתברות אינה יכולה להיות גדולה
+      מאחד." האם הוא צריך לחפש טעות?
+    choices:
+      - text: 'לא, הערך אפשרי'
+        correct: true
+        feedback: >-
+          נכון. למשל $\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$ עם $a=0.25\ \mathrm{nm}$ נותנת $|\psi(0)|^2=\frac1a=4\ \mathrm{nm}^{-1}$,
+          והיא מנורמלת.
+      - text: 'כן, ערך כזה סותר את הנרמול'
+        feedback: >-
+          $\frac{1}{\sqrt a}e^{-|x|/a}$ מנורמלת לכל $a$, ו-$|\psi(0)|^2=\frac1a$: עם $a=0.25\ \mathrm{nm}$ זה $4\ \mathrm{nm}^{-1}$.
+          הנרמול מגביל את השטח, לא את הגובה.
+        misconception: MC-c4-density-is-probability
+    reasons:
+      - text: '$|\psi(x)|^2$ היא צפיפות הסתברות; רק $\int_I|\psi|^2\,dx$ על קטע $I$ הוא הסתברות, וזו קטנה מ-$1$'
+        correct: true
+        feedback: >-
+          בדיוק. ביחידות של $\mathrm{nm}^{-1}$ הגובה תלוי ביחידות, וצפיפות גבוהה פירושה רק שהחלקיק מרוכז בקטע צר.
+      - text: '$|\psi(0)|^2$ היא ההסתברות שהחלקיק נמצא בדיוק ב-$x=0$, והיא חייבת להיות לכל היותר $1$'
+        feedback: >-
+          ההסתברות לנקודה בודדת היא אפס (אינטגרל על קטע באורך אפס). $|\psi(0)|^2$ היא צפיפות, ויש לה יחידות.
+        misconception: MC-c4-density-is-probability
+      - text: '$\psi(0)$ עצמה היא ההסתברות, וכאן $\psi(0)=2$'
+        feedback: >-
+          $\psi$ היא אמפליטודה: הסתברויות באות מ-$|\psi|^2$. ובכל מקרה $2\ \mathrm{nm}^{-1/2}$ אינו מספר חסר יחידות.
+        misconception: MC-c4-psi-is-probability
+
+  - id: Q-4.1-modulus-not-state
+    type: twotier
+    objectives: [OBJ-4.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\psi(x)=(2\pi)^{-1/4}e^{-x^2/4}$ (המקום ב-$\mathrm{nm}$) ו-$\chi(x)=e^{ix}\psi(x)$, עם $x$ ב-$\mathrm{nm}$ במעריך. נכון או לא
+      נכון: $\psi$ ו-$\chi$ מתארות אותו מצב פיסיקלי, כי $|\chi(x)|^2=|\psi(x)|^2$ בכל $x$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\braket{\psi|\chi}=\int e^{ix}|\psi|^2\,dx=e^{-1/2}\approx0.607$. אילו היו נבדלות בפאזה גלובלית
+          $e^{i\alpha}$, הערך המוחלט של המכפלה הפנימית היה $1$.
+      - text: נכון
+        feedback: >-
+          התפלגות המקום זהה, אבל $|\braket{\psi|\chi}|=e^{-1/2}<1$: אלה שני מצבים שונים. מדידות אחרות (של תנע, בשיעור
+          4.2) מבדילות ביניהם.
+        misconception: MC-c4-modulus-determines-state
+    reasons:
+      - text: 'הפאזה $e^{ix}$ משתנה מנקודה לנקודה; רק פאזה גלובלית אחת לכל $x$ אינה משנה את המצב'
+        correct: true
+        feedback: >-
+          בדיוק. פאזה תלוית מקום היא פאזה יחסית בין רכיבי הבסיס $\ket{x}$ השונים, וכמו בשיעור 2.1 פאזה יחסית
+          משנה את המצב.
+      - text: 'לכל המדידות יש אותן הסתברויות, כי ההסתברויות נקבעות מ-$|\psi(x)|^2$'
+        feedback: >-
+          $|\psi(x)|^2$ קובעת רק את הסתברויות המקום. ההסתברות למצוא את $\psi$ במדידה על $\chi$ היא
+          $|\braket{\psi|\chi}|^2=e^{-1}$, לא $1$.
+        misconception: MC-c4-modulus-determines-state
+      - text: 'פאזה לעולם אינה משנה דבר, כי רק ריבוע הערך המוחלט נמדד'
+        feedback: >-
+          פאזה גלובלית לא משנה דבר; פאזה יחסית משנה. $e^{ix}$ כופלת כל רכיב $\psi(x)\ket{x}$ בפאזה אחרת.
+        misconception: MC-c4-modulus-determines-state
+    hints: ['$\int e^{ikx}e^{-x^2/2}\,dx=\sqrt{2\pi}\,e^{-k^2/2}$.']
+
+  - id: Q-4.1-dx-halfline
+    type: expr
+    objectives: [OBJ-4.1-3]
+    level: mid
+    prompt: >-
+      חלקיק במצב $\psi(x)=\sqrt{2/a}\,e^{-x/a}$ עבור $x\ge0$ ו-$\psi(x)=0$ עבור $x<0$. חשבו את אי-הוודאות במקום $\Delta x$.
+      (בעזרת a)
+    answer: 'a/2'
+    answerTex: '$\Delta x=\frac a2$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\langle\hat x\rangle=\frac a2$ ו-$\langle\hat x^2\rangle=\frac2a\int_0^\infty x^2e^{-2x/a}\,dx=\frac2a\cdot2\left(\frac a2\right)^3=\frac{a^2}{2}$,
+      ולכן $(\Delta x)^2=\frac{a^2}{2}-\frac{a^2}{4}=\frac{a^2}{4}$.
+    wrongFeedback: >-
+      חשבו $\langle\hat x\rangle$ ו-$\langle\hat x^2\rangle$ עם $|\psi|^2=\frac2ae^{-2x/a}$, ואז $(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2$.
+    commonWrong:
+      - expr: 'a/sqrt(2)'
+        feedback: >-
+          $\frac{a}{\sqrt2}=\sqrt{\langle\hat x^2\rangle}$: לא החסרתם את $\langle\hat x\rangle^2=\frac{a^2}{4}$. החבילה אינה
+          מרוכזת סביב $0$.
+        misconception: MC-c4-spread-without-mean
+      - expr: 'a'
+        feedback: >-
+          $a$ הוא אי-הוודאות של ההתפלגות $\frac1ae^{-x/a}$, שיש לה צורה של $\psi$ ולא של $|\psi|^2$. הצפיפות דועכת
+          באורך $\frac a2$.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$\int_0^\infty x^ne^{-x/b}\,dx=n!\,b^{n+1}$.']
+
+  - id: Q-4.1-mean-not-likely
+    type: twotier
+    objectives: [OBJ-4.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חלקיק במצב $\psi(x)=N\left(e^{-(x-d)^2/(4\sigma^2)}+e^{-(x+d)^2/(4\sigma^2)}\right)$ עם $d=10\sigma$. נכון או לא נכון:
+      $\langle\hat x\rangle=0$, ולכן מדידות מקום ייתנו לרוב ערכים קרובים ל-$0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $|\psi|^2$ זוגית ולכן $\langle\hat x\rangle=0$, אבל ליד $0$ הצפיפות היא בערך $e^{-d^2/(2\sigma^2)}=e^{-50}$
+          ביחס לשיא: המדידות ייתנו ערכים סביב $\pm d$, כמעט אף פעם לא ליד $0$.
+      - text: נכון
+        feedback: >-
+          $\langle\hat x\rangle=0$ נכון, אבל המסקנה לא. ב-$x=0$ שתי החבילות דועכות כ-$e^{-d^2/(4\sigma^2)}=e^{-25}$,
+          והחלקיק כמעט לעולם אינו נמצא שם.
+        misconception: MC-c4-expectation-is-likely
+    reasons:
+      - text: '$\langle\hat x\rangle$ הוא ממוצע של תוצאות; הוא יכול ליפול במקום שבו הצפיפות כמעט אפס'
+        correct: true
+        feedback: >-
+          בדיוק. ערך תצפית אינו תוצאה של מדידה בודדת ואינו המקום הסביר ביותר, כמו שהממוצע של הטלת מטבע $0$/$1$ הוא
+          $\frac12$.
+      - text: 'ערך התצפית הוא המקום שבו צפיפות ההסתברות מרבית'
+        feedback: >-
+          כאן הצפיפות מרבית סביב $\pm d$ ומינימלית ב-$0$. הממוצע והמקסימום מתלכדים רק בהתפלגויות סימטריות בעלות
+          שיא אחד.
+        misconception: MC-c4-expectation-is-likely
+    hints: ['איפה $|\psi|^2$ גדולה?']
+
+  - id: Q-4.1-lorentz-norm
+    type: expr
+    objectives: [OBJ-4.1-2]
+    level: exam
+    prompt: >-
+      מצאו את הקבוע החיובי $N$ שמנרמל את $\psi(x)=\frac{N}{x^2+a^2}$, כאשר $a>0$. (בעזרת a ו-pi)
+    answer: 'sqrt(2*a^3/pi)'
+    answerTex: '$N=\sqrt{\frac{2a^3}{\pi}}$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\int\frac{dx}{(x^2+a^2)^2}=\frac{\pi}{2a^3}$ (הצבה $x=a\tan\theta$ נותנת $\frac{1}{a^3}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta$),
+      ולכן $N^2\frac{\pi}{2a^3}=1$.
+    wrongFeedback: >-
+      התנאי הוא $N^2\int\frac{dx}{(x^2+a^2)^2}=1$. הציבו $x=a\tan\theta$: $dx=a\sec^2\theta\,d\theta$ ו-$x^2+a^2=a^2\sec^2\theta$.
+    commonWrong:
+      - expr: 'a/pi'
+        feedback: >-
+          $\frac a\pi$ מנרמל את $\psi$ עצמה, $\int\frac{N}{x^2+a^2}dx=\frac{N\pi}{a}=1$. מנרמלים את $|\psi|^2$, עם
+          $(x^2+a^2)^2$ במכנה.
+        misconception: MC-c4-normalise-psi-not-square
+    hints: ['$x=a\tan\theta$.']
+
+  - id: Q-4.1-lorentz-prob
+    type: numeric
+    objectives: [OBJ-4.1-2]
+    level: exam
+    prompt: >-
+      חלקיק במצב $\psi(x)=\sqrt{\frac{2a^3}{\pi}}\,\frac{1}{x^2+a^2}$. מהי ההסתברות שמדידת מקום תמצא אותו בקטע $|x|<a$?
+      תשובה מדויקת (למשל בכתיב 1/3+1/(2pi)).
+    answer: 0.818309886184
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac12+\frac1\pi\approx0.818$. עם $x=a\tan\theta$:
+      $P=\frac{2a^3}{\pi}\cdot\frac{1}{a^3}\int_{-\pi/4}^{\pi/4}\cos^2\theta\,d\theta=\frac2\pi\left(\frac\pi4+\frac12\right)$.
+    wrongFeedback: >-
+      $P=\frac{2a^3}{\pi}\int_{-a}^{a}\frac{dx}{(x^2+a^2)^2}$. בהצבה $x=a\tan\theta$ הגבולות הם $\pm\frac\pi4$ והאינטגרנד
+      $\frac{\cos^2\theta}{a^3}$.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ יוצא אם משקללים ב-$|\psi|\propto\frac{1}{x^2+a^2}$ במקום ב-$|\psi|^2$:
+          $\int_{-a}^{a}\frac{dx}{x^2+a^2}\Big/\int\frac{dx}{x^2+a^2}=\frac{\pi/2}{\pi}$. $|\psi|^2$ מרוכזת יותר, וההסתברות גדולה יותר.
+        misconception: MC-c4-psi-is-probability
+    hints: ['$\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\sin2\theta}{4}$.']
+
+  - id: Q-4.1-infinite-spread
+    type: twotier
+    objectives: [OBJ-4.1-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: לכל פונקציית גל מנורמלת $\psi(x)$ אי-הוודאות במקום $\Delta x$ סופית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\psi(x)=\sqrt{a/\pi}\,(x^2+a^2)^{-1/2}$ מנורמלת, $\int\frac{a/\pi}{x^2+a^2}dx=1$, אבל
+          $x^2|\psi|^2\to\frac a\pi$ ולכן $\int x^2|\psi|^2\,dx=\infty$.
+      - text: נכון
+        feedback: >-
+          $\psi(x)=\sqrt{a/\pi}\,(x^2+a^2)^{-1/2}$ היא דוגמה נגדית: מנורמלת, ו-$\langle\hat x^2\rangle=\frac a\pi\int\frac{x^2}{x^2+a^2}dx=\infty$.
+        misconception: MC-c4-normalisable-finite-spread
+    reasons:
+      - text: 'הנרמול דורש רק ש-$|\psi|^2$ תהיה אינטגרבילית; $x^2|\psi|^2$ יכולה לא להיות אינטגרבילית'
+        correct: true
+        feedback: >-
+          בדיוק. $|\psi|^2\sim\frac{a/\pi}{x^2}$ אינטגרבילית באינסוף, ו-$x^2|\psi|^2\to\frac a\pi$ לא. ב-$\psi=\sqrt{2a^3/\pi}/(x^2+a^2)$,
+          לעומת זאת, $\Delta x=a$ סופי.
+      - text: 'אם $\int|\psi|^2\,dx$ מתכנס, הזנבות דועכים מהר מכל חזקה, ולכן כל המומנטים סופיים'
+        feedback: >-
+          דעיכה כמו $\frac{1}{x^2}$ מספיקה לנרמול ואינה דעיכה מהירה מכל חזקה. גאוסיאן ואקספוננט דועכים כך; פונקציה
+          רציונלית לא.
+        misconception: MC-c4-normalisable-finite-spread
+      - text: '$(\Delta x)^2=\langle\hat x^2\rangle-\langle\hat x\rangle^2\le\langle\hat x^2\rangle\le1$ לכל מצב מנורמל'
+        feedback: >-
+          אין חסם כזה: ל-$\langle\hat x^2\rangle$ יש יחידות של אורך בריבוע, וגאוסיאן ברוחב $\sigma$ נותן $\sigma^2$, גדול כרצוננו.
+        misconception: MC-c4-normalisable-finite-spread
+    hints: ['נסו $|\psi|^2\propto\frac{1}{x^2+a^2}$.']

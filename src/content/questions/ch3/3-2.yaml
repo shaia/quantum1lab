@@ -1,0 +1,490 @@
+# Lesson 3.2 — expectation value and spread; spin one half.
+# Objectives (src/course.ts):
+#   OBJ-3.2-1  compute the expectation value and the uncertainty of an observable, directly and from the distribution
+#   OBJ-3.2-2  use the Pauli matrices and spin states along any direction for probabilities and expectation values
+#   OBJ-3.2-3  explain the difference between a superposition of eigenstates and a statistical mixture of them
+# Conventions: S_i = (hbar/2) sigma_i; |+n> = cos(alpha/2)|+> + e^{i phi} sin(alpha/2)|->; n in the xz-plane at
+# angle alpha from z is (sin alpha, 0, cos alpha).
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.2-expect-basic
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: basic
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$. חשבו את $\langle\hat S_z\rangle$ ביחידות של $\hbar$
+      (כלומר את המספר $\langle\hat S_z\rangle/\hbar$). תשובה מדויקת (אפשר לכתוב שבר).
+    answer: -0.14
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\langle\hat S_z\rangle=-\tfrac{7}{50}\hbar$. מההתפלגות: $\tfrac\hbar2\cdot\tfrac{9}{25}+\left(-\tfrac\hbar2\right)\cdot\tfrac{16}{25}=-\tfrac{7}{50}\hbar$.
+      ישירות: $\braket{\psi|\hat S_z|\psi}=\tfrac\hbar2\left(|c_+|^2-|c_-|^2\right)$, אותו דבר.
+    wrongFeedback: >-
+      ערך התצפית הוא סכום התוצאות כפול ההסתברויות שלהן: $\tfrac\hbar2P(+)-\tfrac\hbar2P(-)$.
+    commonWrong:
+      - value: -0.28
+        feedback: >-
+          $-\tfrac{7}{25}$ הוא $\langle\sigma_z\rangle$. הספין הוא $\hat S_z=\tfrac\hbar2\sigma_z$, ולכן כופלים ב-$\tfrac12$.
+        misconception: MC-c3-spin-missing-hbar-half
+      - value: -0.5
+        feedback: >-
+          $-\tfrac\hbar2$ היא התוצאה הסבירה ביותר ($\tfrac{16}{25}$), לא ערך התצפית. ערך התצפית הוא ממוצע משוקלל,
+          והוא נמצא בין $-\tfrac\hbar2$ ל-$\tfrac\hbar2$.
+        misconception: MC-c3-expectation-is-outcome
+      - value: 0
+        feedback: >-
+          $0$ הוא הממוצע הפשוט של שתי התוצאות $\pm\tfrac\hbar2$. ערך התצפית שוקל כל תוצאה בהסתברות שלה במצב, וכאן
+          $-\tfrac\hbar2$ סבירה יותר ($\tfrac{16}{25}$ מול $\tfrac{9}{25}$).
+        misconception: MC-c3-expectation-unweighted-mean
+    hints: ['$P(+)=\tfrac{9}{25}$, $P(-)=\tfrac{16}{25}$.']
+
+  - id: Q-3.2-expect-not-outcome
+    type: twotier
+    objectives: [OBJ-3.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      במצב $\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$ ערך התצפית הוא $\langle\hat S_z\rangle=-0.14\,\hbar$. נכון או לא נכון: יש סיכוי
+      חיובי שמדידה אחת של $\hat S_z$ במצב הזה תיתן $-0.14\,\hbar$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מדידה של $\hat S_z$ נותנת רק $+\tfrac\hbar2$ או $-\tfrac\hbar2$. הממוצע של הרבה מדידות על עותקים זהים
+          הוא $-0.14\,\hbar$, וכל מדידה בודדת רחוקה ממנו.
+      - text: נכון
+        feedback: >-
+          הערכים העצמיים של $\hat S_z$ הם $\pm\tfrac\hbar2$, ורק הם יכולים לצאת. $-0.14\,\hbar$ הוא ממוצע, כמו שממוצע
+          של הטלות מטבע של $0$ ו-$1$ יכול להיות $0.36$.
+        misconception: MC-c3-expectation-is-outcome
+    reasons:
+      - text: '$\langle\hat A\rangle=\sum_aa\,P(a)$ הוא ממוצע על פני הרבה מדידות; כל מדידה בודדת נותנת ערך עצמי'
+        correct: true
+        feedback: >-
+          בדיוק. ערך התצפית הוא ערך עצמי רק כשהמצב הוא מצב עצמי, ואז גם $\Delta A=0$.
+      - text: 'ערך התצפית הוא התוצאה הסבירה ביותר'
+        feedback: >-
+          התוצאה הסבירה ביותר כאן היא $-\tfrac\hbar2$ (הסתברות $\tfrac{16}{25}$), וערך התצפית הוא $-0.14\,\hbar$. אלה שני
+          מספרים שונים.
+        misconception: MC-c3-expectation-is-outcome
+      - text: 'בכל מצב אחר יכולות לצאת תוצאות אחרות, ולכן במצב הזה יכולה לצאת גם $-0.14\,\hbar$'
+        feedback: >-
+          המצב משנה את ההסתברויות, לא את רשימת התוצאות: בכל מצב $\hat S_z$ נותן רק $\pm\tfrac\hbar2$.
+        misconception: MC-c3-outcome-depends-on-state
+
+  - id: Q-3.2-pauli-facts
+    type: multi
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, $\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix}$, $\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+      אילו מהטענות נכונות? סמנו את כולן.
+    choices:
+      - text: '$\sigma_x^2=\sigma_y^2=\sigma_z^2=\mathbb 1$'
+        correct: true
+        feedback: >-
+          נכון. למשל $\sigma_y^2=\begin{pmatrix}0\cdot0+(-i)i&0\\0&i(-i)\end{pmatrix}=\mathbb 1$. לכן הערכים העצמיים של כל
+          אחת הם $\pm1$, ושל $\hat S_i$ הם $\pm\tfrac\hbar2$.
+      - text: '$\sigma_x\sigma_y=i\sigma_z$'
+        correct: true
+        feedback: >-
+          נכון: $\sigma_x\sigma_y=\begin{pmatrix}i&0\\0&-i\end{pmatrix}=i\sigma_z$. ובסדר מעגלי: $\sigma_y\sigma_z=i\sigma_x$,
+          $\sigma_z\sigma_x=i\sigma_y$.
+      - text: 'לכל אחת מהן העקבה $0$'
+        correct: true
+        feedback: >-
+          נכון. יחד עם הערכים העצמיים $\pm1$ זה אומר שכל ערך מופיע פעם אחת.
+      - text: '$\sigma_x\sigma_y=\sigma_y\sigma_x$'
+        feedback: >-
+          $\sigma_y\sigma_x=\begin{pmatrix}-i&0\\0&i\end{pmatrix}=-i\sigma_z$: הן נוגדות-חילוף, ולכן
+          $[\hat S_x,\hat S_y]=\tfrac{\hbar^2}{4}\cdot2i\sigma_z=i\hbar\hat S_z\ne0$. רכיבי ספין אינם רכיבים של וקטור
+          קלאסי.
+        misconception: MC-c3-spin-components-commute
+      - text: '$\hat S_z=\sigma_z$'
+        feedback: >-
+          $\hat S_z=\tfrac\hbar2\sigma_z$: למטריצות פאולי אין יחידות, ולערכים העצמיים של הספין יש יחידות של תנע זוויתי,
+          $\pm\tfrac\hbar2$.
+        misconception: MC-c3-spin-missing-hbar-half
+    hints: ['כפלו את המטריצות במפורש.']
+
+  - id: Q-3.2-spin-n-prob
+    type: expr
+    objectives: [OBJ-3.2-2]
+    level: basic
+    prompt: >-
+      ספין חצי במצב $\ket{+}$. מודדים את רכיב הספין לאורך $\hat n=(\sin\alpha,0,\cos\alpha)$, כיוון במישור xz בזווית
+      $\alpha$ מציר z. המצב העצמי של $+\tfrac\hbar2$ הוא $\ket{+_{\hat n}}=\cos\tfrac\alpha2\ket+ +\sin\tfrac\alpha2\ket-$.
+      כתבו את ההסתברות לקבל $+\tfrac\hbar2$ (בעזרת alpha).
+    answer: 'cos(alpha/2)^2'
+    answerTex: '$P(+_{\hat n})=\cos^2\frac\alpha2=\frac{1+\cos\alpha}{2}$'
+    variables: [alpha]
+    domain: [0.2, 3]
+    correctFeedback: >-
+      נכון. $|\braket{+_{\hat n}|+}|^2=\cos^2\frac\alpha2$. בדיקה: ב-$\alpha=0$ ההסתברות $1$, ב-$\alpha=\pi$ (הכיוון ההפוך)
+      $0$, וב-$\alpha=\frac\pi2$ (ציר x) $\tfrac12$.
+    wrongFeedback: >-
+      ההסתברות היא $|\braket{+_{\hat n}|+}|^2$: הרכיב של $\ket{+_{\hat n}}$ על $\ket+$, בריבוע.
+    commonWrong:
+      - expr: 'cos(alpha)^2'
+        feedback: >-
+          הזווית המלאה במקום החצי. ב-$\alpha=\frac\pi2$ זה היה נותן $0$, כלומר שציר x אורתוגונלי לציר z, אבל
+          $|\braket{+|+_x}|^2=\tfrac12$.
+        misconception: MC-c3-spin-full-angle
+      - expr: 'cos(alpha/2)'
+        feedback: 'זו האמפליטודה. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c3-prob-is-amplitude
+      - expr: 'cos(alpha)'
+        feedback: >-
+          $\cos\alpha$ הוא $\langle\sigma_{\hat n}\rangle=P(+)-P(-)$, לא ההסתברות. ב-$\alpha>\frac\pi2$ הוא שלילי.
+        misconception: MC-c3-spin-classical-vector
+    hints: ['$\braket{+|+_{\hat n}}=\cos\frac\alpha2$.']
+
+  - id: Q-3.2-superposition-vs-mixture
+    type: twotier
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: קרן של ספינים שכולם במצב $\frac{\ket{+}+\ket{-}}{\sqrt2}$ אינה ניתנת להבחנה מקרן שבה חצי
+      מהספינים במצב $\ket{+}$ וחצי במצב $\ket{-}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. במדידת $\hat S_x$ הקרן הראשונה נותנת $+\tfrac\hbar2$ תמיד, כי $\frac{\ket++\ket-}{\sqrt2}=\ket{+_x}$. הקרן
+          השנייה נותנת $\pm\tfrac\hbar2$ חצי-חצי, כי גם $\ket+$ וגם $\ket-$ נותנים $P(+_x)=\tfrac12$.
+      - text: נכון
+        feedback: >-
+          במדידת $\hat S_z$ הן באמת נראות אותו דבר. אבל ב-$\hat S_x$ הצירוף נותן $+\tfrac\hbar2$ בוודאות, והערבוב
+          נותן $\tfrac12$ לכל תוצאה.
+        misconception: MC-c3-superposition-is-mixture
+    reasons:
+      - text: 'בצירוף מחברים אמפליטודות, ולכן הפאזה היחסית קובעת את ההסתברויות בבסיס אחר; בערבוב מחברים הסתברויות'
+        correct: true
+        feedback: >-
+          בדיוק: $|\braket{+_x|\psi}|^2=\left|\tfrac12+\tfrac12\right|^2=1$ לצירוף, ו-$\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac12=\tfrac12$
+          לערבוב.
+      - text: 'בשתי הקרניים $P(+)=P(-)=\tfrac12$, וזה כל המידע על המצב'
+        feedback: >-
+          ההסתברויות בבסיס אחד אינן כל המידע: גם $\frac{\ket+-\ket-}{\sqrt2}$ נותן $\tfrac12,\tfrac12$ בבסיס z, וזה מצב
+          אחר ($\ket{-_x}$).
+        misconception: MC-c3-superposition-is-mixture
+      - text: 'כל ספין בקרן הראשונה הוא בעצם $\ket+$ או $\ket-$, ואנחנו רק לא יודעים איזה'
+        feedback: >-
+          אילו כך היה, מדידת $\hat S_x$ הייתה נותנת חצי-חצי. היא נותנת $+\tfrac\hbar2$ בוודאות, ולכן ספין במצב
+          $\ket{+_x}$ אינו "בעצם" אחד ממצבי $\hat S_z$.
+        misconception: MC-c3-superposition-is-mixture
+
+  - id: Q-3.2-expect-direct
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\tfrac35\ket{+}+\tfrac45\ket{-}$. חשבו את $\langle\hat S_x\rangle/\hbar$. תשובה מדויקת
+      (אפשר לכתוב שבר).
+    answer: 0.48
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac{12}{25}$. ישירות: $\braket{\psi|\sigma_x|\psi}=2\,\mathrm{Re}(c_+^*c_-)=\tfrac{24}{25}$, ו-$\hat S_x=\tfrac\hbar2\sigma_x$.
+      מההתפלגות: $P(+_x)=\left|\tfrac{3+4}{5\sqrt2}\right|^2=\tfrac{49}{50}$, $P(-_x)=\tfrac{1}{50}$, ו-$\tfrac\hbar2\left(\tfrac{49}{50}-\tfrac{1}{50}\right)=\tfrac{12}{25}\hbar$.
+    wrongFeedback: >-
+      $\sigma_x$ מחליפה בין הרכיבים: $\sigma_x\ket\psi=\tfrac45\ket++\tfrac35\ket-$. חשבו את $\braket{\psi|\hat S_x|\psi}$.
+    commonWrong:
+      - value: 0.96
+        feedback: '$\tfrac{24}{25}$ הוא $\langle\sigma_x\rangle$. חסר הגורם $\tfrac12$ של $\hat S_x=\tfrac\hbar2\sigma_x$.'
+        misconception: MC-c3-spin-missing-hbar-half
+      - value: -0.14
+        feedback: >-
+          $\tfrac\hbar2\left(\tfrac{9}{25}-\tfrac{16}{25}\right)$ הוא $\langle\hat S_z\rangle$, שמחושב בבסיס z. ל-$\hat S_x$
+          צריך את ההסתברויות בבסיס $\ket{\pm_x}$.
+        misconception: MC-c3-born-wrong-basis
+    hints: ['$\langle\sigma_x\rangle=c_+^*c_-+c_-^*c_+$.']
+
+  - id: Q-3.2-uncertainty-3level
+    type: numeric
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      לגודל הנצפה $\hat B$ ערכים עצמיים $1,2,3$ עם וקטורים עצמיים $\ket1,\ket2,\ket3$. המערכת במצב
+      $\ket\psi=\tfrac12\left(\ket1+\ket2+\sqrt2\,\ket3\right)$. חשבו את אי-הוודאות $\Delta B$. תשובה מדויקת (למשל בכתיב
+      sqrt(5)/3).
+    answer: 0.829156197589
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\Delta B=\frac{\sqrt{11}}{4}$. ההסתברויות $\tfrac14,\tfrac14,\tfrac12$; $\langle\hat B\rangle=\tfrac14+\tfrac24+\tfrac32=\tfrac94$,
+      $\langle\hat B^2\rangle=\tfrac14+1+\tfrac92=\tfrac{23}{4}$, ו-$\Delta B^2=\tfrac{23}{4}-\tfrac{81}{16}=\tfrac{11}{16}$.
+    wrongFeedback: >-
+      חשבו $\langle\hat B\rangle$ ו-$\langle\hat B^2\rangle$ מההתפלגות, ואז $\Delta B=\sqrt{\langle\hat B^2\rangle-\langle\hat B\rangle^2}$.
+    commonWrong:
+      - value: 0.6875
+        feedback: '$\tfrac{11}{16}$ היא השונות $\Delta B^2$. אי-הוודאות היא השורש שלה.'
+        misconception: MC-c3-variance-formula
+      - value: 0.147915761656
+        feedback: >-
+          $\sqrt{\tfrac{23}{4}}-\tfrac94$: הוצאתם שורש לפני החיסור. הסדר הוא קודם $\langle\hat B^2\rangle-\langle\hat B\rangle^2$,
+          ורק אז שורש.
+        misconception: MC-c3-variance-formula
+    hints: ['$P(3)=\left|\tfrac{\sqrt2}{2}\right|^2=\tfrac12$.']
+
+  - id: Q-3.2-expect-expr
+    type: expr
+    objectives: [OBJ-3.2-1]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\frac{1}{\sqrt{1+a^2}}\left(\ket{+}+a\ket{-}\right)$, עם $a>0$ ממשי. כתבו את $\langle\hat S_z\rangle$
+      (בעזרת a, hbar).
+    answer: 'hbar/2*(1-a^2)/(1+a^2)'
+    answerTex: '$\langle\hat S_z\rangle=\frac\hbar2\cdot\frac{1-a^2}{1+a^2}$'
+    variables: [a, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $P(+)=\frac{1}{1+a^2}$, $P(-)=\frac{a^2}{1+a^2}$, ו-$\langle\hat S_z\rangle=\frac\hbar2\left(P(+)-P(-)\right)$.
+      בדיקה: ב-$a=1$ יוצא $0$, וב-$a\to\infty$ (המצב $\ket-$) יוצא $-\frac\hbar2$.
+    wrongFeedback: >-
+      ערך התצפית הוא $\frac\hbar2P(+)-\frac\hbar2P(-)$, עם ההסתברויות המנורמלות.
+    commonWrong:
+      - expr: 'hbar*(1-a^2)/(1+a^2)'
+        feedback: 'חסר החצי: הערכים העצמיים של $\hat S_z$ הם $\pm\frac\hbar2$, לא $\pm\hbar$.'
+        misconception: MC-c3-spin-missing-hbar-half
+      - expr: 'hbar/2*(1-a^2)'
+        feedback: >-
+          בלי הנרמול: ב-$a=2$ זה $-\frac{3\hbar}{2}$, מחוץ לטווח $\left[-\frac\hbar2,\frac\hbar2\right]$ של כל ערך תצפית
+          של $\hat S_z$.
+        misconception: MC-c3-born-unnormalised
+      - expr: 'hbar/2*(1-a)/sqrt(1+a^2)'
+        feedback: 'שקללתם את התוצאות באמפליטודות במקום בהסתברויות.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$P(-)=\frac{a^2}{1+a^2}$.']
+
+  - id: Q-3.2-relative-phase
+    type: mc
+    objectives: [OBJ-3.2-2, OBJ-3.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      משווים את המצבים $\ket{\psi_1}=\tfrac35\ket++\tfrac45\ket-$ ו-$\ket{\psi_2}=\tfrac35\ket++\tfrac{4i}{5}\ket-$. איזו
+      טענה נכונה?
+    choices:
+      - text: 'לשניהם אותן הסתברויות במדידת $\hat S_z$, אבל $\langle\hat S_x\rangle$ הוא $0.48\,\hbar$ ב-$\ket{\psi_1}$ ו-$0$ ב-$\ket{\psi_2}$'
+        correct: true
+        feedback: >-
+          נכון. $\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)$: $\tfrac{24}{25}$ לראשון ו-$0$ לשני, שבו לעומת זאת
+          $\langle\hat S_y\rangle=0.48\,\hbar$. הפאזה היחסית מסובבת את הספין סביב ציר z על ספירת בלוך.
+      - text: 'זה אותו מצב פיסיקלי, כי הם שונים רק בפאזה'
+        feedback: >-
+          הפאזה $i$ מכפילה רכיב אחד בלבד: זו פאזה יחסית, לא גלובלית. אין $\gamma$ כך ש-$\ket{\psi_2}=e^{i\gamma}\ket{\psi_1}$,
+          והמדידה של $\hat S_x$ מבחינה ביניהם.
+        misconception: MC-c3-relative-phase-irrelevant
+      - text: 'ההסתברויות במדידת $\hat S_z$ שונות, כי $\tfrac{4i}{5}\ne\tfrac45$'
+        feedback: >-
+          ההסתברות היא $|c|^2$, ו-$\left|\tfrac{4i}{5}\right|^2=\left|\tfrac45\right|^2=\tfrac{16}{25}$. במדידת $\hat S_z$ הם
+          באמת זהים.
+        misconception: MC-c3-prob-is-amplitude
+      - text: 'הם נותנים אותן הסתברויות לכל רכיב של הספין, כי הערכים המוחלטים של המקדמים שווים'
+        feedback: >-
+          רק לרכיב z. ב-$\hat S_x$: $P(+_x)=\tfrac{49}{50}$ ל-$\ket{\psi_1}$ ו-$\tfrac12$ ל-$\ket{\psi_2}$.
+        misconception: MC-c3-relative-phase-irrelevant
+    hints: ['חשבו $\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)$ לשני המצבים.']
+
+  - id: Q-3.2-spin-n-expect
+    type: expr
+    objectives: [OBJ-3.2-2]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\ket{+_{\hat n}}=\cos\tfrac\alpha2\ket++\sin\tfrac\alpha2\ket-$, עם $\hat n=(\sin\alpha,0,\cos\alpha)$.
+      כתבו את $\langle\hat S_x\rangle$ (בעזרת alpha, hbar).
+    answer: 'hbar/2*sin(alpha)'
+    answerTex: '$\langle\hat S_x\rangle=\frac\hbar2\sin\alpha$'
+    variables: [alpha, hbar]
+    domain: [0.2, 3]
+    correctFeedback: >-
+      נכון. $\langle\sigma_x\rangle=2\cos\tfrac\alpha2\sin\tfrac\alpha2=\sin\alpha$. באותה דרך $\langle\sigma_z\rangle=\cos^2\tfrac\alpha2-\sin^2\tfrac\alpha2=\cos\alpha$
+      ו-$\langle\sigma_y\rangle=0$: הווקטור $\langle\hat{\vec S}\rangle=\tfrac\hbar2\hat n$ מצביע בכיוון $\hat n$.
+    wrongFeedback: >-
+      $\langle\sigma_x\rangle=c_+^*c_-+c_-^*c_+$, עם $c_+=\cos\tfrac\alpha2$, $c_-=\sin\tfrac\alpha2$. השתמשו ב-$2\sin u\cos u=\sin2u$.
+    commonWrong:
+      - expr: 'hbar*sin(alpha)'
+        feedback: 'זה $\hbar\langle\sigma_x\rangle$. $\hat S_x=\frac\hbar2\sigma_x$.'
+        misconception: MC-c3-spin-missing-hbar-half
+      - expr: 'hbar/2*sin(alpha/2)'
+        feedback: >-
+          חצי הזווית שייך לאמפליטודות, לא לערך התצפית: הווקטור $\langle\hat{\vec S}\rangle$ מצביע בזווית $\alpha$ עצמה,
+          ולכן הרכיב שלו על x הוא $\frac\hbar2\sin\alpha$.
+        misconception: MC-c3-spin-full-angle
+      - expr: 'hbar/4*sin(alpha)'
+        feedback: 'חסר הגורם $2$: $\langle\sigma_x\rangle$ כולל את שני האיברים $c_+^*c_-$ ו-$c_-^*c_+$.'
+    hints: ['$\sigma_x\ket{+_{\hat n}}=\sin\tfrac\alpha2\ket++\cos\tfrac\alpha2\ket-$.']
+
+  - id: Q-3.2-perp-orthogonal
+    type: twotier
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: המצבים $\ket{+_x}$ ו-$\ket{+}$ אורתוגונליים, כי ציר x ניצב לציר z.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\braket{+|+_x}=\tfrac{1}{\sqrt2}$, ולכן ספין במצב $\ket+$ נותן במדידת $\hat S_x$ את $+\tfrac\hbar2$ בהסתברות
+          $\tfrac12$. מצב שאורתוגונלי ל-$\ket{+}$ הוא $\ket{-}$, הכיוון ההפוך.
+      - text: נכון
+        feedback: >-
+          חשבו: $\braket{+|+_x}=\braket{+|\tfrac{\ket++\ket-}{\sqrt2}}=\tfrac{1}{\sqrt2}\ne0$. אילו היו אורתוגונליים,
+          ספין ב-$\ket+$ לא היה נותן אף פעם $+\tfrac\hbar2$ במדידת $\hat S_x$.
+        misconception: MC-c3-perpendicular-axes-orthogonal
+    reasons:
+      - text: 'לכיוונים בזווית $\alpha$ זה מזה מתקיים $|\braket{+_{\hat n}|+_{\hat m}}|^2=\cos^2\tfrac\alpha2$; זה מתאפס רק ב-$\alpha=\pi$, כלומר בכיוונים מנוגדים'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$\alpha=\tfrac\pi2$ מקבלים $\tfrac12$. זווית על ספירת בלוך היא כפולה מהזווית שבין הווקטורים במרחב
+          המצבים.
+      - text: 'במרחב של ספין חצי יש שלושה כיוונים ניצבים, ולכן שלושה מצבים אורתוגונליים זה לזה'
+        feedback: >-
+          המרחב דו-ממדי, ולכן יש בו לכל היותר שני מצבים אורתוגונליים זה לזה. ל-$\ket+$ יש בן זוג אורתוגונלי אחד, עד כדי
+          פאזה: $\ket-$.
+        misconception: MC-c3-perpendicular-axes-orthogonal
+      - text: 'מצבים שמתאימים לכיוונים ניצבים אורתוגונליים, כמו וקטורים במרחב'
+        feedback: >-
+          ההתאמה בין מצב לכיוון אינה שומרת זוויות: כיוונים מנוגדים ($180^\circ$) נותנים מצבים אורתוגונליים, וכיוונים
+          ניצבים נותנים $|\braket{\cdot|\cdot}|^2=\tfrac12$.
+        misconception: MC-c3-perpendicular-axes-orthogonal
+
+  - id: Q-3.2-sigma-n-eigen
+    type: mc
+    objectives: [OBJ-3.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      יהי $\hat n=(n_x,n_y,n_z)$ וקטור יחידה, ו-$\hat S_{\hat n}=n_x\hat S_x+n_y\hat S_y+n_z\hat S_z$ רכיב הספין בכיוון
+      $\hat n$. מהם הערכים העצמיים של $\hat S_{\hat n}$?
+    choices:
+      - text: '$\pm\tfrac\hbar2$, לכל כיוון'
+        correct: true
+        feedback: >-
+          נכון. מכך שמטריצות פאולי שונות נוגדות-חילוף ומ-$\sigma_i^2=\mathbb 1$ יוצא $(\hat n\cdot\vec\sigma)^2=(n_x^2+n_y^2+n_z^2)\mathbb 1=\mathbb 1$,
+          ולכן הערכים העצמיים של $\hat n\cdot\vec\sigma$ הם $\pm1$; העקבה $0$, ולכן כל אחד מופיע פעם אחת.
+      - text: '$\pm\tfrac\hbar2(n_x+n_y+n_z)$'
+        feedback: >-
+          זה היה נכון אילו $\hat S_x,\hat S_y,\hat S_z$ היו מספרים. הם מטריצות שאינן מתחלפות, ולכן הערכים העצמיים של
+          הסכום אינם סכום של ערכים עצמיים. בכיוון $\hat n=\frac{(1,1,0)}{\sqrt2}$ זה היה נותן $\pm\frac{\hbar}{\sqrt2}$, אבל
+          $\left(\frac{\sigma_x+\sigma_y}{\sqrt2}\right)^2=\mathbb 1$.
+        misconception: MC-c3-spin-classical-vector
+      - text: 'כל ערך בין $-\tfrac\hbar2$ ל-$\tfrac\hbar2$, לפי הזווית בין $\hat n$ לציר z'
+        feedback: >-
+          זו התמונה של וקטור קלאסי שמוטל על ציר. המדידה בכל כיוון נותנת $\pm\tfrac\hbar2$; הזווית קובעת רק את
+          ההסתברויות.
+        misconception: MC-c3-spin-classical-vector
+      - text: '$\pm\hbar$'
+        feedback: '$(\hat n\cdot\vec\sigma)^2=\mathbb 1$ נותן ל-$\hat n\cdot\vec\sigma$ ערכים $\pm1$, ו-$\hat S_{\hat n}=\tfrac\hbar2\,\hat n\cdot\vec\sigma$.'
+        misconception: MC-c3-spin-missing-hbar-half
+    hints: ['חשבו את $(\hat n\cdot\vec\sigma)^2$ בעזרת $\sigma_i\sigma_j+\sigma_j\sigma_i=2\delta_{ij}\mathbb 1$.']
+
+  - id: Q-3.2-mixture-sz
+    type: numeric
+    objectives: [OBJ-3.2-3]
+    level: mid
+    prompt: >-
+      מקור פולט ספינים. כל ספין יוצא במצב $\ket{+}$ בהסתברות $\tfrac14$, ובמצב $\ket{+_x}=\frac{\ket++\ket-}{\sqrt2}$
+      בהסתברות $\tfrac34$, ואין שום דרך לדעת איזה. מהי ההסתברות שמדידת $\hat S_z$ על ספין שיצא מהמקור תיתן $+\tfrac\hbar2$?
+      תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.625
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac58$. זה ערבוב, ולכן מחברים הסתברויות: $\tfrac14\cdot1+\tfrac34\cdot\tfrac12=\tfrac58$.
+    wrongFeedback: >-
+      לכל אחד משני סוגי הספינים חשבו $P(+)$, ושקללו בהסתברויות של המקור.
+    commonWrong:
+      - value: 0.767423461417
+        feedback: >-
+          זה מה שנותן הצירוף $\tfrac12\ket++\tfrac{\sqrt3}{2}\ket{+_x}$ אחרי נרמול. אבל המקור אינו מכין צירוף: כל ספין
+          הוכן במצב אחד מהשניים, ולכן מחברים הסתברויות ולא אמפליטודות.
+        misconception: MC-c3-superposition-is-mixture
+      - value: 0.375
+        feedback: >-
+          $\tfrac34\cdot\tfrac12$ הוא רק התרומה של הספינים ב-$\ket{+_x}$. הספינים ב-$\ket+$ נותנים $+\tfrac\hbar2$
+          בוודאות, ומוסיפים $\tfrac14$.
+    hints: ['$P(+)=\tfrac14P(+\mid\ket+)+\tfrac34P(+\mid\ket{+_x})$.']
+
+  - id: Q-3.2-mixture-distinguish
+    type: mc
+    objectives: [OBJ-3.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מקור א פולט ספינים במצב $\frac{\ket++\ket-}{\sqrt2}$. מקור ב פולט כל ספין במצב $\ket+$ או $\ket-$, בהסתברות $\tfrac12$
+      כל אחד. אילו מדידות, על הרבה ספינים מכל מקור, מבחינות בין המקורות?
+    choices:
+      - text: 'מדידת $\hat S_x$ בלבד, מבין שלושת הרכיבים'
+        correct: true
+        feedback: >-
+          נכון. מקור א נותן $+\tfrac\hbar2$ ב-$\hat S_x$ תמיד; מקור ב נותן חצי-חצי. ב-$\hat S_z$ שניהם חצי-חצי, וגם
+          ב-$\hat S_y$: עם $\ket{+_y}=\frac{\ket++i\ket-}{\sqrt2}$ מתקיים $|\braket{+_y|+_x}|^2=\left|\frac{1-i}{2}\right|^2=\tfrac12$.
+      - text: 'מדידת $\hat S_z$'
+        feedback: >-
+          ב-$\hat S_z$ שני המקורות נותנים $\pm\tfrac\hbar2$ בהסתברות $\tfrac12$: זה בדיוק המקום שבו הצירוף והערבוב
+          נראים אותו דבר.
+        misconception: MC-c3-superposition-is-mixture
+      - text: 'כל אחד משלושת הרכיבים'
+        feedback: >-
+          $\hat S_y$ אינו מבחין: הצירוף $\ket{+_x}$ נותן בו $\tfrac12,\tfrac12$, כמו הערבוב. ו-$\hat S_z$ אינו מבחין גם הוא.
+      - text: 'שום מדידה, כי בשני המקורות $P(+)=P(-)=\tfrac12$'
+        feedback: >-
+          ההסתברויות בבסיס z אינן כל התיאור. הצירוף הוא מצב מוגדר, $\ket{+_x}$, וזה נמדד.
+        misconception: MC-c3-superposition-is-mixture
+    hints: ['כתבו את $\frac{\ket++\ket-}{\sqrt2}$ כמצב ספין בכיוון מסוים.']
+
+  - id: Q-3.2-find-direction
+    type: numeric
+    objectives: [OBJ-3.2-2]
+    level: exam
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\frac{1}{\sqrt3}\left(\ket++(1+i)\ket-\right)$. מודדים את רכיב הספין בכיוון
+      $\hat n=\frac{1}{\sqrt2}(1,1,0)$. מהי ההסתברות לקבל $+\tfrac\hbar2$? תשובה מדויקת (למשל בכתיב 1/2+sqrt(3)/5).
+    answer: 0.971404520791
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac12+\frac{\sqrt2}{3}$. $\langle\sigma_x\rangle=2\,\mathrm{Re}(c_+^*c_-)=\tfrac23$, $\langle\sigma_y\rangle=2\,\mathrm{Im}(c_+^*c_-)=\tfrac23$,
+      $\langle\sigma_z\rangle=\tfrac13-\tfrac23=-\tfrac13$ (בדיקה: סכום הריבועים $1$, מצב טהור). לכן
+      $\langle\hat n\cdot\vec\sigma\rangle=\frac{2/3+2/3}{\sqrt2}=\frac{2\sqrt2}{3}$, ו-$P(+)=\frac{1+\langle\hat n\cdot\vec\sigma\rangle}{2}$.
+    wrongFeedback: >-
+      חשבו את שלושת ערכי התצפית $\langle\sigma_i\rangle$, את $\langle\hat n\cdot\vec\sigma\rangle=\hat n\cdot\langle\vec\sigma\rangle$, והשתמשו
+      ב-$\langle\hat n\cdot\vec\sigma\rangle=P(+)-P(-)=2P(+)-1$.
+    commonWrong:
+      - value: 0.942809041582
+        feedback: >-
+          $\frac{2\sqrt2}{3}$ הוא $\langle\hat n\cdot\vec\sigma\rangle=P(+)-P(-)$: הקוסינוס של הזווית $\theta$ בין הכיוון של הספין
+          לבין $\hat n$, כמו היטל של וקטור קלאסי. ההסתברות היא $\cos^2\frac\theta2=\frac{1+\cos\theta}{2}$.
+        misconception: MC-c3-spin-classical-vector
+      - value: 0.833333333333
+        feedback: >-
+          $\tfrac56$ היא $P(+_x)$: לקחתם רק את רכיב x. הכיוון $\hat n$ משלב את x ו-y, ו-$\langle\sigma_y\rangle=\tfrac23$
+          תורם גם הוא.
+    hints: ['$c_+^*c_-=\frac{1+i}{3}$.']
+
+  - id: Q-3.2-sz-spread
+    type: expr
+    objectives: [OBJ-3.2-1]
+    level: exam
+    prompt: >-
+      ספין חצי במצב שבו מדידת $\hat S_z$ נותנת $+\tfrac\hbar2$ בהסתברות $p$. כתבו את $\Delta S_z$ (בעזרת p, hbar).
+    answer: 'hbar*sqrt(p*(1-p))'
+    answerTex: '$\Delta S_z=\hbar\sqrt{p(1-p)}$'
+    variables: [p, hbar]
+    domain: [0.1, 0.9]
+    correctFeedback: >-
+      נכון. $\hat S_z^2=\frac{\hbar^2}{4}\mathbb 1$, ולכן $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ בכל מצב, ו-$\langle\hat S_z\rangle=\frac\hbar2(2p-1)$.
+      $\Delta S_z^2=\frac{\hbar^2}{4}\left(1-(2p-1)^2\right)=\hbar^2p(1-p)$. המקסימום $\frac\hbar2$ ב-$p=\tfrac12$, ו-$0$ במצבים העצמיים.
+    wrongFeedback: >-
+      $\langle\hat S_z^2\rangle=\frac{\hbar^2}{4}$ (למה?), ו-$\langle\hat S_z\rangle=\frac\hbar2p-\frac\hbar2(1-p)$.
+    commonWrong:
+      - expr: 'hbar^2*p*(1-p)'
+        feedback: 'זו השונות $\Delta S_z^2$. אי-הוודאות היא השורש.'
+        misconception: MC-c3-variance-formula
+      - expr: 'hbar/2*sqrt(p*(1-p))'
+        feedback: >-
+          ב-$p=\tfrac12$ זה נותן $\frac\hbar4$, אבל אז התוצאות $\pm\frac\hbar2$ בחצי-חצי, וסטיית התקן היא $\frac\hbar2$.
+          בדקו את $1-(2p-1)^2=4p(1-p)$.
+    hints: ['$1-(2p-1)^2=4p(1-p)$.']

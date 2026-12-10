@@ -1,0 +1,388 @@
+# Lesson 1.2 — the photoelectric effect and the Compton effect.
+# Objectives (src/course.ts):
+#   OBJ-1.2-1  why the photoelectric effect contradicts the classical wave picture; K_max and the work function
+#   OBJ-1.2-2  derive the Compton shift from energy and momentum conservation of a photon and an electron
+#   OBJ-1.2-3  photon energy and momentum from its wavelength, in eV and nm
+# hc = 1239.84 eV nm, lambda_C = hc / m_e c^2 = 0.00242631 nm, m_e c^2 = 0.510999 MeV.
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.2-photon-energy
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      מהי האנרגיה של פוטון באורך גל $500\ \mathrm{nm}$? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$. תשובה ב-eV, שלוש ספרות
+      משמעותיות.
+    answer: 2.47968
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: 'נכון. $E=\frac{hc}{\lambda}=\frac{1239.84}{500}\ \mathrm{eV}\approx2.48\ \mathrm{eV}$, אור ירוק.'
+    wrongFeedback: '$E=h\nu=\frac{hc}{\lambda}$; עם $\lambda$ ב-nm ו-$hc$ ב-eV·nm התשובה יוצאת ב-eV.'
+    commonWrong:
+      - value: 0.394654
+        feedback: >-
+          זה $\frac{\hbar c}{\lambda}$. אנרגיית פוטון היא $h\nu=\frac{hc}{\lambda}$; $\hbar$ הולך עם $\omega$ ועם $k=\frac{2\pi}{\lambda}$.
+        misconception: MC-c1-hbar-for-h
+
+  - id: Q-1.2-photon-vs-electron-momentum
+    type: mc
+    objectives: [OBJ-1.2-3]
+    qualitative: true
+    level: basic
+    prompt: 'לפוטון ולאלקטרון יש אותה אנרגיה קינטית, $1\ \mathrm{eV}$. למי מהם תנע גדול יותר?'
+    choices:
+      - text: 'לאלקטרון, בערך פי 1000'
+        correct: true
+        feedback: >-
+          נכון. לפוטון $p=\frac{E}{c}=1\ \mathrm{eV}/c$. לאלקטרון $pc=\sqrt{2m_ec^2K}=\sqrt{2\cdot510999\cdot1}\ \mathrm{eV}\approx1011\ \mathrm{eV}$.
+          פוטון נושא מעט תנע ביחס לאנרגיה שלו.
+      - text: 'התנעים שווים, כי האנרגיות שוות'
+        feedback: >-
+          הקשר בין תנע לאנרגיה שונה: לפוטון $E=pc$, ולחלקיק איטי בעל מסה $K=\frac{p^2}{2m}$.
+      - text: 'לפוטון, כי הוא נע במהירות האור'
+        feedback: >-
+          מהירות גבוהה לא מפצה על היעדר מסה: $p=\frac{E}{c}$ קטן. האלקטרון האיטי הרבה יותר כבד.
+      - text: 'לפוטון אין תנע, כי אין לו מסה'
+        feedback: >-
+          לפוטון יש תנע $p=\frac{h}{\lambda}$, וזה בדיוק מה שאפקט קומפטון מראה: הפוטון מעביר תנע לאלקטרון.
+
+  - id: Q-1.2-intensity
+    type: twotier
+    objectives: [OBJ-1.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: כשמכפילים את עוצמת האור שפוגע במתכת, באותה תדירות, האנרגיה הקינטית המרבית של האלקטרונים
+      הנפלטים גדלה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $K_{\max}=h\nu-W$ אינה תלויה בעוצמה, וזה בדיוק מה שמדדו. הכפלת העוצמה מכפילה את הזרם.
+      - text: נכון
+        feedback: >-
+          זה מה שהתמונה הגלית צופה, והמדידה סותרת אותה: מתח העצירה אינו משתנה עם העוצמה, רק עם התדירות.
+        misconception: MC-c1-intensity-raises-energy
+    reasons:
+      - text: 'כל אלקטרון בולע פוטון אחד שהאנרגיה שלו $h\nu$; העוצמה קובעת רק את מספר הפוטונים בשנייה'
+        correct: true
+        feedback: >-
+          בדיוק. פי 2 בעוצמה הם פי 2 פוטונים, ולכן פי 2 אלקטרונים, כל אחד עם אותה אנרגיה מרבית.
+      - text: 'השדה החשמלי של גל חזק יותר גדול יותר, והוא מאיץ כל אלקטרון יותר'
+        feedback: >-
+          זה הטיעון הקלאסי, והוא נכשל: האנרגיה המרבית תלויה בתדירות ולא באמפליטודה של השדה.
+        misconception: MC-c1-intensity-raises-energy
+      - text: 'האנרגיה הקינטית שווה לאנרגיית הפוטון, ואנרגיית הפוטון אינה תלויה בעוצמה'
+        feedback: >-
+          חצי נכון: אנרגיית הפוטון אינה תלויה בעוצמה, אבל האלקטרון משלם לפחות את פונקציית העבודה כדי לצאת, ולכן
+          $K_{\max}=h\nu-W$.
+        misconception: MC-c1-forget-work-function
+
+  - id: Q-1.2-kmax
+    type: numeric
+    objectives: [OBJ-1.2-1, OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      אור באורך גל $400\ \mathrm{nm}$ פוגע בנתרן, שפונקציית העבודה שלו $W=2.28\ \mathrm{eV}$. מהי האנרגיה הקינטית המרבית של
+      האלקטרונים הנפלטים? תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 0.8196
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $h\nu=\frac{1239.84}{400}=3.0996\ \mathrm{eV}$, ו-$K_{\max}=3.0996-2.28\approx0.820\ \mathrm{eV}$. מתח העצירה הוא
+      לכן $0.820\ \mathrm{V}$.
+    wrongFeedback: 'משוואת איינשטיין: $K_{\max}=h\nu-W$, עם $h\nu=\frac{hc}{\lambda}$.'
+    commonWrong:
+      - value: 3.0996
+        feedback: 'זו אנרגיית הפוטון. האלקטרון משלם את פונקציית העבודה כדי לצאת: $K_{\max}=h\nu-W$.'
+        misconception: MC-c1-forget-work-function
+      - value: 5.3796
+        feedback: 'הוספתם את פונקציית העבודה במקום להחסיר אותה: היא אנרגיה שהאלקטרון מאבד ביציאה.'
+        misconception: MC-c1-forget-work-function
+
+  - id: Q-1.2-kmax-formula
+    type: expr
+    objectives: [OBJ-1.2-1]
+    level: basic
+    prompt: >-
+      כתבו את האנרגיה הקינטית המרבית של אלקטרון שנפלט ממתכת עם פונקציית עבודה $W$ באור בתדירות $\nu$ (בעזרת h, f, W,
+      כאשר f היא התדירות $\nu$).
+    answer: 'h*f - W'
+    answerTex: '$K_{\max}=h\nu-W$'
+    variables: [h, f, W]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. משוואת איינשטיין: הפוטון מוסר $h\nu$, והאלקטרון הקשור הכי חלש משלם $W$ כדי לצאת. השיפוע של $K_{\max}$
+      כפונקציה של $\nu$ הוא $h$, לכל מתכת.
+    wrongFeedback: 'אנרגיית הפוטון $h\nu$ פחות האנרגיה שעולה לצאת מהמתכת.'
+    commonWrong:
+      - expr: 'h*f'
+        feedback: 'זו אנרגיית הפוטון. חסרה פונקציית העבודה.'
+        misconception: MC-c1-forget-work-function
+      - expr: 'h*f + W'
+        feedback: 'סימן: פונקציית העבודה מוחסרת. האלקטרון מאבד אותה ביציאה.'
+        misconception: MC-c1-forget-work-function
+
+  - id: Q-1.2-compton-formula
+    type: mc
+    objectives: [OBJ-1.2-2]
+    level: basic
+    prompt: >-
+      פוטון באורך גל $\lambda$ מתפזר מאלקטרון חופשי במנוחה בזווית $\theta$. מהו אורך הגל שלו אחרי הפיזור פחות אורך הגל
+      לפניו, $\lambda'-\lambda$?
+    choices:
+      - text: '$\frac{h}{m_ec}(1-\cos\theta)$'
+        correct: true
+        feedback: >-
+          נכון. ההסחה אינה תלויה ב-$\lambda$; הסקלה שלה היא אורך גל קומפטון $\frac{h}{m_ec}=2.43\ \mathrm{pm}$.
+      - text: '$\frac{h}{m_ec}(1+\cos\theta)$'
+        feedback: 'בדקו את $\theta=0$: הפוטון ממשיך קדימה בלי לתת תנע, וההסחה חייבת להתאפס.'
+        misconception: MC-c1-compton-sign
+      - text: '$\frac{\lambda}{2}(1-\cos\theta)$'
+        feedback: >-
+          ההסחה אינה יחסית ל-$\lambda$: היא יוצאת משימור אנרגיה ותנע עם מסת האלקטרון, ולכן הסקלה שלה היא $\frac{h}{m_ec}$,
+          אותה לכל פוטון.
+        misconception: MC-c1-compton-shift-depends-on-wavelength
+      - text: '$\frac{hc}{m_e}(1-\cos\theta)$'
+        feedback: 'בדקו יחידות: $\frac{hc}{m_e}$ אינו אורך. $\frac{h}{m_ec}$ הוא אורך, כי $\frac{h}{p}$ הוא אורך.'
+
+  - id: Q-1.2-max-shift
+    type: numeric
+    objectives: [OBJ-1.2-2]
+    level: basic
+    prompt: >-
+      מהי ההסחה המרבית באורך הגל של פוטון שמתפזר מאלקטרון חופשי? השתמשו ב-$\frac{h}{m_ec}=2.42631\times10^{-3}\ \mathrm{nm}$.
+      תשובה ב-pm, שלוש ספרות משמעותיות.
+    answer: 4.85261223603
+    unit: pm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $1-\cos\theta$ מרבי ב-$\theta=\pi$ (פיזור לאחור), ושם $\Delta\lambda=2\frac{h}{m_ec}\approx4.85\ \mathrm{pm}$, בכל אורך
+      גל פוגע.
+    wrongFeedback: 'מצאו מתי $1-\cos\theta$ מרבי, והמירו nm ל-pm ($1\ \mathrm{nm}=1000\ \mathrm{pm}$).'
+    commonWrong:
+      - value: 2.42630611802
+        feedback: >-
+          זו ההסחה ב-$\theta=\frac\pi2$. ההסחה ממשיכה לגדול עד פיזור לאחור, $\theta=\pi$, שם $1-\cos\theta=2$.
+        misconception: MC-c1-compton-sign
+
+  - id: Q-1.2-xray-momentum
+    type: numeric
+    objectives: [OBJ-1.2-3]
+    level: basic
+    prompt: >-
+      מהו התנע של פוטון רנטגן באורך גל $0.100\ \mathrm{nm}$? תשובה ב-keV/c, שלוש ספרות משמעותיות.
+    answer: 12.3984
+    unit: keV/c
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $pc=\frac{hc}{\lambda}=\frac{1239.84}{0.1}\ \mathrm{eV}=12.4\ \mathrm{keV}$, ולכן $p=12.4\ \mathrm{keV}/c$: בפוטון
+      תנע ב-eV/c שווה לאנרגיה ב-eV.
+    wrongFeedback: '$p=\frac{h}{\lambda}$, ולכן $pc=\frac{hc}{\lambda}$.'
+    commonWrong:
+      - value: 1.97327
+        feedback: 'השתמשתם ב-$\hbar c$. $p=\frac{h}{\lambda}=\hbar k$, עם $k=\frac{2\pi}{\lambda}$.'
+        misconception: MC-c1-hbar-for-h
+
+  - id: Q-1.2-compton-energy
+    type: expr
+    objectives: [OBJ-1.2-2]
+    level: mid
+    prompt: >-
+      פוטון באנרגיה $E$ מתפזר מאלקטרון חופשי במנוחה בזווית $\theta$. נסמן $M=m_ec^2$. כתבו את אנרגיית הפוטון אחרי
+      הפיזור (בעזרת E, M, t, כאשר t היא הזווית $\theta$).
+    answer: 'E/(1 + E/M*(1 - cos(t)))'
+    answerTex: '$E''=\frac{E}{1+\frac{E}{m_ec^2}(1-\cos\theta)}$'
+    variables: [E, M, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. כפלו את $\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$ ב-$\frac{1}{hc}$: $\frac{1}{E'}-\frac1E=\frac{1-\cos\theta}{m_ec^2}$.
+      בדיקה: כש-$E\ll m_ec^2$ מתקבל $E'\approx E$, פיזור כמעט אלסטי.
+    wrongFeedback: >-
+      עברו מאורכי גל לאנרגיות: $\lambda=\frac{hc}{E}$. נוסחת קומפטון נעשית $\frac{1}{E'}-\frac{1}{E}=\frac{1-\cos\theta}{m_ec^2}$.
+    commonWrong:
+      - expr: 'E/(1 + E/M*(1 + cos(t)))'
+        feedback: 'סימן: ב-$\theta=0$ חייב לצאת $E''=E$. הגורם הוא $1-\cos\theta$.'
+        misconception: MC-c1-compton-sign
+      - expr: 'E - M*(1 - cos(t))'
+        feedback: >-
+          הפרש האנרגיות אינו $m_ec^2(1-\cos\theta)$; ההפרש באורכי הגל הוא הקבוע. עברו ל-$\frac1E$, שיחסי ל-$\lambda$.
+        misconception: MC-c1-compton-shift-depends-on-wavelength
+    hints: ['$\frac{1}{E}=\frac{\lambda}{hc}$.']
+
+  - id: Q-1.2-classical-contradictions
+    type: multi
+    objectives: [OBJ-1.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      אילו מהתצפיות על האפקט הפוטואלקטרי אינן מתיישבות עם התמונה של האור כגל קלאסי, שהאנרגיה שלו מפוזרת באחידות על
+      חזית הגל? סמנו את כולן.
+    choices:
+      - text: 'מתחת לתדירות סף אין פליטה כלל, בכל עוצמה'
+        correct: true
+        feedback: 'נכון. קלאסית, גל חזק מספיק בכל תדירות היה מוסר בסוף די אנרגיה. עם פוטונים: אם $h\nu<W$, פוטון אחד לא מספיק.'
+      - text: 'באור חלש מאוד אלקטרונים נפלטים מיד, בלי השהיה מדידה'
+        correct: true
+        feedback: >-
+          נכון. קלאסית אלקטרון אוסף אנרגיה משטח זעיר, ובאור חלש זה לוקח שניות עד ימים. עם פוטונים האנרגיה מגיעה במנה
+          אחת.
+      - text: 'האנרגיה הקינטית המרבית גדלה לינארית עם התדירות ואינה תלויה בעוצמה'
+        correct: true
+        feedback: 'נכון. קלאסית האנרגיה הייתה תלויה בעוצמה. השיפוע של $K_{\max}$ לפי $\nu$ הוא $h$.'
+      - text: 'מספר האלקטרונים הנפלטים בשנייה יחסי לעוצמה'
+        feedback: >-
+          זה מתיישב עם שתי התמונות: יותר אנרגיה בשנייה, יותר אלקטרונים. אין כאן סתירה.
+      - text: 'אור יכול להוציא אלקטרונים ממתכת'
+        feedback: 'גם גל קלאסי מוסר אנרגיה למטענים. הסתירה היא באופן שבו זה תלוי בתדירות, בעוצמה ובזמן.'
+
+  - id: Q-1.2-millikan
+    type: numeric
+    objectives: [OBJ-1.2-1]
+    level: mid
+    prompt: >-
+      מאירים קתודה באור בתדירות $\nu_1=1.00\times10^{15}\ \mathrm{Hz}$ ומודדים מתח עצירה $V_1=1.856\ \mathrm{V}$; בתדירות
+      $\nu_2=6.00\times10^{14}\ \mathrm{Hz}$ מודדים $V_2=0.201\ \mathrm{V}$. איזה ערך של $h$ עולה מהמדידות? תשובה ב-eV·s,
+      שלוש ספרות משמעותיות (אפשר לכתוב בכתיב 1.23e-16).
+    answer: 4.1375e-15
+    unit: eV·s
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $eV=h\nu-W$ בשתי המדידות; מחסירים: $h=\frac{e(V_1-V_2)}{\nu_1-\nu_2}=\frac{1.655\ \mathrm{eV}}{4\times10^{14}\ \mathrm{Hz}}\approx4.14\times10^{-15}\ \mathrm{eV\,s}$.
+      הצבה חוזרת נותנת $W\approx2.28\ \mathrm{eV}$. כך מדד מיליקן את $h$.
+    wrongFeedback: 'כתבו $eV_i=h\nu_i-W$ לשתי המדידות; $W$ אינו ידוע, ולכן מחסירים את המשוואות.'
+    commonWrong:
+      - value: 1.856e-15
+        feedback: >-
+          זה $\frac{eV_1}{\nu_1}$, כאילו $eV_0=h\nu$. מתח העצירה מודד $h\nu-W$, ולכן צריך שתי מדידות: השיפוע הוא $\frac{h}{e}$.
+        misconception: MC-c1-stopping-voltage-is-photon-energy
+    hints: ['$V_0$ כפונקציה של $\nu$ הוא קו ישר; מה השיפוע שלו?']
+
+  - id: Q-1.2-compton-derivation
+    type: rank
+    objectives: [OBJ-1.2-2]
+    level: mid
+    prompt: >-
+      גזירת הסחת קומפטון: פוטון עם תנע $p=\frac{h}{\lambda}$ פוגע באלקטרון חופשי במנוחה ומתפזר בזווית $\theta$ עם תנע
+      $p'=\frac{h}{\lambda'}$. האלקטרון נרתע עם תנע $p_e$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: energy
+        label: 'שימור אנרגיה: $pc+m_ec^2=p''c+E_e$, עם האנרגיה היחסותית $E_e=\sqrt{(p_ec)^2+(m_ec^2)^2}$.'
+      - id: momentum
+        label: 'שימור תנע כווקטורים, והעלאה בריבוע: $p_e^2=p^2+{p''}^2-2pp''\cos\theta$.'
+      - id: square
+        label: 'מבודדים את $E_e$, מעלים בריבוע ומציבים את $p_e^2$: $(pc-p''c+m_ec^2)^2=(p^2+{p''}^2-2pp''\cos\theta)c^2+(m_ec^2)^2$.'
+      - id: simplify
+        label: 'פותחים סוגריים ומצמצמים: $m_ec\,(p-p'')=pp''(1-\cos\theta)$.'
+      - id: result
+        label: 'מחלקים ב-$m_ec\,pp''$ ומציבים $\frac1p=\frac\lambda h$: $\lambda''-\lambda=\frac{h}{m_ec}(1-\cos\theta)$.'
+    order: [energy, momentum, square, simplify, result]
+    correctFeedback: >-
+      נכון. זו התנגשות של שני חלקיקים, עם קשר אנרגיה-תנע של פוטון ($E=pc$) ושל אלקטרון יחסותי. בדיקה: ב-$\theta=0$
+      מתקבל $p'=p$, אין פיזור.
+    wrongFeedback: >-
+      מתחילים משני חוקי השימור, מבטלים את המשתנים של האלקטרון (את $p_e$ דרך שימור התנע ואת $E_e$ בהעלאה בריבוע), ורק
+      בסוף עוברים מתנעים לאורכי גל.
+
+  - id: Q-1.2-visible-light
+    type: twotier
+    objectives: [OBJ-1.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: באור נראה ($\lambda=500\ \mathrm{nm}$) הסחת קומפטון מאלקטרון חופשי כמעט אינה ניתנת להבחנה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. השינוי היחסי הוא לכל היותר $\frac{4.85\times10^{-3}\ \mathrm{nm}}{500\ \mathrm{nm}}\approx10^{-5}$. בקרני
+          רנטגן של $0.07\ \mathrm{nm}$ הוא כמה אחוזים, ולכן קומפטון השתמש בהן.
+      - text: לא נכון
+        feedback: >-
+          ההסחה $\Delta\lambda=\frac{h}{m_ec}(1-\cos\theta)$ אינה גדלה עם $\lambda$; היא אותם פיקומטרים בודדים בכל אורך גל, ולצד
+          $500\ \mathrm{nm}$ היא זעירה.
+        misconception: MC-c1-compton-shift-depends-on-wavelength
+    reasons:
+      - text: 'ההסחה היא לכל היותר $2\frac{h}{m_ec}\approx4.85\ \mathrm{pm}$ בכל אורך גל, ולכן השינוי היחסי ב-$500\ \mathrm{nm}$ הוא כ-$10^{-5}$'
+        correct: true
+        feedback: 'בדיוק. מה שקובע אם רואים את האפקט הוא $\frac{\Delta\lambda}{\lambda}$, כלומר עד כמה $\lambda$ קרוב ל-$\lambda_C$.'
+      - text: 'ההסחה יחסית לאורך הגל, ולכן באור נראה היא אפס'
+        feedback: '$\Delta\lambda$ אינה תלויה ב-$\lambda$ כלל, ואינה אפס. קטן כאן רק היחס $\frac{\Delta\lambda}{\lambda}$.'
+        misconception: MC-c1-compton-shift-depends-on-wavelength
+      - text: 'לפוטון של אור נראה אין תנע'
+        feedback: 'לכל פוטון $p=\frac{h}{\lambda}$; לפוטון של $500\ \mathrm{nm}$ זה $2.48\ \mathrm{eV}/c$. התנע קטן, לא אפס.'
+
+  - id: Q-1.2-unshifted-line
+    type: mc
+    objectives: [OBJ-1.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי של קומפטון, בפיזור קרני רנטגן מגרפיט בזווית קבועה, הגלאי מראה שני שיאים: אחד באורך הגל המוסט ואחד באורך
+      הגל המקורי. מה מקור השיא שלא הוסט?
+    choices:
+      - text: 'פיזור מאלקטרונים קשורים חזק, שבו כל האטום נרתע: במקום $m_e$ מופיעה מסת אטום הפחמן, גדולה פי כ-$2\times10^4$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{h}{Mc}$ לאטום פחמן הוא כ-$1.1\times10^{-7}\ \mathrm{nm}$, ולכן ההסחה אינה מורגשת. הנוסחה זהה; רק המסה
+          שנרתעת שונה.
+      - text: 'פוטונים שעברו בלי לפגוע באף אלקטרון'
+        feedback: 'פוטונים שלא התפזרו ממשיכים קדימה ואינם מגיעים לגלאי שמוצב בזווית $\theta\ne0$.'
+      - text: 'ההסחה תלויה באורך הגל, ולחלק מהפוטונים בקרן היא כמעט אפס'
+        feedback: '$\Delta\lambda=\frac{h}{mc}(1-\cos\theta)$ אינה תלויה ב-$\lambda$: בזווית קבועה כל פוטון שמתפזר מאלקטרון חופשי מוסט באותה מידה.'
+        misconception: MC-c1-compton-shift-depends-on-wavelength
+      - text: 'בחלק מהפיזורים $1+\cos\theta$ מתאפס, ואז אין הסחה'
+        feedback: 'הגורם הוא $1-\cos\theta$, והגלאי בזווית אחת קבועה; ההסחה שם זהה לכל הפיזורים מאלקטרון חופשי.'
+        misconception: MC-c1-compton-sign
+
+  - id: Q-1.2-recoil-energy
+    type: numeric
+    objectives: [OBJ-1.2-2, OBJ-1.2-3]
+    level: exam
+    prompt: >-
+      קרני רנטגן באורך גל $0.0710\ \mathrm{nm}$ מתפזרות מאלקטרונים חופשיים. מה האנרגיה הקינטית של אלקטרון שהפוטון
+      שהתפזר ממנו נמדד בזווית $90^\circ$? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$ ו-$\frac{h}{m_ec}=2.42631\times10^{-3}\ \mathrm{nm}$.
+      תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 577.033739803
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\lambda'=0.0710+0.00242631=0.0734263\ \mathrm{nm}$. $E=17462.5\ \mathrm{eV}$, $E'=16885.5\ \mathrm{eV}$, והאלקטרון
+      קיבל את ההפרש, כ-$577\ \mathrm{eV}$.
+    wrongFeedback: >-
+      חשבו את $\lambda'$ מנוסחת קומפטון, ואז $K_e=\frac{hc}{\lambda}-\frac{hc}{\lambda'}$ משימור אנרגיה. אל תעגלו את $\lambda'$
+      לפני החיסור: ההפרש קטן.
+    commonWrong:
+      - value: 1117.15219213
+        feedback: >-
+          זה בפיזור לאחור, עם $\Delta\lambda=2\frac{h}{m_ec}$. ב-$90^\circ$ $1-\cos\theta=1$.
+        misconception: MC-c1-compton-sign
+      - value: 16885.501471
+        feedback: 'זו האנרגיה של הפוטון המפוזר. האלקטרון מקבל את ההפרש בין האנרגיה לפני הפיזור לאחריו.'
+
+  - id: Q-1.2-compton-edge
+    type: numeric
+    objectives: [OBJ-1.2-2, OBJ-1.2-3]
+    level: exam
+    prompt: >-
+      פוטוני גמא של $661.657\ \mathrm{keV}$ מתפזרים מאלקטרונים חופשיים ($m_ec^2=510.999\ \mathrm{keV}$). מהי האנרגיה
+      הקינטית המרבית שאלקטרון יכול לקבל בפיזור אחד? תשובה ב-keV, שלוש ספרות משמעותיות.
+    answer: 477.334005319
+    unit: keV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. ההעברה מרבית בפיזור לאחור: $\frac{1}{E'}-\frac1E=\frac{2}{m_ec^2}$, ומכאן $K_{\max}=E-E'=\frac{2E^2}{m_ec^2+2E}\approx477\ \mathrm{keV}$.
+      זה "קצה קומפטון" שרואים בספקטרום של גלאי גמא.
+    wrongFeedback: >-
+      בנוסחת קומפטון באנרגיות: $\frac{1}{E'}-\frac{1}{E}=\frac{1-\cos\theta}{m_ec^2}$ (כפלו את $\Delta\lambda$ ב-$\frac{1}{hc}$).
+      מצאו את $E'$ המזערי.
+    commonWrong:
+      - value: 661.657
+        feedback: >-
+          אלקטרון חופשי אינו יכול לבלוע את כל הפוטון: אנרגיה ותנע לא נשמרים יחד. ההעברה המרבית היא בפיזור לאחור.
+        misconception: MC-c1-free-electron-absorbs-photon
+      - value: 373.331979412
+        feedback: 'זה בפיזור ב-$90^\circ$. ההעברה ממשיכה לגדול עד $\theta=\pi$, שם $1-\cos\theta=2$.'
+        misconception: MC-c1-compton-sign

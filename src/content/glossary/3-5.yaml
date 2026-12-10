@@ -1,0 +1,48 @@
+# Terms first defined in lesson 3.5 (two-level dynamics).
+- id: two-level-system
+  term: מערכת שתי רמות
+  en: two-level system
+  symbol: '\hat H=\begin{pmatrix}H_{11}&H_{12}\\H_{12}^*&H_{22}\end{pmatrix}'
+  definition: >-
+    מערכת שמרחב המצבים שלה (או החלק הרלוונטי שלו) דו-ממדי: ספין חצי, שני מצבים של מולקולה, שתי רמות של אטום.
+    כל המילטוניאן שלה הוא $\hat H=h_0\mathbb 1+\vec h\cdot\vec\sigma$ עם $h_0$ ממשי ו-$\vec h$ וקטור ממשי, והערכים
+    העצמיים $h_0\pm|\vec h|$.
+  reject: []
+  lesson: '3.5'
+- id: spin-precession
+  term: נקיפת ספין
+  en: spin precession
+  definition: >-
+    התנועה של $\langle\hat{\vec S}\rangle$ בשדה מגנטי קבוע: עם $\hat H=\omega\,\hat n\cdot\hat{\vec S}$ הווקטור
+    $\langle\hat{\vec S}\rangle$ מסתובב סביב $\hat n$ בתדירות זוויתית $\omega$, והרכיב שלו לאורך $\hat n$ נשמר. ל-$\hat H=\omega\hat S_z$
+    וההתחלה $\ket{+_x}$: $\langle\hat S_x\rangle=\frac\hbar2\cos\omega t$, $\langle\hat S_y\rangle=\frac\hbar2\sin\omega t$.
+  reject: []
+  lesson: '3.5'
+- id: larmor-frequency
+  term: תדירות לרמור
+  en: Larmor frequency
+  symbol: '\omega=\frac{\Delta E}{\hbar}'
+  definition: >-
+    התדירות הזוויתית של נקיפת ספין בשדה מגנטי, $\omega=|\gamma|B$, כאשר $\gamma$ היחס הגירומגנטי. היא שווה להפרש
+    האנרגיות בין שני מצבי הספין בשדה, $\Delta E=\hbar\omega$, חלקי $\hbar$.
+  reject: []
+  lesson: '3.5'
+- id: rabi-oscillation
+  term: תנודות רבי
+  en: Rabi oscillation
+  symbol: 'P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}'
+  definition: >-
+    התנודה של הסתברות המעבר בין שני מצבים במערכת שתי רמות עם צימוד $V$. ל-$\hat H=\begin{pmatrix}a&V\\V&-a\end{pmatrix}$ ומצב
+    התחלתי $\ket1$: $P_{1\to2}(t)=\frac{V^2}{a^2+V^2}\sin^2\frac{\sqrt{a^2+V^2}\,t}{\hbar}$. המעבר מלא רק בתהודה, $a=0$.
+  reject: []
+  lesson: '3.5'
+- id: energy-splitting
+  term: פיצול אנרגיה
+  en: energy splitting
+  symbol: '\Delta E=E_+-E_-'
+  definition: >-
+    ההפרש בין שתי רמות אנרגיה שנוצרות מרמה אחת מנוונת כשמוסיפים צימוד בין המצבים. במולקולת האמוניה
+    $\hat H=\begin{pmatrix}E_0&-A\\-A&E_0\end{pmatrix}$ נותן $E_0\mp A$, פיצול $2A$; מצב שמתחיל במצב ממוקם מתנודד
+    בתדירות $\nu=\frac{\Delta E}{2\pi\hbar}$.
+  reject: []
+  lesson: '3.5'

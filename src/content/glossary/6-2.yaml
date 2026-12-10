@@ -1,0 +1,27 @@
+# Terms first defined in lesson 6.2 (the potential step).
+- id: potential-step
+  term: מדרגת פוטנציאל
+  en: potential step
+  definition: >-
+    פוטנציאל שקופץ בנקודה אחת מערך קבוע לערך קבוע אחר: $V(x)=0$ ל-$x<0$ ו-$V(x)=V_0$ ל-$x>0$. בפגיעה משמאל
+    באנרגיה $E>V_0$: $R=\left(\frac{k-q}{k+q}\right)^2$, $T=\frac{4kq}{(k+q)^2}$, עם $k=\frac{\sqrt{2mE}}{\hbar}$
+    ו-$q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$.
+  reject: []
+  lesson: '6.2'
+- id: total-reflection
+  term: החזרה מלאה
+  en: total reflection
+  definition: >-
+    מצב שבו $R=1$ ו-$T=0$. במדרגה זה קורה לכל $E<V_0$: מימין למדרגה $\psi=Ce^{-\kappa x}$, שאינו נושא זרם, אף שהצפיפות
+    שם אינה אפס. האנלוג האופטי הוא החזרה גמורה פנימית.
+  reject: []
+  lesson: '6.2'
+- id: reflection-phase-shift
+  term: הסחת פאזה בהחזרה
+  en: phase shift on reflection
+  symbol: 'r=e^{i\varphi}'
+  definition: >-
+    הפאזה $\varphi$ של מקדם ההחזרה $r$ בהחזרה מלאה. במדרגה עם $E<V_0$: $r=\frac{k-i\kappa}{k+i\kappa}$, ולכן
+    $\varphi=-2\arctan\frac{\kappa}{k}$, בין $0$ ל-$-\pi$; בגבול קיר אינסופי $\varphi\to-\pi$ ו-$r\to-1$.
+  reject: []
+  lesson: '6.2'

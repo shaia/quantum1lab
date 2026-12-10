@@ -1,0 +1,355 @@
+# Lesson 7.5 — time evolution and the classical limit.
+# Objectives (src/course.ts):
+#   OBJ-7.5-1  time evolution of a coherent state; its centre follows the classical orbit
+#   OBJ-7.5-2  Heisenberg equations of the oscillator, compared with the classical solution
+#   OBJ-7.5-3  probability density of a highly excited state against the classical one (correspondence principle)
+# a_H(t) = a e^{-i omega t}; x_H(t) = x cos(omega t) + p/(m omega) sin(omega t); P_cl(x) = 1/(pi sqrt(A^2 - x^2)).
+# Constants: hbar = 1.054571817e-34 J s (CODATA 2018). Keys recomputed in screens/tools/recompute-ch7.py.
+chapter: 7
+questions:
+  - id: Q-7.5-alpha-t
+    type: mc
+    objectives: [OBJ-7.5-1]
+    level: basic
+    prompt: >-
+      בזמן $t=0$ האוסצילטור במצב קוהרנטי $\ket{\alpha}$. באיזה מצב הוא בזמן $t$ (עד כדי פאזה גלובלית)?
+    choices:
+      - text: '$\ket{\alpha e^{-i\omega t}}$'
+        correct: true
+        feedback: >-
+          נכון. כל רכיב $\ket{n}$ מקבל $e^{-i\omega(n+1/2)t}$, ו-$\alpha^ne^{-in\omega t}=(\alpha e^{-i\omega t})^n$. הפאזה
+          $e^{-i\omega t/2}$ גלובלית. $\alpha$ מסתובב במעגל במישור המרוכב, בכיוון השעון.
+      - text: '$\ket{\alpha e^{+i\omega t}}$'
+        feedback: >-
+          הסימן הפוך. ההתפתחות היא $e^{-iEt/\hbar}$, ולכן כל רכיב מקבל $e^{-in\omega t}$. עם $e^{+i\omega t}$ התנע היה
+          מתנהג הפוך מ-$m\frac{d\langle\hat x\rangle}{dt}$.
+        misconception: MC-c7-evolution-sign
+      - text: '$\ket{\alpha}$: מצב קוהרנטי אינו משתנה, רק מקבל פאזה $e^{-i\omega t/2}$'
+        feedback: >-
+          זה נכון רק ל-$\alpha=0$. ל-$\alpha\ne0$ המצב הוא צירוף של רמות שונות, הפאזות היחסיות משתנות, ו-$\langle\hat x\rangle$ מתנודד.
+        misconception: MC-c7-coherent-energy-eigenstate
+    hints: ['$e^{-i\hat Ht/\hbar}\ket{n}=e^{-i\omega(n+1/2)t}\ket{n}$.']
+
+  - id: Q-7.5-a-heisenberg
+    type: mc
+    objectives: [OBJ-7.5-2]
+    level: basic
+    prompt: 'מהו אופרטור ההשמדה בתמונת הייזנברג, $\hat a_H(t)$?'
+    choices:
+      - text: '$\hat a\,e^{-i\omega t}$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{d\hat a_H}{dt}=\frac{i}{\hbar}[\hat H,\hat a_H]=\frac{i}{\hbar}(-\hbar\omega\hat a_H)=-i\omega\hat a_H$.
+      - text: '$\hat a\,e^{+i\omega t}$'
+        feedback: >-
+          $[\hat H,\hat a]=-\hbar\omega\hat a$, עם מינוס, ולכן $\frac{d\hat a_H}{dt}=-i\omega\hat a_H$. הסימן מתאים ל-$e^{-iEt/\hbar}$.
+        misconception: MC-c7-evolution-sign
+      - text: '$\hat a$, קבוע, כי $\hat H$ אינו תלוי בזמן'
+        feedback: >-
+          קבוע רק אופרטור שמתחלף עם $\hat H$. $[\hat H,\hat a]=-\hbar\omega\hat a\ne0$.
+        misconception: MC-c7-heisenberg-all-conserved
+    hints: ['משוואת הייזנברג: $\frac{d\hat A_H}{dt}=\frac{i}{\hbar}[\hat H,\hat A_H]$.']
+
+  - id: Q-7.5-turning-point
+    type: expr
+    objectives: [OBJ-7.5-3]
+    level: basic
+    prompt: >-
+      חלקיק קלאסי עם האנרגיה $E_n=\hbar\omega\left(n+\tfrac12\right)$ מתנודד בין $-A_n$ ל-$A_n$. מצאו את $A_n$ (בעזרת n, hbar, m, omega).
+    answer: 'sqrt((2*n + 1)*hbar/(m*omega))'
+    answerTex: '$A_n=\sqrt{\dfrac{(2n+1)\hbar}{m\omega}}$'
+    variables: [n, hbar, m, omega]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac12m\omega^2A_n^2=\hbar\omega\left(n+\tfrac12\right)$. בדיקה: $\braket{n|\hat x^2|n}=\frac{\hbar}{2m\omega}(2n+1)=\frac{A_n^2}{2}$,
+      בדיוק הממוצע בזמן של $x^2$ בתנועה הקלאסית.
+    wrongFeedback: 'בנקודת המפנה כל האנרגיה פוטנציאלית: $\frac12m\omega^2A_n^2=E_n$.'
+    commonWrong:
+      - expr: 'sqrt(2*n*hbar/(m*omega))'
+        feedback: 'זו נקודת המפנה לאנרגיה $n\hbar\omega$. חסרה אנרגיית נקודת האפס: $E_n=\hbar\omega(n+\tfrac12)$.'
+        misconception: MC-c7-zero-ground-energy
+    hints: ['$V(A_n)=E_n$.']
+
+  - id: Q-7.5-classical-where
+    type: mc
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      צופים באוסצילטור קלאסי ברגעים אקראיים. איפה הסיכוי הגבוה ביותר למצוא אותו?
+    choices:
+      - text: 'ליד נקודות המפנה $x=\pm A$'
+        correct: true
+        feedback: >-
+          נכון. הזמן שהוא שוהה ב-$dx$ הוא $dx/|v|$, ו-$|v|\to0$ בנקודות המפנה: $P_{\mathrm{cl}}(x)=\frac{1}{\pi\sqrt{A^2-x^2}}$.
+          במצב היסוד הקוונטי זה בדיוק הפוך: $|\psi_0|^2$ מקסימלית במרכז.
+      - text: 'במרכז, בתחתית הפוטנציאל'
+        feedback: >-
+          במרכז המהירות מקסימלית, ולכן הוא עובר שם הכי מהר. זו התמונה של מצב היסוד הקוונטי, לא של התנועה הקלאסית.
+        misconception: MC-c7-classical-density-uniform
+      - text: 'בכל מקום בין $-A$ ל-$A$ באותו סיכוי'
+        feedback: >-
+          זה היה נכון לחלקיק במהירות קבועה (בבור אינסופי). כאן המהירות $\omega\sqrt{A^2-x^2}$ תלויה במקום.
+        misconception: MC-c7-classical-density-uniform
+    hints: ['איפה החלקיק הכי איטי?']
+
+  - id: Q-7.5-x-t-coherent
+    type: expr
+    objectives: [OBJ-7.5-1]
+    level: mid
+    prompt: >-
+      בזמן $t=0$ האוסצילטור במצב קוהרנטי עם $\alpha$ ממשי וחיובי. מהו $\langle\hat x\rangle(t)$? (בעזרת hbar, m, omega, alpha, t)
+    answer: 'sqrt(2*hbar/(m*omega))*alpha*cos(omega*t)'
+    answerTex: '$\langle\hat x\rangle(t)=\sqrt{\dfrac{2\hbar}{m\omega}}\,\alpha\cos\omega t$'
+    variables: [hbar, m, omega, alpha, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\alpha(t)=\alpha e^{-i\omega t}$, ו-$\langle\hat x\rangle=\sqrt{\frac{2\hbar}{m\omega}}\,\mathrm{Re}\,\alpha(t)$: תנודה
+      קלאסית באמפליטודה $\sqrt{2\hbar/(m\omega)}\,\alpha$, שמתחילה מנקודת מפנה, עם $\langle\hat p\rangle=-\sqrt{2m\hbar\omega}\,\alpha\sin\omega t$.
+    wrongFeedback: 'הציבו $\alpha(t)=\alpha e^{-i\omega t}$ ב-$\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}\left(\alpha+\alpha^*\right)$.'
+    commonWrong:
+      - expr: 'sqrt(hbar/(2*m*omega))*alpha*cos(omega*t)'
+        feedback: 'חצי מהאמפליטודה: $\alpha(t)+\alpha^*(t)=2\alpha\cos\omega t$.'
+        misconception: MC-c7-forget-conjugate-term
+      - expr: 'sqrt(2*hbar/(m*omega))*alpha'
+        feedback: >-
+          מצב קוהרנטי אינו סטציונרי: הוא צירוף של רמות, ו-$\alpha$ מסתובב. ערך התצפית מתנודד.
+        misconception: MC-c7-coherent-energy-eigenstate
+    hints: ['$\alpha(t)=\alpha e^{-i\omega t}$.']
+
+  - id: Q-7.5-ehrenfest-any-state
+    type: twotier
+    objectives: [OBJ-7.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: באוסצילטור ההרמוני רק במצב קוהרנטי $\langle\hat x\rangle(t)$ נע לפי המסלול הקלאסי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. לכל מצב $\langle\hat x\rangle(t)=\langle\hat x\rangle_0\cos\omega t+\frac{\langle\hat p\rangle_0}{m\omega}\sin\omega t$. גם
+          ב-$\frac{1}{\sqrt2}(\ket{0}+\ket{1})$, למשל, $\langle\hat x\rangle=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\frac{1}{\sqrt2}(\ket{0}+\ket{1})$ אינו קוהרנטי, ובו $\langle\hat x\rangle(t)=\sqrt{\frac{\hbar}{2m\omega}}\cos\omega t$,
+          תנועה הרמונית קלאסית.
+        misconception: MC-c7-classical-orbit-only-coherent
+    reasons:
+      - text: >-
+          הכוח לינארי, ולכן $\langle F(\hat x)\rangle=F(\langle\hat x\rangle)$ ומשפט אהרנפסט נותן בדיוק את משוואת ניוטון לערכי התצפית
+        correct: true
+        feedback: >-
+          בדיוק (שיעור 4.4). מה שמייחד את המצב הקוהרנטי הוא שגם הצורה נשמרת ו-$\Delta x\Delta p=\hbar/2$ בכל זמן.
+      - text: 'במצבים אחרים החבילה משנה צורה, ולכן גם המרכז שלה זז אחרת'
+        feedback: >-
+          הצורה אכן יכולה להשתנות (למשל $\Delta x$ מתנודד), אבל המרכז מקיים את משוואות אהרנפסט, שבאוסצילטור הן בדיוק
+          המשוואות הקלאסיות.
+        misconception: MC-c7-classical-orbit-only-coherent
+      - text: 'במצב שאינו קוהרנטי $\langle\hat x\rangle=0$ תמיד, כמו במצב מספר'
+        feedback: >-
+          זה נכון למצב מספר, לא לכל מצב. בצירוף של רמות סמוכות $\langle\hat x\rangle$ מתנודד.
+        misconception: MC-c7-number-state-displaced
+
+  - id: Q-7.5-heisenberg-x
+    type: expr
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: >-
+      במצב כלשהו של האוסצילטור $\langle\hat x\rangle(0)=x_0$ ו-$\langle\hat p\rangle(0)=p_0$. מהו $\langle\hat x\rangle(t)$? כתבו בעזרת
+      x (עבור $x_0$), p (עבור $p_0$), m, omega, t.
+    answer: 'x*cos(omega*t) + p/(m*omega)*sin(omega*t)'
+    answerTex: '$\langle\hat x\rangle(t)=x_0\cos\omega t+\dfrac{p_0}{m\omega}\sin\omega t$'
+    variables: [x, p, m, omega, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat x_H(t)=\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t$, ולוקחים ערך תצפית במצב ההתחלתי. זה בדיוק
+      הפתרון הקלאסי עם תנאי ההתחלה $x_0$, $v_0=p_0/m$.
+    wrongFeedback: >-
+      $\hat x_H=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat ae^{-i\omega t}+\hat a^\dagger e^{i\omega t}\right)$; הציבו את $\hat a$ ו-$\hat a^\dagger$
+      בעזרת $\hat x$ ו-$\hat p$.
+    commonWrong:
+      - expr: 'x*cos(omega*t) - p/(m*omega)*sin(omega*t)'
+        feedback: >-
+          הסימן של איבר התנע הפוך: בזמן קצר $\langle\hat x\rangle\approx x_0+\frac{p_0}{m}t$, כלומר תנע חיובי מזיז ימינה. הסימן
+          ההפוך יוצא מ-$\hat a_H=\hat ae^{+i\omega t}$.
+        misconception: MC-c7-evolution-sign
+      - expr: 'x*cos(omega*t) + p*m*omega*sin(omega*t)'
+        feedback: >-
+          ליחידות: $p_0/(m\omega)$ הוא אורך, $p_0m\omega$ אינו. בזמן קצר $\langle\hat x\rangle\approx x_0+\frac{p_0}{m}t$.
+        misconception: MC-c7-scale-multiplied
+    hints: ['בדקו את הגבול $t\to0$: $x_0+\frac{p_0}{m}t$.']
+
+  - id: Q-7.5-heisenberg-derivation
+    type: rank
+    objectives: [OBJ-7.5-2]
+    level: mid
+    prompt: 'גזירה: $\hat x_H(t)=\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: eq
+        label: 'משוואת הייזנברג: $\frac{d\hat a_H}{dt}=\frac{i}{\hbar}[\hat H,\hat a_H]$.'
+      - id: comm
+        label: 'מ-$[\hat H,\hat a]=-\hbar\omega\hat a$: $\frac{d\hat a_H}{dt}=-i\omega\hat a_H$.'
+      - id: solve
+        label: 'פותרים: $\hat a_H(t)=\hat a\,e^{-i\omega t}$, ובצמוד $\hat a_H^\dagger(t)=\hat a^\dagger e^{i\omega t}$.'
+      - id: x
+        label: '$\hat x_H(t)=\sqrt{\frac{\hbar}{2m\omega}}\left(\hat a\,e^{-i\omega t}+\hat a^\dagger e^{i\omega t}\right)$.'
+      - id: back
+        label: 'מציבים $\hat a,\hat a^\dagger$ בעזרת $\hat x,\hat p$ ומשתמשים ב-$e^{\pm i\omega t}=\cos\omega t\pm i\sin\omega t$.'
+    order: [eq, comm, solve, x, back]
+    correctFeedback: >-
+      נכון. המשוואה של $\hat a$ מנותקת (מסדר ראשון, בלי $\hat a^\dagger$), ולכן קל לפתור אותה; ב-$\hat x$ ו-$\hat p$ המשוואות
+      צמודות: $\dot{\hat x}=\hat p/m$, $\dot{\hat p}=-m\omega^2\hat x$, כמו המשוואות הקלאסיות.
+    wrongFeedback: >-
+      פותרים קודם את המשוואה הפשוטה, של $\hat a$, ורק אחר כך חוזרים ל-$\hat x$.
+
+  - id: Q-7.5-number-state-static
+    type: twotier
+    objectives: [OBJ-7.5-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: מכיוון ש-$\hat x_H(t)$ מתנודד בתדירות $\omega$, גם $\langle\hat x\rangle(t)$ מתנודד בכל מצב של האוסצילטור.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ב-$\ket{n}$: $\langle\hat x\rangle(t)=\braket{n|\hat x|n}\cos\omega t+\frac{\braket{n|\hat p|n}}{m\omega}\sin\omega t=0$
+          לכל $t$.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: במצב מספר $\ket{n}$ גם $\langle\hat x\rangle_0$ וגם $\langle\hat p\rangle_0$ אפס, ולכן $\langle\hat x\rangle(t)=0$.
+        misconception: MC-c7-number-state-displaced
+    reasons:
+      - text: 'האמפליטודות של התנודה הן $\langle\hat x\rangle_0$ ו-$\langle\hat p\rangle_0/(m\omega)$, ובמצב מספר שתיהן אפס'
+        correct: true
+        feedback: 'בדיוק. האופרטור מתנודד, אבל ערך התצפית תלוי במצב: מצב סטציונרי נותן ערכי תצפית קבועים.'
+      - text: 'במצב מספר $\hat x_H(t)$ אינו מתנודד, כי המצב סטציונרי'
+        feedback: >-
+          בתמונת הייזנברג האופרטור $\hat x_H(t)=\hat x\cos\omega t+\frac{\hat p}{m\omega}\sin\omega t$ אינו תלוי במצב. מה שאפס הוא
+          ערך התצפית.
+        misconception: MC-c7-heisenberg-all-conserved
+      - text: 'במצב $\ket{n}$ החלקיק מתנודד בין נקודות המפנה, ו-$\langle\hat x\rangle$ עוקב אחריו'
+        feedback: >-
+          $\braket{n|\hat x|n}=0$ בכל זמן. התמונה של חלקיק שמתנודד מתאימה לצירוף של רמות, לא למצב מספר.
+        misconception: MC-c7-number-state-displaced
+
+  - id: Q-7.5-classical-prob
+    type: numeric
+    objectives: [OBJ-7.5-3]
+    level: mid
+    prompt: >-
+      אוסצילטור קלאסי באמפליטודה $A$ נצפה ברגע אקראי. מהי ההסתברות למצוא אותו ב-$|x|<A/2$? תשובה מדויקת (למשל בכתיב
+      1/4, 2/3 או 1/pi).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\int_{-A/2}^{A/2}\frac{dx}{\pi\sqrt{A^2-x^2}}=\frac{2}{\pi}\arcsin\frac12=\frac{2}{\pi}\cdot\frac{\pi}{6}$. החצי
+      הפנימי של הקטע מקבל רק שליש מהזמן, כי שם החלקיק מהיר.
+    wrongFeedback: >-
+      $P_{\mathrm{cl}}(x)=\frac{1}{\pi\sqrt{A^2-x^2}}$. או ישירות: $x=A\cos\omega t$, ו-$|\cos\omega t|<\frac12$ בשליש מהמחזור.
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          זה נכון להתפלגות אחידה. החלקיק מהיר ליד המרכז ואיטי ליד נקודות המפנה, ולכן שוהה במרכז פחות זמן.
+        misconception: MC-c7-classical-density-uniform
+    hints: ['$\int\frac{dx}{\sqrt{A^2-x^2}}=\arcsin\frac{x}{A}$.']
+
+  - id: Q-7.5-correspondence
+    type: twotier
+    objectives: [OBJ-7.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כש-$n\to\infty$, $|\psi_n(x)|^2$ מתקרבת ל-$P_{\mathrm{cl}}(x)=\frac{1}{\pi\sqrt{A_n^2-x^2}}$ בכל נקודה $x$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ל-$|\psi_n|^2$ יש $n$ צמתים בין נקודות המפנה, ובכל צומת היא אפס בעוד $P_{\mathrm{cl}}>0$. ההתאמה היא בממוצע.
+      - text: נכון
+        feedback: >-
+          בצמתים של $\psi_n$ הצפיפות הקוונטית אפס לכל $n$, ו-$P_{\mathrm{cl}}$ אינה מתאפסת שם. ההתאמה היא של הממוצע המקומי.
+        misconception: MC-c7-correspondence-pointwise
+    reasons:
+      - text: '$|\psi_n|^2$ מתנודדת מהר סביב $P_{\mathrm{cl}}$; רק הממוצע שלה על קטע שמכיל כמה צמתים מתקרב ל-$P_{\mathrm{cl}}$'
+        correct: true
+        feedback: >-
+          בדיוק. ככל ש-$n$ גדל התנודות צפופות יותר, ומדידה ברזולוציה סופית רואה את הממוצע: זה עקרון ההתאמה.
+      - text: 'ב-$n$ גדול הצפיפות הקוונטית אחידה בין נקודות המפנה'
+        feedback: >-
+          גם הממוצע המקומי אינו אחיד: הוא עולה לכיוון נקודות המפנה, כמו $P_{\mathrm{cl}}$, ושם נמצא גם המקסימום הגבוה ביותר של $|\psi_n|^2$.
+        misconception: MC-c7-classical-density-uniform
+      - text: 'ההתאמה מלאה, וגם ההסתברות מחוץ לנקודות המפנה נעשית אפס כבר ב-$n$ סופי'
+        feedback: >-
+          ההסתברות מחוץ לנקודות המפנה חיובית לכל $n$ וקטנה לאט: בערך $0.157$, $0.112$, $0.074$ ב-$n=0,1,5$.
+        misconception: MC-c7-correspondence-pointwise
+
+  - id: Q-7.5-outside-n1
+    type: numeric
+    objectives: [OBJ-7.5-3]
+    level: exam
+    prompt: >-
+      במצב $\psi_1$, $|\psi_1|^2=\frac{2}{\sqrt\pi\,\ell}\xi^2e^{-\xi^2}$ עם $\xi=x/\ell$, ונקודות המפנה הקלאסיות הן $\xi=\pm\sqrt3$. מהי
+      ההסתברות למצוא את החלקיק מחוץ להן? היעזרו ב-$\int_a^\infty\xi^2e^{-\xi^2}d\xi=\frac a2e^{-a^2}+\frac12\int_a^\infty e^{-\xi^2}d\xi$
+      וב-$\int_{\sqrt3}^\infty e^{-\xi^2}d\xi\approx0.0126783$. (שלוש ספרות משמעותיות)
+    answer: 0.111610225095
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, בערך $0.112$: $P=\frac{4}{\sqrt\pi}\left(\frac{\sqrt3}{2}e^{-3}+\frac12\cdot0.0126783\right)=\frac{2\sqrt3}{\sqrt\pi}e^{-3}+\mathrm{erfc}(\sqrt3)\approx0.0973+0.0143$.
+      פחות מ-$0.157$ של מצב היסוד: ההסתברות לאזור האסור קטנה לאט כש-$n$ גדל.
+    wrongFeedback: >-
+      $P=2\int_{\sqrt3}^\infty\frac{2}{\sqrt\pi}\xi^2e^{-\xi^2}d\xi$. הציבו $a=\sqrt3$ בנוסחה שבשאלה, ואל תשכחו את הגורם $2$ של שני הצדדים.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          קלאסית אכן אפס, אבל פונקציית הגל רק דועכת מעבר לנקודות המפנה. גם ב-$n=1$ ההסתברות שם כ-$11\%$.
+        misconception: MC-c7-confined-to-turning-points
+      - value: 0.0558051125474
+        feedback: 'זה צד אחד בלבד. האזור האסור כולל גם את $\xi<-\sqrt3$, וההתפלגות זוגית.'
+        misconception: MC-c7-confined-to-turning-points
+    hints: ['$\frac12m\omega^2x^2=\tfrac32\hbar\omega$ ב-$\xi^2=3$.']
+
+  - id: Q-7.5-macroscopic-width
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: exam
+    prompt: >-
+      מסה של $1\ \mathrm{g}$ על קפיץ עם $\omega=10\ \mathrm{s^{-1}}$ מתנודדת באמפליטודה $A=1\ \mathrm{cm}$, ומתוארת במצב קוהרנטי.
+      מהו היחס $\Delta x/A$? השתמשו ב-$\hbar=1.054571817\times10^{-34}\ \mathrm{J\,s}$. (שלוש ספרות משמעותיות)
+    answer: 7.26144550692e-15
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta x=\sqrt{\frac{\hbar}{2m\omega}}=\sqrt{\frac{1.0546\times10^{-34}}{2\cdot10^{-3}\cdot10}}\approx7.26\times10^{-17}\ \mathrm{m}$,
+      קטן פי $10^{14}$ מהאמפליטודה, וקבוע בזמן. החבילה היא נקודה שנעה במסלול הקלאסי: זה הגבול הקלאסי.
+    wrongFeedback: '$\Delta x$ של מצב קוהרנטי הוא של מצב היסוד, $\sqrt{\hbar/(2m\omega)}$, בלי תלות באמפליטודה.'
+    commonWrong:
+      - value: 1.02692347183e-14
+        feedback: '$\sqrt{\hbar/(m\omega)}$ הוא אורך האוסצילטור $\ell$. אי-הוודאות קטנה ממנו פי $\sqrt2$.'
+        misconception: MC-c7-length-scale-vs-width
+    hints: ['$\Delta x=\sqrt{\hbar/(2m\omega)}$.']
+
+  - id: Q-7.5-macroscopic-n
+    type: numeric
+    objectives: [OBJ-7.5-1]
+    level: exam
+    prompt: >-
+      לאותו אוסצילטור ($m=1\ \mathrm{g}$, $\omega=10\ \mathrm{s^{-1}}$, $A=1\ \mathrm{cm}$), מהו מספר הקוונטים הממוצע
+      $\langle n\rangle=|\alpha|^2$? (שלוש ספרות משמעותיות)
+    answer: 4.74126078414e27
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. האמפליטודה של $\langle\hat x\rangle$ היא $A=\sqrt{2\hbar/(m\omega)}\,|\alpha|$, ולכן
+      $|\alpha|^2=\frac{m\omega A^2}{2\hbar}=\frac{E}{\hbar\omega}\approx4.74\times10^{27}$, עם האנרגיה הקלאסית
+      $E=\frac12m\omega^2A^2=5\times10^{-6}\ \mathrm{J}$ ($\langle\hat H\rangle$ גדול ממנה רק בחצי קוונט). הפיזור היחסי
+      $\Delta n/\langle n\rangle=1/|\alpha|\approx1.5\times10^{-14}$: האנרגיה מוגדרת היטב.
+    wrongFeedback: >-
+      $\langle\hat x\rangle(t)=\sqrt{\frac{2\hbar}{m\omega}}\,|\alpha|\cos(\omega t-\theta)$, ולכן $A=\sqrt{2\hbar/(m\omega)}\,|\alpha|$.
+      בודדו את $|\alpha|^2$.
+    commonWrong:
+      - value: 6.88568136363e13
+        feedback: >-
+          זה $|\alpha|$, הפיזור $\Delta n$. המספר הממוצע הוא $|\alpha|^2$.
+        misconception: MC-c7-poisson-std-equals-mean
+    hints: ['$|\alpha|^2=\frac{m\omega A^2}{2\hbar}$.']

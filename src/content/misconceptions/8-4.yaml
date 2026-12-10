@@ -1,0 +1,47 @@
+# Misconceptions first detected in lesson 8.4 (measurement on a subsystem and the density matrix; enrichment).
+- id: MC-c8-subsystem-pure
+  title: חושבים שתת-מערכת של מצב טהור נמצאת תמיד במצב טהור
+  belief: >-
+    אם שני הספינים במצב טהור, גם לכל ספין לבד יש קט משלו; מטריצת הצפיפות המצומצמת מקיימת $\mathrm{Tr}\,\hat\rho_A^2=1$.
+  truth: >-
+    לתת-מערכת יש קט משלה רק כשהמצב המשותף הוא מצב מכפלה. במצב שזור $\hat\rho_A=\mathrm{Tr}_B\ket{\Psi}\bra{\Psi}$ מעורבת:
+    בסינגלט $\hat\rho_A=\frac12\hat 1$ ו-$\mathrm{Tr}\,\hat\rho_A^2=\frac12$.
+  remedy: { lesson: '8.4', label: 'מטריצת הצפיפות המצומצמת של מצב שזור' }
+
+- id: MC-c8-rho-mixture-is-superposition
+  title: מזהים ערבוב של מצבים עם הצירוף שלהם
+  belief: >-
+    $\hat\rho=\frac12\ket{0}\bra{0}+\frac12\ket{1}\bra{1}$ הוא המצב $\frac{1}{\sqrt2}(\ket{0}+\ket{1})$.
+  truth: >-
+    למצב הטהור $\frac{1}{\sqrt2}(\ket{0}+\ket{1})$ מטריצת צפיפות $\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$: האיברים
+    מחוץ לאלכסון הם מה שמבדיל צירוף מערבוב. מדידה של $\sigma_x$ נותנת $+1$ בוודאות בצירוף, ו-$\pm1$ בהסתברות חצי
+    בערבוב.
+  remedy: { lesson: '8.4', label: 'מצב טהור ומצב מעורב' }
+
+- id: MC-c8-partial-trace-wrong-factor
+  title: מבצעים את העקבה החלקית על התת-מערכת הלא נכונה
+  belief: >-
+    כדי לקבל את $\hat\rho_A$ סוכמים על האינדקס של A: $(\rho_A)_{ij}=\sum_a\braket{a\,i|\hat\rho|a\,j}$.
+  truth: >-
+    $\hat\rho_A=\mathrm{Tr}_B\hat\rho$: סוכמים על הבסיס של B ומשאירים את האינדקסים של A,
+    $(\rho_A)_{ij}=\sum_b\braket{i\,b|\hat\rho|j\,b}$. במונחי מטריצת המקדמים $\rho_A=CC^\dagger$, ואילו $C^{T}C^{*}=\rho_B$.
+  remedy: { lesson: '8.4', label: 'העקבה החלקית' }
+
+- id: MC-c8-no-renormalise
+  title: שוכחים לנרמל את המצב של תת-מערכת אחרי מדידה על התת-מערכת השנייה
+  belief: >-
+    אחרי ש-A נמדד ב-$\ket{0}$, המצב של B הוא $\braket{0|\Psi}$ כמו שהוא, וההסתברויות של B מחושבות ממנו ישירות.
+  truth: >-
+    $\braket{0_A|\Psi}$ הוא וקטור של B שהנורמה שלו בריבוע היא $P(A=0)$. המצב של B אחרי המדידה הוא
+    $\frac{\braket{0_A|\Psi}}{\sqrt{P(A=0)}}$; בלי הנרמול מקבלים את ההסתברות המשותפת, לא את המותנית.
+  remedy: { lesson: '8.4', label: 'המצב של תת-מערכת אחרי מדידה' }
+
+- id: MC-c8-ensemble-distinguishable
+  title: חושבים ששני ערבובים שונים עם אותה מטריצת צפיפות ניתנים להבחנה במדידה
+  belief: >-
+    ערבוב שווה של $\ket{0}$ ו-$\ket{1}$ שונה מערבוב שווה של $\ket{{+}x}$ ו-$\ket{{-}x}$: מדידה בכיוון המתאים תבחין
+    ביניהם.
+  truth: >-
+    לשניהם $\hat\rho=\frac12\hat 1$, וכל הסתברות היא $\mathrm{Tr}(\hat\rho\hat P)$: אין מדידה שמבחינה ביניהם. מטריצת
+    הצפיפות היא כל מה שהתורה אומרת על המצב.
+  remedy: { lesson: '8.4', label: 'מה מטריצת הצפיפות קובעת' }

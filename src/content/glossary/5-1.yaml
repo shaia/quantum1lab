@@ -1,0 +1,62 @@
+# Terms first defined in lesson 5.1 (the time-independent Schrödinger equation in one dimension).
+- id: time-independent-schrodinger-equation
+  term: משוואת שרדינגר הבלתי תלויה בזמן
+  en: time-independent Schrödinger equation
+  symbol: '-\frac{\hbar^2}{2m}\psi''''(x)+V(x)\psi(x)=E\psi(x)'
+  definition: >-
+    המשוואה $\hat H\psi=E\psi$ בהצגת המקום, כלומר $E\psi(x)=-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)$. מקבלים אותה
+    מהפרדת משתנים $\Psi(x,t)=\psi(x)e^{-iEt/\hbar}$ במשוואת שרדינגר התלויה בזמן, כשהפוטנציאל אינו תלוי בזמן. כל פתרון
+    מנורמל שלה הוא מצב סטציונרי באנרגיה $E$. נקראת גם משוואת שרדינגר הסטציונרית.
+  reject: []
+  lesson: '5.1'
+- id: bound-state
+  term: מצב קשור
+  en: bound state
+  definition: >-
+    מצב עצמי של ההמילטוניאן שפונקציית הגל שלו דועכת לאפס בשני הצדדים וניתנת לנרמול. במימד אחד זה קורה כאשר האנרגיה
+    נמוכה משני הגבולות של הפוטנציאל, $E<V(-\infty)$ וגם $E<V(+\infty)$: אז שני הקצוות אסורים קלאסית. האנרגיות של
+    המצבים הקשורים בדידות.
+  reject: []
+  lesson: '5.1'
+- id: discrete-spectrum
+  term: ספקטרום בדיד
+  en: discrete spectrum
+  definition: >-
+    קבוצה של ערכים עצמיים מבודדים של ההמילטוניאן, כמו $E_n$ של בור. במימד אחד היא נוצרת מתנאי הדעיכה בשני הקצוות:
+    שני תנאים על פתרון של משוואה מסדר שני מתקיימים יחד רק באנרגיות מיוחדות.
+  reject: []
+  lesson: '5.1'
+- id: continuous-spectrum
+  term: ספקטרום רציף
+  en: continuous spectrum
+  definition: >-
+    תחום אנרגיות שבו לכל $E$ יש פתרון חסום (שאינו ניתן לנרמול) של משוואת שרדינגר הבלתי תלויה בזמן, כמו הגל המישורי
+    של חלקיק חופשי. במימד אחד זה התחום $E$ מעל לפחות אחד משני הגבולות $V(\pm\infty)$; מעל שניהם כל רמה מנוונת פעמיים.
+  reject: []
+  lesson: '5.1'
+- id: matching-conditions
+  term: תנאי התאמה
+  en: matching conditions
+  definition: >-
+    התנאים שמחברים את הפתרונות של אזורים סמוכים בפוטנציאל בחלקים: $\psi$ רציפה תמיד, ו-$\psi'$ רציפה בכל נקודה שבה
+    הפוטנציאל סופי (גם בקפיצה סופית שלו). ליד קיר אינסופי $\psi=0$ ו-$\psi'$ אינה רציפה, ובפוטנציאל דלתא $\psi'$ קופצת
+    לפי תנאי הקפיצה בנגזרת.
+  reject: []
+  lesson: '5.1'
+- id: parity
+  term: זוגיות
+  en: parity
+  definition: >-
+    פונקציה זוגית מקיימת $\psi(-x)=\psi(x)$, ואי-זוגית $\psi(-x)=-\psi(x)$. כשהפוטנציאל זוגי, $V(-x)=V(x)$, כל מצב
+    קשור במימד אחד הוא זוגי או אי-זוגי, כי הוא אינו מנוון. במצבים מנוונים אפשר לבחור צירופים בעלי זוגיות מוגדרת.
+  reject: []
+  lesson: '5.1'
+- id: classically-forbidden-region
+  term: אזור אסור קלאסית
+  en: classically forbidden region
+  definition: >-
+    התחום שבו $V(x)>E$: חלקיק קלאסי באנרגיה $E$ לא יכול להיות שם, כי האנרגיה הקינטית שלו הייתה שלילית. בתחום כזה
+    $\psi''/\psi=\frac{2m}{\hbar^2}(V-E)>0$, ופונקציית הגל מתנהגת כאקספוננט עולה או דועך, אבל אינה אפס (אלא אם
+    $V=\infty$).
+  reject: []
+  lesson: '5.1'

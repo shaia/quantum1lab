@@ -1,0 +1,11 @@
+# Terms first defined in lesson 8.2 (a particle in several dimensions, separation of variables).
+- id: separation-of-variables
+  term: הפרדת משתנים
+  en: separation of variables
+  symbol: '\psi(x,y)=X(x)\,Y(y)'
+  definition: >-
+    כשההמילטוניאן הוא סכום של חלקים שכל אחד פועל על משתנה אחד, $\hat H=\hat H_x\otimes\hat 1+\hat 1\otimes\hat H_y$,
+    מחפשים פתרונות מהצורה $\psi(x,y)=X(x)\,Y(y)$. הצבה וחלוקה ב-$XY$ נותנות שתי משוואות חד-ממדיות
+    $\hat H_xX=E_xX$, $\hat H_yY=E_yY$, עם $E=E_x+E_y$; מכפלות הפתרונות הן בסיס של מרחב המצבים.
+  reject: []
+  lesson: '8.2'

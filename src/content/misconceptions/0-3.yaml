@@ -1,0 +1,106 @@
+# Misconceptions first detected in lesson 0.3 (Gaussian integrals and the delta function).
+- id: MC-c0-gaussian-no-sqrt
+  title: שוכחים את השורש באינטגרל הגאוסי
+  belief: >-
+    $\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\frac{\pi}{a}$.
+  truth: >-
+    $\int_{-\infty}^{\infty}e^{-ax^2}\,dx=\sqrt{\frac{\pi}{a}}$. השורש בא מהריבוע של האינטגרל, שמחושב כאינטגרל
+    כפול בקואורדינטות קוטביות. בדיקת יחידות: ל-$a$ יחידות $1/[x]^2$, ולאינטגרל יחידות $[x]$.
+  remedy: { lesson: '0.3', label: 'האינטגרל הגאוסי' }
+
+- id: MC-c0-gaussian-width-scaling
+  title: חושבים שמקדם גדול יותר במעריך הגאוסי מרחיב את הגאוסיאן, או שהרוחב יורד כמו אחד חלקי המקדם
+  belief: >-
+    ב-$e^{-ax^2}$ הרוחב פרופורציוני ל-$a$, או ל-$\frac1a$.
+  truth: >-
+    $e^{-ax^2}$ יורד ל-$e^{-1}$ ב-$x=\pm\frac{1}{\sqrt a}$: הרוחב פרופורציוני ל-$\frac{1}{\sqrt a}$. הכפלת $a$
+    מצמצמת את הרוחב פי $\sqrt2$, ולא פי $2$.
+  remedy: { lesson: '0.3', label: 'רוחב של גאוסיאן' }
+
+- id: MC-c0-gaussian-width-convention
+  title: מבלבלים בין הפרמטר שבמעריך הגאוסי לבין סטיית התקן
+  belief: >-
+    לצפיפות $\propto e^{-x^2/b^2}$ סטיית התקן היא $b$.
+  truth: >-
+    סטיית התקן היא $\sigma$ רק בכתיב $e^{-x^2/2\sigma^2}$. ל-$e^{-x^2/b^2}$: $\sigma=\frac{b}{\sqrt2}$, ו-$\langle x^2\rangle=\frac{b^2}{2}$.
+  remedy: { lesson: '0.3', label: 'מומנטים של גאוסיאן' }
+
+- id: MC-c0-complete-square-factor
+  title: טועים במקדם או בסימן כשמשלימים לריבוע במעריך
+  belief: >-
+    $-ax^2+bx=-a\left(x-\frac{b}{2a}\right)^2+\frac{b^2}{2a}$.
+  truth: >-
+    $-a\left(x-\frac{b}{2a}\right)^2=-ax^2+bx-\frac{b^2}{4a}$, ולכן הקבוע שנשאר הוא $+\frac{b^2}{4a}$. פתיחת
+    הסוגריים בחזרה בודקת את המקדם.
+  remedy: { lesson: '0.3', label: 'השלמה לריבוע' }
+
+- id: MC-c0-shift-drops-constant
+  title: מזיזים את משתנה האינטגרציה ושוכחים את הקבוע שנשאר במעריך
+  belief: >-
+    $\int e^{-ax^2+bx}\,dx=\sqrt{\frac\pi a}$, כי הזזה של $x$ אינה משנה את האינטגרל.
+  truth: >-
+    ההזזה אינה משנה את $\int e^{-a(x-x_0)^2}dx$, אבל אחרי ההשלמה לריבוע נשאר גורם קבוע $e^{b^2/4a}$ מחוץ
+    לאינטגרל. עבור $b=ik$ הוא הגורם $e^{-k^2/4a}$, שכל התלות ב-$k$ נמצאת בו.
+  remedy: { lesson: '0.3', label: 'השלמה לריבוע' }
+
+- id: MC-c0-delta-height-one
+  title: חושבים שדלתא היא קוץ בגובה 1, ושכל משפחה של פונקציות צרות מתכנסת אליה
+  belief: >-
+    $e^{-x^2/\varepsilon^2}$ "הופכת לדלתא" כש-$\varepsilon\to0$, כי היא שווה $1$ ב-$0$ ומתאפסת מחוץ לו.
+  truth: >-
+    מה שקובע הוא האינטגרל: $\delta_\varepsilon$ מתכנסת לדלתא כש-$\int\delta_\varepsilon=1$ וכל השטח מתרכז ליד
+    $0$. ל-$e^{-x^2/\varepsilon^2}$ האינטגרל $\varepsilon\sqrt\pi\to0$; צריך לחלק ב-$\varepsilon\sqrt\pi$.
+  remedy: { lesson: '0.3', label: 'דלתא כגבול של פונקציות צרות' }
+
+- id: MC-c0-delta-shift-sign
+  title: מציבים את הנקודה הלא נכונה כשהדלתא מוזזת
+  belief: >-
+    $\int f(x)\,\delta(x+2)\,dx=f(2)$, או $f(0)$.
+  truth: >-
+    $\delta(x-c)$ מתרכזת היכן שהארגומנט מתאפס, $x=c$. ב-$\delta(x+2)$ הארגומנט מתאפס ב-$x=-2$, ולכן
+    $\int f(x)\,\delta(x+2)\,dx=f(-2)$.
+  remedy: { lesson: '0.3', label: 'תכונת הסינון' }
+
+- id: MC-c0-sifting-outside-range
+  title: מפעילים את תכונת הסינון גם כשהקוץ מחוץ לתחום האינטגרציה
+  belief: >-
+    $\int_2^5x^2\,\delta(x-1)\,dx=1$.
+  truth: >-
+    $\int_a^bf(x)\,\delta(x-c)\,dx=f(c)$ רק כש-$a<c<b$. כאן $c=1$ מחוץ ל-$[2,5]$, והדלתא מתאפסת בכל התחום:
+    האינטגרל $0$.
+  remedy: { lesson: '0.3', label: 'תכונת הסינון' }
+
+- id: MC-c0-delta-scaling
+  title: שוכחים את הגורם אחד חלקי הערך המוחלט של הנגזרת כשהארגומנט של הדלתא מוכפל
+  belief: >-
+    $\delta(2x-4)=\delta(x-2)$, או $\delta(g(x))=\delta(x-x_0)$ בלי גורם.
+  truth: >-
+    $\delta(ax)=\frac{\delta(x)}{|a|}$, ובכלל $\delta(g(x))=\sum_i\frac{\delta(x-x_i)}{|g'(x_i)|}$ על השורשים
+    הפשוטים של $g$. הצבה $u=ax$ באינטגרל מראה מאיפה בא הגורם.
+  remedy: { lesson: '0.3', label: 'דלתא של פונקציה' }
+
+- id: MC-c0-delta-g-one-root
+  title: סופרים רק שורש אחד של הארגומנט של הדלתא
+  belief: >-
+    $\delta(x^2-4)$ מתרכזת ב-$x=2$ בלבד.
+  truth: >-
+    $x^2-4$ מתאפס ב-$x=2$ וגם ב-$x=-2$, ולכל שורש תרומה משלו: $\delta(x^2-4)=\frac{\delta(x-2)+\delta(x+2)}{4}$.
+  remedy: { lesson: '0.3', label: 'דלתא של פונקציה' }
+
+- id: MC-c0-delta-prime-sign
+  title: שוכחים את המינוס שבאינטגרל עם נגזרת של דלתא
+  belief: >-
+    $\int f(x)\,\delta'(x-c)\,dx=f'(c)$.
+  truth: >-
+    אינטגרציה בחלקים מעבירה את הנגזרת אל $f$ עם סימן מינוס (איבר השפה מתאפס):
+    $\int f(x)\,\delta'(x-c)\,dx=-f'(c)$.
+  remedy: { lesson: '0.3', label: 'נגזרת של דלתא' }
+
+- id: MC-c0-delta-prime-as-delta
+  title: מתייחסים לנגזרת של דלתא כאילו היא דלתא
+  belief: >-
+    $\int f(x)\,\delta'(x-c)\,dx=f(c)$, כי גם $\delta'$ מתרכזת ב-$c$.
+  truth: >-
+    $\delta'$ אכן מתרכזת ב-$c$, אבל היא בוררת את השיפוע ולא את הערך: $\int f\,\delta'(x-c)\,dx=-f'(c)$.
+    פונקציה קבועה נותנת אפס.
+  remedy: { lesson: '0.3', label: 'נגזרת של דלתא' }

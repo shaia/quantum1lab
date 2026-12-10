@@ -1,0 +1,383 @@
+# Lesson 6.2 — the potential step.
+# Objectives (src/course.ts):
+#   OBJ-6.2-1  compute R and T at a potential step for E above the step
+#   OBJ-6.2-2  explain total reflection for E below the step and the phase shift on reflection
+#   OBJ-6.2-3  compare with the classical expectation and with light passing between media
+# Setup throughout: V = 0 for x < 0, V = V0 for x > 0, particle of mass m from the left with energy E;
+# k = sqrt(2mE)/hbar, q = sqrt(2m(E - V0))/hbar (E > V0), kappa = sqrt(2m(V0 - E))/hbar (E < V0).
+# Electron numbers with hbar c = 197.327 eV nm, m_e c^2 = 0.510999 MeV. Keys recomputed in
+# screens/tools/recompute-ch6.py (closed formulas and an independent matching solver; R + T = 1 checked).
+chapter: 6
+questions:
+  - id: Q-6.2-T-formula
+    type: expr
+    objectives: [OBJ-6.2-1]
+    level: basic
+    prompt: >-
+      חלקיק פוגע משמאל במדרגה $V_0$ באנרגיה $E>V_0$. ההתאמה ב-$x=0$ נותנת $t=\frac{2k}{k+q}$ לגל העובר $te^{iqx}$. כתבו
+      את מקדם המעבר $T$ (בעזרת k, q).
+    answer: '4*k*q/(k+q)^2'
+    answerTex: '$T=\frac{4kq}{(k+q)^2}$'
+    variables: [k, q]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $T=\frac{q}{k}|t|^2=\frac{q}{k}\cdot\frac{4k^2}{(k+q)^2}=\frac{4kq}{(k+q)^2}$. בדיקה: $R+T=\frac{(k-q)^2+4kq}{(k+q)^2}=1$,
+      ו-$T$ סימטרי ב-$k$ ו-$q$.
+    wrongFeedback: 'מקדם המעבר הוא יחס זרמים: $T=\frac{q}{k}|t|^2$.'
+    commonWrong:
+      - expr: '4*k^2/(k+q)^2'
+        feedback: >-
+          זה $|t|^2$, בלי יחס המהירויות $\frac{q}{k}$. ב-$q=\frac k2$ הוא $\frac{16}{9}>1$.
+        misconception: MC-c6-amplitude-ratio-is-T
+      - expr: '2*k/(k+q)'
+        feedback: 'זה $t$, משרעת. מקדם המעבר הוא יחס זרמים, ריבועי במשרעת ועם יחס המהירויות.'
+        misconception: MC-c6-amplitude-ratio-is-T
+      - expr: '((k-q)/(k+q))^2'
+        feedback: 'זה מקדם ההחזרה $R$. $T=1-R$.'
+    hints: ['$T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}$, והזרם של $te^{iqx}$ הוא $\frac{\hbar q}{m}|t|^2$.']
+
+  - id: Q-6.2-R-exact
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    level: basic
+    prompt: >-
+      חלקיק פוגע במדרגה באנרגיה $E=\frac43V_0$. חשבו את מקדם ההחזרה $R$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.111111111111
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $R=\frac19$. $\frac{q}{k}=\sqrt{\frac{E-V_0}{E}}=\sqrt{\frac{1/3}{4/3}}=\frac12$, ולכן
+      $R=\left(\frac{k-q}{k+q}\right)^2=\left(\frac{1/2}{3/2}\right)^2=\frac19$ ו-$T=\frac89$.
+    wrongFeedback: >-
+      מצאו את $\frac{q}{k}=\sqrt{\frac{E-V_0}{E}}$ והציבו ב-$R=\left(\frac{k-q}{k+q}\right)^2$.
+    commonWrong:
+      - value: 0.333333333333
+        feedback: 'זה $r=\frac{k-q}{k+q}$, המשרעת. $R=|r|^2$.'
+        misconception: MC-c6-amplitude-ratio-is-T
+      - value: 0.36
+        feedback: >-
+          $\frac{9}{25}$ מתקבל כשמציבים אנרגיות במקום מספרי גל: $\left(\frac{E-(E-V_0)}{E+(E-V_0)}\right)^2$. מספר הגל
+          הוא שורש האנרגיה הקינטית.
+        misconception: MC-c6-k-proportional-to-E
+      - value: 0
+        feedback: >-
+          קלאסית אין החזרה כש-$E>V_0$, אבל קוונטית יש: אי-ההתאמה בין $k$ ל-$q$ מחזירה חלק מהגל.
+        misconception: MC-c6-no-reflection-above-step
+    hints: ['$k\propto\sqrt E$, $q\propto\sqrt{E-V_0}$.']
+
+  - id: Q-6.2-below-T
+    type: mc
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק פוגע במדרגה באנרגיה $E<V_0$. מה נכון לגבי $R$ ו-$T$?
+    choices:
+      - text: '$R=1$ ו-$T=0$ בדיוק'
+        correct: true
+        feedback: >-
+          נכון. מימין $\psi=Ce^{-\kappa x}$ (האקספוננט העולה אינו חסום), וזרמו $\frac{\hbar}{m}\mathrm{Im}\left(-\kappa|C|^2e^{-2\kappa x}\right)=0$.
+          כל הזרם הנכנס חוזר.
+      - text: '$T$ חיובי וקטן, כי פונקציית הגל חודרת לתחום $x>0$'
+        feedback: >-
+          החדירה אמיתית, אבל אקספוננט דועך יחיד אינו נושא זרם, ומעבר נמדד בזרם. מעבר במנהור דורש מחסום סופי, שמאחוריו
+          שוב $V<E$.
+        misconception: MC-c6-penetration-means-transmission
+      - text: '$R<1$ ו-$T=0$: החלק שחודר לתחום האסור נבלע שם'
+        feedback: >-
+          בפוטנציאל ממשי ההסתברות נשמרת ו-$R+T=1$. הגל הדועך הוא חלק ממצב סטציונרי, ושום דבר לא נבלע.
+        misconception: MC-c6-forbidden-region-absorbs
+      - text: '$R$ ו-$T$ אינם מוגדרים, כי $q$ מדומה'
+        feedback: >-
+          $R$ ו-$T$ מוגדרים תמיד כיחסי זרמים. הנוסחה $T=\frac qk|t|^2$ היא הזרם של גל נע $te^{iqx}$, לא ההגדרה; מימין
+          יש גל דועך שזרמו אפס, ולכן $T=0$, ו-$|r|=1$ נותן $R=1$.
+        misconception: MC-c6-T-formula-as-definition
+    hints: ['מה הזרם של $Ce^{-\kappa x}$?']
+
+  - id: Q-6.2-decay-length
+    type: numeric
+    objectives: [OBJ-6.2-2]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=1.00$ eV פוגע במדרגה בגובה $V_0=3.00$ eV. פונקציית הגל מימין למדרגה היא $Ce^{-\kappa x}$. חשבו את
+      $\frac1\kappa$, המרחק שבו המשרעת קטנה פי $e$, ב-nm (שלוש ספרות משמעותיות).
+    answer: 0.138021420401
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}=\frac{\sqrt{2\cdot510999\cdot2.00}}{197.327}\approx7.25\ \mathrm{nm^{-1}}$,
+      ו-$\frac1\kappa\approx0.138$ nm: האלקטרון "מציץ" כעשירית ננומטר לתוך התחום האסור.
+    wrongFeedback: >-
+      $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$. כתבו אותו כ-$\frac{\sqrt{2(m_ec^2)(V_0-E)}}{\hbar c}$ כדי לעבוד ב-eV וב-nm.
+    commonWrong:
+      - value: 0.112694017852
+        feedback: 'השתמשתם ב-$V_0=3$ eV במקום ב-$V_0-E=2$ eV. הדעיכה נקבעת מהחסר באנרגיה.'
+        misconception: MC-c6-kappa-uses-E
+      - value: 0.195191764629
+        feedback: 'השתמשתם ב-$E=1$ eV. באזור האסור $\psi''''=\frac{2m(V_0-E)}{\hbar^2}\psi$.'
+        misconception: MC-c6-kappa-uses-E
+      - value: 0.0690107102006
+        feedback: 'זה $\frac{1}{2\kappa}$, אורך הדעיכה של הצפיפות $|\psi|^2$. השאלה על המשרעת.'
+    hints: ['$\hbar c=197.327$ eV nm, $m_ec^2=510999$ eV.']
+
+  - id: Q-6.2-classical-compare
+    type: multi
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אלקטרונים פוגעים במדרגת פוטנציאל. סמנו את כל התוצאות שהמכניקה הקלאסית אינה צופה.
+    choices:
+      - text: 'ב-$E>V_0$ חלק מהאלקטרונים מוחזרים'
+        correct: true
+        feedback: 'נכון. קלאסית כל חלקיק עם $E>V_0$ עובר; קוונטית $R=\left(\frac{k-q}{k+q}\right)^2>0$.'
+      - text: 'ב-$E<V_0$ צפיפות ההסתברות בתחום $x>0$ אינה אפס'
+        correct: true
+        feedback: 'נכון. קלאסית החלקיק לעולם אינו בתחום שבו $V>E$; קוונטית $|\psi|^2\propto e^{-2\kappa x}$ שם.'
+      - text: 'ב-$E>V_0$ האלקטרונים שעברו נעים מימין לאט יותר'
+        feedback: >-
+          זה צפוי גם קלאסית: האנרגיה הקינטית ירדה ל-$E-V_0$. קוונטית זה מופיע כ-$q<k$, אורך גל ארוך יותר.
+      - text: 'ב-$E<V_0$ כל האלקטרונים מוחזרים'
+        feedback: 'זה צפוי גם קלאסית. החדש הוא שהם חודרים לפני שהם חוזרים, ושההחזרה מסיטה את הפאזה.'
+      - text: 'ב-$E<V_0$ חלק מהאלקטרונים נבלעים במדרגה'
+        feedback: 'זה לא קורה כלל: $R=1$ בדיוק, וההסתברות נשמרת.'
+        misconception: MC-c6-forbidden-region-absorbs
+
+  - id: Q-6.2-electron-step
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=5.00$ eV פוגע במדרגה בגובה $V_0=4.00$ eV. חשבו את מקדם המעבר $T$ (שלוש ספרות משמעותיות).
+    answer: 0.85410196625
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{q}{k}=\sqrt{\frac{1.00}{5.00}}=0.447$, ולכן $T=\frac{4kq}{(k+q)^2}=\frac{4\cdot0.447}{1.447^2}\approx0.854$
+      ו-$R\approx0.146$. כמעט 15% מוחזרים, אף שהאנרגיה גבוהה מהמדרגה.
+    wrongFeedback: >-
+      רק היחס $\frac qk=\sqrt{\frac{E-V_0}{E}}$ חשוב (המסה ו-$\hbar$ מתבטלים). הציבו ב-$T=\frac{4kq}{(k+q)^2}$.
+    commonWrong:
+      - value: 1.90983005625
+        feedback: 'זה $|t|^2=\left(\frac{2k}{k+q}\right)^2>1$: חסר יחס המהירויות $\frac qk$.'
+        misconception: MC-c6-amplitude-ratio-is-T
+      - value: 0.14589803375
+        feedback: 'זה $R$. $T=1-R$.'
+      - value: 1
+        feedback: 'קלאסית כן, קוונטית לא: מדרגה חדה מחזירה גם כש-$E>V_0$.'
+        misconception: MC-c6-no-reflection-above-step
+    hints: ['$\frac qk=\sqrt{1/5}$.']
+
+  - id: Q-6.2-step-derive
+    type: rank
+    objectives: [OBJ-6.2-1]
+    level: mid
+    prompt: >-
+      גזירת מקדמי ההחזרה והמעבר במדרגה, $E>V_0$, פגיעה משמאל.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: ansatz
+        label: 'כותבים $\psi=e^{ikx}+re^{-ikx}$ ל-$x<0$ ו-$\psi=te^{iqx}$ ל-$x>0$, בלי $e^{-iqx}$ כי אין גל שבא מימין.'
+      - id: continuity
+        label: 'רציפות $\psi$ ב-$x=0$: $1+r=t$.'
+      - id: derivative
+        label: 'רציפות $\psi''$ ב-$x=0$ (קפיצה סופית בפוטנציאל): $ik(1-r)=iqt$.'
+      - id: solve
+        label: 'פותרים את שתי המשוואות: $r=\frac{k-q}{k+q}$, $t=\frac{2k}{k+q}$.'
+      - id: currents
+        label: 'יחסי הזרמים: $R=|r|^2=\left(\frac{k-q}{k+q}\right)^2$, $T=\frac qk|t|^2=\frac{4kq}{(k+q)^2}$, ו-$R+T=1$.'
+    order: [ansatz, [continuity, derivative], solve, currents]
+    correctFeedback: >-
+      נכון. תנאי השפה "אין גל שבא מימין" הוא מה שהופך את הבעיה לבעיית פיזור משמאל; בלעדיו היו ארבעה מקדמים ושתי משוואות.
+    wrongFeedback: >-
+      קודם כותבים את הפתרון בכל אזור עם תנאי השפה, אחר כך שני תנאי ההתאמה, פותרים, ובסוף עוברים לזרמים.
+
+  - id: Q-6.2-drop
+    type: twotier
+    objectives: [OBJ-6.2-1, OBJ-6.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חלקיק באנרגיה $E>0$ נע ימינה ופוגע במדרגה יורדת: $V=0$ ל-$x<0$ ו-$V=-3E$ ל-$x>0$. נכון או לא נכון: החלקיק
+      אינו מוחזר כלל, כי הפוטנציאל רק מאיץ אותו.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מימין האנרגיה הקינטית $4E$, ולכן $q=2k$ ו-$R=\left(\frac{k-2k}{k+2k}\right)^2=\frac19$.
+      - text: נכון
+        feedback: >-
+          זו התשובה הקלאסית. קוונטית $R=\left(\frac{k-q}{k+q}\right)^2$ עם $q=2k$, כלומר $R=\frac19$.
+        misconception: MC-c6-no-reflection-above-step
+    reasons:
+      - text: 'ההחזרה נובעת מאי-ההתאמה בין $k$ ל-$q$, ו-$R=\left(\frac{k-q}{k+q}\right)^2$ סימטרי בהחלפת $k$ ו-$q$: ירידה מחזירה כמו עלייה'
+        correct: true
+        feedback: >-
+          בדיוק. מדרגה עולה עם $E=\frac43V_0$ ($q=\frac k2$) מחזירה באותו שיעור, $\frac19$. באופטיקה: אור מוחזר גם
+          כשהוא עובר מזכוכית לאוויר, לא רק מאוויר לזכוכית.
+      - text: 'החזרה דורשת קיר שגבוה מהאנרגיה של החלקיק'
+        feedback: 'כך קלאסית. גל מוחזר מכל קפיצה חדה בתכונות התווך.'
+        misconception: MC-c6-no-reflection-above-step
+      - text: 'יש החזרה, $R=\left(\frac{E-4E}{E+4E}\right)^2=\frac{9}{25}$'
+        feedback: >-
+          מספרי הגל, לא האנרגיות: $\frac qk=\sqrt{\frac{4E}{E}}=2$, ולכן $R=\frac19$.
+        misconception: MC-c6-k-proportional-to-E
+
+  - id: Q-6.2-phase-shift
+    type: expr
+    objectives: [OBJ-6.2-2]
+    level: mid
+    prompt: >-
+      ב-$E<V_0$ ההתאמה במדרגה נותנת $r=\frac{k-i\kappa}{k+i\kappa}$, ולכן $|r|=1$ ו-$r=e^{i\varphi}$. כתבו את הפאזה
+      $\varphi$, בתחום $(-\pi,0)$ (בעזרת k, kappa).
+    answer: '-2*atan(kappa/k)'
+    answerTex: '$\varphi=-2\arctan\frac{\kappa}{k}$'
+    variables: [k, kappa]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $k+i\kappa=\sqrt{k^2+\kappa^2}\,e^{i\theta}$ עם $\theta=\arctan\frac\kappa k$, והמונה הוא הצמוד שלו, ולכן
+      $r=e^{-2i\theta}$. ב-$\kappa\to0$ ($E\to V_0$) $\varphi\to0$, וב-$\kappa\to\infty$ ($V_0\to\infty$) $\varphi\to-\pi$.
+    wrongFeedback: >-
+      כתבו את $k+i\kappa$ בצורה קוטבית. המונה $k-i\kappa$ הוא הצמוד שלו, עם הפאזה ההפוכה.
+    commonWrong:
+      - expr: '-atan(kappa/k)'
+        feedback: 'זו הפאזה של המונה בלבד. המכנה תורם עוד $-\arctan\frac\kappa k$.'
+      - expr: '2*atan(kappa/k)'
+        feedback: 'סימן הפוך: המונה $k-i\kappa$ ברביע הרביעי, והמכנה $k+i\kappa$ ברביע הראשון.'
+      - expr: '0'
+        feedback: >-
+          $|r|=1$ אינו אומר $r=1$. הפאזה תלויה באנרגיה, והיא שקובעת היכן נמצאים המקסימומים של $|\psi|^2$ משמאל.
+        misconception: MC-c6-reflection-phase-zero
+    hints: ['$\arg\frac{z^*}{z}=-2\arg z$.']
+
+  - id: Q-6.2-infinite-step
+    type: twotier
+    objectives: [OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כש-$V_0\to\infty$ ו-$E$ קבוע, משרעת ההחזרה במדרגה שואפת ל-$r=-1$ ופונקציית הגל ב-$x=0$ שואפת
+      לאפס.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\kappa\to\infty$, $\varphi=-2\arctan\frac{\kappa}{k}\to-\pi$, ולכן $r\to-1$ ו-$\psi(x<0)\to e^{ikx}-e^{-ikx}=2i\sin kx$.
+      - text: לא נכון
+        feedback: >-
+          חשבו את הגבול: $r=\frac{k-i\kappa}{k+i\kappa}\to\frac{-i\kappa}{i\kappa}=-1$, ו-$\psi(0)=1+r\to0$.
+        misconception: MC-c6-reflection-phase-zero
+    reasons:
+      - text: '$\varphi\to-\pi$ ו-$|\psi(0)|^2=\frac{4k^2}{k^2+\kappa^2}\to0$: זה תנאי השפה $\psi=0$ של קיר אינסופי, כמו בבור האינסופי'
+        correct: true
+        feedback: >-
+          בדיוק. הקיר האינסופי של שיעור 5.2 הוא גבול של מדרגה סופית, ותנאי השפה שלו נובע מכאן, לא מונח.
+      - text: 'ההחזרה מלאה, ולכן הגל חוזר כמו שהוא, $r\to+1$'
+        feedback: 'ב-$r=+1$ היה $\psi(0)=2$, מקסימום ליד הקיר. בפועל הפאזה שואפת ל-$-\pi$.'
+        misconception: MC-c6-reflection-phase-zero
+      - text: '$\psi(0)\to0$ כי קיר אינסופי בולע את החלקיק'
+        feedback: 'אין בליעה: $R=1$ לכל $V_0>E$. $\psi(0)\to0$ בגלל התאבכות הורסת של הגל הנכנס והמוחזר.'
+        misconception: MC-c6-forbidden-region-absorbs
+
+  - id: Q-6.2-optics-tir
+    type: mc
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      באנלוגיה האופטית מספר הגל $k$ מתאים למקדם השבירה. איזו תופעה אופטית מתאימה לחלקיק שפוגע במדרגה באנרגיה $E<V_0$?
+    choices:
+      - text: 'החזרה גמורה פנימית: בתווך השני יש גל דועך שאינו מעביר אנרגיה, וכל האור מוחזר'
+        correct: true
+        feedback: >-
+          נכון. גם שם הגל הדועך חודר לעומק של כאורך גל, ו-$R=1$. ואם מקרבים מנסרה שנייה, האור "מנהר" דרך הרווח
+          (החזרה גמורה מסוכלת), כמו חלקיק דרך מחסום.
+      - text: 'בליעה בתווך אטום: האור שנכנס לתווך נבלע בו'
+        feedback: 'במדרגה אין בליעה: $R=1$ בדיוק. בתווך בולע $R<1$ ו-$T=0$.'
+        misconception: MC-c6-forbidden-region-absorbs
+      - text: 'החזרה מזכוכית בפגיעה ניצבת, כ-4%, והשאר עובר'
+        feedback: 'זה האנלוג של $E>V_0$, שבו יש גם מעבר. מתחת למדרגה $T=0$.'
+        misconception: MC-c6-penetration-means-transmission
+
+  - id: Q-6.2-optics-R
+    type: numeric
+    objectives: [OBJ-6.2-3]
+    level: mid
+    prompt: >-
+      אור שפוגע בניצב מאוויר ($n_1=1$) בזכוכית ($n_2=1.5$) מוחזר בשיעור $R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2=0.04$. במדרגה
+      הקוונטית מספר הגל ממלא את תפקיד מקדם השבירה. מצאו את $\frac{V_0}{E}$ של מדרגה עולה ($0<V_0<E$) שמחזירה
+      אלקטרונים באותו שיעור. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.555555555556
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{V_0}{E}=\frac59$. $\frac{k-q}{k+q}=\frac15$ נותן $\frac qk=\frac23$, ולכן $\frac{E-V_0}{E}=\frac49$.
+      בדיקה: $R=\left(\frac{1-2/3}{1+2/3}\right)^2=\frac{1}{25}=0.04$.
+    wrongFeedback: >-
+      מ-$R=0.04$ מצאו את $\frac qk$ (במדרגה עולה $q<k$), ואחר כך השתמשו ב-$\frac qk=\sqrt{\frac{E-V_0}{E}}$.
+    commonWrong:
+      - value: 0.333333333333
+        feedback: >-
+          לקחתם $\frac{E-V_0}{E}=\frac qk=\frac23$. יחס מספרי הגל הוא שורש יחס האנרגיות הקינטיות.
+        misconception: MC-c6-k-proportional-to-E
+      - value: 0.444444444444
+        feedback: 'זה $\frac{E-V_0}{E}$. השאלה על $\frac{V_0}{E}=1-\frac49$.'
+      - value: -1.25
+        feedback: >-
+          $\frac qk=\frac32$ נותן אותו $R$, אבל זו מדרגה יורדת ($V_0=-1.25E$). השאלה על מדרגה עולה.
+    hints: ['$\frac{k-q}{k+q}=0.2$.']
+
+  - id: Q-6.2-density-at-wall
+    type: expr
+    objectives: [OBJ-6.2-2]
+    level: exam
+    prompt: >-
+      חלקיק פוגע במדרגה באנרגיה $E<V_0$, והגל הנכנס $e^{ikx}$. חשבו את $|\psi(0)|^2$ (בעזרת k, kappa).
+    answer: '4*k^2/(k^2+kappa^2)'
+    answerTex: '$|\psi(0)|^2=|1+r|^2=\frac{4k^2}{k^2+\kappa^2}=\frac{4E}{V_0}$'
+    variables: [k, kappa]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $1+r=\frac{2k}{k+i\kappa}$, ולכן $|\psi(0)|^2=\frac{4k^2}{k^2+\kappa^2}=\frac{4E}{V_0}$. ב-$E\to V_0$ זה $4$
+      (מקסימום על הקיר, $r\to1$), וב-$V_0\to\infty$ זה $0$ (צומת על הקיר, $r\to-1$).
+    wrongFeedback: >-
+      $\psi(0)=1+r$ עם $r=\frac{k-i\kappa}{k+i\kappa}$. חברו לשבר אחד וחשבו את הערך המוחלט בריבוע.
+    commonWrong:
+      - expr: '4'
+        feedback: 'כך היה אילו $r=1$. ההחזרה מסיטה את הפאזה ב-$\varphi=-2\arctan\frac\kappa k$.'
+        misconception: MC-c6-reflection-phase-zero
+      - expr: '2'
+        feedback: >-
+          $|1+r|^2=2+2\cos\varphi$, לא $|1|^2+|r|^2$: המשרעות מתחברות לפני הריבוע.
+    hints: ['$1+r=\frac{(k+i\kappa)+(k-i\kappa)}{k+i\kappa}$.']
+
+  - id: Q-6.2-classical-limit
+    type: twotier
+    objectives: [OBJ-6.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: בגבול הקלאסי $\hbar\to0$ מקדם ההחזרה ממדרגה חדה ב-$E>V_0$ שואף לאפס, כמו
+      בפיסיקה הקלאסית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $R=\left(\frac{\sqrt E-\sqrt{E-V_0}}{\sqrt E+\sqrt{E-V_0}}\right)^2$, ו-$\hbar$ לא מופיע בו: ב-$E=\frac43V_0$
+          $R=\frac19$ לכל $\hbar$.
+      - text: נכון
+        feedback: >-
+          הציבו: ב-$\frac{k-q}{k+q}$ הגורם $\frac{\sqrt{2m}}{\hbar}$ מתבטל. $R$ תלוי רק ב-$\frac{E}{V_0}$.
+        misconception: MC-c6-sharp-step-classical-limit
+    reasons:
+      - text: 'מדרגה חדה משתנה על סקאלה קצרה מכל אורך גל; הגבול הקלאסי מופיע רק בפוטנציאל שמשתנה לאט לעומת אורך הגל'
+        correct: true
+        feedback: >-
+          בדיוק. נביא כאן בלי הוכחה תוצאה ידועה: מדרגה "מעוגלת", שעולה על פני רוחב $\ell$, מחזירה מעט מאוד כשאורך הגל
+          קצר מ-$\ell$ משני צידיה, כלומר $k\ell\gg1$ וגם $q\ell\gg1$ (קרוב לסף, $q\to0$, ההחזרה גדולה גם בה). המדרגה
+          החדה היא אידאליזציה שאין לה גבול קלאסי פשוט.
+      - text: 'ב-$\hbar\to0$ אורך הגל שואף לאפס, ולכן כל תופעות הגל, וגם ההחזרה, נעלמות'
+        feedback: >-
+          אורך הגל אכן קטן, אבל $R$ תלוי ביחס $\frac{q}{k}$, שאינו תלוי ב-$\hbar$. ההחזרה נשארת כל עוד המדרגה חדה ביחס
+          לאורך הגל.
+        misconception: MC-c6-sharp-step-classical-limit
+      - text: 'ב-$\hbar\to0$ מספרי הגל $k$ ו-$q$ שואפים לאינסוף ולכן משתווים'
+        feedback: 'שניהם גדלים, אבל היחס $\frac qk=\sqrt{1-\frac{V_0}{E}}$ קבוע, והוא שקובע את $R$.'
+        misconception: MC-c6-sharp-step-classical-limit

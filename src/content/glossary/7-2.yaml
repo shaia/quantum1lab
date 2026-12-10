@@ -1,0 +1,49 @@
+# Terms first defined in lesson 7.2 (ladder operators and the number basis).
+- id: ladder-operators
+  term: אופרטורי סולם
+  en: ladder operators
+  symbol: '\hat a,\ \hat a^\dagger'
+  definition: >-
+    זוג אופרטורים, צמודים הרמיטיים זה לזה, שמורידים ומעלים מצב עצמי של ההמילטוניאן ברמה אחת. באוסצילטור
+    $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i}{m\omega}\hat p\right)$ ו-$\hat a^\dagger$, עם
+    $[\hat a,\hat a^\dagger]=1$ ו-$\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right)$.
+  reject: []
+  lesson: '7.2'
+- id: annihilation-operator
+  term: אופרטור השמדה
+  en: annihilation operator
+  symbol: '\hat a'
+  definition: >-
+    $\hat a=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x+\frac{i}{m\omega}\hat p\right)$. הוא מוריד מצב מספר באחד,
+    $\hat a\ket{n}=\sqrt n\ket{n-1}$, ומאפס את מצב היסוד: $\hat a\ket{0}=0$. הוא אינו הרמיטי.
+  reject: []
+  lesson: '7.2'
+- id: creation-operator
+  term: אופרטור יצירה
+  en: creation operator
+  symbol: '\hat a^\dagger'
+  definition: >-
+    הצמוד ההרמיטי של אופרטור ההשמדה, $\hat a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\left(\hat x-\frac{i}{m\omega}\hat p\right)$.
+    הוא מעלה מצב מספר באחד: $\hat a^\dagger\ket{n}=\sqrt{n+1}\ket{n+1}$, ולכן $\ket{n}=\frac{1}{\sqrt{n!}}(\hat a^\dagger)^n\ket{0}$.
+  reject: []
+  lesson: '7.2'
+- id: number-operator
+  term: אופרטור המספר
+  en: number operator
+  symbol: '\hat N=\hat a^\dagger\hat a'
+  definition: >-
+    האופרטור ההרמיטי $\hat N=\hat a^\dagger\hat a$, שהערכים העצמיים שלו הם $n=0,1,2,\dots$, מספר הקוונטים
+    $\hbar\omega$ מעל מצב היסוד. $\hat H=\hbar\omega\left(\hat N+\tfrac12\right)$, $[\hat N,\hat a]=-\hat a$,
+    $[\hat N,\hat a^\dagger]=\hat a^\dagger$.
+  reject: []
+  lesson: '7.2'
+- id: number-basis
+  term: בסיס המספר
+  en: number basis (Fock states)
+  symbol: '\ket{n},\ n=0,1,2,\dots'
+  definition: >-
+    הבסיס האורתונורמלי של המצבים העצמיים $\ket{n}$ של אופרטור המספר, שהם גם המצבים העצמיים של ההמילטוניאן
+    של האוסצילטור, $\hat H\ket{n}=\hbar\omega\left(n+\tfrac12\right)\ket{n}$. מצב $\ket{n}$ נקרא מצב מספר (מצב
+    פוק). בבסיס הזה $\hat a$ ו-$\hat a^\dagger$ הן מטריצות עם איברים רק מעל האלכסון ומתחתיו.
+  reject: []
+  lesson: '7.2'

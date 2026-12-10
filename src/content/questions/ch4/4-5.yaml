@@ -1,0 +1,480 @@
+# Lesson 4.5 — the Heisenberg picture and conserved quantities.
+# Objectives (src/course.ts):
+#   OBJ-4.5-1  Schroedinger vs Heisenberg picture; both give the same expectation values
+#   OBJ-4.5-2  solve the Heisenberg equation for a free particle and for a constant force
+#   OBJ-4.5-3  a conserved quantity from its commutator with H; symmetry and conservation
+# Convention: U(t) = e^{-iHt/hbar}, A_H(t) = U^dagger A U, dA_H/dt = (i/hbar)[H, A_H] (+ explicit dt).
+# Constant force: H = p^2/2m - F x. Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.5-heisenberg-operator
+    type: mc
+    objectives: [OBJ-4.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat U(t)=e^{-i\hat Ht/\hbar}$ ו-$\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$. איזה אופרטור $\hat A_H(t)$ מקיים
+      $\braket{\psi(0)|\hat A_H(t)|\psi(0)}=\braket{\psi(t)|\hat A|\psi(t)}$ לכל מצב התחלתי?
+    choices:
+      - text: '$e^{i\hat Ht/\hbar}\,\hat A\,e^{-i\hat Ht/\hbar}$'
+        correct: true
+        feedback: >-
+          נכון. $\bra{\psi(t)}=\bra{\psi(0)}\hat U^\dagger$, ולכן $\braket{\psi(t)|\hat A|\psi(t)}=\braket{\psi(0)|\hat U^\dagger\hat A\hat U|\psi(0)}$,
+          עם $\hat U^\dagger=e^{i\hat Ht/\hbar}$ משמאל.
+      - text: '$e^{-i\hat Ht/\hbar}\,\hat A\,e^{i\hat Ht/\hbar}$'
+        feedback: >-
+          זה $\hat A_H(-t)$. לחלקיק חופשי הוא נותן $\hat x-\frac{\hat pt}{m}$: חבילה שנעה נגד התנע שלה.
+        misconception: MC-c4-heisenberg-order
+      - text: '$\hat A$, כי האופרטורים אינם תלויים בזמן'
+        feedback: >-
+          בתמונת שרדינגר האופרטורים קבועים והמצב זז. אם גם המצב קבוע ($\ket{\psi(0)}$), התלות בזמן חייבת לעבור לאופרטור.
+        misconception: MC-c4-no-explicit-t-constant
+      - text: '$\hat U^\dagger\hat A\hat U$, אבל בין $\bra{\psi(t)}$ ו-$\ket{\psi(t)}$'
+        feedback: >-
+          כך ההתפתחות נספרת פעמיים: $\braket{\psi(t)|\hat U^\dagger\hat A\hat U|\psi(t)}=\braket{\psi(2t)|\hat A|\psi(2t)}$. בתמונת
+          הייזנברג המצב הוא $\ket{\psi(0)}$.
+        misconception: MC-c4-heisenberg-double-evolution
+
+  - id: Q-4.5-what-evolves
+    type: twotier
+    objectives: [OBJ-4.5-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: תמונת שרדינגר ותמונת הייזנברג נותנות לכל מדידה, בכל זמן, אותן הסתברויות לכל התוצאות.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הסתברות היא ערך תצפית של אופרטור היטל, $P_a=\braket{\psi(t)|\hat P_a|\psi(t)}=\braket{\psi(0)|\hat U^\dagger\hat P_a\hat U|\psi(0)}$,
+          ושני הצדדים הם שתי קריאות של אותו מספר.
+      - text: לא נכון
+        feedback: >-
+          שתי התמונות נבדלות רק בהצבת הסוגריים: $\bra{\psi(0)}\hat U^\dagger\,\hat A\,\hat U\ket{\psi(0)}$. אין ניסוי שמבדיל ביניהן.
+        misconception: MC-c4-heisenberg-double-evolution
+    reasons:
+      - text: 'בשרדינגר המצב זז והאופרטור קבוע, בהייזנברג ההפך, והמספר $\braket{\psi(0)|\hat U^\dagger\hat A\hat U|\psi(0)}$ זהה'
+        correct: true
+        feedback: >-
+          בדיוק. גם המצבים העצמיים של $\hat A_H(t)$ הם $\hat U^\dagger\ket{a}$, עם אותם ערכים עצמיים, כי $\hat U$ אוניטרי.
+      - text: 'בתמונת הייזנברג גם המצב וגם האופרטור זזים, ולכן היא מדויקת יותר'
+        feedback: >-
+          בתמונת הייזנברג המצב קבוע. אם גם הוא היה זז, ההתפתחות הייתה נספרת פעמיים.
+        misconception: MC-c4-heisenberg-double-evolution
+      - text: 'התמונות שקולות רק למצבים עצמיים של $\hat H$, שבהם שום דבר לא משתנה'
+        feedback: >-
+          השקילות היא לכל מצב: היא נובעת מ-$\bra{\psi(t)}=\bra{\psi(0)}\hat U^\dagger$ בלבד, בלי שום הנחה על המצב.
+        misconception: MC-c4-heisenberg-double-evolution
+
+  - id: Q-4.5-heisenberg-equation
+    type: mc
+    objectives: [OBJ-4.5-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat A$ אינו תלוי בזמן במפורש, ו-$\hat A_H(t)=\hat U^\dagger(t)\hat A\,\hat U(t)$. מהי $\frac{d\hat A_H}{dt}$?
+    choices:
+      - text: '$\frac{i}{\hbar}[\hat H,\hat A_H(t)]$'
+        correct: true
+        feedback: >-
+          נכון. $\frac{d\hat U}{dt}=-\frac i\hbar\hat H\hat U$ ו-$\frac{d\hat U^\dagger}{dt}=\frac i\hbar\hat U^\dagger\hat H$, ו-$\hat H$ מתחלף
+          עם $\hat U$. בערך תצפית זו הנוסחה של שיעור 4.4.
+      - text: '$\frac{i}{\hbar}[\hat A_H(t),\hat H]$'
+        feedback: >-
+          הסדר הפוך. בדיקה: לחלקיק חופשי היה יוצא $\frac{d\hat x_H}{dt}=-\frac{\hat p}{m}$.
+        misconception: MC-c4-ehrenfest-commutator-sign
+      - text: '$0$, כי $\hat A$ אינו תלוי בזמן'
+        feedback: >-
+          $\hat A$ (בתמונת שרדינגר) קבוע, אבל $\hat A_H(t)=\hat U^\dagger\hat A\hat U$ תלוי בזמן דרך $\hat U$, אלא אם $[\hat H,\hat A]=0$.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.5-free-x
+    type: expr
+    objectives: [OBJ-4.5-2]
+    level: basic
+    prompt: >-
+      לחלקיק חופשי, פתרון משוואת הייזנברג הוא $\hat x_H(t)=\hat x+f(t)\,\hat p$. מהי $f(t)$? (בעזרת t ו-m)
+    answer: 't/m'
+    answerTex: '$\hat x_H(t)=\hat x+\frac{\hat p\,t}{m}$, כלומר $f(t)=\frac tm$'
+    variables: [t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{d\hat p_H}{dt}=0$ ו-$\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}=\frac{\hat p}{m}$, ולכן $\hat x_H$ ליניארי בזמן: התנועה
+      הקלאסית, כמשוואה בין אופרטורים.
+    wrongFeedback: 'חשבו $\frac i\hbar[\hat H,\hat x_H]$ עם $\hat H=\frac{\hat p_H^2}{2m}$ ו-$[\hat x_H,\hat p_H]=i\hbar$.'
+    commonWrong:
+      - expr: 't/(2*m)'
+        feedback: >-
+          $\frac{\hat p}{2m}$ היא מהירות הפאזה. $\frac i\hbar\cdot\frac{1}{2m}[\hat p^2,\hat x]=\frac i\hbar\cdot\frac{1}{2m}(-2i\hbar\hat p)=\frac{\hat p}{m}$.
+        misconception: MC-c4-phase-velocity-is-particle
+      - expr: '-t/m'
+        feedback: >-
+          זה $\hat x_H(-t)$, שמתקבל מ-$e^{-i\hat Ht/\hbar}\hat x\,e^{i\hat Ht/\hbar}$ או מסימן הפוך במשוואת הייזנברג.
+        misconception: MC-c4-heisenberg-order
+
+  - id: Q-4.5-force-p
+    type: expr
+    objectives: [OBJ-4.5-2]
+    level: basic
+    prompt: >-
+      חלקיק בכוח קבוע $F$: $\hat H=\frac{\hat p^2}{2m}-F\hat x$. פתרון משוואת הייזנברג לתנע הוא $\hat p_H(t)=\hat p+g(t)$, כאשר
+      $g(t)$ מספר. מהי $g(t)$? (בעזרת F ו-t)
+    answer: 'F*t'
+    answerTex: '$\hat p_H(t)=\hat p+Ft$'
+    variables: [F, t]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x_H,\hat p_H]=\frac i\hbar(-F)(i\hbar)=F$, מספר קבוע, ולכן $\hat p_H(t)=\hat p+Ft$:
+      החוק השני של ניוטון.
+    wrongFeedback: 'רק האיבר $-F\hat x$ לא מתחלף עם $\hat p$. השתמשו ב-$[\hat x_H,\hat p_H]=i\hbar$.'
+    commonWrong:
+      - expr: '-F*t'
+        feedback: >-
+          טעות סימן: $\frac i\hbar\cdot(-F)\cdot i\hbar=+F$. הכוח $-V'=+F$ מאיץ בכיוון החיובי.
+        misconception: MC-c4-ehrenfest-commutator-sign
+      - expr: '0'
+        feedback: >-
+          התנע נשמר רק כשהפוטנציאל קבוע. כאן $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$.
+        misconception: MC-c4-momentum-always-conserved
+
+  - id: Q-4.5-conserved-criterion
+    type: mc
+    objectives: [OBJ-4.5-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      גודל נצפה $\hat A$ שאינו תלוי בזמן במפורש נקרא נשמר אם התפלגות התוצאות שלו אינה משתנה בזמן, בכל מצב. מה התנאי
+      לכך?
+    choices:
+      - text: '$[\hat H,\hat A]=0$'
+        correct: true
+        feedback: >-
+          נכון. אז $\hat A_H(t)=\hat A$, וכל פונקציה של $\hat A$ (בפרט כל אופרטור היטל על ערך עצמי) נשמרת. ההפך: אם
+          $\langle\hat A\rangle$ קבוע בכל מצב, $\langle[\hat H,\hat A]\rangle=0$ בכל מצב, ולכן המחליף אפס.
+      - text: 'שהמצב יהיה מצב עצמי של $\hat A$'
+        feedback: >-
+          זה תנאי על המצב, לא על הגודל. ובכל מקרה, מצב עצמי של $\hat A$ שאינו מתחלף עם $\hat H$ יוצא מהמצב העצמי: מצב עם
+          $\Delta x$ קטן מתפשט.
+        misconception: MC-c4-conserved-means-sharp
+      - text: '$[\hat x,\hat A]=0$'
+        feedback: >-
+          זה אומר ש-$\hat A$ פונקציה של $\hat x$, כמו $V(\hat x)$: גודל שתואם למקום, לא גודל נשמר. ל-$\hat H$ חופשי $\hat x$
+          עצמו מקיים את זה ואינו נשמר. את ההתפתחות בזמן יוצר $\hat H$, ולכן המחליף הקובע הוא עם $\hat H$.
+        misconception: MC-c4-conserved-vs-compatible
+      - text: 'שאין ל-$\hat A$ תלות מפורשת בזמן; זה מספיק'
+        feedback: >-
+          לחלקיק חופשי $\hat x$ אינו תלוי בזמן במפורש, ו-$\langle\hat x\rangle$ זז. התנאי נוגע למחליף עם $\hat H$.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.5-neutron-drop
+    type: numeric
+    objectives: [OBJ-4.5-2]
+    level: basic
+    prompt: >-
+      חבילת גלים של נויטרון איטי נופלת בשדה הכבידה: $\hat H=\frac{\hat p^2}{2m}+mg\hat z$, עם $g=9.80665\ \mathrm{m/s^2}$.
+      ב-$t=0$ $\langle\hat p\rangle=0$. בכמה ס"מ יורד $\langle\hat z\rangle$ אחרי $0.1\ \mathrm{s}$? (שלוש ספרות משמעותיות)
+    answer: 4.903325
+    unit: cm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\hat z_H(t)=\hat z+\frac{\hat pt}{m}-\frac12gt^2$, ולכן $\langle\hat z\rangle$ יורד ב-$\frac12gt^2\approx4.90\ \mathrm{cm}$, בלי
+      תלות ב-$m$, ב-$\hbar$ או בצורת החבילה. כך נמדדה כבידה בניסויים עם נויטרונים.
+    wrongFeedback: 'כוח קבוע $-mg$: $\hat p_H=\hat p-mgt$ ו-$\hat z_H=\hat z+\frac{\hat pt}{m}-\frac12gt^2$.'
+    commonWrong:
+      - value: 9.80665
+        feedback: >-
+          זה $gt^2$, בלי ה-$\frac12$. האינטגרל של $\frac{d\hat z_H}{dt}=\frac{\hat p_H}{m}=\frac{\hat p}{m}-gt$ נותן
+          $-\frac12gt^2$: המהירות הממוצעת היא חצי מהמהירות הסופית.
+      - value: 0
+        feedback: >-
+          $\hat z$ אינו תלוי בזמן במפורש, אבל $\hat z_H(t)$ כן: $[\hat H,\hat z]\neq0$, ו-$\langle\hat p\rangle$ גדל בערכו המוחלט
+          כ-$mgt$. החבילה נופלת כמו גוף קלאסי.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.5-same-expectation
+    type: rank
+    objectives: [OBJ-4.5-1]
+    level: mid
+    prompt: >-
+      הוכחה: ערך התצפית של $\hat A$ בזמן $t$ זהה בתמונת שרדינגר ובתמונת הייזנברג.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: schrodinger
+        label: 'בתמונת שרדינגר $\langle\hat A\rangle(t)=\braket{\psi(t)|\hat A|\psi(t)}$, עם $\ket{\psi(t)}=\hat U(t)\ket{\psi(0)}$.'
+      - id: bra
+        label: 'הצמוד ההרמיטי של הקט: $\bra{\psi(t)}=\bra{\psi(0)}\hat U^\dagger(t)$.'
+      - id: regroup
+        label: 'מציבים ומקבצים אחרת: $\langle\hat A\rangle(t)=\bra{\psi(0)}\left(\hat U^\dagger\hat A\hat U\right)\ket{\psi(0)}$.'
+      - id: define
+        label: 'עם ההגדרה $\hat A_H(t)=\hat U^\dagger\hat A\hat U$ זה $\braket{\psi(0)|\hat A_H(t)|\psi(0)}$: אותו מספר, בתמונת הייזנברג.'
+    order: [schrodinger, bra, regroup, define]
+    correctFeedback: >-
+      נכון. ההוכחה משתמשת רק באסוציאטיביות; האוניטריות של $\hat U$ דרושה כדי שלאופרטור $\hat A_H$ יהיו אותם ערכים
+      עצמיים כמו ל-$\hat A$.
+    wrongFeedback: >-
+      מתחילים מהביטוי בתמונת שרדינגר, כותבים את הברא, ורק אז מקבצים את האופרטורים סביב $\hat A$.
+
+  - id: Q-4.5-hamiltonian-constant
+    type: twotier
+    objectives: [OBJ-4.5-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      ל-$\hat H$ שאינו תלוי בזמן: נכון או לא נכון: בתמונת הייזנברג $\hat H_H(t)=\hat H$ לכל $t$, בכל מצב התחלתי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\hat H$ מתחלף עם $e^{\mp i\hat Ht/\hbar}$, ולכן $\hat U^\dagger\hat H\hat U=\hat H\hat U^\dagger\hat U=\hat H$. האנרגיה נשמרת,
+          גם כשהמצב אינו מצב עצמי של $\hat H$.
+      - text: לא נכון
+        feedback: >-
+          $\hat U(t)$ הוא פונקציה של $\hat H$ ומתחלף איתו, ולכן $\hat U^\dagger\hat H\hat U=\hat H$. המשפט עוסק באופרטור, לא במצב.
+        misconception: MC-c4-conserved-means-sharp
+    reasons:
+      - text: '$[\hat H,\hat U(t)]=0$, ולכן משוואת הייזנברג נותנת $\frac{d\hat H_H}{dt}=\frac i\hbar[\hat H,\hat H_H]=0$'
+        correct: true
+        feedback: >-
+          בדיוק. אותו נימוק לכל פונקציה של $\hat H$, ולכל אופרטור שמתחלף עם $\hat H$.
+      - text: 'רק במצב עצמי של $\hat H$ האנרגיה קבועה; בצירוף של רמות היא מתנודדת'
+        feedback: >-
+          בצירוף של רמות ההסתברויות $|c_n|^2$ קבועות, ולכן גם $\langle\hat H\rangle$ ו-$\Delta E$. מה שמתנודד הם גדלים שאינם
+          מתחלפים עם $\hat H$, כמו $\langle\hat x\rangle$.
+        misconception: MC-c4-conserved-means-sharp
+      - text: 'בתמונת הייזנברג כל האופרטורים, ובהם $\hat H$, תלויים בזמן'
+        feedback: >-
+          אופרטור שמתחלף עם $\hat H$ אינו משתנה: $\hat U^\dagger\hat A\hat U=\hat A$. רק אופרטורים שאינם מתחלפים עם $\hat H$ זזים.
+        misconception: MC-c4-heisenberg-double-evolution
+
+  - id: Q-4.5-force-x
+    type: expr
+    objectives: [OBJ-4.5-2]
+    level: mid
+    prompt: >-
+      חלקיק בכוח קבוע $F$, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל עם $\langle\hat x\rangle(0)=a$ ו-$\langle\hat p\rangle(0)=p$. פתרו
+      את משוואות הייזנברג וכתבו את $\langle\hat x\rangle(t)$. (בעזרת a, p, F, t ו-m)
+    answer: 'a + p*t/m + F*t^2/(2*m)'
+    answerTex: '$\langle\hat x\rangle(t)=a+\frac{pt}{m}+\frac{Ft^2}{2m}$'
+    variables: [a, p, F, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat p_H=\hat p+Ft$ ו-$\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}$, ולכן $\hat x_H(t)=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$. ערך
+      התצפית במצב ההתחלתי נותן את המסלול הקלאסי.
+    wrongFeedback: 'פתרו קודם את $\hat p_H(t)$, ואז בצעו אינטגרל של $\frac{\hat p_H}{m}$.'
+    commonWrong:
+      - expr: 'a + p*t/m'
+        feedback: >-
+          זו תנועה חופשית: הנחתם ש-$\hat p_H$ קבוע. כאן $[\hat H,\hat p]=-i\hbar F\neq0$ ו-$\hat p_H=\hat p+Ft$.
+        misconception: MC-c4-momentum-always-conserved
+      - expr: 'a + p*t/m - F*t^2/(2*m)'
+        feedback: >-
+          סימן הפוך של הכוח: $\frac{d\hat p_H}{dt}=\frac i\hbar[-F\hat x,\hat p]=+F$.
+        misconception: MC-c4-ehrenfest-commutator-sign
+
+  - id: Q-4.5-free-solve
+    type: rank
+    objectives: [OBJ-4.5-2]
+    level: mid
+    prompt: >-
+      גזירה: לחלקיק חופשי $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: hamiltonian
+        label: '$\hat H_H=\hat H=\frac{\hat p_H(t)^2}{2m}$, ו-$[\hat x_H(t),\hat p_H(t)]=\hat U^\dagger[\hat x,\hat p]\hat U=i\hbar$ בכל זמן.'
+      - id: momentum
+        label: '$\frac{d\hat p_H}{dt}=\frac{i}{\hbar}\left[\frac{\hat p_H^2}{2m},\hat p_H\right]=0$, ולכן $\hat p_H(t)=\hat p$.'
+      - id: position
+        label: '$\frac{d\hat x_H}{dt}=\frac{i}{\hbar}\cdot\frac{1}{2m}[\hat p_H^2,\hat x_H]=\frac{i}{\hbar}\cdot\frac{1}{2m}(-2i\hbar\,\hat p_H)=\frac{\hat p}{m}$.'
+      - id: integrate
+        label: 'מבצעים אינטגרל עם $\hat x_H(0)=\hat x$: $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$.'
+    order: [hamiltonian, momentum, position, integrate]
+    correctFeedback: >-
+      נכון. ערך התצפית נותן $\langle\hat x\rangle(t)=\langle\hat x\rangle_0+\frac{\langle\hat p\rangle_0t}{m}$, כמו ממשפט אהרנפסט, אבל
+      משוואת האופרטור נותנת יותר: גם $\langle\hat x^2\rangle(t)$ וכל מומנט אחר.
+    wrongFeedback: >-
+      קודם מבטאים את $\hat H$ ואת יחס החילוף בתמונת הייזנברג, אחר כך פותרים לתנע, ורק אז למקום.
+
+  - id: Q-4.5-which-conserved
+    type: multi
+    objectives: [OBJ-4.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$ עם $F\neq0$. סמנו את כל הגדלים שערך התצפית שלהם קבוע בזמן בכל מצב.
+    choices:
+      - text: '$\hat H$'
+        correct: true
+        feedback: 'נכון: $[\hat H,\hat H]=0$. ההמילטוניאן אינו תלוי בזמן, והאנרגיה נשמרת.'
+      - text: '$\hat p-Ft$'
+        correct: true
+        feedback: >-
+          נכון: $\frac{d}{dt}\langle\hat p-Ft\rangle=\frac i\hbar\langle[\hat H,\hat p]\rangle-F=F-F=0$. גודל עם תלות מפורשת בזמן
+          יכול להישמר; הערך שלו הוא התנע ההתחלתי.
+      - text: '$\hat p$'
+        feedback: >-
+          $[\hat H,\hat p]=-F[\hat x,\hat p]=-i\hbar F\neq0$, ו-$\frac{d}{dt}\langle\hat p\rangle=F$. הפוטנציאל $-Fx$ אינו סימטרי
+          להזזות.
+        misconception: MC-c4-momentum-always-conserved
+      - text: '$\hat p^2$'
+        feedback: >-
+          $\langle\hat p^2\rangle(t)=\langle(\hat p+Ft)^2\rangle=\langle\hat p^2\rangle+2Ft\langle\hat p\rangle+F^2t^2$ משתנה עם הזמן:
+          האנרגיה עוברת בין קינטית לפוטנציאלית, ורק הסכום נשמר.
+        misconception: MC-c4-momentum-always-conserved
+      - text: '$\hat x$'
+        feedback: >-
+          $\hat x$ אינו תלוי בזמן במפורש, אבל $[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p\neq0$: ערך התצפית שלו נע.
+        misconception: MC-c4-no-explicit-t-constant
+
+  - id: Q-4.5-conserved-not-sharp
+    type: twotier
+    objectives: [OBJ-4.5-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לחלקיק חופשי $[\hat H,\hat p]=0$. נכון או לא נכון: לכן כל מדידת תנע על חבילה חופשית נותנת את אותו ערך, $\langle\hat p\rangle$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. גודל נשמר הוא גודל שההתפלגות שלו קבועה בזמן, לא חדה. לחבילה גאוסית ברוחב $\sigma$, $\Delta p=\frac{\hbar}{2\sigma}$
+          בכל זמן, ומדידות שונות נותנות ערכים שונים.
+      - text: נכון
+        feedback: >-
+          השימור אומר ש-$|\varphi(p,t)|^2$ לא משתנה, לא שהיא צרה. לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}>0$ בכל זמן.
+        misconception: MC-c4-conserved-means-sharp
+    reasons:
+      - text: 'השימור קובע שהתפלגות התוצאות קבועה בזמן; הפיזור שלה נקבע במצב ההתחלתי ונשאר כמו שהוא'
+        correct: true
+        feedback: >-
+          בדיוק. רק אם המצב ההתחלתי הוא מצב עצמי של $\hat p$ (גל מישורי, שאינו מצב פיסיקלי) התוצאה חדה.
+      - text: 'גודל נשמר הוא גודל שיש לו ערך מוגדר בכל זמן'
+        feedback: >-
+          זה מבלבל שימור עם מצב עצמי. גם האנרגיה נשמרת בצירוף של רמות, ומדידות שונות נותנות רמות שונות.
+        misconception: MC-c4-conserved-means-sharp
+      - text: 'ההתפשטות של החבילה מצמצמת את $\Delta p$ עד שהתנע מוגדר'
+        feedback: >-
+          $\Delta p$ קבוע לחלקיק חופשי, כי $\hat p_H(t)=\hat p$. מה שגדל הוא $\Delta x$.
+        misconception: MC-c4-spreading-changes-momentum
+
+  - id: Q-4.5-commutator-times
+    type: expr
+    objectives: [OBJ-4.5-2]
+    level: exam
+    prompt: >-
+      לחלקיק חופשי, כתבו $[\hat x_H(t),\hat x_H(0)]=i\,g$, כאשר $g$ מספר ממשי. מהו $g$? (בעזרת hbar, t ו-m)
+    answer: '-hbar*t/m'
+    answerTex: '$[\hat x_H(t),\hat x_H(0)]=-\frac{i\hbar t}{m}$'
+    variables: [hbar, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\left[\hat x+\frac{\hat pt}{m},\hat x\right]=\frac tm[\hat p,\hat x]=-\frac{i\hbar t}{m}$. מקום בזמנים שונים אינו מתחלף, ומכאן
+      ש-$\Delta x(0)\,\Delta x(t)\ge\frac{\hbar t}{2m}$: חבילה צרה עכשיו חייבת להיות רחבה אחר כך.
+    wrongFeedback: 'הציבו $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$ והשתמשו ב-$[\hat p,\hat x]=-i\hbar$.'
+    commonWrong:
+      - expr: 'hbar*t/m'
+        feedback: >-
+          זה $[\hat x_H(0),\hat x_H(t)]$. כאן הגורם $\hat p$ נמצא בצד שמאל של המחליף: $[\hat p,\hat x]=-i\hbar$.
+        misconception: MC-c4-commutator-order
+      - expr: '0'
+        feedback: >-
+          $\hat x_H(t)$ מכיל את $\hat p$, ו-$\hat p$ אינו מתחלף עם $\hat x$. "אותו גודל בזמנים שונים" אינו אותו אופרטור.
+        misconception: MC-c4-x-p-commute
+    hints: ['$\hat x_H(t)=\hat x+\frac{\hat pt}{m}$.']
+
+  - id: Q-4.5-variance
+    type: expr
+    objectives: [OBJ-4.5-2]
+    level: exam
+    prompt: >-
+      חלקיק בכוח קבוע, $\hat H=\frac{\hat p^2}{2m}-F\hat x$, מתחיל במצב גאוסי עם $\Delta x(0)=a$, $\Delta p(0)=\frac{\hbar}{2a}$
+      ו-$\langle\hat x\hat p+\hat p\hat x\rangle=2\langle\hat x\rangle\langle\hat p\rangle$ (אין מתאם). חשבו בעזרת
+      $\hat x_H(t)$ את $\Delta x(t)$. (בעזרת a, hbar, t ו-m)
+    answer: 'sqrt(a^2 + hbar^2*t^2/(4*m^2*a^2))'
+    answerTex: '$\Delta x(t)=\sqrt{a^2+\frac{\hbar^2t^2}{4m^2a^2}}$, בלי תלות ב-$F$'
+    variables: [a, hbar, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$; האיבר האחרון מספר ואינו משנה פיזור. לכן
+      $(\Delta x)^2(t)=(\Delta x)^2+\frac tm\left(\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle\right)+\frac{(\Delta p)^2t^2}{m^2}$,
+      והאיבר האמצעי אפס. כוח קבוע מזיז את החבילה ואינו משנה את ההתפשטות.
+    wrongFeedback: >-
+      חשבו $\langle\hat x_H^2\rangle-\langle\hat x_H\rangle^2$ עם $\hat x_H=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$. שימו לב ל-$\hat x\hat p+\hat p\hat x$
+      (לא $2\hat x\hat p$).
+    commonWrong:
+      - expr: 'a + hbar*t/(2*m*a)'
+        feedback: >-
+          חיברתם את הסטיות ליניארית. בלי מתאם, הריבועים מתחברים: $(\Delta x)^2+\left(\frac{\Delta p\,t}{m}\right)^2$.
+        misconception: MC-c4-spread-adds-linearly
+      - expr: 'sqrt(a^2 + hbar^2*t^2/(m^2*a^2))'
+        feedback: >-
+          השתמשתם ב-$\Delta p=\frac\hbar a$. הנתון הוא $\Delta p=\frac{\hbar}{2a}$, מצב שמשיג שוויון באי-הוודאות.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['$\mathrm{Var}(\hat x+c\,\hat p+d)=\mathrm{Var}(\hat x)+c\left(\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle\right)+c^2\mathrm{Var}(\hat p)$.']
+
+  - id: Q-4.5-periodic
+    type: twotier
+    objectives: [OBJ-4.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $V(x+b)=V(x)$ לכל $x$, עבור מחזור קבוע $b>0$ (למשל $V=V_0\cos(2\pi x/b)$). נכון או לא נכון: לכן התנע $\hat p$ נשמר,
+      כי $\hat H$ סימטרי להזזות.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $[\hat H,\hat p]=i\hbar V'(\hat x)=-i\hbar\frac{2\pi V_0}{b}\sin(2\pi\hat x/b)\neq0$, ו-$\frac{d}{dt}\langle\hat p\rangle=-\langle V'\rangle$
+          אינו אפס באופן כללי (למשל לחבילה צרה סביב $x_0=\frac b4$).
+      - text: נכון
+        feedback: >-
+          $[\hat H,\hat p]=i\hbar V'(\hat x)\neq0$ כש-$V$ אינו קבוע. חבילה צרה סביב $\frac b4$ מואצת: $\frac{d}{dt}\langle\hat p\rangle\approx\frac{2\pi V_0}{b}$.
+        misconception: MC-c4-momentum-always-conserved
+    reasons:
+      - text: 'רק סימטריה תחת כל ההזזות $\hat T(a)=e^{-i\hat pa/\hbar}$ נותנת $[\hat H,\hat p]=0$; כאן רק $\hat T(b)$ מתחלף עם $\hat H$'
+        correct: true
+        feedback: >-
+          בדיוק. מ-$[\hat H,\hat T(a)]=0$ לכל $a$ נובע (בגזירה לפי $a$ ב-$0$) $[\hat H,\hat p]=0$. מהזזה אחת אי-אפשר לגזור.
+          מה שנשמר הוא $\hat T(b)$ עצמו.
+      - text: 'כל סימטריה של $\hat H$ תחת הזזה גוררת שימור תנע'
+        feedback: >-
+          הקשר בין סימטריה לשימור עובר דרך היוצר: צריך משפחה רציפה של הזזות $\hat T(a)$ כדי לקבל את $\hat p$. הזזה אחת
+          נותנת אופרטור נשמר אחד, $\hat T(b)$.
+        misconception: MC-c4-momentum-always-conserved
+      - text: 'התנע הממוצע על פני מחזור שלם הוא אפס, ולכן הוא נשמר'
+        feedback: >-
+          ממוצע במרחב של הכוח אינו קצב השינוי של $\langle\hat p\rangle$. מה שקובע הוא $\langle V'(\hat x)\rangle$ במצב הנתון, וזה לא אפס
+          לחבילה צרה.
+        misconception: MC-c4-ehrenfest-classical-always
+    hints: ['חשבו $[\hat H,\hat p]=[V(\hat x),\hat p]$.']
+
+  - id: Q-4.5-boost
+    type: twotier
+    objectives: [OBJ-4.5-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      לחלקיק חופשי נגדיר $\hat G(t)=\hat x-\frac{\hat pt}{m}$. נכון או לא נכון: $\langle\hat G\rangle$ קבוע בזמן בכל מצב.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{d}{dt}\langle\hat G\rangle=\frac i\hbar\langle[\hat H,\hat G]\rangle+\langle\partial_t\hat G\rangle=\frac{\langle\hat p\rangle}{m}-\frac{\langle\hat p\rangle}{m}=0$.
+          הערך הקבוע הוא $\langle\hat x\rangle(0)$: המקום שממנו המרכז "יצא".
+      - text: לא נכון
+        feedback: >-
+          לתלות המפורשת בזמן יש תרומה $\langle\partial_t\hat G\rangle=-\frac{\langle\hat p\rangle}{m}$, שמבטלת בדיוק את
+          $\frac i\hbar\langle[\hat H,\hat x]\rangle=\frac{\langle\hat p\rangle}{m}$.
+        misconception: MC-c4-explicit-time-not-conserved
+    reasons:
+      - text: 'התרומה של המחליף עם $\hat H$ ושל התלות המפורשת בזמן מבטלות זו את זו'
+        correct: true
+        feedback: >-
+          בדיוק. בתמונת הייזנברג: $\hat G_H(t)=\hat x_H(t)-\frac{\hat p_H(t)\,t}{m}=\hat x$, אופרטור קבוע.
+      - text: 'גודל שתלוי בזמן במפורש אינו יכול להיות נשמר'
+        feedback: >-
+          הקריטריון המלא כולל את $\langle\partial_t\hat G\rangle$. כאן הוא בדיוק מאזן את התנועה של $\langle\hat x\rangle$.
+        misconception: MC-c4-explicit-time-not-conserved
+      - text: '$[\hat H,\hat G]=0$, כי $\hat x$ ו-$\hat p$ מופיעים בצירוף שמתחלף עם $\hat p^2$'
+        feedback: >-
+          $[\hat H,\hat G]=[\hat H,\hat x]=-\frac{i\hbar}{m}\hat p\neq0$. השימור בא מהאיבר $\partial_t\hat G$, לא ממחליף אפס.
+        misconception: MC-c4-x-p-commute

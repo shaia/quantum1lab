@@ -1,0 +1,378 @@
+# Chapter 4 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Every number recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4-exam-1
+    type: exam
+    title: חבילה גאוסית חופשית
+    prompt: >-
+      חלקיק חופשי במסה $m$ נמצא ב-$t=0$ במצב
+      $$\psi(x,0)=(2\pi a^2)^{-1/4}\exp\!\left(-\frac{x^2}{4a^2}+\frac{ip_0x}{\hbar}\right),$$
+      עם $a>0$ ו-$p_0$ קבועים. ידוע ש-$\Delta x(0)=a$. המוסכמה: $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$.
+    parts:
+      - label: א
+        points: 9
+        type: open
+        objectives: [OBJ-4.2-3, OBJ-4.2-2]
+        prompt: >-
+          חשבו את פונקציית הגל בתנע $\varphi(p)$ ב-$t=0$, והראו ש-$\Delta x\,\Delta p=\frac\hbar2$ במצב הזה.
+        solution:
+          - kind: given
+            text: '$\psi(x,0)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}e^{ip_0x/\hbar}$, ו-$\Delta x=a$.'
+          - kind: goal
+            text: '$\varphi(p)$, $\Delta p$, והמכפלה $\Delta x\,\Delta p$.'
+          - kind: idea
+            text: >-
+              הפאזה $e^{ip_0x/\hbar}$ מתאחדת עם $e^{-ipx/\hbar}$ למעריך $e^{-i(p-p_0)x/\hbar}$, ולכן מספיק לחשב התמרה של גאוסיאן
+              ולהזיז ב-$p_0$. את האינטגרל פותרים בהשלמה לריבוע.
+          - kind: definition
+            text: '$\varphi(p)=\frac{(2\pi a^2)^{-1/4}}{\sqrt{2\pi\hbar}}\int\exp\!\left(-\frac{x^2}{4a^2}-\frac{i(p-p_0)x}{\hbar}\right)dx$.'
+          - kind: computation
+            text: >-
+              השלמה לריבוע: $-\frac{x^2}{4a^2}-\frac{i(p-p_0)x}{\hbar}=-\frac{1}{4a^2}\left(x+\frac{2ia^2(p-p_0)}{\hbar}\right)^2-\frac{a^2(p-p_0)^2}{\hbar^2}$.
+          - kind: theorem
+            text: >-
+              האינטגרל הגאוסי עם הזזה מרוכבת (שיעור 0.3): $\int\exp\!\left(-\frac{(x+c)^2}{4a^2}\right)dx=2a\sqrt\pi$ לכל $c$ מרוכב.
+          - kind: computation
+            text: >-
+              $\varphi(p)=\frac{(2\pi a^2)^{-1/4}\cdot2a\sqrt\pi}{\sqrt{2\pi\hbar}}\,e^{-a^2(p-p_0)^2/\hbar^2}=\left(\frac{2a^2}{\pi\hbar^2}\right)^{1/4}e^{-a^2(p-p_0)^2/\hbar^2}$.
+          - kind: step
+            text: >-
+              $|\varphi(p)|^2=\sqrt{\frac{2a^2}{\pi\hbar^2}}\,e^{-2a^2(p-p_0)^2/\hbar^2}$: התפלגות נורמלית סביב $p_0$ עם שונות
+              $(\Delta p)^2=\frac{\hbar^2}{4a^2}$, כי $\frac{2a^2}{\hbar^2}=\frac{1}{2(\Delta p)^2}$.
+          - kind: check
+            text: >-
+              $\int|\varphi|^2\,dp=\sqrt{\frac{2a^2}{\pi\hbar^2}}\cdot\sqrt{\frac{\pi\hbar^2}{2a^2}}=1$, כמו שמשפט פרסבל דורש; ו-$\langle\hat p\rangle=p_0$,
+              כצפוי מהפאזה.
+          - kind: result
+            text: '$\Delta p=\frac{\hbar}{2a}$, ולכן $\Delta x\,\Delta p=a\cdot\frac{\hbar}{2a}=\frac\hbar2$: הגאוסיאן משיג שוויון בעקרון אי-הוודאות.'
+        rubric:
+          - text: כותבים את ההתמרה עם המקדם והסימן הנכונים ומאחדים את הפאזה למעריך אחד
+            weight: 2
+          - text: משלימים לריבוע ומשתמשים באינטגרל הגאוסי עם הזזה מרוכבת
+            weight: 3
+          - text: מכנסים את הקבועים ומקבלים φ מנורמלת סביב p0
+            weight: 2
+          - text: קוראים את Δp = ħ/(2a) מ-|φ|² (לא מ-φ) ומסיקים Δx·Δp = ħ/2
+            weight: 2
+
+      - label: ב
+        points: 6
+        type: expr
+        objectives: [OBJ-4.3-3, OBJ-4.5-2]
+        prompt: >-
+          ידוע ש-$|\psi(x,t)|^2$ נשארת גאוסית בכל זמן. בעזרת $\hat x_H(t)=\hat x+\frac{\hat pt}{m}$ ובעובדה שבמצב ההתחלתי
+          $\langle\hat x\hat p+\hat p\hat x\rangle=2\langle\hat x\rangle\langle\hat p\rangle$, כתבו את $\Delta x(t)$. (בעזרת a, hbar, t ו-m)
+        answer: 'a*sqrt(1 + (hbar*t/(2*m*a^2))^2)'
+        answerTex: '$\Delta x(t)=a\sqrt{1+\left(\frac{\hbar t}{2ma^2}\right)^2}$'
+        variables: [a, hbar, t, m]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $(\Delta x)^2(t)=a^2+\frac tm\left(\langle\hat x\hat p+\hat p\hat x\rangle-2\langle\hat x\rangle\langle\hat p\rangle\right)+\frac{(\Delta p)^2t^2}{m^2}$,
+          האיבר האמצעי אפס ו-$\Delta p=\frac{\hbar}{2a}$. התנע $p_0$ מזיז את המרכז ואינו משפיע על הרוחב.
+        wrongFeedback: >-
+          חשבו את השונות של $\hat x+\frac{\hat pt}{m}$. ההנחה על $\langle\hat x\hat p+\hat p\hat x\rangle$ מאפסת את האיבר המעורב.
+        commonWrong:
+          - expr: 'a + hbar*t/(2*m*a)'
+            feedback: >-
+              חיברתם את הסטיות ליניארית. בלי מתאם, השונויות מתחברות: $a^2+\left(\frac{\hbar t}{2ma}\right)^2$.
+            misconception: MC-c4-spread-adds-linearly
+          - expr: 'a*sqrt(1 + (hbar*t/(m*a^2))^2)'
+            feedback: 'השתמשתם ב-$\Delta p=\frac\hbar a$. מסעיף א, $\Delta p=\frac{\hbar}{2a}$.'
+            misconception: MC-c4-uncertainty-bound-hbar
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-4.3-3]
+        prompt: >-
+          החלקיק הוא אלקטרון ו-$a=1\ \mathrm{nm}$. אחרי כמה זמן הרוחב $\Delta x$ גדל פי $2$? תנו את התשובה ב-$\mathrm{fs}$. השתמשו
+          ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$ (שלוש ספרות משמעותיות).
+        answer: 29.9228845568
+        unit: fs
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\sqrt{1+(t/\tau)^2}=2$ נותן $t=\sqrt3\,\tau$, עם $\tau=\frac{2ma^2}{\hbar}=\frac{2m_ec^2a^2}{(\hbar c)\,c}\approx17.3\ \mathrm{fs}$, ולכן
+          $t\approx29.9\ \mathrm{fs}$.
+        wrongFeedback: '$\Delta x(t)=2a$ פירושו $(t/\tau)^2=3$. חשבו את $\tau=\frac{2ma^2}{\hbar}$ ביחידות של $\mathrm{fs}$.'
+        commonWrong:
+          - value: 17.2759854538
+            feedback: >-
+              $\tau$ הוא הזמן שבו $a+\Delta v\,t=2a$, בחיבור ליניארי. השונויות מתחברות, ולכן הרוחב מוכפל רק ב-$t=\sqrt3\,\tau$.
+            misconception: MC-c4-spread-adds-linearly
+          - value: 14.9614422784
+            feedback: '$\sqrt3\,\frac{ma^2}{\hbar}$ יוצא מ-$\Delta p=\frac\hbar a$. לגאוסיאן $\Delta p=\frac{\hbar}{2a}$ ו-$\tau=\frac{2ma^2}{\hbar}$.'
+            misconception: MC-c4-uncertainty-bound-hbar
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-4.3-2]
+        prompt: >-
+          נכון או לא נכון: השיא של $|\psi(x,t)|^2$ נע במהירות $\frac{p_0}{2m}$, מהירות הפאזה של הרכיב המרכזי.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $\langle\hat x\rangle(t)=\frac{p_0t}{m}$ (מ-$\hat x_H$, או מאהרנפסט), ולגאוסיאן השיא הוא הממוצע. $\frac{p_0}{2m}$
+              היא מהירות הפסגות של $\mathrm{Re}\,\psi$ בתוך החבילה.
+          - text: נכון
+            feedback: >-
+              $\langle\hat x\rangle(t)=\langle\hat x\rangle(0)+\frac{\langle\hat p\rangle t}{m}=\frac{p_0t}{m}$: השיא נע במהירות החבורה,
+              כפולה ממהירות הפאזה.
+            misconception: MC-c4-phase-velocity-is-particle
+        reasons:
+          - text: 'המעטפת נעה במהירות החבורה $\frac{d\omega}{dk}=\frac{p_0}{m}$; מהירות הפאזה $\frac\omega k$ שייכת לקווי פאזה קבועה'
+            correct: true
+            feedback: 'בדיוק. לחלקיק חופשי $\omega\propto k^2$, ולכן $\frac{d\omega}{dk}=2\frac{\omega}{k}$.'
+          - text: 'לפי דה-ברויי $E=\hbar\omega$ ו-$p=\hbar k$, ולכן מהירות החלקיק היא $\frac Ep=\frac{p}{2m}$'
+            feedback: >-
+              $\frac Ep$ היא מהירות הפאזה. מהירות החלקיק הקלאסית היא $\frac{dE}{dp}=\frac pm$, וזו מהירות החבורה.
+            misconception: MC-c4-phase-velocity-is-particle
+          - text: 'החבילה מתפשטת, ולכן לשיא אין מהירות קבועה'
+            feedback: >-
+              ההתפשטות היא סימטרית סביב המרכז; המרכז עצמו נע במהירות קבועה $\frac{p_0}{m}$, כי $\langle\hat p\rangle$ נשמר.
+            misconception: MC-c4-spreading-changes-momentum
+
+  - id: Q-4-exam-2
+    type: exam
+    title: כוח קבוע בתמונת הייזנברג
+    prompt: >-
+      חלקיק במסה $m$ נע על קו תחת כוח קבוע $F>0$:
+      $$\hat H=\frac{\hat p^2}{2m}-F\hat x.$$
+      המצב ההתחלתי $\ket{\psi(0)}$ כלשהו (מנורמל).
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-4.5-2]
+        prompt: >-
+          כתבו את משוואות הייזנברג ל-$\hat x_H(t)$ ול-$\hat p_H(t)$ ופתרו אותן. הראו שהפתרון מקיים $[\hat x_H(t),\hat p_H(t)]=i\hbar$.
+        solution:
+          - kind: given
+            text: '$\hat H=\frac{\hat p^2}{2m}-F\hat x$, $[\hat x,\hat p]=i\hbar$, $\hat x_H(0)=\hat x$, $\hat p_H(0)=\hat p$.'
+          - kind: goal
+            text: '$\hat x_H(t)$, $\hat p_H(t)$, ובדיקה של יחס החילוף בזמן $t$.'
+          - kind: idea
+            text: >-
+              משוואת הייזנברג דורשת מחליפים עם $\hat H$. המחליף עם $\hat p$ הוא מספר, ולכן $\hat p_H$ ליניארי בזמן; אחר כך
+              $\hat x_H$ מתקבל באינטגרל.
+          - kind: theorem
+            text: >-
+              משוואת הייזנברג: $\frac{d\hat A_H}{dt}=\frac i\hbar[\hat H,\hat A_H]$, ו-$\hat H_H=\hat H=\frac{\hat p_H^2}{2m}-F\hat x_H$ (כי $\hat H$ מתחלף עם
+              $\hat U$). יחס החילוף בזמן שווה נשמר: $[\hat x_H,\hat p_H]=\hat U^\dagger[\hat x,\hat p]\hat U=i\hbar$.
+          - kind: computation
+            text: >-
+              $[\hat H,\hat p_H]=-F[\hat x_H,\hat p_H]=-i\hbar F$, ולכן $\frac{d\hat p_H}{dt}=\frac i\hbar(-i\hbar F)=F$.
+          - kind: computation
+            text: >-
+              $[\hat H,\hat x_H]=\frac{1}{2m}[\hat p_H^2,\hat x_H]=\frac{1}{2m}\left(\hat p_H[\hat p_H,\hat x_H]+[\hat p_H,\hat x_H]\hat p_H\right)=-\frac{i\hbar}{m}\hat p_H$,
+              ולכן $\frac{d\hat x_H}{dt}=\frac{\hat p_H}{m}$.
+          - kind: step
+            text: 'מהמשוואה הראשונה $\hat p_H(t)=\hat p+Ft$ (כאן $Ft$ פירושו $Ft\,\hat 1$).'
+          - kind: step
+            text: 'מציבים בשנייה ומבצעים אינטגרל: $\hat x_H(t)=\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m}$.'
+          - kind: check
+            text: >-
+              $[\hat x_H(t),\hat p_H(t)]=\left[\hat x+\frac{\hat pt}{m}+\frac{Ft^2}{2m},\hat p+Ft\right]=[\hat x,\hat p]+\frac tm[\hat p,\hat p]=i\hbar$, כי
+              מספרים מתחלפים עם הכול. בערכי תצפית מתקבל המסלול הקלאסי בתאוצה $\frac Fm$.
+          - kind: result
+            text: '$\hat p_H(t)=\hat p+Ft$ ו-$\hat x_H(t)=\hat x+\frac{\hat p\,t}{m}+\frac{Ft^2}{2m}$, ו-$[\hat x_H(t),\hat p_H(t)]=i\hbar$ בכל זמן.'
+        rubric:
+          - text: כותבים את משוואת הייזנברג עם הסימן הנכון (i/ħ)[H, A]
+            weight: 2
+          - text: מחשבים את [H, p] = −iħF ואת [H, x] = −iħp/m
+            weight: 3
+          - text: פותרים את המשוואות עם התנאים ההתחלתיים x̂_H(0) = x̂ ו-p̂_H(0) = p̂
+            weight: 3
+          - text: בודקים את יחס החילוף של הפתרון
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: twotier
+        objectives: [OBJ-4.5-3]
+        prompt: >-
+          נכון או לא נכון: במערכת הזו האנרגיה $\hat H$ נשמרת, אף שהתנע $\hat p$ אינו נשמר.
+        choices:
+          - text: נכון
+            correct: true
+            feedback: >-
+              נכון. $[\hat H,\hat H]=0$ ו-$\hat H$ אינו תלוי בזמן; לעומת זאת $[\hat H,\hat p]=-i\hbar F\neq0$, ו-$\langle\hat p\rangle$ גדל
+              ב-$Ft$. בדיקה: $\frac{\langle\hat p_H^2\rangle}{2m}-F\langle\hat x_H\rangle$ אינו תלוי ב-$t$.
+          - text: לא נכון
+            feedback: >-
+              $\hat H$ מתחלף עם עצמו, ולכן תמיד נשמר כשאינו תלוי בזמן. מה שלא נשמר הוא $\hat p$: $[\hat H,\hat p]=-i\hbar F$.
+            misconception: MC-c4-momentum-always-conserved
+        reasons:
+          - text: 'גודל נשמר אם הוא מתחלף עם $\hat H$; $\hat H$ מתחלף עם עצמו, ו-$\hat p$ לא, כי הפוטנציאל אינו סימטרי להזזות'
+            correct: true
+            feedback: >-
+              בדיוק. הזזה ב-$b$ משנה את $\hat H$ בקבוע $-Fb$; ההמילטוניאן "יודע" איפה החלקיק, ולכן התנע אינו נשמר.
+          - text: 'התנע ושאר הגדלים המכניים נשמרים תמיד בתורה סגורה'
+            feedback: >-
+              שימור תנע דורש סימטריה תחת כל ההזזות. כאן $V=-Fx$ אינו סימטרי, ו-$\frac{d}{dt}\langle\hat p\rangle=F$.
+            misconception: MC-c4-momentum-always-conserved
+          - text: 'האנרגיה נשמרת רק אם המצב הוא מצב עצמי של $\hat H$'
+            feedback: >-
+              שימור הוא תכונה של הגודל: התפלגות התוצאות של $\hat H$ קבועה בכל מצב, גם כשהיא אינה חדה.
+            misconception: MC-c4-conserved-means-sharp
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-4.4-2]
+        prompt: >-
+          החלקיק הוא אלקטרון בשדה חשמלי אחיד $\mathcal E=100\ \mathrm{V/m}$, כך ש-$F=e\mathcal E$, וב-$t=0$ $\langle\hat p\rangle=0$. בכמה זז
+          $\langle\hat x\rangle$ אחרי $10\ \mathrm{ns}$, ב-$\mathrm{mm}$? השתמשו ב-$m_ec^2=0.510999\ \mathrm{MeV}$ וב-$c=2.998\times10^8\ \mathrm{m/s}$
+          (שלוש ספרות משמעותיות).
+        answer: 0.879409919331
+        unit: mm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\Delta\langle\hat x\rangle=\frac{Ft^2}{2m}=\frac12\cdot\frac{\mathcal E c^2}{m_ec^2/e}\,t^2=\frac12\cdot1.76\times10^{13}\cdot10^{-16}\ \mathrm{m}\approx0.879\ \mathrm{mm}$.
+          המהירות הסופית, $1.8\times10^5\ \mathrm{m/s}$, רחוקה מ-$c$.
+        wrongFeedback: 'מסעיף א, $\langle\hat x\rangle(t)-\langle\hat x\rangle(0)=\frac{Ft^2}{2m}$. כתבו $\frac em=\frac{c^2}{m_ec^2/e}$ עם $m_ec^2/e=0.510999\times10^6\ \mathrm{V}$.'
+        commonWrong:
+          - value: 0
+            feedback: >-
+              $\hat x$ אינו תלוי בזמן במפורש, אבל $\hat x_H(t)$ כן, ו-$\langle\hat x\rangle$ מואץ ב-$\frac Fm$.
+            misconception: MC-c4-no-explicit-t-constant
+
+      - label: ד
+        points: 5
+        type: expr
+        standalone: false
+        objectives: [OBJ-4.5-2]
+        prompt: >-
+          במצב ההתחלתי $\Delta p(0)=\frac{\hbar}{2a}$. מהו $\Delta p(t)$? (בעזרת hbar, a, F ו-t; ייתכן שלא כולם נחוצים)
+        answer: 'hbar/(2*a)'
+        answerTex: '$\Delta p(t)=\frac{\hbar}{2a}$, קבוע'
+        variables: [hbar, a, F, t]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\hat p_H(t)=\hat p+Ft$, ותוספת של מספר אינה משנה פיזור: $\Delta p(t)=\Delta p(0)$. כוח קבוע מזיז את כל התפלגות
+          התנע בלי לשנות את צורתה.
+        wrongFeedback: '$\mathrm{Var}(\hat p+c)=\mathrm{Var}(\hat p)$ כש-$c$ מספר.'
+        commonWrong:
+          - expr: 'hbar/(2*a) + F*t'
+            feedback: >-
+              $Ft$ מתווסף ל-$\langle\hat p\rangle$, לא לפיזור. כל רכיבי התנע מקבלים את אותה תוספת, וההתפלגות זזה בלי להתרחב.
+            misconception: MC-c4-spreading-changes-momentum
+
+  - id: Q-4-exam-3
+    type: exam
+    title: מצב אקספוננציאלי בהצגת המקום ובהצגת התנע
+    prompt: >-
+      חלקיק נמצא במצב
+      $$\psi(x)=\frac{1}{\sqrt a}\,e^{-|x|/a},\qquad a>0.$$
+      המוסכמה: $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{-ipx/\hbar}\psi(x)\,dx$.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-4.1-2]
+        prompt: >-
+          חשבו את ההסתברות שמדידת מקום תמצא את החלקיק ב-$x>a$. תשובה מדויקת (למשל בכתיב e^(-3)/4).
+        answer: 0.0676676416183
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac{e^{-2}}{2}\approx0.0677$. $\int_a^\infty\frac1ae^{-2x/a}\,dx=\frac12e^{-2}$.
+        wrongFeedback: 'הצפיפות היא $|\psi|^2=\frac1ae^{-2|x|/a}$.'
+        commonWrong:
+          - value: 0.183939720586
+            feedback: >-
+              $\frac{e^{-1}}{2}$ יוצא מהצפיפות $\frac{1}{2a}e^{-|x|/a}$, שיש לה צורה של $\psi$. הצפיפות היא $|\psi|^2$, שדועכת פי $2$ מהר יותר.
+            misconception: MC-c4-psi-is-probability
+
+      - label: ב
+        points: 10
+        type: open
+        objectives: [OBJ-4.2-3]
+        prompt: >-
+          גזרו את פונקציית הגל בתנע $\varphi(p)$ והראו שהיא מנורמלת.
+        solution:
+          - kind: given
+            text: '$\psi(x)=\frac{1}{\sqrt a}e^{-|x|/a}$, ממשית וזוגית.'
+          - kind: goal
+            text: '$\varphi(p)$ ו-$\int|\varphi|^2\,dp=1$.'
+          - kind: idea
+            text: >-
+              מפצלים את האינטגרל ל-$x>0$ ול-$x<0$; בכל חצי האינטגרנד הוא אקספוננט, שהאינטגרל שלו מיידי. הצירוף של שני החצאים
+              ממשי, כי $\psi$ זוגית.
+          - kind: definition
+            text: '$\varphi(p)=\frac{1}{\sqrt{2\pi\hbar a}}\left(\int_0^\infty e^{-x/a-ipx/\hbar}\,dx+\int_{-\infty}^0e^{x/a-ipx/\hbar}\,dx\right)$.'
+          - kind: computation
+            text: >-
+              $\int_0^\infty e^{-(1/a+ip/\hbar)x}\,dx=\frac{1}{1/a+ip/\hbar}$ ו-$\int_{-\infty}^0e^{(1/a-ip/\hbar)x}\,dx=\frac{1}{1/a-ip/\hbar}$ (שניהם
+              מתכנסים כי $\mathrm{Re}\,\frac1a>0$).
+          - kind: computation
+            text: >-
+              הסכום: $\frac{2/a}{1/a^2+p^2/\hbar^2}=\frac{2a}{1+a^2p^2/\hbar^2}$. לכן $\varphi(p)=\sqrt{\frac{2a}{\pi\hbar}}\,\frac{1}{1+a^2p^2/\hbar^2}$.
+          - kind: computation
+            text: >-
+              נרמול: $\int|\varphi|^2\,dp=\frac{2a}{\pi\hbar}\int\frac{dp}{(1+a^2p^2/\hbar^2)^2}$. בהצבה $u=\frac{ap}{\hbar}$:
+              $\frac{2a}{\pi\hbar}\cdot\frac\hbar a\int\frac{du}{(1+u^2)^2}=\frac2\pi\cdot\frac\pi2=1$.
+          - kind: check
+            text: >-
+              יחידות: $\varphi$ ביחידות של $1/\sqrt{\text{momentum}}$, כנדרש. סימטריה: $\varphi$ ממשית וזוגית, כמו $\psi$, ולכן
+              $\langle\hat p\rangle=0$. הזנב $\varphi\sim p^{-2}$ בא מהשבירה של $\psi'$ ב-$x=0$.
+          - kind: result
+            text: '$\varphi(p)=\sqrt{\frac{2a}{\pi\hbar}}\,\frac{1}{1+a^2p^2/\hbar^2}$, ו-$\int|\varphi|^2\,dp=1$.'
+        rubric:
+          - text: כותבים את ההתמרה עם המקדם 1/√(2πħ) ומפצלים לפי הסימן של x
+            weight: 2
+          - text: מחשבים את שני האינטגרלים האקספוננציאליים ומחברים לביטוי ממשי
+            weight: 4
+          - text: מוודאים נרמול בהצבה u = ap/ħ ובאינטגרל ∫du/(1+u²)² = π/2
+            weight: 3
+          - text: בודקים יחידות או סימטריה של התוצאה
+            weight: 1
+
+      - label: ג
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-4.2-3]
+        prompt: >-
+          חשבו בעזרת סעיף ב את ההסתברות שמדידת תנע תיתן $|p|<\frac\hbar a$. תשובה מדויקת (למשל בכתיב 1/4+1/(2pi)).
+        answer: 0.818309886184
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac12+\frac1\pi\approx0.818$. עם $u=\frac{ap}{\hbar}$: $\frac2\pi\int_{-1}^{1}\frac{du}{(1+u^2)^2}=\frac2\pi\left(\frac\pi4+\frac12\right)$.
+        wrongFeedback: >-
+          $P=\frac{2a}{\pi\hbar}\int_{-\hbar/a}^{\hbar/a}\frac{dp}{(1+a^2p^2/\hbar^2)^2}$. הציבו $u=\frac{ap}{\hbar}$ ואחר כך $u=\tan\theta$.
+        commonWrong:
+          - value: 0.5
+            feedback: >-
+              $\frac12$ יוצא אם משקללים ב-$\varphi$ ולא ב-$|\varphi|^2$: $\int_{-1}^1\frac{du}{1+u^2}\Big/\int\frac{du}{1+u^2}=\frac12$.
+              הסתברות היא ריבוע הערך המוחלט של האמפליטודה.
+            misconception: MC-c4-psi-is-probability
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-4.2-2]
+        prompt: >-
+          נכון או לא נכון: המצב $\psi$ משיג שוויון בעקרון אי-הוודאות, $\Delta x\,\Delta p=\frac\hbar2$.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. $\Delta x=\frac{a}{\sqrt2}$ ו-$\Delta p=\frac\hbar a$ (מ-$\hbar^2\int|\psi'|^2\,dx=\frac{\hbar^2}{a^2}$), ולכן
+              $\Delta x\,\Delta p=\frac{\hbar}{\sqrt2}\approx0.707\hbar>\frac\hbar2$.
+          - text: נכון
+            feedback: >-
+              חשבו: $\langle\hat x^2\rangle=\frac{a^2}{2}$ ו-$\langle\hat p^2\rangle=\frac{\hbar^2}{a^2}$, והמכפלה $\frac{\hbar}{\sqrt2}$. רק גאוסיאן
+              (עם פאזה ליניארית) משיג שוויון.
+            misconception: MC-c4-every-state-minimal
+        reasons:
+          - text: 'שוויון ברוברטסון מחייב $(\hat p-\langle\hat p\rangle)\psi\propto i(\hat x-\langle\hat x\rangle)\psi$, ופתרון המשוואה הזו הוא גאוסיאן'
+            correct: true
+            feedback: >-
+              בדיוק. המשוואה $-i\hbar\psi'=i\lambda x\psi$ נותנת $\psi\propto e^{-\lambda x^2/(2\hbar)}$, ו-$e^{-|x|/a}$ אינה כזו.
+          - text: 'כל מצב מקיים $\Delta x\,\Delta p=\frac\hbar2$, כי זה עקרון אי-הוודאות'
+            feedback: >-
+              העיקרון הוא אי-שוויון. כאן המכפלה $\frac{\hbar}{\sqrt2}$, ובפונקציית מדרגה על קטע היא אינסופית.
+            misconception: MC-c4-every-state-minimal

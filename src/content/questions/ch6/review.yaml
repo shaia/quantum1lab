@@ -1,0 +1,340 @@
+# Chapter 6 — review questions over lessons 6.1–6.4 (all core), easy to hard, several combining lessons or reaching
+# back to chapters 1, 3, 4 and 5. Each names the lesson to go back to.
+# Conventions: j = (hbar/m) Im(psi* psi'); V = -alpha delta(x), alpha > 0 attractive (alpha < 0 a barrier); the
+# square well of depth V0 on [-a, a]; the rectangular barrier of height V0 on [0, a].
+# Keys recomputed in screens/tools/recompute-ch6.py.
+chapter: 6
+questions:
+  - id: Q-6-review-01
+    type: numeric
+    objectives: [OBJ-6.1-2]
+    level: basic
+    prompt: >-
+      חשבו את זרם ההסתברות של $\psi(x)=3e^{ikx}+e^{-ikx}$, ביחידות של $\frac{\hbar k}{m}$. תשובה מדויקת.
+    answer: 8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $j=\frac{\hbar k}{m}\left(|3|^2-|1|^2\right)=8\,\frac{\hbar k}{m}$: הגל הימני נושא $9$, השמאלי $-1$, והאיברים המעורבים
+      אינם תורמים.
+    wrongFeedback: 'ל-$Ae^{ikx}+Be^{-ikx}$: $j=\frac{\hbar k}{m}\left(|A|^2-|B|^2\right)$.'
+    commonWrong:
+      - value: 10
+        feedback: 'הגל $e^{-ikx}$ נע שמאלה: הזרמים מתחסרים.'
+        misconception: MC-c6-counterpropagating-currents
+      - value: 4
+        feedback: '$(3-1)^2$: אין איבר מעורב בזרם. מחסרים ריבועים, לא מעלים הפרש בריבוע.'
+        misconception: MC-c6-counterpropagating-currents
+    hints: ['חזרו לשיעור 6.1: הזרם של צירוף גלים נגדיים.']
+
+  - id: Q-6-review-02
+    type: numeric
+    objectives: [OBJ-6.2-1]
+    level: basic
+    prompt: >-
+      חלקיק פוגע במדרגה באנרגיה $E=2V_0$. חשבו את מקדם המעבר $T$. תשובה מדויקת (מספר עשרוני עם ארבע ספרות לפחות, או
+      ביטוי עם שורשים).
+    answer: 0.970562748477
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\frac qk=\sqrt{\frac12}$, ולכן $T=\frac{4kq}{(k+q)^2}=\frac{4\sqrt2}{(\sqrt2+1)^2}\approx0.9706$ ו-$R=(\sqrt2-1)^4\approx0.0294$.
+    wrongFeedback: 'מצאו את $\frac qk=\sqrt{\frac{E-V_0}{E}}$ והציבו ב-$T=\frac{4kq}{(k+q)^2}$.'
+    commonWrong:
+      - value: 1.37258300203
+        feedback: 'זה $|t|^2=\left(\frac{2k}{k+q}\right)^2>1$: חסר יחס המהירויות $\frac qk$.'
+        misconception: MC-c6-amplitude-ratio-is-T
+      - value: 0.888888888889
+        feedback: 'הצבתם אנרגיות במקום מספרי גל ($\frac qk=\frac12$). $\frac qk=\sqrt{\frac12}$.'
+        misconception: MC-c6-k-proportional-to-E
+      - value: 1
+        feedback: 'מעל המדרגה יש החזרה קטנה אבל לא אפס: $R\approx0.03$.'
+        misconception: MC-c6-no-reflection-above-step
+    hints: ['חזרו לשיעור 6.2: מקדמי ההחזרה והמעבר במדרגה.']
+
+  - id: Q-6-review-03
+    type: numeric
+    objectives: [OBJ-6.4-1, OBJ-5.4-2]
+    level: basic
+    prompt: >-
+      לבור הדלתא $V=-\alpha\,\delta(x)$, $\alpha>0$, מצב קשור באנרגיה $E_b=-\frac{m\alpha^2}{2\hbar^2}$. חלקיק באנרגיה
+      $E=|E_b|$ מפוזר מאותו בור. מהו מקדם המעבר? תשובה מדויקת.
+    answer: 0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $T=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}=\left[1+\frac{|E_b|}{E}\right]^{-1}=\frac12$. אנרגיית הקשר היא
+      הסקאלה שמפרידה בין פיזור חזק לחלש.
+    wrongFeedback: 'שימו לב ש-$\frac{m\alpha^2}{2\hbar^2E}=\frac{|E_b|}{E}$.'
+    commonWrong:
+      - value: 1
+        feedback: 'בור מושך מחזיר: ב-$E=|E_b|$ חצי מהחלקיקים חוזרים.'
+        misconception: MC-c6-well-does-not-reflect
+    hints: ['חזרו לשיעור 5.4 (המצב הקשור של בור דלתא) ולשיעור 6.4 (פיזור מדלתא).']
+
+  - id: Q-6-review-04
+    type: twotier
+    objectives: [OBJ-6.1-1, OBJ-3.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אם $\partial_t\rho+\partial_xj=0$ ו-$j\to0$ ב-$x\to\pm\infty$, אז $\int_{-\infty}^{\infty}\rho\,dx$
+      קבוע בזמן.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{d}{dt}\int\rho\,dx=-\int\partial_xj\,dx=-\left[j\right]_{-\infty}^{\infty}=0$: זה שימור הנורמה של
+          שיעור 3.4, בגרסה מקומית.
+      - text: לא נכון
+        feedback: 'בצעו אינטגרציה של משוואת הרציפות על כל הישר: נשארים רק ערכי $j$ באינסוף, שהם אפס.'
+        misconception: MC-c6-continuity-sign
+    reasons:
+      - text: 'אינטגרל של נגזרת שלמה הוא הפרש ערכי הקצה, ו-$j$ מתאפס בשני הקצוות'
+        correct: true
+        feedback: 'בדיוק. משוואת הרציפות אומרת יותר: הסתברות לא רק נשמרת אלא זורמת ברציפות, בלי "קפיצות" בין מקומות רחוקים.'
+      - text: 'משוואת הרציפות אומרת ש-$\rho$ קבועה בזמן בכל נקודה'
+        feedback: '$\rho$ יכולה להשתנות בכל נקודה; רק הסכום הכולל קבוע. $\partial_t\rho=-\partial_xj$, לא אפס.'
+        misconception: MC-c6-stationary-means-no-current
+    hints: ['חזרו לשיעור 6.1 (משוואת הרציפות) ולשיעור 3.4 (שימור הנורמה).']
+
+  - id: Q-6-review-05
+    type: twotier
+    objectives: [OBJ-6.1-2, OBJ-4.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      לגל מישורי $Ae^{i(kx-\omega t)}$ של חלקיק חופשי, $\hbar\omega=\frac{\hbar^2k^2}{2m}$. נכון או לא נכון: $\frac{j}{\rho}$
+      שווה למהירות הפאזה $\frac{\omega}{k}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac j\rho=\frac{\hbar k}{m}=\frac{d\omega}{dk}$, מהירות החבורה, שהיא המהירות הקלאסית. מהירות הפאזה
+          $\frac{\hbar k}{2m}$ קטנה פי שניים.
+      - text: נכון
+        feedback: '$\frac\omega k=\frac{\hbar k}{2m}$, ואילו $\frac j\rho=\frac{\hbar k}{m}$. ההסתברות נעה במהירות החבורה.'
+        misconception: MC-c6-current-phase-velocity
+    reasons:
+      - text: '$j=\frac{\hbar k}{m}|A|^2$, ו-$\frac{\hbar k}{m}=\frac{d\omega}{dk}=\frac pm$'
+        correct: true
+        feedback: 'בדיוק. מהירות הזרימה של ההסתברות היא המהירות הקלאסית $\frac pm$, כמו מרכז חבילת גלים (שיעור 4.3).'
+      - text: 'הצפיפות נעה עם הגל, והגל נע במהירות הפאזה'
+        feedback: 'לגל מישורי הצפיפות $|A|^2$ קבועה ואינה "נעה"; הזרם נקבע מהשיפוע של הפאזה, $\frac{\hbar k}{m}$.'
+        misconception: MC-c6-current-phase-velocity
+    hints: ['חזרו לשיעור 4.3 (מהירות פאזה ומהירות חבורה) ולשיעור 6.1 (זרם של גל מישורי).']
+
+  - id: Q-6-review-06
+    type: numeric
+    objectives: [OBJ-6.3-1, OBJ-5.3-3]
+    level: mid
+    prompt: >-
+      אלקטרון עובר במנהור דרך מחסום רחב עם $V_0-E=0.500$ eV. בתוך המחסום, רחוק מהשפה הימנית שלו, צפיפות ההסתברות
+      דועכת כמו $e^{-x/\ell}$. חשבו את $\ell$ ב-nm (שלוש ספרות משמעותיות).
+    answer: 0.138021420401
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\frac{\sqrt{2\cdot510999\cdot0.500}}{197.327}=3.62\ \mathrm{nm^{-1}}$. המשרעת דועכת כמו $e^{-\kappa x}$
+      והצפיפות כמו $e^{-2\kappa x}$, ולכן $\ell=\frac{1}{2\kappa}\approx0.138$ nm, אותו אורך דעיכה כמו בבור הסופי.
+    wrongFeedback: '$|\psi|^2\propto e^{-2\kappa x}$ עם $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$.'
+    commonWrong:
+      - value: 0.276042840802
+        feedback: 'זה $\frac1\kappa$, אורך הדעיכה של המשרעת. הצפיפות היא ריבוע המשרעת.'
+        misconception: MC-c6-exponent-missing-two
+    hints: ['חזרו לשיעור 5.3 (אורך הדעיכה) ולשיעור 6.3 (המחסום).']
+
+  - id: Q-6-review-07
+    type: numeric
+    objectives: [OBJ-6.2-1, OBJ-6.1-3]
+    level: mid
+    prompt: >-
+      במדרגה עולה ($0<V_0<E$) נמדד $R=\frac14$. מצאו את $\frac{V_0}{E}$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.888888888889
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{V_0}{E}=\frac89$. $\frac{k-q}{k+q}=\frac12$ נותן $\frac qk=\frac13$, ולכן $\frac{E-V_0}{E}=\frac19$. בדיקה:
+      $T=\frac{4\cdot\frac13}{\left(\frac43\right)^2}=\frac34=1-R$.
+    wrongFeedback: '$\sqrt R=\frac{k-q}{k+q}$ (במדרגה עולה $q<k$); אחר כך $\frac qk=\sqrt{\frac{E-V_0}{E}}$.'
+    commonWrong:
+      - value: 0.666666666667
+        feedback: 'לקחתם $\frac{E-V_0}{E}=\frac qk=\frac13$. יחס מספרי הגל הוא שורש יחס האנרגיות.'
+        misconception: MC-c6-k-proportional-to-E
+      - value: 0.75
+        feedback: 'זה $T=1-R$, לא היחס $\frac{V_0}{E}$.'
+    hints: ['חזרו לשיעור 6.2: מקדם ההחזרה במדרגה.']
+
+  - id: Q-6-review-08
+    type: numeric
+    objectives: [OBJ-6.2-3, OBJ-1.4-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=5.00$ eV עובר מדרגה בגובה $V_0=4.00$ eV. משמאל אורך הגל של דה-ברויי $0.548$ nm. מהו אורך הגל
+      מימין למדרגה, ב-nm? (שלוש ספרות משמעותיות; $\hbar c=197.327$ eV nm)
+    answer: 1.22642394329
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\lambda=\frac{2\pi}{q}=\frac{2\pi\hbar c}{\sqrt{2m_ec^2(E-V_0)}}=\frac{2\pi\cdot197.327}{\sqrt{2\cdot510999\cdot1.00}}\approx1.23$ nm,
+      כלומר פי $\sqrt5$ מאשר משמאל. באופטיקה: כמו מעבר לתווך עם מקדם שבירה קטן יותר.
+    wrongFeedback: '$\lambda=\frac{2\pi\hbar}{p}$ עם $p=\sqrt{2m(E-V_0)}$ מימין; או $\lambda_2=\lambda_1\sqrt{\frac{E}{E-V_0}}$.'
+    commonWrong:
+      - value: 2.74236730643
+        feedback: '$\lambda_1\cdot\frac{E}{E-V_0}$: אורך הגל הפוך לשורש האנרגיה הקינטית, לא לאנרגיה.'
+        misconception: MC-c6-k-proportional-to-E
+      - value: 0.195191764629
+        feedback: 'זה $\frac{\hbar}{p}=\frac1q$. אורך הגל הוא $\frac{2\pi}{q}$: חסר הגורם $2\pi$.'
+    hints: ['חזרו לשיעור 1.4 (אורך הגל של דה-ברויי) ולשיעור 6.2 (מספרי הגל משני צידי המדרגה).']
+
+  - id: Q-6-review-09
+    type: twotier
+    objectives: [OBJ-6.3-1, OBJ-6.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כשרוחב מחסום עם $E<V_0$ שואף לאינסוף, $T\to0$ ו-$R\to1$, והפיזור משמאל נעשה זהה לפיזור ממדרגה
+      בגובה $V_0$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}\to0$; השפה הרחוקה כבר לא מורגשת, ומשמאל
+          נשאר $r\to\frac{k-i\kappa}{k+i\kappa}$ של המדרגה.
+      - text: לא נכון
+        feedback: >-
+          המקדם $D$ של $e^{\kappa x}$ בתוך המחסום קטן כמו $e^{-2\kappa a}$, והפתרון בפנים שואף ל-$Ce^{-\kappa x}$ של המדרגה.
+        misconception: MC-c6-forbidden-region-absorbs
+    reasons:
+      - text: 'בתוך מחסום רחב הפתרון הוא בעיקר $Ce^{-\kappa x}$, שאינו "רואה" את השפה הרחוקה, ובפוטנציאל ממשי $R+T=1$'
+        correct: true
+        feedback: 'בדיוק. לכן גם ההסחה בפאזה של $r$ שואפת לזו של המדרגה, $-2\arctan\frac{\kappa}{k}$.'
+      - text: '$T\to0$, אבל $R<1$, כי במחסום רחב חלק מהגל נבלע'
+        feedback: 'אין בליעה בפוטנציאל ממשי: $R=1-T\to1$.'
+        misconception: MC-c6-forbidden-region-absorbs
+    hints: ['חזרו לשיעור 6.2 (החזרה מלאה) ולשיעור 6.3 (קירוב המחסום הרחב).']
+
+  - id: Q-6-review-10
+    type: twotier
+    objectives: [OBJ-6.4-1, OBJ-6.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מחסום מלבני בגובה $V_0$ וברוחב $a$ נעשה צר וגבוה: $a\to0$ ו-$V_0\to\infty$ כך ש-$V_0a=|\alpha|$ קבוע. נכון או לא
+      נכון: מקדם המעבר שלו שואף ל-$0$, כי המחסום גבוה לאינסוף.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\kappa a\approx\sqrt{2mV_0}\,\frac a\hbar=\frac{\sqrt{2m|\alpha|a}}{\hbar}\to0$, ולכן $\sinh(\kappa a)\approx\kappa a$
+          ו-$T\to\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$, מקדם המעבר של מחסום דלתא.
+      - text: נכון
+        feedback: >-
+          הגובה גדל אבל הרוחב קטן מהר יותר: $\kappa a\to0$. לאלקטרון עם $|\alpha|=0.3$ eV nm ו-$E=0.1$ eV, $T\to0.145$.
+        misconception: MC-c6-strength-is-height
+    reasons:
+      - text: 'מה שקובע הוא $V_0a$ ("השטח" של המחסום): $\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\to\frac{m(V_0a)^2}{2\hbar^2E}$'
+        correct: true
+        feedback: 'בדיוק. כך מתקבלת הדלתא כגבול של מחסומים, ואיתה תנאי הקפיצה בנגזרת של שיעור 5.4.'
+      - text: 'כש-$V_0\to\infty$ גם $\kappa\to\infty$, ולכן $e^{-2\kappa a}\to0$'
+        feedback: '$\kappa$ גדל כמו $\sqrt{V_0}\propto\frac{1}{\sqrt a}$, ולכן $\kappa a\propto\sqrt a\to0$. וקירוב המחסום הרחב כלל לא תקף כאן.'
+        misconception: MC-c6-strength-is-height
+    hints: ['חזרו לשיעור 6.3 (הנוסחה המדויקת) ולשיעור 6.4 (פיזור מדלתא).']
+
+  - id: Q-6-review-11
+    type: twotier
+    objectives: [OBJ-6.4-2, OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: האנרגיות של מעבר מלא מעל בור מלבני בעומק $V_0$ על $[-a,a]$, כשמודדים אותן מקרקעית הבור, הן רמות
+      האנרגיה של בור אינסופי ברוחב $2a$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $2qa=n\pi$ נותן $E_n+V_0=\frac{n^2\pi^2\hbar^2}{2m(2a)^2}$, בדיוק הרמות של בור אינסופי ברוחב $2a$. רק אלה עם $E_n>0$
+          הן תהודות פיזור.
+      - text: לא נכון
+        feedback: 'השוו: $E+V_0=\frac{\hbar^2q^2}{2m}$ עם $q=\frac{n\pi}{2a}$, ורמות הבור האינסופי $\frac{n^2\pi^2\hbar^2}{2mL^2}$ עם $L=2a$.'
+        misconception: MC-c6-same-k-inside
+    reasons:
+      - text: 'בשני המקרים התנאי הוא שרוחב $2a$ מכיל מספר שלם של חצאי אורך גל, עם אורך הגל שבתוך הבור'
+        correct: true
+        feedback: 'בדיוק: גל עומד בבור האינסופי, וביטול ההחזרות בבור הסופי, נובעים מאותו תנאי פאזה.'
+      - text: 'בשני המקרים התנאי הוא על אורך הגל של החלקיק מחוץ לבור'
+        feedback: 'בבור האינסופי אין "מחוץ"; ובבור הסופי מה שקובע הוא אורך הגל בפנים, $\frac{2\pi}{q}$.'
+        misconception: MC-c6-same-k-inside
+      - text: 'הרמות הן של בור אינסופי ברוחב $a$'
+        feedback: 'על $[-a,a]$ הרוחב $2a$.'
+        misconception: MC-c6-well-width-2a
+    hints: ['חזרו לשיעור 5.2 (הבור האינסופי) ולשיעור 6.4 (תנאי המעבר המלא).']
+
+  - id: Q-6-review-12
+    type: expr
+    objectives: [OBJ-6.3-2, OBJ-6.3-1]
+    level: exam
+    prompt: >-
+      מהנוסחה המדויקת $T=\left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\right]^{-1}$ גזרו את הקירוב למחסום
+      רחב, $\kappa a\gg1$ (בעזרת k, kappa, a).
+    answer: '16*k^2*kappa^2/(k^2+kappa^2)^2*exp(-2*kappa*a)'
+    answerTex: '$T\approx\frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}e^{-2\kappa a}=16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$'
+    variables: [k, kappa, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\sinh^2(\kappa a)\approx\frac{e^{2\kappa a}}{4}\gg1$, ולכן ה-$1$ זניח: $T\approx\frac{4k^2\kappa^2}{(k^2+\kappa^2)^2}\cdot4e^{-2\kappa a}$.
+      כבר ב-$\kappa a=5.4$ השגיאה היחסית של הקירוב לכל היותר כ-$4\times10^{-5}$ (היא מסדר $2e^{-2\kappa a}$).
+    wrongFeedback: '$\sinh x=\frac{e^x-e^{-x}}{2}\approx\frac{e^x}{2}$ כש-$x\gg1$, והאיבר $1$ במכנה זניח.'
+    commonWrong:
+      - expr: '16*k^2*kappa^2/(k^2+kappa^2)^2*exp(-kappa*a)'
+        feedback: '$\sinh^2$ נותן $e^{2\kappa a}$: הגורם $2$ במעריך.'
+        misconception: MC-c6-exponent-missing-two
+      - expr: '4*k^2*kappa^2/(k^2+kappa^2)^2*exp(-2*kappa*a)'
+        feedback: '$\sinh^2x\approx\frac{e^{2x}}{4}$, ולכן ההופכי מביא $4$ נוסף: $16$, לא $4$.'
+      - expr: 'exp(-2*kappa*a)'
+        feedback: 'חסר המקדם $\frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}$, שערכו עד $4$ (ב-$k=\kappa$).'
+    hints: ['חזרו לשיעור 6.3: קירוב המחסום הרחב.']
+
+  - id: Q-6-review-13
+    type: numeric
+    objectives: [OBJ-6.4-3, OBJ-6.4-1]
+    level: exam
+    prompt: >-
+      שני מחסומי דלתא זהים ב-$x=0$ וב-$x=d$ עם $\beta=\frac{m\alpha}{\hbar^2k}=-\frac12$. מטריצת ההעברה הכוללת נותנת
+      $M_{22}=\beta^2e^{2ikd}+(1-i\beta)^2$. חשבו את $T$ כש-$kd=\frac\pi2$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $T=\frac45$. $M_{22}=\frac14e^{i\pi}+\left(1+\frac i2\right)^2=-\frac14+\frac34+i=\frac12+i$, $|M_{22}|^2=\frac54$.
+      מחסום אחד לבדו מעביר $\frac{1}{1+\beta^2}=\frac45$ גם כן: כאן השני "שקוף" בזכות ההתאבכות.
+    wrongFeedback: '$e^{i\pi}=-1$ ו-$(1+\frac i2)^2=\frac34+i$; אחר כך $T=\frac{1}{|M_{22}|^2}$.'
+    commonWrong:
+      - value: 0.64
+        feedback: '$T_1T_2=\frac{16}{25}$: המשרעות מתאבכות, ו-$T$ של שני מחסומים אינו מכפלת ה-$T$ שלהם.'
+        misconception: MC-c6-transmissions-multiply
+    hints: ['חזרו לשיעור 6.4: מטריצות העברה וחיבור שני מחסומים.']
+
+  - id: Q-6-review-14
+    type: twotier
+    objectives: [OBJ-6.1-2, OBJ-6.3-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      במצב פיזור סטציונרי דרך מחסום מלבני עם $E<V_0$, נכון או לא נכון: זרם ההסתברות בתוך המחסום דועך כמו $e^{-2\kappa x}$,
+      כמו הצפיפות.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. במצב סטציונרי $\partial_xj=0$: הזרם קבוע בכל מקום, גם בתוך המחסום, ושווה לזרם העובר $\frac{\hbar k}{m}T$.
+      - text: נכון
+        feedback: >-
+          אילו הזרם היה דועך, הסתברות הייתה מצטברת בתוך המחסום, בסתירה ל-$\partial_t\rho=0$. הזרם קבוע.
+        misconception: MC-c6-evanescent-no-current
+    reasons:
+      - text: 'בפנים $\psi=Ce^{-\kappa x}+De^{\kappa x}$, ו-$j=\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)$: האקספוננטים מתבטלים באיבר המעורב'
+        correct: true
+        feedback: 'בדיוק. הזרם נישא על ידי הפאזה היחסית בין שני האקספוננטים, ומשוואת הרציפות מחייבת שיהיה קבוע.'
+      - text: 'באזור אסור קלאסית אין זרם בכלל, ולכן אין מה שידעך'
+        feedback: 'אז לא היה מעבר. אקספוננט אחד אינו נושא זרם, אבל הצירוף של שניהם נושא.'
+        misconception: MC-c6-evanescent-no-current
+      - text: 'הזרם הוא $\rho$ כפול מהירות, והצפיפות דועכת'
+        feedback: 'אין "מהירות" קלאסית באזור האסור; הזרם נקבע מ-$\mathrm{Im}(\psi^*\psi'')$, והוא קבוע.'
+        misconception: MC-c6-density-means-current
+    hints: ['חזרו לשיעור 6.1 (משוואת הרציפות, זרם באזור האסור) ולשיעור 6.3.']

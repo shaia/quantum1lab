@@ -1,0 +1,408 @@
+# Lesson 2.1 — state vectors and Dirac notation.
+# Objectives (src/course.ts):
+#   OBJ-2.1-1  write states as kets in a complex vector space; compute a bra, an inner product and a norm
+#   OBJ-2.1-2  normalise a state; explain why states differing by a global phase are the same physical state
+#   OBJ-2.1-3  use the Cauchy–Schwarz inequality and orthogonality of states
+# Convention: <phi|psi> = sum_k phi_k^* psi_k (antilinear in the bra). Kets here are columns in C^2 (the space itself;
+# bases and representations come in 2.2). No postulates, no Born rule: chapter 3.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.1-bra-row
+    type: mc
+    objectives: [OBJ-2.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      ב-$\mathbb{C}^2$ נתון הקט $\ket{\psi}=\begin{pmatrix}1+i\\ 2i\end{pmatrix}$. מהו הברא $\bra{\psi}$?
+    choices:
+      - text: '$\bra{\psi}=(1-i,\ -2i)$'
+        correct: true
+        feedback: >-
+          נכון. הברא הוא שורה של הצמודים המרוכבים של הרכיבים. כך $\braket{\psi|\psi}=(1-i)(1+i)+(-2i)(2i)=2+4=6>0$, כמו
+          שריבוע של אורך צריך להיות.
+      - text: '$\bra{\psi}=(1+i,\ 2i)$'
+        feedback: >-
+          בלי הצמוד יוצא $\braket{\psi|\psi}=(1+i)^2+(2i)^2=2i-4$, מספר מרוכב ולא אורך. הברא הוא השורה של
+          $\psi_k^*$.
+        misconception: MC-c2-bra-no-conjugate
+      - text: '$\bra{\psi}=\begin{pmatrix}1-i\\ -2i\end{pmatrix}$'
+        feedback: >-
+          הרכיבים נכונים, אבל ברא הוא שורה: הוא "אוכל" קט (עמודה) ומחזיר מספר, $\braket{\phi|\psi}=\bra{\phi}\cdot\ket{\psi}$
+          כמכפלת שורה בעמודה. עמודה של צמודים היא קט אחר, לא ברא.
+      - text: '$\bra{\psi}=(-1-i,\ -2i)$'
+        feedback: >-
+          זו השורה של $-\psi_k$ ברכיב הראשון ושל $\psi_k^*$ בשני. הצמוד של $1+i$ הוא $1-i$: מחליפים סימן רק לחלק
+          המדומה.
+    hints: ['$\bra{\psi}=(\psi_1^*,\ \psi_2^*)$.']
+
+  - id: Q-2.1-inner-product
+    type: mc
+    objectives: [OBJ-2.1-1]
+    level: basic
+    prompt: >-
+      חשבו את $\braket{\phi|\psi}$ עבור $\ket{\phi}=\begin{pmatrix}2\\ i\end{pmatrix}$ ו-$\ket{\psi}=\begin{pmatrix}1+i\\ 1-2i\end{pmatrix}$.
+    choices:
+      - text: '$i$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{\phi|\psi}=2^*(1+i)+i^*(1-2i)=2+2i-i(1-2i)=2+2i-i-2=i$.
+      - text: '$-i$'
+        feedback: >-
+          זה $\braket{\psi|\phi}=\braket{\phi|\psi}^*$: הצמדתם את רכיבי $\ket{\psi}$ במקום את רכיבי $\ket{\phi}$. הסדר
+          במכפלה הפנימית המרוכבת חשוב; הצמוד הולך על הברא, שהוא $\bra{\phi}$.
+        misconception: MC-c2-inner-product-symmetric
+      - text: '$4+3i$'
+        feedback: >-
+          זו המכפלה בלי צמוד, $2(1+i)+i(1-2i)=4+3i$. הרכיב השני של הברא הוא $i^*=-i$, לא $i$.
+        misconception: MC-c2-bra-no-conjugate
+      - text: '$0$'
+        feedback: >-
+          הווקטורים אינם אורתוגונליים: $\braket{\phi|\psi}=2(1+i)+(-i)(1-2i)$, והחלקים הממשיים $2-2$ אכן מתבטלים, אבל
+          נשאר $2i-i=i$.
+    hints: ['$\braket{\phi|\psi}=\phi_1^*\psi_1+\phi_2^*\psi_2$.']
+
+  - id: Q-2.1-norm
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    level: basic
+    prompt: >-
+      חשבו את הנורמה $\lVert\chi\rVert$ של $\ket{\chi}=\begin{pmatrix}1+i\\ 1-i\end{pmatrix}$. תשובה מדויקת.
+    answer: 2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\lVert\chi\rVert^2=\braket{\chi|\chi}=|1+i|^2+|1-i|^2=2+2=4$, ולכן $\lVert\chi\rVert=2$.
+    wrongFeedback: >-
+      $\lVert\chi\rVert=\sqrt{\braket{\chi|\chi}}=\sqrt{\sum_k|\chi_k|^2}$, ו-$|a+ib|^2=a^2+b^2$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          $(1+i)^2+(1-i)^2=2i-2i=0$: ריבעתם את הרכיבים בלי ערך מוחלט. וקטור שאינו אפס לא יכול להיות בעל נורמה אפס;
+          צריך $|1+i|^2=(1+i)^*(1+i)=2$.
+        misconception: MC-c2-norm-without-modulus
+      - value: 4
+        feedback: '$4$ הוא $\lVert\chi\rVert^2=\braket{\chi|\chi}$. הנורמה היא השורש שלו.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$|1+i|^2=1^2+1^2$.']
+
+  - id: Q-2.1-im-inner
+    type: expr
+    objectives: [OBJ-2.1-1]
+    level: basic
+    prompt: >-
+      $a$ מספר ממשי, $\ket{\phi}=\begin{pmatrix}1\\ ia\end{pmatrix}$ ו-$\ket{\psi}=\begin{pmatrix}a\\ 1\end{pmatrix}$. מהו
+      החלק המדומה של $\braket{\phi|\psi}$? (בעזרת a)
+    answer: '-a'
+    answerTex: '$\mathrm{Im}\braket{\phi|\psi}=-a$'
+    variables: [a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\braket{\phi|\psi}=1\cdot a+(ia)^*\cdot1=a-ia$, והחלק המדומה $-a$.
+    wrongFeedback: 'הצמידו את רכיבי $\ket{\phi}$: $(ia)^*=-ia$.'
+    commonWrong:
+      - expr: 'a'
+        feedback: >-
+          $a+ia$ היא המכפלה בלי צמוד. הברא של $\ket{\phi}$ הוא $(1,\ -ia)$.
+        misconception: MC-c2-bra-no-conjugate
+    hints: ['$(ia)^*=-ia$ כש-$a$ ממשי.']
+
+  - id: Q-2.1-normalise-numeric
+    type: numeric
+    objectives: [OBJ-2.1-2]
+    level: basic
+    prompt: >-
+      מחפשים מספר חיובי $N$ כך ש-$N\begin{pmatrix}1+i\\ 1-2i\end{pmatrix}$ יהיה מצב מנורמל. מהו $N$? תשובה מדויקת
+      (אפשר לכתוב שבר או שורש, למשל 2/3 או sqrt(3)/2).
+    answer: 0.377964473009
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $N=\frac{1}{\sqrt7}$. $\braket{\psi|\psi}=|1+i|^2+|1-2i|^2=2+5=7$, ומחלקים בנורמה $\sqrt7$.
+    wrongFeedback: >-
+      חשבו $\braket{\psi|\psi}=\sum_k|\psi_k|^2$ ובחרו $N=1/\lVert\psi\rVert$, כך ש-$N^2\braket{\psi|\psi}=1$.
+    commonWrong:
+      - value: 0.142857142857
+        feedback: >-
+          $\frac17=1/\braket{\psi|\psi}$: חילקתם בריבוע הנורמה. אז $\braket{N\psi|N\psi}=\frac{7}{49}=\frac17\neq1$.
+        misconception: MC-c2-norm-squared-confusion
+      - value: 0.273951471709
+        feedback: >-
+          $\frac{1}{\sqrt2+\sqrt5}$: חיברתם את הערכים המוחלטים של הרכיבים. הנורמה היא שורש סכום הריבועים,
+          $\sqrt{2+5}$, לא סכום הערכים המוחלטים.
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$|1-2i|^2=1+4$.']
+
+  - id: Q-2.1-normalise-const
+    type: expr
+    objectives: [OBJ-2.1-2]
+    level: basic
+    prompt: >-
+      $a$ מספר ממשי. מצאו את המספר החיובי $N$ שעבורו $\ket{\psi}=N\begin{pmatrix}1\\ ia\end{pmatrix}$ מנורמל.
+      (בעזרת a)
+    answer: '1/sqrt(1+a^2)'
+    answerTex: '$N=\dfrac{1}{\sqrt{1+a^2}}$'
+    variables: [a]
+    domain: [0.2, 0.9]
+    correctFeedback: >-
+      נכון. $\braket{\psi|\psi}=N^2\left(|1|^2+|ia|^2\right)=N^2(1+a^2)=1$.
+    wrongFeedback: '$|ia|^2=(ia)^*(ia)=a^2$, לא $(ia)^2$.'
+    commonWrong:
+      - expr: '1/sqrt(1-a^2)'
+        feedback: >-
+          $1+(ia)^2=1-a^2$: ריבעתם את הרכיב בלי ערך מוחלט. ב-$a=1$ זה היה נותן נורמה אפס לווקטור $(1,i)$, שאינו אפס.
+        misconception: MC-c2-norm-without-modulus
+      - expr: '1/(1+a^2)'
+        feedback: 'חילקתם בריבוע הנורמה. $N$ הוא אחד חלקי הנורמה, $\sqrt{1+a^2}$.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$\lVert\psi\rVert^2=\sum_k|\psi_k|^2$.']
+
+  - id: Q-2.1-self-orthogonal
+    type: mc
+    objectives: [OBJ-2.1-1, OBJ-2.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      סטודנט חישב $\begin{pmatrix}1\\ i\end{pmatrix}\cdot\begin{pmatrix}1\\ i\end{pmatrix}=1\cdot1+i\cdot i=0$ והסיק
+      שהווקטור $\begin{pmatrix}1\\ i\end{pmatrix}$ אורתוגונלי לעצמו. מה נכון?
+    choices:
+      - text: 'הוא שכח לצמיד את רכיבי הברא; למעשה $\braket{\psi|\psi}=2$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{\psi|\psi}=1^*\cdot1+i^*\cdot i=1+(-i)(i)=2$. הצמוד הוא מה שמבטיח ש-$\braket{\psi|\psi}>0$ לכל
+          וקטור שאינו אפס, ולכן שום וקטור כזה אינו אורתוגונלי לעצמו.
+      - text: 'החישוב נכון: במרחב מרוכב וקטור יכול להיות אורתוגונלי לעצמו'
+        feedback: >-
+          אז הנורמה שלו הייתה אפס, ולא היה אפשר לנרמל אותו. המכפלה הפנימית המרוכבת מוגדרת עם צמוד בדיוק כדי ש-$\braket{\psi|\psi}>0$.
+        misconception: MC-c2-bra-no-conjugate
+      - text: 'החישוב נכון, אבל וקטור אורתוגונלי לעצמו הוא וקטור האפס, ולכן $\begin{pmatrix}1\\ i\end{pmatrix}=0$'
+        feedback: >-
+          המסקנה "רק האפס אורתוגונלי לעצמו" נכונה, אבל $\begin{pmatrix}1\\ i\end{pmatrix}$ אינו אפס: הטעות בחישוב, שנעשה
+          בלי צמוד.
+        misconception: MC-c2-bra-no-conjugate
+      - text: 'צריך קודם לנרמל את הווקטור, ואז המכפלה תצא $1$'
+        feedback: >-
+          נרמול מכפיל את התוצאה במספר חיובי, ואפס נשאר אפס. הבעיה אינה בנרמול אלא בצמוד החסר.
+    hints: ['מהו הברא של $\begin{pmatrix}1\\ i\end{pmatrix}$?']
+
+  - id: Q-2.1-antilinear
+    type: mc
+    objectives: [OBJ-2.1-1]
+    level: mid
+    prompt: >-
+      ידוע ש-$\braket{\phi|\psi}=2-i$. מהו $\braket{\psi|3i\,\phi}$, המכפלה הפנימית של $\ket{\psi}$ עם הקט $3i\ket{\phi}$?
+    choices:
+      - text: '$-3+6i$'
+        correct: true
+        feedback: >-
+          נכון. המקדם בקט יוצא כמו שהוא: $\braket{\psi|3i\phi}=3i\braket{\psi|\phi}=3i\braket{\phi|\psi}^*=3i(2+i)=-3+6i$.
+      - text: '$3+6i$'
+        feedback: >-
+          $3i(2-i)=3+6i$ מניח ש-$\braket{\psi|\phi}=\braket{\phi|\psi}$. החלפת הסדר מצמידה: $\braket{\psi|\phi}=2+i$.
+        misconception: MC-c2-inner-product-symmetric
+      - text: '$3-6i$'
+        feedback: >-
+          $-3i(2+i)=3-6i$: הצמדתם את $3i$. מקדם בקט (מימין) יוצא כמו שהוא; רק מקדם בברא (משמאל) יוצא מוצמד.
+        misconception: MC-c2-inner-product-symmetric
+      - text: '$-3-6i$'
+        feedback: >-
+          $-3i(2-i)$: גם הצמדתם את $3i$ וגם לא הצמדתם את $\braket{\phi|\psi}$, שתי טעויות. $\braket{\psi|\phi}=\braket{\phi|\psi}^*$,
+          ו-$\braket{\psi|c\phi}=c\braket{\psi|\phi}$.
+        misconception: MC-c2-inner-product-symmetric
+    hints: ['$\braket{\psi|c\phi}=c\braket{\psi|\phi}$ ו-$\braket{\psi|\phi}=\braket{\phi|\psi}^*$.']
+
+  - id: Q-2.1-global-phase
+    type: twotier
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: $\ket{\psi}$ המנורמל והקט $e^{i\pi/3}\ket{\psi}$ מתארים אותו מצב פיסיקלי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. הפאזה $e^{i\pi/3}$ מכפילה את כל הקט: הנורמה נשארת $1$, וכל ערך מוחלט של מכפלה פנימית עם מצב אחר
+          נשאר כשהיה.
+      - text: לא נכון
+        feedback: >-
+          הרכיבים אכן השתנו, אבל שום גודל שהתורה מחשבת לא השתנה: $|\braket{\phi|e^{i\pi/3}\psi}|=|e^{i\pi/3}|\,|\braket{\phi|\psi}|=|\braket{\phi|\psi}|$
+          לכל $\ket{\phi}$.
+        misconception: MC-c2-global-phase-matters
+    reasons:
+      - text: '$|e^{i\alpha}|=1$, ולכן הנורמה וכל $|\braket{\phi|\psi}|$ אינם משתנים כשכופלים את כל הקט בפאזה'
+        correct: true
+        feedback: >-
+          בדיוק. מה שקובע את הפיסיקה הם מכפלות פנימיות בערך מוחלט (ובשיעור 2.3 גם $\braket{\psi|\hat A|\psi}$, שבו
+          $e^{-i\alpha}e^{i\alpha}=1$). המצב הפיסיקלי הוא הקט עד כדי פאזה גלובלית.
+      - text: '$e^{i\pi/3}=1$'
+        feedback: >-
+          $e^{i\pi/3}=\frac12+\frac{\sqrt3}{2}i\neq1$, והרכיבים באמת השתנו. מה שלא השתנה הוא כל ערך מוחלט של מכפלה פנימית.
+        misconception: MC-c2-global-phase-matters
+      - text: 'כל פאזה, גם פאזה בין שני רכיבים, אינה משנה את המצב'
+        feedback: >-
+          לא נכון לפאזה יחסית: $\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -1\end{pmatrix}$
+          אורתוגונליים זה לזה, ולכן אינם אותו מצב. רק פאזה שמכפילה את הקט כולו אינה משנה דבר.
+        misconception: MC-c2-relative-phase-irrelevant
+
+  - id: Q-2.1-same-state
+    type: multi
+    objectives: [OBJ-2.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      סמנו את כל הזוגות שמתארים אותו מצב פיסיקלי (כל הקטים מנורמלים).
+    choices:
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}i\\ -1\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $i\begin{pmatrix}1\\ i\end{pmatrix}=\begin{pmatrix}i\\ -1\end{pmatrix}$: הקט השני הוא הראשון כפול הפאזה
+          הגלובלית $i=e^{i\pi/2}$.
+        misconception: MC-c2-global-phase-matters
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}-1\\ -1\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. הקט השני הוא הראשון כפול $-1=e^{i\pi}$, פאזה גלובלית.
+        misconception: MC-c2-global-phase-matters
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -i\end{pmatrix}$'
+        feedback: >-
+          כאן רק הרכיב השני קיבל פאזה ($i\to-i$), פאזה יחסית. המכפלה הפנימית שלהם $\frac12(1+(-i)(-i))=0$: הם אורתוגונליים,
+          רחוקים ככל האפשר מלהיות אותו מצב.
+        misconception: MC-c2-relative-phase-irrelevant
+      - text: '$\frac{1}{\sqrt2}\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\frac{1}{\sqrt2}\begin{pmatrix}1\\ -1\end{pmatrix}$'
+        feedback: >-
+          פאזה יחסית $-1$ בין הרכיבים. המכפלה הפנימית $\frac12(1-1)=0$, ולכן אלה שני מצבים אורתוגונליים.
+        misconception: MC-c2-relative-phase-irrelevant
+    hints: ['האם יש מספר $c$ אחד שכופל את כל הקט הראשון ונותן את השני?']
+
+  - id: Q-2.1-orthogonal-pairs
+    type: multi
+    objectives: [OBJ-2.1-3]
+    level: mid
+    prompt: >-
+      סמנו את כל הזוגות של וקטורים אורתוגונליים ב-$\mathbb{C}^2$.
+    choices:
+      - text: '$\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\begin{pmatrix}1\\ -i\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{\phi|\psi}=1+(i)^*(-i)=1+(-i)(-i)=1-1=0$. בלי צמוד היה יוצא $1+i(-i)=2$, ונראה כאילו אינם אורתוגונליים.
+      - text: '$\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\begin{pmatrix}i\\ 1\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{\phi|\psi}=1\cdot i+(-i)\cdot1=0$.
+      - text: '$\begin{pmatrix}1\\ 1\end{pmatrix}$ ו-$\begin{pmatrix}1\\ i\end{pmatrix}$'
+        feedback: >-
+          הם בלתי תלויים לינארית, אבל $\braket{\phi|\psi}=1+i\neq0$. אי-תלות אינה אורתוגונליות.
+        misconception: MC-c2-independent-means-orthogonal
+      - text: '$\begin{pmatrix}1\\ i\end{pmatrix}$ ו-$\begin{pmatrix}i\\ -1\end{pmatrix}$'
+        feedback: >-
+          בלי צמוד אכן $1\cdot i+i\cdot(-1)=0$, אבל $\braket{\phi|\psi}=i+(-i)(-1)=2i$. למעשה
+          $\begin{pmatrix}i\\ -1\end{pmatrix}=i\begin{pmatrix}1\\ i\end{pmatrix}$: זה אותו מצב, לא מצב אורתוגונלי.
+        misconception: MC-c2-bra-no-conjugate
+    hints: ['$\braket{\phi|\psi}=\phi_1^*\psi_1+\phi_2^*\psi_2$, עם הצמוד.']
+
+  - id: Q-2.1-orthogonal-c
+    type: numeric
+    objectives: [OBJ-2.1-3]
+    level: mid
+    prompt: >-
+      מצאו את המספר המרוכב $c$ שעבורו $\ket{\phi}=\begin{pmatrix}1\\ c\end{pmatrix}$ אורתוגונלי ל-$\ket{\psi}=\begin{pmatrix}2\\ 1+i\end{pmatrix}$.
+      מהו החלק המדומה של $c$? תשובה מדויקת.
+    answer: -1
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c=-1-i$. $\braket{\phi|\psi}=2+c^*(1+i)=0$ נותן $c^*=-\frac{2}{1+i}=-(1-i)=-1+i$, ולכן $c=-1-i$. בדיקה:
+      $2+(-1+i)(1+i)=2+(-1-i+i-1)=0$.
+    wrongFeedback: >-
+      הרכיב של $\ket{\phi}$ נכנס לברא מוצמד: $\braket{\phi|\psi}=1\cdot2+c^*(1+i)$. פתרו בשביל $c^*$ ואז הצמידו.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $c=-1+i$ פותר $2+c(1+i)=0$, בלי צמוד. אז $\braket{\phi|\psi}=2+(-1-i)(1+i)=2-2i\neq0$.
+        misconception: MC-c2-bra-no-conjugate
+    hints: ['$\frac{1}{1+i}=\frac{1-i}{2}$.']
+
+  - id: Q-2.1-cs-equality
+    type: twotier
+    objectives: [OBJ-2.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $|\braket{\phi|\psi}|=\lVert\phi\rVert\,\lVert\psi\rVert$ ושני הקטים מנורמלים, אז $\ket{\psi}=\ket{\phi}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\ket{\psi}=i\ket{\phi}$ מנורמל ומקיים $|\braket{\phi|\psi}|=|i|\braket{\phi|\phi}=1=\lVert\phi\rVert\,\lVert\psi\rVert$,
+          אבל $\ket{\psi}\neq\ket{\phi}$. מה שנכון הוא ש-$\ket{\psi}=e^{i\alpha}\ket{\phi}$: אותו מצב פיסיקלי, לא אותו קט.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\ket{\psi}=-\ket{\phi}$. שניהם מנורמלים, $|\braket{\phi|\psi}|=1$, והקטים שונים.
+        misconception: MC-c2-cs-equality-only-equal
+    reasons:
+      - text: 'שוויון בקושי-שוורץ מתקבל בדיוק כשהקטים תלויים לינארית, $\ket{\psi}=c\ket{\phi}$; עם נרמול $|c|=1$'
+        correct: true
+        feedback: >-
+          בדיוק. בהוכחה $\ket{\psi}=\frac{\braket{\phi|\psi}}{\braket{\phi|\phi}}\ket{\phi}+\ket{\chi}$ עם $\ket{\chi}$
+          אורתוגונלי ל-$\ket{\phi}$, והשוויון שקול ל-$\ket{\chi}=0$.
+      - text: 'השוויון מתקבל רק כשהווקטורים זהים רכיב-רכיב'
+        feedback: >-
+          כל כפולה מרוכבת נותנת שוויון: $|\braket{\phi|c\phi}|=|c|\,\lVert\phi\rVert^2=\lVert\phi\rVert\,\lVert c\phi\rVert$.
+        misconception: MC-c2-cs-equality-only-equal
+      - text: 'אי-שוויון קושי-שוורץ תקף רק בווקטורים ממשיים, ולכן אי אפשר להסיק ממנו כלום כאן'
+        feedback: >-
+          הוא תקף בכל מרחב עם מכפלה פנימית, גם מרוכב: $|\braket{\phi|\psi}|\le\lVert\phi\rVert\,\lVert\psi\rVert$ עם ערך מוחלט של
+          מספר מרוכב משמאל.
+
+  - id: Q-2.1-norm-sum
+    type: numeric
+    objectives: [OBJ-2.1-1]
+    level: exam
+    prompt: >-
+      $\ket{\phi}$ ו-$\ket{\psi}$ מנורמלים, ו-$\braket{\phi|\psi}=0.3+0.4i$. חשבו את $\lVert\psi+i\phi\rVert^2$, ריבוע
+      הנורמה של הקט $\ket{\psi}+i\ket{\phi}$. תשובה מדויקת.
+    answer: 2.8
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\lVert\psi+i\phi\rVert^2=\braket{\psi|\psi}+\braket{\phi|\phi}+\braket{\psi|i\phi}+\braket{i\phi|\psi}
+      =2+i\braket{\psi|\phi}-i\braket{\phi|\psi}$. עם $z=\braket{\phi|\psi}$: $i(z^*-z)=i(-2i\,\mathrm{Im}z)=2\,\mathrm{Im}z=0.8$,
+      ולכן $2.8$. (ו-$|z|=0.5\le1$, כמו שקושי-שוורץ דורש.)
+    wrongFeedback: >-
+      פתחו $\braket{\psi+i\phi|\psi+i\phi}$ לארבעה איברים. מקדם בקט יוצא כמו שהוא, מקדם בברא יוצא מוצמד:
+      $\braket{i\phi|\psi}=-i\braket{\phi|\psi}$.
+    commonWrong:
+      - value: 2.6
+        feedback: >-
+          $2+2\,\mathrm{Re}z=2.6$ הוא $\lVert\psi+\phi\rVert^2$. הגורם $i$ הוא פאזה יחסית בין שני המחוברים, והוא משנה את
+          איבר ההצלבה: $\lVert\psi+i\phi\rVert^2=2+2\,\mathrm{Im}z$.
+        misconception: MC-c2-relative-phase-irrelevant
+      - value: 1.2
+        feedback: >-
+          $2-2\,\mathrm{Im}z$: הוצאתם את $i$ מהברא בלי לצמיד אותו ($\braket{i\phi|\psi}=+i\,z$ במקום $-i\,z$).
+        misconception: MC-c2-inner-product-symmetric
+    hints: ['$\braket{\psi|\phi}=z^*$, ו-$z^*-z=-2i\,\mathrm{Im}z$.']
+
+  - id: Q-2.1-cs-proof
+    type: rank
+    objectives: [OBJ-2.1-3]
+    level: exam
+    prompt: >-
+      הוכחה: לכל $\ket{\phi}\neq0$ ו-$\ket{\psi}$ מתקיים $|\braket{\phi|\psi}|\le\lVert\phi\rVert\,\lVert\psi\rVert$, עם שוויון
+      בדיוק כש-$\ket{\psi}$ כפולה של $\ket{\phi}$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: define
+        label: 'מגדירים $\ket{\chi}=\ket{\psi}-\lambda\ket{\phi}$ עם $\lambda=\frac{\braket{\phi|\psi}}{\braket{\phi|\phi}}$: מורידים מ-$\ket{\psi}$ את ההיטל שלו על $\ket{\phi}$.'
+      - id: orth
+        label: 'בודקים: $\braket{\phi|\chi}=\braket{\phi|\psi}-\lambda\braket{\phi|\phi}=0$.'
+      - id: pyth
+        label: 'מכאן $\braket{\psi|\psi}=|\lambda|^2\braket{\phi|\phi}+\braket{\chi|\chi}=\frac{|\braket{\phi|\psi}|^2}{\lVert\phi\rVert^2}+\lVert\chi\rVert^2$ (האיברים המעורבים מתאפסים).'
+      - id: drop
+        label: 'כי $\lVert\chi\rVert^2\ge0$: $\lVert\psi\rVert^2\,\lVert\phi\rVert^2\ge|\braket{\phi|\psi}|^2$, ומוציאים שורש.'
+      - id: equality
+        label: 'שוויון אם ורק אם $\lVert\chi\rVert=0$, כלומר $\ket{\psi}=\lambda\ket{\phi}$.'
+    order: [define, orth, pyth, drop, equality]
+    correctFeedback: >-
+      נכון. רעיון ההוכחה: מפרקים את $\ket{\psi}$ לרכיב לאורך $\ket{\phi}$ ולרכיב אורתוגונלי לו, ומשליכים את הרכיב
+      האורתוגונלי, שתרומתו לנורמה אי-שלילית. בשיעור 3.3 ההוכחה הזו היא הבסיס לאי-שוויון אי-הוודאות.
+    wrongFeedback: >-
+      קודם בונים את הרכיב האורתוגונלי $\ket{\chi}$ ומוודאים שהוא באמת אורתוגונלי; אחר כך משפט פיתגורס, ורק בסוף משמיטים
+      את $\lVert\chi\rVert^2\ge0$ ובודקים מתי השמטנו אפס.

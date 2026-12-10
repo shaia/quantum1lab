@@ -1,0 +1,337 @@
+# Chapter 2 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# No postulates or Born rule (chapter 3): eigenvalues are spectra, not measurement outcomes.
+# Every number recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2-exam-1
+    type: exam
+    title: הסרת ניוון בעזרת אופרטור מתחלף
+    prompt: >-
+      בבסיס האורתונורמלי $\{\ket{1},\ket{2},\ket{3}\}$ נתונים האופרטורים
+      $$\hat H\to\begin{pmatrix}1&0&i\\ 0&2&0\\ -i&0&1\end{pmatrix},\qquad \hat K\to\begin{pmatrix}0&1&0\\ 1&0&i\\ 0&-i&0\end{pmatrix}.$$
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-2.4-1]
+        prompt: >-
+          ל-$\hat H$ יש ערך עצמי מנוון. מהו?
+        answer: 2
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $\ket{2}$ נותן $2$, והבלוק $\begin{pmatrix}1&i\\ -i&1\end{pmatrix}$ על $\{\ket{1},\ket{3}\}$ נותן $(1-\lambda)^2=1$, כלומר
+          $0$ ו-$2$. הספקטרום $2,2,0$; בדיקה: הסכום $4=\mathrm{Tr}\hat H$.
+        wrongFeedback: 'המטריצה מתפרקת לבלוק של $\ket{2}$ ולבלוק $2\times2$ של $\ket{1},\ket{3}$.'
+        commonWrong:
+          - value: 1
+            feedback: >-
+              $1$ מופיע פעמיים על האלכסון, אבל האיברים $\pm i$ מפצלים אותו ל-$0$ ו-$2$. הערך $2$ הוא שמופיע פעמיים בספקטרום.
+            misconception: MC-c2-eigenvalues-diagonal
+
+      - label: ב
+        points: 13
+        type: open
+        objectives: [OBJ-2.3-3, OBJ-2.5-1, OBJ-2.4-1]
+        prompt: >-
+          הראו ש-$[\hat H,\hat K]=0$. מצאו בסיס אורתונורמלי של וקטורים עצמיים משותפים ל-$\hat H$ ול-$\hat K$, וכתבו לכל וקטור את זוג
+          הערכים העצמיים שלו. הסבירו מדוע $\hat H$ ו-$\hat K$ יחד קובעים את הבסיס הזה ביחידות (עד כדי פאזות), ואילו $\hat H$ לבדו
+          אינו קובע אותו.
+        solution:
+          - kind: given
+            text: 'המטריצות של $\hat H$ ושל $\hat K$ בבסיס $\{\ket{1},\ket{2},\ket{3}\}$; שתיהן הרמיטיות ($A_{mn}=A_{nm}^*$).'
+          - kind: goal
+            text: '$[\hat H,\hat K]=0$, בסיס עצמי משותף עם זוגות הערכים העצמיים, וטיעון היחידות.'
+          - kind: idea
+            text: >-
+              קודם מלכסנים את $\hat H$. החילוף אומר ש-$\hat K$ מעביר את המרחב העצמי המנוון של $\hat H$ לעצמו, ולכן מלכסנים את
+              $\hat K$ בתוך המרחב הזה בלבד.
+          - kind: computation
+            text: >-
+              $\hat H\hat K\to\begin{pmatrix}0&2&0\\ 2&0&2i\\ 0&-2i&0\end{pmatrix}$ ו-$\hat K\hat H\to\begin{pmatrix}0&2&0\\ 2&0&2i\\ 0&-2i&0\end{pmatrix}$, ולכן
+              $[\hat H,\hat K]=0$.
+          - kind: step
+            text: >-
+              הווקטורים העצמיים של $\hat H$: $\ket{v_0}=\frac{1}{\sqrt2}(\ket{1}+i\ket{3})$ עם $0$, ומרחב עצמי דו-ממדי של $2$ שנפרש על ידי
+              $\ket{2}$ ו-$\ket{w}=\frac{1}{\sqrt2}(\ket{1}-i\ket{3})$, אורתונורמליים.
+          - kind: computation
+            text: >-
+              $\hat K\ket{2}=\ket{1}-i\ket{3}=\sqrt2\ket{w}$ ו-$\hat K\ket{w}=\frac{1}{\sqrt2}\left(\ket{2}+(i)(-i)\ket{2}\right)=\sqrt2\ket{2}$. בבסיס
+              $\{\ket{2},\ket{w}\}$ של המרחב העצמי, $\hat K$ הוא $\sqrt2\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, עם ערכים עצמיים $\pm\sqrt2$
+              ווקטורים עצמיים $\ket{f_\pm}=\frac{1}{\sqrt2}\left(\ket{2}\pm\ket{w}\right)$. בנוסף $\hat K\ket{v_0}=\frac{1}{\sqrt2}(\ket{2}+i\cdot i\ket{2})=0$.
+          - kind: step
+            text: >-
+              הבסיס: $\ket{f_+}$ עם $(H,K)=(2,\sqrt2)$, $\ket{f_-}$ עם $(2,-\sqrt2)$, $\ket{v_0}$ עם $(0,0)$; ברכיבים
+              $\ket{f_\pm}=\frac{1}{\sqrt2}\ket{2}\pm\frac12\left(\ket{1}-i\ket{3}\right)$.
+          - kind: check
+            text: >-
+              $\braket{f_+|f_-}=\frac12(1-1)=0$, ו-$\ket{v_0}$ אורתוגונלי לשניהם כי הוא במרחב עצמי אחר של $\hat H$. שלושת הזוגות שונים
+              זה מזה, ולכן כל וקטור עצמי משותף נקבע (עד כדי מספר) לפי הזוג שלו. $\hat H$ לבדו נותן את אותו ערך $2$ לכל וקטור במישור
+              של $\ket{2},\ket{w}$, ולכן כל בסיס אורתונורמלי של המישור מתאים לו.
+          - kind: result
+            text: >-
+              $[\hat H,\hat K]=0$; הבסיס המשותף $\{\ket{f_+},\ket{f_-},\ket{v_0}\}$ עם הזוגות $(2,\sqrt2)$, $(2,-\sqrt2)$, $(0,0)$; $\hat K$
+              מסיר את הניוון של הערך $2$, כי על המרחב העצמי שלו ל-$\hat K$ יש שני ערכים שונים.
+        rubric:
+          - text: מחשבים את שתי המכפלות ומראים שהמחליף אפס
+            weight: 2
+          - text: מוצאים את הערכים העצמיים של H ואת המרחב העצמי הדו-ממדי של הערך 2, עם בסיס אורתונורמלי שלו
+            weight: 3
+          - text: מלכסנים את K בתוך המרחב העצמי המנוון ומוצאים את הווקטורים f± עם הערכים ±√2, ואת הערך 0 על v0
+            weight: 4
+          - text: מסבירים את היחידות דרך זוגות הערכים העצמיים השונים, ומדוע H לבדו אינו מספיק
+            weight: 2
+
+      - label: ג
+        points: 6
+        type: twotier
+        objectives: [OBJ-2.5-1]
+        qualitative: true
+        prompt: >-
+          $\ket{2}$ הוא וקטור עצמי של $\hat H$ (עם ערך $2$), אבל $\hat K\ket{2}=\ket{1}-i\ket{3}$ אינו כפולה של $\ket{2}$. סטודנט טוען שזו
+          סתירה למשפט על אופרטורים מתחלפים. האם הוא צודק?
+        choices:
+          - text: לא, אין סתירה
+            correct: true
+            feedback: >-
+              נכון. המשפט מבטיח בסיס עצמי משותף אחד, לא שכל וקטור עצמי של $\hat H$ הוא וקטור עצמי של $\hat K$. ואכן
+              $\ket{2}=\frac{1}{\sqrt2}\left(\ket{f_+}+\ket{f_-}\right)$, צירוף של שני וקטורים משותפים עם ערכי $\hat K$ שונים.
+          - text: כן, זו סתירה
+            feedback: >-
+              $\ket{2}$ נמצא במרחב עצמי מנוון של $\hat H$. שם החילוף מבטיח רק ש-$\hat K\ket{2}$ נשאר במרחב: ואכן
+              $\hat K\ket{2}=\sqrt2\ket{w}$, ו-$\hat H\ket{w}=2\ket{w}$.
+            misconception: MC-c2-commuting-every-eigenbasis
+        reasons:
+          - text: 'הערך $2$ של $\hat H$ מנוון, ובתוך מרחב עצמי מנוון לא כל וקטור הוא וקטור עצמי של $\hat K$'
+            correct: true
+            feedback: >-
+              בדיוק. רק לערך עצמי לא מנוון הטענה "כל וקטור עצמי של $\hat H$ הוא וקטור עצמי של $\hat K$" נכונה, כמו ל-$\ket{v_0}$ כאן.
+          - text: 'המשפט חל רק כשאין ניוון כלל'
+            feedback: >-
+              המשפט חל תמיד: גם עם ניוון יש בסיס משותף, וזה בדיוק מה שמצאנו בסעיף ב. הניוון משפיע על השאלה אם הבסיס יחיד.
+            misconception: MC-c2-commuting-every-eigenbasis
+          - text: '$\hat H$ ו-$\hat K$ אינם באמת מתחלפים, כי אילו התחלפו, $\ket{2}$ היה וקטור עצמי של $\hat K$'
+            feedback: >-
+              $\hat H\hat K=\hat K\hat H$, שתיהן $\begin{pmatrix}0&2&0\\ 2&0&2i\\ 0&-2i&0\end{pmatrix}$. ההנחה "מתחלפים, ולכן כל וקטור עצמי של
+              אחד הוא וקטור עצמי של השני" היא הטעות, לא החישוב.
+            misconception: MC-c2-commuting-every-eigenbasis
+
+  - id: Q-2-exam-2
+    type: exam
+    title: פירוק ספקטרלי ופונקציות של אופרטור
+    prompt: >-
+      בבסיס האורתונורמלי $\{\ket{1},\ket{2}\}$ נתון האופרטור $\hat A\to\begin{pmatrix}1&2i\\ -2i&1\end{pmatrix}$.
+    parts:
+      - label: א
+        points: 5
+        type: numeric
+        objectives: [OBJ-2.4-1]
+        prompt: 'מהו הערך העצמי הגדול של $\hat A$?'
+        answer: 3
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון. $(1-\lambda)^2-|2i|^2=0$, ולכן $\lambda=1\pm2$: הערכים $3$ ו-$-1$.
+        wrongFeedback: '$\det(A-\lambda)=(1-\lambda)^2-(2i)(-2i)$, ו-$(2i)(-2i)=4$.'
+        commonWrong:
+          - value: 1
+            feedback: '$1$ הוא איבר האלכסון; האיברים $\pm2i$ מפצלים אותו ל-$1\pm2$.'
+            misconception: MC-c2-eigenvalues-diagonal
+
+      - label: ב
+        points: 12
+        type: open
+        objectives: [OBJ-2.4-1, OBJ-2.4-3]
+        prompt: >-
+          מצאו וקטורים עצמיים מנורמלים של $\hat A$ וכתבו את הפירוק הספקטרלי שלו. הראו בעזרת הפירוק ש-$\hat A^2-2\hat A-3\cdot\hat 1=0$,
+          והסיקו ש-$\hat A$ הפיך עם $\hat A^{-1}=\frac13\left(\hat A-2\cdot\hat 1\right)$.
+        solution:
+          - kind: given
+            text: '$A=\begin{pmatrix}1&2i\\ -2i&1\end{pmatrix}$, הרמיטית, עם ערכים עצמיים $3$ ו-$-1$ (סעיף א).'
+          - kind: goal
+            text: 'וקטורים עצמיים, $\hat A=3\hat P_3-\hat P_{-1}$, הזהות $\hat A^2-2\hat A-3=0$, והנוסחה ל-$\hat A^{-1}$.'
+          - kind: idea
+            text: >-
+              בפירוק הספקטרלי כל פולינום ב-$\hat A$ הוא $\sum_np(a_n)\hat P_n$. הפולינום $p(\lambda)=(\lambda-3)(\lambda+1)$ מתאפס בשני
+              הערכים העצמיים, ולכן $p(\hat A)=0$.
+          - kind: computation
+            text: >-
+              $\lambda=3$: $\begin{pmatrix}-2&2i\\ -2i&-2\end{pmatrix}\vec v=0$ נותן $\ket{a_3}=\frac{1}{\sqrt2}\left(\ket{1}-i\ket{2}\right)$.
+              $\lambda=-1$: $\begin{pmatrix}2&2i\\ -2i&2\end{pmatrix}\vec v=0$ נותן $\ket{a_{-1}}=\frac{1}{\sqrt2}\left(\ket{1}+i\ket{2}\right)$.
+              בדיקה: $\braket{a_3|a_{-1}}=\frac12(1+i\cdot i)=0$, כמו שהמשפט על ערכים עצמיים שונים דורש.
+          - kind: computation
+            text: >-
+              $\hat P_3=\ket{a_3}\bra{a_3}\to\frac12\begin{pmatrix}1&i\\ -i&1\end{pmatrix}$, $\hat P_{-1}\to\frac12\begin{pmatrix}1&-i\\ i&1\end{pmatrix}$, ו-
+              $3\hat P_3-\hat P_{-1}\to\begin{pmatrix}1&2i\\ -2i&1\end{pmatrix}=A$.
+          - kind: theorem
+            text: >-
+              $\hat P_m\hat P_n=\delta_{mn}\hat P_n$ (היטלים על וקטורים אורתונורמליים), ולכן $\hat A^2=9\hat P_3+\hat P_{-1}$ ו-$\hat 1=\hat P_3+\hat P_{-1}$.
+          - kind: step
+            text: >-
+              $\hat A^2-2\hat A-3\cdot\hat 1=(9-6-3)\hat P_3+(1+2-3)\hat P_{-1}=0$.
+          - kind: step
+            text: >-
+              מכאן $\hat A\left(\hat A-2\cdot\hat 1\right)=3\cdot\hat 1$, ובאותו אופן $\left(\hat A-2\cdot\hat 1\right)\hat A=3\cdot\hat 1$, ולכן $\hat A$ הפיך
+              עם $\hat A^{-1}=\frac13(\hat A-2\cdot\hat 1)$. בפירוק: $\hat A^{-1}=\frac13\hat P_3-\hat P_{-1}$, ו-$\frac13(3-2)=\frac13$,
+              $\frac13(-1-2)=-1$ מתאימים.
+          - kind: result
+            text: >-
+              $\hat A=3\ket{a_3}\bra{a_3}-\ket{a_{-1}}\bra{a_{-1}}$ עם $\ket{a_{3}}=\frac{1}{\sqrt2}(\ket{1}-i\ket{2})$, $\ket{a_{-1}}=\frac{1}{\sqrt2}(\ket{1}+i\ket{2})$;
+              $\hat A^2-2\hat A-3\cdot\hat 1=0$; $\hat A^{-1}=\frac13(\hat A-2\cdot\hat 1)\to\frac13\begin{pmatrix}-1&2i\\ -2i&-1\end{pmatrix}$.
+        rubric:
+          - text: מוצאים שני וקטורים עצמיים מנורמלים ובודקים שהם אורתוגונליים
+            weight: 3
+          - text: כותבים את הפירוק הספקטרלי ובודקים שהוא מחזיר את המטריצה
+            weight: 3
+          - text: מראים את הזהות הריבועית דרך הפעלה של הפולינום על הערכים העצמיים (או ישירות)
+            weight: 3
+          - text: מסיקים את ההפיכות ואת הנוסחה להופכי, עם בדיקה
+            weight: 3
+
+      - label: ג
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.4-3]
+        prompt: 'בעזרת סעיף ב, חשבו את החלק המדומה של $\braket{1|\hat A^{-1}|2}$. תשובה מדויקת (אפשר לכתוב שבר).'
+        answer: 0.666666666667
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac23$. $\braket{1|\hat A^{-1}|2}=\frac13\left(\braket{1|\hat A|2}-2\braket{1|2}\right)=\frac{2i}{3}$.
+        wrongFeedback: '$\braket{1|\hat 1|2}=0$, ולכן נשאר $\frac13\braket{1|\hat A|2}$.'
+        commonWrong:
+          - value: -0.5
+            feedback: >-
+              $\frac{1}{2i}=-\frac i2$ הוא ההופכי של האיבר. ההופכי של מטריצה אינו מטריצת ההופכיים: הוא פועל על הערכים העצמיים, $\frac13$ ו-$-1$.
+            misconception: MC-c2-function-entrywise
+
+      - label: ד
+        points: 4
+        type: expr
+        objectives: [OBJ-2.4-3]
+        prompt: 'חשבו את $\braket{1|e^{t\hat A}|1}$ לכל $t$ ממשי. (בעזרת t)'
+        answer: '(exp(3*t)+exp(-t))/2'
+        answerTex: '$\braket{1|e^{t\hat A}|1}=\frac{e^{3t}+e^{-t}}{2}$'
+        variables: [t]
+        domain: [-1, 1]
+        correctFeedback: >-
+          נכון. $e^{t\hat A}=e^{3t}\hat P_3+e^{-t}\hat P_{-1}$, ושני ההיטלים מקיימים $\braket{1|\hat P|1}=|\braket{1|a}|^2=\frac12$. בדיקה:
+          ב-$t=0$ יוצא $1=\braket{1|\hat 1|1}$.
+        wrongFeedback: '$f(\hat A)=\sum_nf(a_n)\ket{a_n}\bra{a_n}$, ו-$\braket{1|a_n}\braket{a_n|1}=|\braket{1|a_n}|^2$.'
+        commonWrong:
+          - expr: 'exp(t)'
+            feedback: '$e^{tA_{11}}=e^t$: הפעלתם את האקספוננט על האיבר. $e^{t\hat A}$ פועל על הערכים העצמיים $3$ ו-$-1$.'
+            misconception: MC-c2-function-entrywise
+          - expr: 'exp(3*t)+exp(-t)'
+            feedback: >-
+              חסר $\frac12$: $\braket{1|\hat P_3|1}=|\braket{1|a_3}|^2=\frac12$. ב-$t=0$ התשובה הזו נותנת $2$, אבל $e^{0}=\hat 1$.
+            misconception: MC-c2-projector-unnormalised
+
+  - id: Q-2-exam-3
+    type: exam
+    title: מעבר בסיס וגדלים שאינם תלויים בבסיס
+    prompt: >-
+      בבסיס האורתונורמלי $\{\ket{1},\ket{2}\}$ נתון $\hat H\to\begin{pmatrix}2&1-i\\ 1+i&3\end{pmatrix}$. נעבור לבסיס האורתונורמלי
+      $\ket{u_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm\ket{2}\right)$.
+    parts:
+      - label: א
+        points: 6
+        type: numeric
+        objectives: [OBJ-2.5-2, OBJ-2.3-1]
+        prompt: 'חשבו את $\braket{u_+|\hat H|u_+}$. תשובה מדויקת.'
+        answer: 3.5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac72$. $\braket{u_+|\hat H|u_+}=\frac12\left(H_{11}+H_{12}+H_{21}+H_{22}\right)=\frac12\left(2+(1-i)+(1+i)+3\right)$.
+        wrongFeedback: '$\braket{u_+|\hat H|u_+}=\frac12(1,\ 1)\,H\begin{pmatrix}1\\ 1\end{pmatrix}$: סכום כל ארבעת האיברים, חלקי $2$.'
+        commonWrong:
+          - value: 2.5
+            feedback: >-
+              $\frac{2+3}{2}$ בלבד: השמטתם את איברי ההצלבה $H_{12}+H_{21}=2$. ב-$\ket{u_+}$ שני הרכיבים שונים מאפס, ולכן גם האיברים
+              שמחוץ לאלכסון תורמים.
+            misconception: MC-c2-cross-terms-dropped
+
+      - label: ב
+        points: 4
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.5-3]
+        prompt: 'בלי חישוב נוסף של איברי מטריצה, מהו $\braket{u_-|\hat H|u_-}$? תשובה מדויקת.'
+        answer: 1.5
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac32$. העקבה אינה תלויה בבסיס: $\braket{u_+|\hat H|u_+}+\braket{u_-|\hat H|u_-}=\mathrm{Tr}\hat H=5$.
+        wrongFeedback: 'סכום האלכסון בבסיס החדש שווה לסכום האלכסון בבסיס הישן.'
+
+      - label: ג
+        points: 12
+        type: open
+        objectives: [OBJ-2.5-3, OBJ-2.5-2]
+        prompt: >-
+          הוכיחו שלכל מטריצה אוניטרית $U$ מתקיים $\mathrm{Tr}(U^\dagger HU)=\mathrm{Tr}H$ ו-$\det(U^\dagger HU)=\det H$. חשבו את
+          $\braket{u_+|\hat H|u_-}$, בדקו שהדטרמיננטה של המטריצה בבסיס $\ket{u_\pm}$ שווה לזו שבבסיס $\{\ket{1},\ket{2}\}$, והסיקו את
+          הערכים העצמיים של $\hat H$ מהעקבה ומהדטרמיננטה בלבד.
+        solution:
+          - kind: given
+            text: '$U$ אוניטרית, $U^\dagger U=UU^\dagger=1$; $H$ כנתון, ו-$H''=U^\dagger HU$ עם $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\ 1&-1\end{pmatrix}$.'
+          - kind: goal
+            text: 'אינווריאנטיות העקבה והדטרמיננטה, $H''_{12}$, בדיקת $\det H''=\det H$, והערכים העצמיים.'
+          - kind: idea
+            text: >-
+              העקבה מחליפה סדר של שני גורמים, $\mathrm{Tr}(XY)=\mathrm{Tr}(YX)$; הדטרמיננטה כפלית. בשני המקרים $U$ ו-$U^\dagger$ נפגשים
+              ומתבטלים.
+          - kind: theorem
+            text: >-
+              $\mathrm{Tr}(XY)=\sum_{m,n}X_{mn}Y_{nm}=\sum_{n,m}Y_{nm}X_{mn}=\mathrm{Tr}(YX)$, ו-$\det(XY)=\det X\det Y$.
+          - kind: step
+            text: >-
+              עם $X=U^\dagger$, $Y=HU$: $\mathrm{Tr}(U^\dagger HU)=\mathrm{Tr}(HUU^\dagger)=\mathrm{Tr}H$. וגם
+              $\det(U^\dagger HU)=\det U^\dagger\det H\det U=\det(U^\dagger U)\det H=\det H$.
+          - kind: computation
+            text: >-
+              $\braket{u_+|\hat H|u_-}=\frac12\left(H_{11}-H_{12}+H_{21}-H_{22}\right)=\frac12\left(2-(1-i)+(1+i)-3\right)=-\frac12+i$, ולכן
+              $H'=\begin{pmatrix}\frac72&-\frac12+i\\ -\frac12-i&\frac32\end{pmatrix}$.
+          - kind: check
+            text: >-
+              $\det H'=\frac72\cdot\frac32-\left|-\frac12+i\right|^2=\frac{21}{4}-\frac54=4$, ו-$\det H=6-|1-i|^2=4$. גם $\mathrm{Tr}H'=5=\mathrm{Tr}H$.
+          - kind: step
+            text: >-
+              הערכים העצמיים מקיימים $\lambda_1+\lambda_2=5$ ו-$\lambda_1\lambda_2=4$, כלומר הם שורשי $\lambda^2-5\lambda+4=0$.
+          - kind: result
+            text: >-
+              $\mathrm{Tr}$ ו-$\det$ אינם תלויים בבסיס; $\braket{u_+|\hat H|u_-}=-\frac12+i$; $\det H'=\det H=4$; הערכים העצמיים של $\hat H$ הם
+              $1$ ו-$4$.
+        rubric:
+          - text: מוכיחים את אינווריאנטיות העקבה בעזרת Tr(XY) = Tr(YX) ואת זו של הדטרמיננטה בעזרת הכפליות ו-U†U = 1
+            weight: 4
+          - text: מחשבים נכון את האיבר שמחוץ לאלכסון בבסיס החדש, כולל הצמוד
+            weight: 3
+          - text: בודקים שהדטרמיננטה (והעקבה) בבסיס החדש שוות לאלה שבבסיס הישן
+            weight: 2
+          - text: מסיקים את הערכים העצמיים 1 ו-4 מהעקבה ומהדטרמיננטה
+            weight: 3
+
+      - label: ד
+        points: 3
+        type: twotier
+        objectives: [OBJ-2.5-3]
+        qualitative: true
+        prompt: >-
+          נכון או לא נכון: הערכים העצמיים של המטריצה של $\hat H$ בבסיס $\ket{u_\pm}$ שונים מאלה של המטריצה בבסיס $\{\ket{1},\ket{2}\}$, כי
+          המטריצה השתנתה.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. הפולינום האופייני זהה: $\det(U^\dagger HU-\lambda)=\det\left(U^\dagger(H-\lambda)U\right)=\det(H-\lambda)$. בשני הבסיסים $1$ ו-$4$.
+          - text: נכון
+            feedback: >-
+              בסעיף ג ראינו ש-$\mathrm{Tr}$ ו-$\det$ שווים בשני הבסיסים, ולכן גם הפולינום האופייני $\lambda^2-5\lambda+4$ ושורשיו.
+            misconception: MC-c2-basis-dependent-spectrum
+        reasons:
+          - text: 'הערכים העצמיים הם של האופרטור: $\hat H\ket{a}=a\ket{a}$ אינו מזכיר בסיס, וכל הצגה אורתונורמלית רואה אותם'
+            correct: true
+            feedback: 'בדיוק. מה שמשתנה במעבר בסיס הם הרכיבים של הווקטורים העצמיים, לא הערכים העצמיים.'
+          - text: 'הערכים העצמיים הם איברי האלכסון, ואלה השתנו מ-$2,3$ ל-$\frac72,\frac32$'
+            feedback: >-
+              איברי האלכסון אינם הערכים העצמיים כשהמטריצה אינה אלכסונית; בשני הבסיסים יש איברים מחוץ לאלכסון. רק סכומם, העקבה, נשמר.
+            misconception: MC-c2-eigenvalues-diagonal

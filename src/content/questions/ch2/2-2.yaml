@@ -1,0 +1,353 @@
+# Lesson 2.2 — bases and representations.
+# Objectives (src/course.ts):
+#   OBJ-2.2-1  expand a state in an orthonormal basis, coefficients as inner products
+#   OBJ-2.2-2  write a ket as a column and a bra as a row in a given basis; inner products in that representation
+#   OBJ-2.2-3  use the completeness relation (sum of projectors on the basis = identity)
+# Throughout: {|1>,|2>} (and |3> in C^3) is an orthonormal basis; |v±> = (|1> ± i|2>)/sqrt2, |u±> = (|1> ± |2>)/sqrt2,
+# |psi> = (3|1> + 4i|2>)/5. No postulates, no Born rule (chapter 3): coefficients are amplitudes, not probabilities.
+# Keys recomputed in screens/tools/recompute-ch2.py.
+chapter: 2
+questions:
+  - id: Q-2.2-coefficient-formula
+    type: mc
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\{\ket{n}\}$ בסיס אורתונורמלי, ו-$\ket{\psi}=\sum_n c_n\ket{n}$. מהו $c_m$?
+    choices:
+      - text: '$c_m=\braket{m|\psi}$'
+        correct: true
+        feedback: >-
+          נכון. מפעילים את $\bra{m}$ על שני האגפים: $\braket{m|\psi}=\sum_n c_n\braket{m|n}=\sum_n c_n\delta_{mn}=c_m$.
+      - text: '$c_m=\braket{\psi|m}$'
+        feedback: >-
+          $\braket{\psi|m}=\braket{m|\psi}^*=c_m^*$. למשל אם $\ket{\psi}=i\ket{1}$, אז $c_1=i$ אבל $\braket{\psi|1}=-i$.
+        misconception: MC-c2-coefficient-order
+      - text: '$c_m=\braket{m|\psi}$ בכל בסיס, גם אם אינו אורתונורמלי'
+        feedback: >-
+          המעבר $\sum_nc_n\braket{m|n}=c_m$ משתמש ב-$\braket{m|n}=\delta_{mn}$. בבסיס שאינו אורתוגונלי המכפלות הפנימיות
+          אינן המקדמים.
+        misconception: MC-c2-coefficients-any-basis
+      - text: '$c_m=\braket{m|m}\braket{\psi|\psi}$'
+        feedback: >-
+          בבסיס אורתונורמלי ובמצב מנורמל זה $1$ לכל $m$, ואינו תלוי בכלל בכיוון של $\ket{\psi}$. המקדם הוא ההיטל של
+          $\ket{\psi}$ על $\ket{m}$.
+    hints: ['הפעילו $\bra{m}$ על הפירוק.']
+
+  - id: Q-2.2-coefficient
+    type: numeric
+    objectives: [OBJ-2.2-1]
+    level: basic
+    prompt: >-
+      $\ket{\psi}=\frac15\left(3\ket{1}+4i\ket{2}\right)$ ו-$\ket{v_+}=\frac{1}{\sqrt2}\left(\ket{1}+i\ket{2}\right)$. חשבו את המקדם
+      $c_+=\braket{v_+|\psi}$ (הוא ממשי). תשובה מדויקת (אפשר לכתוב שורש, למשל sqrt(2)/3).
+    answer: 0.989949493661
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $c_+=\frac{7}{5\sqrt2}=\frac{7\sqrt2}{10}$. $\bra{v_+}=\frac{1}{\sqrt2}\left(\bra{1}-i\bra{2}\right)$, ולכן
+      $c_+=\frac{1}{5\sqrt2}\left(3+(-i)(4i)\right)=\frac{3+4}{5\sqrt2}$.
+    wrongFeedback: >-
+      הברא של $\ket{v_+}$ מקבל את הצמוד של המקדם $i$: $\bra{v_+}=\frac{1}{\sqrt2}(\bra{1}-i\bra{2})$.
+    commonWrong:
+      - value: -0.141421356237
+        feedback: >-
+          $\frac{3+i\cdot4i}{5\sqrt2}=-\frac{1}{5\sqrt2}$: לא הצמדתם את $i$ בברא. (זה דווקא המקדם $c_-=\braket{v_-|\psi}$.)
+        misconception: MC-c2-bra-no-conjugate
+      - value: 1.4
+        feedback: >-
+          $\frac75$ בלי $\frac{1}{\sqrt2}$ של $\ket{v_+}$. וקטור הבסיס מנורמל, והגורם הזה הוא חלק ממנו.
+    hints: ['$(-i)(4i)=4$.']
+
+  - id: Q-2.2-basis-u
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: basic
+    prompt: >-
+      בבסיס האורתונורמלי $\ket{u_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm\ket{2}\right)$, ההצגה של $\ket{\psi}=\frac15\left(3\ket{1}+4i\ket{2}\right)$
+      היא עמודה של שני מקדמים. מהו החלק המדומה של הרכיב השני, $\braket{u_-|\psi}$? תשובה מדויקת.
+    answer: -0.565685424949
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\braket{u_-|\psi}=\frac{1}{5\sqrt2}(3-4i)$, והחלק המדומה $-\frac{4}{5\sqrt2}=-\frac{2\sqrt2}{5}$. (וקטורי הבסיס
+      ממשיים, ולכן כאן הצמוד אינו משנה דבר בברא.)
+    wrongFeedback: '$\braket{u_-|\psi}=\frac{1}{\sqrt2}\left(\braket{1|\psi}-\braket{2|\psi}\right)$.'
+    commonWrong:
+      - value: 0.565685424949
+        feedback: >-
+          זה החלק המדומה של $\braket{\psi|u_-}=\braket{u_-|\psi}^*$. רכיבי ההצגה הם $\braket{u_m|\psi}$, הברא של וקטור
+          הבסיס משמאל.
+        misconception: MC-c2-coefficient-order
+    hints: ['$\braket{1|\psi}=\frac35$, $\braket{2|\psi}=\frac{4i}{5}$.']
+
+  - id: Q-2.2-completeness-identity
+    type: mc
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\{\ket{n}\}_{n=1}^{d}$ בסיס אורתונורמלי של מרחב בממד $d$. מהו $\sum_{n=1}^{d}\ket{n}\bra{n}$?
+    choices:
+      - text: 'אופרטור היחידה $\hat 1$'
+        correct: true
+        feedback: >-
+          נכון. לכל קט $\left(\sum_n\ket{n}\bra{n}\right)\ket{\psi}=\sum_n\braket{n|\psi}\ket{n}=\ket{\psi}$: זה בדיוק הפירוק
+          לפי הבסיס. זהו יחס השלמות.
+      - text: 'המספר $d$'
+        feedback: >-
+          $\ket{n}\bra{n}$ הוא אופרטור (קט ואחריו ברא), לא המספר $\braket{n|n}=1$. הסכום פועל על קטים ומחזיר קטים.
+        misconception: MC-c2-outer-is-inner
+      - text: 'אופרטור שתלוי בבסיס שנבחר'
+        feedback: >-
+          לכל בסיס אורתונורמלי הסכום מחזיר כל קט לעצמו, ולכן הוא אותו אופרטור, $\hat 1$. מה שתלוי בבסיס הם האיברים
+          הבודדים $\ket{n}\bra{n}$.
+      - text: 'אופרטור האפס, כי הווקטורים אורתוגונליים'
+        feedback: >-
+          האורתוגונליות מאפסת את $\braket{m|n}$ עבור $m\neq n$, אבל אין כאן מכפלות כאלה. כל $\ket{n}\bra{n}$ מחזיר את
+          $\ket{n}$ לעצמו.
+        misconception: MC-c2-outer-is-inner
+    hints: ['הפעילו את הסכום על קט כלשהו.']
+
+  - id: Q-2.2-nonorthogonal
+    type: twotier
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\ket{a}=\ket{1}$ ו-$\ket{b}=\frac{1}{\sqrt2}\left(\ket{1}+\ket{2}\right)$ מנורמלים ובלתי תלויים, ולכן בסיס של
+      $\mathbb{C}^2$. נכון או לא נכון: בפירוק $\ket{2}=\alpha\ket{a}+\beta\ket{b}$ המקדם $\alpha$ הוא $\braket{a|2}=0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\ket{2}=\sqrt2\ket{b}-\ket{a}$, ולכן $\alpha=-1$, אף ש-$\braket{a|2}=0$.
+      - text: נכון
+        feedback: >-
+          אם $\alpha=0$ אז $\ket{2}=\beta\ket{b}$, אבל $\ket{b}$ אינו כפולה של $\ket{2}$. הפירוק הנכון הוא
+          $\ket{2}=\sqrt2\ket{b}-\ket{a}$.
+        misconception: MC-c2-coefficients-any-basis
+    reasons:
+      - text: 'הנוסחה $c_n=\braket{n|\psi}$ דורשת בסיס אורתונורמלי, ו-$\braket{a|b}=\frac{1}{\sqrt2}\neq0$'
+        correct: true
+        feedback: >-
+          בדיוק. $\braket{a|2}=\alpha\braket{a|a}+\beta\braket{a|b}=\alpha+\frac{\beta}{\sqrt2}$: האיבר השני אינו מתאפס.
+      - text: 'וקטורים בלתי תלויים לינארית הם אורתוגונליים, ולכן הנוסחה חלה'
+        feedback: >-
+          $\ket{a}$ ו-$\ket{b}$ בלתי תלויים, אבל $\braket{a|b}=\frac{1}{\sqrt2}$. אי-תלות אינה אורתוגונליות.
+        misconception: MC-c2-independent-means-orthogonal
+      - text: 'המקדם הוא $\braket{2|a}$, לא $\braket{a|2}$'
+        feedback: >-
+          $\braket{2|a}=\braket{a|2}^*=0$ גם כן; סדר המכפלה אינו הבעיה כאן, אלא זה שהבסיס אינו אורתוגונלי.
+        misconception: MC-c2-coefficient-order
+
+  - id: Q-2.2-column-other-basis
+    type: mc
+    objectives: [OBJ-2.2-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בבסיס $\{\ket{1},\ket{2}\}$ ההצגה של $\ket{\psi}$ היא העמודה $\frac15\begin{pmatrix}3\\ 4i\end{pmatrix}$. מהי ההצגה של אותו
+      $\ket{\psi}$ בבסיס $\{\ket{v_+},\ket{v_-}\}$, כאשר $\ket{v_\pm}=\frac{1}{\sqrt2}\left(\ket{1}\pm i\ket{2}\right)$?
+    choices:
+      - text: '$\frac{1}{5\sqrt2}\begin{pmatrix}7\\ -1\end{pmatrix}$'
+        correct: true
+        feedback: >-
+          נכון. $\braket{v_\pm|\psi}=\frac{1}{5\sqrt2}\left(3\mp i\cdot4i\right)=\frac{3\pm4}{5\sqrt2}$. בדיקה: $\frac{49+1}{50}=1$,
+          כמו שצריך למצב מנורמל.
+      - text: '$\frac15\begin{pmatrix}3\\ 4i\end{pmatrix}$'
+        feedback: >-
+          העמודה היא רשימת המקדמים בבסיס מסוים, לא הקט עצמו. בבסיס אחר אותו קט נכתב בעמודה אחרת: $\braket{v_+|\psi}=\frac{7}{5\sqrt2}\neq\frac35$.
+        misconception: MC-c2-column-is-the-state
+      - text: '$\frac{1}{5\sqrt2}\begin{pmatrix}-1\\ 7\end{pmatrix}$'
+        feedback: >-
+          זה מה שיוצא בלי לצמיד את $\pm i$ בברא של $\ket{v_\pm}$. $\bra{v_+}=\frac{1}{\sqrt2}(\bra{1}-i\bra{2})$.
+        misconception: MC-c2-bra-no-conjugate
+      - text: '$\frac{1}{5}\begin{pmatrix}7\\ -1\end{pmatrix}$'
+        feedback: >-
+          חסר הגורם $\frac{1}{\sqrt2}$ של וקטורי הבסיס. בדיקה: $\frac{49+1}{25}=2\neq1$, והמצב היה יוצא לא מנורמל.
+    hints: ['הרכיבים בבסיס החדש הם $\braket{v_\pm|\psi}$.']
+
+  - id: Q-2.2-inner-in-rep
+    type: numeric
+    objectives: [OBJ-2.2-2]
+    level: mid
+    prompt: >-
+      בבסיס האורתונורמלי $\{\ket{v_+},\ket{v_-}\}$ נתונות ההצגות $\ket{\phi}\to\frac12\begin{pmatrix}1-i\\ 1+i\end{pmatrix}$ ו-
+      $\ket{\psi}\to\frac{1}{5\sqrt2}\begin{pmatrix}7\\ -1\end{pmatrix}$. חשבו את החלק המדומה של $\braket{\phi|\psi}$. תשובה מדויקת.
+    answer: 0.565685424949
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. שורה של צמודים כפול עמודה: $\braket{\phi|\psi}=\frac{1}{10\sqrt2}\left[(1+i)\cdot7+(1-i)(-1)\right]=\frac{6+8i}{10\sqrt2}$,
+      והחלק המדומה $\frac{8}{10\sqrt2}=\frac{2\sqrt2}{5}$. אותו מספר יוצא בבסיס $\{\ket{1},\ket{2}\}$, שבו
+      $\ket{\phi}=\ket{u_+}=\frac{1}{\sqrt2}(\ket{1}+\ket{2})$: $\braket{u_+|\psi}=\frac{3+4i}{5\sqrt2}$.
+    wrongFeedback: >-
+      $\braket{\phi|\psi}=\sum_n\phi_n^*\psi_n$: הפכו את העמודה של $\ket{\phi}$ לשורה של צמודים, וכפלו בעמודה של
+      $\ket{\psi}$.
+    commonWrong:
+      - value: -0.565685424949
+        feedback: >-
+          $\frac{(1-i)7+(1+i)(-1)}{10\sqrt2}=\frac{6-8i}{10\sqrt2}$: כפלתם בלי לצמיד את רכיבי $\ket{\phi}$.
+        misconception: MC-c2-bra-no-conjugate
+    hints: ['השורה של $\bra{\phi}$ היא $\frac12(1+i,\ 1-i)$.']
+
+  - id: Q-2.2-completeness-incomplete
+    type: twotier
+    objectives: [OBJ-2.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\{\ket{1},\ket{2},\ket{3}\}$ בסיס אורתונורמלי של $\mathbb{C}^3$. נכון או לא נכון: $\ket{1}\bra{1}+\ket{2}\bra{2}=\hat 1$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\left(\ket{1}\bra{1}+\ket{2}\bra{2}\right)\ket{3}=0\neq\ket{3}$. זה ההיטל על המישור של $\ket{1},\ket{2}$, לא היחידה.
+      - text: נכון
+        feedback: >-
+          הפעילו את האופרטור על $\ket{3}$: יוצא $\braket{1|3}\ket{1}+\braket{2|3}\ket{2}=0$. אופרטור היחידה היה מחזיר $\ket{3}$.
+        misconception: MC-c2-completeness-any-set
+    reasons:
+      - text: 'יחס השלמות דורש סכום על בסיס שלם; כאן חסר $\ket{3}\bra{3}$'
+        correct: true
+        feedback: >-
+          בדיוק. $\ket{1}\bra{1}+\ket{2}\bra{2}+\ket{3}\bra{3}=\hat 1$. סכום על חלק מבסיס אורתונורמלי הוא אופרטור היטל
+          על המרחב שהחלק הזה פורש.
+      - text: 'כל סכום של $\ket{n}\bra{n}$ על וקטורים אורתונורמליים הוא $\hat 1$'
+        feedback: >-
+          האורתונורמליות אינה מספיקה: צריך גם שהווקטורים יפרשו את כל המרחב. אחרת וקטור שאורתוגונלי לכולם נשלח לאפס.
+        misconception: MC-c2-completeness-any-set
+      - text: '$\ket{1}\bra{1}+\ket{2}\bra{2}=\braket{1|1}+\braket{2|2}=2$, מספר ולא אופרטור'
+        feedback: >-
+          $\ket{n}\bra{n}$ הוא אופרטור ולא המכפלה הפנימית $\braket{n|n}$. הסכום הוא אופרטור, רק לא אופרטור היחידה.
+        misconception: MC-c2-outer-is-inner
+
+  - id: Q-2.2-projection-sum
+    type: numeric
+    objectives: [OBJ-2.2-3]
+    level: mid
+    prompt: >-
+      ב-$\mathbb{C}^3$ נתון $\ket{\psi}=\frac13\left(\ket{1}+2i\ket{2}+2\ket{3}\right)$, ו-$\hat P=\ket{1}\bra{1}+\ket{2}\bra{2}$. חשבו
+      את $\lVert\hat P\psi\rVert$, הנורמה של $\hat P\ket{\psi}$. תשובה מדויקת (אפשר לכתוב שורש, למשל sqrt(2)/3).
+    answer: 0.745355992500
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{\sqrt5}{3}$. $\hat P\ket{\psi}=\frac13\left(\ket{1}+2i\ket{2}\right)$: הרכיב לאורך $\ket{3}$ נמחק. הנורמה
+      $\frac13\sqrt{1+4}$.
+    wrongFeedback: >-
+      $\hat P\ket{\psi}=\ket{1}\braket{1|\psi}+\ket{2}\braket{2|\psi}$. חשבו את שני המקדמים ואת הנורמה של התוצאה.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $\lVert\psi\rVert=1$: התייחסתם ל-$\hat P$ כאילו הוא $\hat 1$. בלי $\ket{3}\bra{3}$ הסכום אינו יחס השלמות.
+        misconception: MC-c2-completeness-any-set
+      - value: 0.555555555556
+        feedback: '$\frac59=\lVert\hat P\psi\rVert^2$. הנורמה היא השורש.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$|2i|^2=4$.']
+
+  - id: Q-2.2-insert-identity
+    type: rank
+    objectives: [OBJ-2.2-2, OBJ-2.2-3]
+    level: mid
+    prompt: >-
+      גזירה: בבסיס אורתונורמלי $\{\ket{n}\}$, עם $\psi_n=\braket{n|\psi}$ ו-$\phi_n=\braket{n|\phi}$, מתקיים
+      $\braket{\phi|\psi}=\sum_n\phi_n^*\psi_n$: שורה של צמודים כפול עמודה.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: identity
+        label: 'כותבים $\braket{\phi|\psi}=\bra{\phi}\hat 1\ket{\psi}$.'
+      - id: insert
+        label: 'מציבים את יחס השלמות $\hat 1=\sum_n\ket{n}\bra{n}$: $\braket{\phi|\psi}=\sum_n\braket{\phi|n}\braket{n|\psi}$.'
+      - id: conj
+        label: 'לפי תכונת המכפלה הפנימית $\braket{\phi|n}=\braket{n|\phi}^*=\phi_n^*$.'
+      - id: done
+        label: 'לכן $\braket{\phi|\psi}=\sum_n\phi_n^*\psi_n$, כלומר השורה $(\phi_1^*,\phi_2^*,\dots)$ כפול העמודה של $\psi_n$.'
+    order: [identity, insert, conj, done]
+    correctFeedback: >-
+      נכון. "מכניסים יחידה" בין הברא לקט: זה הצעד שהופך כל ביטוי מופשט בסימון דיראק לחשבון במספרים, בבסיס שבוחרים.
+    wrongFeedback: >-
+      מתחילים מכפל ב-$\hat 1$, מציבים את יחס השלמות, ורק אז מזהים כל גורם עם רכיב של העמודה או עם צמוד שלו.
+
+  - id: Q-2.2-norm-from-coeffs
+    type: numeric
+    objectives: [OBJ-2.2-3, OBJ-2.2-1]
+    level: mid
+    prompt: >-
+      $\ket{\psi}$ מצב מנורמל ב-$\mathbb{C}^2$, ו-$\{\ket{v_+},\ket{v_-}\}$ בסיס אורתונורמלי. ידוע ש-$\braket{v_+|\psi}=\frac{7}{5\sqrt2}$.
+      בלי לדעת עוד דבר על $\ket{\psi}$, חשבו את $|\braket{v_-|\psi}|$. תשובה מדויקת.
+    answer: 0.141421356237
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{1}{5\sqrt2}=\frac{\sqrt2}{10}$. מיחס השלמות
+      $1=\braket{\psi|\psi}=\sum_n\braket{\psi|v_n}\braket{v_n|\psi}=|c_+|^2+|c_-|^2$, ולכן $|c_-|^2=1-\frac{49}{50}=\frac{1}{50}$.
+    wrongFeedback: >-
+      הכניסו $\hat 1=\ket{v_+}\bra{v_+}+\ket{v_-}\bra{v_-}$ לתוך $\braket{\psi|\psi}=1$.
+    commonWrong:
+      - value: 0.02
+        feedback: '$\frac{1}{50}=|c_-|^2$. המבוקש הוא הערך המוחלט, השורש שלו.'
+        misconception: MC-c2-norm-squared-confusion
+      - value: 0.010050506339
+        feedback: >-
+          $1-\frac{7}{5\sqrt2}$ מניח ש-$|c_+|+|c_-|=1$. יחס השלמות נותן את סכום הריבועים, $|c_+|^2+|c_-|^2=1$.
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$|c_+|^2=\frac{49}{50}$.']
+
+  - id: Q-2.2-three-dim
+    type: expr
+    objectives: [OBJ-2.2-1]
+    level: exam
+    prompt: >-
+      $a$ ממשי, $\ket{\psi}=a\ket{1}+i\ket{2}-\ket{3}$, ו-$\ket{f}=\frac{1}{\sqrt3}\left(\ket{1}+\ket{2}+\ket{3}\right)$. חשבו את
+      $|\braket{f|\psi}|^2$, ריבוע הערך המוחלט של המקדם של $\ket{\psi}$ לאורך $\ket{f}$. (בעזרת a)
+    answer: '((a-1)^2+1)/3'
+    answerTex: '$|\braket{f|\psi}|^2=\dfrac{(a-1)^2+1}{3}$'
+    variables: [a]
+    domain: [-2, 2]
+    correctFeedback: >-
+      נכון. $\braket{f|\psi}=\frac{1}{\sqrt3}(a+i-1)$, וריבוע הערך המוחלט $\frac{(a-1)^2+1^2}{3}$. ב-$a=1$ המקדם הוא
+      $\frac{i}{\sqrt3}$: המחוברים $a$ ו-$-1$ מבטלים זה את זה.
+    wrongFeedback: >-
+      קודם חברו את שלושת המחוברים למספר מרוכב אחד, $\frac{1}{\sqrt3}\left((a-1)+i\right)$, ורק אז קחו ערך מוחלט בריבוע.
+    commonWrong:
+      - expr: '(a^2+2)/3'
+        feedback: >-
+          $\frac{|a|^2+|i|^2+|-1|^2}{3}$: לקחתם ערך מוחלט של כל מחובר לחוד. $|z_1+z_2|^2\neq|z_1|^2+|z_2|^2$; איבר ההצלבה
+          $-2a$ הוא מה שמבטל את המקדם ב-$a=1$.
+        misconception: MC-c2-cross-terms-dropped
+      - expr: '((a-1)^2+1)/sqrt(3)'
+        feedback: 'הגורם $\frac{1}{\sqrt3}$ של $\ket{f}$ עולה בריבוע יחד עם המקדם: $\frac13$.'
+        misconception: MC-c2-norm-squared-confusion
+    hints: ['$|x+iy|^2=x^2+y^2$ עם $x=a-1$.']
+
+  - id: Q-2.2-equal-moduli
+    type: twotier
+    objectives: [OBJ-2.2-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם לשני מצבים מנורמלים $\ket{\phi}$ ו-$\ket{\psi}$ יש $|\braket{n|\phi}|=|\braket{n|\psi}|$ לכל וקטור $\ket{n}$
+      של בסיס אורתונורמלי אחד, אז הם מתארים אותו מצב פיסיקלי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{1}{\sqrt2}(\ket{1}+\ket{2})$ ו-$\frac{1}{\sqrt2}(\ket{1}-\ket{2})$: בבסיס $\{\ket{1},\ket{2}\}$ לכל המקדמים
+          ערך מוחלט $\frac{1}{\sqrt2}$, אבל המכפלה הפנימית שלהם $0$: הם אורתוגונליים.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\ket{u_\pm}=\frac{1}{\sqrt2}(\ket{1}\pm\ket{2})$. אותם ערכים מוחלטים, ו-$\braket{u_+|u_-}=0$.
+        misconception: MC-c2-relative-phase-irrelevant
+    reasons:
+      - text: 'הערכים המוחלטים אינם רואים את הפאזות היחסיות בין המקדמים, והפאזות האלה משנות את המצב'
+        correct: true
+        feedback: >-
+          בדיוק. רק כשכל המקדמים מוכפלים באותה פאזה $e^{i\alpha}$ (פאזה גלובלית) זה אותו מצב. כדי לזהות מצב צריך את
+          המקדמים עצמם, או ערכים מוחלטים ביותר מבסיס אחד.
+      - text: 'מקדמים עם אותם ערכים מוחלטים נבדלים רק בפאזות, ופאזות אינן משנות את המצב'
+        feedback: >-
+          רק פאזה גלובלית אינה משנה. כאן הרכיב השני הוכפל ב-$-1$ והראשון לא: פאזה יחסית, ו-$\ket{u_+}\perp\ket{u_-}$.
+        misconception: MC-c2-relative-phase-irrelevant
+      - text: 'מיחס השלמות, המצב נקבע לגמרי מ-$\sum_n|\braket{n|\psi}|^2=1$'
+        feedback: >-
+          הסכום הזה הוא $1$ לכל מצב מנורמל, ולכן אינו מבחין בין מצבים בכלל. יחס השלמות קובע את $\ket{\psi}$ מהמקדמים
+          $\braket{n|\psi}$ עצמם, כולל הפאזות.

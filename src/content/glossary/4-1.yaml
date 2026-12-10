@@ -1,0 +1,29 @@
+# Terms first defined in lesson 4.1 (the position basis and the wave function).
+- id: position-eigenstate
+  term: מצב עצמי של המקום
+  en: position eigenstate
+  symbol: '\ket{x}'
+  definition: >-
+    הקט $\ket{x}$ שמקיים $\hat x\ket{x}=x\ket{x}$, לכל $x$ ממשי. הם מנורמלים לפונקציית דלתא,
+    $\braket{x|x'}=\delta(x-x')$, ולכן אינם מצבים פיסיקליים (אינם ניתנים לנרמול): הם וקטורי הבסיס של הצגת המקום,
+    וגבול של חבילות צרות יותר ויותר.
+  reject: []
+  lesson: '4.1'
+- id: continuous-basis
+  term: בסיס רציף
+  en: continuous basis
+  definition: >-
+    משפחה של קטים $\ket{x}$ שמסומנים במשתנה רציף, עם $\braket{x|x'}=\delta(x-x')$ ויחס השלמות
+    $\int\ket{x}\bra{x}\,dx=\hat 1$. כל מצב נפרש בה כאינטגרל, $\ket{\psi}=\int\psi(x)\ket{x}\,dx$, במקום סכום.
+  reject: []
+  lesson: '4.1'
+- id: wave-function
+  term: פונקציית גל
+  en: wave function
+  symbol: '\psi(x)=\braket{x|\psi}'
+  definition: >-
+    המקדמים של מצב $\ket{\psi}$ בבסיס המקום, $\psi(x)=\braket{x|\psi}$: אמפליטודת הסתברות. $|\psi(x)|^2$ היא צפיפות
+    ההסתברות למצוא את החלקיק ליד $x$, ולכן $\int|\psi(x)|^2\,dx=1$. במימד אחד היחידות של $\psi$ הן
+    $1/\sqrt{\text{length}}$.
+  reject: ['פונקצית גל', 'פונקציית הגלים']
+  lesson: '4.1'

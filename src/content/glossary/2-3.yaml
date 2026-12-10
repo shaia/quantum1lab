@@ -1,0 +1,65 @@
+# Terms first defined in lesson 2.3 (linear operators).
+- id: linear-operator
+  term: אופרטור לינארי
+  en: linear operator
+  symbol: '\hat A'
+  definition: >-
+    העתקה $\hat A$ של מרחב המצבים לעצמו שמקיימת $\hat A(a\ket{\psi}+b\ket{\phi})=a\hat A\ket{\psi}+b\hat A\ket{\phi}$
+    לכל מספרים מרוכבים $a,b$. אופרטור נקבע לגמרי לפי פעולתו על וקטורי בסיס, ובבסיס נתון הוא מטריצה.
+  reject: []
+  lesson: '2.3'
+- id: matrix-element
+  term: איבר מטריצה
+  en: matrix element
+  symbol: 'A_{mn}=\braket{m|\hat A|n}'
+  definition: >-
+    המספר $\braket{\phi|\hat A|\psi}$, המכפלה הפנימית של $\ket{\phi}$ עם $\hat A\ket{\psi}$. בבסיס אורתונורמלי
+    $A_{mn}=\braket{m|\hat A|n}$ הוא האיבר בשורה $m$ ובעמודה $n$, והעמודה ה-$n$ היא הרכיבים של $\hat A\ket{n}$.
+  reject: []
+  lesson: '2.3'
+- id: hermitian-adjoint
+  term: צמוד הרמיטי
+  en: Hermitian adjoint
+  symbol: '\hat A^\dagger'
+  definition: >-
+    האופרטור $\hat A^\dagger$ שמקיים $\braket{\phi|\hat A^\dagger|\psi}=\braket{\psi|\hat A|\phi}^*$ לכל $\ket{\phi},\ket{\psi}$.
+    המטריצה שלו היא המשוחלפת והצמודה: $(A^\dagger)_{mn}=A_{nm}^*$. $(\hat A\hat B)^\dagger=\hat B^\dagger\hat A^\dagger$ ו-
+    $(\ket{a}\bra{b})^\dagger=\ket{b}\bra{a}$.
+  reject: ['צמוד הרמיטיאני']
+  lesson: '2.3'
+- id: hermitian-operator
+  term: אופרטור הרמיטי
+  en: Hermitian operator
+  symbol: '\hat A^\dagger=\hat A'
+  definition: >-
+    אופרטור ששווה לצמוד ההרמיטי שלו: $\hat A^\dagger=\hat A$, כלומר $A_{mn}=A_{nm}^*$. האיברים שעל האלכסון ממשיים,
+    ואיברים מחוץ לאלכסון יכולים להיות מרוכבים. ערכיו העצמיים ממשיים (שיעור 2.4).
+  reject: ['אופרטור הרמיטיאני']
+  lesson: '2.3'
+- id: unitary-operator
+  term: אופרטור אוניטרי
+  en: unitary operator
+  symbol: '\hat U^\dagger\hat U=\hat 1'
+  definition: >-
+    אופרטור שמקיים $\hat U^\dagger\hat U=\hat U\hat U^\dagger=\hat 1$. הוא שומר על מכפלות פנימיות,
+    $\braket{\hat U\phi|\hat U\psi}=\braket{\phi|\psi}$, ולכן על נורמות; עמודות המטריצה שלו הן בסיס אורתונורמלי.
+  reject: ['אופרטור יוניטרי']
+  lesson: '2.3'
+- id: projection-operator
+  term: אופרטור היטל
+  en: projection operator
+  symbol: '\hat P^2=\hat P=\hat P^\dagger'
+  definition: >-
+    אופרטור הרמיטי שמקיים $\hat P^2=\hat P$. לקט מנורמל $\ket{\phi}$, $\hat P=\ket{\phi}\bra{\phi}$ הוא ההיטל על הכיוון
+    שלו: $\hat P\ket{\psi}=\braket{\phi|\psi}\ket{\phi}$. כל ערך עצמי שלו הוא $0$ או $1$ (מ-$\hat P^2=\hat P$; שיעור 2.4).
+  reject: []
+  lesson: '2.3'
+- id: commutator
+  term: מחליף
+  en: commutator
+  symbol: '[\hat A,\hat B]=\hat A\hat B-\hat B\hat A'
+  definition: >-
+    האופרטור $[\hat A,\hat B]=\hat A\hat B-\hat B\hat A$. הוא אפס בדיוק כשהאופרטורים מתחלפים. זהויות:
+    $[\hat B,\hat A]=-[\hat A,\hat B]$ ו-$[\hat A,\hat B\hat C]=\hat B[\hat A,\hat C]+[\hat A,\hat B]\hat C$.
+  reject: ['קומוטטור']
+  lesson: '2.3'

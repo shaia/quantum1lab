@@ -1,0 +1,109 @@
+# Misconceptions first detected in lesson 4.2 (the momentum operator and the canonical commutation relation).
+- id: MC-c4-p-sign
+  title: טועים בסימן או ביחידה המדומה של אופרטור התנע
+  belief: >-
+    $\hat p=i\hbar\,\partial_x$, או $\hat p=\hbar\,\partial_x$ בלי $i$, "כי התנע ממשי".
+  truth: >-
+    במוסכמה של הקורס $\hat p=-i\hbar\,\partial_x$, כך ש-$\hat p\,e^{ipx/\hbar}=p\,e^{ipx/\hbar}$: גל מישורי עם $p>0$
+    נע ימינה. ה-$i$ הכרחי כדי ש-$\hat p$ יהיה הרמיטי; הסימן נקבע מ-$\braket{x|p}=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$.
+  remedy: { lesson: '4.2', label: 'אופרטור התנע בהצגת המקום' }
+
+- id: MC-c4-derivative-hermitian
+  title: הנגזרת לפי המקום היא אופרטור הרמיטי
+  belief: >-
+    $\hat D=\frac{d}{dx}$ הרמיטי, כי הוא "ממשי"; ה-$-i\hbar$ ב-$\hat p$ הוא רק עניין של יחידות.
+  truth: >-
+    באינטגרציה בחלקים (עם $\psi\to0$ באינסוף) $\braket{\phi|\hat D\psi}=-\braket{\hat D\phi|\psi}$: $\hat D$ אנטי-הרמיטי.
+    למשל ב-$\psi=e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\hat D\psi}=ik_0$, מדומה. הכפל ב-$-i\hbar$
+    הופך אותו להרמיטי.
+  remedy: { lesson: '4.2', label: 'למה יש i באופרטור התנע' }
+
+- id: MC-c4-translation-direction
+  title: הזזה ב-a ימינה מחליפה את פונקציית הגל בערכה ב-x ועוד a
+  belief: >-
+    אופרטור ההזזה $\hat T(a)$ (הזזה ב-$a$ ימינה) נותן $\psi(x+a)$.
+  truth: >-
+    $\braket{x|\hat T(a)|\psi}=\psi(x-a)$: הערך שהיה ב-$x-a$ עובר ל-$x$, כלומר הגרף זז ימינה. מכאן
+    $\hat T(\varepsilon)\approx1-\frac{i\varepsilon}{\hbar}\hat p$ נותן $\psi-\varepsilon\psi'$ ו-$\hat p=-i\hbar\,\partial_x$.
+  remedy: { lesson: '4.2', label: 'התנע כיוצר ההזזות' }
+
+- id: MC-c4-commutator-order
+  title: הופכים את הסדר במחליף של מקום ותנע
+  belief: >-
+    $[\hat x,\hat p]=-i\hbar$, או שהסדר במחליף לא משנה.
+  truth: >-
+    $[\hat x,\hat p]\psi=x(-i\hbar\psi')-(-i\hbar)(x\psi)'=i\hbar\psi$, ולכן $[\hat x,\hat p]=i\hbar$ ו-$[\hat p,\hat x]=-i\hbar$.
+    מחליף הופך סימן כשמחליפים את הסדר.
+  remedy: { lesson: '4.2', label: 'הוכחת יחס החילוף הקנוני' }
+
+- id: MC-c4-x-p-commute
+  title: המקום והתנע מתחלפים כי הם פועלים על דברים שונים
+  belief: >-
+    $\hat x$ הוא כפל ב-$x$ ו-$\hat p$ הוא גזירה, אז אפשר להפעיל אותם בכל סדר: $\hat x\hat p=\hat p\hat x$.
+  truth: >-
+    הגזירה פועלת גם על הגורם $x$: $\hat p(x\psi)=-i\hbar(\psi+x\psi')$. ההפרש הוא $i\hbar\psi\neq0$. בגלל זה אין מצב
+    משותף עם $\Delta x=0$ ו-$\Delta p=0$.
+  remedy: { lesson: '4.2', label: 'יחס החילוף הקנוני' }
+
+- id: MC-c4-uncertainty-bound-hbar
+  title: החסם התחתון של מכפלת אי-הוודאויות הוא קבוע פלאנק המצומצם או קבוע פלאנק
+  belief: >-
+    $\Delta x\,\Delta p\ge\hbar$ (או $\ge h$), ולכן במצב הצר ביותר $\Delta p=\hbar/\Delta x$.
+  truth: >-
+    מרוברטסון עם $[\hat x,\hat p]=i\hbar$: $\Delta x\,\Delta p\ge\frac12|\langle[\hat x,\hat p]\rangle|=\frac\hbar2$, והשוויון
+    מושג בגאוסיאן. לכן במצב המינימלי $\Delta p=\frac{\hbar}{2\Delta x}$.
+  remedy: { lesson: '4.2', label: 'עקרון אי-הוודאות של הייזנברג' }
+
+- id: MC-c4-every-state-minimal
+  title: בכל מצב מכפלת אי-הוודאויות שווה בדיוק לחסם
+  belief: >-
+    $\Delta x\,\Delta p=\frac\hbar2$ בכל מצב, כך ש-$\Delta p$ נקבע מ-$\Delta x$ לבד.
+  truth: >-
+    זה אי-שוויון. השוויון מושג רק בגאוסיאן (עם פאזה ליניארית). ב-$e^{-|x|/a}/\sqrt a$ למשל
+    $\Delta x\,\Delta p=\frac{\hbar}{\sqrt2}$, ובפונקציה קפיצה על קטע $\Delta p=\infty$ אף ש-$\Delta x$ סופי.
+  remedy: { lesson: '4.2', label: 'מתי מושג השוויון' }
+
+- id: MC-c4-heisenberg-is-disturbance
+  title: עקרון אי-הוודאות של הייזנברג הוא ההפרעה שמדידת המקום גורמת לתנע
+  belief: >-
+    $\Delta x\,\Delta p\ge\frac\hbar2$ אומר שהמדידה של $x$ מפריעה ל-$p$, ומכשיר עדין מספיק היה עוקף אותו.
+  truth: >-
+    $\Delta x$ ו-$\Delta p$ הם פיזורים של שתי סדרות מדידות על עותקים זהים של אותו מצב: בחלק מודדים רק $x$ ובחלק
+    רק $p$. האי-שוויון הוא תכונה של המצב, שנובעת מ-$[\hat x,\hat p]=i\hbar$, ולא של המכשיר.
+  remedy: { lesson: '4.2', label: 'מה אומר עקרון אי-הוודאות' }
+
+- id: MC-c4-fourier-sign
+  title: טועים בסימן המעריך כשעוברים מפונקציית הגל במקום לזו שבתנע
+  belief: >-
+    $\varphi(p)=\frac{1}{\sqrt{2\pi\hbar}}\int e^{+ipx/\hbar}\psi(x)\,dx$.
+  truth: >-
+    $\varphi(p)=\braket{p|\psi}=\int\braket{p|x}\braket{x|\psi}\,dx$, ו-$\braket{p|x}=\braket{x|p}^*=e^{-ipx/\hbar}/\sqrt{2\pi\hbar}$.
+    עם הסימן ההפוך, $e^{ip_0x/\hbar}$ היה נותן התפלגות סביב $-p_0$.
+  remedy: { lesson: '4.2', label: 'התמרת פורייה בין ההצגות' }
+
+- id: MC-c4-fourier-normalisation
+  title: טועים בקבוע הנרמול של התמרת פורייה עם קבוע פלאנק
+  belief: >-
+    המקדם הוא $\frac{1}{2\pi\hbar}$, או $\frac{1}{\sqrt{2\pi}}$ כמו בהתמרה במשתנה $k$.
+  truth: >-
+    עם $\braket{x|p}=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$ המקדם בשני הכיוונים הוא $\frac{1}{\sqrt{2\pi\hbar}}$, וזה מה ששומר
+    על הנרמול: $\int|\varphi(p)|^2\,dp=\int|\psi(x)|^2\,dx=1$ (פרסבל). היחידות של $\varphi$ הן $1/\sqrt{\text{momentum}}$.
+  remedy: { lesson: '4.2', label: 'נרמול ההתמרה' }
+
+- id: MC-c4-narrow-x-narrow-p
+  title: פונקציית גל צרה במקום היא גם צרה בתנע
+  belief: >-
+    ככל ש-$\psi(x)$ צרה יותר, גם $\varphi(p)$ צרה יותר; רוחב התנע פרופורציוני לרוחב המקום.
+  truth: >-
+    ההתמרה של גאוסיאן ברוחב $\sigma$ היא גאוסיאן ברוחב $\frac{\hbar}{2\sigma}$: צמצום במקום מרחיב בתנע. זה יחס
+    הרוחבים של פורייה, ועקרון אי-הוודאות הוא הניסוח הכמותי שלו.
+  remedy: { lesson: '4.2', label: 'יחס הרוחבים במקום ובתנע' }
+
+- id: MC-c4-real-psi-moves
+  title: פונקציית גל ממשית יכולה לשאת תנע ממוצע שאינו אפס
+  belief: >-
+    חבילה ממשית שאינה סימטרית (למשל גאוסיאן שמרכזו אינו באפס) יכולה לנוע, כלומר $\langle\hat p\rangle\neq0$.
+  truth: >-
+    לפונקציה ממשית ומנורמלת $\langle\hat p\rangle=-i\hbar\int\psi\psi'\,dx=-\frac{i\hbar}{2}\big[\psi^2\big]_{-\infty}^{\infty}=0$.
+    תנע ממוצע דורש פאזה שתלויה ב-$x$, כמו $e^{ip_0x/\hbar}$.
+  remedy: { lesson: '4.2', label: 'ערך התצפית של התנע' }

@@ -1,0 +1,47 @@
+# Terms first defined in lesson 8.3 (two spins and entanglement).
+- id: entangled-state
+  term: מצב שזור
+  en: entangled state
+  definition: >-
+    מצב של מערכת מורכבת שאינו מצב מכפלה: אי אפשר לכתוב אותו כ-$\ket{a}\otimes\ket{b}$ בשום בחירה של $\ket{a}$ ו-$\ket{b}$.
+    לשני קיוביטים: $c_{00}c_{11}-c_{01}c_{10}\neq0$. למשל $\frac{1}{\sqrt2}(\ket{00}+\ket{11})$. השזירה אינה תלויה בבסיס
+    שבו כותבים כל תת-מערכת.
+  reject: ['מצב שלוב', 'מצב מסובך']
+  lesson: '8.3'
+- id: bell-states
+  term: מצבי בל
+  en: Bell states
+  symbol: '\ket{\Phi^\pm}=\tfrac{1}{\sqrt2}(\ket{00}\pm\ket{11}),\ \ket{\Psi^\pm}=\tfrac{1}{\sqrt2}(\ket{01}\pm\ket{10})'
+  definition: >-
+    ארבעת המצבים $\ket{\Phi^\pm}=\frac{1}{\sqrt2}(\ket{00}\pm\ket{11})$ ו-$\ket{\Psi^\pm}=\frac{1}{\sqrt2}(\ket{01}\pm\ket{10})$
+    של שני קיוביטים. הם בסיס אורתונורמלי של $\mathbb C^2\otimes\mathbb C^2$, וכל אחד מהם שזור לחלוטין.
+  reject: []
+  lesson: '8.3'
+- id: singlet
+  term: מצב סינגלט
+  en: singlet
+  symbol: '\ket{S}=\tfrac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})'
+  definition: >-
+    המצב $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$ של שני ספינים חצי, האנטי-סימטרי בהחלפת הספינים. הוא מצב עצמי של
+    $\hat{\vec S}^2$, כאשר $\hat{\vec S}=\hat{\vec S}^{(1)}+\hat{\vec S}^{(2)}$, עם ערך עצמי $0$, ונראה אותו דבר בכל כיוון:
+    מדידה של שני הספינים לאורך אותו כיוון נותנת תמיד תוצאות הפוכות.
+  reject: []
+  lesson: '8.3'
+- id: triplet
+  term: מצבי טריפלט
+  en: triplet
+  symbol: '\ket{{+}{+}},\ \tfrac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}}),\ \ket{{-}{-}}'
+  definition: >-
+    שלושת המצבים הסימטריים $\ket{{+}{+}}$, $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$, $\ket{{-}{-}}$ של שני ספינים
+    חצי. הם מצבים עצמיים של $\hat{\vec S}^2$ עם ערך עצמי $2\hbar^2$, ושל $\hat S_z$ הכולל עם $\hbar,0,-\hbar$.
+  reject: []
+  lesson: '8.3'
+- id: correlation
+  term: מתאם
+  en: correlation
+  symbol: '\braket{\hat A\otimes\hat B}-\braket{\hat A}\braket{\hat B}'
+  definition: >-
+    הקשר בין תוצאות של מדידות על שתי תת-מערכות. מודדים אותו ב-$\braket{\hat A\otimes\hat B}-\braket{\hat A\otimes\hat 1}\braket{\hat 1\otimes\hat B}$,
+    שמתאפס במצב מכפלה. בסינגלט, למשל, $\braket{\sigma_z\otimes\sigma_z}=-1$ ו-$\braket{\sigma_z\otimes\hat 1}=0$.
+  reject: []
+  lesson: '8.3'

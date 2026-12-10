@@ -1,0 +1,412 @@
+# Chapter 9 — exam questions in the style of a 77318 final (original questions, not from a real exam).
+# Each is worth 25 points in lettered parts, with at least one open part graded against a model solution.
+# Every number recomputed in screens/tools/recompute-ch9.py (Airy zeros from scipy.special.ai_zeros).
+# Q-9-exam-3 measured half-lives (checked 2026-12-10 on Wikipedia's isotope pages, which cite NUBASE2020, Kondev et
+# al. 2021): Po-212 294.4(8) ns, U-238 4.463e9 y; log10 of the ratio = 23.68, model 25.19, difference 1.51 (x32).
+chapter: 9
+questions:
+  - id: Q-9-exam-1
+    type: exam
+    title: נייטרונים מעל מראה
+    prompt: >-
+      נייטרון במסה $m$ נע אנכית מעל מראה אופקית בשדה הכובד: $V(z)=mgz$ ב-$z>0$, והמראה היא קיר אינסופי
+      ב-$z\le0$. נסמן $\ell=\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-9.2-2, OBJ-9.2-1]
+        prompt: >-
+          גזרו בקירוב WKB את תנאי הקוונטיזציה, והראו שנקודות המפנה של הרמות הן
+          $z_n=\left[\frac{3\pi}{2}\left(n-\frac14\right)\right]^{2/3}\ell$, $n=1,2,\dots$, ושהאנרגיות הן
+          $E_n=\left[\frac{3\pi}{2}\left(n-\frac14\right)\right]^{2/3}\left(\frac{mg^2\hbar^2}{2}\right)^{1/3}$.
+        solution:
+          - kind: given
+            text: >-
+              $V=mgz$ ב-$z>0$ ו-$\psi(0)=0$ (קיר). לרמה באנרגיה $E_n$ נקודת המפנה היא $z_n=\frac{E_n}{mg}$, ומעליה
+              האזור האסור קלאסית.
+          - kind: goal
+            text: >-
+              תנאי הקוונטיזציה, $z_n$ ו-$E_n$ בצורה הנתונה.
+          - kind: idea
+            text: >-
+              בתחום המותר $0<z<z_n$ כותבים שני ביטויי WKB: אחד שמתאפס בקיר, ואחד שבא מנוסחת החיבור בנקודת המפנה
+              הרכה $z_n$. שניהם מתארים את אותה פונקציה רק אם הפאזה הכוללת מקיימת תנאי.
+          - kind: step
+            text: >-
+              ליד הקיר: $\psi\approx\frac{C}{\sqrt p}\sin\theta(z)$, עם $\theta(z)=\frac1\hbar\int_0^zp\,dz'$, מתאפסת
+              ב-$z=0$.
+          - kind: theorem
+            text: >-
+              נוסחת החיבור ב-$z_n$, עם פתרון דועך מעליה:
+              $\psi\approx\frac{2D}{\sqrt p}\cos\left(\frac1\hbar\int_z^{z_n}p\,dz'-\frac\pi4\right)=\frac{2D}{\sqrt p}\cos\left(\Theta-\frac\pi4-\theta(z)\right)$,
+              כאשר $\Theta=\frac1\hbar\int_0^{z_n}p\,dz$.
+          - kind: step
+            text: >-
+              $\cos(\alpha-\theta)$ פרופורציוני ל-$\sin\theta$ לכל $z$ אם ורק אם $\alpha=\frac\pi2+j\pi$, $j$ שלם. לכן
+              $\Theta-\frac\pi4=\frac\pi2+j\pi$, כלומר $\int_0^{z_n}p\,dz=\left(n-\frac14\right)\pi\hbar$ עם
+              $n=j+1=1,2,\dots$ ($\Theta>0$, ולכן $j\ge0$).
+          - kind: computation
+            text: >-
+              $p=\sqrt{2m(E_n-mgz)}=\sqrt{2m^2g(z_n-z)}$, ולכן $\int_0^{z_n}p\,dz=\frac23\sqrt{2m^2g}\,z_n^{3/2}$. מהתנאי
+              $z_n^{3/2}=\frac{3}{2}\left(n-\frac14\right)\frac{\pi\hbar}{\sqrt{2m^2g}}$, כלומר
+              $z_n=\left[\frac{3\pi}2\left(n-\frac14\right)\right]^{2/3}\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}$.
+          - kind: computation
+            text: >-
+              $E_n=mgz_n$, ו-$mg\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}=\left(\frac{m^3g^3\hbar^2}{2m^2g}\right)^{1/3}=\left(\frac{mg^2\hbar^2}{2}\right)^{1/3}$.
+          - kind: check
+            text: >-
+              יחידות: $\frac{\hbar^2}{m^2g}$ ביחידות $\frac{\mathrm{J^2s^2}}{\mathrm{kg^2\,m\,s^{-2}}}=\mathrm{m^3}$, ולכן $\ell$
+              אורך. ב-$n$ גדול $E_n\propto n^{2/3}$, כמו בכל פוטנציאל לינארי.
+          - kind: result
+            text: >-
+              $\int_0^{z_n}p\,dz=\left(n-\frac14\right)\pi\hbar$, $z_n=\left[\frac{3\pi}{2}\left(n-\frac14\right)\right]^{2/3}\ell$
+              ו-$E_n=\left[\frac{3\pi}{2}\left(n-\frac14\right)\right]^{2/3}\left(\frac{mg^2\hbar^2}{2}\right)^{1/3}$, $n=1,2,\dots$
+        rubric:
+          - text: כותבים פתרון WKB שמתאפס בקיר (סינוס של הפאזה מ-0)
+            weight: 2
+          - text: משתמשים בנוסחת החיבור בנקודת המפנה העליונה עם הסחת פאזה של רבע פאי
+            weight: 3
+          - text: משווים את שני הביטויים ומקבלים n פחות רבע (ולא n ועוד חצי) עם n מ-1
+            weight: 3
+          - text: מחשבים את האינטגרל ומבודדים את z_n ואת E_n, עם בדיקת יחידות
+            weight: 2
+
+      - label: ב
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-9.2-3]
+        prompt: >-
+          נתון $\hbar=1.054572\times10^{-34}\ \mathrm{J\,s}$, $m=1.674927\times10^{-27}\ \mathrm{kg}$, $g=9.81\ \mathrm{m/s^2}$.
+          חשבו את $z_1$ לפי סעיף א. (במיקרומטר, שלוש ספרות משמעותיות)
+        answer: 13.6151373702
+        unit: μm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון. $\ell\approx5.868\ \mathrm{\mu m}$ ו-$\left(\frac{9\pi}8\right)^{2/3}\approx2.3203$, ולכן $z_1\approx13.6\ \mathrm{\mu m}$:
+          רמות קוונטיות בשדה הכובד בגובה של עשרות מיקרומטרים.
+        wrongFeedback: '$z_1=\left(\frac{3\pi}{2}\cdot\frac34\right)^{2/3}\ell$, עם $\ell=\left(\frac{\hbar^2}{2m^2g}\right)^{1/3}$.'
+        commonWrong:
+          - value: 10.3902944413
+            feedback: >-
+              השתמשתם ב-$\frac12$ במקום $\frac34$, כאילו גם המראה נקודת מפנה רכה. ליד המראה $\psi=0$.
+            misconception: MC-c9-half-always
+          - value: 16.4935643265
+            feedback: 'השתמשתם ב-$n\pi\hbar$ (שני קירות). בגובה המרבי יש נקודת מפנה רכה, עם $\frac\pi4$.'
+            misconception: MC-c9-turning-point-node
+
+      - label: ג
+        points: 5
+        type: numeric
+        standalone: false
+        objectives: [OBJ-9.2-3]
+        prompt: >-
+          הפתרון המדויק הוא פונקציית איירי שמתאפסת במראה, ונותן $z_1=a_1\ell$ עם $a_1=2.33811$ (האפס הראשון של $\mathrm{Ai}$).
+          בכמה אחוזים $z_1^{\mathrm{WKB}}$ קטן מהערך המדויק? (באחוזים, מספר חיובי, שלוש ספרות משמעותיות)
+        answer: 0.763720933854
+        unit: '%'
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, כ-$0.764\%$: $\frac{2.33811-2.32025}{2.33811}$. ברמה $n=2$ ($4.0818$ מול $4.0879$) השגיאה כבר $0.15\%$.
+        wrongFeedback: 'חשבו $\frac{a_1-\left(9\pi/8\right)^{2/3}}{a_1}\cdot100$.'
+        commonWrong:
+          - value: 9.48841111669
+            feedback: >-
+              $9.49\%$ היא השגיאה של מצב היסוד של $F|x|$ (מצב זוגי, אפס של $\mathrm{Ai}'$). כאן הקיר בוחר מצב שמתאפס בו:
+              אפס של $\mathrm{Ai}$.
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-9.2-3]
+        qualitative: true
+        prompt: 'נכון או לא נכון: ברמה $n=5$ השגיאה היחסית של WKB גדולה מזו שברמה $n=1$.'
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. ב-$n=5$: $7.9425$ מול $7.9441$, שגיאה של כ-$0.02\%$, קטנה פי כ-37 מזו של $n=1$.
+          - text: נכון
+            feedback: >-
+              המספרים מראים את ההפך: $0.76\%$ ב-$n=1$, $0.15\%$ ב-$n=2$, $0.02\%$ ב-$n=5$.
+            misconception: MC-c9-wkb-worse-at-high-n
+        reasons:
+          - text: 'ככל ש-$n$ גדל יש יותר אורכי גל בין המראה לנקודת המפנה, ואזור הכשל ליד נקודת המפנה הוא חלק קטן יותר'
+            correct: true
+            feedback: 'בדיוק: זה הגבול הקלאסי-למחצה, ועקרון ההתאמה.'
+          - text: 'שגיאות WKB מצטברות לאורך הפאזה, ולכן גדלות עם מספר אורכי הגל'
+            feedback: >-
+              הפאזה נכונה עד תיקונים מסדר $\hbar^2S_2$, שקטנים כשהתנע גדל. השגיאה נקבעת בעיקר ליד נקודת המפנה, ותרומתה
+              היחסית קטנה ב-$n$ גדול.
+            misconception: MC-c9-wkb-worse-at-high-n
+
+  - id: Q-9-exam-2
+    type: exam
+    title: האוסצילטור בקירוב קלאסי-למחצה
+    prompt: >-
+      חלקיק במסה $m$ באוסצילטור הרמוני $V(x)=\frac12m\omega^2x^2$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-9.2-2, OBJ-9.2-3]
+        prompt: >-
+          גזרו את רמות האנרגיה מתנאי בוהר-זומרפלד, והשוו לתוצאה המדויקת. הסבירו מה היה יוצא בלי תיקון החצי.
+        solution:
+          - kind: given
+            text: >-
+              מצב קשור באנרגיה $E$, עם שתי נקודות מפנה רכות $\pm A$, $A=\sqrt{\frac{2E}{m\omega^2}}$.
+          - kind: goal
+            text: '$E_n$ בקירוב WKB, והשוואה ל-$\left(n+\frac12\right)\hbar\omega$.'
+          - kind: idea
+            text: >-
+              תנאי בוהר-זומרפלד לשתי נקודות מפנה רכות; האינטגרל $\int p\,dx$ הוא שטח של חצי אליפסה במרחב הפאזה.
+          - kind: theorem
+            text: >-
+              תנאי בוהר-זומרפלד: $\int_{-A}^Ap\,dx=\left(n+\frac12\right)\pi\hbar$, $n=0,1,2,\dots$, כי כל נקודת מפנה רכה
+              תורמת הסחת פאזה $\frac\pi4$.
+          - kind: computation
+            text: >-
+              $p=\sqrt{2m\left(E-\frac12m\omega^2x^2\right)}=m\omega\sqrt{A^2-x^2}$. בהצבה $x=A\sin\theta$:
+              $\int_{-A}^A\sqrt{A^2-x^2}\,dx=A^2\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=\frac{\pi A^2}2$. לכן
+              $\int_{-A}^Ap\,dx=\frac{\pi m\omega A^2}2=\frac{\pi E}{\omega}$.
+          - kind: step
+            text: '$\frac{\pi E}{\omega}=\left(n+\frac12\right)\pi\hbar$, ולכן $E_n=\left(n+\frac12\right)\hbar\omega$.'
+          - kind: check
+            text: >-
+              זה בדיוק הספקטרום המדויק של שיעורים 7.1 ו-7.2, כולל $E_0=\frac12\hbar\omega$. בלי תיקון החצי היה יוצא
+              $E_n=n\hbar\omega$ ו-$E_0=0$: חלקיק במנוחה בתחתית, בסתירה לעקרון אי-הוודאות.
+          - kind: result
+            text: >-
+              $E_n^{\mathrm{WKB}}=\left(n+\frac12\right)\hbar\omega$, $n=0,1,2,\dots$, זהה לתוצאה המדויקת; תיקון החצי הוא
+              שנותן את אנרגיית האפס.
+        rubric:
+          - text: כותבים את תנאי בוהר-זומרפלד עם n ועוד חצי ומנמקים את החצי בשתי נקודות מפנה רכות
+            weight: 3
+          - text: מחשבים את האינטגרל של p בין נקודות המפנה (פאי E חלקי אומגה)
+            weight: 4
+          - text: מקבלים את הרמות ומשווים לפתרון המדויק
+            weight: 2
+          - text: מסבירים שבלי החצי אנרגיית היסוד אפס, בסתירה לאי-הוודאות
+            weight: 1
+
+      - label: ב
+        points: 5
+        type: expr
+        objectives: [OBJ-9.2-3]
+        prompt: >-
+          כתבו את המשרעת הקלאסית $A_n$ של התנודה באנרגיה $E_n=\left(n+\frac12\right)\hbar\omega$ (בעזרת n, hbar, m, omega).
+        answer: 'sqrt((2*n+1)*hbar/(m*omega))'
+        answerTex: '$A_n=\sqrt{\frac{(2n+1)\hbar}{m\omega}}$'
+        variables: [n, hbar, m, omega]
+        domain: [0.5, 2]
+        correctFeedback: >-
+          נכון. $\frac12m\omega^2A_n^2=\left(n+\frac12\right)\hbar\omega$. ב-$n=0$ זה $\sqrt{\frac{\hbar}{m\omega}}$, רוחב
+          הגאוסיאן של מצב היסוד: אזור הכשל של WKB ליד נקודות המפנה בגודל של כל המערכת.
+        wrongFeedback: 'השוו $\frac12m\omega^2A^2=E_n$ ובודדו את $A$.'
+        commonWrong:
+          - expr: 'sqrt(2*n*hbar/(m*omega))'
+            feedback: 'השתמשתם ב-$E_n=n\hbar\omega$, בלי אנרגיית האפס.'
+            misconception: MC-c9-bs-no-half
+          - expr: 'sqrt((n+1/2)*hbar/(m*omega))'
+            feedback: 'חסר הגורם $2$ מ-$E=\frac12m\omega^2A^2$: $A^2=\frac{2E}{m\omega^2}$.'
+
+      - label: ג
+        points: 5
+        type: numeric
+        objectives: [OBJ-9.1-3]
+        prompt: >-
+          ברמה גבוהה, מהי לפי WKB (בממוצע על כמה אורכי גל) ההסתברות למצוא את החלקיק ב-$|x|<\frac{A_n}{2}$? תשובה
+          מדויקת (למשל בכתיב 2/5 או 1/sqrt(2)).
+        answer: 0.333333333333
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $\frac13$. $|\psi|^2\propto\frac1v\propto\frac1{\sqrt{A^2-x^2}}$, ו-$\frac2\pi\arcsin\frac12=\frac13$: החלקיק
+          מבלה שני שלישים מהזמן בחצי החיצוני של התנודה.
+        wrongFeedback: 'נרמלו $\frac{1}{\sqrt{A^2-x^2}}$ על $[-A,A]$ (האינטגרל $\pi$) וחשבו את האינטגרל על $|x|<\frac A2$.'
+        commonWrong:
+          - value: 0.5
+            feedback: '$\frac12$ מתאים לצפיפות אחידה, כלומר למשרעת WKB קבועה. המשרעת היא $p^{-1/2}$.'
+            misconception: MC-c9-wkb-amplitude-constant
+          - value: 0.666666666667
+            feedback: '$\frac23$ היא ההסתברות להיות בחוץ, שם החלקיק איטי. בפנים הוא מהיר ונמצא פחות.'
+            misconception: MC-c9-density-largest-where-fast
+
+      - label: ד
+        points: 5
+        type: twotier
+        objectives: [OBJ-9.2-1]
+        qualitative: true
+        prompt: >-
+          נכון או לא נכון: מאחר שרמות WKB של האוסצילטור מדויקות, גם פונקציות הגל של WKB
+          $\frac{2C}{\sqrt p}\cos\left(\frac1\hbar\int_x^{A}p\,dx'-\frac\pi4\right)$ הן פונקציות העצמיות המדויקות.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. פונקציית WKB מתבדרת כמו $p^{-1/2}$ בנקודות המפנה, ופונקציות הרמיט של שיעור 7.1 סופיות בכל מקום.
+              הדיוק של הרמות הוא תכונה מיוחדת של הפוטנציאל הריבועי, לא של פונקציות הגל.
+          - text: נכון
+            feedback: >-
+              ב-$x=\pm A$ הנוסחה של WKB אינסופית, ו-$\psi_n$ המדויקת סופית (שיעור 7.1): הן אינן אותה פונקציה.
+            misconception: MC-c9-wkb-valid-at-turning-point
+        reasons:
+          - text: 'ליד נקודות המפנה WKB נשבר; רחוק מהן, ב-$n$ גדול, פונקציית WKB קרובה ל-$\psi_n$, אבל אינה שווה לה'
+            correct: true
+            feedback: >-
+              בדיוק. רמות נכונות אינן מבטיחות פונקציות נכונות: התנאי על הפאזה הכוללת יכול להתקיים גם כשהצורה המקומית
+              שגויה.
+          - text: 'תנאי הקוונטיזציה נגזר מפונקציות הגל, ולכן אם הוא מדויק גם הן מדויקות'
+            feedback: >-
+              התנאי משתמש רק בפאזה הכוללת בין נקודות המפנה. ליד נקודות המפנה עצמן משתמשים בפונקציית איירי ולא ב-WKB.
+            misconception: MC-c9-wkb-valid-at-turning-point
+          - text: 'פונקציות הגל של WKB שוות לאפס בנקודות המפנה, כמו פונקציות הגל המדויקות'
+            feedback: >-
+              אף אחת מהן אינה מתאפסת שם: הפונקציה המדויקת שונה מאפס, ונוסחת WKB מתבדרת.
+            misconception: MC-c9-turning-point-node
+
+  - id: Q-9-exam-3
+    type: exam
+    title: דעיכת אלפא במודל של גאמוב
+    prompt: >-
+      חלקיק אלפא במסה $m$ (מטען $2e$) כלוא בגרעין ברדיוס $R$ באנרגיה $E$. מחוץ לגרעין הוא רואה את דחיית הקולון של
+      גרעין הבת (מטען $Ze$), $V(r)=\frac{2Zke^2}{r}$, ונקודת המפנה החיצונית היא $b=\frac{2Zke^2}{E}$. נתון
+      $ke^2=1.439964\ \mathrm{MeV\,fm}$, $\hbar c=197.327\ \mathrm{MeV\,fm}$, $mc^2=3727.38\ \mathrm{MeV}$.
+    parts:
+      - label: א
+        points: 10
+        type: open
+        objectives: [OBJ-9.3-1, OBJ-9.3-2]
+        prompt: >-
+          הראו שבקירוב WKB $T\approx e^{-2\gamma}$ עם
+          $$\gamma=\frac{\sqrt{2mE}}{\hbar}\left[b\arccos\sqrt{\frac Rb}-\sqrt{R(b-R)}\right],$$
+          ושכאשר $R\ll b$, $\gamma\approx K_1\frac{Z}{\sqrt E}-K_2\sqrt{ZR}$. מצאו את $K_1$ ואת $K_2$, והסיקו את חוק
+          גייגר-נאטל.
+        solution:
+          - kind: given
+            text: >-
+              $V(r)=\frac{2Zke^2}{r}$ ב-$r>R$, $E<V(R)$, ונקודות המפנה של המחסום הן $R$ ו-$b=\frac{2Zke^2}E$.
+          - kind: goal
+            text: >-
+              $\gamma$ בצורה סגורה, הקירוב ל-$R\ll b$ עם $K_1,K_2$, ו-$\ln\tau$ לינארי ב-$\frac Z{\sqrt E}$.
+          - kind: idea
+            text: >-
+              מקדם המנהור של WKB הוא $e^{-2\gamma}$, ואת $\gamma$ מחשבים בהצבה $r=b\sin^2\theta$. זמן החיים הוא הזמן בין
+              פגיעות בשפת הגרעין חלקי $T$.
+          - kind: theorem
+            text: >-
+              מקדם המעבר בקירוב WKB דרך מחסום עבה: $T\approx e^{-2\gamma}$, $\gamma=\frac1\hbar\int_R^b\sqrt{2m(V(r)-E)}\,dr$.
+          - kind: computation
+            text: >-
+              $\sqrt{2m(V-E)}=\sqrt{2mE}\sqrt{\frac br-1}$. עם $r=b\sin^2\theta$: $dr=2b\sin\theta\cos\theta\,d\theta$
+              ו-$\sqrt{\frac br-1}=\frac{\cos\theta}{\sin\theta}$, ולכן
+              $\int_R^b\sqrt{\frac br-1}\,dr=2b\int_{\theta_0}^{\pi/2}\cos^2\theta\,d\theta=b\big[\theta+\sin\theta\cos\theta\big]_{\theta_0}^{\pi/2}$,
+              כאשר $\sin\theta_0=\sqrt{R/b}$.
+          - kind: computation
+            text: >-
+              $b\left(\frac\pi2-\theta_0\right)-b\sin\theta_0\cos\theta_0=b\arccos\sqrt{\frac Rb}-\sqrt{R(b-R)}$, ומכאן
+              הנוסחה ל-$\gamma$.
+          - kind: step
+            text: >-
+              כש-$R\ll b$: $\arccos\sqrt x\approx\frac\pi2-\sqrt x$ ו-$\sqrt{R(b-R)}\approx\sqrt{Rb}$, ולכן
+              $\gamma\approx\frac{\sqrt{2mE}}{\hbar}\left(\frac{\pi b}{2}-2\sqrt{Rb}\right)$. הצבת $b=\frac{2Zke^2}E$ נותנת
+              $\gamma\approx K_1\frac Z{\sqrt E}-K_2\sqrt{ZR}$ עם $K_1=\frac{\pi ke^2\sqrt{2m}}{\hbar}$ ו-$K_2=\frac{4\sqrt{mke^2}}{\hbar}$.
+          - kind: computation
+            text: >-
+              במספרים: $K_1=\frac{\pi\cdot1.44\cdot\sqrt{2\cdot3727.38}}{197.327}\approx1.979\ \mathrm{MeV^{1/2}}$
+              ו-$K_2=\frac{4\sqrt{3727.38\cdot1.44}}{197.327}\approx1.485\ \mathrm{fm^{-1/2}}$.
+          - kind: step
+            text: >-
+              החלקיק פוגע בשפה פעם ב-$\frac{2R}v$, ולכן $\tau\approx\frac{2R}{v}e^{2\gamma}$ ו-$\ln\tau\approx\ln\frac{2R}v-2K_2\sqrt{ZR}+2K_1\frac Z{\sqrt E}$.
+              שני האיברים הראשונים משתנים לאט בין פולטים, ולכן $\ln\tau$ לינארי בקירוב ב-$\frac{Z}{\sqrt E}$.
+          - kind: check
+            text: >-
+              יחידות: $ke^2$ אנרגיה כפול אורך, $\sqrt{m/E}$ זמן חלקי אורך ו-$\hbar$ אנרגיה כפול זמן, ולכן $K_1\frac Z{\sqrt E}$
+              חסר ממד. בגבול $R\to0$ מתקבל $2\gamma=\frac{\pi\cdot2Zke^2}{\hbar}\sqrt{\frac{2m}E}$, תוצאת מחסום הקולון המלא.
+          - kind: result
+            text: >-
+              $\gamma=\frac{\sqrt{2mE}}{\hbar}\left[b\arccos\sqrt{\frac Rb}-\sqrt{R(b-R)}\right]\approx K_1\frac{Z}{\sqrt E}-K_2\sqrt{ZR}$,
+              $K_1\approx1.979\ \mathrm{MeV^{1/2}}$, $K_2\approx1.485\ \mathrm{fm^{-1/2}}$, ו-$\ln\tau\approx\mathrm{const}+2K_1\frac{Z}{\sqrt E}$:
+              חוק גייגר-נאטל.
+        rubric:
+          - text: כותבים את מקדם WKB עם המעריך 2 גמא והאינטגרל מ-R עד b
+            weight: 2
+          - text: מבצעים את ההצבה ומגיעים לצורה הסגורה עם ארק-קוסינוס
+            weight: 3
+          - text: מקרבים ל-R קטן ומזהים את K1 ואת K2
+            weight: 3
+          - text: כותבים את זמן החיים כזמן בין פגיעות חלקי T ומסיקים ש-ln τ לינארי ב-Z חלקי שורש E
+            weight: 2
+
+      - label: ב
+        points: 5
+        type: numeric
+        objectives: [OBJ-9.3-2]
+        prompt: >-
+          לפולט עם $Z=82$ ואנרגיית אלפא $E=8.78\ \mathrm{MeV}$, מהי נקודת המפנה החיצונית $b$? (ב-fm, שלוש ספרות משמעותיות)
+        answer: 26.8968218679
+        unit: fm
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, $b=\frac{2\cdot82\cdot1.44}{8.78}\ \mathrm{fm}\approx26.9\ \mathrm{fm}$, פי כ-$3.8$ מרדיוס גרעין של כ-$7\ \mathrm{fm}$.
+        wrongFeedback: '$V(b)=E$: $b=\frac{2Zke^2}{E}$.'
+        commonWrong:
+          - value: 13.4484109339
+            feedback: 'חסר הגורם $2$: מטען האלפא $2e$.'
+
+      - label: ג
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-9.3-3, OBJ-9.3-2]
+        prompt: >-
+          שני פולטים: (1) $Z=82$, $E=8.78\ \mathrm{MeV}$, $R=7.1\ \mathrm{fm}$; (2) $Z=90$, $E=4.20\ \mathrm{MeV}$,
+          $R=7.4\ \mathrm{fm}$. בעזרת $\tau=\frac{2R}{v}e^{2\gamma}$, עם $v=c\sqrt{2E/mc^2}$ ו-$\gamma$ המדויק של סעיף א,
+          חשבו את $\log_{10}\frac{\tau_2}{\tau_1}$. (שלוש ספרות משמעותיות)
+        answer: 25.1860048363
+        tolerance: 0.005
+        correctFeedback: >-
+          נכון, כ-$25.2$. $2\gamma_1\approx41.18$ ו-$2\gamma_2\approx98.76$; היחס בין הגורמים $\frac{2R}{v}$ תורם רק $0.18$ ללוגריתם.
+          הבדל של פי שניים באנרגיה נותן 25 סדרי גודל בזמן החיים. אלה בקירוב $^{212}\mathrm{Po}$ ו-$^{238}\mathrm{U}$, שזמני
+          מחצית החיים הנמדדים שלהם $294\ \mathrm{ns}$ ו-$4.46\times10^9$ שנים: יחס של כ-$10^{23.7}$.
+        wrongFeedback: >-
+          חשבו את $b$, את $\gamma$ ואת $v$ לכל פולט; $\log_{10}\frac{\tau_2}{\tau_1}=\log_{10}\frac{R_2v_1}{R_1v_2}+\frac{2(\gamma_2-\gamma_1)}{\ln10}$.
+        commonWrong:
+          - value: 12.68205041
+            feedback: '$\tau\propto e^{2\gamma}$, לא $e^{\gamma}$: חסר הגורם $2$ במעריך.'
+            misconception: MC-c9-tunnel-exponent-no-2
+          - value: 0.320245225508
+            feedback: >-
+              $\log_{10}\frac{8.78}{4.20}$ מניח $\tau\propto\frac1E$. התלות אקספוננציאלית ב-$\frac{Z}{\sqrt E}$.
+            misconception: MC-c9-gamow-energy-weak
+
+      - label: ד
+        points: 4
+        type: twotier
+        objectives: [OBJ-9.3-2]
+        qualitative: true
+        prompt: >-
+          נכון או לא נכון: המודל נותן יחס של $10^{25.2}$ והמדידה כ-$10^{23.7}$, פי $30$ בערך, ולכן המודל של גאמוב אינו
+          מסביר את חוק גייגר-נאטל.
+        choices:
+          - text: לא נכון
+            correct: true
+            feedback: >-
+              נכון. המודל מסביר יחס של כ-24 סדרי גודל מתוך עיקרון אחד, מנהור, והסטייה היא כ-$6\%$ במעריך: $\ln10^{1.5}\approx3.5$
+              מתוך $2(\gamma_2-\gamma_1)\approx57.6$.
+          - text: נכון
+            feedback: >-
+              הסטייה קטנה ביחס לגודל האפקט: כ-$6\%$ במעריך. מודל שבו $\tau$ תלוי חזקתית ב-$E$ היה טועה ב-23 סדרי גודל.
+            misconception: MC-c9-gamow-energy-weak
+        reasons:
+          - text: 'זמן החיים אקספוננציאלי ב-$2\gamma$, ולכן שגיאה קטנה ב-$\gamma$ (למשל ב-$R$) נעשית גורם גדול ב-$\tau$'
+            correct: true
+            feedback: >-
+              בדיוק. החוק הוא על $\ln\tau$, והמודל נותן את השיפוע שלו כמעט נכון; הגורם שלפני המעריך ($R$, ההסתברות שהאלפא
+              קיים בגרעין) הוא שמכויל פחות טוב.
+          - text: 'מודל נכון חייב לתת את זמני החיים בדיוק של אחוזים'
+            feedback: >-
+              כשהתוצאה היא $e^{2\gamma}$ עם $2\gamma\approx100$, דיוק של אחוז ב-$\gamma$ הוא גורם $e^{1}$ ב-$\tau$. מודל
+              כזה נבחן לפי $\ln\tau$.
+            misconception: MC-c9-gamow-energy-weak

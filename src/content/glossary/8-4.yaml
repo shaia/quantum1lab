@@ -1,0 +1,45 @@
+# Terms first defined in lesson 8.4 (measurement on a subsystem and the density matrix; enrichment).
+- id: density-matrix
+  term: מטריצת צפיפות
+  en: density matrix
+  symbol: '\hat\rho=\sum_k p_k\ket{\psi_k}\bra{\psi_k}'
+  definition: >-
+    אופרטור הרמיטי, אי-שלילי ובעקבה $1$ שמתאר מצב, גם כשהוא ערבוב: $\hat\rho=\sum_kp_k\ket{\psi_k}\bra{\psi_k}$ עם
+    $p_k\ge0$, $\sum_kp_k=1$. ערך התצפית של $\hat A$ הוא $\mathrm{Tr}(\hat\rho\hat A)$. למצב $\ket{\psi}$ מתאימה
+    $\hat\rho=\ket{\psi}\bra{\psi}$.
+  reject: []
+  lesson: '8.4'
+- id: partial-trace
+  term: עקבה חלקית
+  en: partial trace
+  symbol: '\mathrm{Tr}_B'
+  definition: >-
+    הפעולה שמקבלת אופרטור על $\mathcal H_A\otimes\mathcal H_B$ ומחזירה אופרטור על $\mathcal H_A$ בסכימה על בסיס של B
+    בלבד: $\braket{i|\mathrm{Tr}_B\hat\rho|j}=\sum_b\braket{i\,b|\hat\rho|j\,b}$. היא מוגדרת כך שלכל $\hat A$
+    מתקיים $\mathrm{Tr}\big(\hat\rho\,(\hat A\otimes\hat 1)\big)=\mathrm{Tr}\big((\mathrm{Tr}_B\hat\rho)\hat A\big)$.
+  reject: ['עקיבה חלקית', 'טרייס חלקי']
+  lesson: '8.4'
+- id: reduced-density-matrix
+  term: מטריצת צפיפות מצומצמת
+  en: reduced density matrix
+  symbol: '\hat\rho_A=\mathrm{Tr}_B\hat\rho'
+  definition: >-
+    מטריצת הצפיפות של תת-מערכת אחת, $\hat\rho_A=\mathrm{Tr}_B\hat\rho$. היא נותנת את כל ההסתברויות של מדידות על A לבד.
+    למצב טהור $\sum_{ij}c_{ij}\ket{ij}$ עם מטריצת מקדמים $C$, $\rho_A=CC^\dagger$.
+  reject: []
+  lesson: '8.4'
+- id: pure-state
+  term: מצב טהור
+  en: pure state
+  definition: >-
+    מצב שאפשר לתאר בקט אחד, $\hat\rho=\ket{\psi}\bra{\psi}$. מבחן: $\hat\rho^2=\hat\rho$, או $\mathrm{Tr}\,\hat\rho^2=1$.
+  reject: []
+  lesson: '8.4'
+- id: mixed-state
+  term: מצב מעורב
+  en: mixed state
+  definition: >-
+    מצב שאין לו קט, רק מטריצת צפיפות עם $\mathrm{Tr}\,\hat\rho^2<1$: ערבוב סטטיסטי של מצבים, או תת-מערכת של מצב שזור.
+    לקיוביט $\hat\rho=\frac12(\hat 1+\vec r\cdot\vec\sigma)$ עם $|\vec r|<1$, ו-$\mathrm{Tr}\,\hat\rho^2=\frac{1+|\vec r|^2}{2}$.
+  reject: []
+  lesson: '8.4'

@@ -1,0 +1,81 @@
+# Terms first defined in lesson 2.1 (state vectors and Dirac notation).
+- id: state-space
+  term: מרחב מצבים
+  en: state space
+  definition: >-
+    המרחב הווקטורי המרוכב שבו חיים המצבים של מערכת קוונטית: כל מצב הוא וקטור (קט) בו, וצירוף לינארי של מצבים
+    הוא שוב מצב. למערכת עם שתי אפשרויות בסיסיות זה $\mathbb{C}^2$, ולחלקיק על קו זה מרחב של פונקציות.
+  reject: []
+  lesson: '2.1'
+- id: hilbert-space
+  term: מרחב הילברט
+  en: Hilbert space
+  symbol: '\mathcal{H}'
+  definition: >-
+    מרחב וקטורי מרוכב עם מכפלה פנימית, שלם ביחס לנורמה שהיא מגדירה (כל סדרת קושי מתכנסת). כל מרחב סוף-ממדי עם
+    מכפלה פנימית, כמו $\mathbb{C}^n$, הוא מרחב הילברט; מרחב המצבים של מכניקת הקוונטים הוא מרחב הילברט.
+  reject: []
+  lesson: '2.1'
+- id: ket
+  term: קט
+  en: ket
+  symbol: '\ket{\psi}'
+  definition: >-
+    הסימון של דיראק לווקטור במרחב המצבים: $\ket{\psi}$. ב-$\mathbb{C}^n$ קט הוא וקטור עמודה של $n$ מספרים מרוכבים.
+  reject: []
+  lesson: '2.1'
+- id: bra
+  term: ברא
+  en: bra
+  symbol: '\bra{\phi}'
+  definition: >-
+    לכל קט $\ket{\phi}$ מתאים ברא $\bra{\phi}$: הפונקציונל הלינארי ששולח כל קט $\ket{\psi}$ למספר $\braket{\phi|\psi}$.
+    ב-$\mathbb{C}^n$ הברא הוא וקטור השורה של הצמודים המרוכבים של רכיבי הקט, $\bra{\phi}=(\phi_1^*,\dots,\phi_n^*)$. לקט
+    $c\ket{\phi}$ מתאים הברא $c^*\bra{\phi}$.
+  reject: []
+  lesson: '2.1'
+- id: inner-product
+  term: מכפלה פנימית
+  en: inner product
+  symbol: '\braket{\phi|\psi}'
+  definition: >-
+    מספר מרוכב $\braket{\phi|\psi}$ לכל זוג קטים, לינארי בקט, עם $\braket{\psi|\phi}=\braket{\phi|\psi}^*$ ו-
+    $\braket{\psi|\psi}>0$ לכל $\ket{\psi}\neq0$. מכאן שהיא אנטי-לינארית בברא: $\braket{c\phi|\psi}=c^*\braket{\phi|\psi}$.
+    ב-$\mathbb{C}^n$: $\braket{\phi|\psi}=\sum_k\phi_k^*\psi_k$.
+  reject: []
+  lesson: '2.1'
+- id: norm
+  term: נורמה
+  en: norm
+  symbol: '\lVert\psi\rVert=\sqrt{\braket{\psi|\psi}}'
+  definition: >-
+    האורך של קט: $\lVert\psi\rVert=\sqrt{\braket{\psi|\psi}}$. ב-$\mathbb{C}^n$ זה $\sqrt{\sum_k|\psi_k|^2}$, עם ערך
+    מוחלט ולא ריבוע של מספר מרוכב.
+  reject: []
+  lesson: '2.1'
+- id: normalised-state
+  term: מצב מנורמל
+  en: normalised state
+  definition: >-
+    קט שהנורמה שלו $1$: $\braket{\psi|\psi}=1$. מכל קט שאינו אפס מקבלים מצב מנורמל בחלוקה בנורמה,
+    $\ket{\psi}/\lVert\psi\rVert$; המצב המנורמל נקבע כך עד כדי פאזה גלובלית $e^{i\alpha}$.
+  reject: []
+  lesson: '2.1'
+- id: orthogonal
+  term: אורתוגונליים
+  en: orthogonal
+  symbol: '\braket{\phi|\psi}=0'
+  definition: >-
+    שני קטים שהמכפלה הפנימית שלהם אפס: $\braket{\phi|\psi}=0$. במרחב מרוכב התנאי כולל את הצמוד: $\begin{pmatrix}1\\ i\end{pmatrix}$
+    ו-$\begin{pmatrix}1\\ -i\end{pmatrix}$ אורתוגונליים.
+  reject: ['אורטוגונליים']
+  lesson: '2.1'
+- id: cauchy-schwarz-inequality
+  term: אי-שוויון קושי-שוורץ
+  en: Cauchy–Schwarz inequality
+  symbol: '|\braket{\phi|\psi}|\le\lVert\phi\rVert\,\lVert\psi\rVert'
+  definition: >-
+    לכל שני קטים $|\braket{\phi|\psi}|\le\lVert\phi\rVert\,\lVert\psi\rVert$, ושוויון מתקיים בדיוק כשהם תלויים לינארית
+    ($\ket{\psi}=c\ket{\phi}$ או $\ket{\phi}=0$). ממנו נובע, בשיעור 3.3, אי-שוויון אי-הוודאות.
+  reject: ['אי שוויון קושי שוורץ']
+  lesson: '2.1'

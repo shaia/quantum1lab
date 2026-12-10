@@ -1,0 +1,99 @@
+# Misconceptions first detected in lesson 3.2 (expectation value and spread; spin one half).
+- id: MC-c3-expectation-is-outcome
+  title: חושבים שערך התצפית הוא ערך שיכול לצאת במדידה בודדת
+  belief: >-
+    אם $\langle\hat S_z\rangle=0.3\,\hbar$, אז מדידה בודדת של $\hat S_z$ יכולה לתת $0.3\,\hbar$; או שהתוצאה
+    הסבירה ביותר היא ערך התצפית.
+  truth: >-
+    מדידה בודדת נותנת תמיד ערך עצמי ($\pm\tfrac\hbar2$ לספין חצי). ערך התצפית
+    $\langle\hat A\rangle=\sum_a a\,P(a)=\braket{\psi|\hat A|\psi}$ הוא הממוצע של תוצאות מדידות רבות על עותקים
+    זהים, ובדרך כלל אינו ערך עצמי.
+  remedy: { lesson: '3.2', label: 'ערך תצפית כממוצע' }
+
+- id: MC-c3-expectation-unweighted-mean
+  title: מחשבים ערך תצפית כממוצע פשוט של הערכים העצמיים, בלי לשקלל לפי ההסתברויות במצב
+  belief: >-
+    ל-$\hat H$ עם הרמות $1,2,3\ \mathrm{eV}$ ערך התצפית הוא $2\ \mathrm{eV}$, הממוצע של הרמות, ולספין חצי
+    $\langle\hat S_z\rangle=0$, הממוצע של $\pm\tfrac\hbar2$, בכל מצב.
+  truth: >-
+    $\langle\hat A\rangle=\sum_a a\,P(a)$, וההסתברויות $P(a)$ נקבעות על ידי המצב. ממוצע פשוט של הערכים העצמיים
+    נכון רק כשכל התוצאות שוות הסתברות; במצב $\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$, למשל,
+    $\langle\hat S_z\rangle=\tfrac\hbar2\cdot\tfrac{9}{25}-\tfrac\hbar2\cdot\tfrac{16}{25}=-0.14\,\hbar$.
+  remedy: { lesson: '3.2', label: 'ערך תצפית כממוצע משוקלל' }
+
+- id: MC-c3-variance-formula
+  title: טועים בנוסחת אי-הוודאות, שוכחים את השורש או מחסרים שורשים
+  belief: >-
+    $\Delta A=\langle\hat A^2\rangle-\langle\hat A\rangle^2$, או $\Delta A=\sqrt{\langle\hat A^2\rangle}-\langle\hat A\rangle$.
+  truth: >-
+    $\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}$: השורש של השונות, באותן יחידות כמו $A$. מחסרים
+    לפני שמוציאים שורש.
+  remedy: { lesson: '3.2', label: 'אי-ודאות כסטיית תקן' }
+
+- id: MC-c3-spin-missing-hbar-half
+  title: שוכחים את הגורם חצי כפול h-bar בין אופרטורי הספין למטריצות פאולי
+  belief: >-
+    $\hat S_z=\sigma_z$, ולכן הערכים של הספין הם $\pm1$ או $\pm\hbar$.
+  truth: >-
+    $\hat S_i=\frac\hbar2\sigma_i$. הערכים העצמיים של $\sigma_i$ הם $\pm1$, ולכן של $\hat S_i$ הם $\pm\tfrac\hbar2$, וכל
+    ערך תצפית של ספין הוא $\tfrac\hbar2$ כפול ערך התצפית של מטריצת פאולי.
+  remedy: { lesson: '3.2', label: 'מטריצות פאולי ואופרטורי הספין' }
+
+- id: MC-c3-spin-full-angle
+  title: כותבים את מצב הספין בכיוון שזוויתו אלפא עם הזווית המלאה במקום חצי הזווית
+  belief: >-
+    $\ket{+_{\hat n}}=\cos\alpha\ket{+}+\sin\alpha\ket{-}$, ולכן $P(+_{\hat n})=\cos^2\alpha$.
+  truth: >-
+    $\ket{+_{\hat n}}=\cos\frac\alpha2\ket{+}+e^{i\varphi}\sin\frac\alpha2\ket{-}$. בדיקה: ב-$\alpha=\pi$ צריך לקבל את
+    $\ket{-}$, ו-$\cos\pi\ket{+}=-\ket{+}$ אינו כזה. הזווית על ספירת בלוך כפולה מהזווית שבין הווקטורים במרחב
+    המצבים.
+  remedy: { lesson: '3.2', label: 'ספין בכיוון כלשהו' }
+
+- id: MC-c3-perpendicular-axes-orthogonal
+  title: חושבים שמצבי ספין בכיוונים ניצבים במרחב הם מצבים אורתוגונליים
+  belief: >-
+    $\ket{+_x}$ ו-$\ket{+}$ אורתוגונליים, כי ציר x ניצב לציר z.
+  truth: >-
+    $|\braket{+|+_x}|^2=\tfrac12$. במרחב המצבים של ספין חצי אורתוגונליים רק מצבים בכיוונים מנוגדים, כמו
+    $\ket{+_{\hat n}}$ ו-$\ket{-_{\hat n}}$. ניצב במרחב הוא זווית של $90^\circ$ על ספירת בלוך, וזווית של $45^\circ$ בין
+    הווקטורים.
+  remedy: { lesson: '3.2', label: 'ספירת בלוך' }
+
+- id: MC-c3-spin-classical-vector
+  title: חושבים שהספין הוא וקטור קלאסי, ושמדידה בכיוון כלשהו נותנת את ההיטל שלו על הכיוון
+  belief: >-
+    לספין שמצביע ב-$+z$, מדידה בכיוון שזוויתו $\alpha$ מ-z תיתן $\tfrac\hbar2\cos\alpha$.
+  truth: >-
+    לכל כיוון $\hat n$ לאופרטור $\hat n\cdot\hat{\vec S}$ יש ערכים עצמיים $\pm\tfrac\hbar2$ בלבד. מה שתלוי בזווית
+    הוא ההסתברות, $P(+_{\hat n})=\cos^2\frac\alpha2$, וערך התצפית $\tfrac\hbar2\cos\alpha$ הוא ממוצע ולא תוצאה.
+  remedy: { lesson: '3.2', label: 'ספין בכיוון כלשהו' }
+
+- id: MC-c3-spin-components-commute
+  title: חושבים שרכיבי הספין מתחלפים, כמו רכיבים של וקטור קלאסי
+  belief: >-
+    $\hat S_x\hat S_y=\hat S_y\hat S_x$, ולכן אפשר לדעת את שני הרכיבים בבת אחת.
+  truth: >-
+    $[\hat S_x,\hat S_y]=i\hbar\hat S_z$ (מ-$\sigma_x\sigma_y=i\sigma_z=-\sigma_y\sigma_x$). מטריצות פאולי
+    שונות נוגדות-חילוף, ואין מצב שהוא מצב עצמי של שני רכיבים שונים של ספין חצי.
+  remedy: { lesson: '3.2', label: 'מטריצות פאולי' }
+
+- id: MC-c3-relative-phase-irrelevant
+  title: חושבים שגם פאזה יחסית בין רכיבים אינה משנה דבר
+  belief: >-
+    $\tfrac35\ket{+}+\tfrac45\ket{-}$ ו-$\tfrac35\ket{+}+\tfrac{4i}{5}\ket{-}$ הם אותו מצב, כי לרכיבים יש אותם
+    ערכים מוחלטים.
+  truth: >-
+    לשני המצבים אותן הסתברויות של $\hat S_z$, אבל $\langle\hat S_x\rangle=0.48\,\hbar$ בראשון ו-$0$ בשני. פאזה
+    יחסית קובעת את הכיוון על ספירת בלוך ומשנה את ההסתברויות של גדלים שאינם מתחלפים עם $\hat S_z$; רק פאזה
+    גלובלית אינה משנה דבר.
+  remedy: { lesson: '3.2', label: 'פאזה יחסית ומדידה בבסיס אחר' }
+
+- id: MC-c3-superposition-is-mixture
+  title: חושבים שצירוף של שני מצבים הוא ערבוב, כאילו המערכת באחד מהם ואנחנו לא יודעים באיזה
+  belief: >-
+    $\frac{\ket{+}+\ket{-}}{\sqrt2}$ פירושו שחצי מהחלקיקים במצב $\ket{+}$ וחצי במצב $\ket{-}$.
+  truth: >-
+    הצירוף הוא מצב אחד מוגדר: $\ket{+_x}$. במדידת $\hat S_x$ הוא נותן $+\tfrac\hbar2$ בוודאות, וערבוב חצי-חצי
+    של $\ket{+}$ ו-$\ket{-}$ נותן כל תוצאה בהסתברות $\tfrac12$. בערבוב מחברים הסתברויות; בצירוף מחברים
+    אמפליטודות, והפאזה היחסית ביניהן נמדדת.
+  remedy: { lesson: '3.2', label: 'צירוף מול ערבוב סטטיסטי' }

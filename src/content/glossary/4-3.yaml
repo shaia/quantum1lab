@@ -1,0 +1,46 @@
+# Terms first defined in lesson 4.3 (the free particle and wave packets).
+- id: free-particle
+  term: חלקיק חופשי
+  en: free particle
+  symbol: '\hat H=\frac{\hat p^2}{2m}'
+  definition: >-
+    חלקיק שלא פועל עליו כוח: $V=0$ ו-$\hat H=\frac{\hat p^2}{2m}$. הגלים המישוריים $e^{i(kx-\omega t)}$ עם
+    $\omega=\frac{\hbar k^2}{2m}$ פותרים את משוואת שרדינגר, וכל מצב פיסיקלי הוא צירוף רציף שלהם.
+  reject: []
+  lesson: '4.3'
+- id: wave-packet
+  term: חבילת גלים
+  en: wave packet
+  definition: >-
+    צירוף רציף של גלים מישוריים, $\psi(x,t)=\frac{1}{\sqrt{2\pi\hbar}}\int\varphi(p)\,e^{i(px-Et)/\hbar}\,dp$, עם
+    $\varphi$ מרוכזת סביב $p_0$: פונקציית גל מנורמלת ומרוכזת במקום ובתנע, שמרכזה נע במהירות החבורה.
+  reject: []
+  lesson: '4.3'
+- id: phase-velocity
+  term: מהירות פאזה
+  en: phase velocity
+  symbol: 'v_{ph}=\frac{\omega}{k}'
+  definition: >-
+    המהירות של נקודה בפאזה קבועה בגל מישורי $e^{i(kx-\omega t)}$: $v_{ph}=\frac{\omega}{k}$. לחלקיק חופשי
+    $v_{ph}=\frac{\hbar k}{2m}=\frac{p}{2m}$, חצי מהמהירות הקלאסית.
+  reject: []
+  lesson: '4.3'
+- id: group-velocity
+  term: מהירות חבורה
+  en: group velocity
+  symbol: 'v_g=\frac{d\omega}{dk}'
+  definition: >-
+    המהירות של המעטפת של חבילת גלים: $v_g=\frac{d\omega}{dk}$ במרכז החבילה. לחלקיק חופשי $v_g=\frac{\hbar k_0}{m}=\frac{p_0}{m}$,
+    המהירות הקלאסית.
+  reject: ['מהירות קבוצה']
+  lesson: '4.3'
+- id: wave-packet-spreading
+  term: התפשטות חבילת גלים
+  en: spreading of a wave packet
+  symbol: '\sigma(t)=\sigma\sqrt{1+(t/\tau)^2}'
+  definition: >-
+    הגידול של $\Delta x$ עם הזמן בחבילה חופשית, כי רכיבי תנע שונים נעים במהירויות שונות. לחבילה גאוסית ברוחב
+    התחלתי $\sigma$: $\sigma(t)=\sigma\sqrt{1+(t/\tau)^2}$, עם זמן ההתפשטות $\tau=\frac{2m\sigma^2}{\hbar}$; $\Delta p$ אינו
+    משתנה.
+  reject: []
+  lesson: '4.3'

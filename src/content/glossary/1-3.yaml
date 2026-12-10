@@ -1,0 +1,35 @@
+# Terms first defined in lesson 1.3 (the atomic spectrum and the Bohr model).
+- id: rydberg-formula
+  term: נוסחת רידברג
+  en: Rydberg formula
+  symbol: '\frac1\lambda=R\left(\frac1{n_1^2}-\frac1{n_2^2}\right)'
+  definition: >-
+    אורכי הגל של קווי הפליטה של המימן: $\frac1\lambda=R\left(\frac{1}{n_1^2}-\frac{1}{n_2^2}\right)$ עם $n_2>n_1\ge1$
+    שלמים. $n_1=1$ סדרת לימן (אולטרה-סגול), $n_1=2$ סדרת באלמר (נראה). בהזנחת תנועת הגרעין $hcR=13.6057\ \mathrm{eV}$.
+  reject: []
+  lesson: '1.3'
+- id: bohr-model
+  term: מודל בוהר
+  en: Bohr model
+  definition: >-
+    מודל המימן של בוהר (1913): האלקטרון נע במסלולים מעגליים שבהם התנע הזוויתי הוא $mvr=n\hbar$, אינו קורן במסלולים אלה,
+    ופולט או בולע פוטון $h\nu=E_{n_2}-E_{n_1}$ במעבר ביניהם. נותן $E_n=-\frac{13.6057\ \mathrm{eV}}{n^2}$ ו-$r_n=n^2a_0$.
+  reject: []
+  lesson: '1.3'
+- id: bohr-radius
+  term: רדיוס בוהר
+  en: Bohr radius
+  symbol: 'a_0'
+  definition: >-
+    רדיוס המסלול $n=1$ במודל בוהר: $a_0=\frac{\hbar^2}{m_e k}$ עם $k=\frac{e^2}{4\pi\varepsilon_0}$, כלומר
+    $a_0=0.0529177\ \mathrm{nm}$. סקלת האורך של האטום.
+  reject: []
+  lesson: '1.3'
+- id: franck-hertz-experiment
+  term: ניסוי פרנק-הרץ
+  en: Franck–Hertz experiment
+  definition: >-
+    ניסוי (1914) שבו אלקטרונים מואצים דרך אדי כספית: הזרם יורד בכל פעם שהמתח המאיץ עולה בכ-$4.9\ \mathrm{V}$, כי
+    האלקטרונים מאבדים בדיוק $4.9\ \mathrm{eV}$ בהתנגשות לא אלסטית. עדות לרמות אנרגיה בדידות בלי מדידת אור.
+  reject: ['פרנק הרץ']
+  lesson: '1.3'

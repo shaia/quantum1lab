@@ -1,0 +1,427 @@
+# Lesson 3.3 — the uncertainty principle.
+# Objectives (src/course.ts):
+#   OBJ-3.3-1  prove Robertson's general uncertainty inequality from the Cauchy-Schwarz inequality
+#   OBJ-3.3-2  explain why non-commuting observables cannot be measured jointly, and what can be fixed simultaneously
+#   OBJ-3.3-3  check the inequality in concrete spin-1/2 states and identify the states that reach equality
+# [S_x,S_y] = i hbar S_z and cyclic, so Delta S_x Delta S_y >= (hbar/2)|<S_z>|.
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.3-robertson-statement
+    type: mc
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      $\hat A,\hat B$ גדלים נצפים ו-$\ket\psi$ מצב מנורמל. מהו אי-שוויון אי-הוודאות של רוברטסון?
+    choices:
+      - text: '$\Delta A\,\Delta B\ge\tfrac12\left|\braket{\psi|[\hat A,\hat B]|\psi}\right|$'
+        correct: true
+        feedback: >-
+          נכון. החסם הוא ערך תצפית של המחליף במצב הנתון, ולכן הוא תלוי במצב. לרכיבי ספין:
+          $\Delta S_x\Delta S_y\ge\tfrac\hbar2|\langle\hat S_z\rangle|$.
+      - text: '$\Delta A\,\Delta B\ge\tfrac\hbar2$ לכל שני גדלים שאינם מתחלפים'
+        feedback: >-
+          $\tfrac\hbar2$ אינו חסם כללי: ל-$\hat S_x,\hat S_y$ במצב $\ket{+_x}$ מתקיים $\Delta S_x=0$, ולכן המכפלה $0$.
+          החסם הוא $\tfrac12|\langle[\hat A,\hat B]\rangle|$, וכאן $\langle\hat S_z\rangle=0$.
+        misconception: MC-c3-robertson-constant-bound
+      - text: '$\Delta A\,\Delta B\ge\left|\braket{\psi|[\hat A,\hat B]|\psi}\right|$'
+        feedback: >-
+          חסר החצי. ב-$\ket+$: $\Delta S_x\Delta S_y=\tfrac\hbar2\cdot\tfrac\hbar2=\tfrac{\hbar^2}{4}$, ו-$|\langle[\hat S_x,\hat S_y]\rangle|=\hbar\cdot\tfrac\hbar2=\tfrac{\hbar^2}{2}$:
+          אי-שוויון בלי החצי היה מופר.
+        misconception: MC-c3-robertson-missing-half
+      - text: '$\Delta A\,\Delta B\le\tfrac12\left|\braket{\psi|[\hat A,\hat B]|\psi}\right|$'
+        feedback: >-
+          זה חסם עליון, וב-$\hat A=\hat B$ (מחליף $0$) הוא היה אומר $\Delta A=0$ בכל מצב. רוברטסון הוא חסם תחתון:
+          המצב אינו יכול להיות חד בשני הגדלים יותר ממה שהמחליף מרשה.
+    hints: ['החסם הוא ערך תצפית של המחליף.']
+
+  - id: Q-3.3-commutator-imaginary
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: לכל שני אופרטורים הרמיטיים $\hat A,\hat B$ ולכל מצב, $\braket{\psi|[\hat A,\hat B]|\psi}$ הוא מספר
+      מדומה טהור (או אפס).
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. למשל $\braket{+|[\hat S_x,\hat S_y]|+}=i\hbar\cdot\tfrac\hbar2$. זו הסיבה שבהוכחה של רוברטסון החלק המדומה
+          של $\braket{f|g}$ הוא שנותן את החסם.
+      - text: לא נכון
+        feedback: >-
+          חשבו את הצמוד: $[\hat A,\hat B]^\dagger=\hat B\hat A-\hat A\hat B=-[\hat A,\hat B]$. ערך תצפית של אופרטור
+          אנטי-הרמיטי הוא מדומה טהור.
+    reasons:
+      - text: '$[\hat A,\hat B]^\dagger=-[\hat A,\hat B]$, ולכן $\braket{\psi|[\hat A,\hat B]|\psi}^*=-\braket{\psi|[\hat A,\hat B]|\psi}$'
+        correct: true
+        feedback: >-
+          בדיוק. לכן אפשר לכתוב $[\hat A,\hat B]=i\hat C$ עם $\hat C$ הרמיטי, ו-$\tfrac12|\langle[\hat A,\hat B]\rangle|=\tfrac12|\langle\hat C\rangle|$.
+      - text: 'כי המחליף של כל שני גדלים שאינם מתחלפים הוא $i\hbar$'
+        feedback: >-
+          המחליף הוא אופרטור, ובדרך כלל לא כפולה של היחידה: $[\hat S_x,\hat S_y]=i\hbar\hat S_z$, וערך התצפית שלו תלוי
+          במצב, ויכול להיות $0$.
+        misconception: MC-c3-robertson-constant-bound
+      - text: 'כי מכפלה של שתי מטריצות הרמיטיות היא תמיד מטריצה מדומה'
+        feedback: >-
+          $\sigma_x\sigma_x=\mathbb 1$ ממשית, ו-$\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ ממשית ואינה הרמיטית.
+          מה שנכון הוא שהמחליף אנטי-הרמיטי.
+
+  - id: Q-3.3-disturbance
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: אי-השוויון $\Delta S_x\Delta S_y\ge\tfrac\hbar2|\langle\hat S_z\rangle|$ נובע מכך שמדידת $\hat S_x$
+      מפריעה לספין; עם מכשיר עדין מספיק אפשר היה להכין מצב שבו המכפלה קטנה יותר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\Delta S_x$ ו-$\Delta S_y$ מוגדרים על אותו מצב, מתוך מדידות נפרדות על עותקים שונים: על חלק מהעותקים
+          מודדים רק $\hat S_x$, ועל אחרים רק $\hat S_y$. אף עותק לא נמדד פעמיים, ובכל זאת החסם חל.
+      - text: נכון
+        feedback: >-
+          החסם הוא משפט על וקטורים במרחב המצבים (קושי-שוורץ), ולא הערכה של מכשיר. במצב $\ket+$ אין מצב שבו גם
+          $\Delta S_x$ וגם $\Delta S_y$ קטנים מ-$\tfrac\hbar2$, בלי קשר לאופן המדידה.
+        misconception: MC-c3-uncertainty-is-disturbance
+    reasons:
+      - text: 'אי-הוודאויות הן סטיות התקן של התפלגויות התוצאות במצב עצמו, ואי-השוויון נובע מהמבנה של מרחב המצבים'
+        correct: true
+        feedback: >-
+          בדיוק. הפרעה של מדידה היא תופעה אחרת (שיעור 3.1: מדידת $\hat S_x$ מוחקת את התוצאה של $\hat S_z$). עקרון
+          אי-הוודאות אומר שאין מצב חד בשני הגדלים.
+      - text: 'כל מדידה מוסיפה רעש שגודלו לפחות $\hbar$'
+        feedback: >-
+          במצב $\ket+$ מדידת $\hat S_z$ נותנת $+\tfrac\hbar2$ בוודאות, בלי שום פיזור. הפיזור אינו רעש של המכשיר
+          אלא תכונה של המצב ביחס לגודל הנמדד.
+        misconception: MC-c3-uncertainty-is-disturbance
+      - text: 'הספין "באמת" מצביע בכיוון מסוים, ורק המדידה מסתירה אותו'
+        feedback: >-
+          אילו לספין היו ערכים מוגדרים של $S_x$ ו-$S_y$ בבת אחת, היה מצב עצמי משותף; ואין כזה, כי $\sigma_x$ ו-$\sigma_y$
+          נוגדות-חילוף.
+        misconception: MC-c3-spin-components-commute
+
+  - id: Q-3.3-bound-spin
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: basic
+    prompt: >-
+      ספין חצי במצב $\ket\psi=\tfrac35\ket++\tfrac45\ket-$, שבו $\langle\hat S_x\rangle=0.48\,\hbar$ ו-$\langle\hat S_y\rangle=0$.
+      חשבו את $\Delta S_x\,\Delta S_y$ ביחידות של $\hbar^2$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.07
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac{7}{100}\hbar^2$. $\hat S_x^2=\hat S_y^2=\tfrac{\hbar^2}{4}\mathbb 1$, ולכן $\Delta S_x^2=\tfrac{\hbar^2}{4}-(0.48\hbar)^2=0.0196\,\hbar^2$,
+      $\Delta S_x=0.14\,\hbar$, ו-$\Delta S_y=\tfrac\hbar2$. החסם $\tfrac\hbar2|\langle\hat S_z\rangle|=\tfrac\hbar2\cdot\tfrac{7}{50}\hbar=0.07\,\hbar^2$:
+      שוויון.
+    wrongFeedback: >-
+      $\langle\hat S_x^2\rangle=\langle\hat S_y^2\rangle=\tfrac{\hbar^2}{4}$ בכל מצב. חשבו כל אי-ודאות בנפרד וכפלו.
+    commonWrong:
+      - value: 0.0049
+        feedback: 'זו מכפלת השונויות, $\Delta S_x^2\Delta S_y^2$. הוציאו שורש.'
+        misconception: MC-c3-variance-formula
+      - value: 0.25
+        feedback: >-
+          $\tfrac\hbar2\cdot\tfrac\hbar2$: לקחתם $\Delta S_x=\tfrac\hbar2$, כאילו אי-הוודאות של ספין תמיד מקסימלית. כאן
+          $\langle\hat S_x\rangle=0.48\,\hbar$, והפיזור ב-x קטן.
+        misconception: MC-c3-robertson-constant-bound
+    hints: ['$\Delta S_x=\sqrt{\tfrac{\hbar^2}{4}-\langle\hat S_x\rangle^2}$.']
+
+  - id: Q-3.3-robertson-proof
+    type: rank
+    objectives: [OBJ-3.3-1]
+    level: mid
+    prompt: >-
+      הוכחה: לכל שני גדלים נצפים $\hat A,\hat B$ ולכל מצב מנורמל $\ket\psi$ מתקיים $\Delta A\,\Delta B\ge\tfrac12|\langle[\hat A,\hat B]\rangle|$.
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: define
+        label: 'מגדירים $\ket f=(\hat A-\langle\hat A\rangle)\ket\psi$, $\ket g=(\hat B-\langle\hat B\rangle)\ket\psi$; מההרמיטיות $\Delta A^2=\braket{f|f}$ ו-$\Delta B^2=\braket{g|g}$.'
+      - id: cs
+        label: 'לפי אי-שוויון קושי-שוורץ $\braket{f|f}\braket{g|g}\ge|\braket{f|g}|^2$.'
+      - id: imag
+        label: 'לכל מספר מרוכב $|z|^2\ge(\mathrm{Im}\,z)^2=\left|\frac{z-z^*}{2i}\right|^2$, עם $z=\braket{f|g}$.'
+      - id: commutator
+        label: 'מחשבים $\braket{f|g}-\braket{g|f}=\braket{\psi|\hat A\hat B-\hat B\hat A|\psi}=\langle[\hat A,\hat B]\rangle$: האיברים עם $\langle\hat A\rangle\langle\hat B\rangle$ מתבטלים.'
+      - id: done
+        label: 'לכן $\Delta A^2\Delta B^2\ge\tfrac14|\langle[\hat A,\hat B]\rangle|^2$, ומוציאים שורש.'
+    order: [define, cs, imag, commutator, done]
+    correctFeedback: >-
+      נכון. הרעיון: אי-הוודאויות הן אורכים של שני וקטורים, וקושי-שוורץ חוסם את המכפלה שלהם במכפלה הפנימית; את החלק
+      המדומה של המכפלה הפנימית נותן המחליף. החצי בא מ-$\mathrm{Im}\,z=\frac{z-z^*}{2i}$.
+    wrongFeedback: >-
+      התחילו מהגדרת שני הווקטורים שאורכיהם $\Delta A$ ו-$\Delta B$, הפעילו קושי-שוורץ, השליכו את החלק הממשי, ורק אז
+      זהו את החלק המדומה כמחליף.
+
+  - id: Q-3.3-noncommuting-common
+    type: twotier
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $[\hat A,\hat B]\ne0$, אין אף מצב שבו גם $\Delta A=0$ וגם $\Delta B=0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. במרחב בעל שלושה ממדים, $\hat A=\begin{pmatrix}0&0&0\\0&1&0\\0&0&-1\end{pmatrix}$ ו-$\hat B=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}$:
+          $[\hat A,\hat B]$ שונה מאפס (יש בו $\pm2$ בבלוק התחתון), ו-$\hat A\ket1=\hat B\ket1=0$. במצב $\ket1$ שתי אי-הוודאויות
+          $0$, וגם $\langle[\hat A,\hat B]\rangle=0$, כך שאין סתירה לרוברטסון.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\hat A=\mathrm{diag}(0,\sigma_z)$ ו-$\hat B=\mathrm{diag}(0,\sigma_x)$ אינם מתחלפים, ו-$\ket1$ מצב עצמי
+          של שניהם עם הערך $0$.
+        misconception: MC-c3-noncommuting-no-common-eigenvector
+    reasons:
+      - text: 'מחליף שונה מאפס פוסל בסיס שלם של וקטורים עצמיים משותפים, אבל לא וקטור עצמי משותף בודד; בו $\langle[\hat A,\hat B]\rangle=0$'
+        correct: true
+        feedback: >-
+          בדיוק. אם $\ket\psi$ מצב עצמי משותף, אז $[\hat A,\hat B]\ket\psi=(ab-ba)\ket\psi=0$. אילו היה בסיס שלם כזה, המחליף
+          היה מתאפס על כל וקטור, כלומר $[\hat A,\hat B]=0$.
+      - text: 'לפי רוברטסון $\Delta A\Delta B\ge\tfrac12|\langle[\hat A,\hat B]\rangle|>0$ בכל מצב'
+        feedback: >-
+          החסם תלוי במצב, ויכול להתאפס גם כשהמחליף אינו אפס. במצב $\ket1$ של הדוגמה $\langle[\hat A,\hat B]\rangle=0$.
+        misconception: MC-c3-robertson-constant-bound
+      - text: 'לשני אופרטורים שאינם מתחלפים אין שום וקטור עצמי משותף'
+        feedback: >-
+          זו בדיוק הטענה שהדוגמה מפריכה. מה שנכון: אין להם בסיס עצמי משותף.
+        misconception: MC-c3-noncommuting-no-common-eigenvector
+
+  - id: Q-3.3-commuting-degenerate
+    type: mc
+    objectives: [OBJ-3.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\hat A=\mathrm{diag}(1,1,2)$ ו-$\hat B=\begin{pmatrix}0&1&0\\1&0&0\\0&0&3\end{pmatrix}$ בבסיס $\ket1,\ket2,\ket3$. איזו
+      טענה נכונה?
+    choices:
+      - text: '$[\hat A,\hat B]=0$, ו-$\frac{\ket1+\ket2}{\sqrt2}$, $\frac{\ket1-\ket2}{\sqrt2}$, $\ket3$ בסיס עצמי משותף'
+        correct: true
+        feedback: >-
+          נכון. $\hat A$ פועל כיחידה על המרחב שנפרש על ידי $\ket1,\ket2$, ולכן מתחלף עם כל מה ש-$\hat B$ עושה שם. בבסיס
+          המשותף הזוגות $(a,b)$ הם $(1,1)$, $(1,-1)$, $(2,3)$: שונים זה מזה, ולכן מדידה של שניהם קובעת את המצב.
+      - text: '$[\hat A,\hat B]=0$, ולכן $\ket1,\ket2,\ket3$, שהוא בסיס עצמי של $\hat A$, הוא גם בסיס עצמי של $\hat B$'
+        feedback: >-
+          $\hat B\ket1=\ket2$: $\ket1$ אינו מצב עצמי של $\hat B$. בגלל הניוון של $\hat A$ לא כל בסיס עצמי שלו מלכסן את
+          $\hat B$; צריך לבחור בתוך המרחב העצמי.
+        misconception: MC-c3-commuting-any-eigenbasis
+      - text: '$[\hat A,\hat B]\ne0$, כי $\hat A$ אלכסונית ו-$\hat B$ לא'
+        feedback: >-
+          חשבו: $\hat A\hat B$ ו-$\hat B\hat A$ שתיהן $\begin{pmatrix}0&1&0\\1&0&0\\0&0&6\end{pmatrix}$. מטריצות מתחלפות אינן צריכות
+          להיות אלכסוניות באותו בסיס, רק ניתנות ללכסון משותף.
+        misconception: MC-c3-commuting-any-eigenbasis
+      - text: '$[\hat A,\hat B]=0$, ולכן כל וקטור עצמי של $\hat A$ הוא וקטור עצמי של $\hat B$'
+        feedback: >-
+          $\ket1$ הוא וקטור עצמי של $\hat A$ ואינו וקטור עצמי של $\hat B$. מתחלפים מבטיחים בסיס משותף, לא שכל וקטור
+          עצמי של אחד שייך לשני.
+        misconception: MC-c3-commuting-any-eigenbasis
+    hints: ['$\hat A=\mathbb 1$ על המרחב של $\ket1,\ket2$.']
+
+  - id: Q-3.3-sequence-compatible
+    type: numeric
+    objectives: [OBJ-3.3-2]
+    level: mid
+    prompt: >-
+      עם $\hat A$ ו-$\hat B$ של השאלה הקודמת ($\hat A=\mathrm{diag}(1,1,2)$, ו-$\hat B$ מחליף בין $\ket1$ ל-$\ket2$ ונותן $3$
+      על $\ket3$), המערכת במצב $\frac{\ket1+\ket3}{\sqrt2}$. מודדים $\hat A$, אחר כך $\hat B$, ואחר כך שוב $\hat A$. מהי
+      ההסתברות שיתקבלו $1$, $1$ ו-$1$, בסדר הזה? תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac14$. $P(A=1)=\tfrac12$ והמצב קורס ל-$\ket1$; $P(B=1)=\left|\tfrac{1}{\sqrt2}\left(\braket{1|1}+\braket{2|1}\right)\right|^2=\tfrac12$
+      והמצב $\frac{\ket1+\ket2}{\sqrt2}$, שעדיין במרחב העצמי של $A=1$; ולכן המדידה השלישית נותנת $1$ בוודאות.
+    wrongFeedback: >-
+      עקבו אחרי המצב: אחרי כל מדידה הוא ההיטל המנורמל. שימו לב שהמצב אחרי מדידת $\hat B$ נשאר במרחב העצמי של $A=1$.
+    commonWrong:
+      - value: 0.125
+        feedback: >-
+          הנחתם שהמדידה השלישית שוב אקראית. $\hat B$ מתחלף עם $\hat A$, והמצב אחרי מדידת $\hat B$,
+          $\frac{\ket1+\ket2}{\sqrt2}$, נותן $A=1$ בוודאות.
+        misconception: MC-c3-every-measurement-randomises
+      - value: 0.5
+        feedback: >-
+          $\tfrac12$ היא רק ההסתברות של המדידה הראשונה. מ-$\ket1$ המדידה של $\hat B$ נותנת $1$ רק בחצי מהמקרים, כי
+          $\ket1$ אינו מצב עצמי של $\hat B$.
+        misconception: MC-c3-commuting-any-eigenbasis
+    hints: ['המצב העצמי של $\hat B$ עם הערך $1$ הוא $\frac{\ket1+\ket2}{\sqrt2}$.']
+
+  - id: Q-3.3-bound-expr
+    type: expr
+    objectives: [OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\ket{+_{\hat n}}=\cos\tfrac\alpha2\ket++\sin\tfrac\alpha2\ket-$, עם $0<\alpha<\tfrac\pi2$, שבו
+      $\langle\hat S_x\rangle=\tfrac\hbar2\sin\alpha$. כתבו את $\Delta S_x$ (בעזרת alpha, hbar).
+    answer: 'hbar/2*cos(alpha)'
+    answerTex: '$\Delta S_x=\frac\hbar2\cos\alpha$'
+    variables: [alpha, hbar]
+    domain: [0.1, 1.4]
+    correctFeedback: >-
+      נכון. $\Delta S_x^2=\frac{\hbar^2}{4}-\frac{\hbar^2}{4}\sin^2\alpha=\frac{\hbar^2}{4}\cos^2\alpha$. עם $\Delta S_y=\frac\hbar2$ (כי
+      $\langle\hat S_y\rangle=0$) המכפלה $\frac{\hbar^2}{4}\cos\alpha$, בדיוק החסם $\frac\hbar2|\langle\hat S_z\rangle|$: כל מצב במישור xz
+      משיג שוויון.
+    wrongFeedback: >-
+      $\langle\hat S_x^2\rangle=\frac{\hbar^2}{4}$ בכל מצב. חסרו את $\langle\hat S_x\rangle^2$ והוציאו שורש.
+    commonWrong:
+      - expr: 'hbar^2/4*cos(alpha)^2'
+        feedback: 'זו השונות. אי-הוודאות היא השורש.'
+        misconception: MC-c3-variance-formula
+      - expr: 'hbar/2*sin(alpha)'
+        feedback: 'זה $\langle\hat S_x\rangle$, הממוצע, לא הפיזור סביבו.'
+        misconception: MC-c3-expectation-is-outcome
+      - expr: 'hbar/2'
+        feedback: >-
+          $\frac\hbar2$ הוא הפיזור המרבי, ב-$\alpha=0$. ככל שהספין נוטה אל ציר x, הפיזור ב-x קטן; ב-$\alpha=\frac\pi2$ הוא $0$.
+        misconception: MC-c3-robertson-constant-bound
+    hints: ['$\Delta S_x^2=\langle\hat S_x^2\rangle-\langle\hat S_x\rangle^2$.']
+
+  - id: Q-3.3-sz-sx-bound
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: mid
+    prompt: >-
+      ספין חצי במצב $\ket{+_y}=\frac{\ket++i\ket-}{\sqrt2}$. חשבו את החסם של רוברטסון למכפלה $\Delta S_z\,\Delta S_x$, ביחידות של
+      $\hbar^2$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.25
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac14$. $[\hat S_z,\hat S_x]=i\hbar\hat S_y$, ולכן החסם $\tfrac12|\langle i\hbar\hat S_y\rangle|=\tfrac\hbar2\cdot\tfrac\hbar2$.
+      ובמצב הזה $\Delta S_z=\Delta S_x=\tfrac\hbar2$: המכפלה $\tfrac{\hbar^2}{4}$, שוויון.
+    wrongFeedback: >-
+      מצאו את $[\hat S_z,\hat S_x]$ (בסדר מעגלי של $x,y,z$) ואת ערך התצפית שלו ב-$\ket{+_y}$.
+    commonWrong:
+      - value: 0.5
+        feedback: '$\hbar\cdot\tfrac\hbar2$: שכחתם את החצי של רוברטסון.'
+        misconception: MC-c3-robertson-missing-half
+      - value: 0
+        feedback: >-
+          $\langle\hat S_z\rangle=0$ במצב הזה, אבל המחליף של $\hat S_z$ עם $\hat S_x$ הוא $i\hbar\hat S_y$, לא $\hat S_z$. ב-$\ket{+_y}$
+          $\langle\hat S_y\rangle=\tfrac\hbar2$.
+        misconception: MC-c3-spin-components-commute
+    hints: ['$[\hat S_z,\hat S_x]=i\hbar\hat S_y$.']
+
+  - id: Q-3.3-three-level-bound
+    type: numeric
+    objectives: [OBJ-3.3-1]
+    level: exam
+    prompt: >-
+      במרחב עם בסיס $\ket1,\ket2,\ket3$ נתונים $\hat A=\begin{pmatrix}0&0&0\\0&1&0\\0&0&-1\end{pmatrix}$ ו-$\hat B=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix}$,
+      והמצב $\ket\psi=\frac{1}{\sqrt3}\left(\ket1+\ket2+i\ket3\right)$. חשבו את החסם של רוברטסון
+      $\tfrac12|\braket{\psi|[\hat A,\hat B]|\psi}|$. תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.666666666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac23$. $[\hat A,\hat B]$ מתאפס על $\ket1$ ושווה $\begin{pmatrix}0&2\\-2&0\end{pmatrix}$ בבלוק של $\ket2,\ket3$, ולכן
+      $\langle[\hat A,\hat B]\rangle=\tfrac13\left(2\cdot1^*\cdot i-2\cdot i^*\cdot1\right)=\tfrac{4i}{3}$. בדיקה: $\langle\hat A\rangle=\langle\hat B\rangle=0$
+      ו-$\langle\hat A^2\rangle=\langle\hat B^2\rangle=\tfrac23$, ולכן $\Delta A\,\Delta B=\tfrac23$: שוויון.
+    wrongFeedback: >-
+      חשבו את $\hat A\hat B-\hat B\hat A$ (רק הבלוק של $\ket2,\ket3$ אינו אפס), הפעילו אותו על $\ket\psi$, וקחו מכפלה פנימית
+      עם $\ket\psi$.
+    commonWrong:
+      - value: 1.333333333333
+        feedback: '$|\langle[\hat A,\hat B]\rangle|=\tfrac43$ בלי החצי של רוברטסון.'
+        misconception: MC-c3-robertson-missing-half
+      - value: 0.444444444444
+        feedback: >-
+          $\tfrac49=\Delta A^2\Delta B^2$, מכפלת השונויות. החסם הוא חצי מהערך המוחלט של ערך התצפית של המחליף.
+        misconception: MC-c3-variance-formula
+      - value: 0
+        feedback: >-
+          המחליף מתאפס על $\ket1$, אבל לא בבלוק התחתון, והמצב כולל את $\ket2$ ואת $i\ket3$, עם פאזה יחסית $i$ שנותנת
+          ערך תצפית שונה מאפס.
+        misconception: MC-c3-relative-phase-irrelevant
+    hints: ['$[\hat A,\hat B]\ket2=-2\ket3$ ו-$[\hat A,\hat B]\ket3=2\ket2$.']
+
+  - id: Q-3.3-equality-condition
+    type: twotier
+    objectives: [OBJ-3.3-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      בהוכחה של רוברטסון, $\ket f=(\hat A-\langle\hat A\rangle)\ket\psi$ ו-$\ket g=(\hat B-\langle\hat B\rangle)\ket\psi$. נכון או לא
+      נכון: כש-$\ket f\ne0$, השוויון $\Delta A\,\Delta B=\tfrac12|\langle[\hat A,\hat B]\rangle|$ מתקיים אם ורק אם $\ket g=\lambda\ket f$ עם
+      $\lambda$ ממשי.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. צריך $\lambda$ מדומה טהור. ב-$\ket+$ עם $\hat S_x,\hat S_y$: $\ket f=\tfrac\hbar2\ket-$ ו-$\ket g=\tfrac{i\hbar}{2}\ket-=i\ket f$,
+          והשוויון מתקיים ($\tfrac{\hbar^2}{4}=\tfrac{\hbar^2}{4}$).
+      - text: נכון
+        feedback: >-
+          עם $\lambda$ ממשי ושונה מאפס, $\braket{f|g}=\lambda\braket{f|f}$ ממשי, החלק המדומה $0$, והחסם $0$; אבל
+          $\Delta A\Delta B=|\lambda|\braket{f|f}>0$. אז אי-השוויון חזק.
+        misconception: MC-c3-robertson-always-saturated
+    reasons:
+      - text: 'יש שני אי-שוויונות בהוכחה: קושי-שוורץ, שוויון רק כש-$\ket g=\lambda\ket f$; ו-$|z|\ge|\mathrm{Im}\,z|$, שוויון רק כש-$\mathrm{Re}\braket{f|g}=\mathrm{Re}(\lambda)\braket{f|f}=0$'
+        correct: true
+        feedback: >-
+          בדיוק. שני התנאים יחד: $\lambda$ מדומה טהור (כולל $0$). לכן מצבים שמשיגים שוויון הם מקרה מיוחד, לא הכלל.
+      - text: 'מספיק שוויון בקושי-שוורץ, כלומר וקטורים פרופורציוניים'
+        feedback: >-
+          קושי-שוורץ הוא רק הצעד הראשון. אחריו זורקים את $\mathrm{Re}\braket{f|g}$, וזה מאבד מידע אלא אם הוא $0$.
+        misconception: MC-c3-robertson-always-saturated
+      - text: 'השוויון מתקיים בכל מצב, כי אי-השוויון בא מקושי-שוורץ שהוא הדוק'
+        feedback: >-
+          קושי-שוורץ הדוק רק לווקטורים פרופורציוניים. על קו המשווה ב-$\varphi=\tfrac\pi4$: $\Delta S_x\Delta S_y=\tfrac{\hbar^2}{8}$
+          והחסם $0$.
+        misconception: MC-c3-robertson-always-saturated
+
+  - id: Q-3.3-equality-states
+    type: multi
+    objectives: [OBJ-3.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      באילו מהמצבים הבאים מתקיים שוויון ב-$\Delta S_x\Delta S_y\ge\tfrac\hbar2|\langle\hat S_z\rangle|$? סמנו את כולם.
+    choices:
+      - text: '$\ket{+}$'
+        correct: true
+        feedback: 'נכון. $\Delta S_x=\Delta S_y=\tfrac\hbar2$ והחסם $\tfrac\hbar2\cdot\tfrac\hbar2$.'
+      - text: '$\ket{+_x}=\frac{\ket++\ket-}{\sqrt2}$'
+        correct: true
+        feedback: 'נכון, באופן טריוויאלי: $\Delta S_x=0$ והחסם $0$, כי $\langle\hat S_z\rangle=0$.'
+      - text: '$\tfrac35\ket++\tfrac45\ket-$'
+        correct: true
+        feedback: >-
+          נכון. $\Delta S_x=0.14\,\hbar$, $\Delta S_y=0.5\,\hbar$, המכפלה $0.07\,\hbar^2$ והחסם $\tfrac\hbar2\cdot0.14\,\hbar$. כל מצב
+          במישור xz (מקדמים ממשיים) משיג שוויון.
+      - text: '$\frac{1}{\sqrt2}\left(\ket++e^{i\pi/4}\ket-\right)$'
+        feedback: >-
+          זה מצב על קו המשווה בכיוון $\varphi=\tfrac\pi4$, בין x ל-y: $\Delta S_x=\Delta S_y=\frac{\hbar}{2\sqrt2}$, המכפלה $\tfrac{\hbar^2}{8}$,
+          והחסם $0$. אי-שוויון חזק.
+        misconception: MC-c3-robertson-always-saturated
+    hints: ['לספין בכיוון $(\theta,\varphi)$: $(\Delta S_x\Delta S_y)^2-\left(\tfrac\hbar2\langle\hat S_z\rangle\right)^2=\tfrac{\hbar^4}{128}\sin^4\theta\,(1-\cos4\varphi)$.']
+
+  - id: Q-3.3-max-product
+    type: numeric
+    objectives: [OBJ-3.3-3]
+    level: exam
+    prompt: >-
+      נתבונן במצבים על קו המשווה של ספירת בלוך, $\ket\psi=\frac{1}{\sqrt2}\left(\ket++e^{i\varphi}\ket-\right)$. בכולם החסם של
+      רוברטסון ל-$\Delta S_x\Delta S_y$ הוא $0$. מהו הערך המרבי של $\Delta S_x\Delta S_y$ על פני כל $\varphi$, ביחידות של $\hbar^2$?
+      תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.125
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac18$. $\langle\hat S_x\rangle=\tfrac\hbar2\cos\varphi$, $\langle\hat S_y\rangle=\tfrac\hbar2\sin\varphi$, ולכן
+      $\Delta S_x=\tfrac\hbar2|\sin\varphi|$, $\Delta S_y=\tfrac\hbar2|\cos\varphi|$, והמכפלה $\tfrac{\hbar^2}{8}|\sin2\varphi|$: מרבית
+      ב-$\varphi=\tfrac\pi4$. חסם אפס אינו אומר שהמכפלה אפס.
+    wrongFeedback: >-
+      חשבו את $\langle\hat S_x\rangle$ ו-$\langle\hat S_y\rangle$ כפונקציה של $\varphi$, אחר כך את שתי אי-הוודאויות, ומקסמו את המכפלה.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          החסם הוא $0$, אבל זה חסם תחתון. ב-$\varphi=\tfrac\pi4$ שתי אי-הוודאויות שוות $\frac{\hbar}{2\sqrt2}$.
+        misconception: MC-c3-robertson-always-saturated
+      - value: 0.25
+        feedback: >-
+          $\tfrac\hbar2\cdot\tfrac\hbar2$ היה דורש $\Delta S_x=\Delta S_y=\tfrac\hbar2$ יחד, כלומר $\langle\hat S_x\rangle=\langle\hat S_y\rangle=0$,
+          ועל קו המשווה זה בלתי אפשרי: $\langle\hat S_x\rangle^2+\langle\hat S_y\rangle^2=\tfrac{\hbar^2}{4}$.
+        misconception: MC-c3-robertson-constant-bound
+    hints: ['$\Delta S_x\Delta S_y=\tfrac{\hbar^2}{4}|\sin\varphi\cos\varphi|$.']

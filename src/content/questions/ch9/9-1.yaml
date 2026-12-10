@@ -1,0 +1,546 @@
+# Lesson 9.1 — the semiclassical (WKB) approximation.
+# Objectives (src/course.ts):
+#   OBJ-9.1-1  derive the WKB wave functions from an expansion of the phase in powers of hbar
+#   OBJ-9.1-2  state the validity condition in terms of a slowly varying local wavelength
+#   OBJ-9.1-3  read the WKB amplitude as a probability proportional to the classical time spent at each place
+# Notation: p(x) = sqrt(2m(E - V(x))), kappa(x) = sqrt(2m(V(x) - E))/hbar, lambda(x) = 2 pi hbar / p(x).
+# Every key recomputed in screens/tools/recompute-ch9.py.
+chapter: 9
+questions:
+  - id: Q-9.1-local-wavelength
+    type: numeric
+    objectives: [OBJ-9.1-2]
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E=5\ \mathrm{eV}$ נע באזור שבו $V(x)=1\ \mathrm{eV}$. מהו אורך הגל המקומי
+      $\lambda(x)=\frac{2\pi\hbar}{p(x)}$ שם? היעזרו ב-$hc=1239.84\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+      (ב-nm, שלוש ספרות משמעותיות)
+    answer: 0.613211971646
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $p(x)c=\sqrt{2m_ec^2(E-V)}=\sqrt{2\cdot510999\cdot4}\ \mathrm{eV}\approx2022\ \mathrm{eV}$, ולכן
+      $\lambda=\frac{hc}{p c}\approx0.613\ \mathrm{nm}$.
+    wrongFeedback: >-
+      התנע המקומי נקבע מהאנרגיה הקינטית במקום הזה, $E-V(x)=4\ \mathrm{eV}$: $\lambda=\frac{hc}{\sqrt{2m_ec^2(E-V)}}$.
+    commonWrong:
+      - value: 0.548473461287
+        feedback: >-
+          זה אורך הגל עם האנרגיה הכוללת $E=5\ \mathrm{eV}$. האנרגיה הקינטית במקום הזה היא $E-V=4\ \mathrm{eV}$, ולכן
+          אורך הגל המקומי ארוך יותר.
+        misconception: MC-c9-local-wavelength-total-energy
+      - value: 0.0975958823147
+        feedback: >-
+          זה $\frac{\hbar}{p}=\frac{\lambda}{2\pi}$: השתמשתם ב-$\hbar c$ במקום ב-$hc$. אורך הגל הוא $\frac{2\pi\hbar}{p}$.
+        misconception: MC-c1-hbar-for-h
+    hints: ['$p(x)=\sqrt{2m(E-V(x))}$.']
+
+  - id: Q-9.1-phase-ansatz-order
+    type: mc
+    objectives: [OBJ-9.1-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      הצבה של $\psi(x)=e^{iS(x)/\hbar}$ במשוואת שרדינגר הסטציונרית נותנת את המשוואה המדויקת
+      $$(S')^2-i\hbar S''=2m\big(E-V(x)\big).$$
+      מפתחים $S=S_0+\hbar S_1+\hbar^2S_2+\dots$ ומשווים את האיברים מסדר $\hbar^0$. איזו משוואה מקיים $S_0$?
+    choices:
+      - text: '$(S_0'')^2=2m\big(E-V(x)\big)$, כלומר $S_0''=\pm p(x)$'
+        correct: true
+        feedback: >-
+          נכון. האיבר $i\hbar S''$ מתחיל בסדר $\hbar^1$, ולכן בסדר אפס נשאר $(S_0')^2=p(x)^2$ ו-$S_0=\pm\int^xp\,dx'$:
+          הפאזה היא הפעולה הקלאסית.
+      - text: '$(S_0'')^2=2mE$, כי בסדר הראשון מזניחים את הפוטנציאל'
+        feedback: >-
+          הפיתוח הוא בחזקות של $\hbar$, ו-$V(x)$ לא מוכפל ב-$\hbar$: הוא נשאר בסדר אפס. אחרת היה יוצא גל מישורי
+          לכל פוטנציאל.
+        misconception: MC-c9-semiclassical-means-small-potential
+      - text: '$S_0''''=0$, כלומר $S_0$ לינארית ב-$x$'
+        feedback: >-
+          $S''$ מופיע רק באיבר $i\hbar S''$, שהוא מסדר $\hbar^1$ לפחות. משוואה $S_0''=0$ הייתה נותנת מספר גל קבוע,
+          גם כשהפוטנציאל משתנה.
+        misconception: MC-c9-semiclassical-means-small-potential
+      - text: '$2S_0''S_1''=iS_0''''$'
+        feedback: >-
+          זו המשוואה של הסדר $\hbar^1$, שקובעת את $S_1$ (ומשם את המשרעת $p^{-1/2}$). היא באה אחרי שפותרים את הסדר
+          אפס.
+    hints: ['באיזה סדר של $\hbar$ מתחיל האיבר $i\hbar S''''$?']
+
+  - id: Q-9.1-amplitude-power
+    type: numeric
+    objectives: [OBJ-9.1-1]
+    level: basic
+    prompt: >-
+      בקירוב WKB באזור המותר קלאסית $|\psi(x)|\propto p(x)^{s}$, כאשר $p(x)=\sqrt{2m(E-V(x))}$. מהו המעריך $s$?
+      תשובה מדויקת (למשל בכתיב 1/3 או 2).
+    answer: -0.5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $s=-\frac12$. הסדר $\hbar^1$ נותן $S_1'=\frac i2\frac{p'}{p}$, כלומר $S_1=\frac i2\ln p$, ו-$e^{iS_1}=p^{-1/2}$.
+    wrongFeedback: >-
+      פתרו את משוואת הסדר $\hbar^1$, $2S_0'S_1'=iS_0''$, עם $S_0'=p$, וחשבו את $e^{iS_1}$.
+    commonWrong:
+      - value: 0
+        feedback: >-
+          המשרעת אינה קבועה: האיבר $\hbar S_1$ נותן בפונקציית הגל את הגורם $e^{iS_1}=p^{-1/2}$, שאינו תלוי ב-$\hbar$.
+        misconception: MC-c9-wkb-amplitude-constant
+      - value: 0.5
+        feedback: >-
+          הסימן הפוך: $e^{iS_1}=e^{-\frac12\ln p}$. המשרעת קטנה במקום שבו החלקיק מהיר, וגדלה ליד נקודות המפנה.
+        misconception: MC-c9-density-largest-where-fast
+    hints: ['$e^{iS_1}$ עם $S_1=\frac{i}{2}\ln p$.']
+
+  - id: Q-9.1-validity-condition
+    type: mc
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: basic
+    prompt: 'מהו תנאי התקפות של קירוב WKB?'
+    choices:
+      - text: 'אורך הגל המקומי משתנה מעט לאורך אורך גל אחד: $\left|\frac{d}{dx}\frac{\hbar}{p(x)}\right|\ll1$'
+        correct: true
+        feedback: >-
+          נכון. זה התנאי שהאיבר $\hbar S''$ קטן לעומת $(S')^2$: $\hbar|p'|\ll p^2$. בעזרת $pp'=-mV'$ הוא
+          $\frac{m\hbar|V'|}{p^3}\ll1$, ותלוי גם בפוטנציאל וגם באנרגיה.
+      - text: 'הפוטנציאל קטן לעומת האנרגיה: $|V(x)|\ll E$'
+        feedback: >-
+          הפוטנציאל יכול להיות חזק: באוסצילטור, ברמה גבוהה, WKB נותן את הרמות המדויקות אף ש-$V=E$ בנקודות המפנה.
+          מה שקובע הוא קצב השינוי של $p(x)$, לא גודלו של $V$.
+        misconception: MC-c9-semiclassical-means-small-potential
+      - text: 'הנגזרת $|V''(x)|$ קטנה, בלי קשר לאנרגיה'
+        feedback: >-
+          בפוטנציאל לינארי $V'$ קבוע, ובכל זאת ליד נקודת המפנה $p\to0$ ו-$\frac{m\hbar|V'|}{p^3}\to\infty$. השיפוע
+          נמדד ביחס לאנרגיה הקינטית ולאורך הגל.
+        misconception: MC-c9-slow-potential-not-wavelength
+      - text: 'אורך הגל המקומי קצר מגודל המערכת, גם בנקודות המפנה'
+        feedback: >-
+          בנקודת מפנה $p=0$ ואורך הגל המקומי אינסופי, ולכן שום תנאי אינו מתקיים שם. WKB תקף רק במרחק כמה אורכי גל
+          מנקודות המפנה.
+        misconception: MC-c9-wkb-valid-at-turning-point
+
+  - id: Q-9.1-where-likely
+    type: mc
+    objectives: [OBJ-9.1-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק נמצא ברמה גבוהה בבור חלק עם שתי נקודות מפנה. היכן צפיפות ההסתברות לפי WKB, בממוצע על כמה אורכי גל,
+      גדולה ביותר?
+    choices:
+      - text: 'בסמוך לנקודות המפנה, אך לא עליהן'
+        correct: true
+        feedback: >-
+          נכון. $|\psi|^2\propto\frac1{p(x)}\propto\frac1{v(x)}$: החלקיק הקלאסי איטי ליד נקודות המפנה ומבלה שם
+          יותר זמן. על נקודת המפנה עצמה הקירוב נשבר, והצפיפות המדויקת סופית.
+      - text: 'בתחתית הבור, שם האנרגיה הקינטית מרבית'
+        feedback: >-
+          שם החלקיק מהיר ועובר מהר, ולכן מבלה שם הכי מעט זמן: הצפיפות הממוצעת שם מינימלית.
+        misconception: MC-c9-density-largest-where-fast
+      - text: 'בכל מקום באותה מידה, כי משרעת WKB קבועה'
+        feedback: >-
+          המשרעת היא $C/\sqrt{p(x)}$, לא קבועה. רק הפאזה $\frac1\hbar\int p\,dx$ היא "החלק הגלי"; המשרעת משתנה
+          לאט ונושאת את המידע על המהירות.
+        misconception: MC-c9-wkb-amplitude-constant
+      - text: 'בנקודות המפנה עצמן, שם הצפיפות אינסופית'
+        feedback: >-
+          הנוסחה $C^2/p$ אכן מתבדרת שם, אבל זה סימן שהקירוב נשבר, לא תכונה של הפתרון: פונקציית הגל המדויקת סופית
+          בנקודת המפנה.
+        misconception: MC-c9-wkb-valid-at-turning-point
+
+  - id: Q-9.1-density-ratio-osc
+    type: numeric
+    objectives: [OBJ-9.1-3]
+    level: basic
+    prompt: >-
+      אוסצילטור הרמוני ברמה גבוהה, עם נקודות מפנה $\pm A$. לפי WKB, מה היחס בין צפיפות ההסתברות הממוצעת
+      (על פני כמה אורכי גל) ב-$x=A/2$ לזו שב-$x=0$? תשובה מדויקת (למשל בכתיב 3/2 או 2sqrt(3)).
+    answer: 1.154700538379
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{2}{\sqrt3}$. הצפיפות פרופורציונית ל-$\frac1{v}$, ו-$v(x)\propto\sqrt{A^2-x^2}$:
+      $\frac{v(0)}{v(A/2)}=\frac{A}{\sqrt{A^2-A^2/4}}=\frac2{\sqrt3}$.
+    wrongFeedback: >-
+      הצפיפות הממוצעת היא $\frac{C^2}{2p(x)}$, ו-$p(x)=m\omega\sqrt{A^2-x^2}$. חשבו את היחס.
+    commonWrong:
+      - value: 0.866025403784
+        feedback: >-
+          זה $\frac{\sqrt3}{2}=\frac{v(A/2)}{v(0)}$, היחס ההפוך. החלקיק איטי יותר ב-$A/2$, ולכן הצפיפות שם גדולה יותר.
+        misconception: MC-c9-density-largest-where-fast
+      - value: 1.333333333333
+        feedback: >-
+          $\frac43=\frac{p(0)^2}{p(A/2)^2}$: לקחתם $|\psi|^2\propto p^{-2}$, כלומר משרעת $p^{-1}$. המשרעת היא
+          $p^{-1/2}$, ולכן הצפיפות היא $p^{-1}$.
+    hints: ['$|\psi|^2\propto\frac1{v(x)}$.']
+
+  - id: Q-9.1-derivation-rank
+    type: rank
+    objectives: [OBJ-9.1-1]
+    level: mid
+    prompt: 'גזירה: פונקציית הגל של WKB באזור המותר קלאסית.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: subst
+        label: >-
+          מציבים $\psi=e^{iS(x)/\hbar}$ במשוואת שרדינגר הסטציונרית ומקבלים $(S')^2-i\hbar S''=p(x)^2$, עם
+          $p(x)=\sqrt{2m(E-V(x))}$.
+      - id: expand
+        label: 'מפתחים $S=S_0+\hbar S_1+\hbar^2S_2+\dots$ ומשווים את המקדמים של כל חזקה של $\hbar$.'
+      - id: order0
+        label: >-
+          סדר $\hbar^0$: $(S_0')^2=p^2$, ולכן $S_0=\pm\int^xp\,dx'$.
+      - id: order1
+        label: >-
+          סדר $\hbar^1$: $2S_0'S_1'=iS_0''$, ולכן $S_1'=\frac i2\frac{p'}{p}$ ו-$S_1=\frac i2\ln p$.
+      - id: drop
+        label: >-
+          $e^{iS_1}=p^{-1/2}$ הוא גורם מסדר אחד; את $\hbar^2S_2$, שתורם $e^{i\hbar S_2}\to1$, משמיטים.
+      - id: result
+        label: >-
+          $\psi\approx\frac{C_+}{\sqrt{p}}e^{\frac i\hbar\int^xp\,dx'}+\frac{C_-}{\sqrt{p}}e^{-\frac i\hbar\int^xp\,dx'}$.
+    order: [subst, expand, order0, order1, drop, result]
+    correctFeedback: >-
+      נכון. הסדר אפס נותן את הפאזה (הפעולה הקלאסית) והסדר הראשון את המשרעת. זה הקירוב הקלאסי-למחצה: המשוואה לינארית,
+      ולכן הפתרון הכללי הוא צירוף של שני הסימנים.
+    wrongFeedback: >-
+      מתחילים מההצבה, מפתחים בחזקות של $\hbar$, פותרים קודם את סדר $\hbar^0$ (הפאזה) ואחריו את סדר $\hbar^1$
+      (המשרעת), ורק אז מחליטים מה להשמיט.
+
+  - id: Q-9.1-linear-phase
+    type: expr
+    objectives: [OBJ-9.1-1]
+    level: mid
+    prompt: >-
+      בפוטנציאל לינארי $V(x)=Fx$ ($F>0$) נקודת המפנה של אנרגיה $E$ היא $b=E/F$. חשבו את הפאזה של WKB
+      $\phi=\frac1\hbar\int_x^bp(x')\,dx'$ בנקודה שנמצאת במרחק $d=b-x$ משמאל לנקודת המפנה (בעזרת m, F, d, hbar).
+    answer: '2*sqrt(2*m*F)*d^(3/2)/(3*hbar)'
+    answerTex: '$\phi=\frac{2\sqrt{2mF}}{3\hbar}\,d^{3/2}$'
+    variables: [m, F, d, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. עם $s=b-x'$: $E-Fx'=Fs$, ולכן $\phi=\frac1\hbar\int_0^d\sqrt{2mFs}\,ds=\frac{2\sqrt{2mF}}{3\hbar}d^{3/2}$.
+    wrongFeedback: >-
+      כתבו $E-Fx'=F(b-x')$, הציבו $s=b-x'$, וחשבו $\frac{\sqrt{2mF}}{\hbar}\int_0^d\sqrt s\,ds$.
+    commonWrong:
+      - expr: 'sqrt(2*m*F)*d^(3/2)/hbar'
+        feedback: 'חסר הגורם $\frac23$ של האינטגרל: $\int_0^d\sqrt s\,ds=\frac23d^{3/2}$.'
+      - expr: 'sqrt(2*m*F*d)*d/hbar'
+        feedback: >-
+          הכפלתם את התנע $p(x)$ שבנקודה עצמה במרחק $d$, כאילו התנע קבוע. התנע יורד לאפס לקראת נקודת המפנה,
+          ולכן צריך אינטגרל: התוצאה קטנה פי $\frac23$.
+        misconception: MC-c9-integral-as-product
+    hints: ['$p(x'')=\sqrt{2mF(b-x'')}$.']
+
+  - id: Q-9.1-current-constant
+    type: twotier
+    objectives: [OBJ-9.1-1, OBJ-9.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: זרם ההסתברות $j=\frac\hbar m\mathrm{Im}(\psi^*\psi')$ של גל WKB יחיד
+      $\psi=\frac{A}{\sqrt{p(x)}}e^{\frac i\hbar\int^xp\,dx'}$ אינו תלוי ב-$x$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\psi'=\left(\frac{ip}\hbar-\frac{p'}{2p}\right)\psi$, ולכן $\mathrm{Im}(\psi^*\psi')=|\psi|^2\frac p\hbar=\frac{A^2}{\hbar}$
+          ו-$j=\frac{A^2}{m}$, קבוע.
+      - text: לא נכון
+        feedback: >-
+          חשבו: $\mathrm{Im}(\psi^*\psi')=\frac{A^2}{p}\cdot\frac{p}{\hbar}$, וה-$p$ מתבטל. האיבר $\frac{p'}{2p}$ שבנגזרת ממשי
+          ואינו תורם לחלק המדומה.
+        misconception: MC-c9-wkb-amplitude-constant
+    reasons:
+      - text: 'המשרעת $p^{-1/2}$ מקטינה את הצפיפות בדיוק בקצב שהמהירות גדלה: $|\psi|^2v$ קבוע'
+        correct: true
+        feedback: >-
+          בדיוק. $j=|\psi|^2v$ לגל נע, ו-$|\psi|^2\propto\frac1v$. זה מה שמשוואת הרציפות דורשת ממצב סטציונרי במימד
+          אחד: $\frac{dj}{dx}=0$.
+      - text: 'הגל ממשי, ולכן הזרם אפס בכל מקום'
+        feedback: >-
+          גל WKB יחיד מרוכב, $e^{\frac i\hbar\int p\,dx}$, ונושא זרם $\frac{A^2}{m}\neq0$. צירוף ממשי (קוסינוס) הוא
+          גל עומד עם זרם אפס.
+      - text: 'בגל WKB המשרעת קבועה, ולכן $|\psi|^2$ קבוע וגם הזרם'
+        feedback: >-
+          אם המשרעת הייתה קבועה, $j=\frac{A^2p(x)}{m}$ היה משתנה עם $x$ ומפר את משוואת הרציפות. המשרעת היא
+          $p^{-1/2}$, והיא שמבטלת את ה-$p$.
+        misconception: MC-c9-wkb-amplitude-constant
+
+  - id: Q-9.1-current-value
+    type: expr
+    objectives: [OBJ-9.1-3]
+    level: mid
+    prompt: >-
+      חשבו את זרם ההסתברות $j=\frac\hbar m\mathrm{Im}(\psi^*\psi')$ של $\psi=\frac{A}{\sqrt{p(x)}}e^{\frac i\hbar\int^xp\,dx'}$,
+      עם $A>0$ (בעזרת A, m, p, hbar; לא כל הסימנים נחוצים).
+    answer: 'A^2/m'
+    answerTex: '$j=\frac{A^2}{m}$'
+    variables: [A, m, p, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\mathrm{Im}(\psi^*\psi')=\frac{A^2}{p}\cdot\frac p\hbar=\frac{A^2}\hbar$, ו-$j=\frac\hbar m\cdot\frac{A^2}\hbar=\frac{A^2}m$:
+      אותו זרם בכל $x$, כי $|\psi|^2=\frac{A^2}{p}=\frac{A^2}{mv}$.
+    wrongFeedback: >-
+      גזרו: $\psi'=\left(\frac{ip}\hbar-\frac{p'}{2p}\right)\psi$. רק האיבר המדומה תורם ל-$\mathrm{Im}(\psi^*\psi')$.
+    commonWrong:
+      - expr: 'A^2*p/m'
+        feedback: >-
+          זה הזרם של $Ae^{\frac i\hbar\int p\,dx}$, עם משרעת קבועה. המשרעת היא $\frac{A}{\sqrt p}$, וה-$p$ מתבטל.
+        misconception: MC-c9-wkb-amplitude-constant
+      - expr: 'A^2/hbar'
+        feedback: 'זה $\mathrm{Im}(\psi^*\psi'')$ בלבד; הזרם הוא $\frac\hbar m$ כפול זה.'
+    hints: ['$|\psi|^2=\frac{A^2}{p}$.']
+
+  - id: Q-9.1-validity-expr
+    type: expr
+    objectives: [OBJ-9.1-2]
+    level: mid
+    prompt: >-
+      בפוטנציאל $V(x)=Fx$ ($F>0$), עם נקודת מפנה $b=E/F$, חשבו את פרמטר התקפות
+      $\left|\frac{d}{dx}\frac{\hbar}{p(x)}\right|$ בנקודה שנמצאת במרחק $d=b-x$ משמאל לנקודת המפנה (בעזרת m, hbar, F, d).
+    answer: 'm*hbar*F/(2*m*F*d)^(3/2)'
+    answerTex: '$\left|\frac{d}{dx}\frac{\hbar}{p}\right|=\frac{m\hbar F}{(2mFd)^{3/2}}$'
+    variables: [m, hbar, F, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{d}{dx}\frac\hbar p=-\frac{\hbar p'}{p^2}$ ו-$pp'=-mV'=-mF$, ולכן הפרמטר הוא $\frac{m\hbar F}{p^3}$
+      עם $p=\sqrt{2mFd}$. הוא גדל כמו $d^{-3/2}$: התנאי נשבר כשמתקרבים לנקודת המפנה, אף שהשיפוע $F$ קבוע.
+    wrongFeedback: >-
+      גזרו $p^2=2m(E-Fx)$: $2pp'=-2mF$. אחר כך $\left|\frac{d}{dx}\frac\hbar p\right|=\frac{\hbar|p'|}{p^2}$.
+    commonWrong:
+      - expr: 'hbar*F/(2*m*F*d)^(3/2)'
+        feedback: 'חסר $m$: מ-$p^2=2m(E-V)$ יוצא $p''=-\frac{mV''}{p}$, עם $m$ במונה.'
+      - expr: 'm*hbar*F/(2*m*F*d)'
+        feedback: 'הפרמטר הוא $\frac{\hbar|p''|}{p^2}=\frac{m\hbar F}{p^3}$: חזקה שלישית של $p$, לא שנייה.'
+    hints: ['$pp''=-mV''$.']
+
+  - id: Q-9.1-validity-number
+    type: numeric
+    objectives: [OBJ-9.1-2]
+    level: mid
+    prompt: >-
+      באזור מסוים לאלקטרון יש אנרגיה קינטית מקומית $E-V=1\ \mathrm{eV}$, והשיפוע של הפוטנציאל הוא
+      $V'=0.5\ \mathrm{eV/nm}$. חשבו את פרמטר התקפות $\frac{m\hbar|V'|}{p^3}$ שם. היעזרו
+      ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$. (מספר חסר ממד, שלוש ספרות משמעותיות)
+    answer: 0.0487979411573
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, כ-$0.049\ll1$, ו-WKB טוב שם. דרך נוחה: $\frac{m\hbar|V'|}{p^3}=\frac{\hbar}{p}\cdot\frac{|V'|}{2(E-V)}$, עם
+      $\frac\hbar p=\frac{197.327}{\sqrt{2\cdot510999\cdot1}}\ \mathrm{nm}\approx0.195\ \mathrm{nm}$: השינוי של
+      $V$ לאורך $\frac{\lambda}{2\pi}$ לעומת פעמיים האנרגיה הקינטית.
+    wrongFeedback: >-
+      כתבו $p^2=2m(E-V)$, ואז $\frac{m\hbar|V'|}{p^3}=\frac{\hbar}{p}\cdot\frac{|V'|}{2(E-V)}$; חשבו את $\frac\hbar p$ בעזרת
+      $\hbar c$ ו-$m_ec^2$.
+    commonWrong:
+      - value: 0.0975958823147
+        feedback: 'חסר הגורם $\frac12$: $\frac{m}{p^2}=\frac{1}{2(E-V)}$.'
+      - value: 0.3066065069
+        feedback: >-
+          השתמשתם באורך הגל $\lambda=\frac{2\pi\hbar}{p}$ במקום ב-$\frac{\hbar}{p}$: התוצאה גדולה פי $2\pi$.
+        misconception: MC-c5-h-for-hbar
+    hints: ['$\frac{m}{p^2}=\frac{1}{2(E-V)}$.']
+
+  - id: Q-9.1-validity-tf
+    type: twotier
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בפוטנציאל $V(x)=Fx$ השיפוע $V'=F$ קבוע, ולכן קירוב WKB טוב באותה מידה בכל האזור המותר
+      קלאסית.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הפרמטר $\frac{m\hbar F}{p^3}$ תלוי במקום דרך $p(x)=\sqrt{2m(E-Fx)}$, ושואף לאינסוף בנקודת המפנה.
+          הקירוב טוב רחוק ממנה ונשבר בסביבה שגודלה כמה פעמים $\left(\frac{\hbar^2}{2mF}\right)^{1/3}$.
+      - text: נכון
+        feedback: >-
+          שיפוע קבוע אינו מספיק: מה שצריך להשתנות לאט הוא אורך הגל המקומי $\frac{2\pi\hbar}{p}$, והוא מתבדר בנקודת
+          המפנה.
+        misconception: MC-c9-slow-potential-not-wavelength
+    reasons:
+      - text: 'התנאי הוא $\frac{m\hbar|V''|}{p^3}\ll1$, ו-$p\to0$ בנקודת המפנה'
+        correct: true
+        feedback: >-
+          בדיוק. השיפוע נמדד ביחס לאנרגיה הקינטית: אותו $F$ "תלול" לחלקיק איטי ו"מתון" לחלקיק מהיר.
+      - text: 'התנאי הוא ש-$V''$ קטן, וזה מתקיים בכל מקום או בשום מקום'
+        feedback: >-
+          זה היה נכון אילו התנאי היה רק על $V'$. אבל $\left|\frac{d}{dx}\frac\hbar p\right|=\frac{m\hbar|V'|}{p^3}$,
+          ולכן אותו $V'$ נותן קירוב טוב במקום אחד ורע במקום אחר.
+        misconception: MC-c9-slow-potential-not-wavelength
+      - text: 'WKB תקף עד נקודת המפנה, ושם פונקציית הגל מתבדרת כמו $p^{-1/2}$'
+        feedback: >-
+          ההתבדרות היא של הנוסחה, לא של הפתרון: פונקציית הגל המדויקת סופית בנקודת המפנה (ליד נקודת מפנה לינארית
+          היא פונקציית איירי).
+        misconception: MC-c9-wkb-valid-at-turning-point
+
+  - id: Q-9.1-which-valid
+    type: multi
+    objectives: [OBJ-9.1-2]
+    qualitative: true
+    level: mid
+    prompt: 'באילו מהמצבים הבאים צפוי שקירוב WKB יהיה טוב? סמנו את כולם.'
+    choices:
+      - text: 'רמה גבוהה ($n\approx50$) בבור חלק, בנקודה רחוקה מנקודות המפנה'
+        correct: true
+        feedback: >-
+          כן. ברמה גבוהה יש הרבה אורכי גל בין נקודות המפנה, ואורך הגל המקומי משתנה מעט לאורך כל אחד מהם.
+      - text: 'בסביבה של נקודת מפנה, במרחק קטן מאורך גל אחד ממנה'
+        feedback: >-
+          לא. שם $p\to0$ ואורך הגל המקומי גדל בלי גבול; את האזור הזה עוקפים בנוסחאות החיבור.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'חלקיק מעט מעל מדרגת פוטנציאל חדה, בסמוך לקפיצה'
+        feedback: >-
+          לא. בקפיצה $V'$ אינסופי, ואורך הגל משתנה בבת אחת. זו בדיוק הסיבה שיש החזרה חלקית מעל מדרגה (שיעור 6.2),
+          ו-WKB, שאין בו החזרה, מחמיץ אותה.
+        misconception: MC-c9-slow-potential-not-wavelength
+      - text: 'חלקיק מהיר בפוטנציאל חלק וחזק, שמשתנה מעט לאורך אורך הגל שלו'
+        correct: true
+        feedback: >-
+          כן. הגודל של $V$ אינו מגביל: התנאי הוא $\frac{m\hbar|V'|}{p^3}\ll1$, ותנע גדול עוזר.
+      - text: 'כל פוטנציאל שבו $|V|\ll E$ בכל מקום, גם אם הוא משתנה בבת אחת'
+        feedback: >-
+          לא. מדרגה קטנה וחדה עדיין מחזירה חלק מהגל, ו-WKB אינו רואה זאת. הקירוב אינו קירוב של פוטנציאל חלש.
+        misconception: MC-c9-semiclassical-means-small-potential
+
+  - id: Q-9.1-classical-prob
+    type: numeric
+    objectives: [OBJ-9.1-3]
+    level: mid
+    prompt: >-
+      לפי WKB, צפיפות ההסתברות הממוצעת ברמה גבוהה של אוסצילטור הרמוני היא ההתפלגות הקלאסית
+      $P(x)=\frac{1}{\pi\sqrt{A^2-x^2}}$. מהי ההסתברות למצוא את החלקיק ב-$|x|<A/2$? תשובה מדויקת (למשל בכתיב 2/5
+      או 1/sqrt(2)).
+    answer: 0.333333333333
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac13$. $\int_{-A/2}^{A/2}\frac{dx}{\pi\sqrt{A^2-x^2}}=\frac2\pi\arcsin\frac12=\frac2\pi\cdot\frac\pi6=\frac13$:
+      חצי מהרוחב, אבל רק שליש מהזמן.
+    wrongFeedback: 'הציבו $x=A\sin\theta$: $\int\frac{dx}{\sqrt{A^2-x^2}}=\arcsin\frac xA$.'
+    commonWrong:
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא היחס בין הרוחבים, כאילו הצפיפות אחידה. החלקיק מהיר במרכז ומבלה שם פחות זמן.
+        misconception: MC-c9-wkb-amplitude-constant
+      - value: 0.666666666667
+        feedback: >-
+          $\frac23$ היא ההסתברות להיות מחוץ לקטע, ב-$\frac A2<|x|<A$, שם החלקיק איטי. בפנים הוא מהיר ונמצא פחות.
+        misconception: MC-c9-density-largest-where-fast
+    hints: ['$\arcsin\frac12=\frac\pi6$.']
+
+  - id: Q-9.1-ground-state-tf
+    type: twotier
+    objectives: [OBJ-9.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: גם במצב היסוד של האוסצילטור ההרמוני צפיפות ההסתברות גדולה ביותר ליד נקודות המפנה, כמו
+      ההתפלגות הקלאסית $\frac{1}{\pi\sqrt{A^2-x^2}}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $|\psi_0|^2\propto e^{-m\omega x^2/\hbar}$ מקסימלית ב-$x=0$ (שיעור 7.1), בדיוק איפה שהחלקיק הקלאסי
+          מהיר ביותר.
+      - text: נכון
+        feedback: >-
+          הגאוסיאן של מצב היסוד מקסימלי במרכז. ההתאמה להתפלגות הקלאסית מופיעה רק ב-$n$ גדול (עקרון ההתאמה, שיעור 7.5).
+        misconception: MC-c9-wkb-worse-at-high-n
+    reasons:
+      - text: 'בין נקודות המפנה של מצב היסוד אין אף אורך גל שלם, ולכן תנאי התקפות של WKB אינו מתקיים בשום מקום'
+        correct: true
+        feedback: >-
+          בדיוק. הפרשנות $|\psi|^2\propto\frac1v$ היא ממוצע על פני הרבה אורכי גל; במצב היסוד אין על מה למצע.
+      - text: 'WKB מדויק בכל רמה של האוסצילטור, ולכן גם פונקציות הגל שלו מדויקות'
+        feedback: >-
+          תנאי הקוונטיזציה נותן במקרה את האנרגיות המדויקות של האוסצילטור, אבל פונקציות WKB מתבדרות בנקודות המפנה
+          ואינן הגאוסיאן.
+        misconception: MC-c9-wkb-valid-at-turning-point
+      - text: 'צפיפות ההסתברות גדולה במקום שבו החלקיק מהיר, ולכן במרכז'
+        feedback: >-
+          המסקנה נכונה למצב היסוד, אבל הנימוק הפוך: במקום שבו WKB תקף הצפיפות פרופורציונית ל-$\frac1v$, לא ל-$v$.
+        misconception: MC-c9-density-largest-where-fast
+
+  - id: Q-9.1-why-s1
+    type: twotier
+    objectives: [OBJ-9.1-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      סטודנט כותב: "בפיתוח $S=S_0+\hbar S_1+\dots$ האיבר $\hbar S_1$ שואף לאפס כש-$\hbar\to0$, ולכן בקירוב
+      הקלאסי-למחצה מספיק $\psi\approx e^{iS_0/\hbar}$." האם הוא צודק?
+    choices:
+      - text: לא
+        correct: true
+        feedback: >-
+          נכון. בפונקציית הגל הפיתוח מופיע כ-$e^{iS/\hbar}=e^{iS_0/\hbar}\,e^{iS_1}\,e^{i\hbar S_2}\cdots$. הגורם
+          $e^{iS_1}=p^{-1/2}$ אינו תלוי ב-$\hbar$, ורק $e^{i\hbar S_2}\to1$.
+      - text: כן
+        feedback: >-
+          בלי $e^{iS_1}$ המשרעת קבועה, והזרם $\frac{|\psi|^2p}{m}$ משתנה עם $x$, בניגוד למשוואת הרציפות במצב
+          סטציונרי.
+        misconception: MC-c9-drop-first-order
+    reasons:
+      - text: '$\hbar S_1$ מחולק ב-$\hbar$ במעריך, ולכן נותן גורם מסדר אחד: המשרעת $p^{-1/2}$'
+        correct: true
+        feedback: >-
+          בדיוק. הסדר שבו עוצרים נקבע לפי מה שנשאר במעריך אחרי החלוקה ב-$\hbar$: $S_0/\hbar$ גדול, $S_1$ מסדר
+          אחד, ו-$\hbar S_2$ קטן.
+      - text: '$S_1$ מדומה, ולכן הוא רק משנה את הפאזה של $\psi$ ואינו משפיע על צפיפות ההסתברות'
+        feedback: >-
+          להפך: $S_1=\frac i2\ln p$ מדומה, ולכן $e^{iS_1}=p^{-1/2}$ ממשי. הוא משנה את הגודל של $\psi$, לא את הפאזה.
+        misconception: MC-c9-wkb-amplitude-constant
+      - text: '$S_1$ מתאפס, כי בסדר $\hbar^1$ אין איבר של פוטנציאל'
+        feedback: >-
+          $S_1'=\frac i2\frac{p'}{p}$, שאינו אפס כשהפוטנציאל משתנה. הפוטנציאל נכנס דרך $p(x)$ שבסדר אפס.
+        misconception: MC-c9-drop-first-order
+
+  - id: Q-9.1-validity-distance
+    type: numeric
+    objectives: [OBJ-9.1-2]
+    level: exam
+    prompt: >-
+      אלקטרון נע בשדה אחיד, $V(x)=Fx$ עם $F=1\ \mathrm{eV/nm}$. מאיזה מרחק $d$ משמאל לנקודת המפנה פרמטר התקפות
+      $\frac{m\hbar F}{p^3}$ קטן מ-$0.1$? היעזרו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$.
+      (ב-nm, שלוש ספרות משמעותיות)
+    answer: 0.983907633
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $d\approx0.984\ \mathrm{nm}$. עם $p^2=2mFd$:
+      $d=\frac12\left(\frac{\hbar^2}{mF}\right)^{1/3}\varepsilon^{-2/3}$, $\frac{\hbar^2}{m}=\frac{(\hbar c)^2}{m_ec^2}\approx0.0762\ \mathrm{eV\,nm^2}$
+      ו-$\varepsilon=0.1$. בתוך כ-$1\ \mathrm{nm}$ מנקודת המפנה WKB אינו אמין.
+    wrongFeedback: >-
+      הציבו $p=\sqrt{2mFd}$ ב-$\frac{m\hbar F}{p^3}=\varepsilon$ ובודדו את $d$. חשבו את $\frac{\hbar^2}{m}$ כ-$\frac{(\hbar c)^2}{m_ec^2}$.
+    commonWrong:
+      - value: 1.967815266
+        feedback: 'זה פי 2 מהתשובה: $p^2=2mFd$, עם $2$. הגורם הזה נותן $d=\frac12(\dots)$.'
+      - value: 2.11976473632
+        feedback: >-
+          $p^3\propto d^{3/2}$, ולכן $d\propto\varepsilon^{-2/3}$ ולא $\varepsilon^{-1}$.
+    hints: ['$(2mFd)^{3/2}=\frac{m\hbar F}{\varepsilon}$.']
+
+  - id: Q-9.1-time-fraction-linear
+    type: numeric
+    objectives: [OBJ-9.1-3]
+    level: exam
+    prompt: >-
+      חלקיק ברמה גבוהה בפוטנציאל $V(x)=F|x|$, עם נקודות מפנה $\pm b$. לפי WKB (בממוצע על כמה אורכי גל), מהי
+      ההסתברות למצוא אותו ב-$|x|<b/2$? תשובה מדויקת (למשל בכתיב 1/3 או 2-sqrt(2)).
+    answer: 0.292893218813
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1-\frac1{\sqrt2}\approx0.293$. $|\psi|^2\propto\frac1{p}\propto\frac1{\sqrt{b-|x|}}$, ולכן
+      $\frac{\int_0^{b/2}(b-x)^{-1/2}dx}{\int_0^b(b-x)^{-1/2}dx}=\frac{2\sqrt b-2\sqrt{b/2}}{2\sqrt b}=1-\frac1{\sqrt2}$.
+    wrongFeedback: >-
+      $p(x)=\sqrt{2mF(b-|x|)}$. חשבו $\int_0^{b/2}\frac{dx}{\sqrt{b-x}}$ וחלקו ב-$\int_0^b\frac{dx}{\sqrt{b-x}}$.
+    commonWrong:
+      - value: 0.5
+        feedback: '$\frac12$ מתאים לצפיפות אחידה. החלקיק מהיר ליד $x=0$ ואיטי ליד $\pm b$.'
+        misconception: MC-c9-wkb-amplitude-constant
+      - value: 0.707106781187
+        feedback: >-
+          $\frac1{\sqrt2}$ היא ההסתברות להיות בחוץ, ב-$\frac b2<|x|<b$: החלפתם בין האזורים, או לקחתם צפיפות
+          פרופורציונית למהירות.
+        misconception: MC-c9-density-largest-where-fast
+    hints: ['$\int\frac{dx}{\sqrt{b-x}}=-2\sqrt{b-x}$.']

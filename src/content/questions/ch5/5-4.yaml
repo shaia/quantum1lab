@@ -1,0 +1,538 @@
+# Lesson 5.4 — the delta well and piecewise potentials.
+# Objectives (src/course.ts):
+#   OBJ-5.4-1  derive the jump condition on psi' at a delta potential
+#   OBJ-5.4-2  find the single bound state of the delta well and its energy
+#   OBJ-5.4-3  solve two delta wells and a well next to a wall; explain the level splitting of a double well
+# V = -alpha delta(x): psi'(0+) - psi'(0-) = -(2 m alpha/hbar^2) psi(0), kappa = m alpha/hbar^2, E = -m alpha^2/(2 hbar^2).
+# Double well V = -alpha[delta(x-d) + delta(x+d)]: even kappa(1 + tanh kappa d) = 2 m alpha/hbar^2,
+# odd kappa(1 + coth kappa d) = 2 m alpha/hbar^2. Wall at x = 0 plus -alpha delta(x-b): the odd condition with d = b.
+# Roots found with scipy brentq; electron numbers use hbar^2/2m_e = 0.0380998 eV nm^2.
+# Keys recomputed in screens/tools/recompute-ch5.py.
+chapter: 5
+questions:
+  - id: Q-5.4-jump-expr
+    type: expr
+    objectives: [OBJ-5.4-1]
+    level: basic
+    prompt: >-
+      בפוטנציאל $V(x)=-\alpha\,\delta(x)$ כתבו את היחס $\frac{\psi'(0^+)-\psi'(0^-)}{\psi(0)}$ (בעזרת m, alpha, hbar).
+    answer: '-2*m*alpha/hbar^2'
+    answerTex: '$\psi''(0^+)-\psi''(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$'
+    variables: [m, alpha, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. אינטגרציה של $E\psi=-\frac{\hbar^2}{2m}\psi''-\alpha\delta(x)\psi$ על $[-\varepsilon,\varepsilon]$ נותנת
+      $E\int_{-\varepsilon}^{\varepsilon}\psi\,dx=\frac{\hbar^2}{2m}\left[\psi'(-\varepsilon)-\psi'(\varepsilon)\right]-\alpha\psi(0)$,
+      ואגף שמאל שואף לאפס כש-$\varepsilon\to0$.
+    wrongFeedback: 'בצעו אינטגרציה של המשוואה על קטע קטן סביב $0$, והשתמשו ב-$\int\delta(x)\psi(x)\,dx=\psi(0)$.'
+    commonWrong:
+      - expr: '2*m*alpha/hbar^2'
+        feedback: >-
+          סימן הפוך. בבור הנגזרת יורדת כשעוברים את $0$ (חוד כלפי מעלה, כמו $e^{-\kappa|x|}$); עם הסימן שלכם לא היה מצב
+          דועך.
+        misconception: MC-c5-jump-sign
+      - expr: '-m*alpha/hbar^2'
+        feedback: 'חסר 2: מחלקים ב-$\frac{\hbar^2}{2m}$, והגורם $2m$ עובר למונה.'
+        misconception: MC-c5-jump-missing-2
+      - expr: '0'
+        feedback: >-
+          $\psi'$ רציפה רק כשהפוטנציאל חסום ליד הנקודה. בדלתא $\int V\psi\,dx=-\alpha\psi(0)$ אינו שואף לאפס.
+        misconception: MC-c5-derivative-always-continuous
+    hints: ['$\int_{-\varepsilon}^{\varepsilon}\delta(x)\psi(x)\,dx=\psi(0)$.']
+
+  - id: Q-5.4-psi-cusp
+    type: twotier
+    objectives: [OBJ-5.4-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: בפוטנציאל $V=-\alpha\,\delta(x)$ פונקציית הגל עצמה קופצת ב-$x=0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\psi$ רציפה; הנגזרת שלה קופצת, ולכן לגרף יש חוד ב-$0$, כמו $e^{-\kappa|x|}$.
+      - text: נכון
+        feedback: >-
+          גם בדלתא $\psi$ רציפה. קפיצה של $\psi$ הייתה נותנת ב-$\psi''$ נגזרת של דלתא, ואילו הפוטנציאל תורם רק דלתא.
+        misconception: MC-c5-psi-may-jump
+    reasons:
+      - text: 'לאיזון האיבר $V\psi=-\alpha\delta(x)\psi$ מספיקה דלתא ב-$\psi''''$, כלומר קפיצה ב-$\psi''$; קפיצה ב-$\psi$ הייתה נותנת $\delta''$ שלא מתאזנת'
+        correct: true
+        feedback: >-
+          בדיוק. סדר הסינגולריות בשני האגפים חייב להתאים: דלתא בפוטנציאל מול דלתא ב-$\psi''$.
+      - text: 'הדלתא אינסופית בנקודה, ולכן היא שוברת את $\psi$ עצמה'
+        feedback: >-
+          הדלתא מופיעה במשוואה מוכפלת ב-$\psi$, וגורמת רק לקפיצה ב-$\psi'$. $\psi$ נשארת רציפה.
+        misconception: MC-c5-psi-may-jump
+      - text: 'גם $\psi$ וגם $\psi''$ רציפות, כמו בכל פוטנציאל'
+        feedback: >-
+          $\psi$ רציפה, אבל $\psi'$ קופצת: $\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$. רציפות $\psi'$ דורשת
+          פוטנציאל חסום.
+        misconception: MC-c5-derivative-always-continuous
+
+  - id: Q-5.4-kappa-expr
+    type: expr
+    objectives: [OBJ-5.4-2]
+    level: basic
+    prompt: >-
+      המצב הקשור של $V=-\alpha\,\delta(x)$ הוא $\psi=Ae^{-\kappa|x|}$. מצאו את $\kappa$ מתנאי הקפיצה (בעזרת m, alpha, hbar).
+    answer: 'm*alpha/hbar^2'
+    answerTex: '$\kappa=\frac{m\alpha}{\hbar^2}$'
+    variables: [m, alpha, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\psi'(0^+)=-\kappa A$ ו-$\psi'(0^-)=+\kappa A$, ולכן $\psi'(0^+)-\psi'(0^-)=-2\kappa A$. תנאי הקפיצה דורש
+      שזה יהיה $\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}A$, ומכאן $\kappa=\frac{m\alpha}{\hbar^2}$.
+    wrongFeedback: 'חשבו את $\psi''(0^\pm)$ של $Ae^{-\kappa|x|}$ והשוו את ההפרש $\psi''(0^+)-\psi''(0^-)$ לתנאי הקפיצה.'
+    commonWrong:
+      - expr: 'm*alpha/(2*hbar^2)'
+        feedback: 'חסר 2 בתנאי הקפיצה: $\psi''(0^+)-\psi''(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$.'
+        misconception: MC-c5-jump-missing-2
+      - expr: '2*m*alpha/hbar^2'
+        feedback: >-
+          ספרתם רק צד אחד. ל-$e^{-\kappa|x|}$ הנגזרת מחליפה סימן, מ-$\psi'(0^-)=+\kappa$ ל-$\psi'(0^+)=-\kappa$, ולכן
+          ההפרש $\psi'(0^+)-\psi'(0^-)$ הוא פעמיים $\kappa$ בערכו המוחלט, לא פעם אחת.
+        misconception: MC-c5-jump-missing-2
+    hints: ['$\psi''(0^+)-\psi''(0^-)=-2\kappa A$.']
+
+  - id: Q-5.4-energy-expr
+    type: expr
+    objectives: [OBJ-5.4-2]
+    level: basic
+    prompt: 'כתבו את האנרגיה של המצב הקשור של $V=-\alpha\,\delta(x)$ (בעזרת m, alpha, hbar).'
+    answer: '-m*alpha^2/(2*hbar^2)'
+    answerTex: '$E=-\frac{\hbar^2\kappa^2}{2m}=-\frac{m\alpha^2}{2\hbar^2}$'
+    variables: [m, alpha, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. מחוץ לראשית $V=0$ ו-$\psi''=\kappa^2\psi$, ולכן $E=-\frac{\hbar^2\kappa^2}{2m}$ עם $\kappa=\frac{m\alpha}{\hbar^2}$.
+    wrongFeedback: '$E=-\frac{\hbar^2\kappa^2}{2m}$, ו-$\kappa$ נקבע מתנאי הקפיצה.'
+    commonWrong:
+      - expr: '-m*alpha^2/(8*hbar^2)'
+        feedback: 'זה $\kappa=\frac{m\alpha}{2\hbar^2}$, מתנאי קפיצה בלי הגורם 2.'
+        misconception: MC-c5-jump-missing-2
+      - expr: 'm*alpha^2/(2*hbar^2)'
+        feedback: 'מצב קשור צריך $E<V(\pm\infty)=0$; אנרגיה חיובית הייתה נותנת תנודות באינסוף.'
+        misconception: MC-c5-bound-energy-range
+    hints: ['$\kappa=m\alpha/\hbar^2$.']
+
+  - id: Q-5.4-one-state
+    type: twotier
+    objectives: [OBJ-5.4-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: לבור דלתא $V=-\alpha\,\delta(x)$ חזק מספיק יש שני מצבים קשורים או יותר, כמו לבור סופי עמוק.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. לכל $\alpha>0$ יש מצב קשור אחד בדיוק.'
+      - text: נכון
+        feedback: >-
+          בבור סופי עמוק נכנסים עוד חצאי גלים בפנים. בדלתא אין "פנים": בכל מקום אחר $\psi$ היא אקספוננט, ויש פתרון אחד.
+        misconception: MC-c5-delta-many-states
+    reasons:
+      - text: 'מצב אי-זוגי מתאפס ב-$0$ ואינו מרגיש את הדלתא, ולזוגי תנאי הקפיצה נותן $\kappa$ יחיד'
+        correct: true
+        feedback: >-
+          בדיוק. מצב אי-זוגי דועך הוא $B\,\mathrm{sgn}(x)\,e^{-\kappa|x|}$ מחוץ לראשית, והוא קופץ ב-$x=0$: $\psi(0^+)-\psi(0^-)=2B$.
+          רציפות $\psi$ מחייבת $B=0$. לזוגי, $Ae^{-\kappa|x|}$, תנאי הקפיצה נותן $\kappa=m\alpha/\hbar^2$ יחיד.
+      - text: 'כש-$\alpha$ גדל נוספים מצבים, כמו כשמעמיקים בור סופי'
+        feedback: >-
+          הגדלת $\alpha$ רק מגדילה את $\kappa$ ומעמיקה את הרמה היחידה ($E\propto-\alpha^2$). אין רמה שנייה.
+        misconception: MC-c5-delta-many-states
+      - text: 'יש בדיוק מצב אחד, כי הבור צר מכדי להחזיק יותר'
+        feedback: >-
+          המסקנה נכונה, אבל הרוחב אינו הנימוק: לפי אותו היגיון גם המצב היחיד לא היה נכנס. הנימוק הוא תנאי הקפיצה והזוגיות.
+        misconception: MC-c5-delta-too-narrow-to-bind
+
+  - id: Q-5.4-within-decay
+    type: numeric
+    objectives: [OBJ-5.4-2]
+    level: basic
+    prompt: >-
+      במצב הקשור $\psi=\sqrt\kappa\,e^{-\kappa|x|}$ של בור דלתא, מהי ההסתברות למצוא את החלקיק ב-$|x|<1/\kappa$? תשובה
+      מדויקת (למשל בכתיב 1-1/e^3).
+    answer: 0.864664716763
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $1-e^{-2}$. $2\kappa\int_0^{1/\kappa}e^{-2\kappa x}dx=1-e^{-2}$. החלקיק כולו "מחוץ לבור", באזור האסור
+      קלאסית: הבור עצמו ברוחב אפס.
+    wrongFeedback: '$|\psi|^2=\kappa e^{-2\kappa|x|}$; בצעו אינטגרציה על $(-1/\kappa,1/\kappa)$.'
+    commonWrong:
+      - value: 0.632120558829
+        feedback: '$1-e^{-1}$ מתאים לדעיכה $e^{-\kappa|x|}$. הצפיפות היא $|\psi|^2$, והיא דועכת כמו $e^{-2\kappa|x|}$.'
+        misconception: MC-c5-density-decay-length
+    hints: ['$|\psi|^2=\kappa e^{-2\kappa|x|}$.']
+
+  - id: Q-5.4-jump-derive
+    type: rank
+    objectives: [OBJ-5.4-1]
+    level: mid
+    prompt: 'גזירת תנאי הקפיצה בנגזרת עבור $V=-\alpha\,\delta(x)$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: integrate
+        label: 'מבצעים אינטגרציה ל-$E\psi=-\frac{\hbar^2}{2m}\psi''''-\alpha\delta(x)\psi$ על $[-\varepsilon,\varepsilon]$.'
+      - id: kinetic
+        label: 'האיבר הקינטי נותן $\frac{\hbar^2}{2m}\left[\psi''(-\varepsilon)-\psi''(\varepsilon)\right]$.'
+      - id: sift
+        label: 'לפי תכונת הסינון, $\int_{-\varepsilon}^{\varepsilon}\alpha\delta(x)\psi\,dx=\alpha\psi(0)$, ללא תלות ב-$\varepsilon$ (משתמשים ברציפות $\psi$).'
+      - id: vanish
+        label: '$\left|E\int_{-\varepsilon}^{\varepsilon}\psi\,dx\right|\le2\varepsilon|E|\max|\psi|\to0$.'
+      - id: result
+        label: 'בגבול: $\psi''(0^+)-\psi''(0^-)=-\frac{2m\alpha}{\hbar^2}\psi(0)$.'
+    order: [integrate, kinetic, sift, vanish, result]
+    correctFeedback: >-
+      נכון. זו אותה גזירה של רציפות $\psi'$ במדרגה סופית (שיעור 5.1), בהבדל אחד: כאן איבר הפוטנציאל אינו נעלם בגבול.
+    wrongFeedback: >-
+      מתחילים מאינטגרציה, מזהים את הקפיצה באיבר הקינטי, מחשבים את איבר הדלתא בסינון, מראים שאיבר האנרגיה נעלם, ושואפים
+      לגבול.
+
+  - id: Q-5.4-jump-from-kappa
+    type: numeric
+    objectives: [OBJ-5.4-1]
+    level: mid
+    prompt: >-
+      $\psi=Ae^{-\kappa|x|}$ עם $\kappa=3.00\ \mathrm{nm}^{-1}$ היא המצב הקשור של בור דלתא. מהו $\frac{2m\alpha}{\hbar^2}$
+      ב-$\mathrm{nm}^{-1}$? תשובה מדויקת.
+    answer: 6
+    unit: 'nm^-1'
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. הקפיצה היא $\psi'(0^+)-\psi'(0^-)=-\kappa A-\kappa A=-2\kappa A$, ולכן $\frac{2m\alpha}{\hbar^2}=2\kappa=6.00\ \mathrm{nm}^{-1}$.
+    wrongFeedback: '$\psi''(0^+)=-\kappa A$ ו-$\psi''(0^-)=+\kappa A$.'
+    commonWrong:
+      - value: 3
+        feedback: 'שכחתם שהנגזרת משני הצדדים תורמת: גודל הקפיצה הוא $2\kappa A$, לא $\kappa A$.'
+        misconception: MC-c5-jump-missing-2
+    hints: ['גזרו $e^{-\kappa|x|}$ משני צדי $0$.']
+
+  - id: Q-5.4-repulsive
+    type: mc
+    objectives: [OBJ-5.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מה משתנה כשהדלתא דוחה, $V=+\beta\,\delta(x)$ עם $\beta>0$?
+    choices:
+      - text: 'הקפיצה היא $+\frac{2m\beta}{\hbar^2}\psi(0)$, ולכן $e^{-\kappa|x|}$ אינו פתרון ואין מצב קשור'
+        correct: true
+        feedback: >-
+          נכון. $e^{-\kappa|x|}$ נותן קפיצה שלילית, $\psi'(0^+)-\psi'(0^-)=-2\kappa$, והתנאי דורש קפיצה חיובית. גם בלי חישוב: אין מצב קשור כי
+          $E$ צריכה להיות מעל $V_{\min}=0=V(\pm\infty)$.
+      - text: 'אותו מצב קשור, עם $E=-\frac{m\beta^2}{2\hbar^2}$'
+        feedback: >-
+          הסימן של הפוטנציאל נכנס לסימן הקפיצה. עם $+\beta$ צריך $2\kappa=-\frac{2m\beta}{\hbar^2}$, כלומר $\kappa<0$, ופתרון
+          כזה מתפוצץ.
+        misconception: MC-c5-jump-sign
+      - text: 'הקפיצה זהה לזו של הבור, כי היא נקבעת מגודל הדלתא ולא מהסימן שלה'
+        feedback: >-
+          הקפיצה היא $\frac{2m}{\hbar^2}\int V\psi\,dx$ בגבול, ולכן מקבלת את הסימן של הפוטנציאל.
+        misconception: MC-c5-jump-sign
+    hints: ['בתנאי הקפיצה החליפו $\alpha\to-\beta$.']
+
+  - id: Q-5.4-energy-ev
+    type: numeric
+    objectives: [OBJ-5.4-2]
+    level: mid
+    prompt: >-
+      אלקטרון בבור דלתא עם $\alpha=0.100\ \mathrm{eV\,nm}$. מהי אנרגיית המצב הקשור ב-eV (מספר שלילי)? שלוש ספרות משמעותיות
+      ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: -0.0656170993271
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E=-\frac{m\alpha^2}{2\hbar^2}=-\frac{\alpha^2}{4\cdot\hbar^2/2m}=-\frac{0.0100}{4\cdot0.0381}\ \mathrm{eV}=-0.0656\ \mathrm{eV}$,
+      עם אורך דעיכה $1/\kappa=0.762\ \mathrm{nm}$.
+    wrongFeedback: 'כתבו $\frac{m}{2\hbar^2}=\frac{1}{4}\cdot\frac{1}{\hbar^2/2m}$.'
+    commonWrong:
+      - value: -0.0164042748318
+        feedback: 'קטן פי 4: חישבתם עם $\kappa=\frac{m\alpha}{2\hbar^2}$, מתנאי קפיצה בלי הגורם 2.'
+        misconception: MC-c5-jump-missing-2
+      - value: 0.0656170993271
+        feedback: 'הסימן: מצב קשור של בור שהפוטנציאל שלו שואף ל-$0$ נמצא ב-$E<0$.'
+        misconception: MC-c5-bound-energy-range
+    hints: ['$E=-\frac{\alpha^2}{4(\hbar^2/2m)}$.']
+
+  - id: Q-5.4-strength-double
+    type: numeric
+    objectives: [OBJ-5.4-2]
+    level: mid
+    prompt: >-
+      מכפילים את העוצמה של בור דלתא, מ-$V=-\alpha\,\delta(x)$ ל-$V=-2\alpha\,\delta(x)$. פי כמה גדלה אנרגיית הקשירה $|E|$?
+      תשובה מדויקת.
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $|E|=\frac{m\alpha^2}{2\hbar^2}$ ריבועית ב-$\alpha$: $\kappa$ גדל פי 2 ו-$|E|=\frac{\hbar^2\kappa^2}{2m}$ פי 4.
+    wrongFeedback: 'הציבו $2\alpha$ ב-$E=-\frac{m\alpha^2}{2\hbar^2}$.'
+    commonWrong:
+      - value: 2
+        feedback: 'האנרגיה אינה לינארית בעוצמה: $\kappa\propto\alpha$ ו-$E\propto\kappa^2$.'
+        misconception: MC-c5-energy-linear-in-strength
+    hints: ['$E\propto\alpha^2$.']
+
+  - id: Q-5.4-double-conditions
+    type: mc
+    objectives: [OBJ-5.4-3]
+    level: mid
+    prompt: >-
+      בבור כפול $V=-\alpha\left[\delta(x-d)+\delta(x+d)\right]$ המצב הזוגי הוא $A\cosh\kappa x$ עבור $|x|<d$
+      ו-$Be^{-\kappa|x|}$ עבור $|x|>d$. מהו תנאי הקוונטיזציה שלו?
+    choices:
+      - text: '$\kappa\left(1+\tanh\kappa d\right)=\frac{2m\alpha}{\hbar^2}$'
+        correct: true
+        feedback: >-
+          נכון. רציפות ב-$x=d$: $A\cosh\kappa d=Be^{-\kappa d}$. קפיצה: $\psi'(d^+)-\psi'(d^-)=-\kappa Be^{-\kappa d}-\kappa A\sinh\kappa d=-\frac{2m\alpha}{\hbar^2}A\cosh\kappa d$.
+          חלוקה ב-$A\cosh\kappa d$ נותנת את התנאי. בדיקה: כש-$d\to\infty$, $\tanh\to1$ ו-$\kappa\to\frac{m\alpha}{\hbar^2}$, בור בודד.
+      - text: '$\kappa\left(1+\coth\kappa d\right)=\frac{2m\alpha}{\hbar^2}$'
+        feedback: >-
+          זה התנאי של המצב האי-זוגי, עם $A\sinh\kappa x$ בפנים: הנגזרת שלו ב-$d$ נותנת $\coth$.
+        misconception: MC-c5-even-odd-conditions-swapped
+      - text: '$\kappa=\frac{m\alpha}{\hbar^2}$, כמו בבור בודד, לזוגי ולאי-זוגי באותה אנרגיה'
+        feedback: >-
+          זה רק הגבול $d\to\infty$. במרחק סופי הזנב של בור אחד מגיע לשני, והרמה מתפצלת לשתיים.
+        misconception: MC-c5-double-well-degenerate
+    hints: ['$\frac{d}{dx}\cosh\kappa x=\kappa\sinh\kappa x$.']
+
+  - id: Q-5.4-double-order
+    type: twotier
+    objectives: [OBJ-5.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בבור דלתא כפול המצב הזוגי נמוך באנרגיה מהמצב האי-זוגי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. המצב הזוגי הוא מצב היסוד, והאי-זוגי (אם קיים) מעליו; ההפרש ביניהם הוא פיצול הרמות.
+      - text: לא נכון
+        feedback: >-
+          לאי-זוגי יש צומת במרכז, והוא מתעקם יותר; מהתנאים $\tanh\kappa d<\coth\kappa d$ נותן $\kappa_{\text{even}}>\kappa_{\text{odd}}$,
+          כלומר הזוגי קשור חזק יותר.
+        misconception: MC-c5-odd-below-even
+    reasons:
+      - text: 'בתנאים $\kappa(1+\tanh\kappa d)$ ו-$\kappa(1+\coth\kappa d)$ שווים לאותו מספר, ו-$\tanh<\coth$, ולכן $\kappa$ של הזוגי גדול יותר'
+        correct: true
+        feedback: >-
+          בדיוק. $E=-\frac{\hbar^2\kappa^2}{2m}$, ו-$\kappa$ גדול יותר פירושו אנרגיה נמוכה יותר. זה מתאים למשפט הצמתים:
+          הזוגי בלי צמתים, האי-זוגי עם אחד.
+      - text: 'שני המצבים באותה אנרגיה, אחד בכל בור'
+        feedback: >-
+          מצב קשור במימד אחד אינו מנוון. "חלקיק בבור השמאלי" הוא צירוף של הזוגי והאי-זוגי, והוא עובר מבור לבור בזמן.
+        misconception: MC-c5-double-well-degenerate
+      - text: 'האי-זוגי נמוך יותר, כי הוא מתאפס במרכז, במקום שבו ממילא אין בור'
+        feedback: >-
+          ההתאפסות במרכז מכריחה את $\psi$ להתעקם יותר בין הבורות, וזה מעלה את האנרגיה, לא מוריד.
+        misconception: MC-c5-odd-below-even
+
+  - id: Q-5.4-odd-threshold
+    type: expr
+    objectives: [OBJ-5.4-3]
+    level: mid
+    prompt: >-
+      בבור כפול $V=-\alpha\left[\delta(x-d)+\delta(x+d)\right]$ המצב האי-זוגי קיים רק כש-$d$ גדול מספיק. כתבו את
+      $d_{\min}$ (בעזרת hbar, m, alpha).
+    answer: 'hbar^2/(2*m*alpha)'
+    answerTex: '$d_{\min}=\frac{\hbar^2}{2m\alpha}$'
+    variables: [hbar, m, alpha]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. אגף שמאל של $\kappa(1+\coth\kappa d)=\frac{2m\alpha}{\hbar^2}$ עולה מ-$\frac1d$ (כש-$\kappa\to0$) לאינסוף, ולכן
+      יש פתרון אם ורק אם $\frac1d<\frac{2m\alpha}{\hbar^2}$. כלומר $d_{\min}=\frac{1}{2\kappa_0}$: חצי אורך הדעיכה של בור
+      בודד.
+    wrongFeedback: 'מה הגבול של $\kappa\coth\kappa d$ כש-$\kappa\to0$?'
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          המצב האי-זוגי אינו קיים תמיד: כששני הבורות קרובים הם מתנהגים כבור בודד בעוצמה $2\alpha$, שיש לו מצב אחד.
+        misconception: MC-c5-odd-state-always-exists
+    hints: ['$\kappa\coth\kappa d\to\frac1d$ כש-$\kappa\to0$.']
+
+  - id: Q-5.4-wall-exists
+    type: twotier
+    objectives: [OBJ-5.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: לחלקיק ב-$x>0$ עם קיר אינסופי ב-$x=0$ ובור $V=-\alpha\,\delta(x-b)$, $b>0$, יש מצב קשור לכל
+      $\alpha>0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. מצב קשור קיים רק כש-$\frac{2m\alpha b}{\hbar^2}>1$: בור חלש או קרוב מדי לקיר אינו קושר.
+      - text: נכון
+        feedback: >-
+          בבור דלתא חופשי זה נכון. הקיר מכריח $\psi(0)=0$, וזה עולה באנרגיה קינטית שהבור החלש אינו יכול לשלם.
+        misconception: MC-c5-half-line-always-binds
+    reasons:
+      - text: 'הפתרון הוא המצב האי-זוגי של בור דלתא כפול עם $d=b$, שקיים רק כש-$\frac{2m\alpha b}{\hbar^2}>1$'
+        correct: true
+        feedback: >-
+          בדיוק. מצב אי-זוגי של הבור הכפול מתאפס ב-$0$, ולכן מקיים את תנאי הקיר; והתנאי לקיומו הוא $b>\frac{\hbar^2}{2m\alpha}$.
+      - text: 'כל פוטנציאל מושך במימד אחד קושר'
+        feedback: >-
+          זה נכון לבור על כל הקו. על חצי קו עם קיר זה לא נכון: הבעיה שקולה לבעיה האי-זוגית, ושם יש סף.
+        misconception: MC-c5-half-line-always-binds
+      - text: 'זה אותו מצב של בור דלתא חופשי, רק מוזז ל-$x=b$'
+        feedback: >-
+          $e^{-\kappa|x-b|}$ אינו מתאפס ב-$x=0$, ולכן אינו מקיים את תנאי הקיר.
+        misconception: MC-c5-half-line-always-binds
+
+  - id: Q-5.4-wall-images
+    type: mc
+    objectives: [OBJ-5.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      מדוע המצב הקשור של קיר ב-$x=0$ ובור $V=-\alpha\,\delta(x-b)$ זהה, ב-$x>0$, למצב האי-זוגי של הבור הכפול
+      $V=-\alpha\left[\delta(x-b)+\delta(x+b)\right]$?
+    choices:
+      - text: 'המצב האי-זוגי מתאפס ב-$x=0$, ולכן ב-$x>0$ הוא מקיים את המשוואה, את תנאי הקיר, את הקפיצה ב-$b$ ואת הדעיכה'
+        correct: true
+        feedback: >-
+          נכון. וגם להפך: המשך אי-זוגי של פתרון בעיית הקיר פותר את הבעיה הכפולה. שתי הבעיות שקולות, ולכן יש להן אותן
+          אנרגיות.
+      - text: 'כי מצב היסוד של בור כפול הוא זוגי, ולכן לקיר מתאים המצב הזוגי'
+        feedback: >-
+          המצב הזוגי אינו מתאפס ב-$0$ ($\cosh0=1$), ולכן אינו מקיים את תנאי הקיר. מצב היסוד של הבעיה עם הקיר הוא האי-זוגי
+          של הבעיה הכפולה.
+        misconception: MC-c5-wall-image-even
+      - text: 'כש-$b$ גדול הקיר לא משנה, ולכן זה פשוט המצב של בור דלתא בודד'
+        feedback: >-
+          הקיר משנה תמיד: הוא מכריח $\psi(0)=0$. רק כש-$b\to\infty$ האנרגיה מתקרבת לזו של בור בודד, ובמרחק קטן אין מצב כלל.
+        misconception: MC-c5-half-line-always-binds
+    hints: ['איזה מהפתרונות של הבור הכפול מתאפס ב-$x=0$?']
+
+  - id: Q-5.4-delta-uncertainty
+    type: numeric
+    objectives: [OBJ-5.4-2]
+    level: exam
+    prompt: >-
+      במצב הקשור $\psi=\sqrt\kappa\,e^{-\kappa|x|}$ של בור דלתא, חשבו את $\Delta x\,\Delta p/\hbar$. תשובה מדויקת (למשל
+      בכתיב sqrt(3)/2).
+    answer: 0.707106781187
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\frac{1}{\sqrt2}$. $\langle\hat x\rangle=\langle\hat p\rangle=0$ מזוגיות; $\langle\hat x^2\rangle=2\kappa\int_0^\infty x^2e^{-2\kappa x}dx=\frac{1}{2\kappa^2}$
+      ו-$\langle\hat p^2\rangle=\hbar^2\int|\psi'|^2dx=\hbar^2\kappa^2$. המכפלה $\frac{\hbar}{\sqrt2}>\frac\hbar2$ ואינה
+      תלויה ב-$\alpha$.
+    wrongFeedback: >-
+      חשבו $\langle\hat x^2\rangle$ ו-$\langle\hat p^2\rangle=\hbar^2\int|\psi'|^2dx$ (אינטגרציה בחלקים מעבירה את
+      $\langle\hat p^2\rangle=-\hbar^2\int\psi\psi''dx$ לצורה הזו, וכך החוד ב-$0$ אינו מפריע).
+    commonWrong:
+      - value: 0.353553390593
+        feedback: >-
+          $\frac{1}{2\sqrt2}$: לקחתם $\langle\hat x^2\rangle=\frac{1}{8\kappa^2}$, כאילו $\psi$ עצמה דועכת כמו $e^{-2\kappa|x|}$.
+          הצפיפות $|\psi|^2=\kappa e^{-2\kappa|x|}$.
+        misconception: MC-c5-density-decay-length
+    hints: ['$\int_0^\infty x^2e^{-2\kappa x}dx=\frac{1}{4\kappa^3}$.']
+
+  - id: Q-5.4-delta-limit
+    type: mc
+    objectives: [OBJ-5.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      בור סופי בעומק $V_0$ וברוחב $2a$ מתכווץ כך ש-$2aV_0=\alpha$ נשאר קבוע ו-$a\to0$. מה קורה למצבים הקשורים?
+    choices:
+      - text: '$z_0^2=\frac{m\alpha a}{\hbar^2}\to0$, ולכן נשאר מצב קשור אחד, ואנרגייתו שואפת ל-$E=-\frac{m\alpha^2}{2\hbar^2}$'
+        correct: true
+        feedback: >-
+          נכון. $z_0=a\sqrt{2mV_0}/\hbar=\sqrt{2ma\cdot aV_0}/\hbar=\sqrt{m\alpha a}/\hbar\to0$: מתחת לסף של המצב האי-זוגי, אבל
+          המצב הזוגי קיים תמיד. בגבול זה בור הדלתא.
+      - text: 'כש-$z_0\to0$ גם המצב האחרון נעלם, ולכן לדלתא אין מצב קשור'
+        feedback: >-
+          לבור סופי יש מצב זוגי לכל $z_0>0$, ואנרגיית הקשירה שלו שואפת לערך סופי כי העומק גדל בדיוק בקצב הנכון.
+        misconception: MC-c5-delta-too-narrow-to-bind
+      - text: '$V_0\to\infty$, ולכן מספר המצבים הקשורים שואף לאינסוף'
+        feedback: >-
+          מספר המצבים נקבע מ-$z_0$, לא מ-$V_0$ לבדו, ו-$z_0\to0$ כי הרוחב קטן מהר יותר משורש העומק גדל.
+        misconception: MC-c5-delta-many-states
+    hints: ['כתבו את $z_0$ בעזרת $\alpha=2aV_0$ ו-$a$.']
+
+  - id: Q-5.4-splitting-ev
+    type: numeric
+    objectives: [OBJ-5.4-3]
+    level: exam
+    prompt: >-
+      אלקטרון בבור דלתא כפול $V=-\alpha\left[\delta(x-d)+\delta(x+d)\right]$ עם $\alpha=0.400\ \mathrm{eV\,nm}$
+      ו-$d=0.300\ \mathrm{nm}$. פתרו מספרית את שני תנאי הקוונטיזציה וחשבו את פיצול הרמות $E_{\text{odd}}-E_{\text{even}}$
+      ב-eV, שלוש ספרות משמעותיות ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: 0.184159244605
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{2m\alpha}{\hbar^2}=\frac{\alpha}{\hbar^2/2m}=10.50\ \mathrm{nm}^{-1}$. השורשים: $\kappa_{\text{even}}=5.449$
+      ו-$\kappa_{\text{odd}}=4.986\ \mathrm{nm}^{-1}$, ולכן $E_{\text{even}}=-1.131\ \mathrm{eV}$, $E_{\text{odd}}=-0.947\ \mathrm{eV}$,
+      והפיצול $0.184\ \mathrm{eV}$, סביב הרמה $E_0=-1.050\ \mathrm{eV}$ של בור בודד. הקירוב $\frac{2m\alpha^2}{\hbar^2}e^{-2\kappa_0d}$
+      נותן $0.180\ \mathrm{eV}$, כי $\kappa_0d=1.57$ אינו גדול מאוד.
+    wrongFeedback: >-
+      עם $g=\frac{2m\alpha}{\hbar^2}$ פתרו $\kappa(1+\tanh\kappa d)=g$ ו-$\kappa(1+\coth\kappa d)=g$ (למשל בחצייה), וחשבו
+      $E=-\frac{\hbar^2\kappa^2}{2m}$ לכל אחד.
+    commonWrong:
+      - value: 0
+        feedback: 'הרמות אינן מנוונות: הזנבות של שני הבורות חופפים, והרמה מתפצלת.'
+        misconception: MC-c5-double-well-degenerate
+      - value: 0.869491903404
+        feedback: 'זה הקירוב עם $e^{-\kappa_0d}$. הזנב צריך לעבור את כל המרחק $2d$ בין הבורות, ולכן $e^{-2\kappa_0d}$, ועדיף לפתור במדויק.'
+        misconception: MC-c5-overlap-exponent
+    hints: ['$\kappa_{\text{even}}$ בין $5$ ל-$6$, $\kappa_{\text{odd}}$ בין $4.5$ ל-$5.25\ \mathrm{nm}^{-1}$.']
+
+  - id: Q-5.4-splitting-asymptotic
+    type: expr
+    objectives: [OBJ-5.4-3]
+    level: exam
+    prompt: >-
+      בבור דלתא כפול רחב ($\kappa_0d\gg1$, עם $\kappa_0=m\alpha/\hbar^2$) פתחו את $\tanh$ ו-$\coth$ סביב $1$ ומצאו
+      את פיצול הרמות $E_{\text{odd}}-E_{\text{even}}$ בסדר המוביל (בעזרת m, alpha, hbar, d).
+    answer: '2*m*alpha^2/hbar^2*exp(-2*m*alpha*d/hbar^2)'
+    answerTex: '$\Delta E\approx\frac{2m\alpha^2}{\hbar^2}e^{-2m\alpha d/\hbar^2}$'
+    variables: [m, alpha, hbar, d]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\tanh y\approx1-2e^{-2y}$ ו-$\coth y\approx1+2e^{-2y}$ נותנים $\kappa_{\pm}\approx\kappa_0\left(1\pm e^{-2\kappa_0d}\right)$,
+      ולכן $E\approx E_0\left(1\pm2e^{-2\kappa_0d}\right)$ עם $|E_0|=\frac{m\alpha^2}{2\hbar^2}$, והפיצול $4|E_0|e^{-2\kappa_0d}$.
+      הוא קטן אקספוננציאלית במרחק, אבל לעולם אינו אפס.
+    wrongFeedback: >-
+      הציבו $\kappa=\kappa_0(1+\epsilon)$ בתנאים, השתמשו ב-$\tanh y\approx1-2e^{-2y}$ ובדומה ל-$\coth$, ושמרו רק את
+      הסדר הראשון ב-$\epsilon$.
+    commonWrong:
+      - expr: '2*m*alpha^2/hbar^2*exp(-m*alpha*d/hbar^2)'
+        feedback: 'המעריך חסר 2: $\tanh y=1-2e^{-2y}+\dots$, והחפיפה של הזנבות היא לאורך כל המרחק $2d$.'
+        misconception: MC-c5-overlap-exponent
+      - expr: '0'
+        feedback: 'בסדר המוביל הפיצול אינו אפס: מצבים קשורים במימד אחד אינם מנוונים.'
+        misconception: MC-c5-double-well-degenerate
+    hints: ['$\kappa_0d=\frac{m\alpha d}{\hbar^2}$.']
+
+  - id: Q-5.4-wall-energy
+    type: numeric
+    objectives: [OBJ-5.4-3]
+    level: exam
+    prompt: >-
+      אלקטרון ב-$x>0$ עם קיר אינסופי ב-$x=0$ ובור $V=-\alpha\,\delta(x-b)$, עם $\alpha=0.400\ \mathrm{eV\,nm}$
+      ו-$b=0.200\ \mathrm{nm}$. בדקו שיש מצב קשור ומצאו את האנרגיה שלו ב-eV, שלוש ספרות משמעותיות
+      ($\hbar^2/2m_e=0.0380998\ \mathrm{eV\,nm^2}$).
+    answer: -0.709392819498
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{2m\alpha b}{\hbar^2}=\frac{0.400\cdot0.200}{0.0381}=2.10>1$, ולכן יש מצב. פתרון $\kappa(1+\coth\kappa b)=10.50\ \mathrm{nm}^{-1}$
+      נותן $\kappa=4.315\ \mathrm{nm}^{-1}$ ו-$E=-0.709\ \mathrm{eV}$, גבוה מ-$E_0=-1.050\ \mathrm{eV}$ של אותו בור בלי קיר.
+    wrongFeedback: >-
+      ב-$0<x<b$ $\psi=A\sinh\kappa x$ (מתאפסת בקיר), וב-$x>b$ $\psi=Be^{-\kappa x}$. הרציפות והקפיצה ב-$b$ נותנות
+      $\kappa(1+\coth\kappa b)=\frac{2m\alpha}{\hbar^2}$.
+    commonWrong:
+      - value: -1.04987358923
+        feedback: 'זו האנרגיה של בור דלתא בלי קיר. הקיר מכריח $\psi(0)=0$ ומעלה את האנרגיה.'
+        misconception: MC-c5-half-line-always-binds
+      - value: -1.26898837878
+        feedback: >-
+          זה המצב הזוגי של בור כפול עם $d=b$ ($\cosh$ בפנים), שאינו מתאפס בקיר. לקיר מתאים $\sinh$, כלומר המצב האי-זוגי.
+        misconception: MC-c5-wall-image-even
+    hints: ['$\kappa$ בין $4$ ל-$4.6\ \mathrm{nm}^{-1}$.']

@@ -1,0 +1,41 @@
+# Terms first defined in lesson 7.1 (the oscillator in the position representation).
+- id: harmonic-oscillator
+  term: אוסצילטור הרמוני
+  en: harmonic oscillator
+  symbol: '\hat H=\frac{\hat p^2}{2m}+\frac12m\omega^2\hat x^2'
+  definition: >-
+    חלקיק במסה $m$ בפוטנציאל $V(x)=\frac12m\omega^2x^2$. רמות האנרגיה שלו $E_n=\hbar\omega\left(n+\tfrac12\right)$,
+    $n=0,1,2,\dots$, במרווחים שווים. הוא מתאר כל מערכת ליד מינימום של פוטנציאל חלק: תנודות של מולקולות, של
+    גבישים ושל אופני השדה האלקטרומגנטי.
+  reject: ['אוסילטור הרמוני', 'אוסצילאטור']
+  lesson: '7.1'
+- id: dimensionless-variable
+  term: משתנה חסר ממד
+  en: dimensionless variable
+  symbol: '\xi=\sqrt{\frac{m\omega}{\hbar}}\,x'
+  definition: >-
+    משתנה שמודד את המקום ביחידות של האורך האופייני של הבעיה. באוסצילטור $\xi=x/\ell$ עם
+    $\ell=\sqrt{\hbar/(m\omega)}$, והאנרגיה $\varepsilon=2E/(\hbar\omega)$; משוואת שרדינגר נעשית
+    $\psi''+(\varepsilon-\xi^2)\psi=0$, בלי קבועים פיסיקליים.
+  reject: []
+  lesson: '7.1'
+- id: hermite-polynomials
+  term: פולינומי הרמיט
+  en: Hermite polynomials
+  symbol: 'H_n(\xi)'
+  definition: >-
+    הפולינומים $H_n$ שפותרים את $H_n''-2\xi H_n'+2nH_n=0$, בקונבנציה של הפיסיקאים (מקדם מוביל $2^n$):
+    $H_0=1$, $H_1=2\xi$, $H_2=4\xi^2-2$, $H_3=8\xi^3-12\xi$. הם אורתוגונליים עם המשקל $e^{-\xi^2}$:
+    $\int H_mH_ne^{-\xi^2}d\xi=2^nn!\sqrt\pi\,\delta_{mn}$. פונקציות הגל של האוסצילטור הן
+    $\psi_n=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n(\xi)e^{-\xi^2/2}$.
+  reject: ['פולינומי הרמייט']
+  lesson: '7.1'
+- id: zero-point-energy
+  term: אנרגיית נקודת האפס
+  en: zero-point energy
+  symbol: 'E_0=\tfrac12\hbar\omega'
+  definition: >-
+    האנרגיה של מצב היסוד, שאינה אפס: באוסצילטור $E_0=\tfrac12\hbar\omega$. היא נובעת מעקרון אי-הוודאות: מצב
+    עם $\langle\hat x^2\rangle$ ו-$\langle\hat p^2\rangle$ שניהם אפס אינו קיים.
+  reject: []
+  lesson: '7.1'

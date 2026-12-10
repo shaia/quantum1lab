@@ -1,0 +1,444 @@
+# Lesson 3.4 — the Schrödinger equation and the time-evolution operator.
+# Objectives (src/course.ts):
+#   OBJ-3.4-1  state the time-dependent Schrödinger equation and show that it conserves the norm
+#   OBJ-3.4-2  build the time-evolution operator for a time-independent Hamiltonian and prove it is unitary
+#   OBJ-3.4-3  solve the time evolution by expanding in eigenstates of H; explain why an energy eigenstate is stationary
+# Finite dimensions only: H is a Hermitian matrix. Convention: U(t) = exp(-i H t / hbar), c_n(t) = c_n e^{-i E_n t/hbar}.
+# hbar = 6.582119569e-16 eV s, h = 4.135667696e-15 eV s (CODATA 2018).
+# Keys recomputed in screens/tools/recompute-ch3.py.
+chapter: 3
+questions:
+  - id: Q-3.4-tdse-form
+    type: mc
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: basic
+    prompt: 'איזו משוואה היא משוואת שרדינגר התלויה בזמן, לפי המוסכמות של הקורס?'
+    choices:
+      - text: '$i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}$'
+        correct: true
+        feedback: >-
+          נכון. למצב עצמי $\ket{E}$ הפתרון $e^{-iEt/\hbar}\ket{E}$, עם הסימן של הקורס. ה-$i$ הוא שהופך את הפתרונות לסיבובי
+          פאזה ולא לגדילה או לדעיכה.
+      - text: '$-i\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}$'
+        feedback: >-
+          זו המשוואה עם הסימן ההפוך, והפתרון שלה $e^{+iEt/\hbar}\ket E$. הקורס קובע $e^{-iEt/\hbar}$, כמו בגל המישורי
+          $e^{i(kx-\omega t)}$, ולכן $+i\hbar$.
+        misconception: MC-c3-evolution-sign
+      - text: '$\hbar\frac{d}{dt}\ket{\psi(t)}=\hat H\ket{\psi(t)}$'
+        feedback: >-
+          בלי ה-$i$ הפתרון $e^{Et/\hbar}\ket E$ גדל באקספוננט, והנורמה אינה נשמרת: ההסתברויות לא היו מסתכמות ל-$1$.
+        misconception: MC-c3-norm-conserved-automatically
+      - text: '$i\hbar\frac{d}{dt}\ket{\psi(t)}=E\ket{\psi(t)}$ עם מספר $E$ קבוע לכל מצב'
+        feedback: >-
+          זה נכון רק למצב עצמי של $\hat H$. לצירוף של מצבים עצמיים עם אנרגיות שונות אין מספר $E$ אחד כזה, וכל רכיב
+          צובר פאזה משלו.
+        misconception: MC-c3-superposition-stationary
+    hints: ['פתרו את המשוואה למצב עצמי של $\hat H$ ובדקו את הסימן של הפאזה.']
+
+  - id: Q-3.4-phase-sign
+    type: expr
+    objectives: [OBJ-3.4-3]
+    level: basic
+    prompt: >-
+      $\hat H\ket{E}=E\ket{E}$, ו-$\ket{\psi(0)}=\ket{E}$. כתבו את החלק המדומה של האמפליטודה $\braket{E|\psi(t)}$ (בעזרת E, t,
+      hbar).
+    answer: '-sin(E*t/hbar)'
+    answerTex: '$\mathrm{Im}\,\braket{E|\psi(t)}=\mathrm{Im}\,e^{-iEt/\hbar}=-\sin\frac{Et}{\hbar}$'
+    variables: [E, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket{\psi(t)}=e^{-iEt/\hbar}\ket E$, ו-$e^{-i\phi}=\cos\phi-i\sin\phi$. האמפליטודה מסתובבת במעגל היחידה, ו-$|\braket{E|\psi(t)}|^2=1$
+      לכל $t$.
+    wrongFeedback: >-
+      פתרו את $i\hbar\dot c=Ec$: $c(t)=e^{-iEt/\hbar}$, וכתבו אותו לפי נוסחת אוילר.
+    commonWrong:
+      - expr: 'sin(E*t/hbar)'
+        feedback: 'זה החלק המדומה של $e^{+iEt/\hbar}$: סימן הפוך של הפאזה. מ-$i\hbar\dot c=Ec$ יוצא $c=e^{-iEt/\hbar}$.'
+        misconception: MC-c3-evolution-sign
+      - expr: '0'
+        feedback: >-
+          מצב סטציונרי אינו וקטור קפוא: הוא צובר פאזה גלובלית $e^{-iEt/\hbar}$. ההסתברויות קבועות, האמפליטודה לא.
+        misconception: MC-c3-stationary-is-frozen
+    hints: ['$e^{-i\phi}=\cos\phi-i\sin\phi$.']
+
+  - id: Q-3.4-energy-prob
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: basic
+    prompt: >-
+      ל-$\hat H$ רמות $1\ \mathrm{eV}$, $2\ \mathrm{eV}$, $3\ \mathrm{eV}$ עם מצבים עצמיים $\ket1,\ket2,\ket3$. ב-$t=0$ המערכת במצב
+      $\tfrac13\left(\ket1+2i\ket2+2\ket3\right)$. מהי ההסתברות שמדידת אנרגיה ברגע $t=5\ \mathrm{fs}$ תיתן $2\ \mathrm{eV}$?
+      תשובה מדויקת (אפשר לכתוב שבר).
+    answer: 0.444444444444
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac49$, ובכל רגע. $c_2(t)=\tfrac{2i}{3}e^{-i(2\ \mathrm{eV})t/\hbar}$, ו-$|c_2(t)|^2=\tfrac49$: הפאזה אינה משנה
+      ערך מוחלט. הזמן $5\ \mathrm{fs}$ אינו משפיע על ההתפלגות של האנרגיה.
+    wrongFeedback: >-
+      כל מקדם צובר פאזה $e^{-iE_nt/\hbar}$ שערכה המוחלט $1$. חשבו את $|c_2|^2$.
+    commonWrong:
+      - value: 0.666666666667
+        feedback: '$\tfrac23=|c_2|$ היא האמפליטודה. ההסתברות היא הריבוע שלה.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$|e^{-iE_nt/\hbar}|=1$.']
+
+  - id: Q-3.4-stationary-meaning
+    type: twotier
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: במצב עצמי של ההמילטוניאן, ההסתברות של כל תוצאה של כל גודל נצפה קבועה בזמן.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: 'נכון. זה מה שהשם "מצב סטציונרי" אומר: שום תחזית אינה משתנה בזמן.'
+      - text: לא נכון
+        feedback: >-
+          חשבו: $|\braket{a|e^{-iEt/\hbar}E}|^2=|\braket{a|E}|^2$ לכל $\ket a$. הפאזה היא גלובלית, ולכן אינה משנה אף הסתברות.
+        misconception: MC-c3-global-phase-matters
+    reasons:
+      - text: '$\ket{\psi(t)}=e^{-iEt/\hbar}\ket{E}$: המצב משתנה רק בפאזה גלובלית, וזו מתבטלת בכלל בורן'
+        correct: true
+        feedback: >-
+          בדיוק. הווקטור עצמו כן משתנה, אבל רק בפאזה גלובלית. בצירוף של שתי אנרגיות שונות הפאזה היחסית משתנה, ושם
+          התחזיות משתנות.
+      - text: 'הווקטור $\ket{\psi(t)}$ אינו משתנה כלל, ולכן שום דבר אינו משתנה'
+        feedback: >-
+          $\ket{\psi(t)}=e^{-iEt/\hbar}\ket E\ne\ket E$ כשהפאזה אינה $1$. המסקנה נכונה, אבל הנימוק לא: סטציונרי אינו קפוא.
+        misconception: MC-c3-stationary-is-frozen
+      - text: 'ההסתברויות של האנרגיה קבועות בכל מצב, ולכן ההסתברויות של כל גודל נצפה קבועות'
+        feedback: >-
+          ההתפלגות של האנרגיה באמת קבועה בכל מצב, אבל ההתפלגויות של גדלים אחרים לא: בצירוף $\frac{\ket{E_1}+\ket{E_2}}{\sqrt2}$
+          ערך התצפית של $\ket{E_1}\bra{E_2}+\ket{E_2}\bra{E_1}$ מתנודד.
+        misconception: MC-c3-superposition-stationary
+
+  - id: Q-3.4-U-unitary
+    type: mc
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: basic
+    prompt: '$\hat H$ הרמיטי ואינו תלוי בזמן. מדוע $\hat U(t)=e^{-i\hat Ht/\hbar}$ אוניטרי?'
+    choices:
+      - text: 'בבסיס העצמי $\hat U=\sum_ne^{-iE_nt/\hbar}\ket n\bra n$ עם $E_n$ ממשיים, ולכן $\hat U^\dagger\hat U=\sum_n|e^{-iE_nt/\hbar}|^2\ket n\bra n=\mathbb 1$'
+        correct: true
+        feedback: >-
+          נכון. ההרמיטיות נותנת שני דברים: בסיס אורתונורמלי של מצבים עצמיים (ולכן יחס השלמות) וערכים עצמיים ממשיים
+          (ולכן $|e^{-iE_nt/\hbar}|=1$).
+      - text: 'כל איבר של המטריצה $e^{-iH_{jk}t/\hbar}$ הוא בעל ערך מוחלט $1$'
+        feedback: >-
+          $\hat U$ אינו מטריצה של אקספוננטים של האיברים. ל-$\hat H=V\sigma_x$: $\hat U=\begin{pmatrix}\cos\frac{Vt}{\hbar}&-i\sin\frac{Vt}{\hbar}\\-i\sin\frac{Vt}{\hbar}&\cos\frac{Vt}{\hbar}\end{pmatrix}$,
+          והאיברים שעל האלכסון אינם $e^{0}=1$.
+        misconception: MC-c3-exp-entrywise
+      - text: 'כל אקספוננט של מטריצה הוא אוניטרי'
+        feedback: >-
+          $e^{\mathrm{diag}(1,0)}=\mathrm{diag}(e,1)$ אינו אוניטרי. נחוץ ה-$i$ וגם ש-$\hat H$ הרמיטי: אז המעריך $-i\hat Ht/\hbar$
+          אנטי-הרמיטי.
+        misconception: MC-c3-norm-conserved-automatically
+      - text: 'הדטרמיננטה של $\hat U$ היא בעלת ערך מוחלט $1$'
+        feedback: >-
+          $|\det\hat U|=1$ אכן מתקיים, אבל אינו מספיק: $\mathrm{diag}(2,\tfrac12)$ בעלת דטרמיננטה $1$ ואינה אוניטרית.
+    hints: ['כתבו את $\hat U$ בפירוק הספקטרלי של $\hat H$.']
+
+  - id: Q-3.4-norm-proof
+    type: rank
+    objectives: [OBJ-3.4-1]
+    level: mid
+    prompt: 'הוכחה: אם $\hat H$ הרמיטי, משוואת שרדינגר שומרת על $\braket{\psi(t)|\psi(t)}$.'
+    help: 'סדרו את שלבי ההוכחה לפי הסדר הנכון.'
+    items:
+      - id: product
+        label: 'גוזרים מכפלה: $\frac{d}{dt}\braket{\psi|\psi}=\left(\frac{d}{dt}\bra\psi\right)\ket\psi+\bra\psi\left(\frac{d}{dt}\ket\psi\right)$.'
+      - id: equation
+        label: 'ממשוואת שרדינגר $\frac{d}{dt}\ket\psi=-\frac{i}{\hbar}\hat H\ket\psi$, ומהצמוד ההרמיטי שלה $\frac{d}{dt}\bra\psi=\frac{i}{\hbar}\bra\psi\hat H^\dagger$.'
+      - id: substitute
+        label: 'מציבים: $\frac{d}{dt}\braket{\psi|\psi}=\frac{i}{\hbar}\braket{\psi|(\hat H^\dagger-\hat H)|\psi}$.'
+      - id: hermitian
+        label: '$\hat H^\dagger=\hat H$, ולכן הנגזרת $0$ והנורמה קבועה בזמן.'
+    order: [product, equation, substitute, hermitian]
+    correctFeedback: >-
+      נכון. שימו לב לשני מקורות השימור: ה-$i$, שמתחלף בסימן בצמוד, וההרמיטיות. בלי אחד מהם נשאר איבר שונה מאפס.
+    wrongFeedback: >-
+      התחילו מגזירת המכפלה הפנימית, הציבו את משוואת שרדינגר ואת הצמוד שלה, ורק בסוף השתמשו בהרמיטיות.
+
+  - id: Q-3.4-nonhermitian
+    type: twotier
+    objectives: [OBJ-3.4-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: משוואת שרדינגר $i\hbar\frac{d}{dt}\ket\psi=\hat H\ket\psi$ שומרת על הנורמה לכל מטריצה $\hat H$, הרמיטית או
+      לא.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. ל-$\hat H=\mathrm{diag}(E,E-i\gamma)$ עם $\gamma>0$: $c_2(t)=c_2(0)e^{-iEt/\hbar}e^{-\gamma t/\hbar}$, והנורמה יורדת.
+          מטריצה כזו אינה המילטוניאן של מערכת סגורה, שהוא תמיד הרמיטי: היא מודל אפקטיבי לדעיכה של מצב שהמערכת
+          מאבדת החוצה, ומשמשת לכך בדיוק משום שאינה שומרת הסתברות.
+      - text: נכון
+        feedback: >-
+          דוגמה נגדית: $\hat H=\mathrm{diag}(E,E-i\gamma)$ נותן $|c_2(t)|^2=|c_2(0)|^2e^{-2\gamma t/\hbar}$. הנורמה נשמרת לכל מצב
+          רק כש-$\hat H^\dagger=\hat H$.
+        misconception: MC-c3-norm-conserved-automatically
+    reasons:
+      - text: '$\frac{d}{dt}\braket{\psi|\psi}=\frac{i}{\hbar}\braket{\psi|(\hat H^\dagger-\hat H)|\psi}$, ואם $\hat H$ אינו הרמיטי יש מצב שבו זה שונה מאפס'
+        correct: true
+        feedback: >-
+          בדיוק. $\hat H^\dagger-\hat H$ אנטי-הרמיטי ושונה מאפס, ולכן $\frac{i}{\hbar}(\hat H^\dagger-\hat H)$ הרמיטי ושונה
+          מאפס, ויש לו ערך עצמי שונה מאפס; במצב העצמי הזה הנורמה משתנה.
+      - text: 'ה-$i$ במשוואה לבדו הופך כל פתרון לסיבוב פאזה'
+        feedback: >-
+          ה-$i$ נותן סיבוב רק כשהערך העצמי ממשי: $e^{-i(E-i\gamma)t/\hbar}=e^{-iEt/\hbar}e^{-\gamma t/\hbar}$.
+        misconception: MC-c3-norm-conserved-automatically
+      - text: 'מצב מנורמל ב-$t=0$ נשאר מנורמל בהגדרה'
+        feedback: >-
+          הנורמה בזמן $t$ נקבעת על ידי המשוואה, לא על ידי הגדרה. שימורה הוא משפט, והוא דורש $\hat H$ הרמיטי.
+        misconception: MC-c3-norm-conserved-automatically
+
+  - id: Q-3.4-U-construct
+    type: rank
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      בונים את אופרטור ההתפתחות בזמן להמילטוניאן הרמיטי $\hat H$ שאינו תלוי בזמן, ומוכיחים שהוא אוניטרי.
+    help: 'סדרו את השלבים לפי הסדר הנכון.'
+    items:
+      - id: spectral
+        label: 'לפי משפט הפירוק הספקטרלי יש בסיס אורתונורמלי $\ket n$ עם $\hat H\ket n=E_n\ket n$ ו-$E_n$ ממשיים.'
+      - id: expand
+        label: 'מפרקים $\ket{\psi(t)}=\sum_nc_n(t)\ket n$, ומשוואת שרדינגר נותנת לכל $n$ בנפרד $i\hbar\dot c_n=E_nc_n$.'
+      - id: solve
+        label: 'פותרים: $c_n(t)=e^{-iE_nt/\hbar}c_n(0)$, עם $c_n(0)=\braket{n|\psi(0)}$.'
+      - id: collect
+        label: 'אוספים: $\ket{\psi(t)}=\sum_ne^{-iE_nt/\hbar}\ket n\braket{n|\psi(0)}$, כלומר $\hat U(t)=\sum_ne^{-iE_nt/\hbar}\ket n\bra n=e^{-i\hat Ht/\hbar}$.'
+      - id: unitary
+        label: '$\hat U^\dagger\hat U=\sum_{n,m}e^{i(E_m-E_n)t/\hbar}\ket m\braket{m|n}\bra n=\sum_n\ket n\bra n=\mathbb 1$.'
+    order: [spectral, expand, solve, collect, unitary]
+    correctFeedback: >-
+      נכון. הבסיס העצמי מפרק את המשוואה למשוואות בלתי תלויות, אחת לכל רמה; זו הסיבה שמלכסנים את $\hat H$ לפני כל
+      בעיית התפתחות בזמן.
+    wrongFeedback: >-
+      קודם צריך בסיס עצמי, אחר כך פירוק לפיו ופתרון של כל רכיב, ורק אז אפשר לזהות את $\hat U$ ולבדוק שהוא אוניטרי.
+
+  - id: Q-3.4-U-entry
+    type: expr
+    objectives: [OBJ-3.4-2]
+    level: mid
+    prompt: >-
+      ב-$\hat H=V\sigma_x=\begin{pmatrix}0&V\\V&0\end{pmatrix}$, $V>0$, בבסיס $\ket1,\ket2$. המערכת מתחילה ב-$\ket1$. כתבו את ההסתברות
+      $|\braket{2|\hat U(t)|1}|^2$ למצוא אותה ב-$\ket2$ ברגע $t$ (בעזרת V, t, hbar).
+    answer: 'sin(V*t/hbar)^2'
+    answerTex: '$|\braket{2|\hat U(t)|1}|^2=\sin^2\frac{Vt}{\hbar}$'
+    variables: [V, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\sigma_x^2=\mathbb 1$, ולכן מטור טיילור $e^{-iV\sigma_xt/\hbar}=\cos\frac{Vt}{\hbar}\,\mathbb 1-i\sin\frac{Vt}{\hbar}\,\sigma_x$, ו-$\braket{2|\hat U|1}=-i\sin\frac{Vt}{\hbar}$.
+      אותו דבר מהפירוק הספקטרלי, עם $\frac{\ket1\pm\ket2}{\sqrt2}$ והערכים $\pm V$.
+    wrongFeedback: >-
+      לכסנו את $\hat H$ (ערכים $\pm V$, וקטורים $\frac{\ket1\pm\ket2}{\sqrt2}$), או השתמשו ב-$\sigma_x^2=\mathbb 1$ בטור של האקספוננט.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          $|e^{-iVt/\hbar}|^2=1$: לקחתם אקספוננט של האיבר $H_{21}=V$. האקספוננט של מטריצה אינו מחושב איבר איבר; ב-$t\to0$
+          ההסתברות חייבת להתחיל מ-$0$.
+        misconception: MC-c3-exp-entrywise
+      - expr: '(V*t/hbar)^2'
+        feedback: >-
+          זה הקירוב $\hat U\approx\mathbb 1-i\hat Ht/\hbar$, תקף רק כש-$\frac{Vt}{\hbar}\ll1$. בזמנים ארוכים הוא נותן "הסתברות"
+          גדולה מ-$1$, כי הוא אינו אוניטרי.
+        misconception: MC-c3-norm-conserved-automatically
+    hints: ['$e^{-i\phi\sigma_x}=\cos\phi\,\mathbb 1-i\sin\phi\,\sigma_x$.']
+
+  - id: Q-3.4-mean-energy
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: mid
+    prompt: >-
+      ל-$\hat H$ רמות $1\ \mathrm{eV}$, $2\ \mathrm{eV}$, $3\ \mathrm{eV}$ עם מצבים עצמיים $\ket1,\ket2,\ket3$, והמצב ההתחלתי
+      $\tfrac13\left(\ket1+2i\ket2+2\ket3\right)$. חשבו את $\langle\hat H\rangle$ ברגע $t$ כלשהו, ב-eV. תשובה מדויקת (אפשר
+      לכתוב שבר).
+    answer: 2.333333333333
+    unit: eV
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac73\ \mathrm{eV}$, ובכל רגע. $\langle\hat H\rangle=\sum_nE_n|c_n|^2=1\cdot\tfrac19+2\cdot\tfrac49+3\cdot\tfrac49=\tfrac{21}{9}$, והמשקלים
+      $|c_n(t)|^2$ קבועים.
+    wrongFeedback: >-
+      $\langle\hat H\rangle=\sum_nE_n|c_n(t)|^2$, ו-$|c_n(t)|=|c_n(0)|$.
+    commonWrong:
+      - value: 2
+        feedback: >-
+          $2$ הוא הממוצע הפשוט של שלוש הרמות. ערך התצפית שוקל כל רמה בהסתברות שלה: $\tfrac19,\tfrac49,\tfrac49$.
+        misconception: MC-c3-expectation-unweighted-mean
+      - value: 3.666666666667
+        feedback: '$\tfrac{11}{3}=1\cdot\tfrac13+2\cdot\tfrac23+3\cdot\tfrac23$: שקללתם באמפליטודות. המשקלים הם $|c_n|^2$.'
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$|c_1|^2=\tfrac19$, $|c_2|^2=|c_3|^2=\tfrac49$.']
+
+  - id: Q-3.4-stationary-states
+    type: multi
+    objectives: [OBJ-3.4-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $\hat H=\mathrm{diag}(E_1,E_1,E_3)$ בבסיס $\ket1,\ket2,\ket3$, עם $E_1\ne E_3$. אילו מהמצבים הבאים סטציונריים? סמנו את כולם.
+    choices:
+      - text: '$\ket3$'
+        correct: true
+        feedback: 'נכון: מצב עצמי של $\hat H$.'
+      - text: '$\frac{\ket1+\ket2}{\sqrt2}$'
+        correct: true
+        feedback: >-
+          נכון. $\ket1$ ו-$\ket2$ באותה אנרגיה, ולכן הצירוף שלהם הוא מצב עצמי של $\hat H$ עם הערך $E_1$, ושני הרכיבים
+          צוברים אותה פאזה $e^{-iE_1t/\hbar}$.
+      - text: '$e^{i\pi/3}\ket2$'
+        correct: true
+        feedback: 'נכון. פאזה גלובלית אינה משנה דבר: זה מצב עצמי עם $E_1$.'
+      - text: '$\frac{\ket1+\ket3}{\sqrt2}$'
+        feedback: >-
+          הרכיבים צוברים פאזות שונות, והפאזה היחסית $e^{-i(E_3-E_1)t/\hbar}$ משתנה; למשל ההסתברות למצוא את המצב
+          $\frac{\ket1-\ket3}{\sqrt2}$ היא $\sin^2\frac{(E_3-E_1)t}{2\hbar}$.
+        misconception: MC-c3-superposition-stationary
+    hints: ['מצב סטציונרי הוא מצב עצמי של $\hat H$. מה קורה בערך עצמי מנוון?']
+
+  - id: Q-3.4-evolve-expect
+    type: expr
+    objectives: [OBJ-3.4-3]
+    level: mid
+    prompt: >-
+      $\hat H=\mathrm{diag}(0,E)$ בבסיס $\ket1,\ket2$, עם $E>0$, וב-$t=0$ המצב $\frac{\ket1+\ket2}{\sqrt2}$. הגודל הנצפה הוא
+      $\hat X=\ket1\bra2+\ket2\bra1$. כתבו את $\langle\hat X\rangle(t)$ (בעזרת E, t, hbar).
+    answer: 'cos(E*t/hbar)'
+    answerTex: '$\langle\hat X\rangle(t)=\cos\frac{Et}{\hbar}$'
+    variables: [E, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket{\psi(t)}=\frac{1}{\sqrt2}\left(\ket1+e^{-iEt/\hbar}\ket2\right)$ ו-$\langle\hat X\rangle=2\,\mathrm{Re}(c_1^*c_2)=\cos\frac{Et}{\hbar}$. ערך
+      התצפית מתנודד בתדירות $\frac{E_2-E_1}{\hbar}$: צירוף של שתי אנרגיות אינו סטציונרי.
+    wrongFeedback: >-
+      התפתחו כל רכיב בפאזה שלו, ואחר כך חשבו $\braket{\psi(t)|\hat X|\psi(t)}=c_1^*c_2+c_2^*c_1$.
+    commonWrong:
+      - expr: '1'
+        feedback: >-
+          $1$ הוא הערך ב-$t=0$. הרכיבים צוברים פאזות שונות, והפאזה היחסית משנה את ערך התצפית.
+        misconception: MC-c3-superposition-stationary
+      - expr: 'cos(E*t/(2*hbar))'
+        feedback: >-
+          חצי מהתדירות. המכפלה $c_1^*c_2$ נושאת את כל הפאזה היחסית $e^{-iEt/\hbar}$, לא חצי ממנה.
+    hints: ['$\langle\hat X\rangle=2\,\mathrm{Re}(c_1^*c_2)$.']
+
+  - id: Q-3.4-nonhermitian-decay
+    type: numeric
+    objectives: [OBJ-3.4-1]
+    level: exam
+    prompt: >-
+      זו אינה מערכת סגורה פיסיקלית (המילטוניאן של מערכת סגורה הרמיטי), אלא מודל אפקטיבי לדעיכה: את המטריצה הלא
+      הרמיטית $\hat H=\mathrm{diag}(E,\,E-i\gamma)$, $\gamma>0$, מכניסים למשוואת שרדינגר עם המצב ההתחלתי
+      $\frac{\ket1+\ket2}{\sqrt2}$. חשבו את $\braket{\psi(t)|\psi(t)}$ ברגע $t=\frac{\hbar\ln2}{2\gamma}$. תשובה מדויקת (אפשר לכתוב
+      שבר).
+    answer: 0.75
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $\tfrac34$. $c_2(t)=\tfrac{1}{\sqrt2}e^{-iEt/\hbar}e^{-\gamma t/\hbar}$, ולכן $\braket{\psi|\psi}=\tfrac12+\tfrac12e^{-2\gamma t/\hbar}=\tfrac12+\tfrac12\cdot\tfrac12$.
+      ההמילטוניאן אינו הרמיטי, והנורמה דועכת.
+    wrongFeedback: >-
+      פתרו כל רכיב: $c_n(t)=c_n(0)e^{-i\lambda_nt/\hbar}$ עם $\lambda_2=E-i\gamma$ מרוכב, וחשבו $|c_1|^2+|c_2|^2$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          הנורמה נשמרת רק כש-$\hat H$ הרמיטי. כאן $|e^{-i(E-i\gamma)t/\hbar}|^2=e^{-2\gamma t/\hbar}=\tfrac12$.
+        misconception: MC-c3-norm-conserved-automatically
+      - value: 0.853553390593
+        feedback: >-
+          $\tfrac12+\tfrac12e^{-\gamma t/\hbar}$: לקחתם את דעיכת האמפליטודה במקום את דעיכת ההסתברות. $|c_2|^2$ דועך
+          כ-$e^{-2\gamma t/\hbar}$.
+        misconception: MC-c3-prob-is-amplitude
+    hints: ['$e^{-2\gamma t/\hbar}=e^{-\ln2}$.']
+
+  - id: Q-3.4-U-composition
+    type: twotier
+    objectives: [OBJ-3.4-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: ל-$\hat H$ הרמיטי שאינו תלוי בזמן, $\hat U(t_1)\hat U(t_2)=\hat U(t_1+t_2)$ לכל $t_1,t_2$, ו-$\hat U(t)^\dagger=\hat U(-t)$.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. מכאן גם $\hat U(t)^{-1}=\hat U(-t)$: ההתפתחות הפיכה, ואפשר לחזור מהמצב בזמן $t$ למצב ההתחלתי.
+      - text: לא נכון
+        feedback: >-
+          בבסיס העצמי $\hat U(t)=\sum_ne^{-iE_nt/\hbar}\ket n\bra n$, ושם שתי הזהויות הן זהויות של מספרים:
+          $e^{-iE_nt_1/\hbar}e^{-iE_nt_2/\hbar}=e^{-iE_n(t_1+t_2)/\hbar}$ ו-$(e^{-iE_nt/\hbar})^*=e^{iE_nt/\hbar}$.
+    reasons:
+      - text: 'שני האופרטורים הם פונקציות של אותו $\hat H$ ולכן אלכסוניים באותו בסיס; שם מכפילים מספרים והפאזות מתחברות'
+        correct: true
+        feedback: >-
+          בדיוק. השתמשנו בכך ש-$-i\hat Ht_1/\hbar$ ו-$-i\hat Ht_2/\hbar$ מתחלפים. ל-$\hat H$ שתלוי בזמן, עם $\hat H(t_1)$
+          ו-$\hat H(t_2)$ שאינם מתחלפים, זה כבר לא כך.
+      - text: '$e^{\hat A}e^{\hat B}=e^{\hat A+\hat B}$ לכל שתי מטריצות'
+        feedback: >-
+          זה נכון רק כש-$[\hat A,\hat B]=0$. למשל $\hat A=\frac{i\pi}{2}\sigma_x$, $\hat B=\frac{i\pi}{2}\sigma_z$:
+          $e^{\hat A}e^{\hat B}=(i\sigma_x)(i\sigma_z)=i\sigma_y$, אבל $e^{\hat A+\hat B}=\cos\frac{\pi}{\sqrt2}\,\mathbb 1+i\sin\frac{\pi}{\sqrt2}\frac{\sigma_x+\sigma_z}{\sqrt2}$.
+        misconception: MC-c3-exp-entrywise
+      - text: 'כל אוניטרי מקיים $\hat U^\dagger=\hat U^{-1}$, וזה כבר כל הטענה'
+        feedback: >-
+          אוניטריות נותנת $\hat U(t)^\dagger=\hat U(t)^{-1}$, אבל לא ש-$\hat U(t_1)\hat U(t_2)=\hat U(t_1+t_2)$, וגם לא
+          ש-$\hat U(t)^{-1}=\hat U(-t)$. לזה צריך את הצורה $e^{-i\hat Ht/\hbar}$ עם $\hat H$ קבוע.
+
+  - id: Q-3.4-return-time
+    type: numeric
+    objectives: [OBJ-3.4-3]
+    level: exam
+    prompt: >-
+      במערכת שתי רמות $E_2-E_1=1.00\ \mathrm{eV}$, והמצב ההתחלתי $\frac{\ket{E_1}+\ket{E_2}}{\sqrt2}$. מהו הזמן הקצר ביותר $T>0$ שבו
+      המצב חוזר להיות המצב ההתחלתי, עד כדי פאזה גלובלית? (ב-fs, שלוש ספרות משמעותיות)
+    answer: 4.13566769600
+    unit: fs
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון, $T=\frac{2\pi\hbar}{E_2-E_1}=\frac{4.13567\times10^{-15}\ \mathrm{eV\,s}}{1\ \mathrm{eV}}\approx4.14\ \mathrm{fs}$. אחרי
+      פאזה גלובלית משותפת $e^{-iE_1t/\hbar}$ נשאר $\ket{E_1}+e^{-i(E_2-E_1)t/\hbar}\ket{E_2}$, וצריך שהפאזה היחסית תחזור ל-$1$.
+    wrongFeedback: >-
+      הוציאו את $e^{-iE_1t/\hbar}$ כפאזה גלובלית, ודרשו שהפאזה היחסית $e^{-i(E_2-E_1)t/\hbar}$ תהיה $1$.
+    commonWrong:
+      - value: 2.067833848
+        feedback: >-
+          ב-$t=\frac{\pi\hbar}{\Delta E}$ הפאזה היחסית היא $-1$, והמצב $\frac{\ket{E_1}-\ket{E_2}}{\sqrt2}$: אורתוגונלי למצב ההתחלתי,
+          לא אותו מצב. סימן יחסי אינו פאזה גלובלית.
+        misconception: MC-c3-relative-phase-irrelevant
+      - value: 0.658211957
+        feedback: '$\frac{\hbar}{\Delta E}$: חסר $2\pi$. הפאזה היחסית חוזרת ל-$1$ כש-$\frac{\Delta E\,t}{\hbar}=2\pi$.'
+    hints: ['$2\pi\hbar=4.135667696\times10^{-15}\ \mathrm{eV\,s}$.']
+
+  - id: Q-3.4-three-level
+    type: expr
+    objectives: [OBJ-3.4-3]
+    level: exam
+    prompt: >-
+      שרשרת של שלושה מצבים: $\hat H=V\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$, $V>0$, בבסיס $\ket1,\ket2,\ket3$. הערכים העצמיים
+      $0,\pm\sqrt2V$ עם הווקטורים $\frac{\ket1-\ket3}{\sqrt2}$ ו-$\frac{\ket1\pm\sqrt2\ket2+\ket3}{2}$. המערכת מתחילה ב-$\ket1$. כתבו את
+      ההסתברות למצוא אותה ב-$\ket3$ ברגע $t$ (בעזרת V, t, hbar).
+    answer: '(1-cos(sqrt(2)*V*t/hbar))^2/4'
+    answerTex: '$P_3(t)=\frac{1}{4}\left(1-\cos\frac{\sqrt2Vt}{\hbar}\right)^2=\sin^4\frac{Vt}{\sqrt2\,\hbar}$'
+    variables: [V, t, hbar]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\ket1=\frac{1}{\sqrt2}\frac{\ket1-\ket3}{\sqrt2}+\frac12\frac{\ket1+\sqrt2\ket2+\ket3}{2}+\frac12\frac{\ket1-\sqrt2\ket2+\ket3}{2}$, ולכן
+      $\braket{3|\psi(t)}=-\tfrac12+\tfrac14e^{-i\sqrt2Vt/\hbar}+\tfrac14e^{i\sqrt2Vt/\hbar}=\tfrac12\left(\cos\frac{\sqrt2Vt}{\hbar}-1\right)$. המעבר מלא
+      ב-$t=\frac{\pi\hbar}{\sqrt2V}$.
+    wrongFeedback: >-
+      פרקו את $\ket1$ לפי שלושת הווקטורים העצמיים, הוסיפו לכל רכיב $e^{-iE_nt/\hbar}$, וקחו מכפלה פנימית עם $\ket3$.
+    commonWrong:
+      - expr: 'sin(V*t/hbar)^2'
+        feedback: >-
+          זו התשובה של מערכת שתי רמות עם צימוד $V$. כאן $\ket1$ ו-$\ket3$ מחוברים רק דרך $\ket2$, והתדירויות באות מהערכים
+          העצמיים $\pm\sqrt2V$.
+      - expr: '(1+cos(sqrt(2)*V*t/hbar))^2/4'
+        feedback: >-
+          ב-$t=0$ זה נותן $1$, אבל המערכת מתחילה ב-$\ket1$, ולכן $P_3(0)=0$. בדקו את הסימן של הרכיב על $\frac{\ket1-\ket3}{\sqrt2}$:
+          הוא תורם $-\tfrac12$ לאמפליטודה של $\ket3$.
+    hints: ['$\braket{3|\psi(t)}=\sum_ne^{-iE_nt/\hbar}\braket{3|n}\braket{n|1}$.']

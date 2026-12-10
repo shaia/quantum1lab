@@ -1,0 +1,52 @@
+# Terms first defined in lesson 3.2 (expectation value and spread; spin one half).
+- id: expectation-value
+  term: ערך תצפית
+  en: expectation value (of an observable)
+  symbol: '\langle\hat A\rangle=\braket{\psi|\hat A|\psi}'
+  definition: >-
+    הממוצע של תוצאות מדידה של $\hat A$ על עותקים רבים שהוכנו כולם במצב המנורמל $\ket{\psi}$:
+    $\langle\hat A\rangle=\sum_a a\,P(a)=\braket{\psi|\hat A|\psi}$. בדרך כלל זה אינו ערך עצמי, ולכן אינו תוצאה
+    אפשרית של מדידה בודדת.
+  reject: []
+  lesson: '3.2'
+- id: uncertainty
+  term: אי-ודאות
+  en: uncertainty (of an observable)
+  symbol: '\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}'
+  definition: >-
+    סטיית התקן של התפלגות התוצאות של מדידת $\hat A$ במצב נתון:
+    $\Delta A=\sqrt{\langle\hat A^2\rangle-\langle\hat A\rangle^2}=\lVert(\hat A-\langle\hat A\rangle)\ket{\psi}\rVert$. היא
+    תכונה של המצב, לא של המכשיר, ומתאפסת בדיוק כש-$\ket{\psi}$ מצב עצמי של $\hat A$.
+  reject: []
+  lesson: '3.2'
+- id: pauli-matrices
+  term: מטריצות פאולי
+  en: Pauli matrices
+  symbol: '\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\ \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}'
+  definition: >-
+    שלוש המטריצות ההרמיטיות $\sigma_x,\sigma_y,\sigma_z$ בבסיס $\ket{+},\ket{-}$. כל אחת מהן היא בריבוע מטריצת
+    היחידה, העקבה שלה $0$ והערכים העצמיים $\pm1$; שתיים שונות נוגדות-חילוף, ו-$\sigma_x\sigma_y=i\sigma_z$
+    (ובסדר מעגלי). אופרטורי הספין הם $\hat S_i=\frac\hbar2\sigma_i$.
+  reject: []
+  lesson: '3.2'
+- id: spin-half
+  term: ספין חצי
+  en: spin one half
+  symbol: '\ket{+_{\hat n}}=\cos\tfrac\theta2\ket{+}+e^{i\varphi}\sin\tfrac\theta2\ket{-}'
+  definition: >-
+    תנע זוויתי פנימי שמרחב המצבים שלו דו-ממדי, עם הבסיס $\ket{+},\ket{-}$ של $\hat S_z$. מדידה של הרכיב בכל
+    כיוון $\hat n$ נותנת $\pm\frac\hbar2$ בלבד. המצב שנותן $+\frac\hbar2$ בכיוון $\hat n$ עם זוויות $(\theta,\varphi)$ הוא
+    $\cos\frac\theta2\ket{+}+e^{i\varphi}\sin\frac\theta2\ket{-}$, וכל מצב של ספין חצי הוא כזה לכיוון אחד, נקודה על
+    ספירת בלוך.
+  reject: []
+  lesson: '3.2'
+- id: statistical-mixture
+  term: ערבוב סטטיסטי
+  en: statistical mixture (versus superposition)
+  definition: >-
+    אנסמבל שבו כל מערכת הוכנה באחד מכמה מצבים, $\ket{\psi_k}$ בהסתברות $p_k$, ואנחנו לא יודעים באיזה. בערבוב
+    מחברים הסתברויות: $P(a)=\sum_kp_k|\braket{a|\psi_k}|^2$. זה שונה מצירוף $\sum_kc_k\ket{\psi_k}$, שהוא מצב אחד
+    שבו מחברים אמפליטודות, ושהפאזות היחסיות שלו נמדדות: $\frac{\ket{+}+\ket{-}}{\sqrt2}$ נותן $+\frac\hbar2$
+    בוודאות במדידת $\hat S_x$, וערבוב חצי-חצי של $\ket{+}$ ו-$\ket{-}$ נותן כל תוצאה בהסתברות $\frac12$.
+  reject: []
+  lesson: '3.2'

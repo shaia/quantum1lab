@@ -1,0 +1,70 @@
+# Misconceptions first detected in lesson 3.3 (the uncertainty principle).
+- id: MC-c3-uncertainty-is-disturbance
+  title: חושבים שעקרון אי-הוודאות הוא מגבלה של מכשירי המדידה, ההפרעה של המדידה
+  belief: >-
+    $\Delta S_x\Delta S_y\ge\tfrac\hbar2|\langle\hat S_z\rangle|$ כי המדידה של $\hat S_x$ מפריעה ל-$\hat S_y$; מכשיר
+    עדין יותר היה עוקף את החסם.
+  truth: >-
+    $\Delta A$ ו-$\Delta B$ הן תכונות של המצב: הפיזור של תוצאות מדידות של $\hat A$ על עותקים רבים, ובנפרד של
+    $\hat B$ על עותקים אחרים, בלי ששום עותק נמדד פעמיים. אי-השוויון של רוברטסון נובע מאי-שוויון קושי-שוורץ במרחב
+    המצבים, ושום מכשיר אינו משנה אותו.
+  remedy: { lesson: '3.3', label: 'מה אומר עקרון אי-הוודאות' }
+
+- id: MC-c3-robertson-constant-bound
+  title: חושבים שהחסם התחתון באי-שוויון אי-הוודאות הוא קבוע שאינו תלוי במצב
+  belief: >-
+    לכל זוג גדלים שאינם מתחלפים, ובפרט ל-$\hat S_x$ ו-$\hat S_y$, תמיד $\Delta A\,\Delta B\ge\tfrac\hbar2$ או
+    $\ge\tfrac{\hbar^2}{4}$.
+  truth: >-
+    החסם הוא $\tfrac12|\langle[\hat A,\hat B]\rangle|$, ערך תצפית במצב הנתון. ל-$\hat S_x,\hat S_y$ זה
+    $\tfrac\hbar2|\langle\hat S_z\rangle|$, שמתאפס בכל מצב שבו $\langle\hat S_z\rangle=0$, למשל ב-$\ket{+_x}$, שבו
+    $\Delta S_x=0$.
+  remedy: { lesson: '3.3', label: 'אי-שוויון רוברטסון' }
+
+- id: MC-c3-robertson-missing-half
+  title: שוכחים את החצי באי-שוויון של רוברטסון
+  belief: >-
+    $\Delta A\,\Delta B\ge|\langle[\hat A,\hat B]\rangle|$.
+  truth: >-
+    $\Delta A\,\Delta B\ge\tfrac12|\langle[\hat A,\hat B]\rangle|$. החצי בא מ-$\mathrm{Im}\,z=\frac{z-z^*}{2i}$ בהוכחה.
+    בדיקה: ב-$\ket{+}$ מתקיים $\Delta S_x\Delta S_y=\tfrac{\hbar^2}{4}$, וחסם בלי החצי, $\tfrac{\hbar^2}{2}$, היה מופר.
+  remedy: { lesson: '3.3', label: 'הוכחת אי-שוויון רוברטסון' }
+
+- id: MC-c3-robertson-always-saturated
+  title: חושבים שאי-שוויון רוברטסון הוא תמיד שוויון, או לעולם לא
+  belief: >-
+    במצב טהור של ספין חצי תמיד $\Delta S_x\Delta S_y=\tfrac\hbar2|\langle\hat S_z\rangle|$; או להפך, שוויון אינו
+    אפשרי.
+  truth: >-
+    לספין בכיוון $(\theta,\varphi)$ מתקיים $(\Delta S_x\Delta S_y)^2-\left(\tfrac\hbar2\langle\hat S_z\rangle\right)^2=\tfrac{\hbar^4}{128}\sin^4\theta\,(1-\cos4\varphi)\ge0$:
+    שוויון בדיוק במצבים שבמישור xz או במישור yz. על קו המשווה ב-$\varphi=\tfrac\pi4$ המכפלה $\tfrac{\hbar^2}{8}$ והחסם $0$.
+  remedy: { lesson: '3.3', label: 'מצבים שמשיגים שוויון' }
+
+- id: MC-c3-noncommuting-no-common-eigenvector
+  title: חושבים שלגדלים שאינם מתחלפים אין אף וקטור עצמי משותף
+  belief: >-
+    אם $[\hat A,\hat B]\ne0$, אין אף מצב שבו גם $\Delta A=0$ וגם $\Delta B=0$.
+  truth: >-
+    מחליף שונה מאפס פירושו שאין בסיס שלם של וקטורים עצמיים משותפים. ייתכנו וקטורים עצמיים משותפים בודדים, ובהם
+    $\langle[\hat A,\hat B]\rangle=0$. למשל $\hat A=\mathrm{diag}(0,\sigma_z)$ ו-$\hat B=\mathrm{diag}(0,\sigma_x)$ במרחב
+    בעל שלושה ממדים: $[\hat A,\hat B]\ne0$, ו-$\ket{1}$ וקטור עצמי של שניהם.
+  remedy: { lesson: '3.3', label: 'גדלים תואמים ומה אפשר לקבוע בו זמנית' }
+
+- id: MC-c3-commuting-any-eigenbasis
+  title: חושבים שכשאופרטורים מתחלפים, כל בסיס עצמי של אחד הוא בסיס עצמי של השני
+  belief: >-
+    $[\hat A,\hat B]=0$, ולכן כל בסיס של וקטורים עצמיים של $\hat A$ הוא גם בסיס עצמי של $\hat B$.
+  truth: >-
+    כשל-$\hat A$ אין ניוון זה נכון. עם ניוון, רק בסיס מסוים בתוך כל מרחב עצמי של $\hat A$ מלכסן את $\hat B$. למשל
+    $\hat A=\mathrm{diag}(1,1,2)$ מתחלף עם $\hat B$ שמחליף בין $\ket1$ ל-$\ket2$, אבל $\ket1$ אינו מצב עצמי של $\hat B$;
+    הבסיס המשותף הוא $\frac{\ket1\pm\ket2}{\sqrt2}$, $\ket3$.
+  remedy: { lesson: '3.3', label: 'גדלים תואמים' }
+
+- id: MC-c3-every-measurement-randomises
+  title: חושבים שכל מדידה מוחקת את התוצאה של מדידה קודמת, גם של גודל מתחלף
+  belief: >-
+    מדדנו $\hat A$ וקיבלנו $a$, אחר כך מדדנו $\hat B$; מדידה נוספת של $\hat A$ תהיה שוב אקראית.
+  truth: >-
+    כש-$[\hat A,\hat B]=0$, ההיטלים העצמיים שלהם מתחלפים, ומדידת $\hat B$ משאירה את המצב בתוך המרחב העצמי של $a$:
+    המדידה השנייה של $\hat A$ נותנת $a$ בוודאות. רק מדידה של גודל שאינו מתחלף עלולה למחוק את התוצאה.
+  remedy: { lesson: '3.3', label: 'מדידות של גדלים תואמים' }

@@ -1,0 +1,108 @@
+# Misconceptions first detected in lesson 0.2 (continuous probability).
+- id: MC-c0-density-is-probability
+  title: חושבים שהערך של צפיפות ההסתברות הוא הסתברות, ולכן אינו עולה על 1
+  belief: >-
+    $\rho(x_0)$ היא ההסתברות למצוא בדיוק את הערך $x_0$, ולכן $0\le\rho\le1$.
+  truth: >-
+    הסתברות היא שטח: $P(a<x<b)=\int_a^b\rho(x)\,dx$, ו-$\rho(x)\,dx$ היא ההסתברות בקטע קטן. ההסתברות לערך
+    בודד היא אפס, והצפיפות יכולה להיות גדולה מ-1: $\rho=2$ על $[0,\frac12]$ מנורמלת.
+  remedy: { lesson: '0.2', label: 'צפיפות הסתברות' }
+
+- id: MC-c0-density-unitless
+  title: חושבים שצפיפות הסתברות, ופונקציית הדלתא, הן מספרים חסרי יחידות
+  belief: >-
+    אם $x$ נמדד במטרים, גם $\rho(x)$ (או $\delta(x)$) הוא מספר טהור, כמו הסתברות.
+  truth: >-
+    $\int\rho\,dx=1$ חסר יחידות, ולכן ל-$\rho$ יחידות של $1/[x]$, למשל $\mathrm{m^{-1}}$. מאותה סיבה
+    $\int\delta(x)\,dx=1$ נותן ל-$\delta(x)$ יחידות של $1/[x]$.
+  remedy: { lesson: '0.2', label: 'יחידות של צפיפות' }
+
+- id: MC-c0-normalise-multiply
+  title: מנרמלים בכפל באינטגרל במקום בחילוק בו
+  belief: >-
+    אם $\int_0^\infty e^{-x/a}\,dx=a$, קבוע הנרמול הוא $a$.
+  truth: >-
+    דורשים $C\int\rho_0\,dx=1$, ולכן $C=1/\int\rho_0\,dx$. כאן $C=\frac1a$. בדיקה: $C$ קטן כשהצפיפות הלא
+    מנורמלת רחבה.
+  remedy: { lesson: '0.2', label: 'נרמול של צפיפות' }
+
+- id: MC-c0-normalise-amplitude-not-square
+  title: מנרמלים את הפונקציה עצמה במקום את הריבוע של הערך המוחלט שלה
+  belief: >-
+    כדי ש-$|f|^2$ תהיה צפיפות מנורמלת דורשים $\int f\,dx=1$.
+  truth: >-
+    הצפיפות היא $|f|^2$, ולכן הדרישה היא $\int|f|^2\,dx=1$. עבור $f=Ae^{-x^2/2b^2}$ זה נותן
+    $|A|^2=\frac{1}{b\sqrt\pi}$, לא $|A|=\frac{1}{b\sqrt{2\pi}}$.
+  remedy: { lesson: '0.2', label: 'נרמול של צפיפות' }
+
+- id: MC-c0-mean-is-median
+  title: חושבים שחצי מההסתברות נמצא תמיד מתחת לממוצע
+  belief: >-
+    הממוצע מחלק את ההתפלגות לשני חצאים שווים, ולכן $P(x<\langle x\rangle)=\frac12$.
+  truth: >-
+    זה נכון להתפלגות סימטרית בלבד. ל-$\rho=\frac1ae^{-x/a}$ הממוצע הוא $a$ ו-$P(x<a)=1-e^{-1}\approx0.632$.
+  remedy: { lesson: '0.2', label: 'ממוצע של התפלגות רציפה' }
+
+- id: MC-c0-mean-unweighted
+  title: מחשבים ממוצע של התפלגות בלי לשקלל לפי ההסתברויות
+  belief: >-
+    הממוצע של התוצאות $1,2,3$ הוא $2$, בלי קשר להסתברויות שלהן.
+  truth: >-
+    $\langle x\rangle=\sum_ix_ip_i$. עם $p=\frac12,\frac13,\frac16$ הממוצע הוא $\frac53$: התוצאה השכיחה
+    מושכת את הממוצע אליה.
+  remedy: { lesson: '0.2', label: 'ממוצע של התפלגות בדידה' }
+
+- id: MC-c0-mean-square-vs-square-mean
+  title: מבלבלים בין הממוצע של הריבוע לבין הריבוע של הממוצע
+  belief: >-
+    $\langle x^2\rangle=\langle x\rangle^2$, או שסטיית התקן היא $\sqrt{\langle x^2\rangle}$.
+  truth: >-
+    $\sigma^2=\langle x^2\rangle-\langle x\rangle^2\ge0$, ושוויון רק כשאין פיזור. $\sqrt{\langle x^2\rangle}$ שווה
+    ל-$\sigma$ רק כש-$\langle x\rangle=0$.
+  remedy: { lesson: '0.2', label: 'ממוצע של ריבוע וסטיית תקן' }
+
+- id: MC-c0-std-is-variance
+  title: עונים בשונות כשנשאלים על סטיית התקן
+  belief: >-
+    סטיית התקן היא $\langle x^2\rangle-\langle x\rangle^2$.
+  truth: >-
+    זו השונות $\sigma^2$. סטיית התקן היא השורש שלה, ויש לה היחידות של $x$ עצמו: בדיקת יחידות תופסת את
+    הטעות.
+  remedy: { lesson: '0.2', label: 'סטיית תקן' }
+
+- id: MC-c0-mean-is-outcome
+  title: חושבים שהממוצע הוא תוצאה אפשרית של מדידה בודדת
+  belief: >-
+    אם $\langle x\rangle=0$, מדידה בודדת יכולה לתת $0$, ואולי זו התוצאה השכיחה ביותר.
+  truth: >-
+    הממוצע הוא ממוצע משוקלל של התוצאות, ולא בהכרח אחת מהן. כשהתוצאות הן $\pm1$ בהסתברות חצי, הממוצע $0$ אבל
+    אף מדידה אינה נותנת $0$.
+  remedy: { lesson: '0.2', label: 'ממוצע ותוצאות אפשריות' }
+
+- id: MC-c0-deviations-cancel
+  title: מודדים פיזור בממוצע של הסטיות מהממוצע, שמתבטלות
+  belief: >-
+    הפיזור הוא $\langle x-\langle x\rangle\rangle$, ולכן התפלגות סימטרית "אין לה פיזור".
+  truth: >-
+    $\langle x-\langle x\rangle\rangle=\langle x\rangle-\langle x\rangle=0$ לכל התפלגות, ולכן הוא אינו מודד דבר.
+    סטיית התקן מוגדרת עם ריבוע, $\sigma^2=\langle(x-\langle x\rangle)^2\rangle$, שבו כל סטייה תורמת תרומה
+    אי-שלילית.
+  remedy: { lesson: '0.2', label: 'סטיית תקן' }
+
+- id: MC-c0-std-zero-mean-zero
+  title: חושבים שסטיית תקן אפס פירושה שהממוצע הוא אפס
+  belief: >-
+    $\sigma=0$ אומר שהתוצאות "מתרכזות סביב אפס".
+  truth: >-
+    $\sigma=0$ אומר שאין פיזור: כל תוצאה בעלת הסתברות חיובית שווה ל-$\langle x\rangle$, יהיה ערכו אשר יהיה.
+    התוצאה הוודאית $5$ נותנת $\langle x\rangle=5$ ו-$\sigma=0$.
+  remedy: { lesson: '0.2', label: 'סטיית תקן אפס' }
+
+- id: MC-c0-small-spread-is-zero
+  title: מזהים התפלגות צרה מאוד עם התפלגות בלי פיזור בכלל
+  belief: >-
+    התפלגות אחידה על קטע קצר מאוד היא בעלת סטיית תקן אפס.
+  truth: >-
+    סטיית התקן של התפלגות אחידה על קטע באורך $\varepsilon$ היא $\frac{\varepsilon}{2\sqrt3}>0$ לכל
+    $\varepsilon>0$. אפס מתקבל רק כשכל ההסתברות בנקודה אחת.
+  remedy: { lesson: '0.2', label: 'סטיית תקן אפס' }

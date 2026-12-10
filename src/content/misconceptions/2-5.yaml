@@ -1,0 +1,47 @@
+# Misconceptions first detected in lesson 2.5 (commuting operators and change of basis).
+- id: MC-c2-commuting-every-eigenbasis
+  title: חושבים שאם שני אופרטורים מתחלפים, כל וקטור עצמי של אחד הוא וקטור עצמי של השני
+  belief: >-
+    $[\hat A,\hat B]=0$, ולכן כל וקטור עצמי של $\hat A$ הוא גם וקטור עצמי של $\hat B$.
+  truth: >-
+    המשפט אומר שקיים בסיס משותף, לא שכל בסיס עצמי של $\hat A$ משותף. כשלערך עצמי של $\hat A$ יש ניוון, $\hat B$
+    רק משאיר את המרחב העצמי במקומו. $\hat 1$ מתחלף עם $X=\begin{pmatrix}0&1\\ 1&0\end{pmatrix}$, וכל וקטור הוא
+    וקטור עצמי של $\hat 1$, אבל $X\begin{pmatrix}1\\ 0\end{pmatrix}=\begin{pmatrix}0\\ 1\end{pmatrix}$.
+  remedy: { lesson: '2.5', label: 'בסיס עצמי משותף והסרת ניוון' }
+
+- id: MC-c2-common-eigvec-implies-commute
+  title: חושבים שווקטור עצמי משותף אחד מבטיח שהאופרטורים מתחלפים
+  belief: >-
+    אם ל-$\hat A$ ול-$\hat B$ יש וקטור עצמי משותף, הם מתחלפים.
+  truth: >-
+    החילוף שקול לבסיס שלם של וקטורים עצמיים משותפים (לאופרטורים הרמיטיים). וקטור משותף אחד אינו מספיק:
+    $\mathrm{diag}(1,2,3)$ ו-$\begin{pmatrix}5&0&0\\ 0&0&1\\ 0&1&0\end{pmatrix}$ חולקים את $(1,0,0)$ ואינם מתחלפים.
+  remedy: { lesson: '2.5', label: 'אופרטורים מתחלפים' }
+
+- id: MC-c2-basis-change-direction
+  title: מפעילים את מטריצת המעבר בכיוון ההפוך
+  belief: >-
+    כשהעמודות של $U$ הן וקטורי הבסיס החדש (ברכיבים בבסיס הישן), הרכיבים החדשים הם $U\psi$ והמטריצה החדשה היא $UAU^\dagger$.
+  truth: >-
+    הרכיב החדש הוא $\braket{u_m|\psi}=\sum_j (U^\dagger)_{mj}\psi_j$, ולכן $\psi'=U^\dagger\psi$ ו-$A'=U^\dagger AU$.
+    בדיקה: וקטור הבסיס החדש $\ket{u_1}$ צריך לקבל את העמודה $(1,0,\dots)$, ו-$U^\dagger U=\hat 1$ נותן בדיוק את זה.
+  remedy: { lesson: '2.5', label: 'מעבר בין בסיסים' }
+
+- id: MC-c2-basis-dependent-spectrum
+  title: חושבים שהערכים העצמיים, העקבה או הדטרמיננטה תלויים בבסיס
+  belief: >-
+    במעבר לבסיס אחר המטריצה משתנה, ולכן גם הערכים העצמיים שלה, העקבה והדטרמיננטה משתנים.
+  truth: >-
+    הערכים העצמיים הם של האופרטור, לא של המטריצה: $A'=U^\dagger AU$ ו-$A$ בעלות אותו פולינום אופייני.
+    $\mathrm{Tr}(U^\dagger AU)=\mathrm{Tr}(AUU^\dagger)=\mathrm{Tr}\,A$ ו-$\det(U^\dagger AU)=|\det U|^2\det A=\det A$.
+    האיברים עצמם, כמו $A_{11}$, כן תלויים בבסיס.
+  remedy: { lesson: '2.5', label: 'עקבה ודטרמיננטה' }
+
+- id: MC-c2-trace-any-order
+  title: חושבים שהעקבה של מכפלה אינה תלויה בסדר הגורמים בכלל
+  belief: >-
+    $\mathrm{Tr}(\hat A\hat B\hat C)=\mathrm{Tr}(\hat A\hat C\hat B)$ לכל שלושה אופרטורים.
+  truth: >-
+    העקבה אינווריאנטית רק תחת תמורה מעגלית: $\mathrm{Tr}(ABC)=\mathrm{Tr}(BCA)=\mathrm{Tr}(CAB)$. עם
+    $E_{11},E_{12},E_{21}$ (מטריצות עם $1$ במקום אחד): $\mathrm{Tr}(E_{11}E_{12}E_{21})=1$ אבל $\mathrm{Tr}(E_{11}E_{21}E_{12})=0$.
+  remedy: { lesson: '2.5', label: 'תכונות העקבה' }

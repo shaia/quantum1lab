@@ -1,0 +1,442 @@
+# Lesson 4.3 — the free particle and wave packets.
+# Objectives (src/course.ts):
+#   OBJ-4.3-1  solve the free Schroedinger equation with plane waves; why a plane wave is not a physical state
+#   OBJ-4.3-2  build a wave packet; phase velocity vs group velocity; group velocity = classical velocity
+#   OBJ-4.3-3  the spreading of a Gaussian packet in time; estimate the spreading time
+# Gaussian convention: psi(x,0) = (2 pi sigma^2)^{-1/4} e^{-x^2/(4 sigma^2)} e^{i p0 x/hbar}, Delta x(0) = sigma,
+# sigma(t) = sigma sqrt(1 + (t/tau)^2), tau = 2 m sigma^2/hbar (checked against the Schroedinger equation).
+# Keys recomputed in screens/tools/recompute-ch4.py.
+chapter: 4
+questions:
+  - id: Q-4.3-dispersion
+    type: expr
+    objectives: [OBJ-4.3-1]
+    level: basic
+    prompt: >-
+      הציבו את הגל המישורי $\psi(x,t)=e^{i(kx-\omega t)}$ במשוואת שרדינגר של חלקיק חופשי,
+      $i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\partial_x^2\psi$. מהו $\omega$ כפונקציה של $k$? (בעזרת hbar, k ו-m)
+    answer: 'hbar*k^2/(2*m)'
+    answerTex: '$\omega(k)=\frac{\hbar k^2}{2m}$'
+    variables: [hbar, k, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. אגף שמאל $i\hbar(-i\omega)\psi=\hbar\omega\psi$, אגף ימין $\frac{\hbar^2k^2}{2m}\psi$. זה $E=\frac{p^2}{2m}$ עם $E=\hbar\omega$
+      ו-$p=\hbar k$.
+    wrongFeedback: 'גזרו פעם אחת לפי $t$ ופעמיים לפי $x$, והשוו את המקדמים של $\psi$.'
+    commonWrong:
+      - expr: 'hbar*k^2/m'
+        feedback: >-
+          זה $\omega=vk$ עם $v=\frac{\hbar k}{m}$, יחס של גל שנע במהירות אחת. ההצבה נותנת $\frac{\hbar k^2}{2m}$: חצי.
+        misconception: MC-c4-free-dispersion-linear
+    hints: ['$\partial_t e^{-i\omega t}=-i\omega e^{-i\omega t}$, $\partial_x^2e^{ikx}=-k^2e^{ikx}$.']
+
+  - id: Q-4.3-plane-wave-physical
+    type: twotier
+    objectives: [OBJ-4.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      נכון או לא נכון: $\psi(x,t)=e^{i(kx-\omega t)}$ פותרת את משוואת שרדינגר של חלקיק חופשי, ולכן אפשר להכין אלקטרון
+      במצב הזה, עם תנע $\hbar k$ בדיוק.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\int|e^{ikx}|^2\,dx=\int1\,dx=\infty$: אין קבוע שמנרמל את הגל המישורי. מצב פיסיקלי הוא חבילת גלים, עם
+          $\Delta p>0$.
+      - text: נכון
+        feedback: >-
+          פתרון של המשוואה אינו בהכרח מצב: הוא צריך גם להיות מנורמל. $|e^{ikx}|^2=1$ בכל הישר, והאינטגרל אינסופי.
+        misconception: MC-c4-plane-wave-physical
+    reasons:
+      - text: 'הגל המישורי אינו ניתן לנרמול; הוא משמש כבסיס, וכל מצב פיסיקלי הוא צירוף רציף שלו'
+        correct: true
+        feedback: >-
+          בדיוק, כמו $\ket{x_0}$ בשיעור 4.1: $\braket{x|p}$ מנורמל ל-$\delta(p-p')$, לא לאחד.
+      - text: 'הגל המישורי מנורמל אם מחלקים אותו ב-$\sqrt{2\pi\hbar}$'
+        feedback: >-
+          הגורם $\frac{1}{\sqrt{2\pi\hbar}}$ נותן $\braket{p|p'}=\delta(p-p')$, נרמול לדלתא. $\int|\braket{x|p}|^2\,dx$ עדיין אינסופי.
+        misconception: MC-c4-plane-wave-physical
+      - text: 'המצב פיסיקלי, אבל אי-אפשר לדעת איפה החלקיק כי $\Delta x=\infty$'
+        feedback: >-
+          $\Delta x=\infty$ הוא סימפטום, לא הבעיה. הבעיה היא שאין הסתברות כוללת $1$: לא מוגדרת התפלגות בכלל.
+        misconception: MC-c4-plane-wave-physical
+
+  - id: Q-4.3-plane-wave-energy
+    type: numeric
+    objectives: [OBJ-4.3-1]
+    level: basic
+    prompt: >-
+      רכיב של חבילת גלים של אלקטרון חופשי הוא גל מישורי באורך גל $\lambda=0.5\ \mathrm{nm}$. מהי האנרגיה $\hbar\omega$ שלו
+      ב-$\mathrm{eV}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$ וב-$m_ec^2=0.510999\ \mathrm{MeV}$ (שלוש ספרות משמעותיות).
+    answer: 6.01648320471
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $p=\hbar k=\frac{2\pi\hbar}{\lambda}$, ולכן $E=\frac{p^2}{2m}=\frac{(2\pi\hbar c)^2}{2m_ec^2\lambda^2}=\frac{(2\pi\cdot197.327)^2}{2\cdot510999\cdot0.25}\approx6.02\ \mathrm{eV}$.
+    wrongFeedback: '$k=\frac{2\pi}{\lambda}$ ו-$E=\frac{\hbar^2k^2}{2m}=\frac{(\hbar c)^2k^2}{2m_ec^2}$.'
+    commonWrong:
+      - value: 2479.68
+        feedback: >-
+          $\frac{2\pi\hbar c}{\lambda}=\hbar ck$ היא האנרגיה של פוטון באורך הגל הזה ($E=pc$). לאלקטרון איטי $E=\frac{p^2}{2m}$.
+        misconception: MC-c4-free-dispersion-linear
+      - value: 0.152399299916
+        feedback: >-
+          השתמשתם ב-$p=\frac\hbar\lambda$ (כלומר $k=\frac1\lambda$). $k=\frac{2\pi}{\lambda}$, והתוצאה גדולה פי $(2\pi)^2$.
+        misconception: MC-c4-wavenumber-vs-wavelength
+
+  - id: Q-4.3-phase-velocity
+    type: expr
+    objectives: [OBJ-4.3-2]
+    level: basic
+    prompt: >-
+      מהי מהירות הפאזה $v_{ph}=\frac{\omega}{k}$ של גל מישורי של חלקיק חופשי עם תנע $p=\hbar k$? (בעזרת p ו-m)
+    answer: 'p/(2*m)'
+    answerTex: '$v_{ph}=\frac{\omega}{k}=\frac{\hbar k}{2m}=\frac{p}{2m}$'
+    variables: [p, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $\frac{\omega}{k}=\frac{\hbar k}{2m}$: חצי מהמהירות הקלאסית $\frac pm$. מהירות החבורה, $\frac{d\omega}{dk}=\frac{\hbar k}{m}$,
+      היא זו ששווה ל-$\frac pm$.
+    wrongFeedback: 'הציבו $\omega=\frac{\hbar k^2}{2m}$ וחלקו ב-$k$.'
+    commonWrong:
+      - expr: 'p/m'
+        feedback: >-
+          $\frac pm$ היא מהירות החבורה $\frac{d\omega}{dk}$, המהירות הקלאסית. מהירות הפאזה $\frac\omega k$ קטנה ממנה פי $2$.
+        misconception: MC-c4-phase-velocity-is-particle
+
+  - id: Q-4.3-which-velocity
+    type: mc
+    objectives: [OBJ-4.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חבילת גלים של חלקיק חופשי בנויה מגלים מישוריים עם תנע סביב $p_0$. מה נע במהירות הקלאסית $\frac{p_0}{m}$?
+    choices:
+      - text: 'המרכז של $|\psi(x,t)|^2$, כלומר המעטפת של החבילה'
+        correct: true
+        feedback: >-
+          נכון. המעטפת נעה במהירות החבורה $\frac{d\omega}{dk}\Big|_{k_0}=\frac{\hbar k_0}{m}=\frac{p_0}{m}$, ומדידות מקום חוזרות
+          ימצאו את החלקיק סביב מרכז שנע במהירות הזו.
+      - text: 'קווי הפאזה השווה של $\mathrm{Re}\,\psi$ (ה"פסגות")'
+        feedback: >-
+          הפסגות נעות במהירות הפאזה $\frac{\omega}{k}=\frac{p_0}{2m}$, חצי מהמהירות הקלאסית. הן אינן נמדדות במדידת מקום,
+          כי $|\psi|^2$ אינה רואה את הפאזה.
+        misconception: MC-c4-phase-velocity-is-particle
+      - text: 'כל גל מישורי בחבילה בנפרד'
+        feedback: >-
+          לכל רכיב יש מהירות פאזה משלו, $\frac{p}{2m}$, שתלויה ב-$p$; אף אחד מהם אינו נע ב-$\frac{p_0}{m}$. רק התאבכות
+          הרכיבים יוצרת מעטפת שנעה במהירות הזו.
+        misconception: MC-c4-phase-velocity-is-particle
+      - text: 'שום דבר: החבילה מתפשטת, ולכן אין לה מהירות מוגדרת'
+        feedback: >-
+          ההתפשטות משנה את הרוחב במקום, לא את התפלגות התנע: $|\varphi(p)|^2$, ובפרט $\langle\hat p\rangle=p_0$, קבועים.
+          המרכז נע במהירות קבועה, ולחבילה גאוסית $\langle\hat x\rangle(t)=x_0+\frac{p_0t}{m}$ בדיוק.
+        misconception: MC-c4-spreading-changes-momentum
+
+  - id: Q-4.3-which-solve
+    type: multi
+    objectives: [OBJ-4.3-1]
+    level: mid
+    prompt: >-
+      סמנו את כל הפונקציות שפותרות את משוואת שרדינגר של חלקיק חופשי, $i\hbar\,\partial_t\psi=-\frac{\hbar^2}{2m}\partial_x^2\psi$.
+      כאן $k\neq0$, $\omega_k=\frac{\hbar k^2}{2m}$, ו-$\sigma>0$.
+    choices:
+      - text: '$e^{i(kx-\omega_kt)}$'
+        correct: true
+        feedback: 'נכון: $\hbar\omega_k=\frac{\hbar^2k^2}{2m}$.'
+      - text: '$\cos(kx)\,e^{-i\omega_kt}$'
+        correct: true
+        feedback: >-
+          נכון. זה צירוף של $e^{\pm ikx}$, ולשניהם אותו $\omega_k$ (התדירות תלויה ב-$k^2$). זה מצב סטציונרי לא מנורמל.
+      - text: '$\left(e^{ikx}+e^{2ikx}\right)e^{-i\omega_kt}$'
+        feedback: >-
+          $e^{2ikx}$ דורש תדירות $\omega_{2k}=4\omega_k$. צירוף של רכיבים עם $|k|$ שונה אינו מתפתח עם פאזה אחת: כל רכיב
+          מסתובב בתדירות שלו, ולכן הצורה משתנה.
+        misconception: MC-c4-free-dispersion-linear
+      - text: '$e^{-x^2/(4\sigma^2)}\,e^{-i\omega_kt}$'
+        feedback: >-
+          גאוסיאן אינו פונקציה עצמית של $\hat p^2$: $\partial_x^2e^{-x^2/(4\sigma^2)}$ אינו כפולה שלו. חבילה חופשית אינה
+          שומרת על צורתה; היא מתפשטת.
+        misconception: MC-c4-free-dispersion-linear
+    hints: ['הציבו כל פונקציה ובדקו אם שני האגפים שווים לכל $x$ ו-$t$.']
+
+  - id: Q-4.3-vphase-electron
+    type: numeric
+    objectives: [OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      חבילת גלים של אלקטרון חופשי מרוכזת סביב אנרגיה קינטית $E=100\ \mathrm{eV}$. מהי מהירות הפאזה של הרכיב המרכזי,
+      ביחידות של $10^6\ \mathrm{m/s}$? השתמשו ב-$m_ec^2=0.510999\ \mathrm{MeV}$ וב-$c=2.998\times10^8\ \mathrm{m/s}$ (שלוש ספרות משמעותיות).
+    answer: 2.96548464729
+    unit: 10⁶ m/s
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $v_g=c\sqrt{\frac{2E}{m_ec^2}}\approx5.93\times10^6\ \mathrm{m/s}$, ו-$v_{ph}=\frac{\omega}{k}=\frac{E}{p}=\frac{v_g}{2}\approx2.97\times10^6\ \mathrm{m/s}$.
+    wrongFeedback: '$v_{ph}=\frac{E}{p}=\frac{p}{2m}$, חצי מהמהירות הקלאסית $c\sqrt{2E/(mc^2)}$.'
+    commonWrong:
+      - value: 5.93096929458
+        feedback: >-
+          זו מהירות החבורה, המהירות הקלאסית של האלקטרון. מהירות הפאזה $\frac{E}{p}=\frac{p}{2m}$ קטנה ממנה פי $2$.
+        misconception: MC-c4-phase-velocity-is-particle
+
+  - id: Q-4.3-group-derive
+    type: rank
+    objectives: [OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      גזירה: המעטפת של חבילת גלים $\psi(x,t)=\int A(k)\,e^{i(kx-\omega(k)t)}\,dk$, עם $A(k)$ מרוכזת סביב $k_0$, נעה
+      במהירות $v_g=\omega'(k_0)$, ולחלקיק חופשי $v_g=\frac{p_0}{m}$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: taylor
+        label: 'כי $A$ מרוכזת סביב $k_0$, מפתחים: $\omega(k)\approx\omega_0+v_g\,(k-k_0)$, עם $\omega_0=\omega(k_0)$ ו-$v_g=\omega''(k_0)$.'
+      - id: factor
+        label: 'מוציאים גורם משותף: $\psi(x,t)\approx e^{i(k_0x-\omega_0t)}\int A(k)\,e^{i(k-k_0)(x-v_gt)}\,dk$.'
+      - id: envelope
+        label: 'האינטגרל תלוי ב-$x$ וב-$t$ רק דרך $x-v_gt$, ולכן $|\psi(x,t)|^2\approx|f(x-v_gt)|^2$: המעטפת נעה במהירות $v_g$.'
+      - id: free
+        label: 'לחלקיק חופשי $\omega=\frac{\hbar k^2}{2m}$, ולכן $v_g=\frac{\hbar k_0}{m}=\frac{p_0}{m}$.'
+    order: [taylor, factor, envelope, free]
+    correctFeedback: >-
+      נכון. הקירוב מזניח את האיבר $\frac12\omega''(k_0)(k-k_0)^2$; לחלקיק חופשי $\omega''=\frac\hbar m\neq0$, והאיבר הזה הוא
+      שגורם להתפשטות.
+    wrongFeedback: >-
+      מתחילים מפיתוח של $\omega(k)$ סביב $k_0$, מוציאים את הגל הנושא מהאינטגרל, מזהים את המעטפת, ובסוף מציבים את
+      יחס הנפיצה.
+
+  - id: Q-4.3-crests-slip
+    type: twotier
+    objectives: [OBJ-4.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      צופה רץ יחד עם המעטפת של חבילת גלים של חלקיק חופשי. נכון או לא נכון: הוא יראה את הפסגות של $\mathrm{Re}\,\psi$
+      נעות אחורה דרך החבילה.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $v_{ph}=\frac{v_g}{2}<v_g$: במערכת של המעטפת הפסגות נעות במהירות $v_{ph}-v_g=-\frac{v_g}{2}$. הן נוצרות
+          בחזית החבילה ונעלמות בגבה.
+      - text: לא נכון
+        feedback: >-
+          $v_{ph}=\frac{\hbar k}{2m}$ ו-$v_g=\frac{\hbar k}{m}$, כך ש-$v_{ph}<v_g$. במערכת של המעטפת הפסגות נעות אחורה.
+        misconception: MC-c4-phase-velocity-is-particle
+    reasons:
+      - text: 'לחלקיק חופשי $v_{ph}=\frac{v_g}{2}$, ולכן הפסגות איטיות מהמעטפת'
+        correct: true
+        feedback: >-
+          בדיוק. זה קורה כי $\omega\propto k^2$: מהירות הפאזה $\frac\omega k$ גדלה עם $k$ לאט יותר ממהירות החבורה $\frac{d\omega}{dk}$.
+      - text: 'הפסגות והמעטפת נעות יחד, כי שתיהן נעות במהירות של החלקיק'
+        feedback: >-
+          זה נכון רק כשיחס הנפיצה ליניארי, $\omega=vk$, כמו לאור בריק. לחלקיק חופשי $\omega\propto k^2$.
+        misconception: MC-c4-free-dispersion-linear
+      - text: 'מהירות הפאזה היא מהירות החלקיק, ולכן הפסגות מקדימות את המעטפת'
+        feedback: >-
+          מהירות החלקיק היא $v_g=\frac pm$, ו-$v_{ph}=\frac{p}{2m}$ קטנה ממנה. אילו הפסגות היו מהירות יותר, הן היו נעות קדימה דרך החבילה.
+        misconception: MC-c4-phase-velocity-is-particle
+
+  - id: Q-4.3-mean-x-t
+    type: expr
+    objectives: [OBJ-4.3-2]
+    level: mid
+    prompt: >-
+      חבילת גלים חופשית מתחילה עם מרכז ב-$\langle\hat x\rangle(0)=a$ ותנע ממוצע $\langle\hat p\rangle=p$. מהו
+      $\langle\hat x\rangle(t)$? (בעזרת a, p, t ו-m)
+    answer: 'a + p*t/m'
+    answerTex: '$\langle\hat x\rangle(t)=a+\frac{pt}{m}$'
+    variables: [a, p, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. המרכז נע במהירות החבורה $\frac pm$. התוצאה מדויקת לכל חבילה חופשית, לא רק בקירוב של מעטפת צרה (שיעור 4.4 יוכיח
+      זאת ממשפט אהרנפסט).
+    wrongFeedback: 'המרכז נע במהירות החבורה $v_g=\frac{\langle\hat p\rangle}{m}$, קבועה בזמן.'
+    commonWrong:
+      - expr: 'a + p*t/(2*m)'
+        feedback: >-
+          $\frac{p}{2m}$ היא מהירות הפאזה. המרכז של $|\psi|^2$ נע במהירות החבורה $\frac pm$.
+        misconception: MC-c4-phase-velocity-is-particle
+
+  - id: Q-4.3-width-formula
+    type: expr
+    objectives: [OBJ-4.3-3]
+    level: mid
+    prompt: >-
+      חלקיק חופשי במסה $m$ מתחיל במצב $\psi(x,0)=(2\pi a^2)^{-1/4}e^{-x^2/(4a^2)}$, עם $\Delta x(0)=a$. אז
+      $|\psi(x,t)|^2$ גאוסיאן בכל זמן. כתבו את $\Delta x(t)$. (בעזרת a, hbar, t ו-m)
+    answer: 'a*sqrt(1 + (hbar*t/(2*m*a^2))^2)'
+    answerTex: '$\Delta x(t)=a\sqrt{1+\left(\frac{\hbar t}{2ma^2}\right)^2}$'
+    variables: [a, hbar, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $(\Delta x)^2(t)=a^2+\left(\frac{\Delta p}{m}t\right)^2$ עם $\Delta p=\frac{\hbar}{2a}$: הרוחב ההתחלתי ופיזור המהירויות
+      מתחברים בריבוע. זמן ההתפשטות הוא $\tau=\frac{2ma^2}{\hbar}$.
+    wrongFeedback: >-
+      $\Delta p=\frac{\hbar}{2a}$ קבוע בזמן. לחבילה שמתחילה בלי מתאם בין מקום לתנע, $(\Delta x)^2(t)=(\Delta x)^2(0)+\left(\frac{\Delta p\,t}{m}\right)^2$.
+    commonWrong:
+      - expr: 'a + hbar*t/(2*m*a)'
+        feedback: >-
+          חיברתם את הרוחבים ליניארית. הריבועים הם שמתחברים, $(\Delta x)^2=a^2+(\Delta v\,t)^2$, ובזמנים קצרים הרוחב כמעט
+          לא משתנה.
+        misconception: MC-c4-spread-adds-linearly
+      - expr: 'a*sqrt(1 + (hbar*t/(m*a^2))^2)'
+        feedback: >-
+          השתמשתם ב-$\Delta p=\frac\hbar a$. לגאוסיאן ברוחב $a$, $\Delta p=\frac{\hbar}{2a}$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['$\Delta p$ לא משתנה; $\Delta v=\frac{\Delta p}{m}$.']
+
+  - id: Q-4.3-spread-time
+    type: numeric
+    objectives: [OBJ-4.3-3]
+    level: mid
+    prompt: >-
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. אחרי כמה זמן $\Delta x$ גדל פי $\sqrt2$? תנו את התשובה ב-$\mathrm{fs}$ ($10^{-15}\ \mathrm{s}$). השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$,
+      $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$ (שלוש ספרות משמעותיות).
+    answer: 0.172759854538
+    unit: fs
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$ מגיע ל-$\sqrt2\sigma$ ב-$t=\tau=\frac{2m\sigma^2}{\hbar}=\frac{2m_ec^2\sigma^2}{(\hbar c)\,c}\approx0.173\ \mathrm{fs}$.
+      אטום בגודל כזה "מתפרק" כחבילה חופשית מהר מאוד.
+    wrongFeedback: >-
+      $\tau=\frac{2m\sigma^2}{\hbar}$. כתבו $\frac{m}{\hbar}=\frac{mc^2}{(\hbar c)\,c}$ ושמרו על היחידות: $\mathrm{nm}$ ו-$\mathrm{nm/s}$.
+    commonWrong:
+      - value: 0.086379927269
+        feedback: >-
+          $\frac{m\sigma^2}{\hbar}$ יוצא מ-$\Delta p=\frac\hbar\sigma$. לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}$, ולכן $\tau=\frac{m\sigma}{\Delta p}=\frac{2m\sigma^2}{\hbar}$.
+        misconception: MC-c4-uncertainty-bound-hbar
+    hints: ['$\tau=\frac{m\,\Delta x(0)}{\Delta p}$.']
+
+  - id: Q-4.3-narrow-faster
+    type: twotier
+    objectives: [OBJ-4.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      שתי חבילות גאוסיות חופשיות של אותו חלקיק: אחת ברוחב התחלתי $\sigma$ והשנייה ברוחב $\frac{\sigma}{10}$. נכון או לא
+      נכון: החבילה הצרה שומרת על צורתה זמן רב יותר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\tau=\frac{2m\sigma^2}{\hbar}$, ולכן לצרה $\tau$ קטן פי $100$. היא גם מגיעה מהר יותר לרוחב גדול:
+          $\Delta x(t)\approx\frac{\hbar t}{2m\sigma}$ עבור $t\gg\tau$, גדול פי $10$.
+      - text: נכון
+        feedback: >-
+          $\tau=\frac{2m\sigma^2}{\hbar}$ קטן כמו $\sigma^2$: הצרה מתפשטת מהר פי $100$, ובזמנים ארוכים היא גם רחבה יותר.
+        misconception: MC-c4-narrow-spreads-slower
+    reasons:
+      - text: 'חבילה צרה במקום רחבה בתנע, $\Delta p=\frac{\hbar}{2\sigma}$, ולכן פיזור המהירויות שלה גדול'
+        correct: true
+        feedback: >-
+          בדיוק. ההתפשטות היא התוצאה של $\Delta v=\frac{\Delta p}{m}$, ועקרון אי-הוודאות קובע שצמצום ב-$\Delta x$ מגדיל אותו.
+      - text: 'חבילה צרה מרוכזת יותר, ולכן "מחזיקה" את עצמה'
+        feedback: >-
+          אין שום כוח שמחזיק חבילה חופשית. הרוחב גדל כי רכיבי התנע השונים נעים במהירויות שונות, וככל שהחבילה צרה יש
+          יותר רכיבים כאלה.
+        misconception: MC-c4-narrow-spreads-slower
+      - text: 'לחבילה צרה $\Delta p$ קטן, כי היא מוגדרת היטב'
+        feedback: >-
+          להפך: $\Delta p=\frac{\hbar}{2\sigma}$ גדל כש-$\sigma$ קטן. מקום מוגדר היטב פירושו תנע לא מוגדר.
+        misconception: MC-c4-narrow-x-narrow-p
+
+  - id: Q-4.3-momentum-constant
+    type: twotier
+    objectives: [OBJ-4.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      חבילה גאוסית חופשית מתפשטת: $\Delta x(t)$ גדל. נכון או לא נכון: $\Delta p$ נשאר קבוע, ולכן $\Delta x\,\Delta p$ גדל
+      עם הזמן.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $\varphi(p,t)=\varphi(p,0)\,e^{-ip^2t/(2m\hbar)}$: רק הפאזה משתנה, ו-$|\varphi(p,t)|^2$ קבוע. המכפלה
+          $\Delta x\,\Delta p=\frac\hbar2\sqrt{1+(t/\tau)^2}$, שווה לחסם רק ב-$t=0$.
+      - text: לא נכון
+        feedback: >-
+          לחלקיק חופשי כל רכיב תנע מקבל רק פאזה, $e^{-iE_pt/\hbar}$, ולכן $|\varphi(p,t)|^2$ ו-$\Delta p$ קבועים.
+        misconception: MC-c4-spreading-changes-momentum
+    reasons:
+      - text: 'גלים מישוריים הם מצבים עצמיים של $\hat H=\frac{\hat p^2}{2m}$; ההתפתחות כופלת כל $\varphi(p)$ בפאזה בלבד'
+        correct: true
+        feedback: >-
+          בדיוק. הפאזות התלויות ב-$p$ הן שמשנות את $\psi(x,t)$ ומרחיבות אותה, בלי לגעת בהתפלגות התנע.
+      - text: 'עקרון אי-הוודאות מחייב ש-$\Delta p$ יקטן כש-$\Delta x$ גדל, כדי לשמור על המכפלה'
+        feedback: >-
+          עקרון אי-הוודאות הוא חסם תחתון, $\Delta x\,\Delta p\ge\frac\hbar2$; הוא לא שומר על המכפלה. כאן היא גדלה.
+        misconception: MC-c4-every-state-minimal
+      - text: 'החבילה מתרחבת כי $\Delta p$ גדל, והרכיבים המהירים מתרחקים'
+        feedback: >-
+          הרכיבים המהירים אכן מתרחקים, אבל הם היו שם מההתחלה: ההתפלגות שלהם, $|\varphi(p)|^2$, לא משתנה.
+        misconception: MC-c4-spreading-changes-momentum
+
+  - id: Q-4.3-width-after
+    type: numeric
+    objectives: [OBJ-4.3-3]
+    level: exam
+    prompt: >-
+      אלקטרון חופשי מתחיל בחבילה גאוסית עם $\Delta x(0)=0.1\ \mathrm{nm}$ ו-$\Delta x\,\Delta p=\frac\hbar2$. מהו $\Delta x$ אחרי
+      $1\ \mathrm{fs}$, ב-$\mathrm{nm}$? השתמשו ב-$\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$ ו-$c=2.998\times10^8\ \mathrm{m/s}$
+      (שלוש ספרות משמעותיות).
+    answer: 0.587412665946
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\tau=\frac{2m\sigma^2}{\hbar}\approx0.173\ \mathrm{fs}$, ולכן $\Delta x=0.1\sqrt{1+(1/0.1728)^2}\approx0.587\ \mathrm{nm}$.
+      כבר אחרי $t\approx6\tau$ הרוחב גדל כמעט ליניארית, $\Delta x\approx\frac{\Delta p}{m}t$.
+    wrongFeedback: >-
+      חשבו את $\tau=\frac{2m\sigma^2}{\hbar}$ והציבו ב-$\Delta x(t)=\sigma\sqrt{1+(t/\tau)^2}$.
+    commonWrong:
+      - value: 0.678838181286
+        feedback: >-
+          $\sigma+\frac{\Delta p}{m}t=0.1+0.579$: חיברתם רוחבים ליניארית. הם מתחברים בריבוע:
+          $\sqrt{0.1^2+0.579^2}\approx0.587$.
+        misconception: MC-c4-spread-adds-linearly
+    hints: ['$\frac{\Delta p}{m}=\frac{\hbar c\cdot c}{2m_ec^2\sigma}\approx5.79\times10^{14}\ \mathrm{nm/s}$.']
+
+  - id: Q-4.3-dust
+    type: numeric
+    objectives: [OBJ-4.3-3]
+    level: exam
+    prompt: >-
+      גרגר אבק במסה $m=10^{-15}\ \mathrm{kg}$ מתואר בחבילה גאוסית חופשית עם $\Delta x(0)=1\ \mu\mathrm{m}$ ו-$\Delta x\,\Delta p=\frac\hbar2$.
+      אחרי כמה ימים $\Delta x$ גדל פי $\sqrt2$? השתמשו ב-$\hbar=1.0546\times10^{-34}\ \mathrm{J\,s}$ (שלוש ספרות משמעותיות).
+    answer: 219.50281408
+    unit: ימים
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\tau=\frac{2m\sigma^2}{\hbar}=\frac{2\cdot10^{-15}\cdot10^{-12}}{1.0546\times10^{-34}}\approx1.90\times10^7\ \mathrm{s}\approx220$ ימים.
+      בזמן של תצפית רגילה הרוחב לא משתנה: זה אחד המרכיבים של הגבול הקלאסי.
+    wrongFeedback: '$\tau=\frac{2m\sigma^2}{\hbar}$ בשניות, וחלקו ב-$86400$.'
+    commonWrong:
+      - value: 109.75140704
+        feedback: >-
+          $\frac{m\sigma^2}{\hbar}$ יוצא מ-$\Delta p=\frac\hbar\sigma$. לגאוסיאן $\Delta p=\frac{\hbar}{2\sigma}$, ולכן $\tau=\frac{2m\sigma^2}{\hbar}$.
+        misconception: MC-c4-uncertainty-bound-hbar
+
+  - id: Q-4.3-optimal-width
+    type: expr
+    objectives: [OBJ-4.3-3]
+    level: exam
+    prompt: >-
+      רוצים לשלוח אלקטרון חופשי בחבילה גאוסית כך שבזמן נתון $t>0$ הרוחב $\Delta x(t)$ יהיה קטן ככל האפשר. איזה רוחב
+      התחלתי $\sigma$ לבחור? (בעזרת hbar, t ו-m)
+    answer: 'sqrt(hbar*t/(2*m))'
+    answerTex: '$\sigma_{\mathrm{opt}}=\sqrt{\frac{\hbar t}{2m}}$, ואז $\Delta x(t)=\sqrt{\frac{\hbar t}{m}}=\sqrt2\,\sigma_{\mathrm{opt}}$'
+    variables: [hbar, t, m]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $(\Delta x)^2(t)=\sigma^2+\frac{\hbar^2t^2}{4m^2\sigma^2}$; הנגזרת לפי $\sigma^2$ מתאפסת ב-$\sigma^4=\frac{\hbar^2t^2}{4m^2}$.
+      אז $t=\tau$: החבילה האופטימלית היא זו שזמן ההתפשטות שלה הוא בדיוק $t$.
+    wrongFeedback: >-
+      כתבו $(\Delta x)^2(t)=\sigma^2+\left(\frac{\hbar t}{2m\sigma}\right)^2$ ומצאו מינימום לפי $\sigma$ (או לפי $u=\sigma^2$).
+    commonWrong:
+      - expr: '0'
+        feedback: >-
+          חבילה צרה מאוד מתפשטת מהר מאוד: עבור $\sigma\to0$ האיבר $\frac{\hbar t}{2m\sigma}$ מתבדר. יש פשרה בין הרוחב
+          ההתחלתי לבין פיזור המהירויות.
+        misconception: MC-c4-narrow-spreads-slower
+    hints: ['הציבו $u=\sigma^2$ ומצאו מינימום של $u+\frac{c}{u}$.']

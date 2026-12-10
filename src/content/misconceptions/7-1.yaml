@@ -1,0 +1,141 @@
+# Misconceptions first detected in lesson 7.1 (the oscillator in the position representation).
+- id: MC-c7-zero-ground-energy
+  title: אנרגיית מצב היסוד של האוסצילטור היא אפס
+  belief: >-
+    הרמות הן $E_n=n\hbar\omega$, ובמצב היסוד החלקיק נח בתחתית הבור, ב-$x=0$, עם אנרגיה אפס, כמו אוסצילטור קלאסי
+    שאינו מתנדנד.
+  truth: >-
+    הרמות הן $E_n=\hbar\omega\left(n+\tfrac12\right)$, והנמוכה ביותר היא $E_0=\tfrac12\hbar\omega$. אנרגיה אפס
+    הייתה דורשת $\langle \hat x^2\rangle=0$ וגם $\langle \hat p^2\rangle=0$, בסתירה ל-$\Delta x\,\Delta p\ge\hbar/2$.
+    בפתרון בטור זה התנאי $\varepsilon=2n+1\ge1$.
+  remedy: { lesson: '7.1', label: 'קיטוע הטור ואנרגיית מצב היסוד' }
+
+- id: MC-c7-length-scale-vs-width
+  title: מבלבלים בין אורך האוסצילטור לבין אי-הוודאות במקום של מצב היסוד
+  belief: >-
+    אורך האוסצילטור $\sqrt{\hbar/m\omega}$ ואי-הוודאות $\Delta x$ במצב היסוד הם אותו גודל.
+  truth: >-
+    $\xi=x/\ell$ עם $\ell=\sqrt{\hbar/(m\omega)}$ הוא בחירת יחידות. במצב היסוד $|\psi_0|^2\propto e^{-x^2/\ell^2}$,
+    ולכן $\Delta x=\ell/\sqrt2=\sqrt{\hbar/(2m\omega)}$. המקדם $\sqrt2$ חוזר בכל חישוב של $\hat x$ ו-$\hat p$.
+  remedy: { lesson: '7.1', label: 'המעבר ליחידות חסרות ממד' }
+
+- id: MC-c7-scale-multiplied
+  title: במעבר למשתנה חסר ממד מכפילים באורך האופייני במקום לחלק בו
+  belief: >-
+    המשתנה חסר הממד הוא $\xi=x\sqrt{\hbar/(m\omega)}$.
+  truth: >-
+    משתנה חסר ממד הוא $x$ חלקי אורך: $\xi=x/\ell=\sqrt{m\omega/\hbar}\,x$. בדיקת יחידות: ל-$\hbar/(m\omega)$ יש
+    יחידות של אורך בריבוע.
+  remedy: { lesson: '7.1', label: 'המעבר ליחידות חסרות ממד' }
+
+- id: MC-c7-epsilon-factor
+  title: מגדירים את האנרגיה חסרת הממד בלי הגורם 2
+  belief: >-
+    במשוואה $\psi''+(\varepsilon-\xi^2)\psi=0$ האנרגיה חסרת הממד היא $\varepsilon=E/(\hbar\omega)$, ולכן
+    $E_n=(2n+1)\hbar\omega$.
+  truth: >-
+    מחלקים את משוואת שרדינגר ב-$\hbar\omega/2$, ולכן $\varepsilon=2E/(\hbar\omega)$. עם תנאי הקיטוע
+    $\varepsilon=2n+1$ מתקבל $E_n=\hbar\omega\left(n+\tfrac12\right)$.
+  remedy: { lesson: '7.1', label: 'המשוואה חסרת הממד' }
+
+- id: MC-c7-any-energy-normalisable
+  title: חושבים שלכל אנרגיה יש פתרון של האוסצילטור שדועך באינסוף
+  belief: >-
+    ההתנהגות האסימפטוטית $e^{-\xi^2/2}$ מובטחת לכל אנרגיה, ולכן הקוונטיזציה באה מתנאי אחר (רציפות בראשית, או
+    שני הטורים, הזוגי והאי-זוגי, נקטעים תמיד).
+  truth: >-
+    לכל $\varepsilon$ יש פתרון, אבל בדרך כלל הוא גדל כמו $e^{+\xi^2/2}$. רק כשאחד הטורים נקטע ($\varepsilon=2n+1$)
+    והטור השני מאופס, הפתרון ניתן לנרמול. התנאי באינסוף הוא שבוחר את הרמות.
+  remedy: { lesson: '7.1', label: 'קיטוע הטור ונרמול' }
+
+- id: MC-c7-series-diverges
+  title: חושבים שטור החזקות של האוסצילטור מתבדר כשאינו נקטע
+  belief: >-
+    אם $\varepsilon\ne2n+1$ טור החזקות של $h(\xi)$ אינו מתכנס, ולכן חייבים לקטוע אותו.
+  truth: >-
+    היחס $a_{k+2}/a_k\to 2/k$, ולכן הטור מתכנס לכל $\xi$ (כמו הטור של $e^{\xi^2}$). הבעיה היא קצב הגידול:
+    $h\sim e^{\xi^2}$ נותן $\psi\sim e^{+\xi^2/2}$, שאינה ניתנת לנרמול.
+  remedy: { lesson: '7.1', label: 'מה קורה לטור שאינו נקטע' }
+
+- id: MC-c7-series-index-shift
+  title: טועים בהזזת האינדקס כשמציבים טור חזקות במשוואה
+  belief: >-
+    ב-$h''=\sum k(k-1)a_k\xi^{k-2}$ מספיק לשנות את החזקה, ונוסחת הנסיגה יוצאת $a_{k+2}=\frac{2k+1-\varepsilon}{k(k+1)}a_k$
+    או $a_{k+2}=\frac{2k+1-\varepsilon}{k+2}a_k$.
+  truth: >-
+    מציבים $k\to k+2$ בכל האיבר: $h''=\sum_k (k+2)(k+1)a_{k+2}\xi^k$. השוואת המקדם של $\xi^k$ נותנת
+    $a_{k+2}=\frac{2k+1-\varepsilon}{(k+1)(k+2)}a_k$.
+  remedy: { lesson: '7.1', label: 'נוסחת הנסיגה' }
+
+- id: MC-c7-probabilists-hermite
+  title: משתמשים בפולינומי הרמיט של ההסתברותנים
+  belief: >-
+    $H_2(\xi)=\xi^2-1$ או $2\xi^2-1$: המקדם המוביל של פולינום הרמיט הוא 1.
+  truth: >-
+    בקורס משתמשים בפולינומי הרמיט של הפיסיקאים, שהמקדם המוביל שלהם $2^n$: $H_1=2\xi$, $H_2=4\xi^2-2$,
+    $H_3=8\xi^3-12\xi$. הנרמול $\int H_n^2e^{-\xi^2}d\xi=2^nn!\sqrt\pi$ מתאים לבחירה הזו.
+  remedy: { lesson: '7.1', label: 'פולינומי הרמיט' }
+
+- id: MC-c7-normalise-amplitude
+  title: מנרמלים את פונקציית הגל במקום את הריבוע שלה
+  belief: >-
+    $\psi_0=Ae^{-m\omega x^2/2\hbar}$ מנורמלת כש-$\int\psi_0\,dx=1$, ולכן $A=\sqrt{m\omega/(\pi\hbar)}$ ולא שורש רביעי.
+  truth: >-
+    התנאי הוא $\int|\psi_0|^2dx=1$: $A^2\sqrt{\pi\hbar/(m\omega)}=1$, ולכן $A=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}$.
+  remedy: { lesson: '7.1', label: 'נרמול מצב היסוד' }
+
+- id: MC-c7-missing-hermite-normalisation
+  title: נותנים לכל פונקציות הגל של האוסצילטור את קבוע הנרמול של מצב היסוד
+  belief: >-
+    $\psi_n=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}H_n(\xi)e^{-\xi^2/2}$ (או עם $\xi$ במקום $H_1=2\xi$): קבוע אחד לכל $n$.
+  truth: >-
+    $\psi_n=\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n(\xi)e^{-\xi^2/2}$. הגורם
+    $1/\sqrt{2^nn!}$ בא מ-$\int H_n^2e^{-\xi^2}d\xi=2^nn!\sqrt\pi$; ל-$\psi_1$ הוא נותן $\sqrt2\,\xi$ אחרי הצבת $H_1=2\xi$.
+  remedy: { lesson: '7.1', label: 'פונקציות הגל המנורמלות' }
+
+- id: MC-c7-numbering-from-one
+  title: ממספרים את רמות האוסצילטור מ-1, כמו בבור האינסופי
+  belief: >-
+    מצב היסוד הוא $n=1$, עם $E_1=\tfrac32\hbar\omega$, ול-$\psi_n$ יש $n-1$ צמתים.
+  truth: >-
+    באוסצילטור $n=0,1,2,\dots$: מצב היסוד הוא $\psi_0$ עם $E_0=\tfrac12\hbar\omega$, ול-$\psi_n$ יש $n$ צמתים
+    (השורשים של $H_n$). בבור האינסופי, לעומת זאת, $n=1,2,\dots$.
+  remedy: { lesson: '7.1', label: 'מספור הרמות' }
+
+- id: MC-c7-constant-decay-length
+  title: חושבים שפונקציית הגל של האוסצילטור דועכת מעבר לנקודת המפנה כמו בבור סופי
+  belief: >-
+    מחוץ לנקודות המפנה $\psi\propto e^{-\kappa|x|}$ עם אורך דעיכה קבוע, כמו בבור סופי.
+  truth: >-
+    באוסצילטור הפוטנציאל ממשיך לעלות, ולכן הדעיכה מואצת: $\psi\sim e^{-\xi^2/2}$, גאוסיאן. אורך הדעיכה המקומי
+    קטן ככל ש-$|x|$ גדל.
+  remedy: { lesson: '7.1', label: 'ההתנהגות האסימפטוטית' }
+
+- id: MC-c7-confined-to-turning-points
+  title: חושבים שהחלקיק הקוונטי לעולם אינו נמצא מעבר לנקודות המפנה הקלאסיות
+  belief: >-
+    באוסצילטור, כמו בתנועה הקלאסית, ההסתברות למצוא את החלקיק מעבר ל-$|x|=A$, שם $V>E$, היא אפס.
+  truth: >-
+    פונקציית הגל רק דועכת שם ואינה מתאפסת. במצב היסוד ההסתברות למצוא את החלקיק מעבר לנקודות המפנה $|\xi|>1$
+    היא $\mathrm{erfc}(1)\approx0.157$.
+  remedy: { lesson: '7.1', label: 'האזור האסור קלאסית באוסצילטור' }
+
+- id: MC-c7-cross-terms
+  title: באי-ודאות או בערך תצפית של צירוף משמיטים את האיברים המעורבים או סופרים אותם פעם אחת
+  belief: >-
+    ב-$\psi=c_0\psi_0+c_1\psi_1$ ערך התצפית הוא $|c_0|^2\langle A\rangle_0+|c_1|^2\langle A\rangle_1$, או שהאיבר המעורב
+    מופיע רק פעם אחת.
+  truth: >-
+    $\langle A\rangle=|c_0|^2A_{00}+|c_1|^2A_{11}+2\,\mathrm{Re}\left(c_0^*c_1A_{01}\right)$ לאופרטור הרמיטי. האיבר המעורב
+    מופיע פעמיים (בצמוד שלו), והוא שנותן את התלות בזמן: ב-$\frac{1}{\sqrt2}(\psi_0+\psi_1)$ הוא שנותן
+    $\langle\hat x\rangle(t)=\sqrt{\hbar/(2m\omega)}\cos\omega t$.
+  remedy: { lesson: '7.1', label: 'ערכי תצפית בצירוף של מצבי האוסצילטור' }
+
+- id: MC-c7-unnormalised-expansion
+  title: קוראים הסתברויות ממקדמי פיתוח לפי פולינומים לא מנורמלים
+  belief: >-
+    $\xi^2=\tfrac14H_2+\tfrac12H_0$, ולכן היחס בין ההסתברויות של $E_0$ ו-$E_2$ הוא $\left(\tfrac12\right)^2:\left(\tfrac14\right)^2$.
+  truth: >-
+    הסתברויות הן ריבועי המקדמים לפי פונקציות מנורמלות $\psi_n$, ו-$H_n e^{-\xi^2/2}$ אינן מנורמלות: יש לכפול כל
+    מקדם ב-$\sqrt{2^nn!\sqrt\pi}$ לפני שמעלים בריבוע.
+  remedy: { lesson: '7.1', label: 'פיתוח לפי פונקציות הגל של האוסצילטור' }

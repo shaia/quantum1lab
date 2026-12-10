@@ -1,0 +1,346 @@
+# Lesson 1.3 — the atomic spectrum and the Bohr model.
+# Objectives (src/course.ts):
+#   OBJ-1.3-1  the discrete hydrogen spectrum and the Rydberg formula
+#   OBJ-1.3-2  derive the energy levels and the Bohr radius from quantised angular momentum
+#   OBJ-1.3-3  the limits of the Bohr model; the Franck-Hertz experiment as evidence for discrete levels
+# Infinite nuclear mass throughout: E_n = -13.6057 eV / n^2, r_n = n^2 a0, a0 = 0.0529177 nm, k = e^2/(4 pi eps0).
+# Keys recomputed in screens/tools/recompute-ch1.py.
+chapter: 1
+questions:
+  - id: Q-1.3-h-alpha
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    level: basic
+    prompt: >-
+      במודל בוהר רמות המימן הן $E_n=-\frac{13.6057\ \mathrm{eV}}{n^2}$. מהו אורך הגל של הקו שנפלט במעבר $n=3\to n=2$ (הקו
+      $H_\alpha$)? השתמשו ב-$hc=1239.84\ \mathrm{eV\,nm}$. תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 656.110894699
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $h\nu=13.6057\left(\frac14-\frac19\right)=1.8897\ \mathrm{eV}$, ו-$\lambda=\frac{1239.84}{1.8897}\approx656\ \mathrm{nm}$:
+      הקו האדום של סדרת באלמר.
+    wrongFeedback: 'הפוטון נושא את הפרש הרמות: $h\nu=E_3-E_2$, ואז $\lambda=\frac{hc}{h\nu}$.'
+    commonWrong:
+      - value: 546.759078915
+        feedback: >-
+          השתמשתם ב-$\frac12-\frac13$. הרמות הולכות כמו $\frac{1}{n^2}$: $\frac14-\frac19=\frac{5}{36}$.
+        misconception: MC-c1-rydberg-n-not-squared
+      - value: 104.423469575
+        feedback: 'השתמשתם ב-$\hbar c$. אורך גל של פוטון: $\lambda=\frac{hc}{E}$.'
+        misconception: MC-c1-hbar-for-h
+
+  - id: Q-1.3-visible-series
+    type: mc
+    objectives: [OBJ-1.3-1]
+    qualitative: true
+    level: basic
+    prompt: 'קווי הפליטה של המימן מתחלקים לסדרות לפי הרמה התחתונה $n_1$ של המעבר. לאיזו סדרה שייכים הקווים הנראים?'
+    choices:
+      - text: 'סדרת באלמר, $n_1=2$'
+        correct: true
+        feedback: >-
+          נכון. $13.6057\left(\frac14-\frac1{n^2}\right)$ נע בין $1.89\ \mathrm{eV}$ ($656\ \mathrm{nm}$) ל-$3.40\ \mathrm{eV}$
+          ($365\ \mathrm{nm}$): בעיקר בתחום הנראה.
+      - text: 'סדרת לימן, $n_1=1$'
+        feedback: >-
+          מעבר לרמה $1$ משחרר לפחות $E_2-E_1=10.2\ \mathrm{eV}$, כלומר $\lambda\le122\ \mathrm{nm}$: אולטרה-סגול.
+      - text: 'סדרת פאשן, $n_1=3$'
+        feedback: 'מעבר לרמה $3$ משחרר לכל היותר $\frac{13.6}{9}=1.51\ \mathrm{eV}$, כלומר $\lambda\ge820\ \mathrm{nm}$: אינפרא-אדום.'
+      - text: 'בכל סדרה יש קווים נראים'
+        feedback: >-
+          כל סדרה תפוסה בתחום אנרגיות משלה, בין $E_{n_1+1}-E_{n_1}$ ל-$-E_{n_1}$. רק לבאלמר התחום הזה נופל בנראה.
+
+  - id: Q-1.3-ionisation-n2
+    type: numeric
+    objectives: [OBJ-1.3-2]
+    level: basic
+    prompt: >-
+      אטום מימן נמצא ברמה $n=2$. מהי האנרגיה המזערית שדרושה כדי ליינן אותו? תשובה ב-eV, שלוש ספרות משמעותיות.
+    answer: 3.401425
+    unit: eV
+    tolerance: 0.005
+    correctFeedback: 'נכון. מעבירים את האלקטרון מ-$E_2=-\frac{13.6057}{4}\ \mathrm{eV}$ ל-$E_\infty=0$: $3.40\ \mathrm{eV}$.'
+    wrongFeedback: 'יינון הוא מעבר מ-$E_n$ ל-$E=0$, ולכן האנרגיה הדרושה היא $-E_2$.'
+    commonWrong:
+      - value: 6.80285
+        feedback: '$\frac{13.6}{2}$: הרמות הולכות כמו $\frac{1}{n^2}$, ולכן $\frac{13.6}{4}$.'
+        misconception: MC-c1-rydberg-n-not-squared
+      - value: 13.6057
+        feedback: 'זו אנרגיית היינון ממצב היסוד. מ-$n=2$ האלקטרון כבר קשור חלש יותר.'
+
+  - id: Q-1.3-franck-hertz-line
+    type: numeric
+    objectives: [OBJ-1.3-3]
+    level: basic
+    prompt: >-
+      בניסוי פרנק-הרץ הזרם דרך אדי כספית יורד כל $4.9\ \mathrm{V}$, ובאותו זמן הגז פולט קו אולטרה-סגול. לפי ההסבר של רמה
+      מעוררת אחת, מהו אורך הגל של הקו? תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 253.028571429
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. אטום שעורר ב-$4.9\ \mathrm{eV}$ חוזר למצב היסוד ופולט פוטון של $4.9\ \mathrm{eV}$: $\lambda=\frac{1239.84}{4.9}\approx253\ \mathrm{nm}$.
+      פרנק והרץ (1914) מצאו את קו הכספית ב-$253.6\ \mathrm{nm}$, כמו שהמודל צופה.
+    wrongFeedback: 'אנרגיית העירור יוצאת כפוטון אחד: $\lambda=\frac{hc}{4.9\ \mathrm{eV}}$.'
+    commonWrong:
+      - value: 40.2708163265
+        feedback: 'השתמשתם ב-$\hbar c$ במקום ב-$hc$.'
+        misconception: MC-c1-hbar-for-h
+
+  - id: Q-1.3-number-of-lines
+    type: numeric
+    objectives: [OBJ-1.3-1]
+    level: mid
+    prompt: >-
+      גז מימן מעורר כך שבאטומים שונים מאוכלסות כל הרמות עד $n=4$. כמה קווי פליטה שונים יכולים להופיע כשהאטומים יורדים
+      למצב היסוד? תשובה מדויקת.
+    answer: 6
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. כל זוג רמות נותן קו: $4\to3$, $4\to2$, $4\to1$, $3\to2$, $3\to1$, $2\to1$, כלומר $\binom42=6$. אטומים שונים
+      יורדים במסלולים שונים.
+    wrongFeedback: 'מנו את כל זוגות הרמות $n_2>n_1$ מבין $1,2,3,4$: כל זוג הוא קו אחר.'
+    commonWrong:
+      - value: 3
+        feedback: >-
+          ספרתם רק את $4\to3\to2\to1$ (או רק את המעברים למצב היסוד). אטום יכול לקפוץ גם על פני כמה רמות בבת אחת, ובגז
+          כל האפשרויות מתרחשות.
+        misconception: MC-c1-only-adjacent-transitions
+
+  - id: Q-1.3-energy-formula
+    type: expr
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: >-
+      במודל בוהר אלקטרון במסה $m$ נע במעגל סביב פרוטון, הכוח הוא $\frac{k}{r^2}$ עם $k=\frac{e^2}{4\pi\varepsilon_0}$,
+      והתנע הזוויתי הוא $n\hbar$. כתבו את האנרגיה הכוללת $E_n$ (בעזרת m, k, hbar, n).
+    answer: '-m*k^2/(2*hbar^2*n^2)'
+    answerTex: '$E_n=-\frac{mk^2}{2\hbar^2n^2}$'
+    variables: [m, k, hbar, n]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $r_n=\frac{n^2\hbar^2}{mk}$ ו-$E=-\frac{k}{2r_n}$. בערכים: $\frac{mk^2}{2\hbar^2}=\frac12m_ec^2\alpha^2=13.6057\ \mathrm{eV}$,
+      עם $\alpha=\frac{k}{\hbar c}\approx\frac{1}{137}$.
+    wrongFeedback: >-
+      מצאו קודם את $r_n$ מ-$\frac{mv^2}{r}=\frac{k}{r^2}$ ו-$mvr=n\hbar$, ואז חשבו $E=\frac12mv^2-\frac{k}{r}$.
+    commonWrong:
+      - expr: '-m*k^2/(hbar^2*n^2)'
+        feedback: >-
+          זו האנרגיה הפוטנציאלית $-\frac{k}{r_n}$ בלבד. הוסיפו את הקינטית $\frac12mv^2=\frac{k}{2r}$: הסכום הוא $-\frac{k}{2r_n}$.
+        misconception: MC-c1-bohr-energy-is-potential
+      - expr: '-m*k^2/(2*hbar^2*n)'
+        feedback: 'הרדיוס גדל כמו $n^2$, ולכן האנרגיה הולכת כמו $\frac{1}{n^2}$.'
+        misconception: MC-c1-rydberg-n-not-squared
+      - expr: 'm*k^2/(2*hbar^2*n^2)'
+        feedback: 'מצב קשור: האנרגיה שלילית, ואפס הוא אלקטרון חופשי ונח במרחק אינסופי.'
+
+  - id: Q-1.3-radius-formula
+    type: expr
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: >-
+      באותו מודל (מסה $m$, כוח $\frac{k}{r^2}$, תנע זוויתי $n\hbar$), כתבו את רדיוס המסלול ה-$n$-י (בעזרת m, k, hbar, n).
+    answer: 'n^2*hbar^2/(m*k)'
+    answerTex: '$r_n=\frac{n^2\hbar^2}{mk}=n^2a_0$'
+    variables: [m, k, hbar, n]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. מ-$mvr=n\hbar$, $v=\frac{n\hbar}{mr}$; הצבה ב-$mv^2r=k$ נותנת $\frac{n^2\hbar^2}{mr}=k$. ב-$n=1$ זה רדיוס בוהר,
+      $a_0=0.0529\ \mathrm{nm}$.
+    wrongFeedback: 'בודדו את $v$ מתנאי התנע הזוויתי והציבו במשוואת הכוח $\frac{mv^2}{r}=\frac{k}{r^2}$.'
+    commonWrong:
+      - expr: 'n*hbar^2/(m*k)'
+        feedback: '$v=\frac{n\hbar}{mr}$ נכנס בריבוע ל-$mv^2$, ולכן גם $n$ בריבוע: $r_n=n^2a_0$.'
+        misconception: MC-c1-rydberg-n-not-squared
+      - expr: 'n^2*hbar/(m*k)'
+        feedback: 'בדקו יחידות: $\frac{\hbar^2}{mk}$ הוא אורך ($k$ ביחידות אנרגיה כפול אורך), $\frac{\hbar}{mk}$ אינו.'
+
+  - id: Q-1.3-bohr-derivation
+    type: rank
+    objectives: [OBJ-1.3-2]
+    level: mid
+    prompt: 'גזירת רמות האנרגיה של המימן במודל בוהר, עם $k=\frac{e^2}{4\pi\varepsilon_0}$.'
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: force
+        label: 'כוח קולון הוא הכוח המרכזי במסלול מעגלי: $\frac{mv^2}{r}=\frac{k}{r^2}$.'
+      - id: quant
+        label: 'הנחת בוהר: התנע הזוויתי מקוונטט, $mvr=n\hbar$, $n=1,2,3,\dots$'
+      - id: radius
+        label: 'מציבים $v=\frac{n\hbar}{mr}$ במשוואת הכוח: $r_n=\frac{n^2\hbar^2}{mk}=n^2a_0$.'
+      - id: energy
+        label: 'מהמשוואה הראשונה $\frac12mv^2=\frac{k}{2r}$, ולכן במסלול $r_n$ האנרגיה היא $E=\frac12mv^2-\frac{k}{r_n}=-\frac{k}{2r_n}$.'
+      - id: levels
+        label: 'מציבים את $r_n$: $E_n=-\frac{mk^2}{2\hbar^2n^2}=-\frac{13.6057\ \mathrm{eV}}{n^2}$.'
+    order: [force, quant, radius, energy, levels]
+    correctFeedback: >-
+      נכון. רק ההנחה $mvr=n\hbar$ חדשה; השאר מכניקה של תנועה מעגלית. העובדה שההפרשים $E_{n_2}-E_{n_1}$ נותנים בדיוק את
+      נוסחת רידברג, עם הקבוע הנמדד, הייתה ההצלחה הגדולה של המודל.
+    wrongFeedback: >-
+      מתחילים ממשוואת התנועה הקלאסית, מוסיפים את תנאי הקוונטיזציה, מוצאים את הרדיוס, ורק אז את האנרגיה.
+
+  - id: Q-1.3-ground-speed
+    type: twotier
+    objectives: [OBJ-1.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: במודל בוהר המהירות של האלקטרון ברמה $n=1$ של המימן קטנה בהרבה ממהירות האור, ולכן הטיפול
+      הלא-יחסותי עקבי.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. $v_1=\frac{n\hbar}{mr_1}=\frac{k}{\hbar}=\alpha c\approx\frac{c}{137}\approx2.19\times10^6\ \mathrm{m/s}$. התיקון היחסותי
+          לאנרגיה הוא מסדר $\alpha^2\sim10^{-4}$ יחסית.
+      - text: לא נכון
+        feedback: >-
+          $v_1=\alpha c$ עם $\alpha\approx\frac{1}{137}$: פחות מאחוז ממהירות האור. ובמסלולים גבוהים $v_n=\frac{\alpha c}{n}$
+          קטנה עוד יותר.
+    reasons:
+      - text: '$v_n=\frac{k}{n\hbar}$, וב-$n=1$ היחס $\frac{v_1}{c}=\frac{k}{\hbar c}=\alpha\approx\frac{1}{137}$'
+        correct: true
+        feedback: 'בדיוק. קבוע המבנה הדק $\alpha$ הוא המספר חסר הממדים שקובע את המהירות, ומכאן גם $E_1=-\frac12m_ec^2\alpha^2$.'
+      - text: 'המהירות גדלה עם $n$, אבל ב-$n=1$ היא עוד קטנה'
+        feedback: '$v_n=\frac{\alpha c}{n}$ קטנה עם $n$: המסלולים הרחוקים איטיים יותר, כמו בתנועת כוכבי לכת.'
+      - text: 'האנרגיה הקינטית שווה ל-$13.6\ \mathrm{eV}$, וזה מעט לעומת $m_ec^2$'
+        feedback: >-
+          המסקנה נכונה ($\frac{13.6\ \mathrm{eV}}{511\ \mathrm{keV}}\approx\frac{\alpha^2}{2}$), אבל האנרגיה הקינטית ברמה $1$ אינה
+          נקבעת בלי הגזירה: היא $-E_1$ דווקא בגלל $\frac12mv^2=\frac{k}{2r}$. הנימוק המלא הוא החישוב של $v_1$.
+
+  - id: Q-1.3-franck-hertz-meaning
+    type: twotier
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      בניסוי פרנק-הרץ הזרם דרך אדי כספית יורד בחדות בכל פעם שהמתח המאיץ עולה ב-$4.9\ \mathrm{V}$. נכון או לא נכון: זו
+      עדות לכך שאטום כספית יכול לקבל אנרגיה מאלקטרון רק במנות מסוימות.
+    choices:
+      - text: נכון
+        correct: true
+        feedback: >-
+          נכון. מתחת ל-$4.9\ \mathrm{eV}$ ההתנגשויות אלסטיות, ובדיוק ב-$4.9\ \mathrm{eV}$ האלקטרון מוסר את כל האנרגיה שלו לעירור.
+          זו עדות לרמות בדידות בלי למדוד אור כלל.
+      - text: לא נכון
+        feedback: >-
+          אם האטום היה יכול לקבל כל כמות אנרגיה, הזרם היה יורד בהדרגה ולא בקפיצות במרווחים שווים. אנרגיית היינון של
+          כספית ($10.4\ \mathrm{eV}$) גבוהה מ-$4.9\ \mathrm{eV}$, כך שאין כאן יינון.
+        misconception: MC-c1-franck-hertz-ionisation
+    reasons:
+      - text: 'אלקטרון שצבר $4.9\ \mathrm{eV}$ מאבד אותם בהתנגשות לא אלסטית שמעוררת את האטום, ואז אינו עובר את המתח המעכב'
+        correct: true
+        feedback: >-
+          בדיוק. ב-$9.8\ \mathrm{V}$ האלקטרון יכול לעורר שני אטומים בזה אחר זה, ולכן יש ירידה נוספת. האטומים המעוררים חוזרים
+          ופולטים קו של $253\ \mathrm{nm}$.
+      - text: 'ב-$4.9\ \mathrm{V}$ האלקטרונים מייננים את אטומי הכספית'
+        feedback: 'אנרגיית היינון של כספית היא כ-$10.4\ \mathrm{eV}$. ב-$4.9\ \mathrm{eV}$ האטום מעורר, לא מיונן.'
+        misconception: MC-c1-franck-hertz-ionisation
+      - text: 'האלקטרונים עצמם פולטים פוטונים של $4.9\ \mathrm{eV}$ כשהם מואטים'
+        feedback: >-
+          אלקטרון שמואט קורן ספקטרום רציף, ולא מנה קבועה. האנרגיה הקבועה היא של רמת העירור של האטום.
+
+  - id: Q-1.3-limitations
+    type: multi
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    level: mid
+    prompt: 'מה מודל בוהר אינו מסביר? סמנו את כל התשובות הנכונות.'
+    choices:
+      - text: 'מדוע אלקטרון שנע במעגל, ולכן מאיץ, אינו קורן ונופל לגרעין'
+        correct: true
+        feedback: 'נכון. בוהר הניח זאת כהנחה. אלקטרודינמיקה קלאסית צופה נפילה תוך כ-$10^{-11}\ \mathrm{s}$.'
+      - text: 'את העוצמות היחסיות של קווי הספקטרום'
+        correct: true
+        feedback: 'נכון. המודל נותן את אורכי הגל, אבל אין בו כלל לחישוב ההסתברות של כל מעבר.'
+      - text: 'את רמות האנרגיה של אטום הליום הנייטרלי'
+        correct: true
+        feedback: 'נכון. עם שני אלקטרונים, שדוחים זה את זה, המודל אינו נותן תוצאה נכונה.'
+      - text: 'את אורכי הגל של קווי סדרת באלמר במימן'
+        feedback: 'את זה המודל מסביר היטב: $\frac{1}{\lambda}=R\left(\frac14-\frac1{n^2}\right)$ עם $R$ שמחושב מקבועי הטבע.'
+      - text: 'את הקו של $\mathrm{He}^+$ ב-$468.6\ \mathrm{nm}$'
+        feedback: 'היון $\mathrm{He}^+$ דמוי-מימן, והמודל עם $Z=2$ נותן את הקו ($4\to3$). זו הייתה אחת ההצלחות של בוהר.'
+
+  - id: Q-1.3-helium
+    type: twotier
+    objectives: [OBJ-1.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      סטודנט מחשב את אנרגיית מצב היסוד של הליום (שני אלקטרונים, $Z=2$) במודל בוהר: כל אלקטרון במסלול $n=1$ עם
+      $-Z^2\cdot13.6\ \mathrm{eV}$, ובסך הכול $-108.8\ \mathrm{eV}$. הערך הנמדד הוא $-79.0\ \mathrm{eV}$. נכון או לא נכון: עם
+      תיקון קטן לדחייה בין האלקטרונים מודל בוהר נותן את ההליום כמו את המימן.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. הדחייה אינה תיקון קטן ($30\ \mathrm{eV}$ מתוך $109$), ובמודל אין דרך עקבית לכלול אותה: שני מסלולים מעגליים
+          עם $mvr=\hbar$ אינם קובעים את התנועה המשותפת. הליום חיכה למכניקת הקוונטים.
+      - text: נכון
+        feedback: >-
+          מודל בוהר הוא אוסף הנחות על אלקטרון אחד במעגל. לשני אלקטרונים אין בו כלל קוונטיזציה, והפער של $30\ \mathrm{eV}$
+          אינו מתוקן בדרך עקבית.
+        misconception: MC-c1-bohr-model-is-complete
+    reasons:
+      - text: 'תנאי $mvr=n\hbar$ מוגדר למסלול מעגלי של אלקטרון יחיד; לשני אלקטרונים שדוחים זה את זה אין במודל כלל קוונטיזציה'
+        correct: true
+        feedback: 'בדיוק. המודל מצליח במערכות דמויות-מימן ($\mathrm{H}$, $\mathrm{He}^+$, $\mathrm{Li}^{2+}$) ונכשל ביותר מאלקטרון אחד.'
+      - text: 'ההפרש נובע מתנועת הגרעין, שהזנחנו'
+        feedback: >-
+          תיקון המסה המצומצמת בהליום הוא בסדר גודל של $\frac{m_e}{M}\sim10^{-4}$, כמה מאיות eV, ולא $30\ \mathrm{eV}$.
+        misconception: MC-c1-bohr-model-is-complete
+      - text: 'בהליום צריך $Z$ ולא $Z^2$, ואז מתקבלת התאמה'
+        feedback: >-
+          עם $Z$ היה יוצא $2\cdot2\cdot(-13.6)=-54.4\ \mathrm{eV}$, רחוק גם כן. התלות $Z^2$ נכונה ליון דמוי-מימן; הבעיה היא
+          האלקטרון השני.
+        misconception: MC-c1-z-not-squared
+
+  - id: Q-1.3-cold-gas-absorption
+    type: mc
+    objectives: [OBJ-1.3-1, OBJ-1.3-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      מעבירים אור לבן דרך גז מימן בטמפרטורת החדר, שבו כמעט כל האטומים במצב היסוד $n=1$. אילו קווי בליעה יופיעו בספקטרום
+      שעבר?
+    choices:
+      - text: 'רק קווי סדרת לימן, באולטרה-סגול'
+        correct: true
+        feedback: >-
+          נכון. בליעה מעלה אטום מהרמה שבה הוא נמצא, ולכן רק מעברים $1\to n$. השבר של אטומים ב-$n=2$ הוא כ-$e^{-10.2\ \mathrm{eV}/k_BT}\approx e^{-395}$:
+          אין קווי באלמר בבליעה.
+      - text: 'קווי באלמר הנראים, למשל $656\ \mathrm{nm}$'
+        feedback: >-
+          בליעה של $656\ \mathrm{nm}$ היא מעבר $2\to3$, ודורשת אטומים ברמה $2$. בטמפרטורת החדר כמעט אין כאלה.
+      - text: 'כל הקווים של ספקטרום הפליטה'
+        feedback: >-
+          בפליטה האטומים מעוררים לרמות רבות ויורדים בכל המסלולים; בבליעה כולם מתחילים מ-$n=1$. לכן ספקטרום הבליעה של גז
+          קר מכיל רק את לימן.
+        misconception: MC-c1-only-adjacent-transitions
+      - text: 'אין קווי בליעה: אטום במצב היסוד אינו יכול לבלוע'
+        feedback: 'מצב היסוד אינו יכול לפלוט, אבל יכול לבלוע פוטון שהאנרגיה שלו $E_n-E_1$ בדיוק.'
+
+  - id: Q-1.3-helium-ion-line
+    type: numeric
+    objectives: [OBJ-1.3-1, OBJ-1.3-2]
+    level: exam
+    prompt: >-
+      היון $\mathrm{He}^+$ הוא דמוי-מימן, עם מטען גרעין $Z=2$. לפי מודל בוהר עם מטען גרעין $Ze$, ובהזנחת תנועת הגרעין,
+      מהו אורך הגל של הקו שנפלט במעבר $n=4\to n=3$? תשובה ב-nm, שלוש ספרות משמעותיות.
+    answer: 468.65063907
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $E_n=-\frac{Z^2\cdot13.6057\ \mathrm{eV}}{n^2}$, ולכן $h\nu=4\cdot13.6057\left(\frac19-\frac1{16}\right)=2.6456\ \mathrm{eV}$ ו-$\lambda\approx469\ \mathrm{nm}$.
+      פאולר הפיק ב-1912 קו כזה בשפופרת של מימן והליום וייחס אותו למימן; בוהר הסביר ב-1913 שהוא של $\mathrm{He}^+$.
+    wrongFeedback: >-
+      חזרו על גזירת בוהר עם כוח $\frac{Zk}{r^2}$: $r_n=\frac{n^2a_0}{Z}$ ו-$E_n=-\frac{Zk}{2r_n}$.
+    commonWrong:
+      - value: 937.301278141
+        feedback: >-
+          הכפלתם ב-$Z$ ולא ב-$Z^2$. גורם $Z$ אחד בא מהמטען, ועוד אחד מהרדיוס שקטן פי $Z$.
+        misconception: MC-c1-z-not-squared
+      - value: 1874.60255628
+        feedback: 'זה המעבר $4\to3$ במימן. ב-$\mathrm{He}^+$ כל הרמות עמוקות פי $Z^2=4$.'
+        misconception: MC-c1-hydrogen-like-forget-z

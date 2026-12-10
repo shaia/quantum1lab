@@ -1,0 +1,393 @@
+# Lesson 6.3 — the potential barrier and tunnelling.
+# Objectives (src/course.ts):
+#   OBJ-6.3-1  compute T through a rectangular barrier below and above its height
+#   OBJ-6.3-2  estimate T of a wide, high barrier; explain the exponential dependence on width and mass
+#   OBJ-6.3-3  describe applications: the scanning tunnelling microscope and field emission
+# Setup throughout: V = V0 on 0 < x < a, V = 0 outside; particle of mass m from the left with energy E;
+# k = sqrt(2mE)/hbar outside, kappa = sqrt(2m(V0 - E))/hbar inside (E < V0), q = sqrt(2m(E - V0))/hbar (E > V0).
+# Exact: T = [1 + V0^2 sinh^2(kappa a) / (4E(V0 - E))]^-1, and with sin(qa) above the barrier.
+# Electron numbers with hbar c = 197.327 eV nm, m_e c^2 = 0.510999 MeV, m_p c^2 = 938.272 MeV. Keys recomputed in
+# screens/tools/recompute-ch6.py (closed formulas and an independent matching solver; R + T = 1 checked).
+chapter: 6
+questions:
+  - id: Q-6.3-energy-after
+    type: twotier
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      אלקטרון באנרגיה $E$ עובר במנהור דרך מחסום מלבני שגובהו $V_0>E$. נכון או לא נכון: מימין למחסום האנרגיה
+      הקינטית של האלקטרון קטנה מ-$E$, כי הוא "שילם" על המעבר.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. מימין האנרגיה הקינטית $E$ ומספר הגל $k$, כמו משמאל.'
+      - text: נכון
+        feedback: >-
+          במצב סטציונרי האנרגיה $E$ אחת בכל המרחב, ומחוץ למחסום $V=0$ משני הצדדים: הגל העובר הוא $te^{ikx}$ עם אותו $k$.
+        misconception: MC-c6-tunnelling-energy-loss
+    reasons:
+      - text: 'המצב הוא מצב עצמי של ההמילטוניאן באנרגיה $E$; המחסום מקטין את המשרעת $t$, לא את מספר הגל'
+        correct: true
+        feedback: >-
+          בדיוק. מה שקטן הוא ההסתברות לעבור, $T=|t|^2$. לכן גם $T=|t|^2$ בלי יחס מהירויות: המהירות שווה משני הצדדים.
+      - text: 'בתוך המחסום האנרגיה הקינטית שלילית, וחלק ממנה נשאר שלילי גם אחריו'
+        feedback: >-
+          "אנרגיה קינטית שלילית" היא רק דרך לומר ש-$\psi''''=\kappa^2\psi$ באזור. מימין $V=0$ שוב, ו-$\psi''''=-k^2\psi$ עם
+          אותו $k$.
+        misconception: MC-c6-tunnelling-energy-loss
+      - text: 'אורך הגל מימין ארוך יותר, כמו אחרי מדרגה עולה'
+        feedback: 'אחרי מדרגה הפוטנציאל נשאר $V_0$; אחרי מחסום הוא חוזר לאפס, ואורך הגל חוזר ל-$\frac{2\pi}{k}$.'
+        misconception: MC-c6-tunnelling-energy-loss
+
+  - id: Q-6.3-cosh
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: basic
+    prompt: >-
+      מקדם המעבר דרך מחסום מלבני ב-$E<V_0$ הוא $T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$. חשבו
+      את $T$ כש-$E=\frac{V_0}{2}$ ו-$\kappa a=1$. תשובה מדויקת (מספר עשרוני עם ארבע ספרות לפחות, או ביטוי).
+    answer: 0.419974341614
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $T=\frac{1}{1+\sinh^2 1}=\frac{1}{\cosh^21}\approx0.4200$, כי $\frac{V_0^2}{4E(V_0-E)}=\frac{V_0^2}{4\cdot\frac{V_0}{2}\cdot\frac{V_0}{2}}=1$.
+      מחסום "דק" ($\kappa a=1$) מעביר כמעט חצי.
+    wrongFeedback: >-
+      הציבו $E=\frac{V_0}{2}$ במקדם שלפני $\sinh^2$, וזכרו ש-$1+\sinh^2x=\cosh^2x$.
+    commonWrong:
+      - value: 0.541341132946
+        feedback: >-
+          $4e^{-2}$ הוא קירוב המחסום הרחב, $16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$. הוא תקף רק כש-$\kappa a\gg1$,
+          וכאן $\kappa a=1$.
+      - value: 0.585454927933
+        feedback: '$\sinh$, לא $\sin$: באזור האסור הפתרונות אקספוננטים ממשיים, לא תנודות.'
+    hints: ['$\frac{V_0^2}{4E(V_0-E)}=1$ כש-$E=\frac{V_0}{2}$.']
+
+  - id: Q-6.3-what-increases-T
+    type: multi
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      חלקיק עובר במנהור דרך מחסום רחב וגבוה ($\kappa a\gg1$). סמנו את כל השינויים שמגדילים את $T$.
+    choices:
+      - text: 'להקטין את רוחב המחסום $a$'
+        correct: true
+        feedback: 'נכון. $T\propto e^{-2\kappa a}$: הקטנת $a$ מגדילה את $T$ אקספוננציאלית.'
+      - text: 'להעלות את $E$, כך שיישאר מתחת ל-$V_0$'
+        correct: true
+        feedback: 'נכון. $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$ קטן, והמעריך קטן.'
+      - text: 'להחליף את האלקטרון בפרוטון באותה אנרגיה'
+        feedback: '$\kappa\propto\sqrt m$: לפרוטון $\kappa$ גדול פי $\sqrt{1836}\approx43$, ו-$T$ קטן בסדרי גודל רבים.'
+        misconception: MC-c6-mass-dependence
+      - text: 'להכפיל את הרוחב ולהקטין את $V_0-E$ פי שניים'
+        feedback: >-
+          $\kappa$ קטן רק פי $\sqrt2$, ולכן $\kappa a$ גדל פי $\sqrt2$ ו-$T$ קטן. הרוחב נכנס למעריך לינארית, והחסר באנרגיה
+          בשורש.
+        misconception: MC-c6-tunnelling-linear-in-width
+
+  - id: Q-6.3-width-double
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: basic
+    prompt: >-
+      במחסום רחב $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$. במחסום מסוים $\kappa a=3$. פי כמה
+      קטן $T$ כשמכפילים את הרוחב ל-$2a$ (בלי לשנות דבר אחר)? כתבו את היחס $\frac{T(2a)}{T(a)}$ (שלוש ספרות משמעותיות).
+    answer: 0.00247875217667
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\frac{T(2a)}{T(a)}=e^{-2\kappa(2a)+2\kappa a}=e^{-2\kappa a}=e^{-6}\approx2.48\times10^{-3}$: רוחב כפול, מעבר
+      קטן פי כ-400. (הנוסחה המדויקת נותנת בין $2.47\times10^{-3}$ ל-$2.49\times10^{-3}$, לפי $\frac{E}{V_0}$.)
+    wrongFeedback: 'המקדם שלפני האקספוננט אינו תלוי ב-$a$; חשבו את יחס האקספוננטים.'
+    commonWrong:
+      - value: 0.5
+        feedback: 'מחסום אינו נגד חשמלי: $T$ דועך אקספוננציאלית ברוחב, לא כמו $\frac1a$.'
+        misconception: MC-c6-tunnelling-linear-in-width
+      - value: 0.0497870683679
+        feedback: '$e^{-3}$: חסר הגורם $2$ במעריך. $T$ הוא ריבוע של משרעת שדועכת כמו $e^{-\kappa a}$.'
+        misconception: MC-c6-exponent-missing-two
+    hints: ['$\frac{T(2a)}{T(a)}=e^{-2\kappa a}$.']
+
+  - id: Q-6.3-stm-principle
+    type: mc
+    objectives: [OBJ-6.3-3]
+    qualitative: true
+    level: basic
+    prompt: 'מה מודד מיקרוסקופ המנהור הסורק, ומדוע הוא רגיש כל כך לגובה המשטח?'
+    choices:
+      - text: 'זרם המנהור של אלקטרונים דרך הרווח הריק בין המחט למשטח, שתלוי במרחק $d$ כמו $e^{-2\kappa d}$'
+        correct: true
+        feedback: >-
+          נכון. עם פונקציית עבודה של כ-$4.5$ eV, $\kappa\approx11\ \mathrm{nm^{-1}}$: שינוי של $0.1$ nm במרחק משנה את הזרם
+          פי $9$ בערך. כך רואים אטומים בודדים.
+      - text: 'זרם רגיל דרך מגע בין המחט למשטח, שההתנגדות שלו תלויה בשטח המגע'
+        feedback: 'אין מגע: המחט במרחק של כחצי ננומטר, והאלקטרונים עוברים את הרווח הריק במנהור.'
+        misconception: MC-c6-escape-needs-energy-above-barrier
+      - text: 'זרם המנהור, שיורד ביחס הפוך למרחק, כמו בנגד'
+        feedback: 'ביחס הפוך למרחק הזרם היה משתנה ב-$0.1$ nm באחוזים בודדים, ולא היה רואים אטומים. הדעיכה אקספוננציאלית.'
+        misconception: MC-c6-tunnelling-linear-in-width
+      - text: 'אלקטרונים שמקבלים מהמתח אנרגיה מעל פונקציית העבודה ועפים מעל המחסום'
+        feedback: 'המתח קטן (וולטים בודדים ופחות), והאלקטרונים עוברים מתחת לראש המחסום, במנהור.'
+        misconception: MC-c6-escape-needs-energy-above-barrier
+
+  - id: Q-6.3-field-width
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: basic
+    prompt: >-
+      בפליטת שדה שדה חשמלי $F$ מטה את הפוטנציאל מחוץ למתכת, ואלקטרון בשפת המתכת רואה מחסום משולש $V(x)=W-eFx$
+      (נמדד מהאנרגיה שלו), מ-$x=0$ ועד שהפוטנציאל יורד לאנרגיה שלו. מהו רוחב המחסום ב-nm כש-$W=4.50$ eV ו-$F=3.00$ V/nm?
+      (שלוש ספרות משמעותיות)
+    answer: 1.5
+    unit: nm
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $V(d)=0$ נותן $d=\frac{W}{eF}=\frac{4.50\ \mathrm{eV}}{3.00\ \mathrm{eV/nm}}=1.50$ nm. בשדה כפול הרוחב חצי, ולכן
+      זרם הפליטה רגיש מאוד לשדה.
+    wrongFeedback: 'המחסום נגמר כש-$W-eFd=0$. שימו לב ש-$e\cdot1$ V/nm הוא $1$ eV/nm.'
+    hints: ['$d=\frac{W}{eF}$.']
+
+  - id: Q-6.3-T-formula-k
+    type: expr
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      כתבו את מקדם המעבר המדויק $T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$ בעזרת מספרי הגל בלבד
+      (בעזרת k, kappa, a). היעזרו ב-$E=\frac{\hbar^2k^2}{2m}$ וב-$V_0-E=\frac{\hbar^2\kappa^2}{2m}$.
+    answer: '1/(1 + (k^2+kappa^2)^2/(4*k^2*kappa^2)*sinh(kappa*a)^2)'
+    answerTex: '$T=\left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\right]^{-1}$'
+    variables: [k, kappa, a]
+    domain: [0.5, 2]
+    correctFeedback: >-
+      נכון. $V_0=\frac{\hbar^2(k^2+\kappa^2)}{2m}$, ולכן $\frac{V_0^2}{4E(V_0-E)}=\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}$: הקבועים
+      $\frac{\hbar^2}{2m}$ מתבטלים.
+    wrongFeedback: 'כתבו $V_0=E+(V_0-E)$ בעזרת $k$ ו-$\kappa$ והציבו.'
+    commonWrong:
+      - expr: '1/(1 + (k^2-kappa^2)^2/(4*k^2*kappa^2)*sinh(kappa*a)^2)'
+        feedback: '$V_0=E+(V_0-E)\propto k^2+\kappa^2$, עם פלוס.'
+      - expr: '16*k^2*kappa^2/(k^2+kappa^2)^2*exp(-2*kappa*a)'
+        feedback: 'זה קירוב המחסום הרחב ($\sinh x\approx\frac{e^x}{2}$), תקף רק כש-$\kappa a\gg1$. השאלה על הנוסחה המדויקת.'
+    hints: ['$V_0^2\propto(k^2+\kappa^2)^2$, $4E(V_0-E)\propto4k^2\kappa^2$.']
+
+  - id: Q-6.3-tunnel-electron
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=1.00$ eV פוגע במחסום בגובה $V_0=2.00$ eV וברוחב $a=0.500$ nm. חשבו את מקדם המעבר המדויק $T$
+      (שלוש ספרות משמעותיות).
+    answer: 0.023547125891
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\frac{\sqrt{2\cdot510999\cdot1.00}}{197.327}=5.12\ \mathrm{nm^{-1}}$, $\kappa a=2.56$, $\sinh^2(2.56)=41.5$
+      ו-$\frac{V_0^2}{4E(V_0-E)}=1$, ולכן $T=\frac{1}{42.5}\approx0.0235$: יותר משני אחוזים עוברים.
+    wrongFeedback: >-
+      חשבו את $\kappa$ מ-$V_0-E$ ב-eV וב-nm ($\hbar c=197.327$ eV nm, $m_ec^2=510999$ eV) והציבו בנוסחה המדויקת.
+    commonWrong:
+      - value: 0.0238285079547
+        feedback: >-
+          זה קירוב המחסום הרחב, $4e^{-2\kappa a}$. כאן $\kappa a=2.56$, והקירוב טועה ב-1.2%; השאלה על הנוסחה המדויקת.
+      - value: 0.00595712698868
+        feedback: '$e^{-2\kappa a}$ לבדו, בלי המקדם $16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)=4$ ובלי הנוסחה המדויקת.'
+      - value: 0.077182426683
+        feedback: '$e^{-\kappa a}$ היא דעיכת המשרעת. $T$ ריבועי במשרעת.'
+        misconception: MC-c6-exponent-missing-two
+    hints: ['$\kappa\approx5.12\ \mathrm{nm^{-1}}$.']
+
+  - id: Q-6.3-above-barrier
+    type: numeric
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      אלקטרון באנרגיה $E=3.00$ eV עובר מעל מחסום בגובה $V_0=2.00$ eV וברוחב $a=0.500$ nm. מקדם המעבר
+      $T=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}$. חשבו אותו (שלוש ספרות משמעותיות).
+    answer: 0.908997628215
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $q=\frac{\sqrt{2\cdot510999\cdot1.00}}{197.327}=5.12\ \mathrm{nm^{-1}}$, $qa=2.56$ rad, $\sin^2(2.56)=0.300$
+      ו-$\frac{V_0^2}{4E(E-V_0)}=\frac13$, ולכן $T=\frac{1}{1.100}\approx0.909$: כ-9% מוחזרים אף שהאנרגיה מעל המחסום.
+    wrongFeedback: '$q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$, ו-$qa$ ברדיאנים.'
+    commonWrong:
+      - value: 1
+        feedback: >-
+          $T=1$ רק כש-$\sin(qa)=0$, כלומר $qa=n\pi$. כאן $qa=2.56$, לא כפולה של $\pi$.
+        misconception: MC-c6-full-transmission-above-barrier
+      - value: 0.928203230276
+        feedback: 'זה $T$ של מדרגה אחת. למחסום שתי שפות, והגלים המוחזרים משתיהן מתאבכים.'
+    hints: ['$qa\approx2.56$.']
+
+  - id: Q-6.3-tunnel-derive
+    type: rank
+    objectives: [OBJ-6.3-1]
+    level: mid
+    prompt: >-
+      גזירת מקדם המעבר דרך מחסום מלבני ב-$E<V_0$.
+    help: 'סדרו את שלבי הגזירה לפי הסדר הנכון.'
+    items:
+      - id: regions
+        label: 'כותבים $e^{ikx}+re^{-ikx}$ ל-$x<0$, $Ce^{-\kappa x}+De^{\kappa x}$ ל-$0<x<a$ (שני האקספוננטים, כי האזור סופי), ו-$te^{ikx}$ ל-$x>a$.'
+      - id: left
+        label: 'רציפות $\psi$ ו-$\psi''$ ב-$x=0$: שתי משוואות שקושרות את $1,r$ ל-$C,D$.'
+      - id: right
+        label: 'רציפות $\psi$ ו-$\psi''$ ב-$x=a$: שתי משוואות שקושרות את $C,D$ ל-$t$.'
+      - id: eliminate
+        label: 'מבטאים את $C,D$ בעזרת $t$ מהמשוואות ב-$x=a$, מציבים ב-$x=0$, ומבטלים את $r$.'
+      - id: result
+        label: 'מספר הגל שווה משני הצדדים, ולכן $T=|t|^2=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$.'
+    order: [regions, [left, right], eliminate, result]
+    correctFeedback: >-
+      נכון. ארבע משוואות לארבעה נעלמים ($r,C,D,t$). בתוך המחסום אסור להשמיט את $e^{\kappa x}$: הוא מה שנושא את
+      הזרם, $j=\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)$.
+    wrongFeedback: >-
+      הפתרון בכל אזור קודם, אחר כך ארבעת תנאי ההתאמה (שניים בכל שפה), ביטול המקדמים הפנימיים, ובסוף $T$.
+
+  - id: Q-6.3-exponential
+    type: twotier
+    objectives: [OBJ-6.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: כשמכפילים את רוחבו של מחסום רחב ($\kappa a\gg1$), מקדם המעבר קטן בערך פי שניים.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. $\frac{T(2a)}{T(a)}\approx e^{-2\kappa a}$, וכש-$\kappa a\gg1$ זה מספר זעיר: ב-$\kappa a=5$, $e^{-10}\approx4.5\times10^{-5}$.
+      - text: נכון
+        feedback: >-
+          פי שניים היה מתאים לתהליך שבו הסיכוי ליפול פרופורציוני לדרך. במנהור המשרעת דועכת אקספוננציאלית לאורך המחסום.
+        misconception: MC-c6-tunnelling-linear-in-width
+    reasons:
+      - text: 'בתוך המחסום המשרעת דועכת כמו $e^{-\kappa x}$, ולכן $T\propto e^{-2\kappa a}$: כל תוספת רוחב $a$ מכפילה את $T$ בעוד $e^{-2\kappa a}$'
+        correct: true
+        feedback: 'בדיוק. המקדם שלפני האקספוננט אינו תלוי ברוחב, ולכן הרוחב נכנס רק במעריך.'
+      - text: 'החלקיק מאבד אנרגיה ביחס לדרך שהוא עובר במחסום'
+        feedback: 'החלקיק אינו מאבד אנרגיה: מימין מספר הגל $k$ כמו משמאל. מה שקטן הוא המשרעת.'
+        misconception: MC-c6-tunnelling-energy-loss
+      - text: 'הסיכוי לעבור כל שכבה דקה של המחסום קבוע, ולכן $T$ יורד לינארית ברוחב'
+        feedback: >-
+          סיכוי קבוע לכל שכבה נותן דווקא מכפלה, כלומר אקספוננט, לא ירידה לינארית. וגם זו רק תמונה: הדעיכה נובעת מ-$\psi''''=\kappa^2\psi$.
+        misconception: MC-c6-tunnelling-linear-in-width
+
+  - id: Q-6.3-proton-exponent
+    type: numeric
+    objectives: [OBJ-6.3-2]
+    level: mid
+    prompt: >-
+      במחסום עם $V_0-E=1.00$ eV ורוחב $a=0.500$ nm, לאלקטרון $2\kappa a=5.12$. חשבו את $2\kappa a$ לפרוטון באותה אנרגיה
+      ובאותו מחסום, עם $m_pc^2=938.272$ MeV (שלוש ספרות משמעותיות).
+    answer: 219.529487078
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa\propto\sqrt m$, ולכן $2\kappa a$ גדל פי $\sqrt{m_p/m_e}=42.85$: $2\kappa a\approx220$, ו-$T\sim e^{-220}\sim10^{-95}$
+      לעומת $T\sim10^{-2}$ לאלקטרון. לכן מנהור הוא בעיקר תופעה של אלקטרונים (ושל חלקיקים קלים).
+    wrongFeedback: '$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$: באותו מחסום $\kappa_p=\sqrt{\frac{m_p}{m_e}}\,\kappa_e$.'
+    commonWrong:
+      - value: 5.12316696301
+        feedback: 'זה הערך של האלקטרון. המסה נכנסת ל-$\kappa$.'
+        misconception: MC-c6-mass-dependence
+      - value: 9406.91491121
+        feedback: 'הכפלתם ביחס המסות $1836$. $\kappa$ גדל כמו שורש המסה.'
+        misconception: MC-c6-mass-dependence
+    hints: ['$\sqrt{938.272/0.510999}\approx42.85$.']
+
+  - id: Q-6.3-stm-sensitivity
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: mid
+    prompt: >-
+      במיקרוסקופ מנהור סורק זרם המנהור פרופורציוני ל-$e^{-2\kappa d}$, כאשר $d$ המרחק בין המחט למשטח ו-$\kappa=\frac{\sqrt{2m_eW}}{\hbar}$
+      עם פונקציית עבודה $W=4.50$ eV. המחט מתרחקת ב-$0.100$ nm. פי כמה משתנה הזרם? כתבו את היחס $\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}$
+      (שלוש ספרות משמעותיות).
+    answer: 0.113770085557
+    tolerance: 0.005
+    correctFeedback: >-
+      נכון. $\kappa=\frac{\sqrt{2\cdot510999\cdot4.50}}{197.327}=10.87\ \mathrm{nm^{-1}}$, ולכן היחס $e^{-2\cdot10.87\cdot0.100}=e^{-2.17}\approx0.114$:
+      הזרם יורד פי $8.8$ בתזוזה של פחות מקוטר אטום.
+    wrongFeedback: 'חשבו את $\kappa$ ב-$\mathrm{nm^{-1}}$ ואז את $e^{-2\kappa\,\Delta d}$.'
+    commonWrong:
+      - value: 0.337298214577
+        feedback: '$e^{-\kappa\,\Delta d}$: חסר הגורם $2$. הזרם פרופורציוני ל-$T$, ריבוע המשרעת.'
+        misconception: MC-c6-exponent-missing-two
+    hints: ['$\kappa\approx10.9\ \mathrm{nm^{-1}}$.']
+
+  - id: Q-6.3-field-emission
+    type: twotier
+    objectives: [OBJ-6.3-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בפליטת שדה ממתכת קרה, אלקטרונים יוצאים מפני שהשדה החשמלי מעלה את האנרגיה שלהם מעל פונקציית
+      העבודה.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. האנרגיה של האלקטרון במתכת אינה משתנה. השדה מטה את הפוטנציאל שמחוץ למתכת, והמחסום נעשה משולש וצר,
+          ברוחב $d=\frac{W}{eF}$; האלקטרונים עוברים אותו במנהור.
+      - text: נכון
+        feedback: >-
+          מתכת קרה אינה נותנת לאלקטרונים אנרגיה מעל $W$, והשדה אינו פועל עליהם בתוך המתכת. הוא משנה את המחסום, לא את
+          האנרגיה.
+        misconception: MC-c6-escape-needs-energy-above-barrier
+    reasons:
+      - text: 'השדה הופך את המדרגה $W$ למחסום משולש $W-eFx$, שרוחבו $\frac{W}{eF}$ קטן כשהשדה גדל, ו-$T$ גדל אקספוננציאלית'
+        correct: true
+        feedback: 'בדיוק. לכן זרם הפליטה עולה בחדות עם השדה, ותלוי מעט מאוד בטמפרטורה.'
+      - text: 'חלקיק יכול להימצא מעבר למחסום רק אם האנרגיה שלו גבוהה מראש המחסום'
+        feedback: 'זו הטענה הקלאסית שהמנהור מפריך: בתוך המחסום הפונקציה דועכת אבל אינה אפס, ומעבר לו יש גל עובר.'
+        misconception: MC-c6-escape-needs-energy-above-barrier
+      - text: 'האלקטרונים עוברים את המחסום ומאבדים בו את האנרגיה שקיבלו מהשדה'
+        feedback: 'במנהור האנרגיה לא משתנה. מעבר למחסום השדה אכן מאיץ את האלקטרון, אבל זה כבר אחרי המעבר.'
+        misconception: MC-c6-tunnelling-energy-loss
+
+  - id: Q-6.3-at-top
+    type: twotier
+    objectives: [OBJ-6.3-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: כשהאנרגיה שווה בדיוק לגובה המחסום, $E=V_0$, מקדם המעבר הוא $1$, כי החלקיק "בדיוק עובר".
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: >-
+          נכון. בגבול $E\to V_0$ שתי הנוסחאות (עם $\sinh$ ועם $\sin$) שואפות ל-$T=\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1}$.
+          לאלקטרון עם $V_0=2.00$ eV ו-$a=0.500$ nm זה $T\approx0.234$.
+      - text: נכון
+        feedback: >-
+          בגבול: $\sinh^2(\kappa a)\approx\kappa^2a^2$ ו-$V_0-E=\frac{\hbar^2\kappa^2}{2m}$, ולכן $T\to\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1}<1$.
+        misconception: MC-c6-full-transmission-above-barrier
+    reasons:
+      - text: 'כש-$\kappa\to0$, $\frac{\sinh^2(\kappa a)}{V_0-E}\to\frac{2ma^2}{\hbar^2}$: הגבול סופי וקטן מ-$1$, ו-$T(E)$ רציף ב-$V_0$'
+        correct: true
+        feedback: >-
+          בדיוק. $T$ אינו קופץ ב-$E=V_0$; הוא עולה ברציפות, ומעל המחסום מגיע ל-$1$ רק בתהודות $qa=n\pi$.
+      - text: 'כל חלקיק עם $E\ge V_0$ עובר, כמו בפיסיקה הקלאסית'
+        feedback: 'גם מעל המחסום יש החזרה משתי השפות: $T<1$ חוץ מבתהודות.'
+        misconception: MC-c6-full-transmission-above-barrier
+
+  - id: Q-6.3-field-scaling
+    type: numeric
+    objectives: [OBJ-6.3-3]
+    level: exam
+    prompt: >-
+      הערכה גסה של פליטת שדה: מתייחסים למחסום המשולש כאל מחסום ברוחב $d=\frac{W}{eF}$ ובגובה אפקטיבי קבוע, ומזניחים
+      את המקדם שלפני האקספוננט, כך ש-$T\approx e^{-2\bar\kappa d}$. כאן $\bar\kappa$ אינו תלוי בשדה: בשדה אחר המחסום הוא
+      אותו משולש בגובה $W$, רק ברוחב אחר. בשדה $F$ מתקבל $T=1.0\times10^{-10}$. מהו $\log_{10}T$ בשדה $2F$ באותה
+      הערכה? תשובה מדויקת.
+    answer: -5
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $d\propto\frac1F$, ולכן המעריך $-2\bar\kappa d$ קטן פי שניים: $T(2F)=\sqrt{T(F)}=10^{-5}$. הכפלת השדה הגדילה
+      את הזרם פי $10^5$ בערך. זו הערכה של המעריך בלבד: המקדם שלפני האקספוננט, שהזנחנו, אינו תלוי בשדה
+      אקספוננציאלית, ולכן משפיע הרבה פחות מחמשת סדרי הגודל שבאים מהמעריך.
+    wrongFeedback: '$\ln T=-2\bar\kappa d\propto-\frac1F$. מה קורה למעריך כשהשדה כפול?'
+    commonWrong:
+      - value: -9.69897000434
+        feedback: >-
+          $T=2\times10^{-10}$, כלומר $T$ פרופורציוני לשדה. השדה נכנס למעריך, דרך רוחב המחסום.
+        misconception: MC-c6-tunnelling-linear-in-width
+      - value: -20
+        feedback: 'בשדה חזק יותר המחסום צר יותר, לא רחב יותר: $d=\frac{W}{eF}$ קטן.'
+    hints: ['$\ln T(2F)=\frac12\ln T(F)$.']

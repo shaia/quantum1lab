@@ -1,0 +1,29 @@
+# Terms first defined in lesson 5.3 (the finite well).
+- id: finite-well
+  term: בור פוטנציאל סופי
+  en: finite square well
+  definition: >-
+    הפוטנציאל $V(x)=-V_0$ עבור $|x|<a$ ו-$V(x)=0$ עבור $|x|>a$, בעומק $V_0>0$ וברוחב $2a$. המצבים הקשורים באנרגיות
+    $E\in(-V_0,0)$; בפנים $\psi$ מתנודדת עם $k=\sqrt{2m(E+V_0)}/\hbar$, ובחוץ דועכת עם $\kappa=\sqrt{-2mE}/\hbar$. יש
+    תמיד לפחות מצב קשור אחד. נקרא בקיצור בור סופי.
+  reject: ['באר סופית']
+  lesson: '5.3'
+- id: transcendental-equation
+  term: משוואה טרנסצנדנטית
+  en: transcendental equation
+  definition: >-
+    משוואה שהנעלם מופיע בה גם בתוך פונקציה לא אלגברית (כמו $\tan$) וגם מחוצה לה, ולכן אין לה פתרון בנוסחה סגורה.
+    בבור הסופי, עם $z=ka$ ו-$z_0=a\sqrt{2mV_0}/\hbar$: $\tan z=\sqrt{z_0^2/z^2-1}$ למצבים הזוגיים ו-$\sqrt{z_0^2/z^2-1}=-\cot z$
+    לאי-זוגיים. פותרים אותה בצורה גרפית או מספרית.
+  reject: ['טרנסצנדנטאלית']
+  lesson: '5.3'
+- id: decay-length
+  term: אורך דעיכה
+  en: decay length
+  symbol: '1/\kappa'
+  definition: >-
+    במצב קשור, באזור אסור קלאסית שבו הפוטנציאל קבוע $V$, פונקציית הגל דועכת כמו $e^{-\kappa|x|}$ עם
+    $\kappa=\sqrt{2m(V-E)}/\hbar$. אורך הדעיכה $1/\kappa$ הוא המרחק שבו $\psi$ קטנה פי $e$; צפיפות ההסתברות $|\psi|^2$
+    קטנה באותו מרחק פי $e^2$. ככל שהמצב קשור חלש יותר, אורך הדעיכה גדול יותר.
+  reject: []
+  lesson: '5.3'
