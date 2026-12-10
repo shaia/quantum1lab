@@ -5,7 +5,9 @@
  * MODEL SPECIFICATION
  * - Input syntax: mathjs expressions (number build) after a normalisation that accepts what students write by hand:
  *   π → pi, √ → sqrt, ln → log (mathjs's log is natural), arcsin/arccos/arctan → asin/acos/atan, tg → tan,
- *   |…| → abs(…), the multiplication signs · × and the minus sign U+2212. Implicit products ("2x", "x e^x") work.
+ *   |…| → abs(…), the multiplication signs · × and the minus sign U+2212, and the physics symbols ħ ℏ ω α κ λ →
+ *   hbar, omega, alpha, kappa, lambda (padded with spaces, so "2ħω" is the product 2·hbar·omega). Implicit products
+ *   ("2x", "x e^x", "m L^2") work; a multi-letter name glued to another ("mL") is one unknown name, reported as such.
  * - Equivalence is a probe, not a proof: two expressions are "the same" when they agree at every one of up to
  *   POINTS random points of the stated box where the key is finite (a seeded generator, so a question always
  *   probes the same points). Agreement means |s − k| ≤ TOL·max(1, |k|). With `upToConstant`, the differences
@@ -43,6 +45,12 @@ export function normalizeExpr(input: string): string {
     .replace(/−/g, '-')
     .replace(/[·×]/g, '*')
     .replace(/π/g, 'pi')
+    // the physics symbols of the course, typed as characters: each becomes the variable name the question declares
+    .replace(/[ħℏ]/g, ' hbar ')
+    .replace(/ω/g, ' omega ')
+    .replace(/α/g, ' alpha ')
+    .replace(/κ/g, ' kappa ')
+    .replace(/λ/g, ' lambda ')
     .replace(/\barc(sin|cos|tan)\b/g, 'a$1')
     .replace(/\btg\b/g, 'tan')
     // ln, also glued to a coefficient or an argument as written by hand: "2ln(2)", "ln2", "1-2ln2"
@@ -65,7 +73,7 @@ export function normalizeExpr(input: string): string {
   // a name that is not a function, right before "(", is a product too: "n(n+1)(2n+1)" as printed in a formula, which
   // mathjs would otherwise read as a call of a function n and evaluate to nothing
   s = s.replace(/([a-z]+)\(/gi, (m, word: string) => (new RegExp(`^(${FUNCTIONS})$`).test(word) ? m : `${word}*(`));
-  return s;
+  return s.replace(/ {2,}/g, ' ').trim();
 }
 
 export type Compiled = { ok: true; f: (scope: Record<string, number>) => number } | { ok: false; error: string };

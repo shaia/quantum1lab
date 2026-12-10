@@ -78,8 +78,8 @@ const bodies = {
     answer: z.string(),
     /** the key as the learner should read it, with TeX in $…$: shown once the question is solved */
     answerTex: z.string(),
-    /** the variables the learner may use */
-    variables: z.array(z.string().regex(/^[a-z]$/)).min(1).default(['x']),
+    /** the variables the learner may use: one letter (x, m, L), or a physics name (hbar, omega, alpha, kappa, lambda) */
+    variables: z.array(z.string().regex(/^(?:[a-zA-Z]|hbar|omega|alpha|kappa|lambda)$/)).min(1).default(['x']),
     /** the interval each variable's test points come from: keep it where the key is defined (x > 0 for ln x) */
     domain: z.tuple([z.number(), z.number()]).default([-2, 2]),
     /** an antiderivative: any answer that differs from the key by a constant is right ("+ C" may be typed) */

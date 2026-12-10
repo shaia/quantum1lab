@@ -63,6 +63,20 @@ describe('sameFunction: equivalent forms are accepted', () => {
     expect(sameFunction('y^2 + 2x y', 'y*(y + 2*x)', xy)).toBe(true);
     expect(sameFunction('y^2 + x y', 'y*(y + 2*x)', xy)).toBe(false);
   });
+
+  it('reads physics symbols as named variables: the infinite-well levels typed with ħ, π and spaces', () => {
+    const well = spec({ variables: ['n', 'hbar', 'm', 'L'], domain: [0.5, 2] });
+    const key = 'n^2*pi^2*hbar^2/(2*m*L^2)';
+    expect(sameFunction('n^2 π^2 ħ^2/(2m L^2)', key, well)).toBe(true);
+    expect(sameFunction('(n pi hbar)^2/(2 m L^2)', key, well)).toBe(true);
+    expect(sameFunction('n^2 π^2 ħ^2/(m L^2)', key, well)).toBe(false);
+  });
+
+  it('pads Greek symbols so a glued product stays a product: 3ħω/2', () => {
+    const osc = spec({ variables: ['hbar', 'omega'], domain: [0.5, 2] });
+    expect(normalizeExpr('3ħω/2')).toBe('3 hbar omega /2');
+    expect(sameFunction('3ħω/2', '3*hbar*omega/2', osc)).toBe(true);
+  });
 });
 
 describe('compileExpr: errors name the problem', () => {
