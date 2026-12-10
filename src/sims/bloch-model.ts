@@ -218,6 +218,51 @@ export function taskDone(id: string, m: Physics, ro: Readouts): boolean {
   }
 }
 
+/**
+ * Which parameters a task is about. A task may tick only after the learner changed one of them, and only while its
+ * value differs from the one the last text step set: pressing play, time advancing, or a step never ticks a task.
+ */
+export type TaskGroup = 'angles' | 'field' | 'r';
+const GROUP_OF: Record<string, TaskGroup> = {
+  equator: 'angles',
+  'along-x': 'angles',
+  'robertson-equal': 'angles',
+  'full-flip': 'field',
+  'maximally-mixed': 'r',
+};
+const GROUPS: TaskGroup[] = ['angles', 'field', 'r'];
+export const taskGroup = (id: string): TaskGroup | null => GROUP_OF[id] ?? null;
+
+export function groupKey(m: Physics, g: TaskGroup): string {
+  if (g === 'angles') return `${m.theta.toFixed(6)}|${m.phi.toFixed(6)}`;
+  if (g === 'field') return `${m.fieldTheta.toFixed(6)}|${m.omega.toFixed(4)}`;
+  return m.r.toFixed(4);
+}
+
+export class TaskGate {
+  private touched = new Set<TaskGroup>();
+  private base: Physics | null = null;
+  /** a text step set this state: nothing the learner did before counts any more */
+  step(m: Physics) {
+    this.touched.clear();
+    this.base = m;
+  }
+  reset() {
+    this.touched.clear();
+    this.base = null;
+  }
+  /** the learner moved from `prev` to `next` */
+  learner(prev: Physics, next: Physics) {
+    for (const g of GROUPS) if (groupKey(prev, g) !== groupKey(next, g)) this.touched.add(g);
+  }
+  /** may task `id` tick in state `m`? */
+  allows(id: string, m: Physics): boolean {
+    const g = taskGroup(id);
+    if (!g || !this.touched.has(g)) return false;
+    return !this.base || groupKey(m, g) !== groupKey(this.base, g);
+  }
+}
+
 // ----- view and projection
 
 export interface ViewAngles {

@@ -10,6 +10,7 @@ import {
   pixelArea,
   project,
   readouts,
+  TaskGate,
   taskDone,
   toPixels,
   unproject,
@@ -210,5 +211,44 @@ describe('tasks', () => {
   it('maximally-mixed: r < 0.02', () => {
     expect(T({ mode: 'mixed', r: 0.01 })('maximally-mixed')).toBe(true);
     expect(T({ mode: 'mixed', r: 0.05 })('maximally-mixed')).toBe(false);
+  });
+});
+
+describe('task gate: a step, play, or time never ticks a task', () => {
+  const ticks = (gate: TaskGate, id: string, m: Physics) => gate.allows(id, m) && taskDone(id, m, readouts(m, null));
+
+  it('a step sets |+x⟩, the learner presses play: along-x does not tick, even though the vector is on +x', () => {
+    const gate = new TaskGate();
+    const stepped: Physics = { ...base, mode: 'precess', theta: Math.PI / 2, phi: 0, fieldTheta: 0, omega: 1, t: 0 };
+    gate.step(stepped);
+    // play changes no parameter: the gate sees none and time advancing leaves the angles as they are
+    for (const t of [0, 0.02, 0.5]) expect(ticks(gate, 'along-x', { ...stepped, t })).toBe(false);
+    expect(taskDone('along-x', stepped, readouts(stepped, null))).toBe(true);
+  });
+
+  it('a step sets θ_B = 90°, play alone gives no flip tick; after the learner changes θ_B the flip ticks', () => {
+    const gate = new TaskGate();
+    const stepped: Physics = { ...base, mode: 'precess', theta: 0, phi: 0, fieldTheta: Math.PI / 2, omega: 1, t: 0 };
+    gate.step(stepped);
+    const flipped = { ...stepped, t: Math.PI };
+    expect(taskDone('full-flip', flipped, readouts(flipped, null))).toBe(true);
+    expect(ticks(gate, 'full-flip', flipped)).toBe(false);
+    const learner: Physics = { ...stepped, fieldTheta: (88 * Math.PI) / 180 };
+    gate.learner(stepped, learner);
+    expect(ticks(gate, 'full-flip', { ...learner, t: 1 })).toBe(false);
+    expect(ticks(gate, 'full-flip', { ...learner, t: Math.PI })).toBe(true);
+  });
+
+  it('a change of an unrelated parameter does not arm a task, and moving back to the step value does not tick', () => {
+    const gate = new TaskGate();
+    const stepped: Physics = { ...base, mode: 'precess', theta: 0, phi: 0, fieldTheta: Math.PI / 2, omega: 1, t: 0 };
+    gate.step(stepped);
+    const moved = { ...stepped, phi: 1 };
+    gate.learner(stepped, moved);
+    expect(ticks(gate, 'full-flip', { ...moved, t: Math.PI })).toBe(false);
+    const away = { ...stepped, omega: 2 };
+    gate.learner(moved, away);
+    gate.learner(away, stepped);
+    expect(ticks(gate, 'full-flip', { ...stepped, t: Math.PI })).toBe(false);
   });
 });

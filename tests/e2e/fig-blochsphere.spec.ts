@@ -117,6 +117,9 @@ test.describe('BlochSphere', () => {
     expect(await tasks(page)).not.toContain('fig-dev-bs-precess-tilt:full-flip');
     await slider(fig, 4).fill('3.14');
     await expect.poll(() => num(fig, 'Pflip')).toBeGreaterThan(0.99);
+    // the flip is reached, but the learner has not touched the field yet (t alone is not the task)
+    expect(await tasks(page)).not.toContain('fig-dev-bs-precess-tilt:full-flip');
+    await slider(fig, 2).fill('88');
     await expect.poll(() => tasks(page)).toContain('fig-dev-bs-precess-tilt:full-flip');
   });
 

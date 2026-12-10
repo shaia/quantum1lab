@@ -59,6 +59,7 @@ import {
   DEFAULT_VIEW,
   EL_LIMIT,
   MODES,
+  TaskGate,
   OMEGA_MAX,
   OMEGA_MIN,
   TAU,
@@ -180,6 +181,7 @@ interface Rect {
 const BARS_H = 138;
 const PLOT_H = 132;
 const NARROW_W = 560;
+const TOOLS_H = 50;
 
 function aspectOf(w: number, precess: boolean): number {
   if (w >= NARROW_W) return 1.65;
@@ -193,8 +195,9 @@ function layout(w: number, h: number, precess: boolean): { sphere: Rect; bars: R
     const cw = w - x - 10;
     return {
       sphere: { x: 0, y: 0, w: sw, h },
-      bars: { x, y: 8, w: cw, h: BARS_H },
-      plot: precess ? { x, y: 8 + BARS_H + 6, w: cw, h: Math.max(80, h - BARS_H - 22) } : null,
+      // the ↺ and ⛶ buttons sit in the top-right corner of the stage: start below them
+      bars: { x, y: TOOLS_H, w: cw, h: BARS_H },
+      plot: precess ? { x, y: TOOLS_H + BARS_H + 6, w: cw, h: Math.max(80, h - TOOLS_H - BARS_H - 12) } : null,
     };
   }
   const sh = Math.round(0.8 * w);
@@ -257,8 +260,7 @@ export default function BlochSphere(props: BlochSphereProps) {
   sRef.current = s;
   const viewRef = useRef(view);
   viewRef.current = view;
-  const stepKey = useRef<string | null>(null);
-  const armed = useRef(false);
+  const gate = useRef(new TaskGate()).current;
   const drag = useRef<null | { kind: 'tip' | 'view'; x: number; y: number }>(null);
   const geo = useRef({ cx: 0, cy: 0, R: 1, tip: { x: 0, y: 0, depth: 1 } });
 
@@ -267,20 +269,22 @@ export default function BlochSphere(props: BlochSphereProps) {
   const ro = readouts(s, s.axis);
   const tasks: TaskDef[] = (props.tasks ?? []).map((id) => ({ id, label: <MathText text={TASK_LABEL[id] ?? id} /> }));
 
-  const checkTasks = (next: State) => {
+  const checkTasks = (next: State, only?: string) => {
     const r = readouts(next, next.axis);
-    for (const id of props.tasks ?? []) if (taskDone(id, next, r)) markTask(`${props.id}:${id}`);
+    for (const id of props.tasks ?? []) {
+      if (only && id !== only) continue;
+      if (gate.allows(id, next) && taskDone(id, next, r)) markTask(`${props.id}:${id}`);
+    }
   };
 
   /** The learner's own change: the only path that can tick a task (see the header). */
   const userSet = (raw: State) => {
+    const prev = sRef.current;
     const next = norm(raw);
-    const changed = keyOf(next) !== keyOf(sRef.current);
     sRef.current = next;
     setS(next);
-    armed.current = true;
-    if (!changed || keyOf(next) === stepKey.current) return;
-    checkTasks(next);
+    gate.learner(prev, next);
+    if (keyOf(next) !== keyOf(prev)) checkTasks(next);
   };
 
   useEffect(
@@ -288,8 +292,7 @@ export default function BlochSphere(props: BlochSphereProps) {
       subscribeSteps(props.id, (st) => {
         setS((prev) => {
           const next = applyStep(prev, st);
-          stepKey.current = keyOf(next);
-          armed.current = false;
+          gate.step(next);
           return next;
         });
       }),
@@ -313,7 +316,7 @@ export default function BlochSphere(props: BlochSphereProps) {
       const next = { ...cur, t };
       sRef.current = next;
       setS(next);
-      if (armed.current) checkTasks(next);
+      checkTasks(next, 'full-flip');
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -766,7 +769,7 @@ export default function BlochSphere(props: BlochSphereProps) {
           sRef.current = f;
           setS(f);
           setView(DEFAULT_VIEW);
-          armed.current = false;
+          gate.reset();
           setLive('האיור אופס.');
         }}
         readout={readout}
