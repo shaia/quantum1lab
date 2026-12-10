@@ -14,7 +14,7 @@ questions:
     answer: 8
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $j=\frac{\hbar k}{m}\left(|3|^2-|1|^2\right)=8\,\frac{\hbar k}{m}$: הגל הימני נושא $9$, השמאלי $-1$, והאיברים המעורבים
+      נכון. $j=\frac{\hbar k}{m}\left(|3|^2-|1|^2\right)=8\,\frac{\hbar k}{m}$: הגל הימני נושא $j_A=9$, השמאלי $j_B=-1$, והאיברים המעורבים
       אינם תורמים.
     wrongFeedback: 'ל-$Ae^{ikx}+Be^{-ikx}$: $j=\frac{\hbar k}{m}\left(|A|^2-|B|^2\right)$.'
     commonWrong:

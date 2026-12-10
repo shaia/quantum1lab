@@ -289,7 +289,7 @@ questions:
           - kind: result
             text: >-
               $E_n=\hbar\omega\left(n+\tfrac12\right)-\frac{F^2}{2m\omega^2}$; מצב היסוד הוא גאוסיאן שמרכזו ב-$d=F/(m\omega^2)$; ו-$\ket{0}$ הוא מצב קוהרנטי של
-              $\hat b$ עם הערך העצמי $-\beta=-\frac{F}{\sqrt{2m\hbar\omega^3}}$.
+              $\hat b$: $\hat b\ket{0}=-\beta\ket{0}$ עם $\beta=\frac{F}{\sqrt{2m\hbar\omega^3}}$.
         rubric:
           - text: משלימים לריבוע ומזהים את ההזזה d = F/(mω²) ואת הקבוע −F²/(2mω²)
             weight: 3
@@ -311,7 +311,7 @@ questions:
         variables: [F, m, omega, t]
         domain: [0.5, 2]
         correctFeedback: >-
-          נכון. ביחס למרכז החדש המצב קוהרנטי עם $-\beta$, ולכן $\langle\hat x-d\rangle(t)=\sqrt{\frac{2\hbar}{m\omega}}(-\beta)\cos\omega t=-d\cos\omega t$.
+          נכון. ביחס למרכז החדש המצב קוהרנטי עם הערך העצמי $\alpha=-\beta$, ולכן $\langle\hat x-d\rangle(t)=\sqrt{\frac{2\hbar}{m\omega}}(-\beta)\cos\omega t=-d\cos\omega t$.
           זו בדיוק התנועה הקלאסית של מסה שמשוחררת ממנוחה ב-$x=0$: תנודה סביב $d$ בין $0$ ל-$2d$.
         wrongFeedback: >-
           לפי משפט אהרנפסט, $\langle\hat x\rangle$ מקיים את המשוואה הקלאסית $m\ddot x=-m\omega^2x+F$ עם $x(0)=0$, $\dot x(0)=0$.

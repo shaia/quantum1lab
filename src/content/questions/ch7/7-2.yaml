@@ -294,9 +294,9 @@ questions:
       - text: '$\lVert\hat a\ket{0}\rVert^2=\braket{0|\hat a^\dagger\hat a|0}=0$, ולכן $\hat a\ket{0}$ הוא וקטור האפס'
         correct: true
         feedback: 'בדיוק. המקדם $\sqrt n$ מתאפס ב-$n=0$, והסולם נקטע מלמטה.'
-      - text: '$\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $-\tfrac12\hbar\omega$'
+      - text: '$\hat a\ket{0}=\ket{-1}$, מצב עם אנרגיה $E_{-1}=-\tfrac12\hbar\omega$'
         feedback: >-
-          לו $\ket{-1}$ היה מצב מנורמל, הנורמה של $\hat a\ket{-1}$ הייתה $-1<0$. אין מצב כזה.
+          לו $\ket{-1}$ היה מצב מנורמל, היה יוצא $\lVert\hat a\ket{-1}\rVert^2=-1<0$. אין מצב כזה.
         misconception: MC-c7-ladder-never-stops
       - text: 'האנרגיה יורדת עד $0$ ושם נעצרת, כי אנרגיה קינטית אינה שלילית'
         feedback: >-

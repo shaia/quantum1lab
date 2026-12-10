@@ -93,7 +93,7 @@ questions:
         wrongFeedback: '$\varphi=-2\arctan\frac\kappa k$, ו-$\frac{\kappa}{k}=\sqrt{\frac{V_0-E}{E}}$.'
         commonWrong:
           - value: -0.785398163397
-            feedback: 'זו הפאזה של המונה בלבד; המכנה תורם עוד $-\frac\pi4$.'
+            feedback: 'זו הפאזה של המונה בלבד; החלוקה במכנה מוסיפה עוד $\arg\frac{1}{k+i\kappa}=-\frac\pi4$.'
           - value: 1.57079632679
             feedback: 'סימן הפוך: $\arg(k-i\kappa)<0$ ו-$\arg(k+i\kappa)>0$.'
           - value: 0
@@ -238,7 +238,7 @@ questions:
             feedback: 'המסה נכנסת למעריך, לא למקדם: $\kappa\propto\sqrt m$.'
             misconception: MC-c6-mass-dependence
         reasons:
-          - text: '$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$, ולכן המסה מופיעה בשורש בתוך המעריך $-2\kappa a$'
+          - text: '$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$, ולכן המסה מופיעה בשורש בתוך המעריך של $e^{-2\kappa a}$'
             correct: true
             feedback: 'בדיוק. המקדם $16\frac{E}{V_0}(1-\frac{E}{V_0})$ אינו תלוי במסה כלל.'
           - text: '$T$ הוא יחס זרמים, וזרם הפוך למסה'
@@ -376,7 +376,7 @@ questions:
           נכון, $kd=\frac{3\pi}{4}$. $M_{22}=e^{2ikd}+2i$, וגודלו $1$ רק כש-$e^{2ikd}=-i$ (שני המחוברים בכיוונים מנוגדים, $|2i|-1=1$):
           $2kd=\frac{3\pi}{2}$. שם $M_{22}=i$ ו-$T=1$: מנהור תהודתי.
         wrongFeedback: >-
-          $|e^{2ikd}+2i|\ge2-1=1$, עם שוויון רק כש-$e^{2ikd}$ מצביע בכיוון $-i$.
+          $|e^{2ikd}+2i|\ge2-1=1$, עם שוויון רק כש-$e^{2ikd}$ מצביע בכיוון ההפוך ל-$2i$.
         commonWrong:
           - value: 0.785398163397
             feedback: >-

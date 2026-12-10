@@ -123,16 +123,16 @@ questions:
     level: mid
     prompt: >-
       שני ספינים חצי במצב $\ket\Psi=\frac12\left(\ket{{+}{+}}+i\ket{{+}{-}}+(1+i)\ket{{-}{-}}\right)$. מודדים $\hat S_z$ של
-      שניהם. מהי ההסתברות שהספין השני ייתן $-\frac\hbar2$? תשובה מדויקת.
+      שניהם. מהי ההסתברות שהספין השני ייתן $S_z=-\frac\hbar2$? תשובה מדויקת.
     answer: 0.75
     tolerance: 0.001
     correctFeedback: >-
       נכון. $P(+,-)+P(-,-)=\left|\frac i2\right|^2+\left|\frac{1+i}{2}\right|^2=\frac14+\frac24=\frac34$.
     wrongFeedback: >-
-      ההסתברות לתוצאה משותפת היא $|c|^2$, עם הצמוד המרוכב: $|1+i|^2=2$. סכמו על כל התוצאות שבהן הספין השני $-$.
+      ההסתברות לתוצאה משותפת היא $|c|^2$, עם הצמוד המרוכב: $|1+i|^2=2$. סכמו על כל התוצאות שבהן הספין השני נותן $S_z=-\frac\hbar2$.
     commonWrong:
       - value: 0.5
-        feedback: '$\frac12=P(-,-)$ בלבד. גם $\ket{{+}{-}}$ נותן $-$ בספין השני, בהסתברות $\frac14$.'
+        feedback: '$\frac12=P(-,-)$ בלבד. גם $\ket{{+}{-}}$ נותן $S_z=-\frac\hbar2$ בספין השני, בהסתברות $\frac14$.'
         misconception: MC-c8-amplitude-as-probability
       - value: 1.25
         feedback: >-
@@ -237,10 +237,10 @@ questions:
       - id: outcomes
         label: 'הערכים העצמיים של $\sigma_x\otimes\sigma_x$ על $\ket{{\pm}x}\otimes\ket{{\pm}x}$ הם מכפלות התוצאות $(\pm1)(\pm1)$.'
       - id: conclude
-        label: '$\ket S$ במרחב העצמי של $-1$, ולכן כל תוצאה משותפת היא $(+1,-1)$ או $(-1,+1)$: הפוכות תמיד.'
+        label: '$\ket S$ במרחב העצמי של הערך העצמי $\lambda=-1$, ולכן כל תוצאה משותפת היא $(+1,-1)$ או $(-1,+1)$: הפוכות תמיד.'
     order: [flip, eigen, outcomes, conclude]
     correctFeedback: >-
-      נכון. אותו טיעון עם $\sigma_y\otimes\sigma_y$ ועם $\sigma_z\otimes\sigma_z$ נותן $-1$, ולכן בסינגלט
+      נכון. אותו טיעון עם $\sigma_y\otimes\sigma_y$ ועם $\sigma_z\otimes\sigma_z$ נותן את הערך העצמי $\lambda=-1$, ולכן בסינגלט
       $\braket{\sigma_i\otimes\sigma_i}=-1$ לכל $i$.
     wrongFeedback: >-
       מחשבים קודם את פעולת $\sigma_x\otimes\sigma_x$ על מצבי הבסיס, מסיקים ש-$\ket S$ וקטור עצמי, ורק אז מתרגמים ערך עצמי
@@ -274,7 +274,7 @@ questions:
     level: exam
     prompt: >-
       שני ספינים חצי בסינגלט. A מודד את $\hat S_z$ של הספין הראשון, ו-B את רכיב הספין השני בכיוון
-      $\hat n=(\sin\alpha,0,\cos\alpha)$. מהי ההסתברות ששתי התוצאות יהיו באותו סימן ($++$ או $--$)? (בעזרת alpha)
+      $\hat n=(\sin\alpha,0,\cos\alpha)$. מהי ההסתברות ששתי התוצאות יהיו באותו סימן ($(+,+)$ או $(-,-)$)? (בעזרת alpha)
     answer: 'sin(alpha/2)^2'
     answerTex: '$P(\text{same})=\sin^2\frac\alpha2=\frac{1-\cos\alpha}{2}$'
     variables: [alpha]
@@ -319,7 +319,7 @@ questions:
       - text: '$|\det C|$ נשמר תחת $\hat U\otimes\hat V$, כי $|\det U|=|\det V|=1$; כאן $|\det C|=\frac12$ ול-$\ket{00}$ הוא $0$'
         correct: true
         feedback: >-
-          בדיוק. אוניטרי שאינו מקומי כן יכול: האופרטור שמכפיל את $\ket{11}$ ב-$-1$ ומשאיר את שאר וקטורי הבסיס מעביר את
+          בדיוק. אוניטרי שאינו מקומי כן יכול: האופרטור שמכפיל את $\ket{11}$ ב-$(-1)$ ומשאיר את שאר וקטורי הבסיס מעביר את
           $\ket\Psi$ ל-$\frac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})=\ket{{+}x}\otimes\ket{{+}x}$. הוא פועל על שני הקיוביטים
           יחד, ואי אפשר לכתוב אותו כ-$\hat U\otimes\hat V$.
       - text: 'כל מצב מנורמל אפשר להעביר לכל מצב אחר באוניטרי, ולכן גם ב-$\hat U\otimes\hat V$'

@@ -409,5 +409,5 @@ questions:
       - text: 'בסינגלט אין קשר בין מדידות בכיוונים שונים, ולכן אין גם מתאם בכלל'
         feedback: >-
           יש מתאם: $\braket{\sigma_{\hat a}\otimes\sigma_{\hat b}}=-\hat a\cdot\hat b$, ועבור $x$ מול $z$ הוא אפס, אבל עבור
-          כיוונים קרובים הוא כמעט $-1$. מה שלא קיים הוא שינוי בהסתברות של B לבד.
+          כיוונים קרובים $\braket{\sigma_{\hat a}\otimes\sigma_{\hat b}}\approx-1$. מה שלא קיים הוא שינוי בהסתברות של B לבד.
         misconception: MC-c8-entangled-is-classical-correlation

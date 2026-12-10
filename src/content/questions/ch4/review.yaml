@@ -108,10 +108,10 @@ questions:
     choices:
       - text: '$-i\hbar\,\partial_x$'
         correct: true
-        feedback: 'נכון: זה $\hat p$. באינטגרציה בחלקים $\partial_x^\dagger=-\partial_x$, וה-$-i$ מתקן את הסימן.'
+        feedback: 'נכון: זה $\hat p$. באינטגרציה בחלקים $\partial_x^\dagger=-\partial_x$, ולכן $(-i\hbar\,\partial_x)^\dagger=i\hbar\,\partial_x^\dagger=-i\hbar\,\partial_x$: ה-$i$ מתקן את הסימן.'
       - text: '$i\hbar\,\partial_x$'
         correct: true
-        feedback: 'נכון: זה $-\hat p$, ומינוס כפול אופרטור הרמיטי הוא הרמיטי. ההרמיטיות לא קובעת את הסימן; המוסכמה $\braket{x|p}$ קובעת.'
+        feedback: 'נכון: $i\hbar\,\partial_x=-\hat p$, ומינוס כפול אופרטור הרמיטי הוא הרמיטי. ההרמיטיות לא קובעת את הסימן; המוסכמה $\braket{x|p}$ קובעת.'
       - text: '$\partial_x$'
         feedback: >-
           $\partial_x^\dagger=-\partial_x$: אנטי-הרמיטי. ב-$e^{ik_0x}g(x)$, עם $g$ גאוסיאן ממשי ומנורמל, $\braket{\psi|\partial_x\psi}=ik_0$, מדומה.

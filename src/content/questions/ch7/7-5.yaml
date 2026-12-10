@@ -55,7 +55,7 @@ questions:
     objectives: [OBJ-7.5-3]
     level: basic
     prompt: >-
-      חלקיק קלאסי עם האנרגיה $E_n=\hbar\omega\left(n+\tfrac12\right)$ מתנודד בין $-A_n$ ל-$A_n$. מצאו את $A_n$ (בעזרת n, hbar, m, omega).
+      חלקיק קלאסי עם האנרגיה $E_n=\hbar\omega\left(n+\tfrac12\right)$ מתנודד בתחום $|x|\le A_n$. מצאו את $A_n$ (בעזרת n, hbar, m, omega).
     answer: 'sqrt((2*n + 1)*hbar/(m*omega))'
     answerTex: '$A_n=\sqrt{\dfrac{(2n+1)\hbar}{m\omega}}$'
     variables: [n, hbar, m, omega]
@@ -87,7 +87,7 @@ questions:
         feedback: >-
           במרכז המהירות מקסימלית, ולכן הוא עובר שם הכי מהר. זו התמונה של מצב היסוד הקוונטי, לא של התנועה הקלאסית.
         misconception: MC-c7-classical-density-uniform
-      - text: 'בכל מקום בין $-A$ ל-$A$ באותו סיכוי'
+      - text: 'בכל מקום בתחום $|x|<A$ באותו סיכוי'
         feedback: >-
           זה היה נכון לחלקיק במהירות קבועה (בבור אינסופי). כאן המהירות $\omega\sqrt{A^2-x^2}$ תלויה במקום.
         misconception: MC-c7-classical-density-uniform

@@ -26,7 +26,7 @@ questions:
         misconception: MC-c7-ladder-position-form
       - text: '$\sqrt{\frac{m\omega}{2\hbar}}\left(x+\frac{i\hbar}{m\omega}\frac{d}{dx}\right)$'
         feedback: >-
-          ה-$i$ שבהגדרה מתבטל עם ה-$-i$ שב-$\hat p$. עם $i$ שנשאר, $\hat a\psi=0$ היה נותן פונקציה מתנודדת ולא גאוסיאן.
+          ה-$i$ שבהגדרה כופל את $\hat p=-i\hbar\frac{d}{dx}$, ו-$i\cdot(-i)=1$: המקדמים המדומים מתבטלים. עם $i$ שנשאר, $\hat a\psi=0$ היה נותן פונקציה מתנודדת ולא גאוסיאן.
         misconception: MC-c7-ladder-position-form
     hints: ['$i\cdot(-i)=1$.']
 
@@ -292,7 +292,7 @@ questions:
       - text: '$+i$'
         feedback: >-
           זה היה יוצא בהתמרה עם $e^{+ipx/\hbar}$. בקונבנציה של הקורס $\varphi(p)=\braket{p|\psi}$ מכיל $e^{-ipx/\hbar}$, וזה
-          נותן $-i$.
+          נותן $c/|c|=-i$.
         misconception: MC-c7-momentum-copy
     hints: ['$e^{-ipx/\hbar}=\cos(px/\hbar)-i\sin(px/\hbar)$.']
 

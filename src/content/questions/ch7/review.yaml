@@ -63,7 +63,7 @@ questions:
     wrongFeedback: '$\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$, ו-$\hat a^\dagger$ נותן $\alpha^*$ כשהוא פועל על הברא.'
     commonWrong:
       - expr: 'sqrt(m*hbar*omega/2)*b'
-        feedback: 'שכחתם את $\braket{\alpha|\hat a^\dagger|\alpha}=\alpha^*=-ib$, שתורם כמו $\alpha$: יחד $-2ib$.'
+        feedback: 'שכחתם את $\braket{\alpha|\hat a^\dagger|\alpha}=\alpha^*=-ib$, שתורם כמו $\alpha$: יחד $\alpha^*-\alpha=-2ib$.'
         misconception: MC-c7-forget-conjugate-term
       - expr: '-sqrt(2*m*hbar*omega)*b'
         feedback: 'הסימן הפוך: $\hat p=i\sqrt{\frac{m\hbar\omega}{2}}\left(\hat a^\dagger-\hat a\right)$, לא $\left(\hat a-\hat a^\dagger\right)$.'
@@ -206,7 +206,7 @@ questions:
     commonWrong:
       - expr: 'p*cos(omega*t) + m*omega*x*sin(omega*t)'
         feedback: >-
-          הסימן הפוך: בזמן קצר הכוח $-m\omega^2x_0$ מקטין את התנע כש-$x_0>0$. הסימן הזה יוצא מ-$\hat a_H=\hat ae^{+i\omega t}$.
+          הסימן הפוך: בזמן קצר הכוח $F=-m\omega^2x_0$ מקטין את התנע כש-$x_0>0$. הסימן הזה יוצא מ-$\hat a_H=\hat ae^{+i\omega t}$.
         misconception: MC-c7-evolution-sign
     hints: ['חזרו לשיעור 4.4 (משפט אהרנפסט) ולשיעור 7.5 (משוואות הייזנברג של האוסצילטור).']
 

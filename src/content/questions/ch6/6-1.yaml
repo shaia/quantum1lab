@@ -35,7 +35,7 @@ questions:
         misconception: MC-c6-density-means-current
       - text: '$\frac{\hbar}{m}\,\mathrm{Im}\left(\psi\,\psi^{*\prime}\right)$'
         feedback: >-
-          זה מינוס הזרם: $\psi\,\psi^{*\prime}=\left(\psi^*\psi'\right)^*$. לגל $e^{ikx}$ הוא נותן $-\frac{\hbar k}{m}$, זרם
+          זה מינוס הזרם: $\psi\,\psi^{*\prime}=\left(\psi^*\psi'\right)^*$. לגל $e^{ikx}$ הוא נותן $j=-\frac{\hbar k}{m}$, זרם
           שמאלה לגל שנע ימינה.
         misconception: MC-c6-continuity-sign
     hints: ['התחילו מ-$\mathrm{Re}(-iz)=\mathrm{Im}\,z$ ומ-$z-z^*=2i\,\mathrm{Im}\,z$.']
@@ -197,11 +197,11 @@ questions:
     commonWrong:
       - expr: 'hbar*k*(A^2+B^2)/m'
         feedback: >-
-          הגל $Be^{-ikx}$ נע שמאלה וזרמו $-\frac{\hbar k}{m}B^2$. זרמים של גלים נגדיים מתחסרים.
+          הגל $Be^{-ikx}$ נע שמאלה וזרמו $j_B=-\frac{\hbar k}{m}B^2$. זרמים של גלים נגדיים מתחסרים.
         misconception: MC-c6-counterpropagating-currents
       - expr: 'hbar*k*(A-B)^2/m'
         feedback: >-
-          אין איבר $-2AB$: האיברים המעורבים של $\psi^*\psi'$ מצטרפים ל-$-2kAB\sin2kx$, שהוא ממשי.
+          אין איבר מעורב בצורה $\frac{\hbar k}{m}(-2AB)$: האיברים המעורבים של $\psi^*\psi'$ מצטרפים ל-$-2kAB\sin2kx$, שהוא ממשי.
         misconception: MC-c6-counterpropagating-currents
       - expr: '0'
         feedback: >-
@@ -330,7 +330,7 @@ questions:
           ההסתברות דועכת כמו $e^{-2\Gamma t/\hbar}$. כך מתארים בליעה או התפרקות.
       - text: נכון
         feedback: >-
-          בגזירה האיברים עם הפוטנציאל מתבטלים רק כשהוא ממשי. עם $-i\Gamma$ נשאר $-\frac{2\Gamma}{\hbar}\rho$.
+          בגזירה האיברים עם הפוטנציאל מתבטלים רק כשהוא ממשי. עם $V-i\Gamma$ נשאר $\partial_t\rho+\partial_xj=-\frac{2\Gamma}{\hbar}\rho$.
         misconception: MC-c6-norm-conserved-any-potential
     reasons:
       - text: 'האיברים $V\psi^*\psi$ מהמשוואה ומהצמודה לה מתבטלים רק כש-$V^*=V$; ההמילטוניאן כבר אינו הרמיטי'

@@ -48,7 +48,7 @@ questions:
         correct: true
         feedback: >-
           נכון. $\rho_{ij}=\psi_i\psi_j^*$. האיברים מחוץ לאלכסון, $\frac12$, נושאים את הפאזה היחסית: למצב
-          $\frac{1}{\sqrt2}(\ket0-\ket1)$ הם $-\frac12$.
+          $\frac{1}{\sqrt2}(\ket0-\ket1)$ הם $\rho_{01}=\rho_{10}=-\frac12$.
       - text: '$\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}$'
         feedback: >-
           זו מטריצת הצפיפות של ערבוב שווה של $\ket0$ ושל $\ket1$. לצירוף $\frac{1}{\sqrt2}(\ket0+\ket1)$ יש איברים מחוץ
@@ -77,7 +77,7 @@ questions:
           הספין הראשון לבד נותנת $\pm$ בחצי-חצי, בכל כיוון.
       - text: '$\ket{\psi}\bra{\psi}$ עם $\ket\psi=\frac{1}{\sqrt2}(\ket{+}-\ket{-})$'
         feedback: >-
-          זה מצב טהור, שבו מדידה בכיוון $x$ נותנת $-\frac\hbar2$ בוודאות. לספין בסינגלט אין קט משלו: מטריצת הצפיפות שלו
+          זה מצב טהור, שבו מדידה בכיוון $x$ נותנת $S_x=-\frac\hbar2$ בוודאות. לספין בסינגלט אין קט משלו: מטריצת הצפיפות שלו
           $\frac12\hat 1$, מעורבת לגמרי.
         misconception: MC-c8-subsystem-pure
       - text: '$\ket{+}\bra{+}$, כי הספין הראשון ב-$\ket{{+}{-}}$ הוא $\ket{+}$'
@@ -121,7 +121,7 @@ questions:
     choices:
       - text: נכון
         correct: true
-        feedback: 'נכון. מדידה של B בכיוון $x$ תיתן עכשיו $-\frac\hbar2$ בוודאות.'
+        feedback: 'נכון. מדידה של B בכיוון $x$ תיתן עכשיו $S_x=-\frac\hbar2$ בוודאות.'
       - text: לא נכון
         feedback: >-
           כתבו את הסינגלט בבסיס $x$: $-\frac{1}{\sqrt2}\left(\ket{{+}x\,{-}x}-\ket{{-}x\,{+}x}\right)$. התוצאה $+x$ אצל A משאירה
@@ -136,7 +136,7 @@ questions:
       - text: 'B נשאר ב-$\frac12\hat 1$, כי מדידה רחוקה לא יכולה להשפיע עליו'
         feedback: >-
           בלי לדעת את התוצאה של A, אכן B מתואר ב-$\frac12\hat 1$. אבל השאלה היא על המצב בהינתן ש-A קיבל $+x$, והוא
-          $\ket{{-}x}$: מדידה של B בכיוון $x$ נותנת $-$ בוודאות בכל הפעמים האלה.
+          $\ket{{-}x}$: מדידה של B בכיוון $x$ נותנת $S_x=-\frac\hbar2$ בוודאות בכל הפעמים האלה.
         misconception: MC-c3-no-collapse
       - text: 'B במצב $\ket{-}$, כי בסינגלט הספינים הפוכים בכיוון $z$'
         feedback: >-
@@ -351,5 +351,6 @@ questions:
         misconception: MC-c8-ensemble-distinguishable
       - text: 'בדרך ב יש פאזה יחסית בין $\ket0$ ל-$\ket1$, ולכן יש איברים מחוץ לאלכסון'
         feedback: >-
-          $\ket{{+}x}\bra{{+}x}$ תורם $+\frac12$ מחוץ לאלכסון ו-$\ket{{-}x}\bra{{-}x}$ תורם $-\frac12$, ובממוצע הם מתבטלים.
+          מחוץ לאלכסון $\ket{{+}x}\bra{{+}x}$ תורם $\braket{0|{+}x}\braket{{+}x|1}=\frac12$ ו-$\ket{{-}x}\bra{{-}x}$ תורם
+          $\braket{0|{-}x}\braket{{-}x|1}=-\frac12$, ובממוצע הם מתבטלים.
         misconception: MC-c8-rho-mixture-is-superposition

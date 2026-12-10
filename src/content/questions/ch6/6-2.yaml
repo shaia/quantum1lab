@@ -239,7 +239,7 @@ questions:
       כתבו את $k+i\kappa$ בצורה קוטבית. המונה $k-i\kappa$ הוא הצמוד שלו, עם הפאזה ההפוכה.
     commonWrong:
       - expr: '-atan(kappa/k)'
-        feedback: 'זו הפאזה של המונה בלבד. המכנה תורם עוד $-\arctan\frac\kappa k$.'
+        feedback: 'זו הפאזה של המונה בלבד. החלוקה במכנה מוסיפה עוד $\arg\frac{1}{k+i\kappa}=-\arctan\frac\kappa k$.'
       - expr: '2*atan(kappa/k)'
         feedback: 'סימן הפוך: המונה $k-i\kappa$ ברביע הרביעי, והמכנה $k+i\kappa$ ברביע הראשון.'
       - expr: '0'

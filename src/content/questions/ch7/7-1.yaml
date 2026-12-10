@@ -48,7 +48,7 @@ questions:
     variables: [E, hbar, omega]
     domain: [0.5, 2]
     correctFeedback: >-
-      נכון. ב-$x=\ell\xi$ האיבר הקינטי הוא $-\frac{\hbar\omega}{2}\frac{d^2\psi}{d\xi^2}$ והפוטנציאל
+      נכון. ב-$x=\ell\xi$ האיבר הקינטי הוא $\hat T\psi=-\frac{\hbar\omega}{2}\frac{d^2\psi}{d\xi^2}$ והפוטנציאל
       $\frac{\hbar\omega}{2}\xi^2\psi$. מחלקים את המשוואה ב-$-\hbar\omega/2$.
     wrongFeedback: >-
       חשבו את $\frac{\hbar^2}{2m\ell^2}$ ואת $\frac12m\omega^2\ell^2$ עם $\ell^2=\hbar/(m\omega)$: שניהם $\hbar\omega/2$.
@@ -107,7 +107,7 @@ questions:
         misconception: MC-c7-series-index-shift
       - text: '$a_{k+2}=\dfrac{2k-\varepsilon}{(k+1)(k+2)}\,a_k$'
         feedback: >-
-          במשוואה של $h$ המקדם הוא $\varepsilon-1$, לא $\varepsilon$: האיבר $-1$ בא מהנגזרת השנייה של
+          במשוואה של $h$ המקדם הוא $\varepsilon-1$, לא $\varepsilon$: ההחלפה $\varepsilon\to\varepsilon-1$ באה מהנגזרת השנייה של
           $e^{-\xi^2/2}$. עם הגרסה הזו הקיטוע היה נותן $\varepsilon=2n$, ו-$E_0=0$.
         misconception: MC-c7-zero-ground-energy
     hints: ['כתבו $h''''=\sum k(k-1)a_k\xi^{k-2}$ והזיזו $k\to k+2$.']
@@ -175,7 +175,7 @@ questions:
     correctFeedback: >-
       נכון. $\int|\psi_0|^2dx=A^2\int e^{-m\omega x^2/\hbar}dx=A^2\sqrt{\pi\hbar/(m\omega)}=1$.
     wrongFeedback: >-
-      מנרמלים את $|\psi_0|^2$, שבה המעריך הוא $-m\omega x^2/\hbar$, בעזרת $\int e^{-bx^2}dx=\sqrt{\pi/b}$.
+      מנרמלים את $|\psi_0|^2=A^2e^{-m\omega x^2/\hbar}$ בעזרת $\int e^{-bx^2}dx=\sqrt{\pi/b}$.
     commonWrong:
       - expr: 'sqrt(m*omega/(pi*hbar))'
         feedback: >-
@@ -183,7 +183,7 @@ questions:
         misconception: MC-c7-normalise-amplitude
       - expr: '(m*omega/(2*pi*hbar))^(1/4)'
         feedback: >-
-          המעריך של $|\psi_0|^2$ הוא $-m\omega x^2/\hbar$ (פי 2 מזה של $\psi_0$), ולכן $b=m\omega/\hbar$ ולא $m\omega/(2\hbar)$.
+          $|\psi_0|^2=A^2e^{-m\omega x^2/\hbar}$: המעריך פי 2 מזה של $\psi_0$, ולכן $b=m\omega/\hbar$ ולא $m\omega/(2\hbar)$.
         misconception: MC-c7-normalise-amplitude
     hints: ['$\int e^{-bx^2}dx=\sqrt{\pi/b}$.']
 

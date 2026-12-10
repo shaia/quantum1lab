@@ -43,7 +43,7 @@ questions:
           - kind: step
             text: >-
               בתת-המרחב $\{\ket{{+}{-}},\ket{{-}{+}}\}$ המטריצה $A\begin{pmatrix}-1&2\\2&-1\end{pmatrix}$, עם ערכים עצמיים
-              $A(-1\pm2)$: $A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$ ו-$-3A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$.
+              $A(-1\pm2)$: $E=A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})$ ו-$E=-3A$ עם $\frac{1}{\sqrt2}(\ket{{+}{-}}-\ket{{-}{+}})$.
           - kind: check
             text: >-
               $\mathrm{Tr}\,\hat H=A(1-1-1+1)=0$ ו-$3A-3A=0$. שלושת המצבים הסימטריים בהחלפת הספינים הם הטריפלט, והאנטי-סימטרי
@@ -90,7 +90,7 @@ questions:
           - expr: 'sin(A*t/hbar)^2'
             feedback: >-
               הפאזות של הטריפלט והסינגלט הן $e^{-iAt/\hbar}$ ו-$e^{+3iAt/\hbar}$: הפרש של $4At/\hbar$, לא $2At/\hbar$. אנרגיית
-              הסינגלט היא $-3A$, לא $-A$.
+              הסינגלט היא $E_S=-3A$, לא $E_S=-A$.
           - expr: '0'
             feedback: >-
               $P=0$ לכל $t$ פירושו ש-$\ket{{+}{-}}$ אינו משתנה בזמן. אבל הוא אינו מצב עצמי של $\hat H$: הוא צירוף של
@@ -289,7 +289,7 @@ questions:
           - kind: check
             text: >-
               ב-$\alpha=0$ שניהם מודדים ב-$z$, ו-$-1$: תוצאות הפוכות תמיד. ב-$\alpha=\pi$ B מודד ב-$-z$, ו-$+1$: ה"הפוכות"
-              נקראות עכשיו אותו סימן. בנוסף $\braket{\sigma_z\otimes\hat 1}=0$, ולכן כל הערך $-\cos\alpha$ הוא מתאם.
+              נקראות עכשיו אותו סימן. בנוסף $\braket{\sigma_z\otimes\hat 1}=0$, ולכן כל הערך $\braket{\sigma_z\otimes\sigma_{\hat n}}=-\cos\alpha$ הוא מתאם.
           - kind: result
             text: '$\braket{S|\sigma_z\otimes\sigma_{\hat n}|S}=-\cos\alpha$.'
         rubric:
@@ -307,7 +307,7 @@ questions:
         type: expr
         objectives: [OBJ-8.3-3]
         prompt: >-
-          מהי ההסתברות ש-A יקבל $+1$ ו-B יקבל $-1$? (בעזרת alpha)
+          מהי ההסתברות ש-A יקבל $\sigma_z=+1$ ו-B יקבל $\sigma_{\hat n}=-1$? (בעזרת alpha)
         answer: 'cos(alpha/2)^2/2'
         answerTex: '$P(+,-)=\frac12\cos^2\frac\alpha2$'
         variables: [alpha]
@@ -321,12 +321,12 @@ questions:
         commonWrong:
           - expr: 'cos(alpha/2)^2'
             feedback: >-
-              $\cos^2\frac\alpha2$ היא ההסתברות ש-B יקבל $-1$ בהינתן ש-A קיבל $+1$. המשותפת מוכפלת ב-$P(A=+)=\frac12$.
+              $\cos^2\frac\alpha2$ היא ההסתברות ש-B יקבל $\sigma_{\hat n}=-1$ בהינתן ש-A קיבל $+1$. המשותפת מוכפלת ב-$P(A=+)=\frac12$.
             misconception: MC-c8-joint-vs-conditional
           - expr: 'cos(alpha)^2/2'
             feedback: >-
               במצב ספין בכיוון $\hat n$ מופיעה חצי הזווית. עם $\cos^2\alpha$, ב-$\alpha=\pi$ ההסתברות הייתה $\frac12$, אבל
-              כש-B מודד ב-$-z$ ותוצאות הסינגלט הפוכות, B מקבל $+1$ בוודאות כש-A מקבל $+1$.
+              כש-B מודד בכיוון $\hat n=-\hat z$ ותוצאות הסינגלט הפוכות, B מקבל $+1$ בוודאות כש-A מקבל $+1$.
             misconception: MC-c3-spin-full-angle
         hints: ['$\braket{{-}\hat n|-}=\cos\frac\alpha2$.']
 
@@ -357,7 +357,7 @@ questions:
         type: twotier
         objectives: [OBJ-8.3-3]
         prompt: >-
-          נכון או לא נכון: ההסתברות ש-B יקבל $+1$, בלי לדעת מה קיבל A, תלויה בזווית $\alpha$, כי המתאם $-\cos\alpha$ תלוי
+          נכון או לא נכון: ההסתברות ש-B יקבל $+1$, בלי לדעת מה קיבל A, תלויה בזווית $\alpha$, כי המתאם $\braket{\sigma_z\otimes\sigma_{\hat n}}=-\cos\alpha$ תלוי
           בה.
         choices:
           - text: לא נכון
