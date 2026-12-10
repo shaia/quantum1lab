@@ -223,8 +223,8 @@ const OBS_LABEL: Record<Obs3Id, string> = { diag: 'diag(1, 0, −1)', degenerate
 
 const TASK_LABEL: Record<string, string> = {
   converge: `בצעו לפחות ${iso('N = 1000')} מדידות עד שכל תדירות קרובה להסתברות של בורן (בתוך ${iso('0.03')}).`,
-  'chain-revival': `בשרשרת ${iso('z')}, ${iso('x')}, ${iso('z')}: הכניסו מנתח ${iso('x')} בין שני מנתחי ${iso('z')} (הראשון שומר ${iso('+z')}, האחרון ${iso('−z')}) ומדדו מעל ${iso('200')} ריצות: ${iso('fracChain > 0.2')}.`,
-  sharp: `בחרו מצב וציר מדידה שנותנים ${iso('std = 0')} לאורך לפחות ${iso('100')} מדידות.`,
+  'chain-revival': `בשרשרת ${iso('z')}, ${iso('x')}, ${iso('z')}: הכניסו מנתח ${iso('x')} בין שני מנתחי ${iso('z')} (הראשון שומר ${iso('+z')}, האחרון ${iso('−z')}) ומדדו מעל ${iso('200')} ריצות: ${iso('שיעור שעבר > 0.2')}.`,
+  sharp: `בחרו מצב וציר מדידה שנותנים ${iso('סטיית התקן = 0')} לאורך לפחות ${iso('100')} מדידות.`,
   'degenerate-collapse': `בשלוש רמות עם הערך העצמי המנוון (${iso('diag(1, 1, −1)')}): מדדו את התוצאה ${iso('1')} וראו שהמצב קורס להיטל על כל המרחב העצמי.`,
 };
 
@@ -256,7 +256,7 @@ interface Rect {
 }
 const SCHEM_H = 98;
 const HIST_H = 214;
-const STATS_H = 178;
+const STATS_H = 190;
 const DIAL_H = 112;
 const GAP = 6;
 
@@ -416,10 +416,10 @@ export default function MeasurementSim(props: MeasurementSimProps) {
   useEffect(() => {
     const id = setTimeout(() => {
       const parts = [`${MODE_LABEL[cfg.mode]}.`, iso(`N = ${run.n}`)];
-      if (seq) parts.push(iso(`Pchain = ${fmt(chainP[chainP.length - 1] ?? 0)}`), iso(`fracChain = ${fmt(fracChain(run))}`));
+      if (seq) parts.push(`הסתברות השרשרת ${iso(fmt(chainP[chainP.length - 1] ?? 0))}`, `שיעור שעבר ${iso(fmt(fracChain(run)))}`);
       else {
         parts.push(`${d.labels.map((l, k) => iso(`${l}: ${fmt(freq[k]!)} (בורן ${fmt(born[k]!)})`)).join(' ')}.`);
-        if (cfg.mode === 'stats') parts.push(iso(`mean = ${fmt(mean)}`), iso(`std = ${fmt(std)}`), iso(`⟨A⟩ = ${fmt(expectA)}`), iso(`ΔA = ${fmt(uncertA)}`));
+        if (cfg.mode === 'stats') parts.push(`ממוצע המדידות ${iso(fmt(mean))}`, `סטיית התקן ${iso(fmt(std))}`, `ערך התצפית ${iso(fmt(expectA))}`, `אי-הוודאות ${iso(fmt(uncertA))}`);
       }
       setLive(parts.join(' '));
     }, 300);
@@ -605,8 +605,8 @@ export default function MeasurementSim(props: MeasurementSimProps) {
         ctx,
         col,
         [
-          { label: 'ממוצע', mark: line(col.psiRe, [], 2.4) },
-          { label: '⟨A⟩', mark: line(col.psiRe, [2, 4], 1.8) },
+          { label: 'ממוצע המדידות', mark: line(col.psiRe, [], 2.4) },
+          { label: 'ערך התצפית', mark: line(col.psiRe, [2, 4], 1.8) },
         ],
         R.x + 10,
         R.y + 31,
@@ -615,15 +615,15 @@ export default function MeasurementSim(props: MeasurementSimProps) {
         ctx,
         col,
         [
-          { label: 'סטיית תקן', mark: line(col.psiIm, [6, 4], 2.4) },
-          { label: 'ΔA', mark: line(col.psiIm, [2, 4], 1.8) },
+          { label: 'סטיית התקן', mark: line(col.psiIm, [6, 4], 2.4) },
+          { label: 'אי-הוודאות', mark: line(col.psiIm, [2, 4], 1.8) },
         ],
-        R.x + (narrow ? 10 : 190),
-        narrow ? R.y + 45 : R.y + 31,
+        R.x + 10,
+        R.y + 47,
       );
       const amax = Math.max(1, ...d.obs.values.map((v) => Math.abs(v))) * 1.15;
       const xmax = Math.max(1, Math.ceil(Math.log10(Math.max(10, run.n))));
-      const box = insetBox(R, { l: 36, r: 12, t: narrow ? 54 : 40, b: 24 });
+      const box = insetBox(R, { l: 36, r: 12, t: 58, b: 24 });
       const plot = makePlot(
         box,
         { min: 0, max: xmax, ticks: Array.from({ length: xmax + 1 }, (_, i) => i), format: (v) => String(Math.round(10 ** v)) },
@@ -735,14 +735,14 @@ export default function MeasurementSim(props: MeasurementSimProps) {
       {out('N', 'N =', String(run.n), run.n)}
       {!seq && out('freq', 'תדירות', listText(freq), freq.reduce((a, b) => a + b, 0), { 'data-probs': freq.map((x) => x.toFixed(6)).join(',') })}
       {!seq && out('born', 'בורן', listText(born), born.reduce((a, b) => a + b, 0), { 'data-probs': born.map((x) => x.toFixed(6)).join(',') })}
-      {!seq && out('dev', 'max|תדירות−בורן| =', fmt(dev), dev)}
+      {!seq && out('dev', 'הסטייה המרבית מבורן', fmt(dev), dev)}
       {!seq && out('stateAfter', 'אחרי:', run.last ? stateText(run.last.after, d.stateLabels).split(' · ') : '—', run.last ? 1 : 0, { 'data-outcome': String(run.last ? run.last.k : -1) })}
-      {seq && out('Pchain', 'Pchain =', fmt(chainP[chainP.length - 1] ?? 0), chainP[chainP.length - 1] ?? 0, { 'data-stages': chainP.map((x) => x.toFixed(6)).join(',') })}
-      {seq && out('fracChain', 'fracChain =', fmt(fracChain(run)), fracChain(run))}
-      {cfg.mode === 'stats' && out('mean', 'mean =', fmt(mean), mean, {}, unit)}
-      {cfg.mode === 'stats' && out('std', 'std =', fmt(std), std, {}, unit)}
-      {cfg.mode === 'stats' && out('expect', '⟨A⟩ =', fmt(expectA), expectA, {}, unit)}
-      {cfg.mode === 'stats' && out('uncert', 'ΔA =', fmt(uncertA), uncertA, {}, unit)}
+      {seq && out('Pchain', 'הסתברות השרשרת', fmt(chainP[chainP.length - 1] ?? 0), chainP[chainP.length - 1] ?? 0, { 'data-stages': chainP.map((x) => x.toFixed(6)).join(',') })}
+      {seq && out('fracChain', 'שיעור שעבר', fmt(fracChain(run)), fracChain(run))}
+      {cfg.mode === 'stats' && out('mean', 'ממוצע המדידות', fmt(mean), mean, {}, unit)}
+      {cfg.mode === 'stats' && out('std', 'סטיית התקן', fmt(std), std, {}, unit)}
+      {cfg.mode === 'stats' && out('expect', 'ערך התצפית ⟨A⟩', fmt(expectA), expectA, {}, unit)}
+      {cfg.mode === 'stats' && out('uncert', 'אי-הוודאות ΔA', fmt(uncertA), uncertA, {}, unit)}
     </>
   );
 
@@ -879,7 +879,7 @@ export default function MeasurementSim(props: MeasurementSimProps) {
     <div ref={wrap}>
       <SimShell
         fig={props.id}
-        label={`איור חי: ${MODE_LABEL[cfg.mode]}. ${run.n} מדידות. ${seq ? `הסתברות השרשרת ${fmt(chainP[chainP.length - 1] ?? 0)}, שיעור שנמדד ${fmt(fracChain(run))}.` : `${d.labels.map((l, k) => `תוצאה ${l}: תדירות ${fmt(freq[k]!)}, בורן ${fmt(born[k]!)}`).join('; ')}.`} במקלדת: Enter מדידה אחת, Shift ו-Enter עשר, Alt ו-Enter אלף.`}
+        label={`איור חי: ${MODE_LABEL[cfg.mode]}. ${run.n} מדידות. ${seq ? `הסתברות השרשרת ${fmt(chainP[chainP.length - 1] ?? 0)}, שיעור שעבר ${fmt(fracChain(run))}.` : `${d.labels.map((l, k) => `תוצאה ${l}: תדירות ${fmt(freq[k]!)}, בורן ${fmt(born[k]!)}`).join('; ')}.`} במקלדת: Enter מדידה אחת, Shift ו-Enter עשר, Alt ו-Enter אלף.`}
         canvasRef={canvasRef}
         aspect={aspectOf(boxW, cfg.mode)}
         live={live}
