@@ -1,5 +1,5 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
 import { readdir, readFile } from 'node:fs/promises';
 import { parse } from 'yaml';
 import {
@@ -19,20 +19,49 @@ export * from './lib/schemas';
  * Per-lesson files let lessons be written in parallel without editing a shared file; a duplicate id
  * across files fails the build.
  */
-function yamlDir(dir: string) {
-  return async () => {
-    const files = (await readdir(dir)).filter((f) => f.endsWith('.yaml')).sort();
-    const seen = new Map<string, string>();
-    const entries: { id: string }[] = [];
-    for (const f of files) {
-      const list = (parse(await readFile(`${dir}/${f}`, 'utf8')) ?? []) as { id: string }[];
-      for (const e of list) {
-        if (seen.has(e.id)) throw new Error(`${dir}: id "${e.id}" appears in both ${seen.get(e.id)} and ${f}`);
-        seen.set(e.id, f);
-        entries.push(e);
-      }
+async function readYamlDir(dir: string): Promise<{ id: string }[]> {
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.yaml')).sort();
+  const seen = new Map<string, string>();
+  const entries: { id: string }[] = [];
+  for (const f of files) {
+    const list = (parse(await readFile(`${dir}/${f}`, 'utf8')) ?? []) as { id: string }[];
+    for (const e of list) {
+      if (seen.has(e.id)) throw new Error(`${dir}: id "${e.id}" appears in both ${seen.get(e.id)} and ${f}`);
+      seen.set(e.id, f);
+      entries.push(e);
     }
-    return entries;
+  }
+  return entries;
+}
+
+/**
+ * An object loader rather than a function loader: a function loader runs once per sync and never sees a file
+ * added or edited while `astro dev` runs, so new glossary terms and videos were "not found" and a lesson's
+ * `<Watch>` threw mid-render (2026-12-10). In dev the directory is watched and the whole collection reloaded.
+ */
+function yamlDir(dir: string): Loader {
+  return {
+    name: `yaml-dir:${dir}`,
+    load: async ({ store, parseData, watcher, logger }) => {
+      const sync = async () => {
+        const entries = await readYamlDir(dir);
+        store.clear();
+        for (const e of entries) store.set({ id: e.id, data: await parseData({ id: e.id, data: e as Record<string, unknown> }) });
+      };
+      await sync();
+      if (!watcher) return;
+      const mine = (p: string) => p.replace(/\\/g, '/').includes(`${dir}/`) && p.endsWith('.yaml');
+      watcher.add(dir);
+      for (const ev of ['add', 'change', 'unlink'] as const) {
+        watcher.on(ev, (p: string) => {
+          if (!mine(p)) return;
+          sync().then(
+            () => logger.info(`reloaded ${dir} after ${ev} ${p.split(/[\\/]/).pop()}`),
+            (err: unknown) => logger.error(String(err)),
+          );
+        });
+      }
+    },
   };
 }
 
