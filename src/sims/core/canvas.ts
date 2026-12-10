@@ -56,6 +56,15 @@ export interface Palette {
   deltaBand: string;
   pointIn: string;
   pointOut: string;
+  /** quantum colour code (tokens.css): energy level (dashed), Re ψ (solid), Im ψ (dashed), |ψ|² line and fill,
+   *  classically forbidden hatching, classical reference (dotted) */
+  level: string;
+  psiRe: string;
+  psiIm: string;
+  density: string;
+  densityFill: string;
+  forbidden: string;
+  classical: string;
   fontHand: string;
   fontUi: string;
 }
@@ -89,6 +98,13 @@ export function readPalette(el: Element): Palette {
     deltaBand: g('--delta-band'),
     pointIn: g('--point-in'),
     pointOut: g('--point-out'),
+    level: g('--level'),
+    psiRe: g('--psi-re'),
+    psiIm: g('--psi-im'),
+    density: g('--density'),
+    densityFill: g('--density-fill'),
+    forbidden: g('--forbidden'),
+    classical: g('--classical'),
     fontHand: g('--font-hand'),
     fontUi: g('--font-ui'),
   };

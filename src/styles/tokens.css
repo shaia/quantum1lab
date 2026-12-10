@@ -3,6 +3,8 @@
    (--limit), the ε-band around a value = warm (--eps, --eps-band), the δ-band around an input = cool
    (--delta, --delta-band). A point inside a band is --point-in, outside --point-out, and the two also differ
    in shape (filled / hollow), never in colour alone.
+   The quantum colour code (potential, levels, Re/Im ψ, |ψ|², forbidden region, classical reference) follows the
+   analysis tokens; each colour is paired with a line style, as described where the tokens are defined.
    The E&M tokens below (--pos, --efield, …) come from the shared platform; the canvas palette still reads them. */
 
 :root {
@@ -47,6 +49,17 @@
   --delta-band: rgba(47, 127, 193, 0.16);
   --point-in: #1f8a5b;
   --point-out: #9a3b2a;
+  /* quantum colour code (CLAUDE.md "Living-book design rules"): the potential V(x) = ink (--curve); an energy level =
+     --level, drawn dashed; Re ψ = --psi-re solid, Im ψ = --psi-im dashed; |ψ|² = --density over a --density-fill area;
+     the classically forbidden region = --forbidden hatching; a classical reference (orbit, density, trajectory) =
+     --classical, dotted. Never colour alone: the line styles carry the same meaning. */
+  --level: #6a5d8f;
+  --psi-re: #2f7fc1;
+  --psi-im: #c2571f;
+  --density: #1c2433;
+  --density-fill: rgba(31, 138, 91, 0.22);
+  --forbidden: rgba(154, 59, 42, 0.35);
+  --classical: #1f8a5b;
 
   --glass: rgba(251, 247, 238, 0.78);
   --glass-edge: rgba(255, 255, 255, 0.55);
@@ -102,6 +115,13 @@
     --delta-band: rgba(109, 184, 255, 0.18);
     --point-in: #5fd39a;
     --point-out: #ff8a72;
+    --level: #b8a6f0;
+    --psi-re: #6db8ff;
+    --psi-im: #ff9a5c;
+    --density: #f1ead9;
+    --density-fill: rgba(95, 211, 154, 0.26);
+    --forbidden: rgba(255, 138, 114, 0.4);
+    --classical: #5fd39a;
     --glass: rgba(34, 31, 27, 0.8);
     --glass-edge: rgba(255, 255, 255, 0.08);
     --shadow-page: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
@@ -146,6 +166,13 @@
   --delta-band: rgba(109, 184, 255, 0.18);
   --point-in: #5fd39a;
   --point-out: #ff8a72;
+  --level: #b8a6f0;
+  --psi-re: #6db8ff;
+  --psi-im: #ff9a5c;
+  --density: #f1ead9;
+  --density-fill: rgba(95, 211, 154, 0.26);
+  --forbidden: rgba(255, 138, 114, 0.4);
+  --classical: #5fd39a;
   --glass: rgba(34, 31, 27, 0.8);
   --glass-edge: rgba(255, 255, 255, 0.08);
   --shadow-page: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
