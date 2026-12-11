@@ -585,7 +585,7 @@ export default function PhasorClock(props: PhasorClockProps) {
         max={T_POS_MAX}
         step={1}
         format={(v) => decimal(v === tPos(s.t, tMax) ? s.t : tOfPos(v, tMax), 2)}
-        onChange={(v) => userSet({ ...s, t: tOfPos(v, tMax) })}
+        onChange={(v) => userSet({ ...s, t: tOfPos(v, tMax), playing: false })}
       />
       {Array.from({ length: s.levels }, (_, k) => (
         <WideSlider key={`E${k}`} label={`E${sub(k + 1)}: אנרגיית רמה ${k + 1} (ב-ε)`} value={s.E[k]!} min={E_MIN} max={E_MAX} step={0.05} format={(v) => decimal(v, 2)} onChange={(v) => updE(k, v)} />

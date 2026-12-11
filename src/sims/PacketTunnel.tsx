@@ -709,7 +709,7 @@ export default function PacketTunnel(props: PacketTunnelProps) {
         max={run.tMax}
         step={SAMPLE_DT}
         format={(v) => decimal(v, 2)}
-        onChange={(v) => userSet({ ...s, t: v })}
+        onChange={(v) => userSet({ ...s, t: v, playing: false })}
       />
     </>
   );

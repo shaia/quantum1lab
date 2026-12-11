@@ -822,7 +822,7 @@ export default function BlochSphere(props: BlochSphereProps) {
                   onChange={(x) => userSet({ ...s, fieldTheta: rad(x) })}
                 />
                 <WideSlider label="ω: תדירות לרמור" value={s.omega} min={OMEGA_MIN} max={OMEGA_MAX} step={0.05} format={(x) => fmt(x, 2)} onChange={(x) => userSet({ ...s, omega: x })} />
-                <WideSlider label="t: הזמן" value={s.t} min={0} max={tMaxOf(s.omega)} step={0.01} format={(x) => fmt(x, 2)} onChange={(x) => userSet({ ...s, t: x })} />
+                <WideSlider label="t: הזמן" value={s.t} min={0} max={tMaxOf(s.omega)} step={0.01} format={(x) => fmt(x, 2)} onChange={(x) => userSet({ ...s, t: x, playing: false })} />
               </>
             )}
             {s.axis && (

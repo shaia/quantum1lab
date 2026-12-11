@@ -950,7 +950,7 @@ export default function WellExplorer(props: WellExplorerProps) {
             max={T_POS_MAX}
             step={1}
             format={(v) => decimal(v === tPos(s.t, tMax) ? s.t : tOfPos(v, tMax), 3)}
-            onChange={(v) => userSet({ ...s, t: tOfPos(v, tMax) })}
+            onChange={(v) => userSet({ ...s, t: tOfPos(v, tMax), playing: false })}
           />
         </>
       )}
