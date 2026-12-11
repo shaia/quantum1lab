@@ -1,0 +1,28 @@
+# Videos of lesson 6.4 (scattering from a well and a delta; resonances; transfer matrices).
+# Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and channel as below);
+# lengths from the watch page's lengthSeconds (1069 s and 616 s). Found through the
+# MIT OCW 8.04 Spring 2016 lecture list (Prof. Barton Zwiebach).
+- id: v-6-4-mit-resonant
+  youtubeId: KkSr0SvXfNY
+  title: Resonant transmission
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 18
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, מרצה: פרופ' ברטון צוויבך): גזירה והסבר של תהודות מעבר
+    בבור פוטנציאל. השוו לתוצאה 6.4.2: תנאי הפאזה שנותן $T=1$, הקשר לרמות הבור האינסופי, וההתנהגות של $T(E)$ בין התהודות.
+  verified: 2026-12-10
+- id: v-6-4-mit-ramsauer
+  youtubeId: 5u-9lFhCl5w
+  title: Ramsauer-Townsend phenomenology
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הקטע שאחרי הקודם): התופעה הניסויית של אפקט רמזאואר-טאונסנד בפיזור אלקטרונים
+    איטיים מאטומי גז אציל, והקשר שלה לתהודות מעבר בבור פוטנציאל מושך.
+  verified: 2026-12-10

@@ -1,0 +1,701 @@
+# Workbook of lesson 6.2 — the potential step.
+# Objectives (src/course.ts):
+#   OBJ-6.2-1  compute R and T at a potential step for E above the step
+#   OBJ-6.2-2  explain total reflection for E below the step and the phase shift on reflection
+#   OBJ-6.2-3  compare with the classical expectation and with light passing between media
+# Every number and symbolic formula below was recomputed in screens/tools/lesson-6-2.py (sympy/math)
+# using CODATA 2018 constants from src/physics/constants.ts.
+lesson: '6.2'
+practice:
+  - id: W-6.2-01
+    level: basic
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      פרוטון ($m_pc^2=938.272\ \mathrm{MeV}$) באנרגיה $E=25.0\ \mathrm{MeV}$ פוגע משמאל במדרגת פוטנציאל גרעינית בגובה
+      $V_0=9.00\ \mathrm{MeV}$. נתון $\hbar c=197.327\ \mathrm{MeV\,fm}$.
+
+      (א) חשבו את $\frac{q}{k}$, את המשרעות $r$ ו-$t$, ואת מקדמי ההחזרה והמעבר $R$ ו-$T$ (תשובות מדויקות ושלוש ספרות
+      משמעותיות).
+
+      (ב) חשבו את אורכי הגל של הפרוטון משמאל ומימין למדרגה בפמטומטרים (fm, שלוש ספרות משמעותיות).
+    answer: >-
+      (א) $\frac{q}{k}=\frac45$, $r=\frac19$, $t=\frac{10}{9}$, $R=\frac{1}{81}\approx 0.0123$, $T=\frac{80}{81}\approx 0.988$.
+      (ב) $\lambda_1=5.72\ \mathrm{fm}$, $\lambda_2=7.16\ \mathrm{fm}$.
+    solution:
+      - kind: given
+        text: '$m_pc^2=938.272\ \mathrm{MeV}$, $E=25.0\ \mathrm{MeV}$, $V_0=9.00\ \mathrm{MeV}$, $\hbar c=197.327\ \mathrm{MeV\,fm}$.'
+      - kind: idea
+        text: >-
+          מוצאים את היחס $\frac{q}{k}=\sqrt{\frac{E-V_0}{E}}$ ומציבים בתוצאה 6.2.1; לאחר מכן מחשבים את $k$ ו-$q$ בעזרת
+          $\hbar c$ ו-$m_pc^2$ כדי למצוא את אורכי הגל $\frac{2\pi}{k}$ ו-$\frac{2\pi}{q}$.
+      - kind: computation
+        text: >-
+          (א) $E-V_0=16.0\ \mathrm{MeV}$, ולכן $\frac{q}{k}=\sqrt{\frac{16.0}{25.0}}=\frac45$. לפי תוצאה 6.2.1:
+          $$\begin{aligned}r&=\frac{1-\frac45}{1+\frac45}=\frac19,\qquad t=\frac{2}{1+\frac45}=\frac{10}{9},\\ R&=|r|^2=\frac{1}{81}\approx 0.0123,\qquad T=\frac45\cdot\frac{100}{81}=\frac{80}{81}\approx 0.988.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) מספרי הגל:
+          $$\begin{aligned}k&=\frac{\sqrt{2m_pc^2E}}{\hbar c}=\frac{\sqrt{2\cdot 938.272\cdot 25.0}}{197.327}=1.098\ \mathrm{fm}^{-1},\\ q&=\frac45 k=0.8781\ \mathrm{fm}^{-1}.\end{aligned}$$
+          לכן $\lambda_1=\frac{2\pi}{k}=5.72\ \mathrm{fm}$ ו-$\lambda_2=\frac{2\pi}{q}=7.16\ \mathrm{fm}$.
+      - kind: check
+        text: >-
+          $R+T=\frac{1}{81}+\frac{80}{81}=1$. יחס אורכי הגל $\frac{\lambda_2}{\lambda_1}=\frac{7.16}{5.72}=1.25=\frac54=\frac{k}{q}$.
+          בדיקה לא יחסותית: $\frac{E}{m_pc^2}\approx 0.027\ll 1$, ולכן משוואת שרדינגר הלא יחסותית תקפה היטב.
+      - kind: result
+        text: >-
+          $\frac{q}{k}=\frac45$, $r=\frac19$, $t=\frac{10}{9}$, $R=\frac{1}{81}\approx 0.0123$, $T=\frac{80}{81}\approx 0.988$;
+          $\lambda_1=5.72\ \mathrm{fm}$, $\lambda_2=7.16\ \mathrm{fm}$.
+
+  - id: W-6.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.2-2, OBJ-6.2-3]
+    prompt: >-
+      חלקיק פוגע משמאל (במשרעת נכנסת $1$) במדרגת פוטנציאל עולה $V_0>0$ בשלוש אנרגיות שונות: $E_a=0.2\,V_0$, $E_b=0.8\,V_0$
+      ו-$E_c=1.2\,V_0$. בלי לחשב ערכים מספריים של $R$ או של $\kappa$, דרגו ונמקו:
+
+      (א) את מקדם ההחזרה $R$ בשלוש האנרגיות.
+
+      (ב) את צפיפות ההסתברות בשפת המדרגה $|\psi(0)|^2$ בשלוש האנרגיות (ל-$E_c$ זכרו ש-$|\psi(0)|^2=|t|^2=\left(\frac{2k}{k+q}\right)^2$).
+
+      (ג) בין $E_a$ ל-$E_b$: היכן עומק החדירה לתחום $x>0$ גדול יותר?
+
+      (ד) בין $E_a$ ל-$E_b$: היכן גודל הסחת הפאזה $|\varphi|$ גדול יותר?
+    answer: >-
+      (א) $R(E_a)=R(E_b)=1>R(E_c)$. (ב) $|\psi(0)|^2$ הגדול ביותר ב-$E_b$ ($3.2$), אחריו $E_c$ (כ-$2.0$), והקטן ביותר
+      ב-$E_a$ ($0.8$). (ג) ב-$E_b$ עומק החדירה גדול יותר. (ד) ב-$E_a$ גודל הסחת הפאזה גדול יותר.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים במונוטוניות של נוסחאות תוצאה 6.2.1 ו-6.2.2 כפונקציה של $\frac{E}{V_0}$: מתחת ל-$V_0$ מתקיים $R=1$,
+          $|\psi(0)|^2=\frac{4E}{V_0}$ עולה, $\kappa\propto\sqrt{V_0-E}$ יורד, ו-$|\varphi|=2\arctan\frac{\kappa}{k}$ יורד; מעל
+          $V_0$ גם $R$ וגם $|\psi(0)|^2=|t|^2$ יורדים כש-$E$ עולה.
+      - kind: step
+        text: >-
+          (א) שתי האנרגיות $E_a,E_b$ מתחת למדרגה, ולכן לפי תוצאה 6.2.2 בשתיהן החזרה מלאה: $R(E_a)=R(E_b)=1$. ב-$E_c>V_0$
+          יש מעבר חיובי ($T>0$), ולכן $R(E_c)=1-T(E_c)<1$. הדירוג: $R(E_a)=R(E_b)>R(E_c)$.
+      - kind: step
+        text: >-
+          (ב) ב-$E<V_0$ מתקיים $|\psi(0)|^2=\frac{4E}{V_0}$: ב-$E_a=0.2\,V_0$ זה $0.8$, וב-$E_b=0.8\,V_0$ זה $3.2$.
+          ב-$E_c=1.2\,V_0$, $q/k=\sqrt{0.2/1.2}=\frac{1}{\sqrt 6}\approx 0.41$, ולכן $|t|^2=\frac{4}{(1+q/k)^2}\approx 2.0$.
+          כלומר $|\psi(0)|^2$ מגיע לשיא ($4$) בדיוק בסף $E=V_0$ ויורד משני הצדדים; כאן $E_b$ הקרוב ביותר לסף:
+          $|\psi(0)|^2_{E_b}>|\psi(0)|^2_{E_c}>|\psi(0)|^2_{E_a}$.
+      - kind: step
+        text: >-
+          (ג) עומק החדירה הוא $\frac{1}{\kappa}=\frac{\hbar}{\sqrt{2m(V_0-E)}}$. ב-$E_b$ החסר $V_0-E_b=0.2\,V_0$ קטן פי $4$
+          מ-$V_0-E_a=0.8\,V_0$, ולכן $\kappa_b=\frac12\kappa_a$ ועומק החדירה ב-$E_b$ גדול פי $2$ מאשר ב-$E_a$.
+      - kind: step
+        text: >-
+          (ד) $|\varphi|=2\arctan\sqrt{\frac{V_0-E}{E}}$ יורד מונוטונית עם $E$: ככל שהאנרגיה נמוכה יותר המדרגה "קרובה יותר
+          לקיר אינסופי" ($\varphi\to -\pi$). לכן $|\varphi(E_a)|>|\varphi(E_b)|$.
+      - kind: check
+        text: >-
+          בדיקה מספרית של (ב): ב-$E_c=1.2\,V_0$, $q/k=1/\sqrt 6=0.4082$, $|t|^2=4/(1.4082)^2=2.02$, אכן בין $0.8$ ל-$3.2$.
+      - kind: result
+        text: >-
+          (א) $R(E_a)=R(E_b)=1>R(E_c)$; (ב) ב-$E_b$ הגדול ביותר, אחר כך $E_c$, ואחר כך $E_a$; (ג) ב-$E_b$ חדירה עמוקה יותר
+          (פי $2$); (ד) ב-$E_a$ הסחת הפאזה גדולה יותר.
+
+  - id: W-6.2-03
+    level: basic
+    objectives: [OBJ-6.2-2]
+    prompt: >-
+      אלקטרון באנרגיה $E=1.50\ \mathrm{eV}$ פוגע משמאל (במשרעת נכנסת $1$) במדרגת פוטנציאל בגובה $V_0=6.00\ \mathrm{eV}$.
+      נתון $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$m_ec^2=510999\ \mathrm{eV}$.
+
+      (א) חשבו את קבוע הדעיכה $\kappa$ ב-$\mathrm{nm}^{-1}$, את אורך הדעיכה של המשרעת $\frac{1}{\kappa}$ ואת אורך הדעיכה
+      של הצפיפות $\frac{1}{2\kappa}$ בננומטרים (שלוש ספרות משמעותיות).
+
+      (ב) באיזה מרחק $x_0>0$ משפת המדרגה צפיפות ההסתברות $|\psi(x_0)|^2$ יורדת ל-$1\%$ מערכה בשפת המדרגה $|\psi(0)|^2$?
+
+      (ג) מהו $|\psi(0)|^2$ במקרה זה?
+    answer: >-
+      (א) $\kappa=10.9\ \mathrm{nm}^{-1}$, $\frac{1}{\kappa}=0.0920\ \mathrm{nm}$, $\frac{1}{2\kappa}=0.0460\ \mathrm{nm}$.
+      (ב) $x_0=0.212\ \mathrm{nm}$. (ג) $|\psi(0)|^2=1$.
+    solution:
+      - kind: given
+        text: '$E=1.50\ \mathrm{eV}$, $V_0=6.00\ \mathrm{eV}$, $V_0-E=4.50\ \mathrm{eV}$.'
+      - kind: idea
+        text: >-
+          משתמשים ב-$\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}$ (החסר באנרגיה, לא $E$ או $V_0$) ובדעיכת הצפיפות
+          $|\psi(x)|^2=|\psi(0)|^2e^{-2\kappa x}$ (עם הגורם $2$ במעריך!).
+      - kind: computation
+        text: >-
+          (א)
+          $$\kappa=\frac{\sqrt{2\cdot 510999\cdot 4.50}}{197.327}=10.87\ \mathrm{nm}^{-1}.$$
+          מכאן $\frac{1}{\kappa}=0.0920\ \mathrm{nm}$ ו-$\frac{1}{2\kappa}=0.0460\ \mathrm{nm}$.
+      - kind: computation
+        text: >-
+          (ב) דורשים $\frac{|\psi(x_0)|^2}{|\psi(0)|^2}=e^{-2\kappa x_0}=0.01$, כלומר $2\kappa x_0=\ln 100=4.605$:
+          $$x_0=\frac{\ln 100}{2\kappa}=\frac{4.605}{2\cdot 10.87}=0.212\ \mathrm{nm}.$$
+      - kind: computation
+        text: '(ג) לפי תוצאה 6.2.2: $|\psi(0)|^2=\frac{4E}{V_0}=\frac{4\cdot 1.50}{6.00}=1$.'
+      - kind: check
+        text: >-
+          $x_0=\frac{\ln 100}{2\kappa}=4.605\cdot(0.0460\ \mathrm{nm})=0.212\ \mathrm{nm}$: כקוטר אטום אחד בלבד מספיק כדי
+          להוריד את הצפיפות פי $100$. שימו לב שמי ששוכח את הגורם $2$ במעריך מקבל $x_0$ גדול פי $2$ ($0.424\ \mathrm{nm}$).
+      - kind: result
+        text: >-
+          $\kappa=10.9\ \mathrm{nm}^{-1}$, $\frac{1}{\kappa}=0.0920\ \mathrm{nm}$, $\frac{1}{2\kappa}=0.0460\ \mathrm{nm}$;
+          $x_0=0.212\ \mathrm{nm}$; $|\psi(0)|^2=1$.
+
+  - id: W-6.2-04
+    level: mid
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      (א) גזרו עבור מדרגה עולה ($E>V_0>0$) את היחס המדויק $\frac{E}{V_0}$ שבו בדיוק חצי מהחלקיקים מוחזרים וחצי עוברים
+      ($R=T=\frac12$). העריכו את התוצאה מספרית.
+
+      (ב) גזרו עבור מדרגה יורדת ($V_0<0$, $E>0$) את היחס המדויק $\frac{|V_0|}{E}$ שבו $R=T=\frac12$.
+
+      (ג) הראו באופן כללי: לכל ערך מטרה $0<R_0<1$, אם $u_+=\frac{E}{V_0}>1$ הוא היחס שנותן $R=R_0$ במדרגה עולה
+      ו-$u_-=\frac{E}{|V_0|}>0$ הוא היחס שנותן אותו $R=R_0$ במדרגה יורדת, אז מתקיים הקשר הפשוט $u_+=u_-+1$.
+    answer: >-
+      (א) $\frac{E}{V_0}=\frac{4+3\sqrt 2}{8}\approx 1.030$. (ב) $\frac{|V_0|}{E}=16+12\sqrt 2\approx 33.0$.
+      (ג) מ-$\frac{q_+}{k_+}=\frac{k_-}{q_-}$ מקבלים $1-\frac{1}{u_+}=1-\frac{1}{u_-+1}$, כלומר $u_+=u_-+1$.
+    solution:
+      - kind: idea
+        text: >-
+          הופכים את $R=\left(\frac{k-q}{k+q}\right)^2$ כדי למצוא את $\frac{q}{k}$ (במדרגה עולה $q<k$, ביורדת $q>k$), ואחר
+          כך מעלים בריבוע לקבלת יחס האנרגיות. הסימטריה $k\leftrightarrow q$ מובילה ישירות לקשר של (ג).
+      - kind: computation
+        text: >-
+          (א) במדרגה עולה $q<k$, ולכן $\frac{k-q}{k+q}=\sqrt{R}=\frac{1}{\sqrt 2}$. מסמנים $\eta=\frac{q}{k}$:
+          $$\begin{aligned}\frac{1-\eta}{1+\eta}&=\frac{1}{\sqrt 2}\\ \implies \eta&=\frac{\sqrt 2-1}{\sqrt 2+1}=(\sqrt 2-1)^2=3-2\sqrt 2.\end{aligned}$$
+          מ-$\eta^2=\frac{E-V_0}{E}=1-\frac{V_0}{E}$ מקבלים $\eta^2=(3-2\sqrt 2)^2=17-12\sqrt 2$, ולכן
+          $$\frac{V_0}{E}=1-\eta^2=12\sqrt 2-16=4(3\sqrt 2-4).$$
+          הופכים ומצמצמים במכנה:
+          $$\frac{E}{V_0}=\frac{1}{4(3\sqrt 2-4)}=\frac{3\sqrt 2+4}{4(18-16)}=\frac{4+3\sqrt 2}{8}\approx 1.0303.$$
+      - kind: computation
+        text: >-
+          (ב) במדרגה יורדת ($V_0=-|V_0|<0$) מתקיים $q>k$, ולכן $\frac{q-k}{q+k}=\frac{1}{\sqrt 2}$, כלומר
+          $\frac{k}{q}=3-2\sqrt 2=\eta$, ומכאן $\frac{q}{k}=\frac{1}{\eta}=3+2\sqrt 2$. מעלים בריבוע:
+          $$\frac{E+|V_0|}{E}=1+\frac{|V_0|}{E}=\left(3+2\sqrt 2\right)^2=17+12\sqrt 2,$$
+          ולכן $\frac{|V_0|}{E}=16+12\sqrt 2\approx 32.97$ (כלומר $u_-=\frac{E}{|V_0|}=\frac{1}{16+12\sqrt 2}=\frac{3\sqrt 2-4}{8}\approx 0.0303$).
+      - kind: step
+        text: >-
+          (ג) כדי שלמדרגה העולה ולמדרגה היורדת יהיה אותו $R_0$, דרוש (לפי הסימטריה $k\leftrightarrow q$) ש-$\frac{q_+}{k_+}=\frac{k_-}{q_-}$.
+          מעלים בריבוע:
+          $$\frac{E-V_0}{E}=\frac{E}{E+|V_0|}\implies 1-\frac{1}{u_+}=\frac{u_-}{u_-+1}=1-\frac{1}{u_-+1}.$$
+          משווים מכנים ומקבלים $u_+=u_-+1$.
+      - kind: check
+        text: >-
+          בדיקת (ג) על תוצאות (א) ו-(ב): $u_+=\frac{4+3\sqrt 2}{8}$ ו-$u_-=\frac{3\sqrt 2-4}{8}$, ואכן
+          $u_+-u_-=\frac{8}{8}=1$! פיסיקלית, המדרגה היורדת היא בדיוק אותה מדרגה עולה כשנכנסים מהצד הגבוה, ולכן האנרגיה
+          מעל המדף העליון היא $E_+=E_-+|V_0|$, כלומר $u_+=u_-+1$.
+      - kind: result
+        text: >-
+          (א) $\frac{E}{V_0}=\frac{4+3\sqrt 2}{8}\approx 1.030$ (רק $3\%$ מעל המדרגה כבר מוחזרים $50\%$!);
+          (ב) $\frac{|V_0|}{E}=16+12\sqrt 2\approx 33.0$; (ג) $u_+=u_-+1$.
+
+  - id: W-6.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.2-3, OBJ-6.2-2]
+    prompt: >-
+      (א) אור פוגע בניצב במעבר ממים ($n_1=1.33$) לזכוכית ($n_2=1.52$). האם המקרה הזה מקביל למדרגת פוטנציאל עולה או
+      למדרגה יורדת? מהו סימן משרעת ההחזרה $r$, ומהו אחוז האור המוחזר?
+
+      (ב) באופטיקה מצפים עדשות בשכבה דקה נגד החזרה (ציפוי אנטי-רפלקטיבי) כדי לאפס את ההחזרה באורך גל מסוים. מדוע במדרגת
+      פוטנציאל יחידה וחדה עם $k\ne q$ אי אפשר לעולם לקבל $R=0$?
+
+      (ג) סטודנט טוען: "במדרגה עם $E<V_0$, האינטגרל $\int_0^\infty|\psi(x)|^2\,dx=\frac{2E}{\kappa V_0}$ חיובי ממש. מכיוון
+      שיש הסתברות חיובית למצוא את החלקיק ב-$x>0$, חייב להיות ש-$T>0$." מצאו את הטעות בטיעון והסבירו אותה.
+    answer: >-
+      (א) מדרגה יורדת ($n_2>n_1\leftrightarrow q>k$); $r<0$ (היפוך פאזה של $\pi$); $R\approx 0.444\%$.
+      (ב) יש רק ממשק אחד ולכן אין שני גלים מוחזרים שיכולים להתאבך הורסת. (ג) הסטודנט מבלבל בין צפיפות הסתברות
+      לבין זרם הסתברות: ב-$x>0$ הצפיפות חיובית אבל הזרם אפס ($T=0$).
+    solution:
+      - kind: idea
+        text: >-
+          משווים ישירות לפי תוצאה 6.2.3 (ב) ($n\propto k$) ותוצאה 6.2.2 (הבחנה בין צפיפות לזרם).
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 6.2.3 (ב), מקדם השבירה מקביל למספר הגל: $n_2>n_1$ פירושו $q>k$, כלומר האנרגיה הקינטית גדלה מימין —
+          **מדרגה יורדת** ($V_0<0$). משרעת ההחזרה היא $r=\frac{n_1-n_2}{n_1+n_2}=\frac{1.33-1.52}{1.33+1.52}=-\frac{0.19}{2.85}=-\frac{1}{15}\approx -0.0667<0$
+          (היפוך פאזה של $\pi$), ומקדם ההחזרה $R=r^2=\frac{1}{225}\approx 0.00444$, כלומר $0.444\%$.
+      - kind: step
+        text: >-
+          (ב) בציפוי נגד החזרה יש **שני** ממשקים (אוויר-ציפוי וציפוי-זכוכית), ושני הגלים המוחזרים מהם יכולים לבטל זה את זה
+          בהתאבכות הורסת (ראו בעיית האתגר השנייה). במדרגה יחידה יש רק ממשק אחד ב-$x=0$, וכל עוד $k\ne q$ שני תנאי הרציפות
+          מחייבים $r=\frac{k-q}{k+q}\ne 0$, ולכן $R>0$ תמיד.
+      - kind: step
+        text: >-
+          (ג) הטעות היא בלבול בין **צפיפות הסתברות** ב-$x>0$ (שחייבת להיות חיובית כי $\psi$ רציפה ודועכת כ-$Ce^{-\kappa x}$)
+          לבין **מקדם המעבר** $T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}$, שהוא יחס **זרמים**. חישוב האינטגרל של הסטודנט עצמו
+          נכון ($\int_0^\infty\frac{4E}{V_0}e^{-2\kappa x}\,dx=\frac{2E}{\kappa V_0}$), אבל במצב סטציונרי האזור $x>0$ אינו
+          מעביר שום זרם נטו ל-$x\to+\infty$ ($j_{\mathrm{tr}}=0$ לפי טענה 6.1.4 (ד)), ולכן $T=0$ ו-$R=1$ בדיוק.
+      - kind: check
+        text: >-
+          ב-(א), שימו לב שהחזרה ממים לזכוכית קטנה כמעט פי $10$ מהחזרה מאוויר לזכוכית ($4\%$), כי היחס $n_2/n_1=1.14$ קרוב
+          הרבה יותר ל-$1$ מאשר $1.50$.
+      - kind: result
+        text: >-
+          (א) מדרגה יורדת, $r=-\frac{1}{15}<0$, $R\approx 0.444\%$; (ב) ממשק יחיד אינו מאפשר ביטול בהחזרות מרובות;
+          (ג) צפיפות חיובית אינה גוררת זרם חיובי — ב-$x>0$ מתקיים $j_{\mathrm{tr}}=0$ ולכן $T=0$.
+
+  - id: W-6.2-06
+    level: mid
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      חלקיק פוגע משמאל במדרגה עולה ($E>V_0>0$), כך ש-$k>q>0$ ו-$r=\frac{k-q}{k+q}>0$.
+
+      (א) הראו שמשמאל למדרגה ($x<0$) צפיפות ההסתברות היא $|\psi(x)|^2=1+r^2+2r\cos(2kx)$, ומצאו את הערך המקסימלי
+      $\rho_{\max}$ ואת הערך המינימלי $\rho_{\min}$ שלה.
+
+      (ב) הראו שהיחס $\frac{\rho_{\max}}{\rho_{\min}}=\left(\frac{k}{q}\right)^2=\frac{E}{E-V_0}$, ובטאו את ניגודיות התבנית
+      (visibility) $V_{\mathrm{vis}}=\frac{\rho_{\max}-\rho_{\min}}{\rho_{\max}+\rho_{\min}}$ בעזרת מקדם ההחזרה $R$.
+
+      (ג) מה קורה ל-$\frac{\rho_{\max}}{\rho_{\min}}$ ול-$V_{\mathrm{vis}}$ בגבולות $E\to V_0^+$ ו-$E\to\infty$? ומה
+      התנהגות $|\psi(x)|^2$ מימין למדרגה ($x>0$)?
+    answer: >-
+      (א) $\rho_{\max}=(1+r)^2$, $\rho_{\min}=(1-r)^2$. (ב) $\frac{\rho_{\max}}{\rho_{\min}}=\frac{k^2}{q^2}=\frac{E}{E-V_0}$,
+      $V_{\mathrm{vis}}=\frac{2\sqrt R}{1+R}$. (ג) ב-$E\to V_0^+$ מתקבל $\frac{\rho_{\max}}{\rho_{\min}}\to\infty$ ו-$V_{\mathrm{vis}}\to 1$;
+      ב-$E\to\infty$ מתקבל $\frac{\rho_{\max}}{\rho_{\min}}\to 1$ ו-$V_{\mathrm{vis}}\to 0$; ב-$x>0$ הצפיפות קבועה ($|t|^2$).
+    solution:
+      - kind: idea
+        text: >-
+          כופלים את $\psi(x)=e^{ikx}+re^{-ikx}$ בצמוד המרוכב שלה (עם $r$ ממשי וחיובי), מוצאים את הקיצון של $\cos(2kx)$,
+          ומציבים $r=\frac{k-q}{k+q}=\sqrt R$.
+      - kind: computation
+        text: >-
+          (א) כיוון ש-$r$ ממשי:
+          $$\begin{aligned}|\psi(x)|^2&=\left(e^{ikx}+re^{-ikx}\right)\left(e^{-ikx}+re^{ikx}\right)\\&=1+r^2+r\left(e^{2ikx}+e^{-2ikx}\right)\\&=1+r^2+2r\cos(2kx).\end{aligned}$$
+          כיוון ש-$r>0$, המקסימום מתקבל ב-$\cos(2kx)=1$: $\rho_{\max}=1+r^2+2r=(1+r)^2$; והמינימום ב-$\cos(2kx)=-1$:
+          $\rho_{\min}=1+r^2-2r=(1-r)^2$.
+      - kind: computation
+        text: >-
+          (ב) מציבים $r=\frac{k-q}{k+q}$:
+          $$1+r=\frac{2k}{k+q},\qquad 1-r=\frac{2q}{k+q}\implies \frac{\rho_{\max}}{\rho_{\min}}=\left(\frac{1+r}{1-r}\right)^2=\frac{k^2}{q^2}=\frac{E}{E-V_0}.$$
+          עבור הניגודיות (עם $r=\sqrt R$):
+          $$V_{\mathrm{vis}}=\frac{(1+r)^2-(1-r)^2}{(1+r)^2+(1-r)^2}=\frac{4r}{2(1+r^2)}=\frac{2r}{1+r^2}=\frac{2\sqrt R}{1+R}.$$
+      - kind: step
+        text: >-
+          (ג) כש-$E\to V_0^+$ ($q\to 0$, $R\to 1$): $\frac{\rho_{\max}}{\rho_{\min}}\to\infty$ ו-$V_{\mathrm{vis}}\to 1$ —
+          הצפיפות יורדת לאפס בצמתים (גל עומד מלא). כש-$E\to\infty$ ($q\to k$, $R\to 0$): $\frac{\rho_{\max}}{\rho_{\min}}\to 1$
+          ו-$V_{\mathrm{vis}}\to 0$ — התנודות נעלמות ונשאר גל נע כמעט טהור. ב-$x>0$ יש גל יחיד $te^{iqx}$, ולכן
+          $|\psi(x)|^2=|t|^2$ קבוע במרחב (אין גל חוזר שיתאבך איתו).
+      - kind: check
+        text: >-
+          במדרגה יורדת ($r<0$), המקסימום הוא $(1+|r|)^2=\left(\frac{2q}{k+q}\right)^2$ והמינימום $(1-|r|)^2=\left(\frac{2k}{k+q}\right)^2$,
+          ולכן $\frac{\rho_{\max}}{\rho_{\min}}=\frac{q^2}{k^2}$ ו-$V_{\mathrm{vis}}=\frac{2\sqrt R}{1+R}$ נשאר זהה.
+      - kind: result
+        text: >-
+          $\rho_{\max}=(1+r)^2$, $\rho_{\min}=(1-r)^2$, $\frac{\rho_{\max}}{\rho_{\min}}=\frac{E}{E-V_0}$,
+          $V_{\mathrm{vis}}=\frac{2\sqrt R}{1+R}$; מימין $|\psi(x)|^2=|t|^2$ קבוע.
+
+  - id: W-6.2-07
+    level: mid
+    objectives: [OBJ-6.2-2, OBJ-6.2-1]
+    prompt: >-
+      בוחנים את ההתנהגות בדיוק בסף המדרגה, $E=V_0>0$.
+
+      (א) הוכיחו שפונקציית הגל רציפה באנרגיה $E$ על פני הסף: חשבו את $\lim_{E\to V_0^+}\psi(x)$ מתוצאה 6.2.1 ואת
+      $\lim_{E\to V_0^-}\psi(x)$ מתוצאה 6.2.2, והראו ששניהם נותנים $\psi(x)=2\cos(kx)$ ל-$x<0$ ו-$\psi(x)=2$ ל-$x>0$ (עם
+      $k=\frac{\sqrt{2mV_0}}{\hbar}$).
+
+      (ב) בדקו ישירות שהפונקציה הזו פותרת את משוואת שרדינגר הסטציונרית ב-$E=V_0$, מקיימת את שני תנאי ההתאמה ב-$x=0$,
+      ונושאת זרם הסתברות $j=0$ בכל מקום.
+
+      (ג) הסבירו מדוע $R(E)$ רציף ב-$E=V_0$, אך הנגזרת $\frac{dR}{dE}$ מתבדרת כש-$E\to V_0^+$: פתחו את $R(V_0+\varepsilon)$
+      לסדר הראשון ב-$\sqrt{\varepsilon/V_0}$ עבור $0<\varepsilon\ll V_0$.
+    answer: >-
+      (א) משני הצדדים $r\to 1$ ו-$t,C\to 2$, ומקבלים $2\cos(kx)$ ($x<0$) ו-$2$ ($x>0$). (ב) ב-$x>0$ מתקיים $\psi''=0$,
+      והפונקציה ממשית ולכן $j=0$. (ג) $R(V_0+\varepsilon)=1-4\sqrt{\frac{\varepsilon}{V_0}}+O\!\left(\frac{\varepsilon}{V_0}\right)$,
+      ונגזרתו $\frac{dR}{dE}\approx -\frac{2}{\sqrt{V_0\varepsilon}}\to -\infty$.
+    solution:
+      - kind: idea
+        text: >-
+          בסף $E=V_0$ גם $q\to 0$ וגם $\kappa\to 0$, ולכן שני הביטויים נכנסים בדיוק לאותו פתרון גבול. ב-(ג), ההתנהגות
+          הלא-גזירה נובעת מכך ש-$q\propto\sqrt{E-V_0}$ אינו גזיר בסף.
+      - kind: computation
+        text: >-
+          (א) מלמעלה ($E\to V_0^+$, $q\to 0$): מתוצאה 6.2.1, $r=\frac{k-q}{k+q}\to 1$ ו-$t=\frac{2k}{k+q}\to 2$. לכל $x$ קבוע
+          $e^{iqx}\to 1$, ולכן $\psi(x<0)\to e^{ikx}+e^{-ikx}=2\cos(kx)$ ו-$\psi(x>0)\to 2$.
+          מלמטה ($E\to V_0^-$, $\kappa\to 0$): מתוצאה 6.2.2, $r=\frac{k-i\kappa}{k+i\kappa}\to 1$ ו-$C=\frac{2k}{k+i\kappa}\to 2$,
+          ו-$e^{-\kappa x}\to 1$, ולכן מתקבלים בדיוק אותם ביטויים: $2\cos(kx)$ ל-$x<0$ ו-$2$ ל-$x>0$.
+      - kind: step
+        text: >-
+          (ב) ב-$x<0$ ($V=0$): $(2\cos kx)''=-k^2(2\cos kx)$, עם $k^2=\frac{2mV_0}{\hbar^2}=\frac{2mE}{\hbar^2}$. ב-$x>0$ ($V=E$):
+          משוואת שרדינגר היא $\psi''=0$, והקבוע $\psi=2$ אכן פותר אותה (הפתרון הלינארי $Bx$ נפסל כי אינו חסום ב-$x\to+\infty$).
+          התאמה ב-$x=0$: $\psi(0^-)=2\cos 0=2=\psi(0^+)$, ו-$\psi'(0^-)=-2k\sin 0=0=\psi'(0^+)$. כיוון ש-$\psi$ ממשית בכל מקום,
+          לפי טענה 6.1.4 (ב) זרם ההסתברות הוא $j=0$ בכל הישר.
+      - kind: computation
+        text: >-
+          (ג) נציב $E=V_0+\varepsilon$ עם $\delta=\sqrt{\frac{\varepsilon}{V_0}}\ll 1$. אז $\frac{q}{k}=\sqrt{\frac{\varepsilon}{V_0+\varepsilon}}=\delta\left(1+O(\delta^2)\right)$,
+          ולכן
+          $$\begin{aligned}R&=\left(\frac{1-\delta}{1+\delta}\right)^2+O(\delta^3)\\&=\left(1-2\delta+O(\delta^2)\right)^2=1-4\delta+O(\delta^2)\\&=1-4\sqrt{\frac{\varepsilon}{V_0}}+O\!\left(\frac{\varepsilon}{V_0}\right).\end{aligned}$$
+          לכן $\lim_{\varepsilon\to 0^+}R(V_0+\varepsilon)=1=R(V_0^-)$ (רציפות), אבל $\frac{dR}{dE}\approx -\frac{2}{\sqrt{V_0(E-V_0)}}\to -\infty$
+          כש-$E\to V_0^+$ (בעוד משמאל $\frac{dR}{dE}=0$): בגרף $R(E)$ (איור 6.2א) יש "פינה" אנכית חדה בדיוק ב-$E=V_0$.
+      - kind: check
+        text: >-
+          ב-$\varepsilon/V_0=0.01$ ($\delta=0.1$): הקירוב נותן $1-0.4=0.60$, והנוסחה המדויקת $R(1.01\,V_0)=0.671$ (האיבר הבא
+          $+8\delta^2=+0.08$ מביא ל-$0.68$, וחיסור האיבר השלישי $10\delta^3=0.01$ מביא ל-$0.67$ — התאמה מצוינת).
+      - kind: result
+        text: >-
+          ב-$E=V_0$ הגבולות משני הצדדים מתלכדים ל-$\psi=2\cos(kx)$ ($x<0$) ו-$\psi=2$ ($x>0$) עם $j=0$; $R(E)$ רציף בסף אך
+          צונח כמו $1-4\sqrt{(E-V_0)/V_0}$ עם שיפוע אינסופי מימין.
+
+  - id: W-6.2-08
+    level: exam
+    objectives: [OBJ-6.2-1, OBJ-6.2-2]
+    prompt: >-
+      במודלים אופטיים של פיזור גרעיני מתארים תווך **בולע** בעזרת פוטנציאל מרוכב (לא הרמיטי, שיעור 6.1, משפט 6.1.2):
+      $V(x)=0$ ל-$x<0$ ו-$V(x)=-i\Gamma$ ל-$x>0$, כאשר $\Gamma>0$ קבוע ממשי. חלקיק באנרגיה $E=\frac{\hbar^2k^2}{2m}>0$
+      פוגע משמאל ($e^{ikx}$).
+
+      (א) הראו שב-$x>0$ הפתרון הדועך באינסוף הוא $\psi(x)=te^{iQx}$ עם $Q=q_1+iq_2$ ($q_1,q_2>0$), כאשר
+      $q_1^2-q_2^2=k^2$ ו-$2q_1q_2=\frac{2m\Gamma}{\hbar^2}$.
+
+      (ב) התאימו את $\psi$ ו-$\psi'$ ב-$x=0$, וגזרו את $R=|r|^2$ ואת שיעור הבליעה $A=1-R$ בעזרת $k,q_1,q_2$. הסבירו מדוע
+      $T=0$ אך $R<1$.
+
+      (ג) הוכיחו ששיעור הבליעה $A$ שווה בדיוק ליחס בין אינטגרל קצב הבליעה בתחום $x>0$ (משפט 6.1.2:
+      $\partial_xj=-\frac{2\Gamma}{\hbar}|\psi|^2$ במצב סטציונרי) לבין הזרם הנכנס $j_{\mathrm{inc}}$:
+      $\frac{1}{j_{\mathrm{inc}}}\int_0^\infty\frac{2\Gamma}{\hbar}|\psi(x)|^2\,dx=A$.
+
+      (ד) חשבו את $R$ ואת $A$ במקרה המיוחד $\Gamma=\frac{15}{8}E$ (בדקו ש-$q_1=\frac54k$ ו-$q_2=\frac34k$).
+    answer: >-
+      (ב) $R=\frac{(k-q_1)^2+q_2^2}{(k+q_1)^2+q_2^2}<1$, $A=1-R=\frac{4kq_1}{(k+q_1)^2+q_2^2}$, ו-$T=0$.
+      (ד) $R=\frac19$, $A=\frac89$.
+    solution:
+      - kind: idea
+        text: >-
+          פוטנציאל מרוכב מפר את משוואת הרציפות ב-$x>0$ ומוסיף אובדן הסתברות; מתמטית ההתאמה זהה לתוצאה 6.2.1 עם מספר
+          גל מרוכב $Q=q_1+iq_2$, אבל השטף שנכנס ב-$x=0^+$ נבלע כולו לפני $x\to+\infty$.
+      - kind: computation
+        text: >-
+          (א) ב-$x>0$, $-\frac{\hbar^2}{2m}\psi''-i\Gamma\psi=E\psi$, כלומר $\psi''=-Q^2\psi$ עם
+          $$Q^2=\frac{2m(E+i\Gamma)}{\hbar^2}=k^2+i\frac{2m\Gamma}{\hbar^2}.$$
+          מציבים $Q=q_1+iq_2$ ($q_1,q_2>0$): $Q^2=(q_1^2-q_2^2)+2iq_1q_2$, ולכן $q_1^2-q_2^2=k^2$ ו-$2q_1q_2=\frac{2m\Gamma}{\hbar^2}$.
+          אז $e^{iQx}=e^{iq_1x}e^{-q_2x}$ דועך לאפס כש-$x\to+\infty$ (הפתרון השני $e^{-iQx}=e^{-iq_1x}e^{+q_2x}$ מתפוצץ ונפסל).
+      - kind: computation
+        text: >-
+          (ב) רציפות $\psi$ ו-$\psi'$ ב-$x=0$: $1+r=t$ ו-$ik(1-r)=iQt$, ולכן (כמו בתוצאה 6.2.1):
+          $$r=\frac{k-Q}{k+Q}=\frac{(k-q_1)-iq_2}{(k+q_1)+iq_2},\qquad t=\frac{2k}{k+Q}.$$
+          מכאן
+          $$R=|r|^2=\frac{(k-q_1)^2+q_2^2}{(k+q_1)^2+q_2^2},\qquad A=1-R=\frac{(k+q_1)^2-(k-q_1)^2}{(k+q_1)^2+q_2^2}=\frac{4kq_1}{(k+q_1)^2+q_2^2}.$$
+          כיוון ש-$k,q_1>0$, מתקיים $A>0$ ולכן $R<1$. וב-$x\to+\infty$ הפונקציה דועכת כ-$e^{-q_2x}\to 0$, ולכן
+          $j(x)=\frac{\hbar q_1}{m}|t|^2e^{-2q_2x}\to 0$ ואין זרם שמגיע לאינסוף ($T=0$). הפוטנציאל אינו ממשי, ולכן $R+T<1$
+          (אין סתירה לתוצאה 6.1.6 שדרשה $V$ ממשי!).
+      - kind: computation
+        text: >-
+          (ג) במצב סטציונרי עם $V=-i\Gamma$ (משפט 6.1.2, הדוגמה הנגדית של שיעור 6.1), $\partial_t\rho=0$ נותן
+          $\partial_xj=-\frac{2\Gamma}{\hbar}|\psi|^2$. מחשבים ישירות את האינטגרל:
+          $$\int_0^\infty\frac{2\Gamma}{\hbar}|\psi(x)|^2\,dx=\frac{2\Gamma}{\hbar}|t|^2\int_0^\infty e^{-2q_2x}\,dx=\frac{\Gamma}{\hbar q_2}|t|^2.$$
+          מ-(א), $\Gamma=\frac{\hbar^2}{m}q_1q_2$, ולכן
+          $$\frac{\Gamma}{\hbar q_2}|t|^2=\frac{\hbar q_1}{m}|t|^2=\frac{\hbar q_1}{m}\cdot\frac{4k^2}{(k+q_1)^2+q_2^2}.$$
+          מחלקים ב-$j_{\mathrm{inc}}=\frac{\hbar k}{m}$ ומקבלים בדיוק $\frac{4kq_1}{(k+q_1)^2+q_2^2}=A$.
+      - kind: computation
+        text: >-
+          (ד) בודקים את $q_1=\frac54k$ ו-$q_2=\frac34k$: $q_1^2-q_2^2=\frac{25-9}{16}k^2=k^2$, ו-$2q_1q_2=\frac{15}{8}k^2=\frac{2m}{\hbar^2}\left(\frac{15}{8}E\right)$,
+          ולכן זה הפתרון המדויק עבור $\Gamma=\frac{15}{8}E$. מציבים ב-(ב):
+          $$R=\frac{\left(-\frac14\right)^2+\left(\frac34\right)^2}{\left(\frac94\right)^2+\left(\frac34\right)^2}=\frac{1+9}{81+9}=\frac{10}{90}=\frac19,\qquad A=1-R=\frac89.$$
+      - kind: check
+        text: >-
+          גבולות: לכל $\Gamma>0$ קטן ככל שיהיה, על חצי ישר אינסופי כל גל שנכנס לבסוף נבלע (אורך הבליעה
+          $\frac{1}{2q_2}\to\infty$), ולכן $\lim_{\Gamma\to 0^+}R=0$ ו-$\lim_{\Gamma\to 0^+}A=1$; ואילו בדיוק ב-$\Gamma=0$
+          הגל אינו דועך באינסוף ולכן $T=1$ ו-$A=0$. ובגבול $\Gamma\to\infty$ מקבלים $q_1\approx q_2\to\infty$, ולכן
+          $R\to 1$ ו-$A\to 0$ (החזרה מלאה מתווך בולע אינסופי).
+      - kind: result
+        text: >-
+          $R=\frac{(k-q_1)^2+q_2^2}{(k+q_1)^2+q_2^2}$, $A=\frac{4kq_1}{(k+q_1)^2+q_2^2}=\frac{1}{j_{\mathrm{inc}}}\int_0^\infty\frac{2\Gamma}{\hbar}|\psi|^2\,dx$,
+          $T=0$; עבור $\Gamma=\frac{15}{8}E$: $R=\frac19$ ו-$A=\frac89$.
+
+  - id: W-6.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.2-1, OBJ-6.2-2, OBJ-6.2-3]
+    prompt: >-
+      נויטרונים תרמיים ($m_nc^2=939.565\ \mathrm{MeV}$, אנרגיה $E=0.0250\ \mathrm{eV}$) חשים בפני השטח של מראת ניקל מדרגת
+      פוטנציאל דוחה אפקטיבית בגובה $V_0=2.50\times 10^{-7}\ \mathrm{eV}$. נתון $\hbar c=197.327\ \mathrm{eV\,nm}$.
+
+      (א) גזרו מתוצאה 6.2.1 את הקירוב האסימפטוטי לאנרגיות גבוהות $R\approx\left(\frac{V_0}{4E}\right)^2$, ציינו את תנאי
+      התקפות שלו, והעריכו את $R$ עבור פגיעה ניצבת של הנויטרון התרמי במראת הניקל.
+
+      (ב) במוליכי נויטרונים (neutron guides) פוגע הנויטרון במראה בזווית לוחכת קטנה $\theta$ (הנמדדת מפני המראה), כך שרק
+      רכיב האנרגיה הקינטית הניצב לפני המראה, $E_\perp=E\sin^2\theta$, "מרגיש" את המדרגה $V_0$. מצאו את הזווית הקריטית
+      $\theta_c$ שמתחתיה מתקיימת החזרה מלאה ($R=1$), במילי-רדיאנים ובמעלות (שלוש ספרות משמעותיות).
+
+      (ג) הסבירו איכותית מדוע תופעה זו היא המקבילה החומרית המדויקת של החזרה גמורה פנימית בסיב אופטי, וחשבו את אורך
+      הדעיכה $\frac{1}{\kappa}$ של הנויטרון לתוך הניקל בגבול $\theta\to 0$ ($E_\perp\to 0$).
+    answer: >-
+      (א) $R\approx\left(\frac{V_0}{4E}\right)^2$ כש-$|V_0|\ll E$; לנויטרון בפגיעה ניצבת $R\approx 6.25\times 10^{-12}$.
+      (ב) $\theta_c\approx 3.16\ \mathrm{mrad}\approx 0.181^\circ$. (ג) ב-$E_\perp<V_0$ יש גל דועך בתוך הניקל ו-$R=1$;
+      $\frac{1}{\kappa}=9.10\ \mathrm{nm}$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מפתחים את $\sqrt{1-\varepsilon}$ בטור טיילור עבור $\varepsilon=\frac{V_0}{E}\ll 1$. ב-(ב) ההחזרה המלאה
+          מתחילה כש-$E_\perp=V_0$ (תוצאה 6.2.2), וב-(ג) מחשבים $\kappa$ מתוך החסר $V_0-0=V_0$.
+      - kind: computation
+        text: >-
+          (א) נסמן $\varepsilon=\frac{V_0}{E}$ ונניח $|\varepsilon|\ll 1$. לפי פיתוח טיילור $\sqrt{1-\varepsilon}=1-\frac{\varepsilon}{2}+O(\varepsilon^2)$:
+          $$r=\frac{1-\sqrt{1-\varepsilon}}{1+\sqrt{1-\varepsilon}}=\frac{\frac{\varepsilon}{2}+O(\varepsilon^2)}{2-\frac{\varepsilon}{2}+O(\varepsilon^2)}=\frac{\varepsilon}{4}+O(\varepsilon^2).$$
+          לכן $R=r^2\approx\left(\frac{\varepsilon}{4}\right)^2=\left(\frac{V_0}{4E}\right)^2$, בתנאי התקפות $|V_0|\ll E$.
+          עבור הנויטרון: $\frac{V_0}{E}=\frac{2.50\times 10^{-7}}{0.0250}=1.00\times 10^{-5}\ll 1$, ולכן
+          $$R\approx\left(\frac{1.00\times 10^{-5}}{4}\right)^2=6.25\times 10^{-12}.$$
+          בפגיעה ניצבת כמעט אף נויטרון אינו מוחזר.
+      - kind: computation
+        text: >-
+          (ב) החזרה מלאה (תוצאה 6.2.2) מתקיימת כש-$E_\perp\le V_0$, כלומר $E\sin^2\theta\le V_0$:
+          $$\sin\theta_c=\sqrt{\frac{V_0}{E}}=\sqrt{1.00\times 10^{-5}}=3.162\times 10^{-3}.$$
+          כיוון שהזווית קטנה מאוד, $\theta_c\approx 3.16\ \mathrm{mrad}=0.181^\circ$.
+      - kind: computation
+        text: >-
+          (ג) לפי תוצאה 6.2.3 (ב), מדרגה עולה ($E_\perp<V_0$) מקבילה להחזרה גמורה פנימית מאזור עם מקדם שבירה גדול יותר
+          (ואקום, $n_1=1$) לאזור עם מקדם שבירה קטן מעט מ-$1$ (ניקל עבור נויטרונים, $n_2=\sqrt{1-V_0/E}<1$). מתחת לזווית
+          הלוחכת הקריטית $\theta_c$, גל הנויטרון חודר לניקל כגל דועך בלי זרם ניצב ($T=0$, $R=1$), וכך ניתן להוביל אלומות
+          נויטרונים לאורך עשרות מטרים בדיוק כמו אור בסיב אופטי. בגבול $E_\perp\to 0$:
+          $$\kappa=\frac{\sqrt{2m_nc^2V_0}}{\hbar c}=\frac{\sqrt{2\cdot 939.565\times 10^6\cdot 2.50\times 10^{-7}}}{197.327}=0.1098\ \mathrm{nm}^{-1},$$
+          ולכן אורך הדעיכה הוא $\frac{1}{\kappa}=9.10\ \mathrm{nm}$ (כמה עשרות שכבות אטומיות של ניקל — ולכן ציפוי ניקל בעובי
+          כ-$100\ \mathrm{nm}$ מספיק כדי לשמש מראה מושלמת לנויטרונים).
+      - kind: check
+        text: >-
+          הקירוב $\sin\theta_c\approx\theta_c$ מדויק עד סדר $\theta_c^3/6\approx 5\times 10^{-9}$, הרבה מעבר לשלוש ספרות.
+          וב-(א), הקירוב $R\approx\left(\frac{V_0}{4E}\right)^2$ אינו תלוי בסימן של $V_0$: מעל מדרגה נמוכה מאוד, עלייה וירידה
+          מחזירות באופן זהה בסדר הראשון.
+      - kind: result
+        text: >-
+          (א) $R\approx\left(\frac{V_0}{4E}\right)^2$ ($|V_0|\ll E$), $R\approx 6.25\times 10^{-12}$; (ב) $\theta_c=3.16\ \mathrm{mrad}=0.181^\circ$;
+          (ג) מקבילה מדויקת להחזרה גמורה פנימית, $\frac{1}{\kappa}=9.10\ \mathrm{nm}$.
+
+  - id: W-6.2-10
+    level: exam
+    objectives: [OBJ-6.2-1]
+    prompt: >-
+      כאשר אלומות פוגעות במדרגת פוטנציאל ($E>V_0$) משני הצדדים בו-זמנית, נוח לנרמל את הגלים לפי **שטף** ולקשור את הגלים
+      היוצאים לגלים הנכנסים באמצעות **מטריצת הפיזור** $S$:
+      $$\psi(x)=\begin{cases}\frac{a_L}{\sqrt k}e^{ikx}+\frac{b_L}{\sqrt k}e^{-ikx}, & x<0,\\ \frac{b_R}{\sqrt q}e^{iqx}+\frac{a_R}{\sqrt q}e^{-iqx}, & x>0,\end{cases}\qquad \begin{pmatrix}b_L\\ b_R\end{pmatrix}=S\begin{pmatrix}a_L\\ a_R\end{pmatrix}.$$
+
+      (א) הראו שזרם ההסתברות הוא $j=\frac{\hbar}{m}\left(|a_L|^2-|b_L|^2\right)$ ל-$x<0$ ו-$j=\frac{\hbar}{m}\left(|b_R|^2-|a_R|^2\right)$
+      ל-$x>0$, והסיקו משימור הזרם ש-$|b_L|^2+|b_R|^2=|a_L|^2+|a_R|^2$.
+
+      (ב) התאימו את $\psi$ ו-$\psi'$ ב-$x=0$, וגזרו את איברי המטריצה $S$ בגודל $2\times 2$ בעזרת $k$ ו-$q$. זהו כיצד מופיעים
+      בה $r_L$, $r_R$ ו-$\sqrt T$.
+
+      (ג) הוכיחו בחישוב מטריציוני ישיר ש-$S^\dagger S=\hat 1$ (כלומר $S$ אוניטרית, שיעור 2.3), והסבירו איך האוניטריות של
+      $S$ שקולה לשוויון השטפים של (א) לכל זוג משרעות נכנסות $(a_L,a_R)$.
+    answer: >-
+      (ב) $S=\frac{1}{k+q}\begin{pmatrix}k-q&2\sqrt{kq}\\ 2\sqrt{kq}&q-k\end{pmatrix}=\begin{pmatrix}r_L&\sqrt T\\ \sqrt T&-r_L\end{pmatrix}$.
+      (ג) $S^\dagger S=\hat 1$, ולכן $\|S\mathbf{a}\|^2=\|\mathbf{a}\|^2$ לכל $\mathbf{a}=(a_L,a_R)^T$.
+    solution:
+      - kind: idea
+        text: >-
+          החלוקה ב-$\sqrt k$ וב-$\sqrt q$ סופגת את יחס המהירויות לתוך המשרעות כך שכל עוצמה $|a|^2,|b|^2$ היא כבר שטף. משתי
+          משוואות ההתאמה פותרים את $(b_L,b_R)$ כפונקציה לינארית של $(a_L,a_R)$ וקוראים את איברי $S$.
+      - kind: computation
+        text: >-
+          (א) לפי טענה 6.1.4 (ג), ל-$Ae^{ikx}+Be^{-ikx}$ הזרם הוא $\frac{\hbar k}{m}(|A|^2-|B|^2)$. כאן $A=\frac{a_L}{\sqrt k}$
+          ו-$B=\frac{b_L}{\sqrt k}$, ולכן ה-$k$ מצטמצם: $j(x<0)=\frac{\hbar}{m}\left(|a_L|^2-|b_L|^2\right)$. ב-$x>0$ עם
+          $\frac{b_R}{\sqrt q}e^{iqx}+\frac{a_R}{\sqrt q}e^{-iqx}$ ה-$q$ מצטמצם: $j(x>0)=\frac{\hbar}{m}\left(|b_R|^2-|a_R|^2\right)$.
+          במצב סטציונרי $j$ קבוע (מסקנה 6.1.3), ולכן $|a_L|^2-|b_L|^2=|b_R|^2-|a_R|^2$, כלומר $|b_L|^2+|b_R|^2=|a_L|^2+|a_R|^2$
+          (שטף יוצא כולל שווה לשטף נכנס כולל).
+      - kind: computation
+        text: >-
+          (ב) רציפות $\psi$ ב-$x=0$: $\frac{a_L+b_L}{\sqrt k}=\frac{b_R+a_R}{\sqrt q}$.
+          רציפות $\psi'$ ב-$x=0$ (אחרי חלוקה ב-$i$): $\sqrt k(a_L-b_L)=\sqrt q(b_R-a_R)$.
+          כופלים את המשוואה הראשונה ב-$\sqrt{kq}$:
+          $$\begin{aligned}\sqrt q\,b_L-\sqrt k\,b_R&=\sqrt k\,a_R-\sqrt q\,a_L,\\ \sqrt k\,b_L+\sqrt q\,b_R&=\sqrt k\,a_L+\sqrt q\,a_R.\end{aligned}$$
+          כדי לבודד את $b_L$, כופלים את הראשונה ב-$\sqrt q$, את השנייה ב-$\sqrt k$, ומחברים (האיברים של $b_R$ מתקזזים):
+          $$(k+q)b_L=(k-q)a_L+2\sqrt{kq}\,a_R.$$
+          כדי לבודד את $b_R$, כופלים את השנייה ב-$\sqrt q$, מחסרים ממנה את הראשונה כפול $\sqrt k$:
+          $$(k+q)b_R=2\sqrt{kq}\,a_L+(q-k)a_R.$$
+          לכן
+          $$S=\frac{1}{k+q}\begin{pmatrix}k-q&2\sqrt{kq}\\ 2\sqrt{kq}&q-k\end{pmatrix}=\begin{pmatrix}r_L&\sqrt T\\ \sqrt T&r_R\end{pmatrix},$$
+          כאשר $r_L=\frac{k-q}{k+q}$, $r_R=-r_L$ (דוגמה 3 בשיעור), והאיברים החוץ-אלכסוניים שווים ל-$\sqrt{\frac{q}{k}}t_L=\sqrt{\frac{k}{q}}t_R=\sqrt T$.
+      - kind: computation
+        text: >-
+          (ג) $S$ ממשית וסימטרית ($S^\dagger=S$), ולכן
+          $$\begin{aligned}S^\dagger S&=S^2=\frac{1}{(k+q)^2}\begin{pmatrix}(k-q)^2+4kq&2\sqrt{kq}(k-q+q-k)\\ 2\sqrt{kq}(k-q+q-k)&4kq+(q-k)^2\end{pmatrix}\\&=\frac{1}{(k+q)^2}\begin{pmatrix}(k+q)^2&0\\ 0&(k+q)^2\end{pmatrix}=\begin{pmatrix}1&0\\ 0&1\end{pmatrix}.\end{aligned}$$
+          אם $\mathbf{a}=\begin{pmatrix}a_L\\ a_R\end{pmatrix}$ ו-$\mathbf{b}=S\mathbf{a}$, אז
+          $$|b_L|^2+|b_R|^2=\mathbf{b}^\dagger\mathbf{b}=\mathbf{a}^\dagger S^\dagger S\mathbf{a}=\mathbf{a}^\dagger\mathbf{a}=|a_L|^2+|a_R|^2$$
+          לכל $\mathbf{a}$ — כלומר שימור ההסתברות בכל פגיעה דו-צדדית שקול בדיוק לאוניטריות של $S$.
+      - kind: check
+        text: >-
+          לפגיעה משמאל בלבד ($a_L=1,a_R=0$): $b_L=r_L$ ו-$b_R=\sqrt T$, ולכן $|b_L|^2=R$ ו-$|b_R|^2=T$. בנוסף
+          $\det S=\frac{-(k-q)^2-4kq}{(k+q)^2}=-1$ ($|\det S|=1$, כנדרש ממטריצה אוניטרית).
+      - kind: result
+        text: >-
+          $S=\frac{1}{k+q}\begin{pmatrix}k-q&2\sqrt{kq}\\ 2\sqrt{kq}&q-k\end{pmatrix}=\begin{pmatrix}r_L&\sqrt T\\ \sqrt T&-r_L\end{pmatrix}$;
+          $S^\dagger S=\hat 1$ מבטיחה $|b_L|^2+|b_R|^2=|a_L|^2+|a_R|^2$ לכל פגיעה משני הצדדים.
+
+challenge:
+  - id: W-6.2-c1
+    stars: 1
+    objectives: [OBJ-6.2-2, OBJ-6.2-3]
+    prompt: >-
+      **החזרת חבילת גלים ממדרגת פוטנציאל והשהיית ההחזרה (השהיית ויגנר).**
+      חבילת גלים פוגעת משמאל במדרגה $V(x)=0$ ($x<0$), $V(x)=V_0>0$ ($x>0$). כל רכיבי התנע של החבילה בעלי אנרגיה
+      $E(k)=\frac{\hbar^2k^2}{2m}<V_0$, כלומר $0<k<\hat k$ עם $\hat k=\frac{\sqrt{2mV_0}}{\hbar}$:
+      $$\Psi_{\mathrm{inc}}(x,t)=\sqrt a\int_0^{\hat k}dk\,\Phi(k)\,e^{ikx-iE(k)t/\hbar}\qquad(x<0),$$
+      כאשר $a=\frac{\hbar}{\sqrt{mV_0}}$ (בעל ממדי אורך) ו-$\Phi(k)=e^{-\beta^2a^2(k-k_0)^2}$ פונקציה ממשית מרוכזת סביב
+      $0<k_0<\hat k$ ($\beta>0$). עוברים למשתנים חסרי ממדים $K=ka$, $u=\frac{x}{a}$, $\tau=\frac{V_0t}{\hbar}$ (וגם $K_0=k_0a$).
+
+      (א) כתבו את החבילה המוחזרת $\Psi_{\mathrm{ref}}(x,t)$ (עבור $x<0$) כאינטגרל בעזרת הסחת הפאזה $\varphi(E)=-2\arctan\frac{\kappa}{k}$
+      של תוצאה 6.2.2, והראו שמשתני האורך והזמן מקיימים $E(k)=\frac12V_0K^2$, $\hat K=\hat k a=\sqrt 2$, ושמהירות החבורה
+      חסרת הממדים של החבילה הנכנסת היא $\frac{du}{d\tau}=K_0$.
+
+      (ב) בקירוב שהגאוסיאן $|\Phi(K)|^2=e^{-2\beta^2(K-K_0)^2}$ כמעט שלם בתוך $[0,\sqrt 2]$, מצאו את $\Delta K$ בעזרת $\beta$,
+      ואת הערך המינימלי האפשרי של $\Delta u$ לפי עקרון אי-הוודאות $\Delta u\,\Delta K\ge\frac12$.
+
+      (ג) בטאו את $w(K)=-r(K)$ (שמסמנים גם $e^{2i\delta(E)}$, כך ש-$r=-w(K)$) בצורה מפורשת כפונקציה של $K$ בלבד,
+      ובטאו את הפונקציה הכוללת $a^{1/2}\Psi(u,\tau)$ ב-$u<0$ כאינטגרל על $K\in[0,\sqrt 2]$.
+
+      (ד) מתנאי הפאזה הסטציונרית של החבילה המוחזרת (איפוס הנגזרת לפי $k$ של הפאזה הכוללת $\Theta(k)=-kx+\varphi(E(k))-\frac{E(k)}{\hbar}t$
+      ב-$k=k_0$), הראו שמרכז החבילה המוחזרת נע כ-$x_{\mathrm{peak}}(t)=-v_g(t-\Delta t)$, עם השהיית זמן חיובית
+      $$\Delta t=\hbar\frac{d\varphi}{dE}\Big|_{E_0}=\frac{\hbar}{\sqrt{E_0(V_0-E_0)}}=\frac{2m}{\hbar k_0\kappa_0}.$$
+      העבירו תוצאה זו לזמן חסר הממדים $\Delta\tau$ בעזרת $K_0$, וחשבו את $\Delta K$, $\Delta u$ ו-$\Delta\tau$ עבור
+      $\beta=4$ ו-$K_0=1$. מהי ההזזה המרחבית $v_g\Delta t$ ביחס לאורך הדעיכה $\frac{1}{\kappa_0}$?
+    answer: >-
+      (א) $E(k)=\frac12V_0K^2$, $\hat K=\sqrt 2$, $\frac{du}{d\tau}=K_0$. (ב) $\Delta K=\frac{1}{2\beta}$, $\Delta u_{\min}=\beta$.
+      (ג) $w(K)=1-K^2+iK\sqrt{2-K^2}$. (ד) $\Delta\tau=\frac{2}{K_0\sqrt{2-K_0^2}}$; ב-$\beta=4,K_0=1$: $\Delta K=\frac18$,
+      $\Delta u=4$, $\Delta\tau=2$; $v_g\Delta t=\frac{2}{\kappa_0}$.
+    solution:
+      - kind: idea
+        text: >-
+          כל רכיב מונוכרומטי $e^{ikx}$ מוחזר עם המקדם $r(k)=e^{i\varphi(E(k))}$ מתוצאה 6.2.2; סופרפוזיציה בונה את החבילה
+          המוחזרת. התלות של $\varphi$ באנרגיה מוסיפה לפאזה שיפוע בזמן — וכך מרכז החבילה המוחזרת מתעכב ביציאה כאילו החלקיק
+          "שהה" זמן $\Delta t$ בתחום האסור.
+      - kind: computation
+        text: >-
+          (א) כל מצב עצמי עם $k<\hat k$ מקיים $\psi_k(x<0)=e^{ikx}+e^{i\varphi(E(k))}e^{-ikx}$, ולכן החבילה המוחזרת היא
+          $$\Psi_{\mathrm{ref}}(x,t)=\sqrt a\int_0^{\hat k}dk\,\Phi(k)\,e^{-ikx+i\varphi(E(k))-iE(k)t/\hbar}.$$
+          מציבים $k=\frac{K}{a}$ ו-$a^2=\frac{\hbar^2}{mV_0}$:
+          $$E(k)=\frac{\hbar^2K^2}{2ma^2}=\frac12V_0K^2,\qquad \hat K=\hat k a=\frac{\sqrt{2mV_0}}{\hbar}\cdot\frac{\hbar}{\sqrt{mV_0}}=\sqrt 2.$$
+          מהירות החבורה הפיסיקלית היא $v_g=\frac{\hbar k_0}{m}$ (תוצאה 4.3.4), ולכן במשתנים חסרי ממדים:
+          $$\frac{du}{d\tau}=\frac{1}{a}\frac{\hbar}{V_0}v_g=\frac{\sqrt{mV_0}}{\hbar}\cdot\frac{\hbar}{V_0}\cdot\frac{\hbar K_0}{ma}=\frac{\hbar K_0}{a\sqrt{mV_0}}=K_0.$$
+      - kind: computation
+        text: >-
+          (ב) יחס אי-הוודאות $\Delta x\,\Delta p\ge\frac\hbar 2$ (מסקנה 4.2.5) הוא $\Delta x\,\Delta k\ge\frac12$; כיוון
+          ש-$x=au$ ו-$k=\frac{K}{a}$, ה-$a$ מצטמצם ומקבלים $\Delta u\,\Delta K\ge\frac12$.
+          צפיפות ההסתברות הגאוסית היא $|\Phi(K)|^2=e^{-2\beta^2(K-K_0)^2}$, ובהשוואה לצורה התקנית $e^{-(K-K_0)^2/(2(\Delta K)^2)}$
+          קוראים $2(\Delta K)^2=\frac{1}{2\beta^2}$, כלומר $\Delta K=\frac{1}{2\beta}$. לכן המינימום של $\Delta u$ (המושג
+          עבור גאוסיאן בלי פאזה מרחבית) הוא $\Delta u_{\min}=\frac{1}{2\Delta K}=\beta$.
+      - kind: computation
+        text: >-
+          (ג) מתוצאה 6.2.2, $r(k)=\frac{k-i\kappa}{k+i\kappa}$. במשתנים חסרי ממדים $ka=K$ ו-$\kappa a=\sqrt{\hat K^2-K^2}=\sqrt{2-K^2}$,
+          ו-$K^2+(\kappa a)^2=2$. לכן
+          $$\begin{aligned}w(K)=-r(K)&=\frac{i\sqrt{2-K^2}-K}{K+i\sqrt{2-K^2}}\cdot\frac{K-i\sqrt{2-K^2}}{K-i\sqrt{2-K^2}}\\&=\frac{(2-K^2)-K^2+2iK\sqrt{2-K^2}}{2}\\&=1-K^2+iK\sqrt{2-K^2}.\end{aligned}$$
+          מציבים $dk=\frac{dK}{a}$, $kx=Ku$, $\frac{E(k)t}{\hbar}=\frac12K^2\tau$ ו-$r=-w(K)$ בסכום $\Psi=\Psi_{\mathrm{inc}}+\Psi_{\mathrm{ref}}$:
+          $$a^{1/2}\Psi(u,\tau)=\int_0^{\sqrt 2}dK\,e^{-\beta^2(K-K_0)^2}e^{-\frac{i}{2}K^2\tau}\left(e^{iKu}-e^{-iKu}w(K)\right).$$
+      - kind: computation
+        text: >-
+          (ד) הפאזה של האינטגרנד המוחזר היא $\Theta(k)=-kx+\varphi(E(k))-\frac{E(k)}{\hbar}t$. גוזרים לפי $k$ ב-$k_0$
+          (בעזרת $\frac{dE}{dk}\big|_{k_0}=\hbar v_g$) ומשווים לאפס:
+          $$-x+\hbar v_g\frac{d\varphi}{dE}\Big|_{E_0}-v_g t=0\implies x_{\mathrm{peak}}(t)=-v_g\left(t-\hbar\frac{d\varphi}{dE}\Big|_{E_0}\right).$$
+          לכן ההשהיה היא $\Delta t=+\hbar\frac{d\varphi}{dE}\big|_{E_0}$. גוזרים את $\varphi(E)=-2\arctan\sqrt{\frac{V_0-E}{E}}$:
+          $$\begin{aligned}\frac{d\varphi}{dE}&=\frac{-2}{1+\frac{V_0-E}{E}}\cdot\frac{1}{2\sqrt{\frac{V_0-E}{E}}}\cdot\left(-\frac{V_0}{E^2}\right)\\&=\frac{-2E}{V_0}\cdot\frac{-V_0}{2E\sqrt{E(V_0-E)}}=\frac{1}{\sqrt{E(V_0-E)}}.\end{aligned}$$
+          לכן $\Delta t=\frac{\hbar}{\sqrt{E_0(V_0-E_0)}}>0$, וכיוון ש-$\sqrt{E_0(V_0-E_0)}=\frac{\hbar^2k_0\kappa_0}{2m}$, מקבלים
+          $\Delta t=\frac{2m}{\hbar k_0\kappa_0}$. בזמן חסר הממדים (עם $E_0=\frac12V_0K_0^2$):
+          $$\Delta\tau=\frac{V_0}{\hbar}\Delta t=\frac{V_0}{\sqrt{\frac12V_0K_0^2\cdot V_0\left(1-\frac12K_0^2\right)}}=\frac{2}{K_0\sqrt{2-K_0^2}}.$$
+          עבור $\beta=4$ ו-$K_0=1$: $\Delta K=\frac18=0.125$, $\Delta u=4$, ו-$\Delta\tau=\frac{2}{1\cdot\sqrt 1}=2$.
+          ההזזה המרחבית היא $v_g\Delta t=\frac{\hbar k_0}{m}\cdot\frac{2m}{\hbar k_0\kappa_0}=\frac{2}{\kappa_0}$: החבילה
+          המוחזרת מתעכבת כאילו נסעה מרחק $\frac{1}{\kappa_0}$ (אורך דעיכת המשרעת) הלוך ו-$\frac{1}{\kappa_0}$ חזור לתוך
+          התחום האסור!
+      - kind: check
+        text: >-
+          גבולות של $\Delta t$: בקיר אינסופי ($V_0\to\infty$, $\kappa_0\to\infty$) מקבלים $\Delta t\to 0$ (החזרה מיידית, בלי
+          חדירה). ליד הסף ($E_0\to V_0^-$, $\kappa_0\to 0$) מקבלים $\Delta t\to\infty$ (החלקיק "מתמהמה" עמוק בתוך הזנב
+          הארוך). ו-$|w(K)|^2=(1-K^2)^2+K^2(2-K^2)=1-2K^2+K^4+2K^2-K^4=1$, כנדרש.
+      - kind: result
+        text: >-
+          $E=\frac12V_0K^2$, $\hat K=\sqrt 2$, $\frac{du}{d\tau}=K_0$; $\Delta K=\frac{1}{2\beta}$, $\Delta u_{\min}=\beta$;
+          $w(K)=1-K^2+iK\sqrt{2-K^2}$; $\Delta t=\frac{2m}{\hbar k_0\kappa_0}$, $\Delta\tau=\frac{2}{K_0\sqrt{2-K_0^2}}$
+          ($\Delta\tau=2$ ב-$K_0=1$), ו-$v_g\Delta t=\frac{2}{\kappa_0}$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 8'
+      year: 2016
+      problem: 'Problem 4 (Reflection of a wavepacket off a step potential)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/67574eeda2314554048c13a823b23d7a_MIT8_04S16_ps8_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.2-c2
+    stars: 2
+    objectives: [OBJ-6.2-1, OBJ-6.2-3]
+    prompt: >-
+      **מדרגה כפולה לא-סימטרית (וציפוי אנטי-רפלקטיבי).**
+      חלקיק במסה $m$ ובאנרגיה $E>\max(0,V_0,V_1)$ פוגע משמאל בפוטנציאל מדרגה לא-סימטרי בשלושה תחומים:
+      $$V(x)=\begin{cases}0, & x<0,\\ V_0, & 0\le x\le a,\\ V_1, & x>a.\end{cases}$$
+      נסמן $k_0=\frac{\sqrt{2mE}}{\hbar}$, $k_1=\frac{\sqrt{2m(E-V_0)}}{\hbar}$ ו-$k_2=\frac{\sqrt{2m(E-V_1)}}{\hbar}$.
+
+      (א) כתבו את צורת פונקציית הגל בשלושת התחומים עבור פגיעה משמאל (במשרעת נכנסת $1$).
+
+      (ב) רשמו את ארבעת תנאי ההתאמה ב-$x=0$ וב-$x=a$.
+
+      (ג) השתמשו בכך שזרם ההסתברות $j(x)=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*\psi'\right)$ אחיד במרחב (מסקנה 6.1.3)
+      כדי לקשור בין מקדמי ההחזרה והמעבר $R$ ו-$T$.
+
+      (ד) גזרו ביטוי סגור ומדויק למקדם המעבר $T$ בעזרת $k_0,k_1,k_2$ ו-$a$. בדקו שלושה מקרים: (1) הגבול $a\to 0$;
+      (2) המקרה $V_1=0$ ($k_2=k_0$); (3) מתי מתקבל מעבר מלא $T=1$ עבור $k_2\ne k_0$ (ציפוי רבע-אורך-גל באופטיקה)?
+    answer: >-
+      (ג) $R+T=1$ עם $R=|B|^2$ ו-$T=\frac{k_2}{k_0}|F|^2$.
+      (ד) $T=\frac{4k_0k_1^2k_2}{k_1^2(k_0+k_2)^2\cos^2(k_1a)+(k_1^2+k_0k_2)^2\sin^2(k_1a)}$; מעבר מלא $T=1$ מתקבל כש-$k_1a=\left(n+\frac12\right)\pi$
+      וגם $k_1=\sqrt{k_0k_2}$.
+    solution:
+      - kind: idea
+        text: >-
+          ארבעת תנאי ההתאמה ב-$x=0$ וב-$x=a$ הם מערכת לינארית לארבעה נעלמים ($B,C,D,F$). פותרים "אחורה" מ-$x=a$ אל
+          $x=0$: מביעים את $C,D$ בעזרת $F$, ואז מציבים ב-$x=0$ כדי למצוא את $\frac{1}{F}$ וממנו את $T=\frac{k_2}{k_0}|F|^2$.
+      - kind: step
+        text: >-
+          (א) כיוון ש-$E>\max(0,V_0,V_1)$, שלושת מספרי הגל $k_0,k_1,k_2$ ממשיים וחיוביים. בפגיעה משמאל אין גל נכנס
+          מימין ב-$x>a$:
+          $$\psi(x)=\begin{cases}e^{ik_0x}+Be^{-ik_0x}, & x<0,\\ Ce^{ik_1x}+De^{-ik_1x}, & 0\le x\le a,\\ Fe^{ik_2x}, & x>a.\end{cases}$$
+      - kind: step
+        text: >-
+          (ב) קפיצות הפוטנציאל סופיות, ולכן $\psi$ ו-$\psi'$ רציפות ב-$x=0$ וב-$x=a$ (טענה 5.1.2):
+          ב-$x=0$:
+          $$1+B=C+D,\qquad ik_0(1-B)=ik_1(C-D).$$
+          ב-$x=a$:
+          $$\begin{aligned}Ce^{ik_1a}+De^{-ik_1a}&=Fe^{ik_2a},\\ ik_1\left(Ce^{ik_1a}-De^{-ik_1a}\right)&=ik_2Fe^{ik_2a}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ג) לפי טענה 6.1.4 (א) ו-(ג), ב-$x<0$ הזרם הוא $j_L=\frac{\hbar k_0}{m}(1-|B|^2)$ וב-$x>a$ הוא
+          $j_R=\frac{\hbar k_2}{m}|F|^2$. כיוון שהזרם אחיד ($j_L=j_R$), מחלקים ב-$j_{\mathrm{inc}}=\frac{\hbar k_0}{m}$:
+          $$1-|B|^2=\frac{k_2}{k_0}|F|^2\implies R+T=1,$$
+          כאשר $R=|B|^2$ ו-$T=\frac{k_2}{k_0}|F|^2$.
+      - kind: computation
+        text: >-
+          (ד) **שלב 1: חילוץ $C,D$ מ-$x=a$.** מחלקים את משוואת הנגזרת ב-$x=a$ ב-$ik_1$:
+          $$Ce^{ik_1a}-De^{-ik_1a}=\frac{k_2}{k_1}Fe^{ik_2a}.$$
+          מחברים ומחסרים עם $Ce^{ik_1a}+De^{-ik_1a}=Fe^{ik_2a}$:
+          $$C=\frac{F}{2}e^{i(k_2-k_1)a}\left(1+\frac{k_2}{k_1}\right),\qquad D=\frac{F}{2}e^{i(k_2+k_1)a}\left(1-\frac{k_2}{k_1}\right).$$
+          **שלב 2: חישוב $C+D$ ו-$C-D$ והצבה ב-$x=0$.** בעזרת $e^{-ik_1a}=\cos(k_1a)-i\sin(k_1a)$ ו-$e^{ik_1a}=\cos(k_1a)+i\sin(k_1a)$:
+          $$\begin{aligned}C+D&=Fe^{ik_2a}\left(\cos(k_1a)-i\frac{k_2}{k_1}\sin(k_1a)\right),\\ C-D&=Fe^{ik_2a}\left(\frac{k_2}{k_1}\cos(k_1a)-i\sin(k_1a)\right).\end{aligned}$$
+          ממשוואות $x=0$ מחלצים $2=(1+B)+(1-B)=(C+D)+\frac{k_1}{k_0}(C-D)$:
+          $$\frac{2}{Fe^{ik_2a}}=\left(1+\frac{k_2}{k_0}\right)\cos(k_1a)-i\left(\frac{k_2}{k_1}+\frac{k_1}{k_0}\right)\sin(k_1a).$$
+          **שלב 3: חישוב $T$.** לוקחים ערך מוחלט בריבוע ומציבים ב-$T=\frac{k_2}{k_0}|F|^2$:
+          $$\begin{aligned}\frac{1}{T}&=\frac{k_0}{4k_2}\left[\left(1+\frac{k_2}{k_0}\right)^2\cos^2(k_1a)+\left(\frac{k_2}{k_1}+\frac{k_1}{k_0}\right)^2\sin^2(k_1a)\right]\\&=\frac{k_1^2(k_0+k_2)^2\cos^2(k_1a)+(k_1^2+k_0k_2)^2\sin^2(k_1a)}{4k_0k_1^2k_2}.\end{aligned}$$
+          הפיכה נותנת את הנוסחה הסגורה ל-$T$.
+      - kind: step
+        text: >-
+          **בדיקת שלושת המקרים:**
+          (1) **$a\to 0$:** $\cos(0)=1$, $\sin(0)=0$, ו-$k_1^2$ מצטמצם: $T\to\frac{4k_0k_2}{(k_0+k_2)^2}$ — בדיוק תוצאה 6.2.1
+          למדרגה ישירה מ-$0$ ל-$V_1$!
+          (2) **$V_1=0$ ($k_2=k_0$):** בעזרת $\cos^2+\sin^2=1$ מקבלים
+          $$T=\frac{4k_0^2k_1^2}{4k_0^2k_1^2+(k_0^2-k_1^2)^2\sin^2(k_1a)}=\left[1+\frac{(k_0^2-k_1^2)^2}{4k_0^2k_1^2}\sin^2(k_1a)\right]^{-1},$$
+          שזו נוסחת המעבר מעל מחסום מלבני (שנפגוש בשיעור 6.3, תוצאה 6.3.2 (א)).
+          (3) **מעבר מלא $T=1$ כש-$k_2\ne k_0$:** כיוון ש-$(k_0+k_2)^2\ge 4k_0k_2$ (שוויון רק אם $k_0=k_2$) ו-$(k_1^2+k_0k_2)^2\ge 4k_0k_1^2k_2$
+          (שוויון רק אם $k_1^2=k_0k_2$), ניתן להגיע ל-$\frac{1}{T}=1$ רק אם **בו-זמנית** המקדם של $\cos^2$ נעלם ($\cos(k_1a)=0$,
+          כלומר $k_1a=\left(n+\frac12\right)\pi$, שכבה בעובי אי-זוגי של רבעי אורך גל) וגם $k_1=\sqrt{k_0k_2}$ (הממוצע ההנדסי;
+          מכאן ש-$k_1$ חייב להיות בין $k_0$ ל-$k_2$, כלומר $V_0$ נמצא בין $0$ ל-$V_1$ — מדרגה דו-שלבית עולה $0<V_0<V_1$ או
+          יורדת $V_1<V_0<0$)!
+          באופטיקה ($n\propto k$) זהו בדיוק תנאי הציפוי האנטי-רפלקטיבי: $n_1=\sqrt{n_0n_2}$ ועובי $\frac{\lambda_1}{4}$.
+      - kind: check
+        text: >-
+          הביטוי ל-$T$ סימטרי תחת החלפת $k_0\leftrightarrow k_2$ (היפוך כיוון הפגיעה) וחסר ממדים. וכש-$k_1=\sqrt{k_0k_2}$
+          ו-$k_1a=\frac\pi 2$, שני הגלים המוחזרים מ-$x=0$ ומ-$x=a$ בעלי אותה משרעת ובפאזה הפוכה ($2k_1a=\pi$) ולכן מבטלים
+          זה את זה במדויק.
+      - kind: result
+        text: >-
+          $T=\frac{4k_0k_1^2k_2}{k_1^2(k_0+k_2)^2\cos^2(k_1a)+(k_1^2+k_0k_2)^2\sin^2(k_1a)}$; $a\to 0$ משחזר מדרגה יחידה, $V_1=0$
+          נותן מחסום מעל הגובה, ו-$T=1$ מתקבל ב-$k_1=\sqrt{k_0k_2}$ וב-$k_1a=\left(n+\frac12\right)\pi$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2024
+      problem: 'Spring 2024, Problem 1 (Step potential)'
+      url: 'https://www.ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMSpring2024.pdf'
+      verified: '2026-12-10'
+      adapted: true

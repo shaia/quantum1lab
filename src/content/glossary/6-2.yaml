@@ -21,7 +21,7 @@
   en: phase shift on reflection
   symbol: 'r=e^{i\varphi}'
   definition: >-
-    הפאזה $\varphi$ של מקדם ההחזרה $r$ בהחזרה מלאה. במדרגה עם $E<V_0$: $r=\frac{k-i\kappa}{k+i\kappa}$, ולכן
-    $\varphi=-2\arctan\frac{\kappa}{k}$, בין $0$ ל-$-\pi$; בגבול קיר אינסופי $\varphi\to-\pi$ ו-$r\to-1$.
+    הפאזה $\varphi$ של משרעת ההחזרה $r$ בהחזרה מלאה. במדרגה עם $E<V_0$: $r=\frac{k-i\kappa}{k+i\kappa}$, ולכן
+    $\varphi=-2\arctan\frac{\kappa}{k}$, בתחום $(-\pi,0)$; בגבול קיר אינסופי $\varphi\to-\pi$ ו-$r\to-1$.
   reject: []
   lesson: '6.2'

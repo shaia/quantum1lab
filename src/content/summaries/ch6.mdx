@@ -1,0 +1,251 @@
+---
+chapter: 6
+title: 'סיכום פרק 6: חלקיק במימד אחד: פיזור ומנהור'
+---
+
+## הרעיון הגדול
+
+בפרק 5 פתחנו את המשוואה הסטציונרית במימד אחד לאנרגיות נמוכות, שבהן החלקיק כלוא והספקטרום בדיד. בפרק 6 עוברים אל הספקטרום הרציף (תוצאה 5.1.4): האנרגיה $E$ חופשית מעל הפוטנציאל באינסוף, פונקציית הגל אינה דועכת ואינה ניתנת לנרמול, ובמקום לשאול "אילו אנרגיות מותרות?" שואלים: **כשחלקיקים זורמים לעבר פוטנציאל משמאל, איזה שבר מוחזר ואיזה שבר עובר?**
+
+הכלי שמאפשר לענות על השאלה הזו בלי נרמול הוא **זרם ההסתברות** $j(x,t)=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*\psi'\right)$ (הגדרה 6.1.1). ממשוואת שרדינגר עם פוטנציאל ממשי נובעת **משוואת הרציפות** $\partial_t\rho+\partial_xj=0$ (משפט 6.1.2): הסתברות אינה נוצרת ואינה נעלמת אלא זורמת ברציפות. במצב פיזור סטציונרי $\partial_t\rho=0$, ולכן $\partial_xj=0$ — **הזרם קבוע בכל נקודה**, גם משמאל לפוטנציאל, גם בתוכו וגם מימינו (מסקנה 6.1.3). ההשוואה בין הזרם משמאל לזרם מימין נותנת מיד את חוק השימור האוניברסלי $R+T=1$ (תוצאה 6.1.6), ובתנאי שמגדירים את $R$ ו-$T$ **כיחסי זרמים** ולא כיחסי ריבועי משרעות: כשהמהירות משתנה במעבר, $T=\frac{q}{k}|t|^2$ מכיל את יחס המהירויות.
+
+ארבעת המודלים של הפרק חושפים תופעות שאין להן אח ורע במכניקה הקלאסית — וכולן נובעות מתנאי ההתאמה של $\psi$ ו-$\psi'$ ומאופי הגל של האמפליטודה:
+
+- **מדרגת הפוטנציאל** (שיעור 6.2): גם באנרגיה **מעל** המדרגה (וגם במדרגה **יורדת**) יש החזרה, $R=\left(\frac{k-q}{k+q}\right)^2>0$, בדיוק כמו החזרת אור ממשטח זכוכית — ובמדרגה חדה היא אינה תלויה ב-$\hbar$. **מתחת** למדרגה ההחזרה מלאה ($R=1, T=0$) אף שפונקציית הגל חודרת לזנב דועך $Ce^{-\kappa x}$, ונוספת הסחת פאזה $\varphi=-2\arctan\frac{\kappa}{k}$.
+- **מחסום הפוטנציאל ומנהור** (שיעור 6.3): כשהאזור האסור סופי ($0<x<a$), שני האקספוננטים $Ce^{-\kappa x}+De^{\kappa x}$ נשארים יחד ונושאים זרם **קבוע** $j=\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)$ עד לצד השני — החלקיק עובר במנהור בלי לאבד אנרגיה, בהסתברות שדועכת אקספוננציאלית ברוחב ובשורש המסה ($T\propto e^{-2\kappa a}$ כש-$\kappa a\gg1$). על כך נשענים מיקרוסקופ המנהור הסורק ופליטת שדה.
+- **דלתא, בור מלבני, תהודות ומטריצת העברה** (שיעור 6.4): גם בור מושך מחזיר (לדלתא, $T$ של בור ושל מחסום באותו $|\alpha|$ זהים!), אבל בבור מלבני ההחזרות משתי השפות מתבטלות בהתאבכות הורסת כאשר $2qa=n\pi$, ומתקבל מעבר מלא ($T=1$) — המנגנון של אפקט רמזאואר. כשמחברים רכיבים זה אחר זה, **מטריצת ההעברה** $M=M_2M_1$ הופכת את המערכת למכפלת מטריצות $2\times2$, וחושפת **מנהור תהודתי**: שני מחסומים שמעבירים מעט כל אחד לבדו יכולים להגיע יחד ל-$T=1$!
+
+| השיעור | השאלה | הכלי המרכזי |
+|---|---|---|
+| 6.1 זרם ההסתברות ומשוואת הרציפות | איך מודדים שטף הסתברות במצב שאינו ניתן לנרמול, ומדוע $R+T=1$ | הגדרה 6.1.1, משוואת הרציפות (משפט 6.1.2), זרם קבוע בסטציונרי (מסקנה 6.1.3), טענה 6.1.4, תוצאה 6.1.6 |
+| 6.2 מדרגת פוטנציאל | מה קורה בפגיעה בקפיצה חדה של הפוטנציאל, מעליה ומתחתיה | תוצאה 6.2.1 (מעל ומדרגה יורדת), תוצאה 6.2.2 (החזרה מלאה והסחת פאזה), תוצאה 6.2.3 (גבול קלאסי ואופטיקה) |
+| 6.3 מחסום פוטנציאל ומנהור | איך חלקיק עובר דרך אזור אסור סופי, ובמה תלוי מקדם המנהור | תוצאה 6.3.1 (מנהור מדויק), תוצאה 6.3.2 (מעל המחסום ובשפתו), תוצאה 6.3.3 (מחסום רחב), STM ופליטת שדה |
+| 6.4 פיזור מבור ומדלתא; תהודות | איך מחשבים פיזור מבור ומדלתא, ומתי שתי הפרעות מתאבכות ל-$T=1$ | תוצאה 6.4.1 (דלתא), תוצאה 6.4.2 (בור ורמזאואר), מטריצת העברה (הגדרה 6.4.3, טענה 6.4.4), מנהור תהודתי (תוצאה 6.4.5) |
+
+## מה חייבים לזכור
+
+### זרם ההסתברות ומשוואת הרציפות (<LessonLink id="6.1">שיעור 6.1</LessonLink>)
+
+- **הגדרה 6.1.1 (זרם ההסתברות):** לפונקציית גל $\psi(x,t)$ של חלקיק במסה $m$,
+
+  $$
+  \begin{aligned}
+  j(x,t)&=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*\partial_x\psi\right)\\
+  &=\frac{\hbar}{2mi}\left(\psi^*\psi'-\psi\,\psi^{*\prime}\right)\\
+  &=\frac{1}{m}\,\mathrm{Re}\!\left(\psi^*\hat p\,\psi\right).
+  \end{aligned}
+  $$
+
+  יחידות במימד אחד: $\mathrm{s}^{-1}$. בכתיב קוטבי $\psi=Ae^{iS/\hbar}$ ($A,S$ ממשיים): $j=\frac{1}{m}A^2\partial_xS$, כלומר זרם דורש שיפוע מרחבי של הפאזה, לא רק צפיפות שונה מאפס. $\mathrm{Re}(\psi^*\psi')=\frac12\partial_x\rho$ אינה זרם (<LessonLink id="6.1" anchor="current-def">הגדרה 6.1.1</LessonLink>).
+- **משפט 6.1.2 (משוואת הרציפות):** אם $\psi$ פותרת את משוואת שרדינגר עם פוטנציאל **ממשי** $V(x)$ ו-$\rho=|\psi|^2$, אז
+
+  $$
+  \partial_t\rho+\partial_xj=0.
+  $$
+
+  בצורה אינטגרלית על קטע $[a,b]$: $\frac{d}{dt}\int_a^b\rho\,dx=j(a,t)-j(b,t)$ (מה שנכנס משמאל פחות מה שיוצא מימין). למצב מנורמל ($j\to0$ ב-$\pm\infty$) מתקבל שימור הנורמה הגלובלי (שיעור 3.4). **דוגמה נגדית:** בפוטנציאל מרוכב $V-i\Gamma$ ($\Gamma>0$, המילטוניאן לא הרמיטי) מקבלים $\partial_t\rho+\partial_xj=-\frac{2\Gamma}{\hbar}\rho$, וההסתברות הכוללת דועכת כמו $e^{-2\Gamma t/\hbar}$ (<LessonLink id="6.1" anchor="continuity">משפט 6.1.2</LessonLink>, <LessonLink id="6.1" anchor="continuity-integral">צורה אינטגרלית</LessonLink>).
+- **מסקנה 6.1.3 (זרם במצב סטציונרי):** במצב סטציונרי $\Psi(x,t)=\psi(x)e^{-iEt/\hbar}$ מתקיים $\partial_t\rho=0$, ולכן $\partial_xj=0$: הזרם **קבוע במקום** (ולא בהכרח אפס!). בכל מצב קשור ($\psi\to0$ ב-$\pm\infty$) הקבוע הוא $0$ (<LessonLink id="6.1" anchor="stationary-current">מסקנה 6.1.3</LessonLink>).
+- **טענה 6.1.4 (חישוב הזרם למצבים בסיסיים):**
+  (א) גל מישורי $\psi=Ae^{ikx}$ ($k$ ממשי): $j=\frac{\hbar k}{m}|A|^2=v_g|A|^2$ — הצפיפות כפול **מהירות החבורה** $\frac{\hbar k}{m}$ (המהירות הקלאסית), ולא מהירות הפאזה $\frac{\hbar k}{2m}$.
+  (ב) פונקציה ממשית עד פאזה גלובלית $\psi(x,t)=e^{i\alpha(t)}\phi(x)$ ($\phi$ ממשית), ובפרט גל עומד $A\cos kx$ או $A\sin kx$: $j=0$ בכל מקום.
+  (ג) צירוף גלים נגדיים $\psi=Ae^{ikx}+Be^{-ikx}$ ($k$ ממשי): $j=\frac{\hbar k}{m}\left(|A|^2-|B|^2\right)$ — איברי ההתאבכות מתבטלים בחלק המדומה.
+  (ד) צירוף אקספוננטים באזור אסור $\psi=Ce^{-\kappa x}+De^{\kappa x}$ ($\kappa>0$ ממשי): $j=\frac{2\hbar\kappa}{m}\,\mathrm{Im}(C^*D)$ — קבוע ב-$x$; אפס לאקספוננט יחיד ($D=0$ או $C=0$), ושונה מאפס כששניהם נוכחים עם פאזה יחסית (<LessonLink id="6.1" anchor="plane-current">גל מישורי</LessonLink>, <LessonLink id="6.1" anchor="real-standing">גל עומד</LessonLink>, <LessonLink id="6.1" anchor="counter-waves">גלים נגדיים</LessonLink>, <LessonLink id="6.1" anchor="evanescent-current">אזור אסור</LessonLink>).
+- **הגדרה 6.1.5 ותוצאה 6.1.6 (מקדמי החזרה ומעבר, $R+T=1$):** במצב פיזור הפוגע משמאל ($\psi=e^{ikx}+re^{-ikx}$ משמאל, $\psi=te^{iqx}$ מימין כש-$E>V_R$ או $Ce^{-\kappa x}$ כש-$E<V_R$),
+
+  $$
+  R=\frac{|j_{\mathrm{ref}}|}{j_{\mathrm{inc}}}=|r|^2,\qquad T=\frac{j_{\mathrm{tr}}}{j_{\mathrm{inc}}}=\begin{cases}\frac{q}{k}|t|^2,&E>V_R,\\0,&E<V_R.\end{cases}
+  $$
+
+  לכל פוטנציאל ממשי קבוע בקצוות מתקיים **$R+T=1$** (וגם רציפות $j$ נשמרת במדרגה סופית ובדלתא). שוויון המשרעות $|r|^2+|t|^2=1$ מתקיים **רק כש-$q=k$** ($V_R=V_L$); כש-$q\ne k$ אפשרי $|t|^2>1$ (<LessonLink id="6.1" anchor="scattering-RT">הגדרה 6.1.5 ותוצאה 6.1.6</LessonLink>).
+
+<Formula tex="j(x,t)=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*\psi'\right),\qquad \partial_t\rho+\partial_xj=0" label="הגדרה 6.1.1 ומשפט 6.1.2: זרם ההסתברות ומשוואת הרציפות" />
+
+<Formula tex="\begin{aligned}j(Ae^{ikx}+Be^{-ikx})&=\frac{\hbar k}{m}\left(|A|^2-|B|^2\right),\\ j(Ce^{-\kappa x}+De^{\kappa x})&=\frac{2\hbar\kappa}{m}\,\mathrm{Im}(C^*D)\end{aligned}" label="טענה 6.1.4 (ג)–(ד): זרם בגלים נגדיים ובאזור אסור" />
+
+<Formula tex="R=|r|^2,\qquad T=\frac{q}{k}|t|^2,\qquad R+T=1" label="הגדרה 6.1.5 ותוצאה 6.1.6: מקדמי החזרה ומעבר (ל-E > V_R)" />
+
+### מדרגת פוטנציאל (<LessonLink id="6.2">שיעור 6.2</LessonLink>)
+
+- **תוצאה 6.2.1 (פיזור מעל מדרגה, $E>\max(0,V_0)$, כולל מדרגה יורדת $V_0<0$):** למדרגה $V=0$ ב-$x<0$ ו-$V=V_0$ ב-$x>0$, עם $k=\frac{\sqrt{2mE}}{\hbar}$ ו-$q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$ (ולכן $\frac{q}{k}=\sqrt{\frac{E-V_0}{E}}$):
+
+  $$
+  \begin{aligned}
+  r&=\frac{k-q}{k+q},\qquad t=\frac{2k}{k+q},\\
+  R&=\left(\frac{k-q}{k+q}\right)^2,\qquad T=\frac{4kq}{(k+q)^2}.
+  \end{aligned}
+  $$
+
+  הנוסחאות סימטריות בהחלפת $k\leftrightarrow q$: גם **מדרגה יורדת** ($V_0<0, q>k$) מחזירה! גבולות: $V_0\to0$ ($q\to k$) נותן $R\to0, T\to1$; $E\to V_0^+$ ($q\to0$) נותן $R\to1, T\to0$; $E\gg|V_0|$ נותן $R\to0$ (<LessonLink id="6.2" anchor="above-step">תוצאה 6.2.1</LessonLink>, <LessonLink id="6.2" anchor="wavenumber-ratio">יחס מספרי הגל</LessonLink>).
+- **תוצאה 6.2.2 (החזרה מלאה מתחת למדרגה והסחת הפאזה, $0<E<V_0$):** עם $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$, הפתרון מימין הוא $\psi=Ce^{-\kappa x}$ (האקספוננט העולה אסור), ולכן $j_{\mathrm{tr}}=0$, **$T=0$ ו-$R=1$ בדיוק** (אין בליעה). המשרעות והפאזה:
+
+  $$
+  \begin{aligned}
+  r&=\frac{k-i\kappa}{k+i\kappa}=e^{i\varphi},\qquad \varphi=-2\arctan\frac{\kappa}{k}\in(-\pi,0),\\
+  C&=\frac{2k}{k+i\kappa},\qquad |\psi(0)|^2=\frac{4k^2}{k^2+\kappa^2}=\frac{4E}{V_0}.
+  \end{aligned}
+  $$
+
+  משמאל נוצר גל עומד $|\psi(x)|^2=4\cos^2\!\left(kx-\frac{\varphi}{2}\right)$; מימין $|\psi(x)|^2=\frac{4E}{V_0}e^{-2\kappa x}$ (אורך דעיכה $\frac{1}{\kappa}$ למשרעת ו-$\frac{1}{2\kappa}$ לצפיפות). גבולות: $E\to V_0^-$ נותן $\varphi\to0, r\to1, |\psi(0)|^2\to4$; $V_0\to\infty$ נותן $\varphi\to-\pi, r\to-1, \psi(0)\to0$ — תנאי השפה של קיר אינסופי בשיעור 5.2 (<LessonLink id="6.2" anchor="below-step">תוצאה 6.2.2</LessonLink>, <LessonLink id="6.2" anchor="phase-shift">הסחת הפאזה</LessonLink>, <LessonLink id="6.2" anchor="decay-length">אורך הדעיכה</LessonLink>).
+- **תוצאה 6.2.3 (הגבול הקלאסי והאנלוגיה האופטית):** (א) במדרגה חדה $R=\left(\frac{\sqrt{E}-\sqrt{E-V_0}}{\sqrt{E}+\sqrt{E-V_0}}\right)^2$ **אינו תלוי ב-$\hbar$**: ההחזרה אינה נעלמת כש-$\hbar\to0$, כי קפיצה חדה קצרה מכל אורך גל. הגבול הקלאסי ($R\to0$) מופיע רק במדרגה חלקה ברוחב $\ell$ כאשר $k\ell\gg1$ וגם $q\ell\gg1$. (ב) המשוואה $\psi''+k(x)^2\psi=0$ זהה למשוואת הלמהולץ לאור בפגיעה ניצבת עם $n\propto k$: $E>V_0$ מקביל להחזרת פרנל, ו-$E<V_0$ להחזרה גמורה פנימית עם גל דועך (<LessonLink id="6.2" anchor="classical-optics">תוצאה 6.2.3</LessonLink>).
+
+<Formula tex="R=\left(\frac{k-q}{k+q}\right)^2,\qquad T=\frac{4kq}{(k+q)^2}\qquad (E>V_0)" label="תוצאה 6.2.1: מדרגת פוטנציאל מעל המדרגה (גם ל-V₀ < 0)" />
+
+<Formula tex="\begin{aligned}r&=e^{i\varphi},\qquad \varphi=-2\arctan\frac{\kappa}{k},\\ |\psi(0)|^2&=\frac{4E}{V_0},\qquad R=1,\ T=0\end{aligned}" label="תוצאה 6.2.2: החזרה מלאה מתחת למדרגה (0 < E < V₀)" />
+
+### מחסום פוטנציאל ומנהור (<LessonLink id="6.3">שיעור 6.3</LessonLink>)
+
+- **תוצאה 6.3.1 (מנהור דרך מחסום מלבני, $0<E<V_0$):** למחסום $V=V_0>0$ על $0<x<a$ ו-$V=0$ בחוץ, עם $k=\frac{\sqrt{2mE}}{\hbar}$ ו-$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$:
+
+  $$
+  \begin{aligned}
+  T&=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}\\
+  &=\left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\right]^{-1}.
+  \end{aligned}
+  $$
+
+  בתוך המחסום משאירים את שני האקספוננטים $Ce^{-\kappa x}+De^{\kappa x}$, והם נושאים זרם קבוע $j=\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)=\frac{\hbar k}{m}T$. מימין למחסום האנרגיה $E$ ומספר הגל $k$ **זהים** לצד השמאלי — החלקיק אינו מאבד אנרגיה במנהור. גבולות: $a\to0\implies T\to1$; $a\to\infty\implies T\to0, R\to1$ (המדרגה של 6.2.2) (<LessonLink id="6.3" anchor="tunnel-formula">תוצאה 6.3.1</LessonLink>).
+- **תוצאה 6.3.2 (מעל המחסום ובשפתו, $E\ge V_0$):** (א) עבור $E>V_0$, עם $q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$,
+
+  $$
+  T=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}\le1,
+  $$
+
+  עם תהודות מעבר מלא ($T=1$) אם ורק אם $qa=n\pi$ ($n=1,2,\dots$). (ב) בדיוק בגובה המחסום $E=V_0$:
+
+  $$
+  T(V_0)=\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1}<1,
+  $$
+
+  ו-$T(E)$ רציפה ב-$E=V_0$ (אין קפיצה כמו בקלאסי) (<LessonLink id="6.3" anchor="above-barrier">תוצאה 6.3.2</LessonLink>).
+- **תוצאה 6.3.3 (קירוב המחסום הרחב והגבוה):** תחת **תנאי התקפות $\kappa a\gg1$** (שמספיק לבדו כי $\frac{V_0^2}{4E(V_0-E)}\ge1$, ונשבר כש-$E\to V_0^-$):
+
+  $$
+  T\approx16\,\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}=\frac{16k^2\kappa^2}{(k^2+\kappa^2)^2}\,e^{-2\kappa a}.
+  $$
+
+  הגורם $2$ במעריך נובע מכך ש-$T$ פרופורציוני לריבוע המשרעת. הכפלת הרוחב $a\to2a$ מכפילה את $T$ ב-$e^{-2\kappa a}$ (ירידה אקספוננציאלית, לא פי $2$). המסה נכנסת דרך $\kappa\propto\sqrt{m}$: לפרוטון המעריך גדול פי $\sqrt{m_p/m_e}\approx42.9$ משל אלקטרון. בתמונת חבילת הגלים (איור 6.3ב), החבילה מתפצלת לחבילה מוחזרת ולחבילה עוברת, תוך שימור נורמה (<LessonLink id="6.3" anchor="wide-barrier">תוצאה 6.3.3</LessonLink>, <LessonLink id="6.3" anchor="width-scaling">תלות ברוחב</LessonLink>, <LessonLink id="6.3" anchor="mass-dependence">תלות במסה</LessonLink>).
+- **יישומים:** (1) **מיקרוסקופ מנהור סורק (STM):** זרם המנהור דרך הרווח $d$ פרופורציוני ל-$e^{-2\kappa d}$ עם $\kappa=\frac{\sqrt{2m_eW}}{\hbar}$; ב-$W\approx4.5\ \mathrm{eV}$ שינוי של $0.1\ \mathrm{nm}$ משנה את הזרם פי כ-$9$, ומכאן הרזולוציה האטומית. (2) **פליטת שדה:** שדה חשמלי חזק $F$ מטה את הפוטנציאל מחוץ למתכת קרה למחסום משולש $V(x)=W-eFx$ ברוחב $d=\frac{W}{eF}$; אלקטרונים עוברים במנהור באנרגיה שלהם, ובהערכה גסה $T\approx e^{-2\bar\kappa d}$ מקבלים $\ln T\propto-\frac{1}{F}$ (<LessonLink id="6.3" anchor="applications">STM ופליטת שדה</LessonLink>).
+
+<Formula tex="\begin{aligned}T_{E<V_0}&=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1},\\ T_{E>V_0}&=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}\end{aligned}" label="תוצאות 6.3.1 ו-6.3.2 (א): מחסום מלבני ברוחב a" />
+
+<Formula tex="\begin{aligned}T(V_0)&=\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1},\\ T_{\kappa a\gg1}&\approx16\,\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}\end{aligned}" label="תוצאות 6.3.2 (ב) ו-6.3.3: בשפת המחסום ובמחסום רחב" />
+
+### פיזור מבור ומדלתא; תהודות ומטריצות העברה (<LessonLink id="6.4">שיעור 6.4</LessonLink>)
+
+- **תוצאה 6.4.1 (פיזור מפוטנציאל דלתא):** עבור $V(x)=-\alpha\,\delta(x)$ ($\alpha>0$ בור, $\alpha<0$ מחסום), $E=\frac{\hbar^2k^2}{2m}>0$, ועם $\beta=\frac{m\alpha}{\hbar^2k}$:
+
+  $$
+  \begin{aligned}
+  t&=\frac{1}{1-i\beta},\qquad r=\frac{i\beta}{1-i\beta},\\
+  T&=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1},\qquad R=\frac{\beta^2}{1+\beta^2}.
+  \end{aligned}
+  $$
+
+  מסקנות: (1) $T$ תלוי ב-$\alpha^2$ בלבד — בור ומחסום באותו $|\alpha|$ מעבירים בדיוק אותו דבר (רק הפאזות של $t$ ו-$r$ מתחלפות בצמוד המרוכב שלהן). (2) לבור ($\alpha>0$) עם אנרגיית קשר $B=|E_0|=\frac{m\alpha^2}{2\hbar^2}$ (תוצאה 5.4.2): $T=\frac{E}{E+B}$, ו-$T=\frac12$ ב-$E=B$. (3) בגבול מחסום מלבני צר וגבוה ($a\to0, V_0\to\infty$ עם $V_0a=|\alpha|$ קבוע) מקדם המעבר מתכנס לנוסחה זו — השטח $V_0a$ קובע את ההחזרה, לא הגובה לבדו (<LessonLink id="6.4" anchor="delta-scattering">תוצאה 6.4.1</LessonLink>, <LessonLink id="6.4" anchor="delta-limit">גבול המחסום הצר</LessonLink>).
+- **תוצאה 6.4.2 (פיזור מבור מלבני, תהודות ואפקט רמזאואר):** לבור $V=-V_0<0$ על $[-a,a]$ (**רוחב $2a$**) ו-$V=0$ בחוץ, עם $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}>k$:
+
+  $$
+  T=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}.
+  $$
+
+  תהודת מעבר מלא ($T=1$) מתקבלת אם ורק אם $2qa=n\pi$ ($n=1,2,\dots$), כלומר
+
+  $$
+  E_n=\frac{n^2\pi^2\hbar^2}{2m(2a)^2}-V_0=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0\qquad(E_n>0).
+  $$
+
+  אלה רמות הבור האינסופי ברוחב $2a$ (תוצאה 5.2.1) מדודות מקרקעית הבור; ה-$n$-ים שנותנים $E_n\le0$ שייכים לתחום הקשור. התנאי הוא על אורך הגל **בפנים** ($\frac{2\pi}{q}$), כי הדרך הלוך-ושוב $4a=n\lambda_{\mathrm{in}}$ מבטלת את ההחזרות משתי השפות בהתאבכות הורסת. זהו המנגנון החד-ממדי של **אפקט רמזאואר** באטומי גז אציל (<LessonLink id="6.4" anchor="well-scattering">תוצאה 6.4.2</LessonLink>, <LessonLink id="6.4" anchor="well-resonances">תהודות ורמזאואר</LessonLink>).
+- **הגדרה 6.4.3 וטענה 6.4.4 (מטריצת העברה):** לפוטנציאל מקומי עם $V=0$ משני צדדיו, $\psi=Ae^{ikx}+Be^{-ikx}$ משמאל ו-$\psi=Ce^{ikx}+De^{-ikx}$ מימין, מטריצת ההעברה $M$ מקיימת
+
+  $$
+  \begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix},\qquad M_{\mathrm{tot}}=M_2M_1
+  $$
+
+  (הרכיב השמאלי פועל ראשון ולכן יושב **מימין** במכפלה). לכל פוטנציאל ממשי עם $V=0$ משני הצדדים: $\det M=1$ (מהוורונסקיאן), $|M_{22}|^2=1+|M_{12}|^2\ge1>0$, ובפגיעה משמאל ($A=1, D=0$):
+
+  $$
+  r=-\frac{M_{21}}{M_{22}},\qquad t=\frac{1}{M_{22}},\qquad T=\frac{1}{|M_{22}|^2},\qquad R=\left|\frac{M_{21}}{M_{22}}\right|^2.
+  $$
+
+  $M_{11}$ **אינו** $t$ (<LessonLink id="6.4" anchor="transfer-matrix">הגדרה 6.4.3</LessonLink>, <LessonLink id="6.4" anchor="transfer-properties">טענה 6.4.4</LessonLink>).
+- **תוצאה 6.4.5 (מטריצת הדלתא ומנהור תהודתי):** לדלתא $V=-\alpha\,\delta(x)$ ב-$x=0$ וב-$x=d$:
+
+  $$
+  M_\delta(0)=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix},\qquad M_\delta(d)=\begin{pmatrix}1+i\beta&i\beta e^{-2ikd}\\-i\beta e^{2ikd}&1-i\beta\end{pmatrix}.
+  $$
+
+  לשתי דלתאות זהות ב-$x=0$ וב-$x=d$, הכפל $M=M_\delta(d)M_\delta(0)$ נותן
+
+  $$
+  \begin{aligned}
+  M_{22}&=\beta^2e^{2ikd}+(1-i\beta)^2,\\
+  T&=\frac{1}{|M_{22}|^2}=\left[1+4\beta^2\big(\beta\sin(kd)-\cos(kd)\big)^2\right]^{-1}.
+  \end{aligned}
+  $$
+
+  **מנהור תהודתי ($T=1$)** מתקבל כאשר $\tan(kd)=\frac{1}{\beta}$, גם כשכל מחסום לבדו מעביר $T_1\ll1$: משרעות מתאבכות, לא הסתברויות ($T\ne T_1T_2$). אותה תופעה מתרחשת בשני מחסומים מלבניים (איור 6.4ב) (<LessonLink id="6.4" anchor="double-delta">תוצאה 6.4.5</LessonLink>, <LessonLink id="6.4" anchor="double-barrier">שני מחסומים</LessonLink>).
+
+<Formula tex="T_\delta=\frac{1}{1+\beta^2}=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1},\qquad \beta=\frac{m\alpha}{\hbar^2k}" label="תוצאה 6.4.1: פיזור מדלתא V = −αδ(x)" />
+
+<Formula tex="\begin{aligned}T_{\mathrm{well}}&=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1},\\ 2qa&=n\pi\iff E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0\end{aligned}" label="תוצאה 6.4.2: בור מלבני על [−a, a] ותהודות מעבר" />
+
+<Formula tex="\begin{aligned}M_{\mathrm{tot}}&=M_2M_1,\qquad \det M=1,\\ t&=\frac{1}{M_{22}},\qquad T=\frac{1}{|M_{22}|^2}\end{aligned}" label="הגדרה 6.4.3 וטענה 6.4.4: מטריצת ההעברה" />
+
+<Formula tex="\begin{aligned}M_\delta(d)&=\begin{pmatrix}1+i\beta&i\beta e^{-2ikd}\\-i\beta e^{2ikd}&1-i\beta\end{pmatrix},\\ T_{\text{2-}\delta}&=\left[1+4\beta^2\big(\beta\sin(kd)-\cos(kd)\big)^2\right]^{-1}\end{aligned}" label="תוצאה 6.4.5: מטריצת דלתא ושני מחסומי דלתא (תהודה ב-tan(kd) = 1/β)" />
+
+## טעויות נפוצות
+
+- **חושבים שמקדם המעבר הוא $|t|^2$ תמיד, וש-$|r|^2+|t|^2=1$.** $R$ ו-$T$ הם יחסי זרמים: $T=\frac{q}{k}|t|^2$. כש-$q\ne k$ (מדרגה) אפשרי $|t|^2>1$ ועדיין $R+T=1$; רק כש-$q=k$ ($V_L=V_R$) מתקיים $T=|t|^2$. התיקון: <LessonLink id="6.1" anchor="scattering-RT">מקדמי החזרה ומעבר כיחסי זרמים</LessonLink>.
+- **חושבים שבמצב סטציונרי או באזור אסור קלאסית הזרם תמיד אפס, או להפך שכל מקום עם $|\psi|^2>0$ נושא זרם.** במצב סטציונרי $\partial_xj=0$ (קבוע, לא אפס); לפונקציה ממשית (גל עומד) $j=0$ אף ש-$|\psi|^2>0$; ובאזור אסור סופי הצירוף $Ce^{-\kappa x}+De^{\kappa x}$ נושא זרם קבוע $\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)\ne0$. התיקון: <LessonLink id="6.1" anchor="stationary-current">זרם במצב סטציונרי</LessonLink>, <LessonLink id="6.1" anchor="real-standing">גל עומד</LessonLink>, <LessonLink id="6.1" anchor="evanescent-current">אזור אסור</LessonLink>.
+- **מחברים זרמים של גלים נגדיים, טועים בסימן משוואת הרציפות, או מציבים מהירות פאזה במקום מהירות חבורה.** ל-$Ae^{ikx}+Be^{-ikx}$ הזרם הוא $\frac{\hbar k}{m}(|A|^2-|B|^2)$ (מתחסרים, בלי איבר מעורב), $\frac{d}{dt}P_{[a,b]}=j(a)-j(b)$, והזרם של גל מישורי הוא $\frac{\hbar k}{m}|A|^2$ (מהירות החבורה, כפולה ממהירות הפאזה). התיקון: <LessonLink id="6.1" anchor="continuity-integral">משוואת הרציפות</LessonLink>, <LessonLink id="6.1" anchor="plane-current">גל מישורי</LessonLink>, <LessonLink id="6.1" anchor="counter-waves">גלים נגדיים</LessonLink>.
+- **חושבים שמעל מדרגה או מעל מחסום (או במדרגה יורדת) אין החזרה, או שבגבול $\hbar\to0$ ההחזרה ממדרגה חדה נעלמת.** במדרגה חדה $R=\left(\frac{k-q}{k+q}\right)^2>0$ לכל $q\ne k$ ואינו תלוי ב-$\hbar$; מעל מחסום $T=1$ רק בתהודות $qa=n\pi$, וב-$E=V_0$ מתקיים $T<1$. התיקון: <LessonLink id="6.2" anchor="above-step">מדרגה מעל הסף</LessonLink>, <LessonLink id="6.2" anchor="classical-optics">גבול קלאסי</LessonLink>, <LessonLink id="6.3" anchor="above-barrier">מעל המחסום</LessonLink>.
+- **מציבים יחס אנרגיות במקום יחס מספרי גל, או מחשבים $\kappa$ מ-$E$ או מ-$V_0$ במקום מ-$V_0-E$.** $\frac{q}{k}=\sqrt{\frac{E-V_0}{E}}$ (שורש!), ו-$\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$ נקבע מהחסר באנרגיה. התיקון: <LessonLink id="6.2" anchor="wavenumber-ratio">יחס מספרי הגל</LessonLink>, <LessonLink id="6.2" anchor="decay-length">אורך הדעיכה</LessonLink>.
+- **חושבים שחדירה מתחת למדרגה פירושה $T>0$ או בליעה ($R<1$), או ש-$r=1$ בלי הסחת פאזה.** מתחת למדרגה $j_{\mathrm{tr}}=0$, ולכן $T=0$ ו-$R=1$ בדיוק (אין בליעה), עם $r=e^{i\varphi}$ ו-$\varphi=-2\arctan\frac{\kappa}{k}\in(-\pi,0)$ המקיימת $\varphi\to-\pi$ בקיר אינסופי. התיקון: <LessonLink id="6.2" anchor="below-step">החזרה מלאה</LessonLink>, <LessonLink id="6.2" anchor="phase-shift">הסחת הפאזה</LessonLink>.
+- **חושבים שחלקיק שמנהר מאבד אנרגיה, שוכחים את הגורם $2$ במעריך ($e^{-\kappa a}$ במקום $e^{-2\kappa a}$), או חושבים ש-$T$ יורד כמו $\frac{1}{a}$ או $\frac{1}{m}$.** מימין למחסום האנרגיה $E$ ומספר הגל $k$ ללא שינוי; $T\propto e^{-2\kappa a}$ דועך אקספוננציאלית ברוחב $a$ ובשורש המסה $\sqrt{m}$. התיקון: <LessonLink id="6.3" anchor="tunnel-formula">מנהור</LessonLink>, <LessonLink id="6.3" anchor="wide-barrier">הגורם 2</LessonLink>, <LessonLink id="6.3" anchor="width-scaling">תלות ברוחב</LessonLink>, <LessonLink id="6.3" anchor="mass-dependence">תלות במסה</LessonLink>.
+- **חושבים שבור מושך אינו מחזיר (או מחזיר פחות ממחסום), שוכחים שרוחב הבור על $[-a,a]$ הוא $2a$, או משתמשים ב-$k$ החיצוני לתנאי התהודה.** לדלתא $T$ תלוי ב-$\alpha^2$ (זהה לבור ולמחסום); בבור על $[-a,a]$ הרוחב $2a$ ומספר הגל הפנימי $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$, ולכן התהודה ב-$2qa=n\pi$. התיקון: <LessonLink id="6.4" anchor="delta-scattering">דלתא</LessonLink>, <LessonLink id="6.4" anchor="well-scattering">בור מלבני</LessonLink>, <LessonLink id="6.4" anchor="well-resonances">תנאי התהודה</LessonLink>.
+- **מכפילים מטריצות העברה בסדר הפוך ($M_1M_2$), קוראים $t=M_{11}$, או מכפילים הסתברויות ($T=T_1T_2$) בשני מחסומים.** הרכיב השמאלי פועל ראשון ולכן $M=M_2M_1$; בפגיעה משמאל ($D=0$) מתקיים $t=\frac{1}{M_{22}}$ ו-$T=\frac{1}{|M_{22}|^2}$; ובשני מחסומים משרעות מתאבכות ויכולות להגיע ל-$T=1$. התיקון: <LessonLink id="6.4" anchor="transfer-matrix">סדר הכפל</LessonLink>, <LessonLink id="6.4" anchor="transfer-properties">תכונות $M$</LessonLink>, <LessonLink id="6.4" anchor="double-delta">שני מחסומים</LessonLink>.
+
+## איך פותרים
+
+### חישוב זרם הסתברות ומאזן שטף
+
+- **איך מזהים:** נתונה $\psi(x,t)$ (גל מישורי, צירוף גלים, אקספוננטים באזור אסור, מצב במערכת סגורה) או פוטנציאל עם חלק מדומה $V-i\Gamma$; "חשבו את $j$", "מצאו את $\frac{dP}{dt}$ בקטע", "בדקו ש-$R+T=1$".
+- **המתכון:** (1) בדקו אם $\psi$ ממשית (עד פאזה שתלויה בזמן בלבד): אם כן, $j=0$ מיד. (2) אחרת חשבו $\psi^*\psi'$ וקחו $\frac{\hbar}{m}\mathrm{Im}(\psi^*\psi')$, או השתמשו ישירות בטענה 6.1.4: ל-$Ae^{ikx}+Be^{-ikx}$ מקבלים $\frac{\hbar k}{m}(|A|^2-|B|^2)$, ול-$Ce^{-\kappa x}+De^{\kappa x}$ מקבלים $\frac{2\hbar\kappa}{m}\mathrm{Im}(C^*D)$. (3) לקצב שינוי בקטע $[a,b]$: $\frac{dP}{dt}=j(a)-j(b)$. (4) לבעיית פיזור: חשבו $j_{\mathrm{inc}}, j_{\mathrm{ref}}, j_{\mathrm{tr}}$, ואז $R=|j_{\mathrm{ref}}|/j_{\mathrm{inc}}$ ו-$T=j_{\mathrm{tr}}/j_{\mathrm{inc}}$.
+- **המלכודת:** לשכוח את היחס $\frac{q}{k}$ ב-$T$; לחבר במקום לחסר בזרם של גלים נגדיים; לטעות בסימן של $j(a)-j(b)$; להציב מהירות פאזה $\frac{\hbar k}{2m}$.
+- **דוגמאות פתורות:** <LessonLink id="6.1" anchor="ex-6-1-1">שיעור 6.1, דוגמה 1</LessonLink>, <LessonLink id="6.1" anchor="ex-6-1-2">דוגמה 2</LessonLink>, <LessonLink id="6.1" anchor="ex-6-1-4">דוגמה 4</LessonLink>, <LessonLink id="6.1" anchor="ex-6-1-5">דוגמה 5</LessonLink>, <LessonLink id="6.1" anchor="ex-6-1-6">דוגמה 6</LessonLink>.
+
+### פיזור ממדרגה, מחסום, בור או דלתא
+
+- **איך מזהים:** פוטנציאל קבוע בקטעים או עם $\delta(x)$, "חלקיק באנרגיה $E$ פוגע משמאל", "חשבו את $R$ ו-$T$", "מצאו את הפאזה $\varphi$", "מצאו את אנרגיות התהודה".
+- **המתכון:** (1) זהו את מספרי הגל בכל אזור: $k=\frac{\sqrt{2mE}}{\hbar}$ בחוץ; $q=\frac{\sqrt{2m(E-V)}}{\hbar}$ באזור מותר ($V$ יכול להיות שלילי!); $\kappa=\frac{\sqrt{2m(V-E)}}{\hbar}$ באזור אסור. (2) כתבו $e^{ikx}+re^{-ikx}$ משמאל, גל יוצא בלבד מימין ($te^{iqx}$ או $Ce^{-\kappa x}$), ושני פתרונות בכל אזור פנימי סופי. (3) התאימו $\psi$ ו-$\psi'$ בכל קפיצה סופית (או קפיצת $\psi'$ בדלתא, תוצאה 5.4.1). (4) עברו מ-$r,t$ ל-$R,T$ כיחסי זרמים ובדקו $R+T=1$ וגבולות ($V_0\to0$, $a\to0$, $E\to\infty$). (5) במספרים לאלקטרון: $\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$.
+- **המלכודת:** לשכוח את $e^{\kappa x}$ בתוך מחסום סופי; להשתמש ב-$a$ במקום $2a$ לבור על $[-a,a]$; לשכוח את הפחתת $V_0$ באנרגיות התהודה של בור; להשתמש ב-$q/k=(E-V_0)/E$ בלי שורש; להשתמש בקירוב המחסום הרחב כש-$\kappa a$ אינו גדול מ-$1$.
+- **דוגמאות פתורות:** <LessonLink id="6.2" anchor="ex-6-2-1">שיעור 6.2, דוגמה 1</LessonLink>, <LessonLink id="6.2" anchor="ex-6-2-4">דוגמה 4</LessonLink>, <LessonLink id="6.3" anchor="ex-6-3-1">שיעור 6.3, דוגמה 1</LessonLink>, <LessonLink id="6.3" anchor="ex-6-3-5">דוגמה 5</LessonLink>, <LessonLink id="6.4" anchor="ex-6-4-1">שיעור 6.4, דוגמה 1</LessonLink>, <LessonLink id="6.4" anchor="ex-6-4-3">דוגמה 3</LessonLink>.
+
+### קירוב המחסום הרחב, STM ופליטת שדה
+
+- **איך מזהים:** $\kappa a\gg1$, "העריכו פי כמה משתנה $T$ כשמכפילים את הרוחב / מחליפים אלקטרון בפרוטון", מיקרוסקופ מנהור סורק (פונקציית עבודה $W$, מרחק $d$), פליטת שדה (שדה $F$, מחסום משולש $W-eFx$).
+- **המתכון:** (1) חשבו $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}=\frac{\sqrt{2(mc^2)(V_0-E)}}{\hbar c}$ (ב-STM: $\kappa=\frac{\sqrt{2m_eW}}{\hbar}$). (2) בדקו ש-$\kappa a\gg1$ (הקירוב $16\frac{E}{V_0}(1-\frac{E}{V_0})e^{-2\kappa a}$ טוב כבר מ-$\kappa a\gtrsim3$, ונכשל ליד $E=V_0$). (3) ליחס בין שני רחבים (או תזוזת מחט STM): המקדם שלפני האקספוננט מתבטל ונשאר $e^{-2\kappa\,\Delta d}$. (4) לשינוי מסה: $2\kappa a\propto\sqrt{m}$. (5) בפליטת שדה: רוחב המחסום $d=\frac{W}{eF}$, ולכן $\ln T\propto-\frac{1}{F}$.
+- **המלכודת:** לשכוח את הגורם $2$ במעריך; להכפיל את המעריך ב-$\frac{m_p}{m_e}$ במקום ב-$\sqrt{\frac{m_p}{m_e}}$; לחשב $\kappa$ מ-$V_0$ במקום מ-$V_0-E$; לערבב יחידות eV ו-MeV.
+- **דוגמאות פתורות:** <LessonLink id="6.3" anchor="ex-6-3-1">שיעור 6.3, דוגמה 1</LessonLink>, <LessonLink id="6.3" anchor="ex-6-3-4">דוגמה 4</LessonLink>, <LessonLink id="6.3" anchor="ex-6-3-6">דוגמה 6</LessonLink>.
+
+### חיבור רכיבים בעזרת מטריצות העברה
+
+- **איך מזהים:** שתי דלתאות (או יותר) במרחק $d$, שני מחסומים, שרשרת פוטנציאלים בחלקים; "בנו את מטריצת ההעברה", "מצאו את תנאי המנהור התהודתי".
+- **המתכון:** (1) בנו את מטריצת ההעברה $M_i$ של כל רכיב משמאל לימין במוסכמה $\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}$ (בדקו ש-$\det M_i=1$ כש-$V=0$ משני צדיו). (2) כפלו **מימין לשמאל**: $M=M_N\cdots M_2M_1$ (הרכיב השמאלי מימין!). (3) כדי למצוא $T$ בלבד, מספיק לחשב את האיבר $M_{22}$ של המכפלה: $T=\frac{1}{|M_{22}|^2}$. (4) לתהודה ($T=1$) פותרים $|M_{22}|=1$ (או ממזערים את $|M_{22}|^2$ כשהמחסומים שונים). (5) בדקו גבולות: $d\to0$ (איחוד לרכיב אחד) ו-$\beta\to0$ ($M\to I$).
+- **המלכודת:** להכפיל בסדר ההפוך $M_1M_2$; להציב $T=|M_{11}|^2$ במקום $\frac{1}{|M_{22}|^2}$; לכפול $T=T_1T_2$; לטעות בסימן הפאזות $e^{\mp 2ikd}$ במטריצה המוזזת $M_\delta(d)$.
+- **דוגמאות פתורות:** <LessonLink id="6.4" anchor="ex-6-4-4">שיעור 6.4, דוגמה 4</LessonLink>, <LessonLink id="6.4" anchor="ex-6-4-5">דוגמה 5</LessonLink>, <LessonLink id="6.4" anchor="ex-6-4-6">דוגמה 6</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+- [ ] אנחנו גוזרים את משוואת הרציפות $\partial_t\rho+\partial_xj=0$ ממשוואת שרדינגר, ומסבירים היכן נכנסת הממשיות של $V$ ומה קורה בפוטנציאל בולע $V-i\Gamma$.
+- [ ] אנחנו מחשבים את זרם ההסתברות של גל מישורי, של פונקציה ממשית (גל עומד), של צירוף גלים נגדיים $Ae^{ikx}+Be^{-ikx}$ ושל צירוף אקספוננטים $Ce^{-\kappa x}+De^{\kappa x}$.
+- [ ] אנחנו מגדירים את $R$ ו-$T$ כיחסי זרמים, מוכיחים $R+T=1$ ממסקנה 6.1.3, ומסבירים מדוע $T=\frac{q}{k}|t|^2$ ולא $|t|^2$ כש-$q\ne k$.
+- [ ] אנחנו גוזרים את $r,t,R,T$ במדרגת פוטנציאל ל-$E>V_0$ (כולל מדרגה יורדת) ול-$E<V_0$ (כולל הסחת הפאזה $\varphi=-2\arctan\frac{\kappa}{k}$, $|\psi(0)|^2=\frac{4E}{V_0}$ והגבול לקיר אינסופי).
+- [ ] אנחנו מסבירים מדוע במדרגה חדה $R$ אינו תלוי ב-$\hbar$ ואיך מתקבל הגבול הקלאסי במדרגה חלקה, ומתארים את האנלוגיה האופטית (פרנל והחזרה גמורה פנימית).
+- [ ] אנחנו גוזרים את מקדם המעבר דרך מחסום מלבני ל-$E<V_0$, ל-$E>V_0$ ול-$E=V_0$, ומסבירים מדוע האנרגיה של החלקיק אינה משתנה ומדוע הזרם בתוך המחסום קבוע.
+- [ ] אנחנו גוזרים את קירוב המחסום הרחב $16\frac{E}{V_0}(1-\frac{E}{V_0})e^{-2\kappa a}$ עם תנאי התקפות $\kappa a\gg1$, ומחשבים את השפעת שינוי הרוחב והמסה ($\sqrt{m}$).
+- [ ] אנחנו מסבירים איך פועלים מיקרוסקופ המנהור הסורק ופליטת שדה ומחשבים את הרגישות שלהם למרחק ולשדה.
+- [ ] אנחנו גוזרים את מקדם המעבר של פוטנציאל דלתא (בור ומחסום), קושרים אותו לאנרגיית הקשר $B$ ולגבול של מחסום מלבני צר וגבוה.
+- [ ] אנחנו גוזרים את מקדם המעבר של בור מלבני על $[-a,a]$, מוצאים את אנרגיות התהודה ($2qa=n\pi$), ומסבירים את אפקט רמזאואר.
+- [ ] אנחנו בונים מטריצת העברה ($M_\delta(0)$, $M_\delta(d)$), מוכיחים $\det M=1$ ו-$t=\frac{1}{M_{22}}$, מכפילים בסדר הנכון $M=M_2M_1$, ומוצאים תנאי מנהור תהודתי בשני מחסומים.
+- [ ] פתרנו את שאלות החזרה ואת שאלות המבחן של הפרק, וחזרנו לכל שאלה שטעינו בה בביטחון.

@@ -1,0 +1,689 @@
+# Workbook of lesson 6.4 — scattering from a well and a delta; resonances; transfer matrices.
+# Objectives (src/course.ts):
+#   OBJ-6.4-1  compute R and T of a delta potential and of a square well
+#   OBJ-6.4-2  explain the condition for full transmission in a well and the Ramsauer effect
+#   OBJ-6.4-3  build the transfer matrix of a piecewise potential and use it to combine two barriers
+# Every number and symbolic identity recomputed in screens/tools/lesson-6-4.py (sympy/numpy/scipy).
+# Constants from src/physics/constants.ts (CODATA 2018): hbar*c = 197.327 eV*nm, m_e*c^2 = 510999 eV.
+lesson: '6.4'
+practice:
+  - id: W-6.4-01
+    level: basic
+    objectives: [OBJ-6.4-1]
+    prompt: >-
+      אלקטרון באנרגיה $E=0.500\ \mathrm{eV}$ פוגע משמאל במחסום דלתא $V(x)=-\alpha\,\delta(x)$ עם
+      $\alpha=-0.400\ \mathrm{eV\,nm}$ (כלומר $V=+0.400\ \mathrm{eV\,nm}\cdot\delta(x)$). נתונים
+      $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$m_ec^2=510999\ \mathrm{eV}$.
+
+      (א) חשבו את סקאלת האנרגיה $B=\frac{m_e\alpha^2}{2\hbar^2}$, את הפרמטר $\beta=\frac{m_e\alpha}{\hbar^2k}$, ואת מקדמי המעבר
+      וההחזרה $T$ ו-$R$ (שלוש ספרות משמעותיות).
+
+      (ב) באיזו אנרגיה $E$ מעביר אותו מחסום בדיוק $T=0.800$?
+    answer: >-
+      (א) $B=1.05\ \mathrm{eV}$, $\beta=-1.45$, $T=0.323$, $R=0.677$. (ב) $E=4B=4.20\ \mathrm{eV}$.
+    solution:
+      - kind: given
+        text: >-
+          אלקטרון, $E=0.500\ \mathrm{eV}$, $\alpha=-0.400\ \mathrm{eV\,nm}$, $\hbar c=197.327\ \mathrm{eV\,nm}$,
+          $m_ec^2=510999\ \mathrm{eV}$.
+      - kind: goal
+        text: '$B$, $\beta$, $T$, $R$, והאנרגיה שבה $T=0.800$.'
+      - kind: idea
+        text: >-
+          מחשבים את $B=\frac{(m_ec^2)\alpha^2}{2(\hbar c)^2}$ ב-eV, ואז לפי תוצאה 6.4.1 מתקיים $\beta^2=\frac{B}{E}$
+          ו-$T=\frac{E}{E+B}$.
+      - kind: computation
+        text: >-
+          (א) $$B=\frac{510999\cdot(-0.400)^2}{2\cdot(197.327)^2}\ \mathrm{eV}=1.050\ \mathrm{eV}.$$
+          לכן $\beta^2=\frac{B}{E}=\frac{1.050}{0.500}=2.100$, ומכיוון ש-$\alpha<0$ (מחסום) מתקיים $\beta=-\sqrt{2.100}=-1.45$.
+          לפי תוצאה 6.4.1:
+          $$T=\frac{1}{1+\beta^2}=\frac{1}{3.100}=0.323,\qquad R=1-T=0.677.$$
+      - kind: computation
+        text: >-
+          (ב) דורשים $T=\frac{E}{E+B}=0.800=\frac45$: מכאן $5E=4E+4B$, כלומר $E=4B=4\cdot1.050=4.20\ \mathrm{eV}$.
+      - kind: check
+        text: >-
+          ב-(א) $R+T=0.677+0.323=1.000$; האנרגיה $0.500\ \mathrm{eV}$ קטנה מ-$B=1.05\ \mathrm{eV}$, ולכן צפוי $T<\frac12$,
+          ואכן $T=0.323$. ב-(ב) בדיקה ישירה: $\frac{4B}{4B+B}=\frac45=0.800$.
+      - kind: result
+        text: '(א) $B=1.05\ \mathrm{eV}$, $\beta=-1.45$, $T=0.323$, $R=0.677$; (ב) $E=4.20\ \mathrm{eV}$.'
+
+  - id: W-6.4-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.4-2]
+    prompt: >-
+      חלקיק מפוזר מבור מלבני בעומק $V_0>0$ על $[-a,a]$ (רוחב $2a$). ענו ונמקו בעזרת תוצאה 6.4.2:
+
+      (א) אם מעמיקים את הבור (מגדילים את $V_0$) ברוחב $2a$ קבוע, האם אנרגיית התהודה של מספר קוונטי $n$ קבוע עולה או יורדת?
+      האם ייתכן שמספר $n$ שהיה תהודה חיובית ייעלם מהספקטרום הרציף?
+
+      (ב) אם מרחיבים את הבור (מגדילים את $2a$) בעומק $V_0$ קבוע, מה קורה למרווח בין שתי תהודות עוקבות?
+
+      (ג) מדוע באנרגיות גבוהות ($E\gg V_0$) מקדם המעבר קרוב ל-$1$ גם **בין** התהודות, היכן ש-$\sin^2(2qa)=1$?
+    answer: >-
+      (א) $E_n$ יורדת; כן, כשהיא חוצה את אפס כלפי מטה נולד מצב קשור חדש. (ב) המרווח קטן כמו $1/(2a)^2$: התהודות מצטופפות.
+      (ג) המקדם $V_0^2/(4E(E+V_0))\approx V_0^2/(4E^2)\to0$, ולכן אפילו כש-$\sin^2(2qa)=1$, $T\to1$.
+    solution:
+      - kind: idea
+        text: >-
+          בוחנים ישירות את שתי הנוסחאות של תוצאה 6.4.2: $E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0$ ו-$T=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}$.
+      - kind: step
+        text: >-
+          (א) ב-$E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0$ האיבר הראשון אינו תלוי ב-$V_0$, ולכן הגדלת $V_0$ מורידה את $E_n$ בדיוק
+          כשיעור ההגדלה. אם $E_n$ יורדת מתחת ל-$0$, המספר $n$ חדל לתת אנרגיית פיזור — ובדיוק ברגע המעבר דרך $E_n=0$
+          מתקיים $\frac{2z_0}{\pi}=n$, שבו לפי תוצאה 5.3.2 נוסף לבור מצב קשור חדש!
+      - kind: step
+        text: >-
+          (ב) המרווח בין תהודות עוקבות הוא $E_{n+1}-E_n=(2n+1)\frac{\pi^2\hbar^2}{2m(2a)^2}\propto\frac{1}{(2a)^2}$: הגדלת
+          הרוחב מצופפת את התהודות (כמו רמות הבור האינסופי בשיעור 5.2).
+      - kind: step
+        text: >-
+          (ג) בין התהודות $\sin^2(2qa)\le1$, והערך הנמוך ביותר של $T$ נשלט על ידי המקדם שלפניו:
+          $$\frac{V_0^2}{4E(E+V_0)}\approx\frac{V_0^2}{4E^2}\xrightarrow[E\gg V_0]{}0.$$
+          לכן $T\ge\left[1+\frac{V_0^2}{4E(E+V_0)}\right]^{-1}\to1$: אלקטרון מהיר מאוד כמעט אינו ״מרגיש״ בור רדוד ביחס
+          לאנרגיה שלו ($q\approx k$), ולכן ההחזרה משתי השפות זניחה ממילא.
+      - kind: check
+        text: >-
+          ב-(א) וב-(ב) הגבול $V_0\to0$ נותן $T\equiv1$; וב-(ג) אי-השוויון $0\le\sin^2(2qa)\le1$ תוחם את $T(E)$ בין המעטפת
+          התחתונה $\left[1+\frac{V_0^2}{4E(E+V_0)}\right]^{-1}$ לבין $1$.
+      - kind: result
+        text: >-
+          (א) $E_n$ יורדת ויכולה לחצות מתחת לאפס (לידת מצב קשור); (ב) המרווחים קטנים כמו $\frac{1}{(2a)^2}$; (ג) המעטפת
+          התחתונה שואפת ל-$1$ כי $\frac{V_0^2}{4E(E+V_0)}\to0$.
+
+  - id: W-6.4-03
+    level: basic
+    objectives: [OBJ-6.4-3]
+    prompt: >-
+      מטריצת ההעברה של פוטנציאל מקומי ממשי עם $V=0$ משני צידיו, באנרגיה מסוימת, היא
+      $$M=\begin{pmatrix}2+i&2i\\-2i&2-i\end{pmatrix}.$$
+
+      (א) בדקו ש-$\det M=1$ ושהקשרים $M_{22}=M_{11}^*$ ו-$M_{21}=M_{12}^*$ מתקיימים.
+
+      (ב) עבור חלקיק שפוגע משמאל, חשבו את משרעות הפיזור $t$ ו-$r$, ואת מקדמי המעבר וההחזרה $T$ ו-$R$ (תשובה מדויקת),
+      ובדקו ש-$R+T=1$.
+
+      (ג) סטודנט טען ש-$T=|M_{11}|^2=5$. מהי הטעות שלו, ואיך אפשר לזהות מיד שהתשובה בלתי אפשרית?
+    answer: >-
+      (א) $\det M=5-4=1$. (ב) $t=\frac{2+i}{5}$, $r=\frac{-2+4i}{5}$, $T=\frac15$, $R=\frac45$. (ג) $M_{11}$ אינו $t$;
+      הסתברות אינה יכולה לעלות על $1$.
+    solution:
+      - kind: given
+        text: '$M=\begin{pmatrix}2+i&2i\\-2i&2-i\end{pmatrix}$ עבור פוטנציאל ממשי עם $V=0$ משני הצדדים.'
+      - kind: idea
+        text: >-
+          מפעילים ישירות את טענה 6.4.4 (ב): $t=\frac{1}{M_{22}}$ ו-$r=-\frac{M_{21}}{M_{22}}$.
+      - kind: computation
+        text: >-
+          (א) $\det M=(2+i)(2-i)-(2i)(-2i)=(4+1)-(4)=1$. כמו כן $(2+i)^*=2-i=M_{22}$ ו-$(2i)^*=-2i=M_{21}$.
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 6.4.4 (ב):
+          $$t=\frac{1}{M_{22}}=\frac{1}{2-i}=\frac{2+i}{5},$$
+          $$r=-\frac{M_{21}}{M_{22}}=\frac{2i}{2-i}=\frac{2i(2+i)}{5}=\frac{-2+4i}{5}.$$
+          מכאן:
+          $$T=|t|^2=\frac{4+1}{25}=\frac15,\qquad R=|r|^2=\frac{4+16}{25}=\frac45.$$
+          בדיקת שימור: $R+T=\frac45+\frac15=1$.
+      - kind: step
+        text: >-
+          (ג) הטעות היא זיהוי שגוי של $M_{11}$ עם משרעת המעבר $t$: $M$ ממפה מקדמים משמאל למקדמים מימין, ולא גלים נכנסים
+          ליוצאים. כבר מהמספר $5>1$ רואים מיד שהתשובה בלתי אפשרית, שכן $T$ הוא הסתברות (יחס זרמים) וחייב לקיים $0\le T\le1$.
+      - kind: check
+        text: >-
+          בדיקה ישירה על הווקטור: $M\begin{pmatrix}1\\r\end{pmatrix}=\begin{pmatrix}2+i+2i\cdot\frac{-2+4i}{5}\\-2i+(2-i)\frac{-2+4i}{5}\end{pmatrix}=\begin{pmatrix}\frac{10+5i-4i-8}{5}\\\frac{-10i-4+8i+2i+4}{5}\end{pmatrix}=\begin{pmatrix}\frac{2+i}{5}\\0\end{pmatrix}=\begin{pmatrix}t\\0\end{pmatrix}$.
+      - kind: result
+        text: '$\det M=1$; $t=\frac{2+i}{5}$, $r=\frac{-2+4i}{5}$, $T=\frac15$, $R=\frac45$; $M_{11}$ אינו $t$.'
+
+  - id: W-6.4-04
+    level: mid
+    objectives: [OBJ-6.4-1]
+    prompt: >-
+      בשיעור ראינו שמחסום מלבני צר וגבוה מתכנס למחסום דלתא. הראו עכשיו שגם **בור** מלבני עמוק וצר על $[-a,a]$ בעומק
+      $V_0>0$, בגבול $a\to0$ ו-$V_0\to\infty$ כך שהשטח $2aV_0=\alpha>0$ נשאר קבוע, נותן בדיוק את מקדם המעבר של בור דלתא
+      $V(x)=-\alpha\,\delta(x)$ מתוצאה 6.4.1. ציינו במפורש את התנהגות $2qa$ בגבול הזה.
+    answer: >-
+      $2qa\approx\frac{\sqrt{4m\alpha a}}{\hbar}\to0$, ולכן $\sin(2qa)\approx2qa$, והאיבר במכנה שואף ל-$\frac{m\alpha^2}{2\hbar^2E}$:
+      מתקבל $T\to\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.
+    solution:
+      - kind: given
+        text: 'בור מלבני על $[-a,a]$ עם $2aV_0=\alpha>0$ קבוע, $a\to0$ ($V_0=\frac{\alpha}{2a}\to\infty$), באנרגיה קבועה $E>0$.'
+      - kind: goal
+        text: 'להראות ש-$T_{\mathrm{well}}\to\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$.'
+      - kind: idea
+        text: >-
+          מציבים $V_0=\frac{\alpha}{2a}$ בנוסחת תוצאה 6.4.2, מראים שהארגומנט $2qa$ שואף לאפס כמו $\sqrt{a}$, ולכן אפשר להחליף
+          $\sin(2qa)\approx2qa$.
+      - kind: computation
+        text: >-
+          מספר הגל בפנים הוא $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}=\frac{\sqrt{2m\left(E+\frac{\alpha}{2a}\right)}}{\hbar}$. לכן
+          $$2qa=\frac{2a}{\hbar}\sqrt{2m\left(E+\frac{\alpha}{2a}\right)}=\frac{1}{\hbar}\sqrt{8mEa^2+4m\alpha a}.$$
+          כאשר $a\to0$ (ב-$E$ ו-$\alpha$ קבועים), $2qa\approx\frac{\sqrt{4m\alpha a}}{\hbar}\to0$.
+      - kind: computation
+        text: >-
+          מכיוון ש-$2qa\to0$, מתקיים $\frac{\sin(2qa)}{2qa}\to1$, ולכן
+          $$\begin{aligned}\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}&=\frac{V_0^2(2qa)^2}{4E(E+V_0)}\left(\frac{\sin(2qa)}{2qa}\right)^2\\&=\frac{V_0^2\cdot 4a^2\cdot\frac{2m(E+V_0)}{\hbar^2}}{4E(E+V_0)}\left(\frac{\sin(2qa)}{2qa}\right)^2\\&=\frac{m(2aV_0)^2}{2\hbar^2E}\left(\frac{\sin(2qa)}{2qa}\right)^2.\end{aligned}$$
+          שימו לב שהגורם $(E+V_0)$ מצטמצם במדויק! מציבים $2aV_0=\alpha$ ולוקחים $a\to0$:
+          $$\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\xrightarrow[a\to0]{}\frac{m\alpha^2}{2\hbar^2E}.$$
+      - kind: check
+        text: >-
+          זהו בדיוק תוצאה 6.4.1, והוא זהה לגבול המחסום מהשיעור (כי תלוי ב-$\alpha^2$). גם מספר המצבים הקשורים תואם:
+          $z_0=\frac{a\sqrt{2mV_0}}{\hbar}=\frac{\sqrt{m\alpha a}}{\hbar}\to0$, ולפי תוצאה 5.3.2 נותר בדיוק מצב קשור אחד
+          (כמו בתוצאה 5.4.2).
+      - kind: result
+        text: '$2qa\propto\sqrt a\to0$, ו-$T_{\mathrm{well}}\to\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$, מקדם המעבר של בור הדלתא.'
+
+  - id: W-6.4-05
+    level: mid
+    objectives: [OBJ-6.4-1, OBJ-6.4-2]
+    prompt: >-
+      אלקטרון מפוזר מבור מלבני סימטרי על $[-a,a]$ בעומק $V_0=5.00\ \mathrm{eV}$ וברוחב כולל $2a=0.500\ \mathrm{nm}$.
+      נתונים $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$m_ec^2=510999\ \mathrm{eV}$.
+
+      (א) כמה מצבים קשורים יש לבור (לפי תוצאה 5.3.2)?
+
+      (ב) מצאו את שתי אנרגיות התהודה החיוביות הנמוכות ביותר ($E>0$) שבהן $T=1$ (ב-eV, שלוש ספרות משמעותיות).
+
+      (ג) חשבו את מקדם המעבר $T$ באנרגיה $E=2.00\ \mathrm{eV}$ (שלוש ספרות משמעותיות).
+    answer: >-
+      (א) $2$ מצבים קשורים ($\frac{2z_0}{\pi}=1.82$). (ב) $E_2=1.02\ \mathrm{eV}$ ו-$E_3=8.54\ \mathrm{eV}$. (ג) $T=0.909$.
+    solution:
+      - kind: given
+        text: 'אלקטרון, $V_0=5.00\ \mathrm{eV}$, $2a=0.500\ \mathrm{nm}$ ($a=0.250\ \mathrm{nm}$), $\frac{\hbar^2}{2m_e}=0.03810\ \mathrm{eV\,nm^2}$.'
+      - kind: idea
+        text: >-
+          מחשבים את $z_0$ לספירת המצבים הקשורים, את $E_{\infty,1}=\frac{\pi^2\hbar^2}{2m_e(2a)^2}$ לתהודות (תוצאה 6.4.2),
+          ואת $q$ בתוך הבור עבור $E=2.00\ \mathrm{eV}$.
+      - kind: computation
+        text: >-
+          (א) $$z_0=\frac{a\sqrt{2m_ec^2V_0}}{\hbar c}=\frac{0.250\sqrt{2\cdot510999\cdot5.00}}{197.327}=2.864,$$
+          ולכן $\frac{2z_0}{\pi}=1.823$. לפי תוצאה 5.3.2, מספר המצבים הקשורים הוא $N=\lceil 1.823\rceil=2$.
+      - kind: computation
+        text: >-
+          (ב) $$E_{\infty,1}=\frac{\pi^2\cdot0.03810\ \mathrm{eV\,nm^2}}{(0.500\ \mathrm{nm})^2}=1.504\ \mathrm{eV}.$$
+          מציבים ב-$E_n=n^2E_{\infty,1}-V_0$ (תוצאה 6.4.2):
+          $n=1$: $E_1=1.504-5.00=-3.50\ \mathrm{eV}<0$ (לא מצב פיזור);
+          $n=2$: $E_2=4\cdot1.504-5.00=1.016\approx1.02\ \mathrm{eV}>0$;
+          $n=3$: $E_3=9\cdot1.504-5.00=8.537\approx8.54\ \mathrm{eV}>0$.
+      - kind: computation
+        text: >-
+          (ג) ב-$E=2.00\ \mathrm{eV}$, האנרגיה הקינטית בפנים היא $E+V_0=7.00\ \mathrm{eV}$:
+          $$q=\frac{\sqrt{2\cdot510999\cdot7.00}}{197.327}=13.55\ \mathrm{nm^{-1}},\qquad 2qa=13.55\cdot0.500=6.777\ \mathrm{rad}.$$
+          לכן $\sin^2(6.777)=0.2249$, ו-
+          $$\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}=\frac{25.0\cdot0.2249}{4\cdot2.00\cdot7.00}=0.1004\implies T=\frac{1}{1.1004}=0.909.$$
+      - kind: check
+        text: >-
+          ב-(ג), $2qa=6.78\ \mathrm{rad}$ קרוב ל-$2\pi=6.28\ \mathrm{rad}$ (תהודת $n=2$ ב-$1.02\ \mathrm{eV}$), ולכן הגיוני
+          ש-$T=0.909$ עדיין גבוה. כמו כן $\sqrt{V_0/E_{\infty,1}}=\sqrt{5.00/1.504}=1.823=\frac{2z_0}{\pi}$: שתי הדרכים
+          מסכימות בדיוק.
+      - kind: result
+        text: '(א) $2$ מצבים קשורים; (ב) $E_2=1.02\ \mathrm{eV}$, $E_3=8.54\ \mathrm{eV}$; (ג) $T=0.909$.'
+
+  - id: W-6.4-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.4-3]
+    prompt: >-
+      קבעו אם כל טענה על מטריצות העברה נכונה או לא נכונה, ונמקו.
+
+      (א) אם $M_1$ ו-$M_2$ הן מטריצות העברה של שני פוטנציאלים מקומיים ממשיים (עם $V=0$ משני הצדדים), אז למערכת המורכבת
+      משניהם יחד מתקיים תמיד $\det M_{\mathrm{tot}}=1$.
+
+      (ב) הזזה של פוטנציאל מקומי $V(x)\mapsto V(x-d)$ אינה משנה את מטריצת ההעברה שלו $M$.
+
+      (ג) הוספת מחסום שני זהה מימין למחסום קיים תמיד מקטינה את מקדם המעבר $T$, או לפחות אינה מגדילה אותו מעל $T_1$ של
+      המחסום הבודד.
+    answer: >-
+      (א) נכון ($\det(M_2M_1)=\det M_2\det M_1=1$). (ב) לא נכון (האיברים מחוץ לאלכסון מקבלים פאזות $e^{\mp2ikd}$; רק $T$
+      אינו משתנה). (ג) לא נכון (במנהור תהודתי $T=1>T_1$).
+    solution:
+      - kind: idea
+        text: >-
+          בודקים כל טענה לפי הגדרת מטריצת ההעברה (6.4.3), תכונות הדטרמיננטה (6.4.4) ומנהור תהודתי (6.4.5).
+      - kind: step
+        text: >-
+          (א) **נכון.** לפי טענה 6.4.4 (א), $\det M_1=1$ ו-$\det M_2=1$. לפי הגדרה 6.4.3, $M_{\mathrm{tot}}=M_2M_1$, ומכיוון
+          שדטרמיננטה של מכפלת מטריצות היא מכפלת הדטרמיננטות, $\det M_{\mathrm{tot}}=\det M_2\cdot\det M_1=1\cdot1=1$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** כפי שגזרנו בשלב 2 של תוצאה 6.4.5, הזזת הפוטנציאל ב-$d$ מצמידה את המטריצה במטריצת הפאזות
+          $P(d)=\mathrm{diag}(e^{ikd},e^{-ikd})$: $M(d)=P(-d)M(0)P(d)$, כך ש-$M_{12}\mapsto M_{12}e^{-2ikd}$ ו-$M_{21}\mapsto M_{21}e^{2ikd}$.
+          לכן המטריצה עצמה משתנה (מה שמשנה את הפאזה של הגל המוחזר $r=-\frac{M_{21}}{M_{22}}$ וחשוב מאוד כשמחברים שני רכיבים!),
+          ורק האיברים האלכסוניים, ובפרט $T=\frac{1}{|M_{22}|^2}$, אינם משתנים.
+      - kind: step
+        text: >-
+          (ג) **לא נכון.** בשני מחסומי דלתא זהים עם $\beta=-2$, כל מחסום לבדו מעביר רק $T_1=\frac15=0.20$, אבל כש-$kd=\pi-\arctan\frac12$
+          (תוצאה 6.4.5) השניים יחד מעבירים $T=1>T_1$ — מנהור תהודתי.
+      - kind: check
+        text: >-
+          ב-(ב) דוגמה נגדית מפורשת: עבור דלתא ב-$x=d$ עם $kd=\frac{\pi}{2}$, $M_{12}(d)=-i\beta\ne i\beta=M_{12}(0)$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון (פאזות $e^{\mp 2ikd}$ מחוץ לאלכסון); (ג) לא נכון (מנהור תהודתי נותן $T=1>T_1$).'
+
+  - id: W-6.4-07
+    level: mid
+    objectives: [OBJ-6.4-3]
+    prompt: >-
+      נבנה את מטריצת ההעברה של בור מלבני $V(x)=-V_0$ על $[0,L]$ (כאשר $L=2a$) ו-$V=0$ מחוץ לו, באמצעות כפל של שתי מדרגות
+      וקטע התקדמות חופשית.
+
+      (א) עבור מדרגה ב-$x=0$ מ-$V=0$ ($k$) ל-$V=-V_0$ ($q=\frac{\sqrt{2m(E+V_0)}}{\hbar}$), מצאו את המטריצה $M_{k\to q}$
+      המעבירה את מקדמי $e^{\pm ikx}$ משמאל למקדמי $e^{\pm iqx}$ מימין, וחשבו את $\det M_{k\to q}$.
+
+      (ב) כתבו את המטריצה ההפוכה $M_{q\to k}$ ב-$x=0$, והסבירו מדוע מטריצת ההעברה הכוללת של הבור על $[0,L]$ היא
+      $M_{\mathrm{well}}=P_k(-L)\,M_{q\to k}\,P_q(L)\,M_{k\to q}$, כאשר $P_k(L)=\mathrm{diag}(e^{ikL},e^{-ikL})$
+      ו-$P_q(L)=\mathrm{diag}(e^{iqL},e^{-iqL})$.
+
+      (ג) חשבו את $\det M_{\mathrm{well}}$ ואת האיבר $M_{22}$, וגזרו מהם מחדש את נוסחת המעבר של תוצאה 6.4.2.
+    answer: >-
+      (א) $M_{k\to q}=\frac{1}{2q}\begin{pmatrix}q+k&q-k\\q-k&q+k\end{pmatrix}$, $\det M_{k\to q}=\frac{k}{q}$.
+      (ג) $\det M_{\mathrm{well}}=1$, $M_{22}=e^{ikL}\left[\cos(qL)-\frac{i(k^2+q^2)}{2kq}\sin(qL)\right]$,
+      ו-$T=\left[1+\frac{(q^2-k^2)^2}{4k^2q^2}\sin^2(qL)\right]^{-1}$.
+    solution:
+      - kind: given
+        text: 'בור מלבני על $[0,L]$, מספר גל $k$ בחוץ ו-$q$ בפנים.'
+      - kind: goal
+        text: '$M_{k\to q}$, הרכבת $M_{\mathrm{well}}$, חישוב $\det M_{\mathrm{well}}$ ו-$M_{22}$, וגזירת $T$.'
+      - kind: idea
+        text: >-
+          מתאימים $\psi$ ו-$\psi'$ במדרגה ב-$x=0$ כדי לבנות את $M_{k\to q}$; ההזזה של המדרגה השנייה ל-$x=L$ מתקבלת מהצמדה
+          במטריצות פאזה $P_q(L)$ ו-$P_k(-L)$.
+      - kind: computation
+        text: >-
+          (א) משמאל $\psi=Ae^{ikx}+Be^{-ikx}$ ומימין $\psi=A'e^{iqx}+B'e^{-iqx}$. רציפות $\psi$ ו-$\psi'$ ב-$x=0$ (טענה 5.1.2):
+          $$A'+B'=A+B,\qquad q(A'-B')=k(A-B)\implies A'-B'=\frac{k}{q}(A-B).$$
+          חיבור וחיסור חלקי $2$ נותנים:
+          $$A'=\frac{q+k}{2q}A+\frac{q-k}{2q}B,\qquad B'=\frac{q-k}{2q}A+\frac{q+k}{2q}B,$$
+          כלומר $M_{k\to q}=\frac{1}{2q}\begin{pmatrix}q+k&q-k\\q-k&q+k\end{pmatrix}$. הדטרמיננטה:
+          $$\det M_{k\to q}=\frac{(q+k)^2-(q-k)^2}{4q^2}=\frac{4kq}{4q^2}=\frac{k}{q}.$$
+      - kind: step
+        text: >-
+          (ב) בהחלפת $k\leftrightarrow q$ מתקבלת המדרגה ב-$x=0$ מפנים החוצה:
+          $$M_{q\to k}=\frac{1}{2k}\begin{pmatrix}k+q&k-q\\k-q&k+q\end{pmatrix},\qquad \det M_{q\to k}=\frac{q}{k}.$$
+          כדי להעביר את המדרגה הזו אל $x=L$, כותבים $y=x-L$: המקדמים ב-$y$ משמאל ל-$x=L$ הם $P_q(L)\begin{pmatrix}A'\\B'\end{pmatrix}$,
+          ומימין ל-$x=L$ הם $P_k(L)\begin{pmatrix}C\\D\end{pmatrix}$. לכן $P_k(L)\begin{pmatrix}C\\D\end{pmatrix}=M_{q\to k}P_q(L)\begin{pmatrix}A'\\B'\end{pmatrix}$,
+          וכפל ב-$P_k(-L)$ נותן את מטריצת השפה הימנית $P_k(-L)M_{q\to k}P_q(L)$. הרכבה משמאל לימין עם $M_{k\to q}$ נותנת
+          $M_{\mathrm{well}}=P_k(-L)\,M_{q\to k}\,P_q(L)\,M_{k\to q}$.
+      - kind: computation
+        text: >-
+          (ג) הדטרמיננטה: $\det M_{\mathrm{well}}=1\cdot\frac{q}{k}\cdot1\cdot\frac{k}{q}=1$ (תואם לטענה 6.4.4 (א)!).
+          מחשבים את האיבר $(2,2)$: השורה השנייה של $P_k(-L)M_{q\to k}$ היא $\frac{e^{ikL}}{2k}(k-q,\ k+q)$, ואחרי כפל ב-$P_q(L)$ היא
+          $\frac{e^{ikL}}{2k}\big((k-q)e^{iqL},\ (k+q)e^{-iqL}\big)$. כופלים בעמודה השנייה של $M_{k\to q}$, שהיא $\frac{1}{2q}\begin{pmatrix}q-k\\q+k\end{pmatrix}$:
+          $$\begin{aligned}M_{22}&=\frac{e^{ikL}}{4kq}\left[(q+k)^2e^{-iqL}-(q-k)^2e^{iqL}\right]\\&=\frac{e^{ikL}}{4kq}\left[2kq\left(e^{-iqL}+e^{iqL}\right)+(k^2+q^2)\left(e^{-iqL}-e^{iqL}\right)\right]\\&=e^{ikL}\left[\cos(qL)-i\,\frac{k^2+q^2}{2kq}\sin(qL)\right].\end{aligned}$$
+          מחשבים $|M_{22}|^2$ (עם $|e^{ikL}|=1$ ו-$\cos^2(qL)=1-\sin^2(qL)$):
+          $$\begin{aligned}|M_{22}|^2&=\cos^2(qL)+\frac{(k^2+q^2)^2}{4k^2q^2}\sin^2(qL)\\&=1+\left(\frac{(k^2+q^2)^2}{4k^2q^2}-1\right)\sin^2(qL)=1+\frac{(q^2-k^2)^2}{4k^2q^2}\sin^2(qL).\end{aligned}$$
+          עם $q^2-k^2=\frac{2mV_0}{\hbar^2}$ ו-$L=2a$ מתקבל $T=\frac{1}{|M_{22}|^2}=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}$.
+      - kind: check
+        text: >-
+          ב-$L=0$: $P_k(0)=P_q(0)=I$ ו-$M_{q\to k}M_{k\to q}=I$, ולכן $T=1$. בנוסף $M_{22}(L)$ מאמתת את תוצאה 6.4.2 ישירות בלי
+          המשכה אנליטית מהמחסום.
+      - kind: result
+        text: '$M_{k\to q}=\frac{1}{2q}\begin{pmatrix}q+k&q-k\\q-k&q+k\end{pmatrix}$, $\det M_{\mathrm{well}}=1$, ו-$T=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}$.'
+
+  - id: W-6.4-08
+    level: exam
+    objectives: [OBJ-6.4-3]
+    prompt: >-
+      נתון ״דיפול דלתא״ — בור דלתא ב-$x=0$ ומחסום דלתא באותה עוצמה ב-$x=d$:
+      $$V(x)=-\alpha\,\delta(x)+\alpha\,\delta(x-d)\qquad(\alpha>0).$$
+      נסמן $\beta=\frac{m\alpha}{\hbar^2k}>0$ (כך שלרכיב השמאלי $\beta_1=+\beta$ ולימני $\beta_2=-\beta$).
+
+      (א) בנו את מטריצת ההעברה הכוללת $M=M_{\delta,-\beta}(d)\,M_{\delta,+\beta}(0)$, חשבו את $M_{22}$, והראו שמקדם המעבר הוא
+      $$T=\left[1+4\beta^2(1+\beta^2)\sin^2(kd)\right]^{-1}.$$
+
+      (ב) באילו ערכים של $kd$ מתקבל מעבר מלא ($T=1$)? האם תנאי התהודה תלוי בעוצמת הדלתאות $\beta$? השוו למקרה של שתי דלתאות
+      באותו סימן (תוצאה 6.4.5).
+
+      (ג) מהו הערך המזערי $T_{\min}$ של מקדם המעבר (כפונקציה של $\beta$), ובאילו ערכים של $kd$ הוא מתקבל? בדקו גם את
+      הגבול $d\to0$.
+    answer: >-
+      (א) $M_{22}=1+\beta^2(1-e^{2ikd})$, $T=\left[1+4\beta^2(1+\beta^2)\sin^2(kd)\right]^{-1}$. (ב) $kd=n\pi$, ללא תלות
+      ב-$\beta$. (ג) $T_{\min}=\frac{1}{(1+2\beta^2)^2}$ ב-$kd=\left(n+\frac12\right)\pi$; ב-$d\to0$ מקבלים $T\to1$.
+    solution:
+      - kind: given
+        text: 'שתי דלתאות הפוכות סימן: $\beta_1=+\beta$ ב-$x=0$ ו-$\beta_2=-\beta$ ב-$x=d$.'
+      - kind: goal
+        text: '$M_{22}$, נוסחת $T$, תנאי $T=1$, $T_{\min}$, והגבול $d\to0$.'
+      - kind: idea
+        text: >-
+          מציבים $\beta_1=+\beta$ ו-$\beta_2=-\beta$ בנוסחת מטריצת ההעברה של תוצאה 6.4.5 (א); הגורם $(1+i\beta)(1-i\beta)=1+\beta^2$
+          נעשה ממשי, מה שמפשט את $|M_{22}|^2$ לביטוי נקי ב-$\sin^2(kd)$.
+      - kind: computation
+        text: >-
+          (א) לפי תוצאה 6.4.5 (א):
+          $$M_{\delta,+\beta}(0)=\begin{pmatrix}1+i\beta&i\beta\\-i\beta&1-i\beta\end{pmatrix},\qquad M_{\delta,-\beta}(d)=\begin{pmatrix}1-i\beta&-i\beta e^{-2ikd}\\i\beta e^{2ikd}&1+i\beta\end{pmatrix}.$$
+          מכפלת שורה שנייה של הימנית בעמודה שנייה של השמאלית נותנת:
+          $$\begin{aligned}M_{22}&=(i\beta e^{2ikd})(i\beta)+(1+i\beta)(1-i\beta)\\&=-\beta^2e^{2ikd}+1+\beta^2=1+\beta^2(1-e^{2ikd}).\end{aligned}$$
+          נשתמש בזהות $1-e^{2ikd}=e^{ikd}(e^{-ikd}-e^{ikd})=-2i\,e^{ikd}\sin(kd)$, או נפרק לממשי ומדומה:
+          $$\begin{aligned}\mathrm{Re}\,M_{22}&=1+\beta^2(1-\cos 2kd)=1+2\beta^2\sin^2(kd),\\\mathrm{Im}\,M_{22}&=-\beta^2\sin(2kd)=-2\beta^2\sin(kd)\cos(kd).\end{aligned}$$
+          מעלים בריבוע ומחברים:
+          $$\begin{aligned}|M_{22}|^2&=1+4\beta^2\sin^2(kd)+4\beta^4\sin^4(kd)+4\beta^4\sin^2(kd)\cos^2(kd)\\&=1+4\beta^2\sin^2(kd)+4\beta^4\sin^2(kd)\\&=1+4\beta^2(1+\beta^2)\sin^2(kd).\end{aligned}$$
+          לכן $T=\frac{1}{|M_{22}|^2}=\left[1+4\beta^2(1+\beta^2)\sin^2(kd)\right]^{-1}$.
+      - kind: step
+        text: >-
+          (ב) $T=1$ אם ורק אם $\sin(kd)=0$, כלומר $kd=n\pi$ ($n=1,2,3,\dots$) — **בלי שום תלות ב-$\beta$**! בניגוד לשתי דלתאות
+          שוות-סימן ($\tan(kd)=\frac{1}{\beta}$), כאן שני הרכיבים הפוכים בסימן, ולכן פאזות ההחזרה שלהם הפוכות זו לזו
+          (כמו שתי השפות של בור מלבני!), וביטול מלא מתקבל בדיוק כשהדרך הלוך-ושוב $2d$ היא כפולה שלמה של אורך הגל.
+      - kind: computation
+        text: >-
+          (ג) המכנה מרבי כאשר $\sin^2(kd)=1$, כלומר $kd=\left(n+\frac12\right)\pi$ ($n=0,1,2,\dots$). שם:
+          $$|M_{22}|^2_{\max}=1+4\beta^2+4\beta^4=(1+2\beta^2)^2\implies T_{\min}=\frac{1}{(1+2\beta^2)^2}.$$
+          בגבול $d\to0$: $\sin(kd)\to0$, ולכן $T\to1$ — הגיוני לחלוטין, כי ב-$d=0$ הפוטנציאל הוא $V(x)=-\alpha\delta(x)+\alpha\delta(x)=0$!
+      - kind: check
+        text: >-
+          נבדוק ב-$\beta=1$: כל דלתא לבדה מעבירה $T_1=\frac12$, ולדיפול $T_{\min}=\frac19$ (ב-$kd=\frac\pi2$) ו-$T_{\max}=1$
+          (ב-$kd=\pi$). ב-$\beta\to0$ מקבלים $T\to1$.
+      - kind: result
+        text: >-
+          (א) $T=\left[1+4\beta^2(1+\beta^2)\sin^2(kd)\right]^{-1}$; (ב) $kd=n\pi$, בלתי תלוי ב-$\beta$; (ג)
+          $T_{\min}=\frac{1}{(1+2\beta^2)^2}$ ב-$kd=(n+\frac12)\pi$, ו-$T\to1$ כש-$d\to0$.
+
+  - id: W-6.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.4-2]
+    prompt: >-
+      חקרו את הגבול של אנרגיה אפסית ($E\to0^+$) בפיזור מבור מלבני בעומק $V_0>0$ על $[-a,a]$, עם עוצמת הבור
+      $z_0=\frac{a\sqrt{2mV_0}}{\hbar}$ (שיעור 5.3).
+
+      (א) הראו שבאופן כללי (כאשר $\sin(2z_0)\ne0$), עבור $E\ll V_0$ מתקיים בקירוב $T(E)\approx\frac{4E}{V_0\sin^2(2z_0)}$,
+      ולכן $T(E)\to0$ כש-$E\to0^+$.
+
+      (ב) הראו שכאשר עוצמת הבור מקיימת בדיוק $2z_0=n\pi$ ($n=1,2,\dots$), מתקיים $\lim_{E\to0^+}T(E)=1$, ומצאו את
+      האיבר הראשון בפיתוח של $\frac{1}{T(E)}-1$ עבור $\frac{E}{V_0}\ll1$.
+
+      (ג) הסבירו את המשמעות הפיסיקלית של התנאי $2z_0=n\pi$ בעזרת תוצאה 5.3.2 (ספירת המצבים הקשורים של הבור הסופי).
+    answer: >-
+      (א) $T\approx\frac{4E}{V_0\sin^2(2z_0)}\to0$. (ב) ב-$2z_0=n\pi$: $\frac{1}{T}-1\approx\frac{n^2\pi^2}{16}\frac{E}{V_0}\to0$,
+      ולכן $T(0^+)=1$. (ג) $2z_0=n\pi$ הוא בדיוק ערך הסף שבו נולד מצב קשור חדש ב-$E=0$ (תהודת אנרגיה אפס).
+    solution:
+      - kind: given
+        text: 'תוצאה 6.4.2 לבור על $[-a,a]$, $z_0=\frac{a\sqrt{2mV_0}}{\hbar}$, גבול $\varepsilon=\frac{E}{V_0}\to0^+$.'
+      - kind: goal
+        text: 'גבול $T(E)$ כש-$E\to0^+$ בשני המקרים $\sin(2z_0)\ne0$ ו-$2z_0=n\pi$, והקשר למספר המצבים הקשורים.'
+      - kind: idea
+        text: >-
+          כותבים את $2qa$ ואת $T$ במונחי המשתנה חסר הממד $\varepsilon=\frac{E}{V_0}\ll1$: $2qa=2z_0\sqrt{1+\varepsilon}$.
+          מבחינים בין המקרה שבו $\sin(2z_0)\ne0$ למקרה שבו הסינוס מתאפס ומפתחים אותו לטור טיילור.
+      - kind: computation
+        text: >-
+          (א) נסמן $\varepsilon=\frac{E}{V_0}>0$. אז $2qa=\frac{2a\sqrt{2mV_0(1+\varepsilon)}}{\hbar}=2z_0\sqrt{1+\varepsilon}$, ונוסחת
+          תוצאה 6.4.2 היא
+          $$\frac{1}{T}-1=\frac{\sin^2\left(2z_0\sqrt{1+\varepsilon}\right)}{4\varepsilon(1+\varepsilon)}.$$
+          כאשר $\sin(2z_0)\ne0$ ו-$\varepsilon\to0^+$: המונה שואף ל-$\sin^2(2z_0)>0$ והמכנה הוא $4\varepsilon+O(\varepsilon^2)$,
+          ולכן $\frac{1}{T}\approx\frac{\sin^2(2z_0)}{4\varepsilon}\to\infty$, כלומר
+          $$T(E)\approx\frac{4\varepsilon}{\sin^2(2z_0)}=\frac{4E}{V_0\sin^2(2z_0)}\xrightarrow[E\to0^+]{}0.$$
+      - kind: computation
+        text: >-
+          (ב) נניח עכשיו $2z_0=n\pi$ ($n=1,2,\dots$). עבור $\varepsilon\ll1$, $\sqrt{1+\varepsilon}=1+\frac{\varepsilon}{2}+O(\varepsilon^2)$,
+          ולכן
+          $$2qa=n\pi\left(1+\frac{\varepsilon}{2}+O(\varepsilon^2)\right)=n\pi+\frac{n\pi\varepsilon}{2}+O(\varepsilon^2).$$
+          לפי $\sin(n\pi+u)=(-1)^n\sin u$:
+          $$\sin^2(2qa)=\sin^2\left(\frac{n\pi\varepsilon}{2}+O(\varepsilon^2)\right)=\frac{n^2\pi^2\varepsilon^2}{4}+O(\varepsilon^3).$$
+          מציבים ב-$\frac{1}{T}-1$:
+          $$\frac{1}{T}-1=\frac{\frac{n^2\pi^2\varepsilon^2}{4}+O(\varepsilon^3)}{4\varepsilon(1+\varepsilon)}=\frac{n^2\pi^2}{16}\,\varepsilon+O(\varepsilon^2)=\frac{n^2\pi^2}{16}\,\frac{E}{V_0}+O\!\left(\frac{E^2}{V_0^2}\right).$$
+          כאשר $E\to0^+$ אגף ימין שואף ל-$0$, ולכן $\lim_{E\to0^+}T(E)=1$!
+      - kind: step
+        text: >-
+          (ג) לפי תוצאה 5.3.2, מספר המצבים הקשורים של הבור הסופי הוא $N=\left\lceil\frac{2z_0}{\pi}\right\rceil$. כאשר
+          $\frac{2z_0}{\pi}=n$, הבור נמצא בדיוק בסף הלידה של מצב קשור חדש (מצב זוגי כש-$n$ זוגי ואי-זוגי כש-$n$ אי-זוגי —
+          בדיוק ב-$E=0$, שם הגל בתוך הבור מגיע ל-$x=\pm a$ עם שיפוע אפס ומתחבר לקבוע מחוץ לבור). לכן תהודת מעבר ב-$E=0^+$
+          מתרחשת בדיוק כשמצב קשור חדש ״יושב על שפת הבור״ — שקיפות חריגה לחלקיקים איטיים ביותר!
+      - kind: check
+        text: >-
+          שימו לב שהקירוב של (א) דורש $\frac{4E}{V_0\sin^2(2z_0)}\ll1$ (כלומר $E$ קטנה בהרבה מ-$V_0\sin^2(2z_0)$); כשהבור
+          מתקרב לסף $2z_0\to n\pi$, תחום התקפות של (א) מצטמצם ונכנסים להתנהגות של (ב).
+      - kind: result
+        text: >-
+          (א) $T\approx\frac{4E}{V_0\sin^2(2z_0)}\to0$; (ב) ב-$2z_0=n\pi$, $\frac{1}{T}-1\approx\frac{n^2\pi^2}{16}\frac{E}{V_0}$
+          ו-$T(0^+)=1$; (ג) זהו בדיוק סף הופעתו של מצב קשור חדש (תוצאה 5.3.2).
+
+  - id: W-6.4-10
+    level: exam
+    objectives: [OBJ-6.4-3]
+    prompt: >-
+      נתונה שרשרת קצרה של **שלושה** מחסומי דלתא זהים במרווח $d$:
+      $$V(x)=-\alpha\left[\delta(x)+\delta(x-d)+\delta(x-2d)\right]\qquad(\alpha<0),$$
+      עם $\beta=\frac{m\alpha}{\hbar^2k}<0$. נגדיר $P(d)=\begin{pmatrix}e^{ikd}&0\\0&e^{-ikd}\end{pmatrix}$ ו-$Q=P(d)M_\delta(0)$.
+
+      (א) הראו שמטריצת ההעברה הכוללת $M=M_\delta(2d)\,M_\delta(d)\,M_\delta(0)$ ניתנת לכתיבה בצורה $M=P(-3d)\,Q^3$.
+
+      (ב) הראו שהעקבה של $Q$ היא $\mathrm{Tr}\,Q=2\chi$, כאשר $\chi=\cos(kd)-\beta\sin(kd)$, והשתמשו במשפט קיילי-המילטון
+      למטריצה $2\times2$ עם $\det Q=1$ (כלומר $Q^2=2\chi Q-I$) כדי להראות ש-$Q^3=(4\chi^2-1)Q-2\chi I$, ולכן תנאי
+      המעבר המלא ($T=1$, כלומר $M_{21}=0$) לשלושת המחסומים הוא $\chi=\pm\frac12$.
+
+      (ג) עבור $\beta=-1$: חשבו את $T$ המדויק ב-$kd=\frac{\pi}{2}$, ומצאו את שני ערכי $kd\in(0,\pi)$ שבהם $T=1$ (ברדיאנים,
+      שלוש ספרות משמעותיות).
+    answer: >-
+      (א) הצבת $M_\delta(nd)=P(-nd)M_\delta(0)P(nd)$ נותנת $M=P(-3d)Q^3$. (ב) $T=1$ אם ורק אם $\cos(kd)-\beta\sin(kd)=\pm\frac12$.
+      (ג) ב-$kd=\frac\pi2$: $T=\frac{1}{10}$; התהודות ב-$kd=1.99\ \mathrm{rad}$ וב-$kd=2.72\ \mathrm{rad}$.
+    solution:
+      - kind: given
+        text: 'שלוש דלתאות זהות ב-$x=0,d,2d$; $P(d)=\mathrm{diag}(e^{ikd},e^{-ikd})$, $Q=P(d)M_\delta(0)$.'
+      - kind: goal
+        text: 'להוכיח $M=P(-3d)Q^3$, לגזור את תנאי התהודה $\chi=\pm\frac12$, ולחשב עבור $\beta=-1$.'
+      - kind: idea
+        text: >-
+          כותבים כל $M_\delta(nd)$ בהצמדה $P(-nd)M_\delta(0)P(nd)$ (שלב 2 של תוצאה 6.4.5), כך שגורמי $P$ סמוכים מתאחדים
+          ל-$P(d)$ ומתקבלת חזקה של מטריצה אחת $Q$; קיילי-המילטון מוריד את $Q^3$ לצירוף לינארי של $Q$ ושל $I$.
+      - kind: computation
+        text: >-
+          (א) לפי שלב 2 של תוצאה 6.4.5, $M_\delta(d)=P(-d)M_\delta(0)P(d)$ ו-$M_\delta(2d)=P(-2d)M_\delta(0)P(2d)$. מכפילים
+          (עם $P(a)P(b)=P(a+b)$):
+          $$\begin{aligned}M&=P(-2d)M_\delta(0)P(2d)\cdot P(-d)M_\delta(0)P(d)\cdot M_\delta(0)\\&=P(-2d)M_\delta(0)P(d)M_\delta(0)P(d)M_\delta(0)\\&=P(-3d)\left[P(d)M_\delta(0)\right]^3=P(-3d)\,Q^3.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) $$Q=P(d)M_\delta(0)=\begin{pmatrix}(1+i\beta)e^{ikd}&i\beta e^{ikd}\\-i\beta e^{-ikd}&(1-i\beta)e^{-ikd}\end{pmatrix}.$$
+          לכן $\det Q=\det P(d)\det M_\delta(0)=1$, והעקבה היא
+          $$\mathrm{Tr}\,Q=(1+i\beta)e^{ikd}+(1-i\beta)e^{-ikd}=2\mathrm{Re}\left[(1+i\beta)(\cos kd+i\sin kd)\right]=2\left[\cos(kd)-\beta\sin(kd)\right]=2\chi.$$
+          הפולינום האופייני של מטריצה $2\times2$ עם עקבה $2\chi$ ודטרמיננטה $1$ הוא $\lambda^2-2\chi\lambda+1=0$, ולכן לפי
+          משפט קיילי-המילטון $Q^2=2\chi Q-I$. כופלים ב-$Q$ ומציבים שוב את $Q^2$:
+          $$Q^3=2\chi Q^2-Q=2\chi(2\chi Q-I)-Q=(4\chi^2-1)Q-2\chi I.$$
+          מכיוון ש-$P(-3d)$ ו-$I$ אלכסוניות, האיבר מחוץ לאלכסון $M_{21}$ בא מ-$Q_{21}$ בלבד:
+          $$M_{21}=e^{3ikd}(4\chi^2-1)Q_{21}=-i\beta e^{2ikd}(4\chi^2-1).$$
+          לפי טענה 6.4.4 ו-$R+T=1$, $T=1\iff R=0\iff M_{21}=0$. עבור $\beta\ne0$, התנאי הוא $4\chi^2-1=0$, כלומר $\chi=\pm\frac12$!
+      - kind: computation
+        text: >-
+          (ג) נציב $\beta=-1$, אז $\chi=\cos(kd)+\sin(kd)$. ב-$kd=\frac{\pi}{2}$: $\chi=1$, $Q_{22}=(1+i)(-i)=1-i$, ו-$e^{3ikd}=-i$.
+          מ-$M_{22}=e^{3ikd}\left[(4\chi^2-1)Q_{22}-2\chi\right]$:
+          $$M_{22}=(-i)\left[3(1-i)-2\right]=(-i)(1-3i)=-3-i,$$
+          ולכן $|M_{22}|^2=9+1=10$ ו-$T=\frac{1}{10}=0.100$.
+          עכשיו נמצא את התהודות ב-$(0,\pi)$: $\cos(kd)+\sin(kd)=\sqrt2\sin\left(kd+\frac{\pi}{4}\right)=\pm\frac12$, כלומר
+          $\sin\left(kd+\frac{\pi}{4}\right)=\pm\frac{1}{2\sqrt2}\approx\pm0.3536$. עם $\arcsin\left(\frac{1}{2\sqrt2}\right)=0.3614\ \mathrm{rad}$:
+          עבור $\chi=+\frac12$: $kd+\frac{\pi}{4}=\pi-0.3614\implies kd=1.9948\approx1.99\ \mathrm{rad}$;
+          עבור $\chi=-\frac12$: $kd+\frac{\pi}{4}=\pi+0.3614\implies kd=2.718\approx2.72\ \mathrm{rad}$.
+      - kind: check
+        text: >-
+          ב-$\beta=-1$ ו-$kd=\frac\pi2$, $|M_{21}|^2=|3i|^2=9$, ואכן $|M_{22}|^2-|M_{21}|^2=10-9=1$ ($R=\frac{9}{10}, T=\frac{1}{10}$).
+          שימו לב איך שני מחסומים נתנו שיא תהודה אחד ב-$(0,\pi)$ ($kd=\frac{3\pi}{4}=2.36$), ושלושה מחסומים פיצלו אותו
+          לשני שיאים ($1.99$ ו-$2.72$) — תחילת ההיווצרות של פסי אנרגיה בגביש מחזורי!
+      - kind: result
+        text: '(א) $M=P(-3d)Q^3$; (ב) $\cos(kd)-\beta\sin(kd)=\pm\frac12$; (ג) $T\left(\frac\pi2\right)=\frac{1}{10}$, ותהודות ב-$kd=1.99\ \mathrm{rad}$ וב-$kd=2.72\ \mathrm{rad}$.'
+
+challenge:
+  - id: W-6.4-c1
+    stars: 1
+    objectives: [OBJ-6.4-1, OBJ-6.4-2]
+    prompt: >-
+      חלקיק במסה $m$ ובאנרגיה $E=\frac{\hbar^2k^2}{2m}>0$ נע בחצי-הישר $x>0$ עם קיר אינסופי ב-$x\le0$ ומחסום דלתא
+      ב-$x=a$:
+      $$V(x)=\begin{cases}\infty, & x\le0,\\ g\,\delta(x-a), & x>0\end{cases}\qquad(g>0).$$
+      נגדיר את הפרמטר חסר הממד $\lambda=\frac{mag}{\hbar^2}>0$. מכיוון שהחלקיק מוחזר כולו מהקיר, כותבים את הפתרון הממשי
+      בצורה $\psi(x)=A\sin(kx)$ עבור $0<x<a$, ו-$\psi(x)=\sin(kx+\delta)$ עבור $x>a$, כאשר $\delta(k)$ היא הסחת הפאזה.
+
+      (א) הראו בעזרת תנאי ההתאמה ב-$x=a$ ש-$\cot(ka+\delta)-\cot(ka)=\frac{2\lambda}{ka}$, וגזרו מכאן ש-
+      $$\tan\delta=-\frac{\sin^2(ka)}{h(ka;\lambda)},\qquad h(ka;\lambda)=\frac{ka}{2\lambda}+\sin(ka)\cos(ka).$$
+
+      (ב) בטאו את $A^2$ במונחי $ka$, $\lambda$ ו-$h(ka;\lambda)$ (כלומר הראו איך $A$ נקבע מתוך $\delta$).
+
+      (ג) מצאו את הקירוב המוביל של $\tan\delta$ עבור $ka\ll1$, ואת הגבול של $\tan\delta$ כאשר $\lambda\to\infty$ (עבור $ka$
+      קבוע), ופרשו פיסיקלית את גבול $\lambda\to\infty$.
+
+      (ד) נניח שהמחסום חזק מאוד ($\lambda\gg1$). הראו שבסביבת $ka\approx n\pi$ (כל עוד $n\pi\ll\lambda$) הפונקציה
+      $h(ka;\lambda)$ מתאפסת בערך ב-$ka_n\approx n\pi\left(1-\frac{1}{2\lambda}\right)$, ושם משרעת הגל בתוך התא $|A|$
+      מזנקת לשיא חד בגודל $|A|\approx\frac{2\lambda}{n\pi}\gg1$ — תהודת פיזור! בדקו מספרית עבור $\lambda=5$: מצאו את
+      השורש התהודתי המדויק של $h(ka;5)=0$ (ליד $n=1$) ואת $|A|$ שם, והסבירו מדוע ל-$\lambda=5$ אין ל-$h=0$ שורש עבור $n\ge2$.
+    answer: >-
+      (א) $h(ka;\lambda)=\frac{ka}{2\lambda}+\sin(ka)\cos(ka)$. (ב) $A^2=\frac{(ka/2\lambda)^2}{h^2+\sin^4(ka)}$. (ג) ל-$ka\ll1$:
+      $\tan\delta\approx-\frac{2\lambda}{1+2\lambda}\,ka$; ל-$\lambda\to\infty$: $\tan\delta\to-\tan(ka)$, כלומר $\psi(x)=\sin k(x-a)$
+      (הקיר זז ל-$a$). (ד) ל-$\lambda=5$: השורש התהודתי ב-$ka_1=2.840$ עם $|A|=3.21$ (ובנוסף יש חצייה לא-תהודתית ב-$ka\approx1.750$
+      עם $|A|\approx0.181$); עבור $n\ge2$ מתקיים $h(ka;5)>0$ לכל $ka\ge\frac{3\pi}{2}$.
+    solution:
+      - kind: given
+        text: 'קיר אינסופי ב-$x\le0$, מחסום $g\delta(x-a)$ ($g>0$), $\lambda=\frac{mag}{\hbar^2}$, $\psi=A\sin(kx)$ בפנים ו-$\sin(kx+\delta)$ בחוץ.'
+      - kind: goal
+        text: 'גזירת $h(ka;\lambda)$, ביטוי ל-$A^2$, גבולות $ka\ll1$ ו-$\lambda\to\infty$, וניתוח התהודות.'
+      - kind: idea
+        text: >-
+          חלוקת תנאי הקפיצה בנגזרת (תוצאה 5.4.1 עם $\alpha=-g$) בתנאי הרציפות ב-$x=a$ מסלקת את $A$ ונותנת משוואה ישירה
+          ל-$\cot(ka+\delta)$, שממנה מחלצים את $\tan\delta$ בעזרת נוסחת טנגנס הסכום.
+      - kind: computation
+        text: >-
+          (א) נסמן $u=ka$. רציפות $\psi$ ב-$x=a$: $A\sin u=\sin(u+\delta)$. תנאי הקפיצה (תוצאה 5.4.1 עם $\alpha=-g$):
+          $$k\cos(u+\delta)-kA\cos u=\frac{2mg}{\hbar^2}\,A\sin u=\frac{2\lambda}{a}\,\sin(u+\delta).$$
+          מחלקים ב-$k\sin(u+\delta)=kA\sin u$ ומקבלים $\cot(u+\delta)-\cot u=\frac{2\lambda}{u}$.
+          נכתוב $\tan(u+\delta)=\frac{\tan u+\tan\delta}{1-\tan u\tan\delta}=\frac{1}{\cot u+2\lambda/u}$. בכפל בהצלבה:
+          $$(\tan u+\tan\delta)\left(\cot u+\frac{2\lambda}{u}\right)=1-\tan u\tan\delta.$$
+          מפתחים את אגף שמאל (עם $\tan u\cot u=1$):
+          $$1+\frac{2\lambda}{u}\tan u+\tan\delta\left(\cot u+\tan u+\frac{2\lambda}{u}\right)=1.$$
+          ה-$1$ מצטמצם; משתמשים ב-$\cot u+\tan u=\frac{1}{\sin u\cos u}$ ומכפילים ב-$\sin u\cos u$:
+          $$\tan\delta\left(1+\frac{2\lambda}{u}\sin u\cos u\right)=-\frac{2\lambda}{u}\sin^2 u.$$
+          מחלקים ב-$\frac{2\lambda}{u}$ ומקבלים
+          $$\tan\delta=-\frac{\sin^2 u}{\frac{u}{2\lambda}+\sin u\cos u}=-\frac{\sin^2(ka)}{h(ka;\lambda)},\qquad h(ka;\lambda)=\frac{ka}{2\lambda}+\sin(ka)\cos(ka).$$
+      - kind: computation
+        text: >-
+          (ב) מרציפות $\psi$ ב-$x=a$:
+          $$A=\frac{\sin(u+\delta)}{\sin u}=\cos\delta\left(1+\cot u\tan\delta\right)=\cos\delta\left(1-\frac{\sin u\cos u}{h}\right)=\cos\delta\,\frac{u/(2\lambda)}{h}.$$
+          מ-$\tan\delta=-\frac{\sin^2 u}{h}$ נובע $\cos^2\delta=\frac{1}{1+\tan^2\delta}=\frac{h^2}{h^2+\sin^4 u}$. מעלים בריבוע
+          ומציבים:
+          $$A^2=\frac{(u/2\lambda)^2}{h^2+\sin^4 u}=\frac{(ka/2\lambda)^2}{h(ka;\lambda)^2+\sin^4(ka)}.$$
+      - kind: computation
+        text: >-
+          (ג) עבור $u=ka\ll1$: $\sin u\approx u$ ו-$\cos u\approx1$, ולכן $h\approx\frac{u}{2\lambda}+u=u\left(1+\frac{1}{2\lambda}\right)$
+          ו-$\sin^2 u\approx u^2$. מכאן
+          $$\tan\delta\approx-\frac{u^2}{u\left(1+\frac{1}{2\lambda}\right)}=-\frac{2\lambda}{1+2\lambda}\,ka.$$
+          כש-$\lambda\ll1$ ההסטה קטנה ($\tan\delta\approx-2\lambda ka$), וכש-$\lambda\gg1$ היא שואפת אל $\tan\delta\approx-ka$.
+          עבור $ka$ כללי ו-$\lambda\to\infty$: $\frac{ka}{2\lambda}\to0$, ולכן $h\to\sin(ka)\cos(ka)$ ו-
+          $$\tan\delta\to-\frac{\sin^2(ka)}{\sin(ka)\cos(ka)}=-\tan(ka).$$
+          מכאן $\delta=-ka\pmod{\pi}$, ובאזור $x>a$ הפונקציה היא $\psi(x)=\pm\sin(k(x-a))$ (ו-$A\to0$): מחסום דלתא אינסופי
+          חוסם לחלוטין את הכניסה ל-$0<x<a$ ופועל כקיר קשיח חדש ב-$x=a$!
+      - kind: computation
+        text: >-
+          (ד) נרשום $h(u;\lambda)=\frac{u}{2\lambda}+\frac12\sin(2u)=0$, כלומר $\sin(2u)=-\frac{u}{\lambda}$. מכיוון ש-$|\sin(2u)|\le1$,
+          שורש קיים רק כאשר $\frac{u}{\lambda}\le1$, כלומר $ka\le\lambda$. עבור $\lambda\gg1$ ו-$n\pi\ll\lambda$, נציב $u=n\pi-\varepsilon$
+          ($0<\varepsilon\ll1$): $\sin(2u)=-\sin(2\varepsilon)\approx-2\varepsilon$, ולכן $2\varepsilon\approx\frac{n\pi}{\lambda}$,
+          כלומר
+          $$ka_n\approx n\pi-\frac{n\pi}{2\lambda}=n\pi\left(1-\frac{1}{2\lambda}\right).$$
+          בנקודה שבה $h=0$ מתקיים $\tan\delta\to\infty$ (פאזת הפיזור חוצה חצי-כפולה של $\pi$ בקפיצה חדה), והמשרעת הפנימית היא
+          $$|A|=\frac{u/(2\lambda)}{\sin^2 u}\approx\frac{n\pi/(2\lambda)}{(n\pi/2\lambda)^2}=\frac{2\lambda}{n\pi}\gg1:$$
+          החלקיק נלכד לרגע במצב כמעט-קשור של הקופסה $[0,a]$ (הרמה ה-$n$ של הבור האינסופי ברוחב $a$!).
+          עבור $\lambda=5$: בקטע $\left(\frac{\pi}{2},\pi\right)$ שבו $\sin(2u)<0$, ל-$h(u;5)=0$ יש למעשה **שני** שורשים:
+          חצייה לא-תהודתית ליד $\frac{\pi}{2}$ ב-$ka\approx1.750$ (שם $\sin u\approx0.98$ ולכן $|A|\approx0.181\ll1$, ו-$\delta$
+          יורדת), והשורש התהודתי ליד $\pi$ ב-$ka_1=2.840$, שבו $|A|=\frac{2.840/10}{\sin^2(2.840)}=3.21$ (והקירוב נותן
+          $2.827$ ו-$3.18$). ומדוע אין שורש ל-$n\ge2$? האונה השלילית של $\sin(2u)$ עבור $n=2$ נמצאת ב-$\left(\frac{3\pi}{2},2\pi\right)$:
+          בקטע $\left(\frac{3\pi}{2},5\right]$ מתקיים $2u\in(3\pi,10]$ ולכן $\sin(2u)\ge\sin(10)\approx-0.544$ בעוד
+          $\frac{u}{5}\ge\frac{3\pi}{10}\approx0.942$, מכאן $\sin(2u)+\frac{u}{5}>0.39>0$; ועבור $u>5$ מתקיים $\frac{u}{5}>1\ge|\sin(2u)|$. לכן $h(u;5)>0$ לכל $u\ge\frac{3\pi}{2}$,
+          ואין שום שורש עבור $n\ge2$.
+      - kind: check
+        text: >-
+          ב-$g=0$ ($\lambda=0$): $h\to\infty$, $\tan\delta=0$ ($\delta=0$) ו-$A^2\to1$, כלומר $\psi(x)=\sin(kx)$ בכל מקום — חלקיק
+          מול קיר בלבד. ובגבול $\lambda\to\infty$ הקופסה סגורה והרמות $ka_n\to n\pi$ הן בדיוק רמות תוצאה 5.2.1.
+      - kind: result
+        text: >-
+          $h(ka;\lambda)=\frac{ka}{2\lambda}+\sin(ka)\cos(ka)$, $A^2=\frac{(ka/2\lambda)^2}{h^2+\sin^4(ka)}$;
+          ל-$ka\ll1$: $\tan\delta\approx-\frac{2\lambda}{1+2\lambda}ka$; ל-$\lambda\to\infty$: הקיר זז ל-$a$;
+          בתהודות ($\lambda\gg n\pi$) $ka_n\approx n\pi\left(1-\frac{1}{2\lambda}\right)$ ו-$|A|\approx\frac{2\lambda}{n\pi}$
+          (ל-$\lambda=5$: $ka_1=2.840$, $|A|=3.21$).
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 9'
+      year: 2016
+      problem: 'Problem 4 (Scattering off a delta function and a wall)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/b460d8399091008e58b1c3a4110ede8e_MIT8_04S16_ps9_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.4-c2
+    stars: 2
+    objectives: [OBJ-6.4-1, OBJ-6.4-3]
+    prompt: >-
+      בבעיה הזו מגלים קשר עמוק בין מצבי פיזור ($E>0$) למצבים קשורים ($E<0$): אנרגיות המצבים הקשורים של פוטנציאל מקומי
+      מופיעות בדיוק כ**קטבים** של משרעת המעבר $t(k)=\frac{1}{M_{22}(k)}$ (כלומר **אפסים** של $M_{22}(k)$) על הציר המדומה
+      החיובי $k=i\kappa$ ($\kappa>0$).
+
+      (א) הסבירו מדוע פתרון של משוואת שרדינגר עם $k=i\kappa$ ($\kappa>0$) שבו $M_{22}(i\kappa)=0$ מתאר מצב קשור מנורמל
+      באנרגיה $E=-\frac{\hbar^2\kappa^2}{2m}<0$ (שימו לב מה קורה ל-$e^{\pm ikx}$ משמאל ומימין כשמציבים $A=0$ ו-$D=0$).
+
+      (ב) הפעילו את הכלל על דלתא בודדת $V(x)=-\alpha\,\delta(x)$: הציבו $k=i\kappa$ ב-$M_{22}(k)=1-i\beta(k)$ מתוצאה 6.4.5,
+      פתרו $M_{22}(i\kappa)=0$, שחזרו את האנרגיה $E_0=-\frac{m\alpha^2}{2\hbar^2}$ של תוצאה 5.4.2 עבור בור ($\alpha>0$), והסבירו
+      מדוע למחסום ($\alpha<0$) אין שום קוטב ב-$\kappa>0$.
+
+      (ג) הפעילו את אותו כלל על שני בורות דלתא מושכים $V(x)=-\alpha\left[\delta(x)+\delta(x-d)\right]$ ($\alpha>0$): הציבו
+      $k=i\kappa$ ב-$M_{22}(k)=\beta^2e^{2ikd}+(1-i\beta)^2$ מתוצאה 6.4.5, פרקו את המשוואה $M_{22}(i\kappa)=0$ להפרש ריבועים,
+      והראו שהיא מתפצלת לשתי משוואות הקוונטיזציה המדויקות — הזוגית והאי-זוגית — של תוצאה 5.4.3 (עם מרחק $d$ בין הבורות,
+      כלומר $d=2d_{5.4}$), כולל תנאי הסף $\kappa_0d>1$ להופעת המצב האי-זוגי!
+    answer: >-
+      (א) ב-$k=i\kappa$ מתקיים $e^{ikx}=e^{-\kappa x}$ (דועך בימין) ו-$e^{-ikx}=e^{+\kappa x}$ (דועך בשמאל), והתנאי $A=D=0$
+      קיים עם $B,C\ne0$ רק כש-$M_{22}(i\kappa)=0$. (ב) $1-\frac{\kappa_0}{\kappa}=0\implies\kappa=\kappa_0$, $E_0=-\frac{m\alpha^2}{2\hbar^2}$;
+      למחסום $1+\frac{|\kappa_0|}{\kappa}>1$. (ג) $\kappa=\kappa_0(1\pm e^{-\kappa d})$, השקולות ל-$\kappa(1+\tanh\frac{\kappa d}{2})=2\kappa_0$
+      ול-$\kappa(1+\coth\frac{\kappa d}{2})=2\kappa_0$.
+    solution:
+      - kind: given
+        text: 'מטריצת העברה $M(k)$ של פוטנציאל מקומי ($V=0$ משני הצדדים), תוצאה 6.4.5 ותוצאות 5.4.2–5.4.3.'
+      - kind: goal
+        text: 'להוכיח ש-$M_{22}(i\kappa)=0$ נותן מצבים קשורים, ולשחזר ממנו את המצבים הקשורים של דלתא בודדת ודלתא כפולה.'
+      - kind: idea
+        text: >-
+          כשממשיכים אנליטית ל-$k=i\kappa$ ($\kappa>0$), הגלים היוצאים ($e^{ikx}$ מימין ו-$e^{-ikx}$ משמאל) הופכים לאקספוננטים
+          דועכים, ואילו הגלים הנכנסים ($A$ ו-$D$) מתפוצצים וחייבים להתאפס — מה שמחייב $M_{22}(i\kappa)=0$.
+      - kind: step
+        text: >-
+          (א) נציב $k=i\kappa$ ($\kappa>0$) באנרגיה $E=\frac{\hbar^2k^2}{2m}=-\frac{\hbar^2\kappa^2}{2m}<0$ ובאקספוננטים:
+          $$e^{ikx}=e^{-\kappa x},\qquad e^{-ikx}=e^{+\kappa x}.$$
+          לכן משמאל $\psi=Ae^{-\kappa x}+Be^{+\kappa x}$ ומימין $\psi=Ce^{-\kappa x}+De^{+\kappa x}$. כדי ש-$\psi$ תהיה
+          ניתנת לנרמול (דועכת ב-$x\to\pm\infty$), האקספוננטים המתפוצצים חייבים להיעלם: $A=0$ (בשמאל $e^{-\kappa x}\to\infty$)
+          ו-$D=0$ (בימין $e^{+\kappa x}\to\infty$). מציבים $A=0$ ו-$D=0$ במשוואת מטריצת ההעברה:
+          $$\begin{pmatrix}C\\0\end{pmatrix}=\begin{pmatrix}M_{11}&M_{12}\\M_{21}&M_{22}\end{pmatrix}\begin{pmatrix}0\\B\end{pmatrix}=\begin{pmatrix}M_{12}B\\M_{22}B\end{pmatrix}.$$
+          כדי שיהיה פתרון לא-טריוויאלי ($B\ne0$), השורה השנייה מחייבת $M_{22}(i\kappa)=0$ (שזהו בדיוק קוטב של $t(k)=\frac{1}{M_{22}(k)}$:
+          ״גל יוצא סופי בלי שום גל נכנס״!).
+      - kind: computation
+        text: >-
+          (ב) נסמן $\kappa_0=\frac{m\alpha}{\hbar^2}$ (כמו בשיעור 5.4). אז $\beta(k)=\frac{\kappa_0}{k}$, וב-$k=i\kappa$:
+          $$\beta(i\kappa)=\frac{\kappa_0}{i\kappa}=-i\frac{\kappa_0}{\kappa}\implies -i\beta(i\kappa)=-\frac{\kappa_0}{\kappa}.$$
+          מציבים ב-$M_{22}(k)=1-i\beta(k)$:
+          $$M_{22}(i\kappa)=1-\frac{\kappa_0}{\kappa}=0\implies \kappa=\kappa_0=\frac{m\alpha}{\hbar^2}.$$
+          עבור בור ($\alpha>0$, $\kappa_0>0$), מתקבל פתרון יחיד $\kappa=\kappa_0>0$, והאנרגיה שלו היא
+          $$E_0=-\frac{\hbar^2\kappa_0^2}{2m}=-\frac{m\alpha^2}{2\hbar^2},$$
+          בדיוק תוצאה 5.4.2! עבור מחסום ($\alpha<0$, $\kappa_0<0$), מתקיים $M_{22}(i\kappa)=1+\frac{|\kappa_0|}{\kappa}>1$
+          לכל $\kappa>0$, ולכן אין שום שורש חיובי — ואכן למחסום דלתא אין מצבים קשורים.
+      - kind: computation
+        text: >-
+          (ג) עבור שתי דלתאות מושכות במרחק $d$ ($\kappa_0>0$), מציבים $k=i\kappa$, $\beta=-i\frac{\kappa_0}{\kappa}$ (לכן
+          $\beta^2=-\frac{\kappa_0^2}{\kappa^2}$) ו-$e^{2ikd}=e^{-2\kappa d}$ בתוך $M_{22}(k)=\beta^2e^{2ikd}+(1-i\beta)^2$:
+          $$M_{22}(i\kappa)=\left(1-\frac{\kappa_0}{\kappa}\right)^2-\left(\frac{\kappa_0}{\kappa}e^{-\kappa d}\right)^2=0.$$
+          מפרקים להפרש ריבועים:
+          $$\left[1-\frac{\kappa_0}{\kappa}\left(1+e^{-\kappa d}\right)\right]\left[1-\frac{\kappa_0}{\kappa}\left(1-e^{-\kappa d}\right)\right]=0.$$
+          מתקבלים שני ענפים:
+          $$\kappa=\kappa_0\left(1+e^{-\kappa d}\right),\qquad \kappa=\kappa_0\left(1-e^{-\kappa d}\right).$$
+          נשווה לתוצאה 5.4.3, שבה הבורות הונחו ב-$x=\pm d_{5.4}$ (מרחק כולל $2d_{5.4}=d$, כלומר $d_{5.4}=\frac{d}{2}$). לפי
+          הזהויות ההיפרבוליות $1+\tanh x=\frac{2}{1+e^{-2x}}$ ו-$1+\coth x=\frac{2}{1-e^{-2x}}$ עם $x=\frac{\kappa d}{2}$:
+          $$\kappa\left(1+\tanh\frac{\kappa d}{2}\right)=\frac{2\kappa}{1+e^{-\kappa d}}=2\kappa_0\iff \kappa=\kappa_0\left(1+e^{-\kappa d}\right),$$
+          $$\kappa\left(1+\coth\frac{\kappa d}{2}\right)=\frac{2\kappa}{1-e^{-\kappa d}}=2\kappa_0\iff \kappa=\kappa_0\left(1-e^{-\kappa d}\right).$$
+          שני הענפים הם בדיוק המצב הזוגי והמצב האי-זוגי של תוצאה 5.4.3!
+          לבסוף, תנאי הסף לענף האי-זוגי: הפונקציה $f(\kappa)=\frac{\kappa_0(1-e^{-\kappa d})}{\kappa}$ יורדת מונוטונית מ-$\lim_{\kappa\to0^+}f(\kappa)=\kappa_0d$
+          אל $0$ כש-$\kappa\to\infty$. לכן המשוואה $f(\kappa)=1$ בעלת פתרון $\kappa>0$ אם ורק אם $\kappa_0d>1$ (כלומר $2\kappa_0d_{5.4}>1$,
+          בדיוק תוצאה 5.4.3 (ב)!).
+      - kind: check
+        text: >-
+          בגבול $d\to\infty$ שני הענפים שואפים ל-$\kappa=\kappa_0$ (שני בורות מבודדים). בגבול $d\to0$ הענף האי-זוגי נעלם
+          והזוגי נותן $\kappa=2\kappa_0$ (בור בודד בעוצמה $2\alpha$).
+      - kind: result
+        text: >-
+          אפסי $M_{22}(i\kappa)$ ($\kappa>0$) הם בדיוק המצבים הקשורים: בדלתא בודדת $\kappa=\kappa_0$ (תוצאה 5.4.2), ובדלתא
+          כפולה $\kappa=\kappa_0(1\pm e^{-\kappa d})$, השקולים במדויק לענף הזוגי והאי-זוגי של תוצאה 5.4.3 עם סף $\kappa_0d>1$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2013, Prof. Allan Adams), Problem Set 7'
+      year: 2013
+      problem: 'Problem 5 (Scattering off an Attractive delta-function Well)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/84d22813c2577670b050024c07c647ee_MIT8_04S13_ps7.pdf'
+      verified: '2026-12-10'
+      adapted: true

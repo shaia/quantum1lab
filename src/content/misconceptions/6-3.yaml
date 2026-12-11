@@ -6,7 +6,7 @@
   truth: >-
     במצב סטציונרי לאנרגיה $E$ ערך אחד בכל המרחב. מימין ומשמאל $V=0$, ולכן מספר הגל $k=\frac{\sqrt{2mE}}{\hbar}$ זהה
     משני הצדדים. המחסום מקטין את המשרעת (את ההסתברות לעבור), לא את האנרגיה.
-  remedy: { lesson: '6.3', label: 'מקדם המעבר דרך מחסום' }
+  remedy: { lesson: '6.3', anchor: 'tunnel-formula', label: 'מקדם המעבר דרך מחסום' }
 
 - id: MC-c6-exponent-missing-two
   title: מייחסים להסתברות את דעיכת המשרעת, בלי הגורם 2 במעריך
@@ -17,7 +17,7 @@
     המשרעת דועכת כמו $e^{-\kappa x}$, וכל הסתברות היא ריבוע של משרעת: הצפיפות דועכת כמו $e^{-2\kappa x}$ (אורך דעיכה
     $\frac{1}{2\kappa}$), ו-$T$, יחס זרמים, דועך כמו $e^{-2\kappa a}$: $T\approx16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$
     כש-$\kappa a\gg1$. הגורם $2$ במעריך משנה את התשובה בסדרי גודל.
-  remedy: { lesson: '6.3', label: 'קירוב המחסום הרחב' }
+  remedy: { lesson: '6.3', anchor: 'wide-barrier', label: 'קירוב המחסום הרחב' }
 
 - id: MC-c6-tunnelling-linear-in-width
   title: חושבים שמקדם המנהור יורד ביחס הפוך לרוחב המחסום
@@ -26,7 +26,7 @@
   truth: >-
     במחסום רחב $T\propto e^{-2\kappa a}$: הכפלת הרוחב מכפילה את $T$ בעוד גורם $e^{-2\kappa a}$, כלומר $T(2a)/T(a)\approx e^{-2\kappa a}$. ב-$\kappa a=3$
     היחס $e^{-6}\approx0.0025$, לא $\frac12$. מכאן הרגישות של מיקרוסקופ המנהור.
-  remedy: { lesson: '6.3', label: 'התלות האקספוננציאלית ברוחב' }
+  remedy: { lesson: '6.3', anchor: 'width-scaling', label: 'התלות האקספוננציאלית ברוחב' }
 
 - id: MC-c6-full-transmission-above-barrier
   title: חושבים שחלקיק שהאנרגיה שלו מעל המחסום עובר תמיד
@@ -35,7 +35,7 @@
   truth: >-
     מעל המחסום $T=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}\le1$, ושווה $1$ רק בתהודות $qa=n\pi$. ב-$E=V_0$
     עצמו $T=\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1}<1$.
-  remedy: { lesson: '6.3', label: 'מעבר מעל המחסום' }
+  remedy: { lesson: '6.3', anchor: 'above-barrier', label: 'מעבר מעל המחסום' }
 
 - id: MC-c6-mass-dependence
   title: חושבים שהמסה לא משפיעה על המנהור, או שהיא נכנסת למעריך באופן לינארי
@@ -44,7 +44,7 @@
   truth: >-
     $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$ גדל כמו $\sqrt m$. לפרוטון המעריך $2\kappa a$ גדול פי
     $\sqrt{m_p/m_e}\approx42.9$ משל אלקטרון, לא פי $1836$, ו-$T$ קטן בסדרי גודל רבים.
-  remedy: { lesson: '6.3', label: 'התלות במסה' }
+  remedy: { lesson: '6.3', anchor: 'mass-dependence', label: 'התלות במסה' }
 
 - id: MC-c6-escape-needs-energy-above-barrier
   title: חושבים שחלקיק יכול לצאת מעבר למחסום רק אם האנרגיה שלו גבוהה מראש המחסום
@@ -53,4 +53,4 @@
   truth: >-
     בשני המקרים האלקטרונים עוברים במנהור, באנרגיה שלהם, דרך מחסום שגובהו מעליהם. השדה בפליטת שדה מטה את הפוטנציאל
     ומצר את המחסום לרוחב $d=\frac{W}{eF}$; במיקרוסקופ המחסום הוא הרווח הריק בין המחט למשטח.
-  remedy: { lesson: '6.3', label: 'יישומי המנהור' }
+  remedy: { lesson: '6.3', anchor: 'applications', label: 'יישומי המנהור' }

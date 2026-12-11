@@ -1,0 +1,627 @@
+# Workbook of lesson 6.1 — the probability current and the continuity equation.
+# Objectives (src/course.ts):
+#   OBJ-6.1-1  derive the continuity equation and define the probability current
+#   OBJ-6.1-2  compute the current of a plane wave, a standing wave and a real wave function
+#   OBJ-6.1-3  define R and T as ratios of currents and explain why R + T = 1
+# Every formula and number recomputed in screens/tools/lesson-6-1.py (CODATA 2018 constants from src/physics/constants.ts).
+lesson: '6.1'
+practice:
+  - id: W-6.1-01
+    level: basic
+    objectives: [OBJ-6.1-1]
+    prompt: >-
+      ברגע מסוים נמדד זרם ההסתברות של חלקיק בשתי נקודות: $j(0)=-1.80\times10^5\ \mathrm{s}^{-1}$ ב-$x=0$, ו-$j(L)=-4.20\times10^5\ \mathrm{s}^{-1}$
+      ב-$x=L$ (עם $L>0$).
+
+      (א) חשבו את קצב השינוי $\frac{d}{dt}P(0\le x\le L)$ של ההסתברות למצוא את החלקיק בקטע $[0,L]$ באותו רגע.
+
+      (ב) האם ההסתברות בקטע גדלה או קטנה? הסבירו פיסיקלית מדוע, בהתייחס לכיוון הזרימה בכל אחד משני הקצוות.
+    answer: '(א) $\frac{dP}{dt}=2.40\times10^5\ \mathrm{s}^{-1}$. (ב) גדלה: משני הקצוות הזרם זורם שמאלה, ולכן ב-$x=L$ נכנסת הסתברות מהר יותר ממה שיוצאת ב-$x=0$.'
+    solution:
+      - kind: theorem
+        text: >-
+          לפי הצורה האינטגרלית של משוואת הרציפות (משפט 6.1.2), $\frac{d}{dt}P(0\le x\le L)=j(0)-j(L)$.
+      - kind: computation
+        text: >-
+          (א) מציבים את שני הערכים (כולל סימנם השלילי):
+          $$\begin{aligned}\frac{d}{dt}P(0\le x\le L)&=j(0)-j(L)\\&=-1.80\times10^5-\left(-4.20\times10^5\right)\ \mathrm{s}^{-1}\\&=2.40\times10^5\ \mathrm{s}^{-1}.\end{aligned}$$
+      - kind: step
+        text: >-
+          (ב) קצב השינוי חיובי, ולכן ההסתברות בקטע **גדלה**. בשני הקצוות $j<0$, כלומר ההסתברות זורמת שמאלה. בקצה הימני
+          $x=L$ זרימה שמאלה **מכניסה** הסתברות לקטע בקצב $4.20\times10^5\ \mathrm{s}^{-1}$, ובקצה השמאלי $x=0$ זרימה שמאלה
+          **מוציאה** הסתברות מהקטע בקצב $1.80\times10^5\ \mathrm{s}^{-1}$. ההפרש, $2.40\times10^5\ \mathrm{s}^{-1}$, מצטבר בתוך הקטע.
+      - kind: check
+        text: >-
+          הסימן של הנוסחה $j(0)-j(L)$ מטפל אוטומטית גם בזרימה שמאלה: אין צורך "להפוך את הנוסחה", רק להציב את הזרמים עם
+          סימנם. יחידות: $\mathrm{s}^{-1}$, קצב שינוי של הסתברות חסרת ממד.
+      - kind: result
+        text: '$\frac{d}{dt}P(0\le x\le L)=2.40\times10^5\ \mathrm{s}^{-1}$ (ההסתברות בקטע גדלה).'
+
+  - id: W-6.1-02
+    level: basic
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      אלומת אלקטרונים ($m_e=9.1094\times10^{-31}\ \mathrm{kg}$, $\hbar=1.0546\times10^{-34}\ \mathrm{J\cdot s}$) מתוארת על ידי
+      הגל המישורי $\psi(x,t)=Ae^{i(kx-\omega t)}$ עם אורך גל של דה-ברויי $\lambda=0.250\ \mathrm{nm}$ וצפיפות לינארית
+      $|A|^2=4.00\times10^8\ \mathrm{m}^{-1}$.
+
+      (א) חשבו את מספר הגל $k$ ואת מהירות הזרימה $v_g=\frac{\hbar k}{m_e}$ (שלוש ספרות משמעותיות).
+
+      (ב) חשבו את זרם ההסתברות $j$ ב-$\mathrm{s}^{-1}$, ואת האנרגיה הקינטית של האלקטרונים ב-$\mathrm{eV}$
+      ($\hbar c=197.327\ \mathrm{eV\cdot nm}$, $m_ec^2=0.510999\ \mathrm{MeV}$).
+    answer: '(א) $k=2.51\times10^{10}\ \mathrm{m}^{-1}$, $v_g=2.91\times10^6\ \mathrm{m/s}$. (ב) $j=1.16\times10^{15}\ \mathrm{s}^{-1}$, $E=24.1\ \mathrm{eV}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מאורך הגל מקבלים את מספר הגל $k=\frac{2\pi}{\lambda}$, ממנו את מהירות החבורה $v_g=\frac{\hbar k}{m_e}$, ואז את
+          הזרם לפי טענה 6.1.4 (א), $j=v_g|A|^2$.
+      - kind: computation
+        text: >-
+          (א) עם $\lambda=2.50\times10^{-10}\ \mathrm{m}$:
+          $$k=\frac{2\pi}{\lambda}=\frac{2\pi}{2.50\times10^{-10}\ \mathrm{m}}=2.513\times10^{10}\ \mathrm{m}^{-1}=25.1\ \mathrm{nm}^{-1}.$$
+          מהירות הזרימה:
+          $$v_g=\frac{\hbar k}{m_e}=\frac{1.0546\times10^{-34}\cdot2.513\times10^{10}}{9.1094\times10^{-31}}\ \mathrm{m/s}=2.91\times10^6\ \mathrm{m/s}.$$
+      - kind: computation
+        text: >-
+          (ב) לפי טענה 6.1.4 (א):
+          $$j=v_g|A|^2=\left(2.910\times10^6\ \mathrm{m/s}\right)\left(4.00\times10^8\ \mathrm{m}^{-1}\right)=1.16\times10^{15}\ \mathrm{s}^{-1}.$$
+          האנרגיה הקינטית:
+          $$E=\frac{(\hbar ck)^2}{2m_ec^2}=\frac{\left(197.327\cdot25.133\right)^2}{2\cdot510999}\ \mathrm{eV}=24.1\ \mathrm{eV}.$$
+      - kind: check
+        text: >-
+          $\frac{v_g}{c}=\frac{2.91\times10^6}{2.998\times10^8}=9.7\times10^{-3}\ll1$: לא יחסותי. בדיקה בלתי תלויה של האנרגיה:
+          $\frac12m_ev_g^2/e=\frac12\cdot9.1094\times10^{-31}\cdot(2.910\times10^6)^2/(1.6022\times10^{-19})=24.1\ \mathrm{eV}$, זהה.
+      - kind: result
+        text: '$k=2.51\times10^{10}\ \mathrm{m}^{-1}$, $v_g=2.91\times10^6\ \mathrm{m/s}$, $j=1.16\times10^{15}\ \mathrm{s}^{-1}$, $E=24.1\ \mathrm{eV}$.'
+
+  - id: W-6.1-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      נכון או לא נכון? נמקו כל סעיף בהוכחה קצרה או בדוגמה נגדית מפורשת.
+
+      (א) עבור $\psi(x)=e^{i\pi/4}\left(3\sin kx-2\cos kx\right)$ עם $k$ ממשי, זרם ההסתברות הוא $j(x)=0$ בכל נקודה.
+
+      (ב) עבור $\psi(x)=\cos(kx)+i\sin(2kx)$ עם $k>0$ ממשי, זרם ההסתברות הוא $j(x)=0$ בכל נקודה, כי גם $\cos(kx)$ וגם
+      $\sin(2kx)$ הם גלים עומדים בלי זרם.
+
+      (ג) כפל של כל פונקציית גל $\psi(x,t)$ בפאזה גלובלית קבועה $e^{i\alpha}$ ($\alpha$ ממשי) אינו משנה את $j(x,t)$.
+    answer: >-
+      (א) נכון (פונקציה ממשית כפול פאזה גלובלית). (ב) לא נכון: $j(0)=\frac{2\hbar k}{m}\ne0$. (ג) נכון: $e^{-i\alpha}e^{i\alpha}=1$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 6.1.4 (ב) פונקציה ממשית כפול פאזה גלובלית נותנת $j=0$. לעומת זאת, זרם ההסתברות ריבועי (לא לינארי)
+          ב-$\psi$, ולכן צירוף מרוכב של שני גלים עומדים יכול לשאת זרם.
+      - kind: step
+        text: >-
+          (א) **נכון.** הפונקציה $\phi(x)=3\sin kx-2\cos kx$ ממשית לכל $x$, והגורם $e^{i\pi/4}$ הוא פאזה גלובלית קבועה. לפי
+          טענה 6.1.4 (ב), $j(x)=0$ לכל $x$.
+      - kind: computation
+        text: >-
+          (ב) **לא נכון.** נחשב ישירות את $\psi^*\psi'$ עבור $\psi=\cos(kx)+i\sin(2kx)$:
+          $$\begin{aligned}\psi^*\psi'&=\left(\cos kx-i\sin 2kx\right)\left(-k\sin kx+2ik\cos 2kx\right).\end{aligned}$$
+          החלק המדומה הוא
+          $$\mathrm{Im}\left(\psi^*\psi'\right)=k\left(2\cos kx\cos 2kx+\sin kx\sin 2kx\right),$$
+          ולכן $j(x)=\frac{\hbar k}{m}\left(2\cos kx\cos 2kx+\sin kx\sin 2kx\right)$. בנקודה $x=0$ מקבלים
+          $j(0)=\frac{2\hbar k}{m}\ne0$! אף שכל מחובר לבדו נותן $j=0$, הפאזה היחסית (הגורם $i$) בין שתי פונקציות שונות יוצרת שיפוע
+          פאזה מרחבי.
+      - kind: step
+        text: >-
+          (ג) **נכון.** נסמן $\tilde\psi=e^{i\alpha}\psi$. אז $\tilde\psi^*=e^{-i\alpha}\psi^*$ ו-$\tilde\psi'=e^{i\alpha}\psi'$
+          (כי $\alpha$ קבוע), ולכן $\tilde\psi^*\tilde\psi'=\psi^*\psi'$ ו-$j[\tilde\psi]=j[\psi]$ בכל נקודה ובכל זמן.
+      - kind: check
+        text: >-
+          ב-(ב), אילו שתי הפונקציות היו פרופורציוניות (למשל $\cos kx+i\cos kx=(1+i)\cos kx$), הפאזה הייתה גלובלית והזרם אכן
+          היה אפס; השוני בין $k$ ל-$2k$ הוא שיוצר תלות של הפאזה ב-$x$.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון, $j(0)=\frac{2\hbar k}{m}\ne0$; (ג) נכון.'
+
+  - id: W-6.1-04
+    level: mid
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      נתונה פונקציית הגל $\psi(x)=(2+i)e^{ikx}+(1-3i)e^{-ikx}$ עם $k>0$ ממשי.
+
+      (א) חשבו את זרם ההסתברות $j(x)$ ביחידות של $\frac{\hbar k}{m}$. לאיזה כיוון זורמת ההסתברות נטו?
+
+      (ב) מצאו את הערך המקסימלי ואת הערך המינימלי של צפיפות ההסתברות $|\psi(x)|^2$ לאורך ציר $x$.
+
+      (ג) הראו שלכל מצב מהצורה $\psi(x)=Ae^{ikx}+Be^{-ikx}$ (עם $A\ne0$ ו-$|B|<|A|$), היחס $S=\sqrt{\frac{\rho_{\max}}{\rho_{\min}}}$
+      ("יחס הגלים העומדים") קובע את מקדם ההחזרה $R=\left|\frac{B}{A}\right|^2$ לפי $R=\left(\frac{S-1}{S+1}\right)^2$, בלי
+      צורך לדעת את הפאזה של $\frac{B}{A}$.
+    answer: >-
+      (א) $j=-5\frac{\hbar k}{m}$ (זרימה שמאלה). (ב) $\rho_{\max}=15+10\sqrt2\approx29.1$, $\rho_{\min}=15-10\sqrt2\approx0.858$.
+      (ג) $S=\frac{|A|+|B|}{|A|-|B|}$, ומהיפוך הקשר $|B|/|A|=\frac{S-1}{S+1}$.
+    solution:
+      - kind: idea
+        text: >-
+          בטענה 6.1.4 (ג) הזרם תלוי רק בריבועי הגדלים $|A|^2$ ו-$|B|^2$. בצפיפות $|\psi|^2$, הפאזה היחסית של $A$ ו-$B$ רק
+          מזיזה את מיקום הפסגות והעמקים לאורך $x$, אך הערכים המקסימלי והמינימלי הם תמיד $(|A|\pm|B|)^2$.
+      - kind: computation
+        text: >-
+          (א) כאן $A=2+i$ ו-$B=1-3i$, ולכן $|A|^2=2^2+1^2=5$ ו-$|B|^2=1^2+(-3)^2=10$. לפי טענה 6.1.4 (ג):
+          $$j=\frac{\hbar k}{m}\left(|A|^2-|B|^2\right)=\frac{\hbar k}{m}(5-10)=-5\,\frac{\hbar k}{m}.$$
+          הזרם שלילי, ולכן ההסתברות זורמת נטו שמאלה (הגל השמאלי חזק מהימני).
+      - kind: computation
+        text: >-
+          (ב) נכתוב $A=|A|e^{i\alpha}$, $B=|B|e^{i\beta}$ ו-$\delta=\alpha-\beta$. אז
+          $$|\psi(x)|^2=|A|^2+|B|^2+2|A||B|\cos(2kx+\delta).$$
+          הקוסינוס נע בין $1$ לבין מינוס $1$, ולכן:
+          $$\begin{aligned}\rho_{\max}&=\left(|A|+|B|\right)^2=\left(\sqrt5+\sqrt{10}\right)^2=15+10\sqrt2\approx29.1,\\ \rho_{\min}&=\left(|B|-|A|\right)^2=\left(\sqrt{10}-\sqrt5\right)^2=15-10\sqrt2\approx0.858.\end{aligned}$$
+      - kind: step
+        text: >-
+          (ג) כש-$|B|<|A|$ מתקיים $\sqrt{\rho_{\max}}=|A|+|B|$ ו-$\sqrt{\rho_{\min}}=|A|-|B|>0$, שניהם בלתי תלויים בפאזה $\delta$.
+          לכן, עם $|r|=|B|/|A|$:
+          $$S=\frac{|A|+|B|}{|A|-|B|}=\frac{1+|r|}{1-|r|}.$$
+          פותרים עבור $|r|$: $S(1-|r|)=1+|r|\implies (S+1)|r|=S-1\implies |r|=\frac{S-1}{S+1}$, ומעלים בריבוע:
+          $$R=|r|^2=\left(\frac{S-1}{S+1}\right)^2.$$
+      - kind: check
+        text: >-
+          גבולות ב-(ג): בגל נוסע טהור ($B=0$) הצפיפות שטוחה, $S=1$, ויוצא $R=0$. בגל עומד ($|B|=|A|$) הצפיפות מתאפסת בצמתים,
+          $S\to\infty$, ויוצא $R\to1$.
+      - kind: result
+        text: '(א) $j=-5\frac{\hbar k}{m}$ (שמאלה); (ב) $\rho_{\max}=15+10\sqrt2$, $\rho_{\min}=15-10\sqrt2$; (ג) $R=\left(\frac{S-1}{S+1}\right)^2$.'
+
+  - id: W-6.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      חלקיק פוגע משמאל בפוטנציאל ממשי שערכו $V_L=0$ משמאל ו-$V_R=V_0>0$ מימין, באנרגיה $E>V_0$. במצב הפיזור הסטציונרי
+      $\psi=e^{ikx}+re^{-ikx}$ משמאל ו-$\psi=te^{iqx}$ מימין, עם $q=\frac25k$, $r=\frac37$ ו-$t=\frac{10}{7}$.
+
+      (א) חשבו את $R$, את $T$ ואת $|r|^2+|t|^2$, ובדקו ש-$R+T=1$.
+
+      (ב) הסבירו פיסיקלית מדוע כאן $|t|=\frac{10}{7}>1$ אינו סותר את שימור ההסתברות ואינו פירושו שנוצרים חלקיקים חדשים.
+
+      (ג) מה יהיו הביטויים למקדמי ההחזרה והמעבר $R'$ ו-$T'$ אילו שלחנו את האלומה **מימין לשמאל** באותה אנרגיה $E>V_0$
+      (גל נכנס $e^{-iqx}$ וגל מוחזר $r'e^{iqx}$ מימין, וגל עובר $t'e^{-ikx}$ משמאל)? הראו מהו הגורם המכפיל את $|t'|^2$.
+    answer: >-
+      (א) $R=\frac{9}{49}$, $T=\frac{40}{49}$, $R+T=1$, ואילו $|r|^2+|t|^2=\frac{109}{49}>2$. (ב) החלקיקים מימין איטיים פי
+      $2.5$, ולכן נערמים לצפיפות גבוהה יותר באותו שטף. (ג) $R'=|r'|^2$, $T'=\frac{k}{q}|t'|^2$.
+    solution:
+      - kind: idea
+        text: >-
+          מקדמי ההחזרה והמעבר הם תמיד יחסי **זרמים**, לא יחסי צפיפויות. כל זרם הוא צפיפות כפול מהירות החבורה באותו צד.
+      - kind: computation
+        text: >-
+          (א) לפי הגדרה 6.1.5:
+          $$R=|r|^2=\left(\frac37\right)^2=\frac{9}{49},\qquad T=\frac{q}{k}|t|^2=\frac25\cdot\frac{100}{49}=\frac{40}{49}.$$
+          סכומם: $R+T=\frac{9+40}{49}=1$ (כמתבקש מתוצאה 6.1.6). לעומת זאת $|r|^2+|t|^2=\frac{9+100}{49}=\frac{109}{49}\approx2.22\ne1$.
+      - kind: step
+        text: >-
+          (ב) מימין המהירות $v_R=\frac{\hbar q}{m}$ היא רק $\frac25$ מהמהירות $v_L=\frac{\hbar k}{m}$ משמאל. כדי להעביר
+          $\frac{40}{49}\approx81.6\%$ מהזרם הנכנס במהירות הקטנה פי $2.5$, הצפיפות $|t|^2=\frac{100}{49}\approx2.04$ חייבת
+          להיות גדולה מהצפיפות הנכנסת ($1$). אין כאן יצירת חלקיקים — זו "התגודדות" של חלקיקים איטיים יותר.
+      - kind: computation
+        text: >-
+          (ג) בפגיעה מימין לשמאל כל הגלים הנכנס והעובר נעים שמאלה (זרם שלילי) והמוחזר נע ימינה (זרם חיובי):
+          $$j_{\mathrm{inc}}'=-\frac{\hbar q}{m},\qquad j_{\mathrm{ref}}'=\frac{\hbar q}{m}|r'|^2,\qquad j_{\mathrm{tr}}'=-\frac{\hbar k}{m}|t'|^2.$$
+          כיחסי גדלי הזרמים:
+          $$R'=\frac{|j_{\mathrm{ref}}'|}{|j_{\mathrm{inc}}'|}=|r'|^2,\qquad T'=\frac{|j_{\mathrm{tr}}'|}{|j_{\mathrm{inc}}'|}=\frac{k}{q}|t'|^2.$$
+          כאן הגורם המכפיל הוא $\frac{k}{q}$ (יחס המהירות בצד העובר למהירות בצד הנכנס), ההופכי מ-(א).
+      - kind: check
+        text: >-
+          משימור השטף $j_L'=j_R'$ מקבלים $\frac{\hbar q}{m}\left(|r'|^2-1\right)=-\frac{\hbar k}{m}|t'|^2$, ולאחר חלוקה
+          ב-$\frac{\hbar q}{m}$ מתקבל שוב $|r'|^2+\frac{k}{q}|t'|^2=R'+T'=1$.
+      - kind: result
+        text: >-
+          (א) $R=\frac{9}{49}$, $T=\frac{40}{49}$, $|r|^2+|t|^2=\frac{109}{49}$; (ב) התגודדות עקב האטה; (ג)
+          $R'=|r'|^2$, $T'=\frac{k}{q}|t'|^2$.
+
+  - id: W-6.1-06
+    level: mid
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      תהי $\psi_0(x)$ פונקציית גל גזירה כלשהי עם צפיפות $\rho_0(x)=|\psi_0(x)|^2$ וזרם הסתברות $j_0(x)$.
+
+      (א) מגדירים פונקציית גל חדשה על ידי הכפלה בפאזה לינארית: $\psi(x)=e^{iqx}\psi_0(x)$, כאשר $q$ קבוע ממשי. הראו שזרם
+      ההסתברות שלה הוא $j(x)=j_0(x)+\frac{\hbar q}{m}\rho_0(x)$.
+
+      (ב) השתמשו ב-(א) כדי למצוא את $j(x)$ עבור המצב הנע $\psi(x)=\sqrt{\kappa_0}\,e^{-\kappa_0|x|+iqx}$ ($\kappa_0>0$, עבור
+      $x\ne0$), וחשבו את $\int_{-\infty}^{\infty}j(x)\,dx$.
+
+      (ג) מהו זרם ההסתברות עבור פאזה ריבועית $\psi(x)=e^{i\alpha x^2}\phi(x)$, כאשר $\alpha$ קבוע ממשי ו-$\phi(x)$ ממשית?
+      פרשו פיסיקלית את כיוון הזרימה עבור $\alpha>0$ ועבור $\alpha<0$.
+    answer: >-
+      (א) $j=j_0+\frac{\hbar q}{m}\rho_0$. (ב) $j(x)=\frac{\hbar q}{m}\kappa_0e^{-2\kappa_0|x|}$, ו-$\int j\,dx=\frac{\hbar q}{m}$.
+      (ג) $j(x)=\frac{2\hbar\alpha x}{m}\phi(x)^2$: התפשטות החוצה מהראשית כש-$\alpha>0$, והתכנסות אליה כש-$\alpha<0$.
+    solution:
+      - kind: idea
+        text: >-
+          הכפלה בפאזה $e^{i\theta(x)}$ מוסיפה לנגזרת את האיבר $i\theta'(x)\psi$, שתורם ישירות לחלק המדומה של $\psi^*\psi'$.
+      - kind: computation
+        text: >-
+          (א) גוזרים לפי כלל המכפלה: $\psi'=e^{iqx}\left(\psi_0'+iq\psi_0\right)$. כופלים ב-$\psi^*=e^{-iqx}\psi_0^*$:
+          $$\psi^*\psi'=\psi_0^*\psi_0'+iq|\psi_0|^2.$$
+          לוקחים חלק מדומה וכופלים ב-$\frac{\hbar}{m}$ (כיוון ש-$q|\psi_0|^2$ ממשי):
+          $$j(x)=\frac{\hbar}{m}\,\mathrm{Im}\left(\psi_0^*\psi_0'\right)+\frac{\hbar q}{m}|\psi_0|^2=j_0(x)+\frac{\hbar q}{m}\rho_0(x).$$
+      - kind: computation
+        text: >-
+          (ב) כאן $\psi_0(x)=\sqrt{\kappa_0}e^{-\kappa_0|x|}$ היא פונקציה ממשית (מצב היסוד של בור הדלתא, תוצאה 5.4.2), ולכן
+          $j_0(x)=0$ לפי טענה 6.1.4 (ב). מסעיף (א), לכל $x\ne0$:
+          $$j(x)=\frac{\hbar q}{m}\kappa_0e^{-2\kappa_0|x|}.$$
+          מכיוון ש-$\psi_0$ מנורמלת ($\int_{-\infty}^{\infty}\kappa_0e^{-2\kappa_0|x|}dx=2\cdot\frac12=1$), מקבלים
+          $$\int_{-\infty}^{\infty}j(x)\,dx=\frac{\hbar q}{m}.$$
+      - kind: computation
+        text: >-
+          (ג) לפי הצורה הקוטבית של הגדרה 6.1.1 עם $A(x)=\phi(x)$ ו-$S(x)=\hbar\alpha x^2$ (או מגזירה ישירה
+          $\psi^*\psi'=\phi\phi'+2i\alpha x\phi^2$):
+          $$j(x)=\frac{1}{m}\phi(x)^2\,\partial_x(\hbar\alpha x^2)=\frac{2\hbar\alpha x}{m}\,\phi(x)^2.$$
+          עבור $\alpha>0$: $j>0$ ב-$x>0$ ו-$j<0$ ב-$x<0$, כלומר ההסתברות זורמת החוצה מהראשית לשני הצדדים (חבילה מתפשטת).
+          עבור $\alpha<0$: $j<0$ ב-$x>0$ ו-$j>0$ ב-$x<0$, כלומר ההסתברות זורמת פנימה אל הראשית (חבילה מתכנסת).
+      - kind: check
+        text: >-
+          טענה 4.2.7א (א) הוכיחה שהכפלה ב-$e^{iqx}$ מזיזה את התנע ב-$\hbar q$; בהתאם, (א) מוסיף למהירות הזרימה המקומית
+          בדיוק $\frac{\hbar q}{m}$.
+      - kind: result
+        text: '(א) $j=j_0+\frac{\hbar q}{m}\rho_0$; (ב) $j=\frac{\hbar q}{m}\kappa_0e^{-2\kappa_0|x|}$, $\int j\,dx=\frac{\hbar q}{m}$; (ג) $j=\frac{2\hbar\alpha x}{m}\phi^2$.'
+
+  - id: W-6.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      (א) הראו בדוגמה נגדית מפורשת שזרם ההסתברות אינו אופרטור לינארי: בחרו שתי פונקציות גל $\psi_1(x)$ ו-$\psi_2(x)$
+      שעבור כל אחת מהן בנפרד $j[\psi_1]=j[\psi_2]=0$, אך עבור הצירוף $\psi=\psi_1+i\psi_2$ מתקיים $j[\psi]\ne0$.
+
+      (ב) חלקיק נמצא בצירוף של שני מצבים עצמיים ממשיים של ההמילטוניאן באנרגיות שונות $E_1\ne E_2$:
+      $\Psi(x,t)=c_1\psi_1(x)e^{-iE_1t/\hbar}+c_2\psi_2(x)e^{-iE_2t/\hbar}$, עם $c_1,c_2$ ממשיים. גזרו ביטוי לזרם ההסתברות
+      $j(x,t)$ במונחי הוורונסקיאן $W_{12}(x)=\psi_1(x)\psi_2'(x)-\psi_2(x)\psi_1'(x)$ ובתדירות בוהר $\omega=\frac{E_2-E_1}{\hbar}$.
+
+      (ג) באילו רגעים מתאפס הזרם $j(x,t)$ של סעיף (ב) בו-זמנית **בכל נקודה $x$**? הסבירו פיסיקלית מה קורה לצפיפות ההסתברות
+      ברגעים האלה.
+    answer: >-
+      (א) למשל $\psi_1=\cos kx$, $\psi_2=\sin kx$ נותנות $\psi=e^{ikx}$ עם $j=\frac{\hbar k}{m}$. (ב)
+      $j(x,t)=-\frac{\hbar}{m}c_1c_2W_{12}(x)\sin(\omega t)$. (ג) כש-$\omega t=n\pi$: רגעי ההיפוך שבהם הצפיפות נעצרת לרגע
+      והופכת כיוון.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הפירוק של גל מישורי $e^{ikx}=\cos kx+i\sin kx$ הוא הדוגמה הפשוטה ביותר. ב-(ב) שני האיברים של כל מצב עם עצמו ב-$\Psi^*\Psi'$
+          ממשיים (כי $\psi_1,\psi_2$ ממשיות), ונשארים רק שני איברי ההצלבה שמתחברים לסינוס של $\omega t$.
+      - kind: step
+        text: >-
+          (א) נבחר $\psi_1(x)=\cos(kx)$ ו-$\psi_2(x)=\sin(kx)$ עם $k>0$ ממשי. שתיהן ממשיות, ולכן לפי טענה 6.1.4 (ב),
+          $j[\psi_1]=0$ ו-$j[\psi_2]=0$. אולם הצירוף $\psi=\psi_1+i\psi_2=\cos(kx)+i\sin(kx)=e^{ikx}$ הוא גל מישורי שזרמו
+          $j[\psi]=\frac{\hbar k}{m}\ne0$ (טענה 6.1.4 (א)). לכן $j[\psi_1+i\psi_2]\ne j[\psi_1]+j[i\psi_2]=0$.
+      - kind: computation
+        text: >-
+          (ב) מחשבים $\Psi^*\Psi'$ (כאשר $c_1,c_2,\psi_1,\psi_2$ ממשיים, ו-$\omega=\frac{E_2-E_1}{\hbar}$):
+          $$\begin{aligned}\Psi^*\Psi'&=c_1^2\psi_1\psi_1'+c_2^2\psi_2\psi_2'\\&\quad+c_1c_2\left(\psi_1\psi_2'e^{-i\omega t}+\psi_2\psi_1'e^{i\omega t}\right).\end{aligned}$$
+          שני האיברים הראשונים ממשיים ואינם תורמים לחלק המדומה. מכיוון ש-$\mathrm{Im}(e^{\mp i\omega t})=\mp\sin(\omega t)$,
+          החלק המדומה הוא
+          $$\begin{aligned}\mathrm{Im}\left(\Psi^*\Psi'\right)&=c_1c_2\left(-\psi_1\psi_2'+\psi_2\psi_1'\right)\sin(\omega t)\\&=-c_1c_2W_{12}(x)\sin(\omega t).\end{aligned}$$
+          לכן $j(x,t)=-\frac{\hbar}{m}c_1c_2W_{12}(x)\sin(\omega t)$.
+      - kind: step
+        text: >-
+          (ג) $\sin(\omega t)=0$ בכל רגעי $t_n=\frac{n\pi}{\omega}$ ($n$ שלם), ואז $j(x,t_n)=0$ לכל $x$ בו-זמנית! פיסיקלית,
+          ברגעים האלה $e^{-i\omega t_n}=\pm1$, כלומר $\Psi(x,t_n)$ ממשית עד כדי פאזה גלובלית; אלו רגעי הקיצון (נקודות ההיפוך)
+          שבהם הצפיפות סיימה לזרום לצד אחד ומתחילה לזרום חזרה לצד השני.
+      - kind: check
+        text: >-
+          בדיקה מול דוגמה 5 (ב) בשיעור: בבור האינסופי ב-$x=\frac L2$, $c_1=c_2=\frac{1}{\sqrt2}$, $\psi_1=\sqrt{\frac2L}$,
+          $\psi_1'=0$, $\psi_2=0$, $\psi_2'=-\sqrt{\frac2L}\frac{2\pi}{L}$, ולכן $W_{12}(\frac L2)=-\frac{4\pi}{L^2}$,
+          והנוסחה נותנת $j=-\frac{\hbar}{m}\cdot\frac12\cdot\left(-\frac{4\pi}{L^2}\right)\sin\omega t=\frac{2\pi\hbar}{mL^2}\sin\omega t$,
+          בדיוק כמו בדוגמה 5 (ב).
+      - kind: result
+        text: '(א) $\cos kx+i\sin kx=e^{ikx}$; (ב) $j(x,t)=-\frac{\hbar}{m}c_1c_2W_{12}(x)\sin(\omega t)$; (ג) ב-$\omega t=n\pi$, רגעי היפוך התנודה.'
+
+  - id: W-6.1-08
+    level: exam
+    objectives: [OBJ-6.1-1, OBJ-6.1-3]
+    prompt: >-
+      חלקיק במסה $m$ נע בפוטנציאל מרוכב בולע מהצורה $V(x)=V_0(x)-i\Gamma(x)$, כאשר $V_0(x)$ ו-$\Gamma(x)$ פונקציות ממשיות.
+
+      (א) גזרו את משוואת הרציפות המוכללת: $\partial_t\rho+\partial_xj=-\frac{2\Gamma(x)}{\hbar}\rho$.
+
+      (ב) כעת נתבונן ב"בולען נקודתי" בראשית: $V(x)=-i\gamma\,\delta(x)$ עם $\gamma>0$ ממשי (כלומר $V_0=0$ ו-$\Gamma(x)=\gamma\,\delta(x)$),
+      במצב פיזור סטציונרי באנרגיה $E=\frac{\hbar^2k^2}{2m}>0$: $\psi(x)=e^{ikx}+re^{-ikx}$ ל-$x<0$ ו-$\psi(x)=te^{ikx}$ ל-$x>0$.
+      בעזרת אינטגרציה של משוואת שרדינגר הסטציונרית סביב $x=0$ (כמו בשיעור 5.4), הראו שתנאי הקפיצה בנגזרת הוא
+      $\psi'(0^+)-\psi'(0^-)=-\frac{2im\gamma}{\hbar^2}\psi(0)$, והראו שהקפיצה בזרם ההסתברות היא
+      $j(0^+)-j(0^-)=-\frac{2\gamma}{\hbar}|\psi(0)|^2$ — בהתאמה מדויקת לאינטגרציה של סעיף (א).
+
+      (ג) סמנו $\eta=\frac{m\gamma}{\hbar^2k}>0$. פתרו עבור $r$, $t$, $R$, $T$ ועבור שבר הבליעה $A=1-R-T$, ומצאו לאיזה ערך של
+      $\eta$ הבליעה $A$ מקסימלית ומה ערכה המקסימלי.
+    answer: >-
+      (ג) $t=\frac{1}{1+\eta}$, $r=-\frac{\eta}{1+\eta}$, $R=\frac{\eta^2}{(1+\eta)^2}$, $T=\frac{1}{(1+\eta)^2}$,
+      $A=\frac{2\eta}{(1+\eta)^2}$; הבליעה מקסימלית ב-$\eta=1$ ושווה ל-$A_{\max}=\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) חוזרים על הוכחת משפט 6.1.2 ושומרים את ההפרש $V^*-V=2i\Gamma(x)$. ב-(ב) מציבים $V=-i\gamma\delta(x)$ בתנאי
+          הקפיצה של תוצאה 5.4.1 (עם $\alpha=i\gamma$). ב-(ג) פותרים שתי משוואות לינאריות ל-$r$ ו-$t$ וגוזרים את $A(\eta)$.
+      - kind: computation
+        text: >-
+          (א) כמו בשלבים 1–3 של משפט 6.1.2, עם $V^*=V_0+i\Gamma$:
+          $$\begin{aligned}\partial_t\rho&=-\partial_xj+\frac{i}{\hbar}\left(V^*-V\right)\rho\\&=-\partial_xj+\frac{i}{\hbar}\left(2i\Gamma(x)\right)\rho=-\partial_xj-\frac{2\Gamma(x)}{\hbar}\rho,\end{aligned}$$
+          כלומר $\partial_t\rho+\partial_xj=-\frac{2\Gamma(x)}{\hbar}\rho$.
+      - kind: computation
+        text: >-
+          (ב) משוואת שרדינגר הסטציונרית היא $E\psi=-\frac{\hbar^2}{2m}\psi''-i\gamma\delta(x)\psi$. אינטגרציה על $[-\varepsilon,\varepsilon]$
+          ושאיפה $\varepsilon\to0^+$ (כאשר $\psi$ רציפה ב-$0$, תוצאה 5.4.1) נותנת:
+          $$-\frac{\hbar^2}{2m}\left(\psi'(0^+)-\psi'(0^-)\right)-i\gamma\psi(0)=0\quad\Longrightarrow\quad\psi'(0^+)-\psi'(0^-)=-\frac{2im\gamma}{\hbar^2}\psi(0).$$
+          נחשב את קפיצת הזרם ישירות מהגדרה 6.1.1 (תוך שימוש ברציפות $\psi(0^+)=\psi(0^-)=\psi(0)$):
+          $$\begin{aligned}j(0^+)-j(0^-)&=\frac{\hbar}{m}\,\mathrm{Im}\!\left[\psi^*(0)\left(\psi'(0^+)-\psi'(0^-)\right)\right]\\&=\frac{\hbar}{m}\,\mathrm{Im}\!\left(-\frac{2im\gamma}{\hbar^2}|\psi(0)|^2\right)=-\frac{2\gamma}{\hbar}|\psi(0)|^2.\end{aligned}$$
+          מאידך, אינטגרציה של (א) עם $\partial_t\rho=0$ ו-$\Gamma(x)=\gamma\delta(x)$ על $[-\varepsilon,\varepsilon]$ נותנת
+          $j(0^+)-j(0^-)=-\frac{2\gamma}{\hbar}\int_{-\varepsilon}^{\varepsilon}\delta(x)|\psi(x)|^2dx=-\frac{2\gamma}{\hbar}|\psi(0)|^2$:
+          התאמה מושלמת.
+      - kind: computation
+        text: >-
+          (ג) מרציפות $\psi$ ב-$x=0$: $1+r=t$. מתנאי הקפיצה בנגזרת עם $\eta=\frac{m\gamma}{\hbar^2k}$ (לכן $\frac{2m\gamma}{\hbar^2}=2\eta k$):
+          $$ikt-ik(1-r)=-2i\eta kt\quad\Longrightarrow\quad t-1+r=-2\eta t.$$
+          מציבים $t-1=r$: $2r=-2\eta t$, כלומר $r=-\eta t$. מ-$1+r=t$ מקבלים $1=(1+\eta)t$, ולכן
+          $$t=\frac{1}{1+\eta},\qquad r=-\frac{\eta}{1+\eta}.$$
+          מכיוון ש-$q=k$:
+          $$R=|r|^2=\frac{\eta^2}{(1+\eta)^2},\qquad T=|t|^2=\frac{1}{(1+\eta)^2},$$
+          $$A=1-R-T=\frac{(1+\eta)^2-\eta^2-1}{(1+\eta)^2}=\frac{2\eta}{(1+\eta)^2}.$$
+          למציאת מקסימום:
+          $$\frac{dA}{d\eta}=\frac{2(1+\eta)^2-2\eta\cdot2(1+\eta)}{(1+\eta)^4}=\frac{2(1-\eta)}{(1+\eta)^3}=0\quad\Longrightarrow\quad\eta=1.$$
+          עבור $\eta<1$ הנגזרת חיובית ועבור $\eta>1$ שלילית, ולכן $\eta=1$ הוא המקסימום הגלובלי, ו-$A_{\max}=\frac{2}{2^2}=\frac12$.
+      - kind: check
+        text: >-
+          גבולות: $\eta\to0$ (אין בולען) נותן $T\to1,R\to0,A\to0$. באופן מפתיע, גם $\eta\to\infty$ (בולען חזק מאוד!) נותן
+          $A\to0$ ו-$R\to1$: בולען נקודתי חזק מדי משתקף כמו קיר ($\psi(0)=t\to0$), ואינו מאפשר לחלקיק להגיע לנקודה $x=0$ כדי
+          להיבלע! בדיקה נוספת: $A=\frac{2\gamma}{\hbar}|\psi(0)|^2/(\frac{\hbar k}{m})=2\eta|t|^2=\frac{2\eta}{(1+\eta)^2}$, זהה.
+      - kind: result
+        text: '$t=\frac{1}{1+\eta}$, $r=-\frac{\eta}{1+\eta}$, $R=\frac{\eta^2}{(1+\eta)^2}$, $T=\frac{1}{(1+\eta)^2}$, $A=\frac{2\eta}{(1+\eta)^2}$, ומקסימום $A_{\max}=\frac12$ ב-$\eta=1$.'
+
+  - id: W-6.1-09
+    level: exam
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      חבילת גלים גאוסית חופשית שמתחילה ב-$t=0$ במרכז $x_0=0$ עם רוחב $\sigma$ ותנע ממוצע $p_0=\hbar k_0$ (תוצאה 4.3.5) נתונה
+      בכל זמן $t\ge0$ על ידי
+      $$\Psi(x,t)=\left(2\pi\sigma^2\right)^{-1/4}\frac{1}{\sqrt{1+it/\tau}}\exp\!\left(-\frac{(x-v_0t)^2}{4\sigma^2(1+it/\tau)}+i\!\left(k_0x-\frac{\hbar k_0^2t}{2m}\right)\right),$$
+      כאשר $v_0=\frac{\hbar k_0}{m}$ וזמן ההתפשטות הוא $\tau=\frac{2m\sigma^2}{\hbar}$.
+
+      (א) כתבו את $\Psi(x,t)$ בצורה קוטבית $A(x,t)e^{i\theta(x,t)}$ (הכפילו מונה ומכנה במעריך בצמוד $1-it/\tau$), וגזרו את זרם
+      ההסתברות:
+      $$j(x,t)=\rho(x,t)\left(v_0+\frac{(x-v_0t)\,t}{\tau^2+t^2}\right).$$
+
+      (ב) פרשו פיסיקלית את שני המחוברים במהירות הזרימה המקומית $v(x,t)=\frac{j(x,t)}{\rho(x,t)}$. באיזו נקודה $x^*(t)$ (עבור
+      $t>0$) זרם ההסתברות מתאפס?
+
+      (ג) בדקו ישירות שבמרכז החבילה $x=v_0t$ מתקיימת משוואת הרציפות $\partial_t\rho+\partial_xj=0$, בעזרת
+      $\rho(x,t)=\frac{1}{\sqrt{2\pi}\,\sigma(t)}\exp\!\left(-\frac{(x-v_0t)^2}{2\sigma(t)^2}\right)$ עם $\sigma(t)=\sigma\sqrt{1+(t/\tau)^2}$.
+    answer: >-
+      (א) $j(x,t)=\rho(x,t)\left(v_0+\frac{(x-v_0t)t}{\tau^2+t^2}\right)$. (ב) תנועת המרכז ב-$v_0$ ועוד התפשטות החוצה ממנו;
+      $j=0$ ב-$x^*(t)=v_0t-\frac{v_0(\tau^2+t^2)}{t}=-\frac{v_0\tau^2}{t}$. (ג) בשני הצדדים $\partial_t\rho=-\partial_xj=-\frac{t}{\tau^2+t^2}\rho$.
+    solution:
+      - kind: idea
+        text: >-
+          בצורה קוטבית $j=\frac{\hbar}{m}\rho\,\partial_x\theta$ (הגדרה 6.1.1). לכן אין צורך בגזירת המשרעת $A(x,t)$ או של
+          הפאזה שתלויה רק בזמן — מספיק לבודד את החלק המדומה של המעריך התלוי ב-$x$ ולגזור אותו לפי $x$.
+      - kind: computation
+        text: >-
+          (א) נפריד לחלק ממשי ולחלק מדומה את השבר שבמעריך, עם $\sigma(t)^2=\sigma^2\left(1+(t/\tau)^2\right)$:
+          $$-\frac{(x-v_0t)^2}{4\sigma^2(1+it/\tau)}=-\frac{(x-v_0t)^2(1-it/\tau)}{4\sigma^2(1+t^2/\tau^2)}=-\frac{(x-v_0t)^2}{4\sigma(t)^2}+i\,\frac{(x-v_0t)^2(t/\tau)}{4\sigma(t)^2}.$$
+          לכן הפאזה של $\Psi(x,t)$ היא (כולל האיבר $\theta_0(t)=-\frac12\arctan(t/\tau)$ התלוי רק בזמן):
+          $$\theta(x,t)=k_0x-\frac{\hbar k_0^2t}{2m}+\frac{(x-v_0t)^2(t/\tau)}{4\sigma(t)^2}-\frac12\arctan\frac{t}{\tau}.$$
+          נגזור לפי $x$:
+          $$\partial_x\theta(x,t)=k_0+\frac{(x-v_0t)(t/\tau)}{2\sigma^2(1+t^2/\tau^2)}.$$
+          נכפיל ב-$\frac{\hbar}{m}$ ונשתמש בכך ש-$\frac{\hbar}{2m\sigma^2}=\frac{1}{\tau}$ וש-$\frac{\hbar k_0}{m}=v_0$:
+          $$\begin{aligned}\frac{\hbar}{m}\,\partial_x\theta(x,t)&=v_0+\frac{(x-v_0t)(t/\tau)}{\tau(1+t^2/\tau^2)}\\&=v_0+\frac{(x-v_0t)\,t}{\tau^2+t^2}.\end{aligned}$$
+          לפי הצורה הקוטבית (הגדרה 6.1.1), $j(x,t)=\rho(x,t)\left(v_0+\frac{(x-v_0t)\,t}{\tau^2+t^2}\right)$.
+      - kind: step
+        text: >-
+          (ב) המהירות המקומית $v(x,t)=v_0+\frac{(x-v_0t)t}{\tau^2+t^2}$ מורכבת משני חלקים: תנועה אחידה במהירות החבורה $v_0$,
+          ובנוסף זרימת התפשטות שפרופורציונית למרחק מהמרכז $(x-v_0t)$ — חיובית בחזית ($x>v_0t$) ושלילית בזנב ($x<v_0t$).
+          הזרם מתאפס כאשר $v_0+\frac{(x^*-v_0t)t}{\tau^2+t^2}=0$, כלומר
+          $$x^*(t)=v_0t-\frac{v_0(\tau^2+t^2)}{t}=-\frac{v_0\tau^2}{t}.$$
+          עבור $v_0>0$ ו-$t>0$, הנקודה הזו נמצאת ב-$x<0$: משמאל לה, קצב ההתפשטות אחורה גובר על מהירות החבורה $v_0$, והזרם
+          אפילו זורם שמאלה!
+      - kind: computation
+        text: >-
+          (ג) נבדוק ב-$x=v_0t$. שם $\partial_x\rho=0$ (המקסימום של הגאוסיאן), ולכן
+          $$\partial_xj\big|_{x=v_0t}=\rho\cdot\partial_xv\big|_{x=v_0t}=\rho(v_0t,t)\,\frac{t}{\tau^2+t^2}.$$
+          מאידך, בגזירת $\rho(x,t)=\frac{1}{\sqrt{2\pi}\,\sigma(t)}\exp\!\left(-\frac{(x-v_0t)^2}{2\sigma(t)^2}\right)$ לפי $t$,
+          נגזרת המעריך מתאפסת ב-$x=v_0t$, ונשארת רק נגזרת המקדם $\frac{1}{\sigma(t)}$:
+          $$\partial_t\rho\big|_{x=v_0t}=-\frac{\dot\sigma(t)}{\sigma(t)}\,\rho(v_0t,t)=-\frac{t/\tau^2}{1+t^2/\tau^2}\,\rho(v_0t,t)=-\frac{t}{\tau^2+t^2}\,\rho(v_0t,t).$$
+          סכום שני האגפים אפס בדיוק: $\partial_t\rho+\partial_xj=0$. (הירידה בגובה הפסגה במרכז נובעת בדיוק מזרימת ההתפשטות החוצה.)
+      - kind: check
+        text: >-
+          ב-$t=0$ מקבלים $j(x,0)=v_0\rho(x,0)$ — בדיוק דוגמה 3 (א) בשיעור. בזמנים ארוכים $t\gg\tau$, $v(x,t)\approx v_0+\frac{x-v_0t}{t}=\frac{x}{t}$,
+          בדיוק הקשר הקלאסי $v=\frac{x}{t}$ של חלקיקים שהתפזרו מהראשית במהירויות שונות.
+      - kind: result
+        text: '(א) $j=\rho\left(v_0+\frac{(x-v_0t)t}{\tau^2+t^2}\right)$; (ב) סחיפה ב-$v_0$ ועוד התפשטות, $j=0$ ב-$x^*=-\frac{v_0\tau^2}{t}$; (ג) $\partial_t\rho=-\partial_xj=-\frac{t}{\tau^2+t^2}\rho$.'
+
+  - id: W-6.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.1-3]
+    prompt: >-
+      יהי $V(x)$ פוטנציאל ממשי (לא בהכרח סימטרי!) המתאפס עבור $|x|>L_0$. נתבונן במצב פיזור סטציונרי באנרגיה
+      $E=\frac{\hbar^2k^2}{2m}>0$ שבו פוגעים גלים **משני הצדדים יחד**: $\psi(x)=Ae^{ikx}+Be^{-ikx}$ עבור $x<-L_0$, ו-$\psi(x)=Ce^{ikx}+De^{-ikx}$
+      עבור $x>L_0$ (כאשר $A,B,C,D\in\mathbb{C}$).
+
+      (א) הוכיחו ממסקנה 6.1.3 ומטענה 6.1.4 (ג) ש-$|A|^2+|D|^2=|B|^2+|C|^2$ (סך השטף הנכנס שווה לסך השטף היוצא).
+
+      (ב) נסמן ב-$\psi_L$ את מצב הפיזור בפגיעה משמאל ($A=1,D=0$, עם משרעות החזרה ומעבר $r_L,t_L$) וב-$\psi_R$ את מצב הפיזור
+      בפגיעה מימין ($A=0,D=1$, כך ש-$\psi_R=t_Re^{-ikx}$ משמאל ו-$\psi_R=e^{-ikx}+r_Re^{ikx}$ מימין). כתבו את הפתרון הכללי
+      $\psi=A\psi_L+D\psi_R$, ביטאו את $B,C$ באמצעות $A,D$, הציבו ב-(א), והוכיחו את שלושת יחסי האוניטריות:
+      $$|r_L|^2+|t_L|^2=1,\qquad |r_R|^2+|t_R|^2=1,\qquad r_L^*t_R+t_L^*r_R=0.$$
+
+      (ג) הסיקו מהיחס השלישי ב-(ב) ש-$R_L=R_R$ ו-$T_L=T_R$ — כלומר מקדם המעבר ומקדם ההחזרה משמאל לימין ומימין לשמאל **שווים
+      בדיוק**, גם כשהפוטנציאל אינו סימטרי כלל ($V(-x)\ne V(x)$)!
+    answer: >-
+      (א) מ-$j_L=j_R$ מתקבל $|A|^2-|B|^2=|C|^2-|D|^2$. (ב) $B=Ar_L+Dt_R$, $C=At_L+Dr_R$; השוויון לכל $A,D$ נותן את שלושת
+      היחסים. (ג) מ-$|r_L|^2|t_R|^2=|t_L|^2|r_R|^2$ ומ-$|t_{L,R}|^2=1-|r_{L,R}|^2$ יוצא $|r_L|^2=|r_R|^2$.
+    solution:
+      - kind: idea
+        text: >-
+          משוואת שרדינגר לינארית, ולכן כל פתרון הוא צירוף של $\psi_L$ ושל $\psi_R$. שימור השטף חל על **כל** צירוף $A\psi_L+D\psi_R$,
+          ולכן מקדם איבר ההצלבה $A^*D$ חייב להתאפס גם הוא — וזה כופה קשר בין הפיזור משמאל לפיזור מימין.
+      - kind: computation
+        text: >-
+          (א) הפוטנציאל ממשי והמצב סטציונרי, ולכן לפי מסקנה 6.1.3 (א) מתקיים $j_L=j_R$. לפי טענה 6.1.4 (ג) בשני הצדדים:
+          $$\frac{\hbar k}{m}\left(|A|^2-|B|^2\right)=\frac{\hbar k}{m}\left(|C|^2-|D|^2\right).$$
+          מחלקים ב-$\frac{\hbar k}{m}>0$ ומעבירים אגפים: $|A|^2+|D|^2=|B|^2+|C|^2$.
+      - kind: computation
+        text: >-
+          (ב) בצירוף $\psi=A\psi_L+D\psi_R$, משמאל מקבלים $Ae^{ikx}+(Ar_L+Dt_R)e^{-ikx}$ ומימין $(At_L+Dr_R)e^{ikx}+De^{-ikx}$,
+          כלומר $B=Ar_L+Dt_R$ ו-$C=At_L+Dr_R$. מחשבים $|B|^2+|C|^2$:
+          $$\begin{aligned}|B|^2+|C|^2&=|A|^2\left(|r_L|^2+|t_L|^2\right)+|D|^2\left(|r_R|^2+|t_R|^2\right)\\&\quad+2\,\mathrm{Re}\!\left[A^*D\left(r_L^*t_R+t_L^*r_R\right)\right].\end{aligned}$$
+          השוויון $|B|^2+|C|^2=|A|^2+|D|^2$ מתקיים לכל $A,D\in\mathbb{C}$:
+          - בבחירת $A=1,D=0$ מקבלים $|r_L|^2+|t_L|^2=1$.
+          - בבחירת $A=0,D=1$ מקבלים $|r_R|^2+|t_R|^2=1$.
+          - כעת נשאר $\mathrm{Re}\!\left[A^*D(r_L^*t_R+t_L^*r_R)\right]=0$ לכל $A,D\in\mathbb{C}$. נציב $A=1,D=1$ כדי לקבל שהחלק
+            הממשי של $r_L^*t_R+t_L^*r_R$ אפס, ונציב $A=1,D=i$ כדי לקבל שגם חלקו המדומה אפס. לכן $r_L^*t_R+t_L^*r_R=0$.
+      - kind: computation
+        text: >-
+          (ג) מ-$r_L^*t_R=-t_L^*r_R$ ניקח ערך מוחלט בריבוע: $|r_L|^2|t_R|^2=|t_L|^2|r_R|^2$. נציב $|t_L|^2=1-|r_L|^2$
+          ו-$|t_R|^2=1-|r_R|^2$:
+          $$|r_L|^2\left(1-|r_R|^2\right)=\left(1-|r_L|^2\right)|r_R|^2.$$
+          פותחים סוגריים: $|r_L|^2-|r_L|^2|r_R|^2=|r_R|^2-|r_L|^2|r_R|^2$, מבטלים את המכפלה המשותפת ומקבלים $|r_L|^2=|r_R|^2$,
+          כלומר $R_L=R_R$, ומכאן מיד גם $T_L=1-R_L=1-R_R=T_R$.
+      - kind: check
+        text: >-
+          שימו לב שלא הוכחנו $r_L=r_R$: הפאזות של $r_L$ ושל $r_R$ אכן שונות בפוטנציאל לא סימטרי, ורק הגדלים שווים. (במילים
+          של אלגברה לינארית: המטריצה $S=\begin{pmatrix}r_L&t_R\\ t_L&r_R\end{pmatrix}$ היא מטריצה אוניטרית, $S^\dagger S=\hat 1$.)
+      - kind: result
+        text: '(א) $|A|^2+|D|^2=|B|^2+|C|^2$; (ב) שלושת יחסי האוניטריות הוכחו; (ג) $R_L=R_R$ ו-$T_L=T_R$ לכל פוטנציאל ממשי.'
+
+challenge:
+  - id: W-6.1-c1
+    stars: 1
+    objectives: [OBJ-6.1-2]
+    prompt: >-
+      הקשר בין הפאזה של פונקציית הגל לזרם ההסתברות. ניתן לכתוב כל פונקציית גל במימד אחד (בקטע שבו היא שונה מאפס) בצורה
+      קוטבית $\psi(x)=A(x)e^{i\theta(x)}$, כאשר $A(x)$ ו-$\theta(x)$ פונקציות ממשיות וגזירות.
+
+      (א) הראו שזרם ההסתברות הוא $j(x)=|A(x)|^2\frac{\hbar}{m}\,\partial_x\theta(x)$ — כלומר הזרם פרופורציוני לשיפוע המרחבי
+      של הפאזה.
+
+      (ב) הסיקו מ-(א) שבאזור שבו $\psi(x)$ ממשית הזרם מתאפס. האם קפיצה של $\theta(x)$ ב-$\pi$ בנקודת אפס שבה $A(x)$ משנה
+      סימן יוצרת זרם?
+
+      (ג) מהו גודל הזרם של גל מישורי בעל מספר גל $k$ ומשרעת $A_0$?
+
+      (ד) חשבו את זרם ההסתברות באזור שבו $\psi(x)=Be^{\alpha x}+Ce^{-\alpha x}$, כאשר $\alpha>0$ קבוע ממשי ו-$B,C\in\mathbb{C}$
+      קבועים מרוכבים. האם נכון לומר שמכיוון שהפונקציות $e^{\pm\alpha x}$ ממשיות, הזרם בתוך מחסום חייב להיות אפס? מצאו תנאי
+      **הכרחי ומספיק** על הזוג $(B,C)$ כך ש-$j=0$, ופרשו אותו במונחי פאזה יחסית.
+    answer: >-
+      (א) $j=\frac{\hbar}{m}A(x)^2\partial_x\theta(x)$. (ב) $j=0$; קפיצה בנקודת אפס אינה יוצרת זרם כי $\psi$ נשארת ממשית.
+      (ג) $j=\frac{\hbar k}{m}|A_0|^2$. (ד) $j=\frac{2\hbar\alpha}{m}\mathrm{Im}(C^*B)$; לא נכון; $j=0\iff B=0$, או $C=0$, או
+      $\frac{B}{C}\in\mathbb{R}$ (הפרש פאזה $0$ או $\pi$, כלומר $\psi$ ממשית עד פאזה גלובלית).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א)–(ג) גוזרים ישירות את הצורה הקוטבית. ב-(ד) למרות ש-$e^{\pm\alpha x}$ ממשיות, המקדמים $B,C$ מרוכבים, ולכן
+          בצורה קוטבית הפאזה $\theta(x)=\arg(Be^{\alpha x}+Ce^{-\alpha x})$ תלויה ב-$x$ כל עוד ל-$B$ ול-$C$ יש פאזה יחסית שאינה
+          כפולה של $\pi$.
+      - kind: computation
+        text: >-
+          (א) גוזרים $\psi(x)=A(x)e^{i\theta(x)}$: $\psi'=\left(A'+iA\theta'\right)e^{i\theta}$. כופלים ב-$\psi^*=Ae^{-i\theta}$
+          (כיוון ש-$A$ ו-$\theta$ ממשיות):
+          $$\psi^*\psi'=AA'+iA^2\theta'.$$
+          לכן $\mathrm{Im}(\psi^*\psi')=A^2\partial_x\theta$, ומכאן $j(x)=\frac{\hbar}{m}|A(x)|^2\partial_x\theta(x)$.
+      - kind: step
+        text: >-
+          (ב) אם $\psi(x)$ ממשית ושונה מאפס בקטע, אז $\theta(x)$ קבועה שם ($0$ או $\pi$), ולכן $\partial_x\theta=0$ ו-$j=0$.
+          בנקודת אפס שבה $\psi$ מחליפה סימן, אין צורך לקפוץ ב-$\theta$: מאפשרים ל-$A(x)$ להיות ממשית וגזירה המחליפה סימן (עם
+          $\theta\equiv0$), או בודקים ישירות מהגדרה 6.1.1 כי $\psi^*\psi'$ ממשי בכל נקודה (כולל בנקודת האפס, שבה הוא $0$).
+      - kind: computation
+        text: >-
+          (ג) עבור גל מישורי $\psi(x)=A_0e^{ikx}$ (עם $A_0=|A_0|e^{i\phi_0}$): $A(x)=|A_0|$ ו-$\theta(x)=kx+\phi_0$, ולכן
+          $\partial_x\theta=k$ ו-$j=\frac{\hbar k}{m}|A_0|^2$.
+      - kind: computation
+        text: >-
+          (ד) מחשבים $\psi^*\psi'$ עבור $\psi=Be^{\alpha x}+Ce^{-\alpha x}$:
+          $$\begin{aligned}\psi^*\psi'&=\left(B^*e^{\alpha x}+C^*e^{-\alpha x}\right)\alpha\left(Be^{\alpha x}-Ce^{-\alpha x}\right)\\&=\alpha\left(|B|^2e^{2\alpha x}-|C|^2e^{-2\alpha x}\right)+\alpha\left(C^*B-B^*C\right).\end{aligned}$$
+          שני האיברים הראשונים ממשיים, ו-$C^*B-B^*C=2i\,\mathrm{Im}(C^*B)$. לכן
+          $$j=\frac{2\hbar\alpha}{m}\,\mathrm{Im}\!\left(C^*B\right)=-\frac{2\hbar\alpha}{m}\,\mathrm{Im}\!\left(B^*C\right).$$
+          הטענה שהזרם בתוך מחסום חייב להיות אפס **שגויה**: אף ש-$e^{\pm\alpha x}$ ממשיות, המקדמים $B,C$ יכולים להיות מרוכבים.
+          נמצא מתי $j=0$: כיוון ש-$\alpha>0$, $j=0\iff\mathrm{Im}(C^*B)=0$. נכתוב $B=|B|e^{i\phi_B}$ ו-$C=|C|e^{i\phi_C}$:
+          $$\mathrm{Im}\!\left(C^*B\right)=|B||C|\sin(\phi_B-\phi_C)=0.$$
+          זה מתקיים אם ורק אם: $B=0$, או $C=0$, או $\sin(\phi_B-\phi_C)=0$ — כלומר $\phi_B-\phi_C=n\pi$ ($n$ שלם), שמשמעותו
+          שהיחס $\frac{B}{C}$ ממשי. בכל אחד מהמקרים האלה אפשר להוציא פאזה גלובלית אחת החוצה ולהישאר עם פונקציה ממשית לגמרי.
+      - kind: check
+        text: >-
+          נוסחת (ד) מתלכדת עם טענה 6.1.4 (ד) (עם התאמת השמות $B\leftrightarrow D$ ו-$\alpha\leftrightarrow\kappa$). וכאשר
+          $B=i,C=1$, $\theta(x)=\arctan(e^{2\alpha x})$ אכן משתנה בחלקות עם $x$, ונגזרתה $\frac{2\alpha}{e^{2\alpha x}+e^{-2\alpha x}}$
+          כפול $|\psi|^2=e^{2\alpha x}+e^{-2\alpha x}$ נותנת בדיוק $2\alpha$, בלתי תלוי ב-$x$.
+      - kind: result
+        text: '(א) $j=\frac{\hbar}{m}A^2\partial_x\theta$; (ב) $j=0$; (ג) $j=\frac{\hbar k}{m}|A_0|^2$; (ד) $j=\frac{2\hbar\alpha}{m}\mathrm{Im}(C^*B)$, מתאפס אמ״ם $B=0$ או $C=0$ או $B/C\in\mathbb{R}$.'
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2013, Prof. Allan Adams), Problem Set 6'
+      year: 2013
+      problem: 'Problem 3 (Relation between Wavefunction Phase and Probability Current)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2013/21481871ddf83d7081f3c683c7786285_MIT8_04S13_ps6.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.1-c2
+    stars: 2
+    objectives: [OBJ-6.1-1, OBJ-6.1-2]
+    prompt: >-
+      שימור זרם ההסתברות בשלושה ממדים וגל כדורי יוצא. משוואת שרדינגר התלויה בזמן של חלקיק במסה $m$ בשלושה ממדים עם פוטנציאל
+      ממשי $V(\mathbf{r})$ היא
+      $$i\hbar\,\partial_t\Psi(\mathbf{r},t)=-\frac{\hbar^2}{2m}\nabla^2\Psi(\mathbf{r},t)+V(\mathbf{r})\Psi(\mathbf{r},t),$$
+      וצפיפות ההסתברות הנפחית היא $\rho(\mathbf{r},t)=|\Psi(\mathbf{r},t)|^2$ (ביחידות $\mathrm{m}^{-3}$).
+
+      (א) גזרו ממשוואת שרדינגר התלת-ממדית את משוואת הרציפות $\partial_t\rho+\nabla\cdot\mathbf{J}=0$, ומצאו את וקטור צפיפות
+      זרם ההסתברות $\mathbf{J}(\mathbf{r},t)$. היעזרו בזהות האנליזה הווקטורית $\nabla\cdot(f\nabla g)=\nabla f\cdot\nabla g+f\nabla^2g$.
+      מהן היחידות של $\mathbf{J}$ בשלושה ממדים?
+
+      (ב) רשמו את הצורה האינטגרלית של משוואת הרציפות על נפח סגור $\Omega$ ששפתו $\partial\Omega$, בעזרת משפט הדיברגנץ של גאוס.
+
+      (ג) נתבונן בגל כדורי יוצא מהראשית: $\psi(r)=\frac{A}{r}e^{ikr}$ עבור $r>0$ (כאשר $k>0$ ממשי ו-$A\in\mathbb{C}$). חשבו
+      את $\mathbf{J}(\mathbf{r})$ בעזרת $\nabla f(r)=f'(r)\hat r$, והראו שסך שטף ההסתברות היוצא דרך כדור ברדיוס $R$,
+      $\Phi(R)=\oint_{r=R}\mathbf{J}\cdot d\mathbf{S}$, אינו תלוי ב-$R$ ושווה ל-$\frac{4\pi\hbar k}{m}|A|^2$. הסבירו פיסיקלית
+      מדוע בשלושה ממדים משרעת של גל יוצא חייבת לדעוך כמו $\frac1r$.
+    answer: >-
+      (א) $\mathbf{J}=\frac{\hbar}{m}\,\mathrm{Im}(\Psi^*\nabla\Psi)=\frac{\hbar}{2mi}(\Psi^*\nabla\Psi-\Psi\nabla\Psi^*)$,
+      ביחידות $\mathrm{m^{-2}\,s^{-1}}$. (ב) $\frac{d}{dt}\int_\Omega\rho\,d^3r=-\oint_{\partial\Omega}\mathbf{J}\cdot d\mathbf{S}$.
+      (ג) $\mathbf{J}=\frac{\hbar k}{m}\frac{|A|^2}{r^2}\hat r$, ו-$\Phi(R)=\frac{4\pi\hbar k}{m}|A|^2$ קבוע.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) חוזרים על צעדי משפט 6.1.2 עם הלפלסיאן $\nabla^2$ במקום $\partial_x^2$, ומזהים דיברגנץ שלם במקום נגזרת שלמה.
+          ב-(ג) בגל כדורי הצפיפות יורדת כמו $\frac{1}{r^2}$, בעוד שטח הפנים של הכדור גדל כמו $4\pi R^2$, והמכפלה קבועה.
+      - kind: computation
+        text: >-
+          (א) גוזרים $\rho=\Psi^*\Psi$ לפי $t$ ומציבים את משוואת שרדינגר ואת הצמודה לה (כיוון ש-$V(\mathbf{r})$ ממשי,
+          $V^*=V$ ואיברי הפוטנציאל מתבטלים בדיוק כמו במימד אחד):
+          $$\partial_t\rho=\frac{i\hbar}{2m}\left(\Psi^*\nabla^2\Psi-\Psi\nabla^2\Psi^*\right).$$
+          לפי הזהות הנתונה $\nabla\cdot(f\nabla g)=\nabla f\cdot\nabla g+f\nabla^2g$:
+          $$\begin{aligned}\nabla\cdot\left(\Psi^*\nabla\Psi-\Psi\nabla\Psi^*\right)&=\nabla\Psi^*\cdot\nabla\Psi+\Psi^*\nabla^2\Psi\\&\quad-\nabla\Psi\cdot\nabla\Psi^*-\Psi\nabla^2\Psi^*\\&=\Psi^*\nabla^2\Psi-\Psi\nabla^2\Psi^*,\end{aligned}$$
+          כי המכפלות הסקלריות $\nabla\Psi^*\cdot\nabla\Psi$ ו-$\nabla\Psi\cdot\nabla\Psi^*$ שוות ומתבטלות. עם $i=-\frac{1}{i}$:
+          $$\partial_t\rho=-\nabla\cdot\left[\frac{\hbar}{2mi}\left(\Psi^*\nabla\Psi-\Psi\nabla\Psi^*\right)\right]=-\nabla\cdot\mathbf{J},$$
+          כאשר $\mathbf{J}=\frac{\hbar}{2mi}\left(\Psi^*\nabla\Psi-\Psi\nabla\Psi^*\right)=\frac{\hbar}{m}\,\mathrm{Im}\left(\Psi^*\nabla\Psi\right)$.
+          יחידות: $\frac{\hbar}{m}$ ב-$\mathrm{m^2\,s^{-1}}$, $|\Psi|^2$ ב-$\mathrm{m}^{-3}$, ו-$\nabla$ ב-$\mathrm{m}^{-1}$,
+          ולכן $\mathbf{J}$ ביחידות $\mathrm{m^{-2}\,s^{-1}}$ (הסתברות ליחידת שטח ליחידת זמן).
+      - kind: step
+        text: >-
+          (ב) מבצעים אינטגרציה של $\partial_t\rho=-\nabla\cdot\mathbf{J}$ על הנפח $\Omega$ ומפעילים את משפט הדיברגנץ של גאוס:
+          $$\frac{d}{dt}\int_\Omega\rho\,d^3r=-\int_\Omega\nabla\cdot\mathbf{J}\,d^3r=-\oint_{\partial\Omega}\mathbf{J}\cdot d\mathbf{S}.$$
+          (מינוס השטף היוצא דרך השפה: זרימה החוצה מקטינה את ההסתברות בנפח.)
+      - kind: computation
+        text: >-
+          (ג) נגזור את $\psi(r)=\frac{A}{r}e^{ikr}$ לפי $r$:
+          $$\psi'(r)=A\left(-\frac{1}{r^2}+\frac{ik}{r}\right)e^{ikr}.$$
+          לכן
+          $$\psi^*(r)\nabla\psi(r)=\frac{A^*}{r}e^{-ikr}\cdot A\left(-\frac{1}{r^2}+\frac{ik}{r}\right)e^{ikr}\hat r=|A|^2\left(-\frac{1}{r^3}+\frac{ik}{r^2}\right)\hat r.$$
+          האיבר הראשון ממשי ואינו תורם לחלק המדומה! לוקחים את החלק המדומה וכופלים ב-$\frac{\hbar}{m}$:
+          $$\mathbf{J}(\mathbf{r})=\frac{\hbar k}{m}\,\frac{|A|^2}{r^2}\,\hat r.$$
+          על פני כדור ברדיוס $R$, אלמנט השטח הוא $d\mathbf{S}=\hat r\,dS$, ולכן $\mathbf{J}\cdot d\mathbf{S}=\frac{\hbar k}{m}\frac{|A|^2}{R^2}\,dS$
+          קבוע על כל פני הכדור ששטחו $4\pi R^2$:
+          $$\Phi(R)=\oint_{r=R}\mathbf{J}\cdot d\mathbf{S}=\frac{\hbar k}{m}\frac{|A|^2}{R^2}\cdot4\pi R^2=\frac{4\pi\hbar k}{m}|A|^2,$$
+          בלתי תלוי ב-$R$. פיסיקלית, בהיעדר מקורות או בולענים מחוץ לראשית, אותו מספר חלקיקים לשנייה חייב לחצות כל כדור
+          קונצנטרי; מכיוון ששטח הכדור גדל כמו $R^2$, צפיפות הזרם חייבת לרדת כמו $\frac{1}{r^2}$, ולכן המשרעת $|\psi|$ חייבת
+          לרדת כמו $\frac{1}{r}$ (בניגוד למימד אחד, שבו "שטח החתך" קבוע והמשרעת של גל מישורי קבועה).
+      - kind: check
+        text: >-
+          יחידות של $\Phi(R)$: $\mathrm{m^{-2}\,s^{-1}}\cdot\mathrm{m^2}=\mathrm{s}^{-1}$, הסתברות לשנייה. ב-(ג) מתקיים
+          $\nabla\cdot\mathbf{J}=0$ לכל $r>0$ (כי $\frac{1}{r^2}\frac{d}{dr}(r^2\cdot\frac{1}{r^2})=0$), כנדרש במצב סטציונרי.
+      - kind: result
+        text: '(א) $\mathbf{J}=\frac{\hbar}{m}\mathrm{Im}(\Psi^*\nabla\Psi)$ ב-$\mathrm{m^{-2}\,s^{-1}}$; (ב) $\frac{d}{dt}\int_\Omega\rho\,d^3r=-\oint_{\partial\Omega}\mathbf{J}\cdot d\mathbf{S}$; (ג) $\mathbf{J}=\frac{\hbar k}{m}\frac{|A|^2}{r^2}\hat r$, $\Phi(R)=\frac{4\pi\hbar k}{m}|A|^2$.'
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 3'
+      year: 2016
+      problem: 'Problem 4 (Re-do current conservation in 3D)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/758985e10e8d23d87138a6f2c0adc5a9_MIT8_04S16_ps3_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true

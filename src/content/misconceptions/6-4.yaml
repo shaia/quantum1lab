@@ -7,7 +7,7 @@
   truth: >-
     לדלתא $T=\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}$ תלוי ב-$\alpha^2$ בלבד: בור ומחסום באותו חוזק מעבירים
     בדיוק אותו דבר (רק הפאזות של $r$ ו-$t$ שונות). בור מלבני מחזיר בכל אנרגיה חוץ מהתהודות.
-  remedy: { lesson: '6.4', label: 'פיזור מדלתא' }
+  remedy: { lesson: '6.4', anchor: 'delta-scattering', label: 'פיזור מדלתא' }
 
 - id: MC-c6-well-width-2a
   title: משתמשים ב-a כרוחב הבור כשהבור הוא הקטע ממינוס a עד a
@@ -16,7 +16,7 @@
   truth: >-
     רוחב הבור $2a$: הגל חוצה $2a$, ולכן $T=\left[1+\frac{V_0^2\sin^2(2qa)}{4E(E+V_0)}\right]^{-1}$ ותנאי התהודה
     $2qa=n\pi$, כלומר $E_n=\frac{n^2\pi^2\hbar^2}{2m(2a)^2}-V_0$.
-  remedy: { lesson: '6.4', label: 'מקדם המעבר של בור מלבני' }
+  remedy: { lesson: '6.4', anchor: 'well-scattering', label: 'מקדם המעבר של בור מלבני' }
 
 - id: MC-c6-same-k-inside
   title: חושבים שמספר הגל בתוך הבור שווה למספר הגל מחוצה לו
@@ -25,7 +25,7 @@
   truth: >-
     בתוך הבור האנרגיה הקינטית $E+V_0$, ולכן $q=\frac{\sqrt{2m(E+V_0)}}{\hbar}>k$. התנאי הוא על אורך הגל בפנים:
     $2a=n\frac{\pi}{q}$. מכאן $E_n=\frac{n^2\pi^2\hbar^2}{8ma^2}-V_0$, מוזזת ב-$V_0$ כלפי מטה.
-  remedy: { lesson: '6.4', label: 'תנאי המעבר המלא' }
+  remedy: { lesson: '6.4', anchor: 'well-resonances', label: 'תנאי המעבר המלא' }
 
 - id: MC-c6-transfer-order
   title: מכפילים מטריצות העברה בסדר הפוך, או מניחים שהסדר לא משנה
@@ -35,7 +35,7 @@
     במוסכמה $\begin{pmatrix}C\\D\end{pmatrix}=M\begin{pmatrix}A\\B\end{pmatrix}$ (מקדמים משמאל אל מימין) הרכיב השמאלי
     פועל ראשון: $M=M_2M_1$. המטריצות אינן מתחלפות: בשתי דלתאות עם $\beta=-1$ ו-$kd=\frac\pi4$ הסדר הנכון נותן
     $T=\frac19$ וההפוך $T=1$.
-  remedy: { lesson: '6.4', label: 'מטריצות העברה' }
+  remedy: { lesson: '6.4', anchor: 'transfer-matrix', label: 'מטריצות העברה' }
 
 - id: MC-c6-transmissions-multiply
   title: חושבים שמקדם המעבר של שני מחסומים הוא מכפלת מקדמי המעבר שלהם
@@ -44,7 +44,7 @@
   truth: >-
     משרעות מתחברות, לא הסתברויות: בין המחסומים הגל מוחזר הלוך וחזור, והגלים המוחזרים מתאבכים. בשתי דלתאות עם $T_1=T_2=\frac12$
     ההרכב נותן $T$ בין $\frac19$ ל-$1$ לפי $kd$, ו-$T=1$ בתהודה (מנהור תהודתי).
-  remedy: { lesson: '6.4', label: 'חיבור שני מחסומים' }
+  remedy: { lesson: '6.4', anchor: 'double-delta', label: 'חיבור שני מחסומים' }
 
 - id: MC-c6-transfer-entries-are-amplitudes
   title: חושבים שאיברי מטריצת ההעברה הם משרעות המעבר וההחזרה
@@ -53,7 +53,7 @@
   truth: >-
     $M$ מעבירה מקדמים משמאל לימין. בפגיעה משמאל $D=0$, ולכן $r=-\frac{M_{21}}{M_{22}}$ ו-$t=\frac{\det M}{M_{22}}=\frac{1}{M_{22}}$
     (כש-$V=0$ משני הצדדים $\det M=1$). לכן $T=\frac{1}{|M_{22}|^2}$.
-  remedy: { lesson: '6.4', label: 'מטריצות העברה' }
+  remedy: { lesson: '6.4', anchor: 'transfer-properties', label: 'תכונות מטריצת ההעברה ומקדמי הפיזור' }
 
 - id: MC-c6-strength-is-height
   title: חושבים שמחסום גבוה לאין שיעור חוסם תמיד, גם כשהוא צר מאוד
@@ -62,4 +62,4 @@
   truth: >-
     מה שקובע הוא השטח $V_0a$: בגבול $a\to0$ עם $V_0a=|\alpha|$ קבוע מקדם המעבר של המחסום המלבני שואף ל-$\left[1+\frac{m\alpha^2}{2\hbar^2E}\right]^{-1}>0$,
     מקדם המעבר של דלתא. רק כש-$V_0a\to\infty$ המעבר נחסם.
-  remedy: { lesson: '6.4', label: 'פיזור מדלתא' }
+  remedy: { lesson: '6.4', anchor: 'delta-limit', label: 'הדלתא כגבול של מחסום צר וגבוה' }

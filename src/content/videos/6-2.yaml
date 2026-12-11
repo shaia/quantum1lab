@@ -1,0 +1,27 @@
+# Videos of lesson 6.2 (the potential step). Each id verified by YouTube oEmbed on 2026-12-10 (HTTP 200, title and
+# channel as below); lengths from the watch page's lengthSeconds (634 s and 899 s); MIT OCW 8.04 Spring 2016
+# (Prof. Barton Zwiebach).
+- id: v-6-2-mit-step
+  youtubeId: 0ABYYJSvkVk
+  title: Scattering states and the step potential
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, מרצה: פרופ' ברטון צוויבך): מבוא למצבי פיזור ולבעיית מדרגת
+    הפוטנציאל על הלוח. השוו את הניסוח של תנאי השפה משמאל ומימין למדרגה לגזירה של תוצאה 6.2.1 בשיעור.
+  verified: 2026-12-10
+- id: v-6-2-mit-step-current
+  youtubeId: z79v39lMR3k
+  title: Step potential probability current
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הקטע שאחרי הקודם): חישוב זרם ההסתברות במדרגת הפוטנציאל והקשר למקדמי ההחזרה
+    והמעבר. השוו את דרך המעבר מהמשרעות $r,t$ ליחסי הזרמים $R,T$ לשיעור (תוצאה 6.2.1 ותוצאה 6.2.2).
+  verified: 2026-12-10

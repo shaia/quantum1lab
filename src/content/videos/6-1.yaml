@@ -1,0 +1,29 @@
+# Videos of lesson 6.1 (the probability current and the continuity equation). Each id verified by YouTube oEmbed on
+# 2026-12-10 (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds (919 s and 1085 s).
+# Both clips are from MIT OCW 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach).
+- id: v-6-1-mit-current
+  youtubeId: J2ltXyByPJA
+  title: 'Probability current and current conservation'
+  channel: 'MIT OpenCourseWare'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, מרצה: פרופ' ברטון צוויבך): גזירה על הלוח של זרם
+    ההסתברות ושל משוואת הרציפות. השוו להגדרה 6.1.1 ולמשפט 6.1.2, ובמיוחד לאופן שבו הממשיות של הפוטנציאל מאפשרת
+    לכתוב את $\partial_t\rho$ כנגזרת שלמה של $j$.
+  verified: '2026-12-10'
+- id: v-6-1-mit-scattering-1d
+  youtubeId: twdF0EIbFds
+  title: 'Scattering in 1D. Incoming and outgoing waves'
+  channel: 'MIT OpenCourseWare'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 18
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (MIT 8.04, אביב 2016, פרופ' ברטון צוויבך): פיזור במימד אחד, גלים
+    נכנסים וגלים יוצאים. השוו לטענה 6.1.4 (ג), להגדרה 6.1.5 ולתוצאה 6.1.6: איך מפרידים בין הגל הנכנס למוחזר ואיך
+    מגדירים את מקדמי ההחזרה והמעבר כיחסי זרמים.
+  verified: '2026-12-10'

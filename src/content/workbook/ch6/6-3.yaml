@@ -1,0 +1,646 @@
+# Workbook of lesson 6.3 — the potential barrier and tunnelling.
+# Objectives (src/course.ts):
+#   OBJ-6.3-1  compute T through a rectangular barrier below and above its height
+#   OBJ-6.3-2  estimate T of a wide, high barrier; explain the exponential dependence on width and mass
+#   OBJ-6.3-3  describe applications: the scanning tunnelling microscope and field emission
+# Every number and symbolic identity recomputed in screens/tools/lesson-6-3.py (sympy/numpy).
+# Constants from src/physics/constants.ts (CODATA 2018): hbar c = 197.327 eV nm, m_e c^2 = 510999 eV, m_p c^2 = 938.272 MeV.
+lesson: '6.3'
+practice:
+  - id: W-6.3-01
+    level: basic
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      אלקטרון פוגע משמאל במחסום מלבני בגובה $V_0=3.50\ \mathrm{eV}$ וברוחב $a=0.400\ \mathrm{nm}$ ($\hbar c=197.327\ \mathrm{eV\,nm}$,
+      $m_ec^2=510999\ \mathrm{eV}$). חשבו את מקדם המעבר
+      המדויק $T$ (שלוש ספרות משמעותיות) בשלוש אנרגיות:
+
+      (א) $E=1.50\ \mathrm{eV}$ (מתחת למחסום).
+
+      (ב) $E=3.50\ \mathrm{eV}$ (בדיוק בראש המחסום).
+
+      (ג) $E=5.50\ \mathrm{eV}$ (מעל המחסום).
+    answer: >-
+      (א) $T=0.0118$ ($1.18\times10^{-2}$). (ב) $T=0.214$. (ג) $T=0.984$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בשלושת הענפים של המחסום המלבני: תוצאה 6.3.1 ל-$E<V_0$, תוצאה 6.3.2 (ב) ל-$E=V_0$, ותוצאה 6.3.2 (א)
+          ל-$E>V_0$. שימו לב ש-$|E-V_0|=2.00\ \mathrm{eV}$ בשני הסעיפים (א) ו-(ג), ולכן $\kappa$ ב-(א) שווה מספרי ל-$q$ ב-(ג).
+      - kind: computation
+        text: >-
+          (א) $V_0-E=2.00\ \mathrm{eV}$, ולכן
+          $$\kappa=\frac{\sqrt{2m_ec^2(V_0-E)}}{\hbar c}=\frac{\sqrt{2\cdot 510999\cdot 2.00}}{197.327}=7.245\ \mathrm{nm}^{-1},$$
+          ו-$\kappa a=7.245\cdot 0.400=2.898$, $\sinh^2(\kappa a)=81.76$. המקדם האנרגטי $\frac{V_0^2}{4E(V_0-E)}=\frac{12.25}{12.00}=1.021$, ולכן
+          $$T=\left[1+1.021\cdot 81.76\right]^{-1}=\frac{1}{84.47}=0.01184\approx 0.0118.$$
+      - kind: computation
+        text: >-
+          (ב) לפי תוצאה 6.3.2 (ב):
+          $$\frac{m_ec^2 V_0 a^2}{2(\hbar c)^2}=\frac{510999\cdot 3.50\cdot(0.400)^2}{2\cdot(197.327)^2}=3.675,$$
+          ולכן $T(V_0)=\frac{1}{1+3.675}=0.214$.
+      - kind: computation
+        text: >-
+          (ג) $E-V_0=2.00\ \mathrm{eV}$, ולכן $q=7.245\ \mathrm{nm}^{-1}$ ו-$qa=2.898\ \mathrm{rad}$ ($\sin^2(2.898)=0.05813$).
+          המקדם $\frac{V_0^2}{4E(E-V_0)}=\frac{12.25}{4\cdot 5.50\cdot 2.00}=0.2784$, ולכן
+          $$T=\left[1+0.2784\cdot 0.05813\right]^{-1}=\frac{1}{1.0162}=0.984.$$
+      - kind: check
+        text: >-
+          ב-(א), קירוב המחסום הרחב נותן $16\cdot\frac{1.5}{3.5}\cdot\frac{2.0}{3.5}\,e^{-5.796}=0.0119$, קרוב ב-$0.6\%$ למדויק כי $\kappa a=2.90$.
+          וב-(ג), $qa=2.90$ קרוב מאוד ל-$\pi=3.14$ (תהודת המעבר הראשונה), ולכן $T$ קרוב מאוד ל-$1$.
+      - kind: result
+        text: '(א) $T=0.0118$; (ב) $T=0.214$; (ג) $T=0.984$.'
+
+  - id: W-6.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    prompt: >-
+      נתונים ארבעה ניסויי מנהור במחסום מלבני רחב ($\kappa a\gg 1$), שבו המקדם שלפני האקספוננט דומה בכולם ומה שקובע הוא
+      המעריך $2\kappa a$:
+
+      - ניסוי A: חלקיק במסה $m$, רוחב $a$, חסר אנרגיה $V_0-E=\Delta E$.
+      - ניסוי B: אותו חלקיק ואותו $\Delta E$, אך רוחב כפול $2a$.
+      - ניסוי C: אותו חלקיק ואותו רוחב $a$, אך חסר אנרגיה כפול $2\Delta E$.
+      - ניסוי D: אותו רוחב $a$ ואותו $\Delta E$, אך חלקיק שמסתו גדולה פי $4$ ($4m$).
+
+      דרגו את ארבעת הניסויים ממקדם המעבר הגדול ביותר לקטן ביותר (ציינו שוויונות אם יש), ונמקו כל השוואה בלי להציב מספרים.
+    answer: '$T_A > T_C > T_B = T_D$ (בקירוב המעריך).'
+    solution:
+      - kind: idea
+        text: >-
+          בקירוב המחסום הרחב (תוצאה 6.3.3), $T$ נשלט על ידי $e^{-2\kappa a}$ עם $\kappa a=\frac{a\sqrt{2m\,\Delta E}}{\hbar}$.
+          ככל ש-$\kappa a$ קטן יותר, $T$ גדול יותר. משווים את גורם השינוי של $\kappa a$ בכל ניסוי ביחס ל-A.
+      - kind: step
+        text: >-
+          נסמן $u_0=\frac{a\sqrt{2m\,\Delta E}}{\hbar}$ את הערך בניסוי A. בניסוי B הרוחב כפול, ולכן $u_B=2u_0$.
+      - kind: step
+        text: >-
+          בניסוי C חסר האנרגיה כפול, והוא נכנס תחת שורש, ולכן $u_C=\sqrt{2}\,u_0\approx 1.41\,u_0$.
+      - kind: step
+        text: >-
+          בניסוי D המסה גדולה פי $4$, וגם היא נכנסת תחת שורש, ולכן $u_D=\sqrt{4}\,u_0=2u_0=u_B$.
+      - kind: step
+        text: >-
+          מכיוון ש-$1<\sqrt{2}<2$, מתקיים $u_A<u_C<u_B=u_D$. כיוון ש-$e^{-2u}$ פונקציה יורדת בחדות של $u$, סדר מקדמי
+          המעבר הפוך: $T_A>T_C>T_B=T_D$.
+      - kind: check
+        text: >-
+          שימו לב שהמקדם $16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)$ אינו תלוי כלל ב-$m$ או ב-$a$, ולכן השוויון $T_B=T_D$
+          מדויק אפילו בנוסחה המלאה של תוצאה 6.3.1 (שבה $m$ ו-$a$ מופיעים רק במכפלה $\kappa a$)!
+      - kind: result
+        text: 'הדירוג ממקדם המעבר הגדול לקטן: $T_A>T_C>T_B=T_D$.'
+
+  - id: W-6.3-03
+    level: basic
+    objectives: [OBJ-6.3-3]
+    prompt: >-
+      במיקרוסקופ מנהור סורק מעל משטח פלטינה (פונקציית עבודה $W=5.65\ \mathrm{eV}$), זרם המנהור מקיים $I\propto e^{-2\kappa d}$
+      עם $\kappa=\frac{\sqrt{2m_e W}}{\hbar}$ ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$).
+
+      (א) חשבו את $\kappa$ ב-$\mathrm{nm}^{-1}$.
+
+      (ב) באיזה שינוי מרחק $\Delta d$ (בפיקומטרים) זרם המנהור משתנה בדיוק פי $10$?
+
+      (ג) המחט מתקרבת למשטח ב-$0.060\ \mathrm{nm}$. מהו היחס $\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}$? (שלוש ספרות משמעותיות)
+    answer: >-
+      (א) $\kappa=12.2\ \mathrm{nm}^{-1}$. (ב) $\Delta d=94.5\ \mathrm{pm}$ ($0.0945\ \mathrm{nm}$). (ג) $\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}=4.31$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\kappa$ מפונקציית העבודה של פלטינה, ואז מנצלים את $I_2/I_1=e^{-2\kappa(d_2-d_1)}$ כדי למצוא הן את השינוי
+          המתאים לגורם $10$ והן את היחס עבור התקרבות נתונה.
+      - kind: computation
+        text: >-
+          (א) $$\kappa=\frac{\sqrt{2m_ec^2 W}}{\hbar c}=\frac{\sqrt{2\cdot 510999\cdot 5.65}}{197.327}=12.18\ \mathrm{nm}^{-1}\approx 12.2\ \mathrm{nm}^{-1}.$$
+      - kind: computation
+        text: >-
+          (ב) דורשים $e^{2\kappa\,\Delta d}=10$, כלומר $2\kappa\,\Delta d=\ln 10=2.3026$:
+          $$\Delta d=\frac{\ln 10}{2\cdot 12.18}\ \mathrm{nm}=0.09454\ \mathrm{nm}=94.5\ \mathrm{pm}.$$
+      - kind: computation
+        text: >-
+          (ג) התקרבות ב-$0.060\ \mathrm{nm}$ מקטינה את המרחק ($d_{\mathrm{new}}-d_{\mathrm{old}}=-0.060\ \mathrm{nm}$), ולכן הזרם גדל:
+          $$\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}=e^{2\cdot 12.18\cdot 0.060}=e^{1.461}=4.31.$$
+      - kind: check
+        text: >-
+          בפלטינה $W=5.65\ \mathrm{eV}$ גבוהה מאשר בזהב ($5.10\ \mathrm{eV}$), ולכן $\kappa$ גדול יותר והמרחק לשינוי של סדר גודל
+          ($94.5\ \mathrm{pm}$) קצר עוד יותר. והשינוי ב-(ג), $60\ \mathrm{pm}<94.5\ \mathrm{pm}$, אכן נותן גורם קטן מ-$10$ ($4.31$).
+      - kind: result
+        text: '(א) $\kappa=12.2\ \mathrm{nm}^{-1}$; (ב) $\Delta d=94.5\ \mathrm{pm}$; (ג) $\frac{I_{\mathrm{new}}}{I_{\mathrm{old}}}=4.31$.'
+
+  - id: W-6.3-04
+    level: mid
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      בשיעור גזרנו את $T(V_0)$ גם כגבול וגם בהתאמה ישירה. השלימו את הפתרון המלא בדיוק ב-$E=V_0$ עבור מחסום מלבני
+      על $(0,a)$, עם $k=\frac{\sqrt{2mV_0}}{\hbar}$:
+
+      (א) הראו שמשוואות ההתאמה ב-$x=0$ וב-$x=a$ נותנות הן את משרעת המעבר $t=\frac{e^{-ika}}{1-\frac{ika}{2}}$ והן את
+      משרעת ההחזרה $r=\frac{-ika/2}{1-\frac{ika}{2}}$.
+
+      (ב) הראו מתוך $r$ ו-$t$ ש-$R+T=1$, וכתבו את $R(V_0)$ ואת $T(V_0)$ בעזרת $m,V_0,a,\hbar$.
+
+      (ג) מצאו את צפיפות ההסתברות $|\psi(x)|^2$ בתוך המחסום ($0\le x\le a$) כפונקציה של $x$, והראו שהיא יורדת מונוטונית
+      מ-$x=0$ אל $x=a$, בעוד זרם ההסתברות בתוכו קבוע.
+    answer: >-
+      (א) $t=\frac{e^{-ika}}{1-ika/2}$, $r=\frac{-ika/2}{1-ika/2}$. (ב) $T=\left[1+\frac{mV_0a^2}{2\hbar^2}\right]^{-1}$,
+      $R=\frac{mV_0a^2/(2\hbar^2)}{1+mV_0a^2/(2\hbar^2)}$. (ג) $|\psi(x)|^2=T\left[1+k^2(a-x)^2\right]$, יורדת מ-$T(1+k^2a^2)$ ל-$T$; $j=\frac{\hbar k}{m}T$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-$E=V_0$ הפתרון בפנים לינארי, $\psi(x)=C+Dx$. ארבע משוואות ההתאמה נפתרות באלגברה ישירה, ונוח לכתוב את הפתרון
+          בפנים סביב $x=a$: $\psi(x)=\psi(a)+\psi'(a)(x-a)$.
+      - kind: computation
+        text: >-
+          (א) בפנים $\psi(x)=C+Dx$, משמאל $e^{ikx}+re^{-ikx}$, מימין $te^{ikx}$ (עם $k=\frac{\sqrt{2mV_0}}{\hbar}$).
+          רציפות $\psi$ ו-$\psi'$ ב-$x=a$: $C+Da=te^{ika}$ ו-$D=ikte^{ika}$, ולכן
+          $$\psi(x)=\big[1+ik(x-a)\big]te^{ika}\qquad(0\le x\le a),$$
+          ובפרט $C=(1-ika)te^{ika}$. רציפות ב-$x=0$: $1+r=C=(1-ika)te^{ika}$ ו-$ik(1-r)=D=ikte^{ika}$, כלומר $1-r=te^{ika}$.
+          חיבור שתי המשוואות נותן $2=(2-ika)te^{ika}\implies t=\frac{e^{-ika}}{1-\frac{ika}{2}}$. חיסור המשוואה השנייה מהראשונה
+          נותן $2r=-ika\,te^{ika}=\frac{-ika}{1-\frac{ika}{2}}\implies r=\frac{-ika/2}{1-\frac{ika}{2}}$.
+      - kind: computation
+        text: >-
+          (ב) $$T=|t|^2=\frac{1}{1+\frac{k^2a^2}{4}},\qquad R=|r|^2=\frac{\frac{k^2a^2}{4}}{1+\frac{k^2a^2}{4}},$$
+          וסכומם $R+T=\frac{1+k^2a^2/4}{1+k^2a^2/4}=1$. מ-$k^2=\frac{2mV_0}{\hbar^2}$ מקבלים $\frac{k^2a^2}{4}=\frac{mV_0a^2}{2\hbar^2}$.
+      - kind: computation
+        text: >-
+          (ג) מהביטוי $\psi(x)=\big[1-ik(a-x)\big]te^{ika}$ מקבלים לכל $0\le x\le a$:
+          $$|\psi(x)|^2=\left[1+k^2(a-x)^2\right]|t|^2=T\left[1+k^2(a-x)^2\right].$$
+          מכיוון ש-$(a-x)^2$ יורדת מונוטונית מ-$a^2$ ל-$0$ על $[0,a]$, הצפיפות יורדת מונוטונית מ-$T(1+k^2a^2)$ ב-$x=0$ ל-$T$ ב-$x=a$.
+          לעומת זאת, הזרם בתוך המחסום הוא
+          $$\begin{aligned}j(x)&=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\psi^*(x)\psi'(x)\right)\\&=\frac{\hbar}{m}\,\mathrm{Im}\!\left(\big[1+ik(a-x)\big]t^*e^{-ika}\cdot ik\,te^{ika}\right)\\&=\frac{\hbar}{m}|t|^2\,\mathrm{Im}\!\left(ik-k^2(a-x)\right)=\frac{\hbar k}{m}T,\end{aligned}$$
+          קבוע לחלוטין.
+      - kind: check
+        text: >-
+          ב-$x=0$: $|\psi(0)|^2=|1+r|^2=\left|\frac{1-ika}{1-ika/2}\right|^2=\frac{1+k^2a^2}{1+k^2a^2/4}=T(1+k^2a^2)$, תואם!
+          וב-$a\to 0$: $t\to 1, r\to 0$.
+      - kind: result
+        text: >-
+          $t=\frac{e^{-ika}}{1-ika/2}$, $r=\frac{-ika/2}{1-ika/2}$, $R+T=1$, $|\psi(x)|^2=T[1+k^2(a-x)^2]$ יורדת מונוטונית
+          ו-$j=\frac{\hbar k}{m}T$ קבוע.
+
+  - id: W-6.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    prompt: >-
+      חבילת גלים גאוסית בעלת תנע ממוצע $p_0>0$, רוחב מרחבי $\sigma$ ואנרגיה ממוצעת $\langle\hat H\rangle<V_0$ פוגעת במחסום
+      מלבני על $[0,a]$ ומתפצלת לחבילה מוחזרת ולחבילה עוברת (איור 6.3ב).
+
+      (א) מדוע ההסתברות הכוללת לעבור, $P_{\mathrm{right}}$, שונה בדרך כלל ממקדם המעבר המונוכרומטי $T(\langle\hat H\rangle)$?
+
+      (ב) האם האנרגיה הממוצעת של **החבילה העוברת** בלבד גבוהה יותר או נמוכה יותר מ-$\langle\hat H\rangle$ של החבילה
+      הנכנסת? הסבירו כיצד הדבר מתיישב הן עם שימור האנרגיה הממוצעת הכוללת והן עם הקביעה שגל מישורי אינו משנה את האנרגיה
+      שלו במנהור.
+
+      (ג) מה קורה לפער $P_{\mathrm{right}}-T(\langle\hat H\rangle)$ כאשר מכינים חבילה רחבה יותר ויותר ($\sigma\to\infty$)?
+    answer: >-
+      (א) החבילה היא צירוף של גלים באנרגיות שונות, ו-$P_{\mathrm{right}}$ הוא הממוצע של $T(E)$ על התפלגות האנרגיות.
+      (ב) גבוהה יותר (״סינון תנע״): הרכיבים המהירים עוברים בקלות רבה יותר, והחבילה המוחזרת איטית יותר כך ש-$\langle\hat H\rangle$ הכולל נשמר.
+      (ג) הפער שואף ל-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי שיעור 4.2–4.3, חבילת גלים ברוחב $\sigma$ היא צירוף של גלים מישוריים עם פיזור תנע $\Delta p=\frac{\hbar}{2\sigma}$.
+          כל רכיב $k$ מתפזר באופן בלתי תלוי לפי $T(E_k)$, ו-$T(E_k)$ עולה בחדות אקספוננציאלית עם $E_k$.
+      - kind: step
+        text: >-
+          (א) כל רכיב מישורי בתנע $p=\hbar k$ תורם לסיכוי לעבור את המשקל $|\phi(p)|^2 T(p^2/2m)$, ולכן
+          $$P_{\mathrm{right}}=\int_{-\infty}^{\infty}|\phi(p)|^2\,T\!\left(\frac{p^2}{2m}\right)dp.$$
+          מאחר ש-$T(E)$ אינה פונקציה לינארית של $E$ (היא עולה אקספוננציאלית מתחת למחסום), הממוצע של $T(E)$ שונה מ-$T$ של
+          הממוצע $\langle\hat H\rangle$.
+      - kind: step
+        text: >-
+          (ב) האנרגיה הממוצעת של החבילה העוברת **גבוהה יותר** מ-$\langle\hat H\rangle$ ההתחלתית! המחסום משמש כ״מסנן תנע״:
+          הרכיבים בעלי $p>p_0$ בחבילה הנכנסת חווים $\kappa$ קטן יותר ולכן עוברים בהסתברות גדולה בסדרי גודל מהרכיבים בעלי
+          $p<p_0$. אין כאן שום סתירה לשני העקרונות: (1) כל גל מישורי בנפרד שומר על האנרגיה $E_k$ שלו — המחסום רק משנה את
+          המשקלים היחסיים של הרכיבים העוברים; (2) החבילה **המוחזרת** עשירה יותר ברכיבים האיטיים ולכן האנרגיה הממוצעת שלה
+          נמוכה מ-$\langle\hat H\rangle$, כך שהממוצע המשוקלל $P_{\mathrm{right}}\langle H\rangle_{\mathrm{tr}}+P_{\mathrm{left}}\langle H\rangle_{\mathrm{ref}}=\langle\hat H\rangle$ נשמר בדיוק.
+      - kind: step
+        text: >-
+          (ג) כש-$\sigma\to\infty$, פיזור התנעים $\Delta p=\frac{\hbar}{2\sigma}\to 0$: התפלגות $|\phi(p)|^2$ מצטמצמת לשיא
+          חד סביב $p_0$, והאינטגרל של (א) שואף ל-$T(p_0^2/2m)=T(\langle\hat H\rangle)$. לכן הפער שואף ל-$0$.
+      - kind: check
+        text: >-
+          באיור 6.3ב עם $V_0=3, a=1, p_0=2, \sigma=1.2$ ראינו בדיוק את זה: $P_{\mathrm{right}}=0.225>T(\langle\hat H\rangle)=0.207$,
+          משום שהזנב בעל התנע הגבוה של החבילה מעלה את הממוצע של $T(E)$.
+      - kind: result
+        text: >-
+          (א) $P_{\mathrm{right}}$ הוא ממוצע $T(E)$ על התפלגות האנרגיות בחבילה; (ב) האנרגיה הממוצעת של החבילה העוברת גבוהה
+          יותר בגלל סינון תנע, בלי להפר שימור אנרגיה ובלי לשנות את אנרגיית כל גל מישורי; (ג) הפער שואף לאפס כש-$\sigma\to\infty$.
+
+  - id: W-6.3-06
+    level: mid
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      בכימיה פיסיקלית, החלפת אטום מימן (פרוטון) בדאוטריום (דאוטרון, שמסתו כפולה בקירוב, $m_d\approx 2m_p$) מאיטה לעיתים
+      תגובה כימית בסדרי גודל (״אפקט האיזוטופ הקינטי״). בחנו זאת במודל של מחסום מלבני בגובה $V_0=1.20\ \mathrm{eV}$ וברוחב
+      $a=0.150\ \mathrm{nm}$ עבור חלקיק באנרגיה $E=0.400\ \mathrm{eV}$ ($\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$, $m_pc^2=938.272\ \mathrm{MeV}$).
+
+      (א) חשבו את $2\kappa a$ ואת מקדם המעבר $T$ עבור אלקטרון, פרוטון ודאוטרון ($m_d=2m_p$).
+
+      (ב) מהו היחס $\frac{T_{\text{proton}}}{T_{\text{deuteron}}}$? הסבירו מדוע הכפלה של המסה בלבד מפילה את קצב המנהור
+      בעשרה סדרי גודל.
+    answer: >-
+      (א) אלקטרון: $2\kappa a=1.37$, $T=0.617$; פרוטון: $2\kappa a=58.9$, $T=9.30\times10^{-26}$; דאוטרון: $2\kappa a=83.3$,
+      $T=2.35\times10^{-36}$. (ב) $\frac{T_p}{T_d}\approx 3.95\times10^{10}$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $V_0-E=0.800\ \mathrm{eV}$ ואת $\kappa=\frac{\sqrt{2mc^2(V_0-E)}}{\hbar c}$ לכל חלקיק. לאלקטרון $\kappa a<1$
+          ולכן חובה להשתמש בנוסחה המדויקת (תוצאה 6.3.1); לפרוטון ולדאוטרון $\kappa a\gg 1$ וקירוב המחסום הרחב (תוצאה 6.3.3)
+          מדויק עד דיוק המחשב.
+      - kind: computation
+        text: >-
+          המקדם האנרגטי זהה לשלושת החלקיקים:
+          $$16\,\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)=16\cdot\frac{1}{3}\cdot\frac{2}{3}=\frac{32}{9}=3.556,\qquad\frac{V_0^2}{4E(V_0-E)}=\frac{9}{8}=1.125.$$
+      - kind: computation
+        text: >-
+          (א) **אלקטרון:** $\kappa_e=\frac{\sqrt{2\cdot 510999\cdot 0.800}}{197.327}=4.582\ \mathrm{nm}^{-1}$, $\kappa_ea=0.6873$,
+          $2\kappa_ea=1.3747\approx 1.37$. כאן $\kappa_ea$ קטן, לכן משתמשים בתוצאה 6.3.1:
+          $$T_e=\left[1+\frac{9}{8}\sinh^2(0.6873)\right]^{-1}=\frac{1}{1+0.6207}=0.617.$$
+      - kind: computation
+        text: >-
+          **פרוטון:** $\kappa_p=\kappa_e\sqrt{\frac{m_p}{m_e}}=4.582\cdot 42.850=196.4\ \mathrm{nm}^{-1}$, $2\kappa_pa=58.91$.
+          בקירוב המחסום הרחב (תוצאה 6.3.3):
+          $$T_p\approx\frac{32}{9}\,e^{-58.91}=9.30\times10^{-26}.$$
+      - kind: computation
+        text: >-
+          **דאוטרון ($m_d=2m_p$):** $\kappa_d=\sqrt{2}\,\kappa_p=277.7\ \mathrm{nm}^{-1}$, $2\kappa_da=83.31$, ו-
+          $$T_d\approx\frac{32}{9}\,e^{-83.31}=2.35\times10^{-36}.$$
+      - kind: computation
+        text: >-
+          (ב) המקדם $\frac{32}{9}$ מצטמצם ביחס, ונשאר רק יחס האקספוננטים:
+          $$\frac{T_p}{T_d}=e^{2(\kappa_d-\kappa_p)a}=e^{2\kappa_pa(\sqrt{2}-1)}=e^{24.40}=3.95\times10^{10}.$$
+          הסיבה: המסה נכנסת למעריך דרך $\sqrt{m}$. כשהמעריך גדול ($58.9$), אפילו גידול של $41\%$ במעריך ($\sqrt{2}-1$) מוסיף
+          $24.4$ למעריך, כלומר מקטין את $T$ פי $e^{24.4}\approx 4\times10^{10}$.
+      - kind: check
+        text: >-
+          לאלקטרון הקירוב היה נותן $\frac{32}{9}e^{-1.375}=0.899$, שגוי ב-$46\%$ כי $\kappa_ea=0.69<1$ — מדגים למה חשוב לבדוק
+          את תנאי התקפות $\kappa a\gg 1$. ולפרוטון, $e^{-58.9}\sim 10^{-26}$, כך שהנוסחה המדויקת והקירוב זהות ב-$25$ ספרות!
+      - kind: result
+        text: >-
+          (א) אלקטרון $2\kappa a=1.37, T=0.617$; פרוטון $2\kappa a=58.9, T=9.30\times10^{-26}$; דאוטרון $2\kappa a=83.3, T=2.35\times10^{-36}$;
+          (ב) $\frac{T_p}{T_d}=3.95\times10^{10}$.
+
+  - id: W-6.3-07
+    level: mid
+    objectives: [OBJ-6.3-3]
+    prompt: >-
+      בפליטת שדה ממתכת שפונקציית העבודה שלה $W=4.30\ \mathrm{eV}$, המחסום החיצוני הוא $V(x)=W-eFx$, ובקירוב גס
+      $T\approx e^{-2\bar\kappa d}$ כאשר $d=\frac{W}{eF}$ ו-$\bar\kappa$ אינו תלוי בשדה $F$.
+
+      (א) חשבו את רוחב המחסום $d$ ב-$\mathrm{nm}$ בשדה $F_1=2.50\ \mathrm{V/nm}$ ובשדה $F_2=5.00\ \mathrm{V/nm}$.
+
+      (ב) נמדד שבשדה $F_1=2.50\ \mathrm{V/nm}$ מקדם המנהור הוא $T_1=1.0\times10^{-12}$. העריכו את $T$ בשדה $F_3=3.75\ \mathrm{V/nm}$
+      (שדה חזק פי $1.5$ בלבד).
+
+      (ג) הסבירו מדוע קתודות לפליטת שדה (למשל במקורות אלקטרונים למיקרוסקופים אלקטרוניים) מיוצרות כמחטים חדות במיוחד
+      ולא כלוחות שטוחים.
+    answer: >-
+      (א) $d_1=1.72\ \mathrm{nm}$, $d_2=0.860\ \mathrm{nm}$. (ב) $T_3=1.0\times10^{-8}$ (גדול פי $10^4$). (ג) בקצה מחט חדה
+      השדה החשמלי מוגבר מאוד באותו מתח ($F\sim V/r$), ומקצר את רוחב המחסום $d=\frac{W}{eF}$ כך שהמנהור נעשה משמעותי.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים ב-$d=\frac{W}{eF}$ ובקשר $\ln T\propto -\frac{1}{F}$: אם השדה גדל פי $\gamma$, המעריך קטן פי $\gamma$, ולכן
+          $T(\gamma F)=\big[T(F)\big]^{1/\gamma}$.
+      - kind: computation
+        text: >-
+          (א) בשדה $F_1=2.50\ \mathrm{V/nm}$ ($eF_1=2.50\ \mathrm{eV/nm}$):
+          $$d_1=\frac{4.30}{2.50}\ \mathrm{nm}=1.72\ \mathrm{nm}.$$
+          בשדה הכפול $F_2=5.00\ \mathrm{V/nm}$:
+          $$d_2=\frac{4.30}{5.00}\ \mathrm{nm}=0.860\ \mathrm{nm}.$$
+      - kind: computation
+        text: >-
+          (ב) היחס בין השדות הוא $\frac{F_3}{F_1}=\frac{3.75}{2.50}=\frac{3}{2}$, ולכן רוחב המחסום קטן ל-$d_3=\frac{2}{3}d_1$.
+          מכאן
+          $$\ln T_3=-2\bar\kappa d_3=\frac{2}{3}\left(-2\bar\kappa d_1\right)=\frac{2}{3}\ln T_1,$$
+          כלומר $T_3=T_1^{2/3}=\left(1.0\times10^{-12}\right)^{2/3}=1.0\times10^{-8}$.
+      - kind: step
+        text: >-
+          (ג) כדי להגיע לשדות של כמה $\mathrm{V/nm}=10^9\ \mathrm{V/m}$ בין שני לוחות שטוחים במרחק מילימטר נדרש מתח של מיליוני
+          וולטים. לעומת זאת, סביב קצה מוליך חד ברדיוס עקמומיות $r$ של עשרות ננומטרים השדה מתרכז ומגיע ל-$F\sim\frac{\Delta V}{r}$
+          (כפי שנלמד בחשמל ומגנטיות), כך שמתח נוח של כמה מאות או אלפי וולטים כבר מייצר שדה של כמה $\mathrm{V/nm}$, מצר את
+          המחסום ל-$d\sim 1\ \mathrm{nm}$ ומפיק זרם פליטה חזק.
+      - kind: check
+        text: >-
+          ב-(ב), הגדלת השדה ב-$50\%$ בלבד העלתה את $T$ פי $10^4$ — ביטוי מובהק לתלות $\ln T\propto -1/F$. וב-(א), $d_2=\frac{1}{2}d_1$.
+      - kind: result
+        text: '(א) $d_1=1.72\ \mathrm{nm}$, $d_2=0.860\ \mathrm{nm}$; (ב) $T_3=1.0\times10^{-8}$; (ג) ריכוז השדה בקצה מחט חדה.'
+
+  - id: W-6.3-08
+    level: exam
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    prompt: >-
+      בוחנים מחסום מלבני דק וגבוה מאוד: משאיפים $a\to 0$ ו-$V_0\to\infty$ כך שה״שטח״ של המחסום נשאר קבוע, $V_0a=g>0$.
+
+      (א) גזרו מתוך הנוסחה המדויקת של תוצאה 6.3.1 את הגבול של מקדם המעבר $T(E)$ לכל אנרגיה קבועה $E>0$, והראו שמתקבל
+
+      $$T(E)=\left[1+\frac{mg^2}{2\hbar^2 E}\right]^{-1}.$$
+
+      (ב) הראו מדוע קירוב המחסום הרחב של תוצאה 6.3.3 נכשל לחלוטין בגבול הזה, למרות ש-$V_0\to\infty$.
+
+      (ג) חשבו את $T$ של הגבול עבור אלקטרון עם $g=0.400\ \mathrm{eV\,nm}$ ו-$E=0.250\ \mathrm{eV}$, והשוו לתוצאה המדויקת
+      של מחסום מלבני סופי ברוחב $a=0.020\ \mathrm{nm}$ ובגובה $V_0=20.0\ \mathrm{eV}$ (שלוש ספרות משמעותיות;
+      $\hbar c=197.327\ \mathrm{eV\,nm}$, $m_ec^2=510999\ \mathrm{eV}$).
+    answer: >-
+      (א) $\kappa a\to 0$, $\sinh(\kappa a)\approx\kappa a$, ומקבלים $T\to\left[1+\frac{mg^2}{2\hbar^2 E}\right]^{-1}$.
+      (ב) $\kappa a\propto\sqrt{a}\to 0$, הפוך מתנאי התקפות $\kappa a\gg 1$. (ג) בגבול $T=0.192$; במחסום הסופי $T=0.182$ (הפרש של $5.4\%$).
+    solution:
+      - kind: idea
+        text: >-
+          מציבים $V_0=\frac{g}{a}$ בתוצאה 6.3.1 ובודקים איך $\kappa a$ מתנהג כש-$a\to 0$: אף ש-$\kappa$ גדל כמו $\frac{1}{\sqrt{a}}$,
+          המכפלה $\kappa a$ קטנה כמו $\sqrt{a}\to 0$, ולכן $\sinh(\kappa a)\approx\kappa a$.
+      - kind: computation
+        text: >-
+          (א) לכל $E>0$ קבוע, כש-$a\to 0$ מתקיים $V_0=\frac{g}{a}\gg E$, ולכן
+          $$\kappa a=\frac{a\sqrt{2m(V_0-E)}}{\hbar}=\frac{\sqrt{2m(ga-Ea^2)}}{\hbar}\xrightarrow[a\to 0]{}0.$$
+          משתמשים ב-$\lim_{u\to 0}\frac{\sinh u}{u}=1$ וב-$V_0-E=\frac{\hbar^2\kappa^2}{2m}$:
+          $$\begin{aligned}\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}&=\frac{V_0^2}{4E}\cdot\frac{2m a^2}{\hbar^2}\left(\frac{\sinh(\kappa a)}{\kappa a}\right)^2\\&=\frac{m(V_0a)^2}{2\hbar^2 E}\left(\frac{\sinh(\kappa a)}{\kappa a}\right)^2\xrightarrow[a\to 0]{}\frac{mg^2}{2\hbar^2 E}.\end{aligned}$$
+          לכן $T(E)\to\left[1+\frac{mg^2}{2\hbar^2 E}\right]^{-1}$. (בשיעור 6.4 נראה שזו בדיוק הנוסחה של מחסום דלתא $V(x)=g\,\delta(x)$!)
+      - kind: step
+        text: >-
+          (ב) תנאי התקפות של תוצאה 6.3.3 הוא $\kappa a\gg 1$. כאן, למרות ש-$V_0\to\infty$ ו-$\kappa\to\infty$, מתקיים
+          $\kappa\propto V_0^{1/2}\propto a^{-1/2}$, ולכן $\kappa a\propto a^{1/2}\to 0$. הערך $e^{-2\kappa a}$ שואף ל-$1$
+          והמקדם $16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)\to 0$ — קירוב המחסום הרחב היה נותן בטעות $T\to 0$, בעוד המעבר
+          האמיתי סופי ושונה מאפס! מה שקובע במחסום דק הוא ה״שטח״ $V_0a$, לא הגובה $V_0$ לבדו.
+      - kind: computation
+        text: >-
+          (ג) בגבול הדלתא ($g=0.400\ \mathrm{eV\,nm}$, $E=0.250\ \mathrm{eV}$):
+          $$\frac{m_ec^2 g^2}{2(\hbar c)^2 E}=\frac{510999\cdot(0.400)^2}{2\cdot(197.327)^2\cdot 0.250}=4.200,$$
+          ולכן $T_{\mathrm{lim}}=\frac{1}{1+4.200}=0.1923\approx 0.192$.
+          במחסום הסופי ($V_0=20.0\ \mathrm{eV}$, $a=0.020\ \mathrm{nm}$, כך ש-$V_0a=0.400\ \mathrm{eV\,nm}$):
+          $\kappa=\frac{\sqrt{2\cdot 510999\cdot 19.75}}{197.327}=22.77\ \mathrm{nm}^{-1}$, $\kappa a=0.4554$,
+          $\sinh^2(0.4554)=0.2221$, ו-$\frac{V_0^2}{4E(V_0-E)}=\frac{400}{19.75}=20.25$, ולכן
+          $$T_{\mathrm{rect}}=\frac{1}{1+20.25\cdot 0.2221}=\frac{1}{5.498}=0.1819\approx 0.182.$$
+      - kind: check
+        text: >-
+          הפער בין $0.182$ ל-$0.192$ הוא כ-$5.4\%$: בגלל ש-$\kappa a=0.455$, מתקיים $\left(\frac{\sinh(\kappa a)}{\kappa a}\right)^2\approx 1+\frac{(\kappa a)^2}{3}=1.069$,
+          שמגדיל את האיבר במכנה בקרוב ב-$7\%$ ומוריד את $T$ במעט. ככל ש-$a$ קטן עוד יותר תוך שמירת $V_0a=g$, הפער מתאפס.
+      - kind: result
+        text: >-
+          (א) $T(E)=\left[1+\frac{mg^2}{2\hbar^2 E}\right]^{-1}$; (ב) $\kappa a\propto\sqrt{a}\to 0$ מפיר את $\kappa a\gg 1$;
+          (ג) $T_{\mathrm{lim}}=0.192$ מול $T_{\mathrm{rect}}=0.182$.
+
+  - id: W-6.3-09
+    level: exam
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      ממשוואות ההתאמה של מחסום מלבני בגובה $V_0$ וברוחב $a$ באנרגיה $0<E<V_0$ (גזירת תוצאה 6.3.1):
+
+      (א) הראו שמשרעת המעבר ומשרעת ההחזרה הן
+
+      $$t=\frac{e^{-ika}}{\cosh(\kappa a)+i\frac{\kappa^2-k^2}{2k\kappa}\sinh(\kappa a)},\qquad r=-i\,\frac{k^2+\kappa^2}{2k\kappa}\sinh(\kappa a)\,e^{ika}\,t.$$
+
+      (ב) הוכיחו ישירות מתוך הביטויים האלה ש-$|r|^2+|t|^2=1$.
+
+      (ג) הראו שבדיוק באמצע גובה המחסום ($E=\frac{V_0}{2}$, כלומר $k=\kappa$) מתקיים $\arg(r)-\arg(t\,e^{ika})=-\frac{\pi}{2}$
+      (עד כדי כפולה של $2\pi$) לכל רוחב $a>0$, ומצאו את הפאזה של $t$ עצמו במקרה זה.
+    answer: >-
+      (א) מתנאי השפה ב-$x=0$ וב-$x=a$. (ב) $|r|^2+|t|^2=\left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\right]|t|^2=1$.
+      (ג) ב-$k=\kappa$, $\frac{r}{te^{ika}}=-i\sinh(\kappa a)$ מדומה טהור ושלילי (פאזה $\Delta\phi=-\frac{\pi}{2}$), ו-$t=\frac{e^{-ika}}{\cosh(\kappa a)}$
+      (פאזה $\arg(t)=-ka$).
+    solution:
+      - kind: idea
+        text: >-
+          שלב 5 בגזירת תוצאה 6.3.1 כבר נתן את $t$ על ידי חיבור משוואות ההתאמה ב-$x=0$; חיסור אותן שתי משוואות נותן מיד את $r$.
+      - kind: computation
+        text: >-
+          (א) הביטוי ל-$t$ התקבל בשלב 5 בגזירת תוצאה 6.3.1. למציאת $r$, לוקחים את שתי משוואות ההתאמה ב-$x=0$:
+          $1+r=C+D$ ו-$1-r=\frac{i\kappa}{k}(C-D)$ (אחרי חלוקה ב-$ik$). מחסרים את השנייה מהראשונה:
+          $$2r=\left(1-\frac{i\kappa}{k}\right)C+\left(1+\frac{i\kappa}{k}\right)D.$$
+          מציבים את $C=\frac{1}{2}\left(1-\frac{ik}{\kappa}\right)te^{(\kappa+ik)a}$ ו-$D=\frac{1}{2}\left(1+\frac{ik}{\kappa}\right)te^{(-\kappa+ik)a}$
+          משלב 3 בגזירת תוצאה 6.3.1:
+          $$\begin{aligned}r&=\frac{te^{ika}}{4}\Bigg[\left(1-\frac{i\kappa}{k}\right)\left(1-\frac{ik}{\kappa}\right)e^{\kappa a}\\&\qquad\qquad+\left(1+\frac{i\kappa}{k}\right)\left(1+\frac{ik}{\kappa}\right)e^{-\kappa a}\Bigg].\end{aligned}$$
+          פותחים את המכפלות: $\left(1\mp\frac{i\kappa}{k}\right)\left(1\mp\frac{ik}{\kappa}\right)=\mp i\left(\frac{\kappa}{k}+\frac{k}{\kappa}\right)$
+          (החלק הממשי $1+(-1)=0$ מתאפס!). לכן
+          $$\begin{aligned}r&=\frac{te^{ika}}{4}\left[-i\left(\frac{\kappa}{k}+\frac{k}{\kappa}\right)\left(e^{\kappa a}-e^{-\kappa a}\right)\right]\\&=-i\,\frac{k^2+\kappa^2}{2k\kappa}\sinh(\kappa a)\,e^{ika}\,t.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ב) מהקשר שמצאנו ב-(א), $|r|^2=\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\,|t|^2$. לכן
+          $$|r|^2+|t|^2=\left[1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)\right]|t|^2.$$
+          מהביטוי ל-$t$ ב-(א) (שלב 6 בגזירת תוצאה 6.3.1), $|t|^{-2}=1+\frac{(k^2+\kappa^2)^2}{4k^2\kappa^2}\sinh^2(\kappa a)$,
+          ולכן $|r|^2+|t|^2=1$.
+      - kind: computation
+        text: >-
+          (ג) כאשר $E=\frac{V_0}{2}$ מתקיים $k=\kappa$, ולכן $\kappa^2-k^2=0$ ו-$\frac{k^2+\kappa^2}{2k\kappa}=1$. מציבים ב-(א):
+          $$t=\frac{e^{-ika}}{\cosh(\kappa a)},\qquad \frac{r}{te^{ika}}=-i\sinh(\kappa a).$$
+          כיוון ש-$\sinh(\kappa a)>0$ לכל $a>0$, היחס $\frac{r}{te^{ika}}$ הוא מספר מדומה טהור בעל חלק מדומה שלילי, ולכן הפאזה שלו היא
+          $\arg\!\left(\frac{r}{te^{ika}}\right)=-\frac{\pi}{2}$ לכל רוחב $a>0$. ומכיוון ש-$\cosh(\kappa a)>0$, הפאזה של $t$ היא פשוט $\arg(t)=-ka$ (עד כפולה של $2\pi$).
+      - kind: check
+        text: >-
+          גבול המדרגה ($a\to\infty$): מחלקים מונה ומכנה של $r$ ב-$\cosh(\kappa a)$ ולוקחים $\tanh(\kappa a)\to 1$:
+          $$r\to\frac{-i(k^2+\kappa^2)}{2k\kappa+i(\kappa^2-k^2)}=\frac{-i(k^2+\kappa^2)}{-i(k+i\kappa)^2}=\frac{k^2+\kappa^2}{(k+i\kappa)^2}=\frac{k-i\kappa}{k+i\kappa},$$
+          בדיוק מקדם ההחזרה של המדרגה בתוצאה 6.2.2!
+      - kind: result
+        text: >-
+          (א) הביטויים ל-$t$ ול-$r$ הוכחו; (ב) $|r|^2+|t|^2=1$; (ג) $\arg(r)-\arg(te^{ika})=-\frac{\pi}{2}$ ו-$\arg(t)=-ka$
+          ב-$E=\frac{V_0}{2}$.
+
+  - id: W-6.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.3-1, OBJ-6.3-2, OBJ-6.3-3]
+    prompt: >-
+      שאלת הבנה מסכמת על מחסום הפוטנציאל ויישומיו. נמקו כל סעיף בעזרת הנוסחאות שנגזרו בשיעור.
+
+      (א) בפיסיקה הקלאסית $T(E)$ קופץ ב-$E=V_0$ מ-$0$ ל-$1$. בשיעור ראינו שבמכניקת הקוונטים $T(E)$ רציפה ב-$E=V_0$.
+      הסבירו מדוע גם השיפוע $\frac{dT}{dE}$ רציף ב-$E=V_0$ (אין ״פינה״ בגרף של $T(E)$), באמצעות טור טיילור של
+      $\frac{\sinh^2(\kappa a)}{\kappa^2}$ ושל $\frac{\sin^2(qa)}{q^2}$ סביב $0$.
+
+      (ב) בקירוב המחסום הרחב $T\approx 16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$. כש-$E\to 0^+$, הגורם
+      האקספוננציאלי שואף למספר חיובי סופי $e^{-2a\sqrt{2mV_0}/\hbar}>0$, ובכל זאת $T\to 0$ לינארית ב-$E$. מהי הסיבה
+      הפיסיקלית לכך?
+
+      (ג) השוו בין מיקרוסקופ המנהור הסורק (STM) לפליטת שדה: בשניהם מופעל מתח/שדה חשמלי על מתכת והאלקטרונים מנהרים.
+      באיזה משני המכשירים השדה החיצוני משנה בעיקר את **רוחב** המחסום, ובאיזה מהם רוחב המחסום נקבע גאומטרית והמתח הקטן
+      רק מכתיב את כיוון הזרם? מה המשותף לשניהם מול התמונה הקלאסית?
+    answer: >-
+      (א) $\frac{\sinh^2(\kappa a)}{\kappa^2}=a^2\left(1+\frac{2ma^2}{3\hbar^2}(V_0-E)+\dots\right)$ ו-$\frac{\sin^2(qa)}{q^2}=a^2\left(1-\frac{2ma^2}{3\hbar^2}(E-V_0)+\dots\right)$
+      מתלכדות לאותה פונקציה אנליטית של $E-V_0$, ולכן כל הנגזרות רציפות.
+      (ב) אי-ההתאמה בין מספר הגל הנעלם בחוץ ($k\to 0$) לקבוע הדעיכה הסופי בפנים ($\kappa\to\kappa_0$) גורמת להחזרה כמעט מלאה כבר בשפה.
+      (ג) בפליטת שדה השדה קובע את הרוחב $d=\frac{W}{eF}$; ב-STM הרוחב הוא המרחק הפיסי $d$ בין המחט למשטח. בשניהם האלקטרונים עוברים מתחת ל-$W$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את ההתנהגות האנליטית סביב $E=V_0$, את הגבול $k\to 0$ ביחס ל-$\kappa$, ואת התפקיד הפיסיקלי של הרוחב והשדה
+          בשני היישומים.
+      - kind: step
+        text: >-
+          (א) נסמן $\varepsilon=E-V_0$. ל-$\varepsilon<0$ מתקיים $\kappa^2=-\frac{2m\varepsilon}{\hbar^2}$, ומהטור
+          $\frac{\sinh u}{u}=1+\frac{u^2}{6}+\dots$ מקבלים
+          $$\frac{\sinh^2(\kappa a)}{\kappa^2}=a^2\left(1+\frac{\kappa^2a^2}{3}+\dots\right)=a^2\left(1-\frac{2ma^2}{3\hbar^2}\varepsilon+\dots\right).$$
+          ל-$\varepsilon>0$ מתקיים $q^2=\frac{2m\varepsilon}{\hbar^2}$, ומהטור $\frac{\sin u}{u}=1-\frac{u^2}{6}+\dots$ מקבלים
+          $$\frac{\sin^2(qa)}{q^2}=a^2\left(1-\frac{q^2a^2}{3}+\dots\right)=a^2\left(1-\frac{2ma^2}{3\hbar^2}\varepsilon+\dots\right).$$
+          שני הביטויים הם אותה פונקציה חלקה של $\varepsilon=E-V_0$ סביב $0$ (המקדמים של $1$ ושל $\varepsilon$ זהים משני
+          הצדדים!). לכן המכנה $1+\frac{mV_0^2}{2\hbar^2 E}\cdot\frac{\sinh^2(\kappa a)}{\kappa^2}$ חלק לחלוטין ב-$E=V_0$, וגם
+          $T'(V_0)$ רציפה (אין שום פינה בגרף).
+      - kind: step
+        text: >-
+          (ב) כש-$E\to 0^+$, מספר הגל מחוץ למחסום $k=\frac{\sqrt{2mE}}{\hbar}\to 0$ (אורך הגל גדל לאינסוף), בעוד בתוך המחסום
+          $\kappa\to\kappa_0=\frac{\sqrt{2mV_0}}{\hbar}>0$ סופי. משוואת ההתאמה בשפה $x=0$ מראה אי-התאמה קיצונית בין מספרי הגל ($k\ll\kappa_0$):
+          הגל משמאל מתנהג כאילו הוא פוגע בקיר קשיח ($\psi(0)\to 0$ כמו במדרגה, שבה $|\psi(0)|^2=\frac{4E}{V_0}\to 0$, תוצאה 6.2.2),
+          ולכן רק חלק מזערי הפרופורציוני ל-$\frac{E}{V_0}$ בכלל נכנס למחסום. הכפלה בדעיכה הפנימית $e^{-2\kappa_0 a}$ נותנת $T\propto\frac{E}{V_0}e^{-2\kappa_0 a}\to 0$.
+      - kind: step
+        text: >-
+          (ג) **בפליטת שדה**, השדה החשמלי החיצוני $F$ יוצר את המחסום המשולש וקובע ישירות את רוחבו, $d=\frac{W}{eF}$: הגברת
+          השדה מקצרת את הרוחב ומעלה את הזרם אקספוננציאלית. **ב-STM**, רוחב המחסום הוא המרחק המכני $d$ בין המחט למשטח;
+          מתח ההטיה קטן מאוד (הרבה מתחת ל-$W$) ומשמש רק לשבירת הסימטריה בין צד ימין לשמאל כדי שייווצר זרם נטו, בלי לשנות
+          במידה ניכרת את צורת המחסום. המשותף לשניהם: בניגוד לתמונה הקלאסית שדורשת להרים את האלקטרונים מעל פונקציית העבודה
+          $W$ (כמו באפקט הפוטואלקטרי או בפליטה תרמיונית), בשניהם האלקטרונים יוצאים באנרגיה שלהם באמצעות מנהור.
+      - kind: check
+        text: >-
+          שימו לב שאיור 6.3א אכן מראה עקומת $T(E)$ חלקה לגמרי כשהיא חוצה את הקו $E=V_0$, ואפסית עם שיפוע חיובי ב-$E\to 0^+$.
+      - kind: result
+        text: >-
+          (א) שני הענפים חולקים אותו טור טיילור ב-$E-V_0$ ולכן $T'(V_0)$ רציפה; (ב) אי-התאמה בין $k\to 0$ ל-$\kappa_0>0$
+          גורמת ל-$|\psi(0)|^2\propto E/V_0\to 0$; (ג) בפליטת שדה השדה קובע את הרוחב, ב-STM המרחק קובע את הרוחב, ובשניהם
+          המעבר הוא במנהור מתחת ל-$W$.
+
+challenge:
+  - id: W-6.3-c1
+    stars: 1
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      בוחנים פיזור ממדרגה הצמודה לקיר אינסופי:
+
+      $$V(x)=\begin{cases}\infty, & x\le 0,\\ V_0, & 0<x<a,\\ 0, & x>a,\end{cases}$$
+
+      עם $V_0>0$. חלקיק במסה $m$ ובאנרגיה $E=\frac{\hbar^2k^2}{2m}>0$ מגיע מימין ומוחזר במלואו ($R=1$). לכן לכל $x>a$
+      אפשר לכתוב את הפתרון הממשי (עד כדי קבוע) בצורה $\psi(x)=\sin(kx+\delta)$, כאשר $\delta(k)$ היא **הסחת הפאזה**
+      בהשוואה לקיר חשוף ב-$x=0$ (עבור $V_0=0$ מתקבל $\psi(x)=\sin(kx)$, כלומר $\delta=0$).
+
+      (א) עבור $E>V_0$, נסמן $q=\frac{\sqrt{2m(E-V_0)}}{\hbar}$. גזרו נוסחה סגורה ל-$\cot\delta$ בעזרת $k,q,a$.
+
+      (ב) עבור $0<E<V_0$, נסמן $\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$. גזרו נוסחה סגורה ל-$\cot\delta$ בעזרת $k,\kappa,a$
+      (הן ישירות והן כהמשך אנליטי $q\mapsto i\kappa$ של סעיף א).
+
+      (ג) בדקו שהביטויים של (א) ו-(ב) מתלכדים ברציפות ב-$E=V_0$ (חשבו את $\cot\delta$ ב-$E=V_0$), ובדקו את שני הגבולות
+      הפיסיקליים $V_0\to 0$ ו-$V_0\to\infty$.
+    answer: >-
+      (א) $\cot\delta=\frac{\tan(ka)+\frac{q}{k}\cot(qa)}{1-\frac{q}{k}\cot(qa)\tan(ka)}$.
+      (ב) $\cot\delta=\frac{\tan(ka)+\frac{\kappa}{k}\coth(\kappa a)}{1-\frac{\kappa}{k}\coth(\kappa a)\tan(ka)}$.
+      (ג) ב-$E=V_0$: $\cot\delta=\frac{ka\tan(ka)+1}{ka-\tan(ka)}$; ב-$V_0\to 0$: $\delta\to 0$; ב-$V_0\to\infty$: $\cot\delta\to-\cot(ka)$, כלומר $\delta\to -ka$ (קיר אינסופי ב-$x=a$).
+    solution:
+      - kind: idea
+        text: >-
+          תנאי הקיר האינסופי ב-$x=0$ הוא $\psi(0)=0$, וזה בוחר את הפתרון ב-$(0,a)$ עד כדי קבוע ($\sin(qx)$ מעל $V_0$,
+          $\sinh(\kappa x)$ מתחת ל-$V_0$). התאמת הנגזרת הלוגריתמית $\frac{\psi'}{\psi}$ ב-$x=a$ נותנת את $\cot(ka+\delta)$,
+          ומזהות הטריגונומטריה של $\cot(ka+\delta)$ מבודדים את $\cot\delta$.
+      - kind: computation
+        text: >-
+          (א) עבור $E>V_0$: ב-$(0,a)$ הפתרון שמקיים $\psi(0)=0$ הוא $\psi(x)=A\sin(qx)$. ב-$x>a$: $\psi(x)=\sin(kx+\delta)$.
+          מרציפות $\psi$ ו-$\psi'$ ב-$x=a$ (טענה 5.1.2) משווים את $\frac{\psi'(a)}{\psi(a)}$:
+          $$q\cot(qa)=k\cot(ka+\delta)\implies \cot(ka+\delta)=\frac{q}{k}\cot(qa)\equiv u.$$
+          משתמשים בזהות $\cot(\alpha+\beta)=\frac{\cot\alpha\cot\beta-1}{\cot\alpha+\cot\beta}$ עם $\alpha=ka$ ו-$\beta=\delta$:
+          $$\frac{\cot(ka)\cot\delta-1}{\cot(ka)+\cot\delta}=u\implies\cot\delta\big(\cot(ka)-u\big)=1+u\cot(ka).$$
+          מבודדים את $\cot\delta$ וכופלים מונה ומכנה ב-$\tan(ka)$:
+          $$\cot\delta=\frac{1+u\cot(ka)}{\cot(ka)-u}=\frac{\tan(ka)+u}{1-u\tan(ka)}=\frac{\tan(ka)+\frac{q}{k}\cot(qa)}{1-\frac{q}{k}\cot(qa)\tan(ka)}.$$
+      - kind: computation
+        text: >-
+          (ב) עבור $0<E<V_0$: ב-$(0,a)$ המשוואה היא $\psi''=\kappa^2\psi$ עם $\psi(0)=0$, ולכן $\psi(x)=A\sinh(\kappa x)$.
+          התאמת $\frac{\psi'(a)}{\psi(a)}$ ב-$x=a$ נותנת
+          $$\kappa\coth(\kappa a)=k\cot(ka+\delta)\implies u=\frac{\kappa}{k}\coth(\kappa a).$$
+          אותה אלגברה בדיוק של סעיף (א) נותנת
+          $$\cot\delta=\frac{\tan(ka)+\frac{\kappa}{k}\coth(\kappa a)}{1-\frac{\kappa}{k}\coth(\kappa a)\tan(ka)}.$$
+          **המשך אנליטי:** מציבים $q=i\kappa$ בתוצאת (א): $\cot(i\kappa a)=\frac{\cos(i\kappa a)}{\sin(i\kappa a)}=\frac{\cosh(\kappa a)}{i\sinh(\kappa a)}=-i\coth(\kappa a)$,
+          ולכן $\frac{q}{k}\cot(qa)=\frac{i\kappa}{k}\big(-i\coth(\kappa a)\big)=\frac{\kappa}{k}\coth(\kappa a)$ — זהה לחלוטין!
+      - kind: computation
+        text: >-
+          (ג) **רציפות ב-$E=V_0$:** כש-$q\to 0^+$ מתקיים $q\cot(qa)=\frac{q\cos(qa)}{\sin(qa)}\to\frac{1}{a}$, וכש-$\kappa\to 0^+$
+          מתקיים $\kappa\coth(\kappa a)=\frac{\kappa\cosh(\kappa a)}{\sinh(\kappa a)}\to\frac{1}{a}$ (ואכן ישירות ב-$E=V_0$,
+          $\psi(x)=Ax$ על $(0,a)$ נותנת $\frac{\psi'(a)}{\psi(a)}=\frac{1}{a}$). בשני המקרים $u\to\frac{1}{ka}$, ולכן
+          $$\cot\delta=\frac{\tan(ka)+\frac{1}{ka}}{1-\frac{\tan(ka)}{ka}}=\frac{ka\tan(ka)+1}{ka-\tan(ka)}.$$
+      - kind: check
+        text: >-
+          **גבול $V_0\to 0$ ($q\to k$):** $u\to\cot(ka)$, ולכן המכנה $1-u\tan(ka)\to 0$ בעוד המונה $\tan(ka)+\cot(ka)\ne 0$;
+          כלומר $|\cot\delta|\to\infty\implies\delta\to 0$ (עד כפולה של $\pi$), כנדרש לקיר חשוף ב-$x=0$.
+          **גבול $V_0\to\infty$ ($\kappa\to\infty$):** $u=\frac{\kappa}{k}\coth(\kappa a)\to\infty$. מחלקים מונה ומכנה ב-$u$:
+          $$\cot\delta=\frac{\frac{\tan(ka)}{u}+1}{\frac{1}{u}-\tan(ka)}\xrightarrow[u\to\infty]{}-\frac{1}{\tan(ka)}=-\cot(ka)=\cot(-ka).$$
+          לכן $\delta=-ka$ (עד כפולה של $\pi$), כלומר $\psi(x)=\sin(k(x-a))$: כשהמדרגה גבוהה לאינסוף, החלקיק אינו חודר לתחום
+          $(0,a)$ והקיר האינסופי ״זז״ מ-$x=0$ ל-$x=a$!
+      - kind: result
+        text: >-
+          (א) $\cot\delta=\frac{\tan(ka)+\frac{q}{k}\cot(qa)}{1-\frac{q}{k}\cot(qa)\tan(ka)}$;
+          (ב) $\cot\delta=\frac{\tan(ka)+\frac{\kappa}{k}\coth(\kappa a)}{1-\frac{\kappa}{k}\coth(\kappa a)\tan(ka)}$;
+          (ג) רציף ב-$E=V_0$ עם $\cot\delta=\frac{ka\tan(ka)+1}{ka-\tan(ka)}$, $\delta\to 0$ כש-$V_0\to 0$, ו-$\delta\to -ka$ כש-$V_0\to\infty$.
+    source:
+      name: 'MIT OpenCourseWare, 8.04 Quantum Physics I (Spring 2016, Prof. Barton Zwiebach), Problem Set 9'
+      year: 2016
+      problem: 'Problem 3 (Scattering off a step and a wall)'
+      url: 'https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/b460d8399091008e58b1c3a4110ede8e_MIT8_04S16_ps9_2016.pdf'
+      verified: '2026-12-10'
+      adapted: true
+
+  - id: W-6.3-c2
+    stars: 2
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      אלומה חד-ממדית של אלקטרונים פוגעת במחסום פוטנציאל מלבני שגובהו $V_0>0$ ורוחבו $a$ אינם ידועים ($V=V_0$ ב-$0\le x\le a$
+      ו-$V=0$ מחוץ לו). מודדים את מקדם המעבר $T(E)$ כפונקציה של אנרגיית האלקטרונים ומוצאים ששלושת השיאים הראשונים של
+      מעבר מלא ($T=1$) מתקבלים באנרגיות
+
+      $$E_1=2.15\ \mathrm{meV},\qquad E_2=2.60\ \mathrm{meV},\qquad E_3=3.35\ \mathrm{meV}$$
+
+      (כאן $1\ \mathrm{meV}=10^{-3}\ \mathrm{eV}$). נתון $\hbar c=197.327\ \mathrm{eV\,nm}$ ו-$m_ec^2=510999\ \mathrm{eV}$.
+
+      (א) הסבירו מדוע מתקבלים שיאים בדידים שבהם $T=1$ מעל גובה המחסום, וכתבו נוסחה ל-$E_n$ בעזרת $V_0$ ו-$E_{\mathrm{box}}\equiv\frac{\pi^2\hbar^2}{2m_ea^2}$.
+
+      (ב) חלצו מתוך שלוש האנרגיות הנמדדות את $E_{\mathrm{box}}$ ואת גובה המחסום $V_0$ (ב-$\mathrm{meV}$), ובדקו את
+      העקביות בין שלושת השיאים.
+
+      (ג) חשבו את רוחב המחסום $a$ ב-$\mathrm{nm}$ (שלוש ספרות משמעותיות).
+
+      (ד) לפי הפרמטרים שחילצתם, מהו מקדם המעבר הצפוי בדיוק ב-$E=V_0$, ומה בערך עומק העמק הראשון בין $E_1$ ל-$E_2$?
+    answer: >-
+      (א) $E_n=V_0+n^2E_{\mathrm{box}}$ ($n=1,2,3,\dots$). (ב) $E_{\mathrm{box}}=0.150\ \mathrm{meV}$, $V_0=2.00\ \mathrm{meV}$.
+      (ג) $a=50.1\ \mathrm{nm}$ (כ-$50\ \mathrm{nm}$). (ד) $T(V_0)=0.0295$; העמק הראשון בסביבות $T\approx 0.43$ (ב-$qa=\frac{3\pi}{2}$: $T=0.441$).
+    solution:
+      - kind: idea
+        text: >-
+          מעל המחסום $T=1$ מתקבל ב-$qa=n\pi$, כך שהמרחקים בין שיאים עוקבים גדלים כמו $E_{n+1}-E_n=(2n+1)E_{\mathrm{box}}$ —
+          יחס $3:5:7:\dots$ (בדיוק כמו מרווחי הרמות בבור אינסופי, שיעור 5.2). מההפרש $E_2-E_1$ מחלצים $E_{\mathrm{box}}$,
+          בודקים ב-$E_3-E_2$, ואז מחסרים מ-$E_1$ כדי למצוא את $V_0$ ומשתמשים ב-$E_{\mathrm{box}}$ למציאת $a$.
+      - kind: step
+        text: >-
+          (א) לפי תוצאה 6.3.2 (א), ל-$E>V_0$ מתקיים $T=\left[1+\frac{V_0^2\sin^2(qa)}{4E(E-V_0)}\right]^{-1}$ עם
+          $q=\frac{\sqrt{2m_e(E-V_0)}}{\hbar}$. מתקבל $T=1$ אם ורק אם $\sin(qa)=0$, כלומר $qa=n\pi$ ($n=1,2,3,\dots$):
+          מספר שלם של חצאי אורכי גל נכנס ברוחב המחסום וההחזרות משתי השפות מתבטלות בהתאבכות הורסנית. מ-$E_n-V_0=\frac{\hbar^2q_n^2}{2m_e}$:
+          $$E_n=V_0+\frac{n^2\pi^2\hbar^2}{2m_ea^2}=V_0+n^2E_{\mathrm{box}}.$$
+      - kind: computation
+        text: >-
+          (ב) מחשבים את ההפרשים בין השיאים:
+          $$E_2-E_1=(4-1)E_{\mathrm{box}}=3E_{\mathrm{box}}=2.60-2.15=0.45\ \mathrm{meV}\implies E_{\mathrm{box}}=0.150\ \mathrm{meV}.$$
+          **בדיקת עקביות בשיא השלישי:** $E_3-E_2=(9-4)E_{\mathrm{box}}=5E_{\mathrm{box}}=5\cdot 0.150=0.75\ \mathrm{meV}$,
+          ואכן $3.35-2.60=0.75\ \mathrm{meV}$ — התאמה מלאה!
+          מ-$E_1=V_0+E_{\mathrm{box}}$ מחלצים את גובה המחסום:
+          $$V_0=E_1-E_{\mathrm{box}}=2.15-0.150=2.00\ \mathrm{meV}.$$
+      - kind: computation
+        text: >-
+          (ג) מ-$E_{\mathrm{box}}=\frac{\pi^2(\hbar c)^2}{2m_ec^2\,a^2}=0.150\times10^{-3}\ \mathrm{eV}$ מבודדים את $a$:
+          $$\begin{aligned}a&=\pi\sqrt{\frac{(\hbar c)^2}{2m_ec^2\,E_{\mathrm{box}}}}\\&=\pi\sqrt{\frac{(197.327)^2}{2\cdot 510999\cdot 1.50\times10^{-4}}}\ \mathrm{nm}\\&=\pi\cdot 15.937\ \mathrm{nm}=50.1\ \mathrm{nm}.\end{aligned}$$
+      - kind: computation
+        text: >-
+          (ד) ב-$E=V_0$, לפי תוצאה 6.3.2 (ב), שמים לב ש-$\frac{m_eV_0a^2}{2\hbar^2}=\frac{\pi^2}{4}\cdot\frac{V_0}{E_{\mathrm{box}}}$:
+          $$\frac{m_eV_0a^2}{2\hbar^2}=\frac{\pi^2}{4}\cdot\frac{2.00}{0.150}=32.90,$$
+          ולכן $T(V_0)=\frac{1}{1+32.90}=0.0295$ (כ-$3\%$ בלבד!).
+          להערכת העמק הראשון בין $E_1$ ל-$E_2$, בודקים ב-$qa=\frac{3\pi}{2}$ (שם $\sin^2(qa)=1$):
+          $E_{3/2}=V_0+\frac{9}{4}E_{\mathrm{box}}=2.00+0.3375=2.338\ \mathrm{meV}$, ו-
+          $$T(E_{3/2})=\frac{4E_{3/2}(E_{3/2}-V_0)}{(2E_{3/2}-V_0)^2}=\frac{4\cdot 2.338\cdot 0.3375}{(2.675)^2}=0.441.$$
+          המינימום המקומי האמיתי מעט משמאל ל-$E_{3/2}$ (ב-$E\approx 2.30\ \mathrm{meV}$), ועומקו $T_{\min}\approx 0.426$ (כ-$0.43$).
+      - kind: check
+        text: >-
+          אפשר גם לבדוק ב-$a=50.0\ \mathrm{nm}$ (ערך עגול במבני מוליכים למחצה ננומטריים): אז $E_{\mathrm{box}}=0.1504\ \mathrm{meV}$,
+          והשיאים הם $2.150, 2.602, 3.354\ \mathrm{meV}$ — תואמים לנתונים בשלוש ספרות. וזהו סדר גודל טיפוסי של מחסומים
+          בהטרו-מבנים של מוליכים למחצה (כמה $\mathrm{meV}$ ועשרות $\mathrm{nm}$).
+      - kind: result
+        text: >-
+          (א) $E_n=V_0+n^2E_{\mathrm{box}}$; (ב) $E_{\mathrm{box}}=0.150\ \mathrm{meV}$, $V_0=2.00\ \mathrm{meV}$;
+          (ג) $a=50.1\ \mathrm{nm}$; (ד) $T(V_0)=0.0295$, והעמק הראשון סביב $T\approx 0.43$.
+    source:
+      name: 'University of Oklahoma, Department of Physics and Astronomy, Quantum Mechanics Qualifying Exam'
+      year: 2021
+      problem: 'January 2021, Problem 1 (One Dimensional Scattering), part (c)'
+      url: 'https://www.ou.edu/content/dam/cas/physics-astronomy/documents/students/graduate/qualifiers/QMSpring2021.pdf'
+      verified: '2026-12-10'
+      adapted: true

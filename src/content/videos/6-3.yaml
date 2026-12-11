@@ -1,0 +1,27 @@
+# Videos of lesson 6.3 (the potential barrier and tunnelling). Each id verified by YouTube oEmbed on 2026-12-10
+# (HTTP 200, title and channel as below); lengths from the watch page's lengthSeconds (1120 s and 354 s); each has an
+# English caption track. From MIT OCW 8.04 Spring 2016 (Prof. Barton Zwiebach).
+- id: v-6-3-mit-below-barrier
+  youtubeId: EkpbxgEslE4
+  title: 'Energy below the barrier and phase shift'
+  channel: 'MIT OpenCourseWare'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 19
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של הקורס 8.04 ב-MIT (אביב 2016, מרצה: פרופ' ברטון צוויבך): פיזור ממחסום פוטנציאל באנרגיה
+    מתחת לגובה המחסום, מקדם המעבר והפאזה של הגל העובר. השוו את דרך ההתאמה בשתי השפות לגזירה של תוצאה 6.3.1.
+  verified: 2026-12-10
+- id: v-6-3-mit-wavepackets-barrier
+  youtubeId: yqrMAZkQOwI
+  title: 'Wavepackets with energy below the barrier'
+  channel: 'MIT OpenCourseWare'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 6
+  why: >-
+    לפי הכותרת ורשימת ההרצאות של אותו קורס (הקטע שאחרי הקודם): תיאור המנהור באמצעות חבילות גלים באנרגיה מתחת לגובה
+    המחסום — התפצלות החבילה לחבילה מוחזרת וחבילה עוברת, במקביל לאיור 6.3ב בשיעור.
+  verified: 2026-12-10
