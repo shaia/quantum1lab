@@ -520,7 +520,7 @@ export default function PacketLab(props: PacketLabProps) {
     let raf = 0;
     let last = performance.now();
     let visible = true;
-    const el = canvasRef.current;
+    const el = canvasRef.current?.closest('.sim') ?? canvasRef.current;
     const io = el ? new IntersectionObserver((es) => (visible = es.some((e) => e.isIntersecting))) : null;
     if (el && io) io.observe(el);
     const tick = (now: number) => {

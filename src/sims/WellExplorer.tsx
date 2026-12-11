@@ -629,7 +629,7 @@ export default function WellExplorer(props: WellExplorerProps) {
     let last = performance.now();
     let acc = 0;
     let visible = true;
-    const el = canvasRef.current;
+    const el = canvasRef.current?.closest('.sim') ?? canvasRef.current;
     const io = el ? new IntersectionObserver((es) => (visible = es.some((e) => e.isIntersecting))) : null;
     if (el && io) io.observe(el);
     const tick = (now: number) => {
