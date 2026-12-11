@@ -1,0 +1,7 @@
+---
+/** Lesson 6.3 figure: <Spread figure={PacketTunnel} figureProps={{…}}>. The API is in the header of PacketTunnel.tsx. */
+import PacketTunnel, { type PacketTunnelProps } from './PacketTunnel';
+type Props = PacketTunnelProps;
+---
+
+<PacketTunnel client:visible {...Astro.props} />

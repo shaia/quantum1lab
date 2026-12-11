@@ -1,0 +1,7 @@
+---
+/** Lesson-6.1 figure: <Spread figure={CurrentView} figureProps={{…}}>. The API is in the header of CurrentView.tsx. */
+import CurrentView, { type CurrentViewProps } from './CurrentView';
+type Props = CurrentViewProps;
+---
+
+<CurrentView client:visible {...Astro.props} />

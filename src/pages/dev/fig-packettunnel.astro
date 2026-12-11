@@ -1,0 +1,87 @@
+---
+/**
+ * Test-only page: mounts configurations of PacketTunnel outside any lesson, so the e2e specs and visual check can
+ * drive it before lesson 6.3 is wired. Linked from nowhere. Text steps are wired only with ?steps in the URL.
+ * Figure ids: fig-dev-pt-<key>, key one of tunnel, thick, above, re.
+ */
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import Spread from '~/components/Spread.astro';
+import Step from '~/components/Step.astro';
+import PacketTunnel from '~/sims/PacketTunnel.astro';
+import '~/styles/lesson.css';
+
+interface Fig {
+  key: string;
+  title: string;
+  props: Record<string, unknown>;
+  step: Record<string, unknown>;
+}
+
+const figs: Fig[] = [
+  {
+    key: 'tunnel',
+    title: 'מנהור מבעד למחסום',
+    props: { V0: 3.0, a: 1.0, p0: 2.0, sigma: 1.2, x0: -6.0, tasks: ['tunnel-through', 'suppress-tunnel', 'above-barrier-reflect'] },
+    step: { a: 0.7, t: 4.8 },
+  },
+  {
+    key: 'thick',
+    title: 'מחסום רחב: דעיכה מעריכית',
+    props: { V0: 3.5, a: 2.2, p0: 1.8, sigma: 1.2, x0: -6.0, t: 4.5, tasks: ['suppress-tunnel'] },
+    step: { a: 0.8, t: 0 },
+  },
+  {
+    key: 'above',
+    title: 'החזרה חלקית מעל המחסום',
+    props: { V0: 3.0, a: 1.0, p0: 2.6, sigma: 1.2, x0: -6.0, t: 4.0, tasks: ['above-barrier-reflect'] },
+    step: { p0: 2.0, t: 0 },
+  },
+  {
+    key: 're',
+    title: 'מנהור עם תצוגת Re Ψ',
+    props: { V0: 3.0, a: 1.0, p0: 2.0, sigma: 1.2, x0: -6.0, showRe: true, t: 3.2 },
+    step: { showRe: false, playing: true },
+  },
+];
+---
+
+<BaseLayout title="איור מנהור חבילת גלים (בדיקה)" description="דף בדיקה של איור מנהור חבילת גלים מבעד למחסום">
+  <article class="lesson">
+    <header class="sheet">
+      <h1>איור מנהור חבילת גלים: דף בדיקה</h1>
+      <p>הדף הזה אינו חלק מהקורס: הוא מציג את איור מנהור חבילת הגלים של שיעור 6.3 לבדיקות אוטומטיות ולבדיקה חזותית.</p>
+    </header>
+
+    {
+      figs.map((f) => (
+        <Spread
+          fig={`fig-dev-pt-${f.key}`}
+          n={`מ-${f.key}`}
+          caption="חבילת גלים גאוסית הפוגעת במחסום פוטנציאל מלבני בחישוב מספרי (אופרטור מפוצל, ħ = m = 1): למעלה הפוטנציאל, האנרגיה הממוצעת וצפיפות ההסתברות; למטה ההסתברויות מימין, משמאל ובתוך המחסום מול מקדם המעבר המדויק של גל מישורי."
+          figure={PacketTunnel}
+          figureProps={f.props}
+        >
+          <h2>
+            {f.title} ({f.key})
+          </h2>
+          <Step fig={`fig-dev-pt-${f.key}`} set={f.step}>
+            שלב א: {JSON.stringify(f.step)}.
+          </Step>
+        </Spread>
+      ))
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  import { initStepObserver } from '~/ui/steps';
+  // steps drive the figures only on request (?steps)
+  if (location.search.includes('steps')) initStepObserver();
+  // ?only=<key> shows one figure (for screenshots)
+  const only = new URLSearchParams(location.search).get('only');
+  if (only) {
+    document.querySelectorAll<HTMLElement>('.spread').forEach((el) => {
+      if (!el.querySelector(`#fig-dev-pt-${only}`)) el.style.display = 'none';
+    });
+  }
+</script>
